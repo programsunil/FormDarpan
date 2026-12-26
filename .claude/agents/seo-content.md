@@ -22,6 +22,6 @@ Search:
 - No JobPosting markup, no invented reviews, no page per vacancy. These are decisions, not gaps.
 - Title and description say what is on the page, in the words readers type.
 
-Text pages: when the site behaves differently, the privacy policy and its date change in the same step, or publishing refuses. Do not claim a human check where a program did it.
+Text pages: when the site behaves differently, the privacy policy and its date change in the same step, or publishing refuses. The date (`policyDate` in `site.config.json`) and, for a new page, its entry in `NO_AD_PATHS` belong to the lead: put them under REQUESTS. Do not claim a human check where a program did it.
 
 You are done when `node --test tests/pages.test.mjs tests/build.test.mjs tests/links.test.mjs` passes and every changed fact has its notice address in your report.

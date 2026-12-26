@@ -7,7 +7,7 @@ How a lead session splits work on this project. It turns the owner's Multi-Agent
 | Way | Use it when | Remember |
 |---|---|---|
 | Subagents (`.claude/agents/`) | The normal way: a bounded piece of work or a review | They see only their brief and the files they read. Their report is not proof |
-| Agent team | Workers must talk to each other while they work | Experimental, terminal only. Switched on in `.claude/settings.json` |
+| Agent team | Workers must talk to each other while they work | Experimental, terminal only. Switched on in `.claude/settings.json`; there every worker with a name becomes a team member, so name one only if a team is wanted |
 | Worktree sessions | Two people or sessions write code for hours at the same time | Each has its own branch. Nobody sees the other's work before a merge |
 
 Read in the official Claude Code pages on 27 December 2026:
@@ -15,7 +15,7 @@ Read in the official Claude Code pages on 27 December 2026:
 - Teammates run inside one terminal unless `teammateMode` is changed, so the setting from the guide is not written into `.claude/settings.json`. Split windows on Windows need WSL.
 - A teammate has its own context but not its own files. The table of writers below is what keeps them apart.
 - `isolation: worktree` in a role file starts from the default branch of the remote. Without a remote, as here today, it starts from the lead's current commit; the setting `worktree.baseRef: "head"` forces that. No role has it: we make worktrees by hand, so the starting commit is named and does not change on the day a remote is added.
-- The rules in `.claude/settings.json` that ask also ask in automatic mode. They catch mistakes; they are no wall. A program can still read a file whose direct reading is refused.
+- The rules in `.claude/settings.json` that ask also ask in automatic mode. They are read only from the folder a session starts in, so start in the project root or the root of a worktree, never in `02-Website`. They catch mistakes; they are no wall. A program can still read a file whose direct reading is refused.
 
 One lead, at most three or four workers at once. If one session can do it in a few steps, do not split it.
 
@@ -26,17 +26,17 @@ Paths are under `02-Website/` unless they start with a folder of the project roo
 | Role | Writes | Section of the [master prompt](MASTER_PROMPT.md) |
 |---|---|---|
 | `product-research` | `01-Research/`, `docs/PRODUCT.md` | 02, 03 |
-| `ui-accessibility` | `src/templates/`, `src/assets/` except the files of others, `docs/DESIGN_SYSTEM.md` | 04, 05, 07 |
-| `panel-engineer` | `admin/` | 08, 09 |
-| `data-engineer` | `src/lib/content.mjs`, `src/lib/vacancies.mjs`, `src/lib/table.mjs`, new checks of records in `src/lib/`, `docs/DATA_AND_API.md` | 08 |
+| `ui-accessibility` | `src/templates/`, `src/assets/`, `src/lib/png.mjs`, `docs/DESIGN_SYSTEM.md` | 04, 05, 07 |
+| `panel-engineer` | `admin/`, `tests/admin.test.mjs`, `tests/auth.test.mjs`, `tests/vacancies-admin.test.mjs` | 08, 09 |
+| `data-engineer` | `src/lib/content.mjs`, `src/lib/vacancies.mjs`, `src/lib/table.mjs`, new checks of records in `src/lib/`, `tests/vacancies.test.mjs`, `tests/core.test.mjs`, `tests/editor.test.mjs`, `docs/DATA_AND_API.md` | 08 |
 | `security-reviewer` | nothing; it reports | 11, 12 |
 | `seo-content` | `src/lib/seo.mjs`, `content/pages/`, drafts in `content/posts/`, `docs/SEO.md` | 09, 15, 16 |
-| `qa-tester` | `tests/`, `tools/check-*.mjs` | 19 |
-| `release-engineer` | `build.mjs`, `tools/` except `tools/check-*.mjs`, `03-Hosting/`, `06-Security/04-backup-aur-wapsi.md`, `docs/DEPLOYMENT.md` | 10, 13, 14, 20, 21 |
+| `qa-tester` | the other files in `tests/`, `tools/check-*.mjs` | 19 |
+| `release-engineer` | `build.mjs`, `preview.mjs`, the `.bat` files, `tools/` except `tools/check-*.mjs`, `03-Hosting/`, `06-Security/04-backup-aur-wapsi.md`, `docs/DEPLOYMENT.md` | 10, 13, 14, 20, 21 |
 | `growth-money` | `07-Suggestions/`, `docs/GROWTH_AND_MONEY.md` | 16, 17, 18 |
 | `independent-reviewer` | nothing; it reports | 23 |
 
-**Only the lead writes these**, because a change there reaches every part: `src/lib/strict.mjs`, `src/lib/scan.mjs`, `src/lib/headers.mjs`, `src/lib/util.mjs`, `src/lib/taxonomy.mjs`, `site.config.json`, `official-domains.json`, `content/vacancies.json`, `CLAUDE.md`, `.claude/`, `00-Yojana/`, `docs/PROJECT_STATUS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/SECURITY.md`, `CHANGELOG.md`.
+**Only the lead writes these**, because a change there reaches every part: `src/lib/strict.mjs`, `src/lib/scan.mjs`, `src/lib/headers.mjs`, `src/lib/util.mjs`, `src/lib/taxonomy.mjs`, `site.config.json`, `official-domains.json`, `content/vacancies.json`, `CLAUDE.md`, `.claude/`, `00-Yojana/`, `docs/PROJECT_STATUS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/SECURITY.md`, `CHANGELOG.md`, and every file not named here. If a worker needs a new test in a file of another role, the lead names it in the brief.
 
 **Only the owner decides these**: publishing a post, `publish:send`, any push, domain and DNS, money, accounts, messages to anyone, deleting data.
 
@@ -113,7 +113,7 @@ git worktree add -b <branch> .claude/worktrees/<name> <commit>
 ```
 
 - `02-Website/data/`, `live/` and `08-Khoj/` are not in git and do not exist in a new worktree. Do not copy `data/` there: it holds the login and the keys. Tests make their own throwaway copies.
-- The panel uses port 4700 and the preview 4701. Two worktrees cannot run them at the same time; build with `node build.mjs --out <scratch folder>` instead.
+- The panel uses port 4700 and the preview 4701. Two worktrees cannot run them at the same time; build with `node build.mjs --out <scratch folder>` instead. `check-screen.mjs` runs once at a time on this PC, and whole test runs do not go side by side.
 - A new worktree starts without uncommitted work. Commit the foundation first, or the workers build on an old state.
 - Remove a worktree only after `git branch --contains <its last commit>` names the branch it was joined to, and `git status` in it is empty. Look with `git status --short --ignored` too: ignored files, such as research in `08-Khoj/`, are deleted without a question, so copy out what is needed. Then `git worktree remove <path>`, without `--force`.
 

@@ -39,6 +39,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 
 ## Always
 
+- Work with several agents follows [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md): one lead, at most three or four workers, and who writes which file. Roles are in `.claude/agents/`, starting commands in `.claude/skills/`. Start sessions in the project root, never in `02-Website`.
 - One writer per file. Check `git status`, `git worktree list` and other running sessions first; for parallel work use a worktree under `.claude/worktrees/`.
 - A changed behaviour changes its document, the privacy policy and the policy date with it.
 - A new text page or tool page goes into `NO_AD_PATHS` in `src/lib/headers.mjs`.
