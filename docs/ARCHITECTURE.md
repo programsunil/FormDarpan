@@ -225,7 +225,7 @@ Fixed since the first version of this page:
 | A live build passed with empty owner details | `build()` stops and names the field | Test `safety`: "an empty owner, city or e-mail stops the live build..." |
 | A post without `createdOn` gave a broken date | `build()` uses `updatedOn` or `checkedOn` | Same test |
 | A post saved in two windows lost the first save | 409 when `rev` no longer matches | Test `admin`: "a published post: ... two windows do not undo each other..." |
-| Endings such as `co.in` could be listed as official | `sharedHost` in `admin/server.mjs` refuses them | Test `admin`: "a checked site can be taken out again ... endings anybody can buy never go in" |
+| Endings such as `co.in` could be listed as official | `sharedHost` in `src/lib/content.mjs` refuses them, in the panel and in the build | Test `admin`: "a checked site can be taken out again ... endings anybody can buy never go in" |
 | No way to remove an official site in the panel | `POST domain-remove` in `admin/server.mjs`, with a button in the settings; refused while a published post or an open vacancy needs the site | Same test |
 | The panel saved an empty site name, owner name or city | `POST settings` refuses to empty what was filled | Test `admin`: "name, owner and city cannot be emptied once they are filled" |
 | Settings were half saved when the backup folder was refused | The folder is checked before anything is written | Read in `POST settings`; test `harden` proves the refusal, not that the site settings stay as they were |

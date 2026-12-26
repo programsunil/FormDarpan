@@ -1,7 +1,8 @@
 {
+  "v": 2,
   "slug": "up-board-practical-exam-2027-date",
   "type": "admit-card",
-  "status": "draft",
+  "status": "published",
   "sample": false,
   "featured": true,
   "cancelled": false,
@@ -97,14 +98,17 @@
       "a": "पहले देखें कि आपका जिला किस मंडल में है, फिर ऊपर की तालिका में उस मंडल का चरण देखें। सही दिन अपने स्कूल से पूछें।"
     }
   ],
+  "practice": [],
   "sources": [
     {
       "name": "UP बोर्ड की विज्ञप्ति, मा0शि0प0/सिस्टम सेल/1217, 23-11-2026",
       "url": "https://upmsp.edu.in/Downloads/Vigyapti_Practical_Exams_2027.pdf"
     }
   ],
-  "checkedOn": "2026-12-26",
+  "checkedOn": "2026-12-27",
+  "checkedBy": "",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-26",
+  "publishedOn": "2026-12-27",
+  "updatedOn": "2026-12-27",
   "changes": []
 }

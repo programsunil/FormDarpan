@@ -280,7 +280,7 @@ article section>ul:not([class])>li::before{content:"";position:absolute;left:2px
 table{border-collapse:collapse;width:100%}
 th,td{padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.5;font-weight:400}
 th:first-child,td:first-child{padding-left:16px}td:first-child{font-weight:600}
-.num{font-family:var(--num),var(--font);font-size:1.0625rem;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}td.wide{min-width:15em}
+.num{font-family:var(--num),var(--font);font-size:1.0625rem;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}td.wide{min-width:min(15em,50vw)}
 td:last-child,th:last-child{padding-right:16px}
 thead th{background:var(--ground);font-weight:600;font-size:.9375rem;vertical-align:bottom}
 .sum>*{font-weight:700}

@@ -52,7 +52,7 @@ About two minutes after sending, run "live check" in the panel, or `node tools/c
 
 A pass is a sample, not every page. Then open the changed post on a phone with mobile data.
 
-`data/releases.jsonl` records each release (time, commit, address, pages, posts, open vacancies, program fingerprint) and each later live check. It is in no copy: neither the daily backup nor the full copy (`collect()` in `02-Website/tools/full-copy.mjs`) contains it. See section 9. Note the phone check by hand.
+`data/releases.jsonl` records each release (time, commit, address, pages, posts, open vacancies, program fingerprint) and each later live check. The full copy contains it (`collect()` in `02-Website/tools/full-copy.mjs`), the daily backup does not. See section 9. Note the phone check by hand.
 
 ## 3. What stops a release
 
