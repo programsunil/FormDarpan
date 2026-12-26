@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { build } from '../build.mjs';
+import { checkPost, cleanPost } from '../src/lib/content.mjs';
+import { publicUrl } from '../src/lib/util.mjs';
+import { publish, codeMark, identity } from '../tools/publish.mjs';
+import { checkLive } from '../tools/check-live.mjs';
+import { headersFor } from '../src/lib/headers.mjs';
+import { createStore } from '../admin/store.mjs';
+import { ROOT, TODAY, firstYes, post, sandbox } from './helpers.mjs';
+
+const tracked = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
+test('every program file can be read by Node', () => {
+  const list = tracked.filter((f) => /\.(mjs|js)$/.test(f) && existsSync(join(ROOT, f))); assert.ok(list.length > 40);
+  // One process reads them all: starting Node once per file would take half a minute.
+  const r = spawnSync(process.execPath, ['--experimental-vm-modules', '--no-warnings', '-e', `const vm=require('vm'),fs=require('fs');for(const f of JSON.parse(fs.readFileSync(0,'utf8'))){const s=fs.readFileSync(f,'utf8').replace(/^#!.*/,'');try{f.endsWith('.mjs')?new vm.SourceTextModule(s):new vm.Script(s)}catch(e){console.log(f+': '+e.message)}}`], { cwd: ROOT, input: JSON.stringify(list), encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr); assert.equal(r.stdout, '');
+});
+test('no key, password file or dangerous call among the files that are kept in history', () => {
+  const names = spawnSync('git', ['log', '--all', '--pretty=format:', '--name-only', '--diff-filter=A'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 5e7 }).stdout.split('\n');
+  assert.deepEqual(names.filter((f) => /(^|\/)(data|live)\/|admin\.json$|\.(key|pem|p12|pfx)$|(^|\/)\.env(?!\.example)/.test(f)), []);
+  const KEY = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36}\b|\bAIza[\w-]{35}\b|\bsk-[A-Za-z0-9_-]{32,}\b|\bxox[bp]-[\w-]{20,}/;
+  const CALL = /\binnerHTML\b|\bouterHTML\s*=|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(/, bad = [];
+  for (const f of tracked) { if (/\.(png|csv)$/.test(f) || !existsSync(join(ROOT, f))) continue; const s = readFileSync(join(ROOT, f), 'utf8'); if (KEY.test(s)) bad.push('चाबी: ' + f); if (/^(src\/assets|admin\/ui)\//.test(f) && CALL.test(s)) bad.push('खतरनाक कोड: ' + f); }
+  assert.deepEqual(bad, []);
+});
+test('the first part of every page address of our own is reserved, so that no post can stop the build', (t) => {
+  const { files } = build({ root: sandbox(t, { posts: [post()] }), write: false, production: true, today: TODAY }), own = new Set([...files.keys()].filter((f) => f.endsWith('/index.html')).map((f) => f.split('/')[0])); own.delete('test-board-clerk');
+  assert.ok(own.has('asli-site')); for (const slug of own) assert.ok(checkPost(cleanPost(post({ slug })), { today: TODAY }).errors.some((e) => e.includes('अपने पेज का')), slug);
+});
+test('addresses of a home network or bare numbers are no links', () => {
+  for (const u of ['http://192.168.1.1/x', 'https://10.0.0.5/', 'http://2130706433/', 'http://[::1]/', 'http://router.local/', 'https://a.internal/', 'http://x.localhost/']) assert.equal(publicUrl(u), null, u);
+  assert.ok(checkPost(cleanPost(post({ body: '[x](http://192.168.1.1/reboot)' })), { today: TODAY }).errors.length); assert.ok(checkPost(cleanPost(post({ links: [{ kind: 'other', url: 'http://10.0.0.1/' }] })), { today: TODAY }).errors.length);
+  for (const u of ['https://ssc.gov.in/', 'https://1947.uidai.gov.in/', 'https://local.example.in/']) assert.ok(publicUrl(u), u);
+});
+test('an empty owner, city or e-mail stops the live build; a post without a date still gets one in the feed', (t) => {
+  for (const k of ['ownerName', 'city', 'grievanceEmail']) assert.throws(() => build({ root: sandbox(t, { posts: [post()], config: { [k]: ' ' } }), write: false, production: true, today: TODAY }), new RegExp(k));
+  const { files } = build({ root: sandbox(t, { posts: [post({ createdOn: '', updatedOn: '' })] }), write: false, today: TODAY }); assert.ok(!/Invalid Date/.test(files.get('feed.xml'))); assert.match(files.get('test-board-clerk/index.html').toString(), /"datePublished":"2027-01-02/);
+});
+test('a post says what was not confirmed; the notice "not a government site" is there in English too', (t) => {
+  const page = (o) => build({ root: sandbox(t, { posts: [post(o)] }), write: false, today: TODAY }).files.get('test-board-clerk/index.html').toString();
+  assert.match(page({}), /पुष्टि नहीं हो पाई: फीस।/); assert.ok(!page({ fees: [{ label: 'सभी', amount: '₹100' }] }).includes('पुष्टि नहीं हो पाई')); assert.ok(!page({ type: 'result' }).includes('पुष्टि नहीं हो पाई')); assert.match(page({}), /<p lang="en">Private website, not a government website/);
+});
+test('a sending that fails is no "hacked site"; a real change still is; every release is written down; planted git settings stop it', async (t) => {
+  const dir = sandbox(t, { posts: [post()] }), live = join(dir, 'live'), remote = join(dir, 'remote.git'), sh = (cwd, ...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@test-portal.in', ...a], { cwd, encoding: 'utf8' }); assert.equal(r.status, 0, a.join(' ') + r.stderr); return r.stdout; }, go = (o) => publish({ root: dir, today: TODAY, ...o });
+  sh(dir, 'init', '-q', '--bare', '-b', 'main', remote); sh(dir, 'clone', '-q', '--no-checkout', remote, live); sh(live, 'config', 'user.name', 't'); sh(live, 'config', 'user.email', 't@test-portal.in'); firstYes(go); assert.equal(go({ send: true }).code, 0);
+  const rel = () => readFileSync(join(dir, 'data', 'releases.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)); assert.equal(rel().length, 1); assert.equal(rel()[0].commit, sh(live, 'rev-parse', 'HEAD').trim());
+  const online = new Map(JSON.parse(readFileSync(live + '.build-files.json', 'utf8')).map((f) => [f, readFileSync(join(live, f))])), site = JSON.parse(readFileSync(join(dir, 'site.config.json'), 'utf8'));
+  const host = async (u) => { const x = new URL(u); if (x.protocol === 'http:') return new Response(null, { status: 301, headers: { Location: 'https://test-portal.in/' } }); const f = x.pathname.replace(/\/$/, '/index.html').slice(1), b = online.get(f); return new Response(b ?? online.get('404.html'), { status: b ? 200 : 404, headers: headersFor(site, x.pathname) }); };
+  assert.deepEqual((await checkLive({ root: dir, fetchFn: host, sample: 3 })).bad, []);
+  createStore(dir).save(post({ totalPosts: 1300 }), 'test-board-clerk'); sh(live, 'remote', 'set-url', 'origin', join(dir, 'weg.git')); assert.equal(go({ send: true }).code, 1); sh(live, 'remote', 'set-url', 'origin', remote);
+  assert.deepEqual((await checkLive({ root: dir, fetchFn: host, sample: 3, pick: () => 0 })).bad, [], 'the prepared folder is newer than what is online'); assert.equal(rel().length, 1);
+  online.set('test-board-clerk/index.html', Buffer.from('casino')); assert.match((await checkLive({ root: dir, fetchFn: host, sample: 99 })).bad.join(), /test-board-clerk/);
+  const conf = join(live, '.git', 'config'), clean = readFileSync(conf);
+  for (const [k, v] of [['filter.x.clean', 'calc'], ['core.sshCommand', 'calc'], ['url.https://evil.example/.insteadOf', 'https://github.com/']]) { sh(live, 'config', k, v); const r = go({ send: true }); assert.equal(r.code, 1, k); assert.match(r.text, /git सेटिंग/); writeFileSync(conf, clean); }
+});
+test('a changed program is asked about until its tests have run', (t) => {
+  const dir = sandbox(t, { posts: [post()] }), go = (o) => publish({ root: dir, today: TODAY, ...o }), passed = () => writeFileSync(join(dir, 'data', 'tests.json'), JSON.stringify({ code: codeMark(identity(dir).code) }));
+  assert.match(go({}).text, /टेस्ट अभी नहीं चले/); mkdirSync(join(dir, 'data'), { recursive: true }); passed(); assert.ok(!/टेस्ट अभी नहीं/.test(go({}).text)); firstYes(go);
+  appendFileSync(join(dir, 'src', 'assets', 'age.js'), '\n// x\n'); assert.match(go({}).text, /टेस्ट अभी नहीं चले/); passed(); const r = go({}); assert.equal(r.code, 2); assert.ok(!/टेस्ट अभी नहीं/.test(r.text));
+});

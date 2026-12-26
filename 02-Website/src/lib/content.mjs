@@ -2,7 +2,7 @@
 // so a post with a serious mistake can never reach the live site.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { isSlug, isDate, safeUrl, hostOf, dateHi, daysBetween, bodyLinks } from './util.mjs';
+import { isSlug, isDate, publicUrl, hostOf, dateHi, daysBetween, bodyLinks } from './util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, body: 12000, cell: 400 };
@@ -85,7 +85,7 @@ export function lost(p) {
 
 // What hacked sites get filled with: betting pages and Japanese / Chinese shop text. Neither belongs in a post here.
 const SPAM = /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
-const RESERVED = new Set([...Object.values(TYPES).map((t) => t.path), 'state', 'yogyata', 'pariksha', 'last-date', 'sabhi-bharti', 'search', 'mere-liye', 'tools', 'assets', 'about', 'contact', 'terms', 'copyright', 'disclaimer', 'advertise', 'privacy-policy', 'cookies-and-ads', 'editorial-policy', 'correction-policy']);
+const RESERVED = new Set([...Object.values(TYPES).map((t) => t.path), 'state', 'yogyata', 'pariksha', 'last-date', 'sabhi-bharti', 'search', 'mere-liye', 'tools', 'assets', 'about', 'contact', 'terms', 'copyright', 'disclaimer', 'advertise', 'privacy-policy', 'cookies-and-ads', 'editorial-policy', 'correction-policy', 'accessibility', 'asli-site', 'exam-calendar', 'offline']); // tests/safety.test.mjs compares this with the pages that are really built
 
 /** @returns {{errors: string[], warnings: string[]}} errors block publishing, warnings are shown to the editor */
 export function checkPost(p, { today, listed = [] } = {}) {
@@ -130,7 +130,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
     const name = l.label || LINK_KINDS[l.kind];
     if (l.from && !isDate(l.from)) errors.push(`लिंक "${name}": चालू होने की तारीख सही नहीं है`);
     if (!l.url) { if (!l.from) errors.push(`लिंक "${name}" का पता खाली है`); continue; }
-    const u = safeUrl(l.url);
+    const u = publicUrl(l.url);
     if (!u) { errors.push(`लिंक "${name}" का पता सही नहीं है (https:// से शुरू होना चाहिए)`); continue; }
     const h = hostOf(u);
     if (h === 'wa.me') errors.push(`लिंक "${name}": WhatsApp नंबर का लिंक नहीं चलता। नंबर ज़रूरी हो तो सादे शब्दों में लिखें`);
@@ -142,7 +142,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (!p.links.some((l) => l.url)) warnings.push('कोई चालू लिंक नहीं है');
   if (!p.sources.length) errors.push('कम से कम एक आधिकारिक स्रोत लिखें (जानकारी कहाँ से ली)');
   for (const s of p.sources) {
-    const h = hostOf(safeUrl(s.url) ?? '');
+    const h = hostOf(publicUrl(s.url) ?? '');
     if (!h) errors.push(`स्रोत "${s.name || s.url}" का पता सही नहीं है`);
     else if (h === 'wa.me' || SHORTENERS.has(h)) errors.push(`स्रोत "${s.name || h}": छोटा किया हुआ लिंक (${h}) मना है, असली पता डालें`);
     else if (!officialKind(h, listed)) warnings.push(`स्रोत "${s.name || h}": ${h} सरकारी पता या जाँची हुई सूची में नहीं है`);
@@ -151,6 +151,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (bodyLinks(p.body).some((u) => /^mailto:/i.test(u) || hostOf(u) === 'wa.me')) errors.push('पोस्ट के अंदर ईमेल या WhatsApp का लिंक नहीं चलता; पता सादे शब्दों में लिखें');
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) old(hostOf(u), 'पोस्ट के अंदर का लिंक');
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) if (SHORTENERS.has(hostOf(u))) errors.push(`पोस्ट के अंदर छोटा किया हुआ लिंक (${hostOf(u)}) है, असली पता डालें`);
+  for (const u of bodyLinks(p.body)) if (/^https?:/i.test(u) && !publicUrl(u)) errors.push(`पोस्ट के अंदर का यह पता सही नहीं है: ${u.slice(0, 80)}`);
   if (!isDate(p.checkedOn)) errors.push('आधिकारिक साइट से मिलान की तारीख भरें');
   else if (today && p.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
   for (const [k, n] of [['createdOn', 'पोस्ट की तारीख'], ['updatedOn', 'अपडेट की तारीख']]) if (p[k] && !isDate(p[k])) errors.push(`${n} सही नहीं है`);

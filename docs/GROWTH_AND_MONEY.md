@@ -4,7 +4,7 @@ For the next developer or AI session. Covers requirement sections 16, 17 and 18,
 
 State on 27 December 2026: not online, no domain, no channel links set (`02-Website/site.config.json`, `social`), analytics off, ads off. So there is **no traffic, no follower and no income data**. Every number below is a project estimate, a price from a linked page, or arithmetic. None is a forecast.
 
-Line numbers refer to commit `4b8b714` (read one with `git show 4b8b714:<path>`). Panel work from another session was being merged on the same day, so in the current files search for the function name.
+Checked on 27 December 2026 against the working tree of branch `master-prompt`: commit `ed2da76` plus changes from another session that were not yet committed. Line numbers move; search for the function name if one does not fit.
 
 ## 1. Funnel
 
@@ -12,17 +12,17 @@ Line numbers refer to commit `4b8b714` (read one with `git show 4b8b714:<path>`)
 |---|---|---|
 | Found | Google Search, channel messages, readers sharing a page | Pages built; Google and channels need the site online |
 | Useful | Vacancy list, posts, finder, age and photo tools, real-site check | Built: [PRODUCT](PRODUCT.md) |
-| Comes back | Saved list in the browser, exam pages, plain links to the two channels under a post (`02-Website/src/templates/post.mjs:76`) | Built; channel links appear only after they are filled in |
+| Comes back | Saved list in the browser, exam pages, plain links to the two channels under a post (`02-Website/src/templates/post.mjs:81`) | Built; channel links appear only after they are filled in |
 | Opt-in subscriber | Following the Telegram or WhatsApp channel | Owner has to open the channels |
 | Paying customer | Nothing is sold | Not built, on purpose: [plan](../00-Yojana/01-kya-bana-rahe-hain.md) |
 
 ## 2. Channels: only three at first
 
 1. **Google Search**, Bihar and a few large exams first. Why: [research 02](../01-Research/02-seo-aur-growth.md).
-2. **Telegram channel.** The panel can send a prepared message after the owner confirms (`02-Website/admin/ui/admin.js:206`, `02-Website/admin/server.mjs:128`).
+2. **Telegram channel.** The panel can send a prepared message after the owner confirms (`02-Website/admin/ui/admin.js:268`, `02-Website/admin/server.mjs:175-181`).
 3. **WhatsApp Channel**, never a group: members of a group see each other's numbers. Copy and paste only; no automatic sending.
 
-Every message carries the site address (`02-Website/admin/ui/admin.js:204`), because Telegram was blocked in India for some days in June 2026 ([research 02, 6.2](../01-Research/02-seo-aur-growth.md)).
+The prepared message carries the page address (`02-Website/admin/ui/admin.js:265-266`), because Telegram was blocked in India for some days in June 2026 ([research 02, 6.2](../01-Research/02-seo-aur-growth.md)).
 
 Not now: YouTube (from month 4), web push (after month 6), app (after a year). Instagram, Facebook and a newsletter have no start date. Order and reasons: [suggestions](../07-Suggestions/01-mere-sujhav.md).
 
@@ -40,9 +40,11 @@ Money for promotion: Rs 0 in all three periods. Domain cost is in section 6. The
 | 31-60 | Google | All Bihar vacancies and the large central exams in depth. Read which queries bring people and write for those | Owner reads; AI drafts | Indexed pages and clicks against days 1-30 |
 | 31-60 | Google | Apply for AdSense **only** at 30 to 50 complete posts (own rule, not Google's) | Owner | Application sent, or a reason why not |
 | 31-60 | Both channels | Keep the kinds of message that bring followers, drop the others | Owner | Followers against day 30 |
-| 61-90 | Google | Syllabus pages for large exams. Improve titles of pages with impressions but few clicks. Prepare the board-result page before February ends | Owner and AI | Clicks rising week on week; first searches for the site's own name |
+| 61-90 | Google | Syllabus pages for large exams. Improve titles of pages with impressions but few clicks | Owner and AI | Clicks rising week on week; first searches for the site's own name |
 | 61-90 | Both channels | Printed or shared list of "last dates" for local readers | Owner | Followers against day 60 |
 | 90 | All | Decide: continue, drop a channel, or start YouTube in month 4 | Owner | Filled rows in the [monthly sheet](../00-Yojana/04-charan-jokhim-hisab.md) |
+
+One task follows the calendar, not the day count: have the board-result page ready by February ([suggestions](../07-Suggestions/01-mere-sujhav.md)).
 
 Expected visits in months 1 to 3: near 0 in the weak case, 100 to 2,000 a month in the normal case. This is the project's own estimate, not a model ([research 02, 7.2](../01-Research/02-seo-aur-growth.md)). Traffic jumps on result days, so judge weekly averages.
 
@@ -74,7 +76,7 @@ The weekly reading is 15 minutes: [research 02, 7.4](../01-Research/02-seo-aur-g
 - Use of the finder, tools, filters and downloads: no event tracking is built. These run in the reader's browser.
 - Server latency and error rate: no log access is set up. Speed and load measurement is in progress in another session.
 - CAC, churn, LTV, subscriptions: nothing is sold and no advertising is bought.
-- UTM campaigns: **not built.** The share text and the share button use the plain address (`02-Website/admin/ui/admin.js:203`, `02-Website/src/templates/post.mjs:72`). Nothing on the site reads UTM values. Add them only together with a tool that does.
+- UTM campaigns: **not built.** The share text and the share button use the plain address (`02-Website/admin/ui/admin.js:265`, `02-Website/src/templates/post.mjs:73-75`). Nothing on the site reads UTM values. Add them only together with a tool that does.
 - A/B tests: not built; there would be too few readers at first to learn from one.
 
 ## 5. Consent and privacy limits
@@ -83,10 +85,10 @@ These limits come before any growth idea.
 
 1. No GA4, Clarity, Sentry or similar. The scan refuses unknown scripts (`02-Website/src/lib/scan.mjs:34`). Search Console needs no script on the page.
 2. Only two outside scripts are allowed, each only when its setting is filled: Google ads and Cloudflare's counter (`02-Website/src/lib/scan.mjs:7`, `02-Website/src/lib/scan.mjs:34`).
-3. Turning on either one changes the privacy text by itself (`02-Website/build.mjs:113-115`). The policy date must be changed too, or publishing stops (`02-Website/tools/publish.mjs:41`).
+3. Turning on either one changes the privacy text by itself (`02-Website/build.mjs:114-116`). After the first release the policy date must be changed too, or publishing stops (`02-Website/tools/publish.mjs:44`).
 4. For Cloudflare's counter use the JS snippet token, never automatic injection: [steps](../03-Hosting/02-site-live-karne-ke-kadam.md), part D.
 5. Birth date, photo, filters and the saved list stay in the browser. Do not turn them into events. Search words do reach the host in the page address, and the [policy](../02-Website/content/pages/privacy-policy.md) says so.
-6. Ads: non-personalised ads are requested before Google's file starts (`02-Website/src/assets/ads-first.js:3`) and each ad asks for the under-18 treatment (`02-Website/src/templates/layout.mjs:24`). Google still uses cookies for counting.
+6. Ads: non-personalised ads are requested before Google's file starts (`02-Website/src/assets/ads-first.js:3`) and each ad asks for the teenager treatment (`02-Website/src/templates/layout.mjs:26-27`). Google still uses cookies for counting.
 7. Readers in the EEA, UK and Switzerland: Google's consent message has to be switched on in the AdSense account. **Not tested** with this site's headers.
 8. Channel followers opted in themselves. Never collect numbers, never message people first.
 9. Push, newsletter or a WhatsApp group would each need new consent and policy text. Not built.
@@ -141,17 +143,17 @@ Google's own pages: [eligibility](https://support.google.com/adsense/answer/9724
 | Check | Who holds it |
 |---|---|
 | 30 to 50 complete posts, each with own explanation and an official source | Owner. A post without a source cannot be published |
-| Policy, about and contact pages filled with real details | Owner. Placeholders stop the live build (`02-Website/build.mjs:28-30`) |
+| Policy, about and contact pages filled with real details | Owner. Placeholders and empty fields stop the live build (`02-Website/build.mjs:28-33`) |
 | No ads on home, lists, tools, search, policy or error pages | Code: only post pages call the ad slots (`02-Website/src/templates/post.mjs:54`); the scan refuses them elsewhere (`02-Website/src/lib/strict.mjs:76`) |
 | At most 1 ad under 300 words, 2 under 600, otherwise 3 | Code: `02-Website/src/templates/post.mjs:40` |
-| Label above each ad | Code: `02-Website/src/templates/layout.mjs:24` |
+| Label above each ad | Code: `02-Website/src/templates/layout.mjs:27` |
 | No ad near Apply, Download or Result buttons | Code: the scan refuses an ad in or right beside a section with buttons (`02-Website/src/lib/strict.mjs:77`). It cannot measure distance on a screen, so **look at a real phone** after approval, without touching an ad |
-| `ads.txt` matches the settings | Code: made at `02-Website/build.mjs:132`, checked at `02-Website/src/lib/strict.mjs:118` |
-| Publisher ID has the right form | Code: `02-Website/build.mjs:36` |
-| Own ads never seen on the owner's PC | Code: local builds show empty boxes (`02-Website/build.mjs:34`). The live site shows real ones, so do not click there |
+| `ads.txt` matches the settings | Code: made at `02-Website/build.mjs:133`, checked at `02-Website/src/lib/strict.mjs:118` |
+| Publisher ID has the right form | Code: `02-Website/build.mjs:37` |
+| Own ads never seen on the owner's PC | Code: local builds show empty boxes (`02-Website/build.mjs:35`). The live site shows real ones, so do not click there |
 | Auto ads, vignette, anchor, ad intents, Offerwall off | Owner, in AdSense |
 | Consent message for EEA, UK, Switzerland on | Owner, in AdSense |
-| Policy date changed on the same day | Publishing stops otherwise |
+| Policy date changed on the same day | Code: publishing stops otherwise (`02-Website/tools/publish.mjs:44`) |
 | Accept that post pages get a weaker script rule with ads on | Owner: V-04 in [SECURITY](SECURITY.md) |
 
 ## 8. Not allowed

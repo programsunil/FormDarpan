@@ -1,6 +1,6 @@
 // A deliberately tiny text format. The text is escaped FIRST, so no HTML typed into a post can ever run.
 // Supported: ## heading, ### heading, - list, 1. list, | table |, **bold**, [label](https://link) and [label](/page/).
-import { esc, safeUrl, raw, BODY_LINK } from './util.mjs';
+import { esc, publicUrl, raw, BODY_LINK } from './util.mjs';
 
 function inline(t) {
   let s = esc(t);
@@ -8,7 +8,7 @@ function inline(t) {
     const href = hrefEsc.replace(/&amp;/g, '&');
     if (/^\/(?!\/)[\w\-/.#?=&%]*$/.test(href)) return `<a href="${esc(href)}">${label}</a>`;
     if (/^mailto:[\w.+-]+@[\w.-]+$/.test(href)) return `<a href="${esc(href)}">${label}</a>`;
-    const u = safeUrl(href);
+    const u = publicUrl(href);
     return u ? `<a href="${esc(u)}" rel="noopener" target="_blank">${label}</a>` : label;
   });
   return s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');

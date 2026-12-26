@@ -9,5 +9,5 @@ if errorlevel 1 (
   exit /b 1
 )
 title Tests
-node --test tests/*.test.mjs
+node --import ./src/lib/black-window.mjs tools/run-tests.mjs
 pause

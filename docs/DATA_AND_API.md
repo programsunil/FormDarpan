@@ -4,7 +4,7 @@ For the next developer or AI session. Covers requirement sections 08 and 09. The
 
 There is no database and no public API. Data is in files; the only API is the local admin panel's. SQL, migrations, connection pools, object storage and signed URLs do not apply.
 
-**In progress in another session**, so not described here: trash restore, Excel import/export, bulk edit, encrypted backups, data version number, data map.
+**In progress in another session**, so not described here: trash restore, Excel import/export, bulk edit, encrypted backups, data version number, data map. A first part of the panel work was merged in `ed2da76`; its routes are at `02-Website/admin/server.mjs:108-118` and `02-Website/admin/server.mjs:128-140`. Line numbers here are those of that commit.
 
 ## 1. Files and how they relate
 
@@ -22,7 +22,7 @@ All paths in this document are under `02-Website/` unless a citation says otherw
 Relations:
 
 - `vacancy.post` -> `post.slug`, optional. The slug's form is checked, but not that the post exists; an unknown one gives no link (`02-Website/src/lib/vacancies.mjs:103`).
-- An open `job` or `admission` post joins the vacancy list and replaces the row that names it in `post`, or that has the same state and notice link (`02-Website/src/lib/vacancies.mjs:88-104`).
+- An open `job` or `admission` post joins the vacancy list and replaces the row that names it in `post`, or the only row with the same state and notice link (`02-Website/src/lib/vacancies.mjs:88-104`).
 - `post.exam` groups posts. The year at its end is ignored; two or more posts make a page at `/pariksha/<exam>/` (`02-Website/src/lib/util.mjs:73`, `02-Website/build.mjs:89-90`).
 - Link hosts in posts and rows are checked against `official-domains.json`.
 
@@ -34,7 +34,7 @@ Common types:
 | slug | `a-z`, `0-9` and single hyphens, up to 80 characters, no Windows device names (`02-Website/src/lib/util.mjs:27-29`) |
 | official host | Ends in `.gov.in`, `.nic.in`, `.mil.in` or the Hindi government ending, or is on our list, subdomains included (`02-Website/src/lib/taxonomy.mjs:52-62`) |
 
-Empty text is `""`, an empty number is `null`. Unknown fields are dropped and long text is cut on loading. The panel refuses to save instead of cutting (`02-Website/src/lib/content.mjs:59-60`, `02-Website/admin/server.mjs:51`).
+Empty text is `""`, an empty number is `null`. Unknown fields are dropped and long text is cut on loading. The panel refuses to save instead of cutting (`02-Website/src/lib/content.mjs:59-84`, `02-Website/admin/server.mjs:57`); for posts this does not cover `slug` and `exam`, which are cut.
 
 ## 2. Posts
 
@@ -47,7 +47,7 @@ Fields and sizes: `02-Website/src/lib/content.mjs:8-57`. Checks: `02-Website/src
 | `status` | `draft` or `published` | Anything else becomes `draft` |
 | `sample` | boolean | Left out of the live site |
 | `featured` | boolean | |
-| `cancelled` | boolean | Recruitment cancelled; also hides its vacancy row |
+| `cancelled` | boolean | Recruitment cancelled; for `job` and `admission` it also hides the matching vacancy row |
 | `title` | text, 140 | At least 10; no `<` or `>`; warning above 75 |
 | `titleHi` | text, 160 | |
 | `shortTitle` | text, 80 | No `<` or `>` |
@@ -56,7 +56,7 @@ Fields and sizes: `02-Website/src/lib/content.mjs:8-57`. Checks: `02-Website/src
 | `state` | key of `STATES` (`02-Website/src/lib/taxonomy.mjs:14`) | Required |
 | `quals` | keys of `QUALS` (`02-Website/src/lib/taxonomy.mjs:26`) | Warning if empty for `job` or `admission` |
 | `exam` | text, 60 | Group key, for example `ssc-gd-2026` |
-| `totalPosts` | whole number or `null` | 0 or more |
+| `totalPosts` | whole number or `null` | 0 or more, below 100 million |
 | `summary` | text, 600 | At least 40 |
 | `dates` | object: `applyStart`, `applyEnd`, `feeEnd`, `correctionEnd`, `admitDate`, `examDate`, `resultDate` | Valid and in order; most wrong orders are errors, two are warnings. Warning if over 730 days away |
 | `tentative` | list of the date names above | Only for dates that are filled |
@@ -71,12 +71,12 @@ Fields and sizes: `02-Website/src/lib/content.mjs:8-57`. Checks: `02-Website/src
 | `faq` | up to 12 of `q` 240, `a` 900 | Both parts needed |
 | `sources` | up to 10 of `name` 160, `url` 900 | At least one, with a valid address. Unofficial host is a warning |
 | `checkedOn` | date | Required, not in the future. When it was compared with the notice |
-| `createdOn`, `updatedOn` | date | Set by the panel. `updatedOn` moves for a published post only when a change is written down (`02-Website/admin/server.mjs:75-76`) |
+| `createdOn`, `updatedOn` | date | Set by the panel. `updatedOn` moves for a published post only when a change is written down (`02-Website/admin/server.mjs:102-103`) |
 | `changes` | last 40 of `on` date, `text` 300 | Correction history |
 
 Errors block publishing, not saving a draft. Betting words and Japanese or Chinese text are errors (`02-Website/src/lib/content.mjs:87`).
 
-States: `draft` -> `published`. "Expired" is not stored: it is worked out from `applyEnd` (`02-Website/src/lib/content.mjs:175-188`). Not built: scheduled publishing, a separate review step, a reviewer name (there is one user).
+States: `draft` and `published`, in both directions; a post set back to `draft` leaves the site at the next publish. "Expired" is not stored: it is worked out from `applyEnd` (`02-Website/src/lib/content.mjs:175-188`). Not built: scheduled publishing, a separate review step, a reviewer name (there is one user).
 
 ## 3. Vacancies
 
@@ -87,7 +87,7 @@ States: `draft` -> `published`. "Expired" is not stored: it is worked out from `
 | `id` | slug | Required, unique. The panel makes one if empty |
 | `org`, `orgHi` | text, 120 | Required, at least 2 |
 | `title`, `titleHi` | text, 130 | Required, at least 2; no `<` or `>` |
-| `posts` | whole number above 0, or `null` | `null` means "see the notice" |
+| `posts` | whole number above 0, below 10 million, or `null` | `null` means "see the notice" |
 | `state` | key of `STATES` | Required |
 | `quals` | keys of `QUALS` | At least one |
 | `kind` | `regular`, `contract`, `apprentice`, `walkin`, `exam` | Required |
@@ -105,23 +105,25 @@ States: `draft` -> `published`. "Expired" is not stored: it is worked out from `
 | `proof` | text, 400 | Where the notice says so. Not published |
 | `hidden` | boolean | Kept but not shown |
 
-A row with an error is left out of the site and named; it does not stop the build. Rows past `applyEnd` are left out quietly. Without `applyEnd`, a warning comes 21 days after `checkedOn` (`02-Website/src/lib/vacancies.mjs:71-82`).
+Betting words, short links and addresses known to be dead are errors, as in posts.
+
+A row with an error is left out of the site and named; it does not stop the build. Hidden rows and rows past `applyEnd` are left out quietly. Without `applyEnd`, a warning comes 21 days after `checkedOn` (`02-Website/src/lib/vacancies.mjs:71-82`).
 
 How rows are collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-suchi.md).
 
 ## 4. Text pages, official domains, settings
 
-**`content/pages/*.md`.** First line `# title`, then `> description`, then text. `{{name}}` is filled from the settings. `{{#ads}}` and `{{^ads}}` blocks, and the same for `analytics`, follow what is switched on (`02-Website/build.mjs:110-123`). A new page must also be listed in `NO_AD_PATHS` (`02-Website/src/lib/headers.mjs:6`). The panel cannot edit these pages.
+**`content/pages/*.md`.** First line `# title`, then `> description`, then text. `{{name}}` and other settings are filled in; `{{host}}` is the site's host name. `{{#ads}}` and `{{^ads}}` blocks, and the same for `analytics`, follow what is switched on (`02-Website/build.mjs:110-123`). A new page must also be listed in `NO_AD_PATHS` (`02-Website/src/lib/headers.mjs:6`). The panel cannot edit these pages.
 
 **`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` says where the proof came from: 5 to 160 characters in the panel. The part before the first `;` is shown to readers as the name (`02-Website/build.mjs:26`).
 
-**`site.config.json`.** Rules in the panel: `02-Website/admin/server.mjs:101-122`.
+**`site.config.json`.** Rules in the panel: `02-Website/admin/server.mjs:152-173`.
 
 | Field | Rule |
 |---|---|
 | `name`, `nameEn` | 160; refused if it looks like a government name or a disputed one (`02-Website/src/lib/taxonomy.mjs:81-84`) |
 | `tagline`, `ownerName`, `city`, `hostName`, `policyDate` | 160, free text |
-| `url` | `https://` and a host, nothing after it |
+| `url` | `https://` and a host, nothing after it; the same name check |
 | `email`, `grievanceEmail`, `securityEmail` | E-mail form |
 | `hostPolicy` | `https://` link, 300 |
 | `startedYear` | Number. Not editable in the panel |
@@ -137,11 +139,11 @@ A production build stops while any value still holds `CHANGE-ME` (`02-Website/bu
 
 ## 5. Panel API
 
-Server: `02-Website/admin/server.mjs`. Address: `http://panel-<20 hex characters>.localhost:4700`. The random name is kept in `data/panel-name.txt` (`02-Website/admin/server.mjs:35`). The same server gives out `/`, `/admin.css` and `/admin.js` without a login.
+Server: `02-Website/admin/server.mjs`. Address: `http://panel-<20 hex characters>.localhost:4700`. The random name is kept in `data/panel-name.txt` (`02-Website/admin/server.mjs:38`). The same server gives out `/`, `/admin.css` and `/admin.js` without a login.
 
 ### Rules for every request
 
-Checked in this order (`02-Website/admin/server.mjs:148-177`):
+Checked in this order (`02-Website/admin/server.mjs:200-227`):
 
 | Check | Error |
 |---|---|
@@ -152,14 +154,14 @@ Checked in this order (`02-Website/admin/server.mjs:148-177`):
 | POST: `Origin` is the panel | 403 |
 | POST: content type is `application/json` | 415 |
 | POST: body is a JSON object | 400 |
-| POST: body is at most 600 KB | Connection is closed. The code means 413, but closes the socket first, so the browser sees a network error (`02-Website/admin/server.mjs:200`) |
+| POST: body is at most 600 KB | Connection is closed. The code means 413, but closes the socket first, so the browser sees a network error (`02-Website/admin/server.mjs:251`). The import routes in progress allow more |
 | Session cookie `__Host-sid` is valid | 401 |
 | POST: `x-csrf` header matches the session | 403 |
 | Route exists | 404 |
 
-Success is 200 with JSON. An error is `{ "error": "message in Hindi" }`. Messages the code wrote itself are shown with 400 unless another code is named; anything unexpected is 500 with a general message, and the detail goes to the console only (`02-Website/admin/server.mjs:180-184`).
+Success is 200 with JSON. An error is `{ "error": "message" }`, in Hindi except a few such as `not found`. Messages the code wrote itself are shown with 400 unless another code is named; anything unexpected is 500 with a general message, and the detail goes to the console only (`02-Website/admin/server.mjs:231-235`).
 
-Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`02-Website/admin/server.mjs:187`). Build and tools: 180 s, last 20000 characters of output (`02-Website/admin/server.mjs:206-213`). There is no general rate limit and no pagination: `state` and `vacancies` return everything.
+Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`02-Website/admin/server.mjs:238`). Build and tools: 180 s, last 20000 characters of output (`02-Website/admin/server.mjs:257-264`). There is no general rate limit and no pagination: `state` and `vacancies` return everything.
 
 ### Routes without a session
 
@@ -170,7 +172,7 @@ Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`02-Web
 | POST `/api/setup-finish` | `code` | `csrf`, sets the cookie | 400; 5 tries, within 30 minutes (`02-Website/admin/auth.mjs:50-57`) |
 | POST `/api/login` | `password`, `code` (one-time or recovery) | `csrf`, `recoveryLeft`, sets the cookie | 401 wrong; 429 locked. From the fifth failure a wait of 1, 2, 4 minutes and so on, up to 60 (`02-Website/admin/auth.mjs:58-77`) |
 
-The first successful login of a day (UTC date) also makes a backup (`02-Website/admin/server.mjs:192`).
+A login also makes a backup if none exists yet for that day (UTC date) (`02-Website/admin/server.mjs:243`).
 
 ### Routes with a session
 
@@ -178,38 +180,38 @@ A POST also needs `x-csrf`. Lines are in `02-Website/admin/server.mjs`.
 
 | Method and path | Body | What it does | Own errors | Line |
 |---|---|---|---|---|
-| POST `/api/logout` | | Ends the session | | 175 |
-| GET `/api/state` | | Settings, fixed lists, domains, post list, damaged files, last 5 backups | | 60 |
-| POST `/api/get` | `slug` | One post and its versions | 404; 400 bad slug | 63 |
-| POST `/api/version` | `slug`, `name` | One older version | 400 bad name | 64 |
-| POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | | 65 |
-| POST `/api/save` | `post`, `was`, `change` | Saves; keeps the old file in history | 400: text would be cut, bad slug, slug taken, published slug changed, errors in a published post | 66 |
-| POST `/api/trash` | `slug` | Moves the post to the trash | 400 not found | 80 |
-| GET `/api/vacancies` | | All rows with `rev`, errors, warnings; `over` | 400 damaged file | 81 |
-| POST `/api/vacancy-check` | `row`, `id`, `rev` | Errors, warnings, proposed `id` | | 85 |
-| POST `/api/vacancy-save` | `row`, `id`, `rev` | Adds (no `id` and `rev`) or replaces a row | 400 mistakes or list full; 409 changed elsewhere | 86 |
-| POST `/api/vacancy-mark` | `id`, `rev`, `what`: `hide`, `show`, `checked` | Small change. `hide` works even on a row with mistakes | 400; 409 | 88 |
-| POST `/api/vacancy-delete` | `id`, `rev` | Removes a row; a copy goes to the trash | 409 | 89 |
-| POST `/api/vacancy-clear` | `rev` (the `over` value) | Backup, then removes all rows past their date | 409 | 90 |
-| POST `/api/build` | | Builds `dist/`. Builds run one after another | `ok: false` with output | 92 |
-| POST `/api/backup` | | Makes a backup, also in the second folder if set | Second folder's result is in `second` | 93 |
-| POST `/api/domain` | `domain`, `note` | Adds an official site | 400 bad address or note under 5 characters | 94 |
-| POST `/api/settings` | `site`, `prefs` | Saves settings, see section 4 | 400 per field | 101 |
-| POST `/api/telegram-token` | `token` | Stores it encrypted; empty removes it | 400 | 123 |
-| POST `/api/telegram` | `slug`, `text` (cut at 3500) | Sends a message about a published post. 15 s limit | 400; 502 Telegram refused or not reached | 124 |
-| POST `/api/publish` | `send`, `accept` | Production build and scan; sends if `send` is `true` | `ok: false`; `ask: true` with `key` means the owner must confirm | 133 |
-| POST `/api/check-live` | | Compares the online site | `ok: false` with output | 137 |
-| POST `/api/check-links` | | Opens outside links | `ok: false` with output | 138 |
-| POST `/api/password` | `old`, `fresh` | New password; ends all sessions, returns a new one | 400, also while locked | 139 |
-| GET `/api/audit` | | Last 150 log lines and `ok` (log is unbroken) | | 140 |
+| POST `/api/logout` | | Ends the session | | 226 |
+| GET `/api/state` | | Settings, fixed lists, domains, post list, damaged files, last 5 backups | | 87 |
+| POST `/api/get` | `slug` | One post and its versions | 404; 400 bad slug | 90 |
+| POST `/api/version` | `slug`, `name` | One older version | 400 bad name | 91 |
+| POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | | 92 |
+| POST `/api/save` | `post`, `was`, `change` | Saves; keeps the old file in history | 400: text would be cut, bad slug, slug taken, published slug changed, errors in a published post | 93 |
+| POST `/api/trash` | `slug` | Moves the post to the trash | 400 not found | 107 |
+| GET `/api/vacancies` | | All rows with `rev`, errors, warnings; `over` | 400 damaged file | 119 |
+| POST `/api/vacancy-check` | `row`, `id`, `rev` | Errors, warnings, proposed `id` | | 123 |
+| POST `/api/vacancy-save` | `row`, `id`, `rev` | Adds (no `id` and `rev`) or replaces a row | 400 mistakes or list full; 409 changed elsewhere | 124 |
+| POST `/api/vacancy-mark` | `id`, `rev`, `what`: `hide`, `show`, `checked` | Small change. `hide` works even on a row with mistakes | 400; 409 | 126 |
+| POST `/api/vacancy-delete` | `id`, `rev` | Removes a row; a copy goes to the trash | 409 | 127 |
+| POST `/api/vacancy-clear` | `rev` (the `over` value) | Backup, then removes all rows past their date | 409 | 141 |
+| POST `/api/build` | | Builds `dist/`. Builds run one after another | `ok: false` with output | 143 |
+| POST `/api/backup` | | Makes a backup, also in the second folder if set | Second folder's result is in `second` | 144 |
+| POST `/api/domain` | `domain`, `note` | Adds an official site | 400 bad address or note under 5 characters | 145 |
+| POST `/api/settings` | `site`, `prefs` | Saves settings, see section 4 | 400 per field | 152 |
+| POST `/api/telegram-token` | `token` | Stores it encrypted; empty removes it | 400 | 174 |
+| POST `/api/telegram` | `slug`, `text` (cut at 3500) | Sends a message about a published post. 15 s limit | 400; 502 Telegram refused or not reached | 175 |
+| POST `/api/publish` | `send`, `accept` | Production build and scan; sends if `send` is `true` | `ok: false`; `ask: true` with `key` means the owner must confirm | 184 |
+| POST `/api/check-live` | | Compares the online site | `ok: false` with output | 188 |
+| POST `/api/check-links` | | Opens outside links | `ok: false` with output | 189 |
+| POST `/api/password` | `old`, `fresh` | New password; ends all sessions, returns a new one. Failures count as failed logins; at the fifth all sessions end (`02-Website/admin/auth.mjs:85-94`) | 400, also while locked | 190 |
+| GET `/api/audit` | | Last 150 log lines and `ok` (log is unbroken) | | 191 |
 
 A failed build, publish or check still answers 200: read `ok`, not the status.
 
 ### Concurrency and repeats
 
-- **Vacancies:** `rev` is a fingerprint of the row as it was shown. If it no longer matches, nothing is written (`02-Website/admin/store.mjs:81-84`).
+- **Vacancies:** `rev` is a fingerprint of the row as it was shown. If it no longer matches, nothing is written (`02-Website/admin/store.mjs:105-108`).
 - **Posts:** no such check. The last save wins and the earlier file goes to history.
-- **Repeating a request:** adding the same new vacancy twice without an `id` makes two rows; the answer only carries a warning (`02-Website/admin/server.mjs:48-53`). Saving a new post twice is refused because the slug is taken. There are no idempotency keys.
+- **Repeating a request:** adding the same new vacancy twice without an `id` makes two rows; the answer only carries a warning (`02-Website/admin/server.mjs:52-61`). Saving a new post twice is refused because the slug is taken. There are no idempotency keys.
 
 ### Roles
 
@@ -249,7 +251,7 @@ Up to 6000 published posts, newest first (`02-Website/build.mjs:125`).
 | `r` | state | `x` | cancelled |
 | `q` | qualifications | `u` | updated on |
 
-The browser gives up on either file after 25 s and offers a retry (`02-Website/src/assets/lookup.js:42-47`).
+The browser gives up on either file after 25 s and offers a retry (`02-Website/src/assets/lookup.js:47-52`).
 
 ### Other files
 
@@ -266,7 +268,7 @@ The browser gives up on either file after 25 s and offers a retry (`02-Website/s
 | `/assets/*.js`, `/assets/*.css` | Hash in the name; may be cached for a year (`02-Website/src/lib/headers.mjs:44-47`) |
 | `_headers`, `.htaccess` | Read by the host, not meant for readers |
 
-Kept in the reader's own browser and never sent: `saved` (posts) and `fd-list` (vacancies) in local storage (`02-Website/src/assets/app.js:41`, `02-Website/src/assets/app.js:67`).
+Kept in the reader's own browser and never sent: `saved` (posts) and `fd-list` (vacancies) in local storage (`02-Website/src/assets/app.js:41`, `02-Website/src/assets/app.js:66`).
 
 These files are not a promised public API: keys may change with any build.
 
@@ -278,15 +280,15 @@ Private. Not in git (`.gitignore:2`) and never sent.
 |---|---|
 | `admin.json` | Login: password check value, encrypted secrets, hashed recovery codes, lockout (`02-Website/admin/auth.mjs:47`). `admin.old-<time>.json` after a reset |
 | `panel-name.txt` | Random name of the panel address |
-| `prefs.json` | `backupDir`, `telegramChat` (`02-Website/admin/server.mjs:34`) |
-| `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`02-Website/admin/store.mjs:37`); older ones stay on disk |
-| `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows (`02-Website/admin/store.mjs:43-51`) |
+| `prefs.json` | `backupDir`, `telegramChat` (`02-Website/admin/server.mjs:37`) |
+| `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`02-Website/admin/store.mjs:52`); older ones stay on disk |
+| `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows (`02-Website/admin/store.mjs:57-75`, `02-Website/admin/store.mjs:110-111`) |
 | `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically |
-| `backups/backup-<time>.json` | All of `content/`, settings and domains, with a SHA-256 value. Keeps the newest 20, plus the first of each day for 60 days that have one (`02-Website/admin/store.mjs:61-75`) |
-| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`02-Website/admin/store.mjs:52-60`) |
-| `posts-seen.json` | Fingerprint of each file as the panel wrote it |
+| `backups/backup-<time>.json` | All of `content/`, settings and domains, with a SHA-256 value. Keeps the newest 20, plus the first of each day for 60 days that have one (`02-Website/admin/store.mjs:85-98`) |
+| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`02-Website/admin/store.mjs:76-84`) |
+| `posts-seen.json` | Fingerprint of each file as the panel wrote it (`02-Website/admin/store.mjs:20`) |
 | `published.json` | What was last published, for the questions before the next one (`02-Website/tools/publish.mjs:68`) |
-| `links.json` | Last result for each outside link (`02-Website/tools/check-links.mjs:49`) |
+| `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`02-Website/tools/check-links.mjs:49`, `02-Website/tools/check-links.mjs:83`) |
 | `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`02-Website/tools/restore.mjs:13-20`) |
 
 Backups do not hold `data/` itself, so the login, history, trash and log are not in them. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).

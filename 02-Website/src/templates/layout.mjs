@@ -85,6 +85,7 @@ ${body}
 <p class="vh" id="said" role="status"></p>
 <footer class="foot"><div class="w">
 <div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी नोटिस पढ़कर तारीख, पद और योग्यता लिखते हैं और उसी नोटिस का लिंक देते हैं।</p>
+<p lang="en">Private website, not a government website. Check the official notice before you apply.</p>
 <p>तारीख बदल सकती है। फॉर्म और फीस हमेशा सरकारी साइट पर ही भरें, और भरने से पहले नोटिस एक बार ज़रूर मिला लें।</p>
 ${Object.entries(site.social).some(([, u]) => u) ? html`<p>${Object.entries(site.social).filter(([, u]) => u).map(([k, u]) => html`<a href="${u}" rel="noopener me" target="_blank">${SOCIAL[k]}</a> `)}</p>` : ''}</div>
 <nav aria-label="और सूचनाएँ"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>

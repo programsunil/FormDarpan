@@ -2,6 +2,7 @@
 //   node tools/restore.mjs <file>          opens it in a separate folder, changes nothing else
 //   node tools/restore.mjs <file> --apply  puts it in place; what was there is kept in data/before-restore-…
 import { readFileSync, readdirSync, existsSync, mkdirSync, renameSync, cpSync } from 'node:fs';
+import { connect } from 'node:net';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStore, readBackup, restoreBackup } from '../admin/store.mjs';
@@ -23,6 +24,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const a = process.argv.slice(2), dir = join(ROOT, 'data', 'backups'), name = a.find((x) => !x.startsWith('--'));
   try {
     if (!name) { const l = existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')).sort().reverse() : []; console.log(l.length ? 'बैकअप (नया ऊपर):\n' + l.slice(0, 20).join('\n') : 'अभी कोई बैकअप नहीं है।'); }
+    else if (a.includes('--apply') && await new Promise((ok) => { const c = connect(4700, '127.0.0.1', () => { c.destroy(); ok(true); }).on('error', () => ok(false)); })) { console.log('पहले एडमिन पैनल की काली खिड़की बंद करें, फिर यह दोबारा चलाएँ। खुला पैनल पुरानी चीज़ें वापस लिख देता।'); process.exitCode = 1; }
     else { const file = existsSync(name) ? name : join(dir, basename(name)); const r = restore({ file, apply: a.includes('--apply') }); console.log(`${r.files} फाइलें वापस आईं (बैकअप ${plain(r.made.slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`); }
   } catch (e) { console.error('नहीं हुआ: ' + plain(e.message)); process.exitCode = 1; }
 }

@@ -61,6 +61,8 @@ export function safeUrl(u) {
     return x.href;
   } catch { return null; }
 }
+/** A link that may stand on a page: no bare numbers and no names of a home network, because a notice never lives there. */
+export const publicUrl = (u) => { const t = safeUrl(u); return t && !/^[\d.]+$|^\[|\.(localhost|local|internal)\.?$/i.test(new URL(t).hostname) ? t : null; };
 export const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
 /** Text from other websites, shown as harmless characters: it could otherwise clear the black window or fake a line in it. */

@@ -30,6 +30,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
     if (production) throw new Error(`site.config.json में ये चीजें अभी भरी नहीं हैं: ${missing}`);
     warnings.push(`लाइव करने से पहले site.config.json में भरें: ${missing}`);
   }
+  if (production) { const empty = ['name', 'nameEn', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail'].filter((k) => !String(site[k] ?? '').trim()); if (empty.length) throw new Error(`site.config.json में ये खाली हैं: ${empty.join(', ')}। एडमिन की सेटिंग में भरें`); }
   const adsOn = site.ads.mode === 'live';
   if ((adsPreview || adsOn) && !production) site.ads.mode = 'preview'; // on this computer only empty boxes: looking at one's own ads can cost the AdSense account
   if (production && site.ads.mode === 'preview') throw new Error('ads.mode "preview" सिर्फ देखने के लिए है; लाइव साइट के लिए "off" या "live" रखें');
@@ -52,7 +53,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
     const r = checkPost(p, { today, listed });
     if (r.errors.length) throw new Error(`${p.slug}: ${r.errors.join('; ')}`);
     r.warnings.forEach((w) => warnings.push(`${p.slug}: ${w}`));
-    posts.push(p);
+    posts.push(p.createdOn ? p : { ...p, createdOn: p.updatedOn || p.checkedOn }); // a post written by hand may lack it, and feeds need a date
   }
   posts.sort(byNewest);
   // The list of all open vacancies: the short rows and our own full posts together.

@@ -1,0 +1,5 @@
+# The same bytes on every computer: names of assets and the program fingerprint are made from them.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.csv -text

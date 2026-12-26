@@ -27,7 +27,7 @@ const TAGS = {
   header: { class: any }, footer: { class: any }, main: { id: /^main$/, class: any }, div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day }, dl: { class: any }, ul: { class: any, id: /^(hits|saved|hosts|moved)$/ }, li: { class: any, 'data-h': /^[a-z0-9.-]{4,80}$/, 'data-now': /^[a-z0-9.-]{4,80}$/, 'data-dead': yes, id: /^v-[a-z0-9-]{1,90}$/, 'data-on': date, 'data-d': date, 'data-m': any, 'data-n': num, 'data-b': day, 'data-a': any, 'data-s': any, 'data-c': day }, small: { class: any },
   article: { class: any, 'data-slug': word, 'data-title': any }, section: { class: any, id: /^(top|admit|result|help)$/, 'aria-label': any, 'aria-labelledby': word }, nav: { class: any, id: /^pages$/, 'aria-label': any },
   span: { class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day }, time: { datetime: date }, i: { lang: /^en$/ },
-  p: { class: any, id: /^(said|found|saved-none|out|on|none|more)$/, role: /^status$/, hidden: empty, 'data-end': date }, h1: heading, h2: heading, h4: {},
+  p: { class: any, lang: /^en$/, id: /^(said|found|saved-none|out|on|none|more)$/, role: /^status$/, hidden: empty, 'data-end': date }, h1: heading, h2: heading, h4: {},
   table: { class: any }, tr: { class: any, 'data-to': date }, td: { class: any, 'data-l': any }, th: { scope: /^(col|row)$/ },
 };
 const ROBOTS = ['noindex, follow', 'index, follow, max-image-preview:large'];

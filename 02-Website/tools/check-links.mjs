@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { loadPosts } from '../src/lib/content.mjs';
 import { loadVacancies, checkVacancy } from '../src/lib/vacancies.mjs';
 import { LINK_KINDS, officialKind, movedTo } from '../src/lib/taxonomy.mjs';
-import { hostOf, safeUrl, bodyLinks, plain } from '../src/lib/util.mjs';
+import { hostOf, safeUrl, publicUrl, bodyLinks, plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36';
@@ -50,7 +50,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
   const where = new Map(); // address -> the places it is used
   for (const p of loadPosts(join(root, 'content', 'posts'))) {
     if (p.status !== 'published' || p.sample) continue;
-    const add = (url, name) => { const u = safeUrl(url); if (u) where.set(u, [...(where.get(u) ?? []), `${p.shortTitle || p.title} › ${name}`]); };
+    const add = (url, name) => { const u = publicUrl(url); if (u) where.set(u, [...(where.get(u) ?? []), `${p.shortTitle || p.title} › ${name}`]); };
     p.links.forEach((l) => add(l.url, l.label || LINK_KINDS[l.kind])); p.sources.forEach((s) => add(s.url, `स्रोत: ${s.name || hostOf(s.url)}`)); for (const u of bodyLinks(p.body)) add(u, 'पोस्ट के अंदर');
   }
   for (const v of loadVacancies(join(root, 'content', 'vacancies.json'))) { // the open rows of the vacancy list; those that are over are not shown any more
