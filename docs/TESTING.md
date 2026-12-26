@@ -37,6 +37,19 @@ Do not run two full test runs at once: they compete for ports and time.
 | 2026-12-27 | f73bb57 | `check-access`, 10 pages in 7 views | no problem |
 | 2026-12-27 | f73bb57 | `check-screen`, 123 pages in 3 sizes, run by a second session | no problem |
 
+## Measured speed
+
+Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four times, 1.6 Mbit/s, 150 ms delay, local server. A hint, not what readers will see.
+
+| What | Before | Now | Target |
+|---|---|---|---|
+| Largest picture or text shown (LCP), home, list, post, tools | - | mostly 0.7 to 1.6 s; two of ten loads 3.0 and 3.6 s while the computer was busy | 2.5 s |
+| Page shift (CLS), home, list, state, post, tools | - | 0 | 0.1 |
+| Page shift, search with results | 0.57 | 0 | 0.1 |
+| Page shift, list with a filter in the address | 0.05 to 0.12 | 0.07 | 0.1 |
+| Page of Maharashtra, compressed | 38.8 KB | 17.3 KB | 40 KB, a test |
+| Data file for search and filters, compressed | - | about 330 KB | warning at 450 KB |
+
 ## Not verified
 
 | What | Why | Who |
