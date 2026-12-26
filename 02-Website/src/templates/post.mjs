@@ -59,7 +59,10 @@ export function postPage(ctx, p) {
   const buttons = [...new Set([first, ...BUTTON_ORDER])].flatMap((k) => live.filter((l) => l.kind === k)).slice(0, 2);
   const dates = Object.entries(DATE_FIELDS).filter(([k]) => isDate(p.dates[k])).sort((a, b) => p.dates[a[0]].localeCompare(p.dates[b[0]]));
   const { age } = p, years = age.min !== null && age.max !== null ? html`${age.min} से ${age.max} <i>साल</i>` : age.max !== null ? html`${age.max} <i>साल तक</i>` : html`${age.min} <i>साल से</i>`;
+  // For a result or an admit card the first question is whether it is out, and since when.
+  const day = (k) => (isDate(p.dates[k]) ? html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>` : html`<i>आना बाकी</i>`), out = { result: [['रिजल्ट', 'resultDate'], ['परीक्षा', 'examDate']], 'answer-key': [['आंसर की', 'resultDate'], ['परीक्षा', 'examDate']], 'admit-card': [['एडमिट कार्ड', 'admitDate'], ['परीक्षा', 'examDate']] }[p.type] ?? [];
   const facts = [
+    ...out.filter(([, k], i) => !i || isDate(p.dates[k])).map(([n, k]) => [n, day(k)]),
     p.totalPosts !== null && ['कुल पद', inr(p.totalPosts)],
     p.quals.length && ['पढ़ाई', p.quals.map((q) => QUAL_SHORT[q]).join(', ')],
     (age.min !== null || age.max !== null) && ['उम्र (बिना छूट)', years],

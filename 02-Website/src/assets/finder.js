@@ -6,7 +6,9 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = [...form.querySelectorAll('input[name=qual]:checked')].map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
-    if (!quals.length) { found.textContent = 'पहले अपनी पढ़ाई चुनें।'; hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
+    const set = form.querySelector('fieldset'), first = form.querySelector('input[name=qual]'); found.className = 'lead';
+    if (!quals.length) { found.classList.add('bad'); found.textContent = 'पहले अपनी पढ़ाई चुनें।'; first.setAttribute('aria-invalid', 'true'); set.scrollIntoView({ block: 'center' }); first.focus({ preventScroll: true }); hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
+    first.removeAttribute('aria-invalid');
     found.textContent = 'देख रहे हैं…';
     try {
       const [posts, vac] = await Promise.all([Lookup.load(), Lookup.vacancies(rows.dataset.src)]);

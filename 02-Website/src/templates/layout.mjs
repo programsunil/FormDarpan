@@ -7,7 +7,10 @@ export const mark = raw('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true
 
 /** The five places people go to most; on a phone they sit at the thumb. Everything else is one tap away at the foot of every page. */
 const TABS = [['/', 'home', 'होम'], ['/sabhi-bharti/', 'list', 'भर्तियाँ'], ['/admit-card/', 'card', 'एडमिट कार्ड'], ['/result/', 'done', 'रिजल्ट'], ['/tools/', 'save', 'मेरी सूची']];
-const MORE = [...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].hi]), ['/last-date/', 'आखिरी तारीख'], ['/mere-liye/', 'मेरे लिए भर्ती'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर'], ['/tools/photo-resize/', 'फोटो छोटा करें']];
+const MORE = [['/sabhi-bharti/', 'सभी भर्तियाँ'], ['/admit-card/', 'एडमिट कार्ड'], ['/result/', 'रिजल्ट'], ['/search/', 'खोजें'], ['/tools/', 'मेरी सूची और टूल'], ...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].hi]), ['/last-date/', 'आखिरी तारीख'], ['/mere-liye/', 'मेरे लिए भर्ती'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर'], ['/tools/photo-resize/', 'फोटो छोटा करें']];
+
+/** The way back: shown on every inner page. */
+export const trail = (crumbs) => html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">होम</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>`;
 
 /** Only places where there is something to read: a kind without a single post is not offered. */
 export const moreLinks = (ctx) => MORE.filter(([h]) => { const t = Object.keys(TYPES).find((k) => `/${TYPES[k].path}/` === h); return !t || ctx.posts.some((p) => p.type === t); });
@@ -25,7 +28,7 @@ export function adSlot(ctx, id) {
 }
 
 /** The dark band on top of an inner page: the way back, the name of the page, one line about it. */
-export const band = (h1, sub = '', crumbs = []) => html`<div class="ph"><div class="w">${crumbs.length ? html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">होम</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>` : ''}<h1>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
+export const band = (h1, sub = '', crumbs = []) => html`<div class="ph"><div class="w">${crumbs.length ? trail(crumbs) : ''}<h1>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
 
 export function layout(ctx, { title, desc, path, body, ld = [], crumbs = [], noindex = false, scripts = [], ogType = 'website', ads = true, modified = '', cls = 'plain' }) {
   const { site, asset } = ctx;
@@ -85,7 +88,7 @@ ${body}
 ${Object.entries(site.social).some(([, u]) => u) ? html`<p>${Object.entries(site.social).filter(([, u]) => u).map(([k, u]) => html`<a href="${u}" rel="noopener me" target="_blank">${SOCIAL[k]}</a> `)}</p>` : ''}</div>
 <nav aria-label="और सूचनाएँ"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
 <nav aria-label="हमारे बारे में और नियम"><ul>
-<li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/">संपर्क और शिकायत</a></li><li><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a></li><li><a href="/cookies-and-ads/">कुकी और विज्ञापन नीति</a></li><li><a href="/disclaimer/">डिस्क्लेमर</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">कॉपीराइट और हटाने का अनुरोध</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS फ़ीड</a></li></ul></nav>
+<li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>संपर्क और शिकायत</a></li><li><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a></li><li><a href="/cookies-and-ads/">कुकी और विज्ञापन नीति</a></li><li><a href="/disclaimer/">डिस्क्लेमर</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">कॉपीराइट और हटाने का अनुरोध</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS फ़ीड</a></li></ul></nav>
 <p class="end">© ${ctx.year} ${site.name}</p>
 </div></footer>
 </body>

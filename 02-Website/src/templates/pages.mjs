@@ -17,7 +17,7 @@ const noscript = html`<noscript><p class="warn">यह हिस्सा JavaSc
 export function searchPage(ctx) {
   return layout(ctx, { cls: 'find', title: 'खोजें', desc: 'भर्ती, एडमिट कार्ड या रिजल्ट खोजें।', path: '/search/', noindex: true, scripts: ['lookup.js', 'search.js'], ads: false, crumbs: [['/search/', 'खोज']],
     body: inner('खोजें', '', [['/search/', 'खोज']], html`<form class="ask big-ask" action="/search/" method="get" role="search"><label class="vh" for="q">क्या खोजना है</label>${icon('find')}<input id="q" name="q" type="search" placeholder="पद, जिला, विभाग या परीक्षा" autocomplete="off" enterkeyhint="search" maxlength="60"><button>ढूँढें</button></form>
-${noscript}<p id="found" class="lead" role="status">भर्ती, जिला, विभाग या परीक्षा का नाम लिखें।</p><section class="news"><ul id="hits"></ul></section><h2 class="vh">भर्तियाँ</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी नतीजे देखें</a></p>`) });
+${noscript}<p class="note">यहाँ अपना नाम या रोल नंबर न लिखें।</p><p id="found" class="lead" role="status">भर्ती, जिला, विभाग या परीक्षा का नाम लिखें।</p><section class="news"><ul id="hits"></ul></section><h2 class="vh">भर्तियाँ</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी नतीजे देखें</a></p>`) });
 }
 
 export function finderPage(ctx) {
@@ -37,18 +37,19 @@ export function finderPage(ctx) {
 export function toolsPage(ctx) {
   return layout(ctx, { title: 'मेरी सूची और फॉर्म भरने के मुफ्त टूल्स', desc: 'रखी हुई भर्तियाँ, उम्र कैलकुलेटर और फोटो-हस्ताक्षर का साइज़ छोटा करने का टूल। फाइल आपके फोन से बाहर नहीं जाती।', path: '/tools/', ads: false, crumbs: [['/tools/', 'मेरी सूची']], scripts: ['lookup.js', 'saved.js'],
     body: inner('मेरी सूची', 'यह सूची सिर्फ इसी फोन या कंप्यूटर में रहती है।', [['/tools/', 'मेरी सूची']], html`<ol class="rows" id="rows" data-src="${ctx.data}"></ol><section class="news"><ul id="saved"></ul></section><p id="saved-none" class="empty">अभी कुछ सेव नहीं है। किसी भी भर्ती को खोलकर "मेरी सूची में रखें" दबाएँ।</p>
-<section class="links2"><h2>फॉर्म भरने के टूल</h2><ul><li><a href="/mere-liye/">मेरे लिए कौन-सी भर्ती है</a></li><li><a href="/tools/umar-calculator/">उम्र कैलकुलेटर</a></li><li><a href="/tools/photo-resize/">फोटो और हस्ताक्षर छोटे करें</a></li><li><a href="/last-date/">आखिरी तारीख की सूची</a></li></ul></section>`) });
+<section class="links2"><h2>फॉर्म भरने के टूल</h2><ul><li><a href="/mere-liye/">मेरे लिए कौन-सी भर्ती है</a></li><li><a href="/tools/umar-calculator/">उम्र कैलकुलेटर</a></li><li><a href="/tools/photo-resize/">फोटो और हस्ताक्षर छोटे करें</a></li><li><a href="/last-date/">आखिरी तारीख की सूची</a></li></ul></section>
+<p class="note">फोन किसी और का है या साइबर कैफे में हैं? <button type="button" class="mini" id="wipe">इस फोन से मेरी सूची और देखे हुए पेज मिटाएँ</button></p>`) });
 }
 
 export function agePage(ctx) {
-  return layout(ctx, { title: 'उम्र कैलकुलेटर: सरकारी फॉर्म की तारीख पर अपनी उम्र निकालें', desc: 'जन्मतिथि और फॉर्म की कट-ऑफ तारीख डालें, उम्र साल, महीने और दिन में देखें।', path: '/tools/umar-calculator/', ads: false, scripts: ['age.js'], crumbs: [['/tools/', 'टूल्स'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर']],
-    body: inner('उम्र कैलकुलेटर', 'नोटिस में लिखा होता है कि उम्र किस तारीख को गिनी जाएगी। वही तारीख दूसरे खाने में डालें।', [['/tools/', 'टूल्स'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर']], html`${noscript}
+  return layout(ctx, { title: 'उम्र कैलकुलेटर: सरकारी फॉर्म की तारीख पर अपनी उम्र निकालें', desc: 'जन्मतिथि और फॉर्म की कट-ऑफ तारीख डालें, उम्र साल, महीने और दिन में देखें।', path: '/tools/umar-calculator/', ads: false, scripts: ['age.js'], crumbs: [['/tools/', 'मेरी सूची और टूल'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर']],
+    body: inner('उम्र कैलकुलेटर', 'नोटिस में लिखा होता है कि उम्र किस तारीख को गिनी जाएगी। वही तारीख दूसरे खाने में डालें। यह हिसाब आपके फोन में ही होता है; जन्मतिथि हमारे पास नहीं आती।', [['/tools/', 'मेरी सूची और टूल'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर']], html`${noscript}
 <form id="age" class="panel" autocomplete="off"><p><label for="dob">जन्मतिथि (10वीं के प्रमाणपत्र वाली)</label><input id="dob" type="date" required></p><p><label for="on">किस तारीख को उम्र चाहिए</label><input id="on" type="date" value="${ctx.today}" required></p><p><button class="btn">उम्र निकालें</button></p></form><p id="out" class="answer" role="status"></p>`) });
 }
 
 export function photoPage(ctx) {
-  return layout(ctx, { title: 'फोटो और हस्ताक्षर का साइज़ छोटा करें (KB में)', desc: 'सरकारी फॉर्म के लिए फोटो और हस्ताक्षर को माँगे गए KB और पिक्सेल में बदलें। फोटो आपके फोन में ही रहती है।', path: '/tools/photo-resize/', ads: false, scripts: ['photo.js'], crumbs: [['/tools/', 'टूल्स'], ['/tools/photo-resize/', 'फोटो छोटा करें']],
-    body: inner('फोटो और हस्ताक्षर छोटे करें', 'फोटो आपके फोन या कंप्यूटर में ही बदलती है। वह इंटरनेट पर नहीं भेजी जाती।', [['/tools/', 'टूल्स'], ['/tools/photo-resize/', 'फोटो छोटा करें']], html`${noscript}
+  return layout(ctx, { title: 'फोटो और हस्ताक्षर का साइज़ छोटा करें (KB में)', desc: 'सरकारी फॉर्म के लिए फोटो और हस्ताक्षर को माँगे गए KB और पिक्सेल में बदलें। फोटो आपके फोन में ही रहती है।', path: '/tools/photo-resize/', ads: false, scripts: ['photo.js'], crumbs: [['/tools/', 'मेरी सूची और टूल'], ['/tools/photo-resize/', 'फोटो छोटा करें']],
+    body: inner('फोटो और हस्ताक्षर छोटे करें', 'फोटो आपके फोन या कंप्यूटर में ही बदलती है। वह इंटरनेट पर नहीं भेजी जाती।', [['/tools/', 'मेरी सूची और टूल'], ['/tools/photo-resize/', 'फोटो छोटा करें']], html`${noscript}
 <form id="photo" class="panel" autocomplete="off"><p><label for="file">फोटो चुनें (JPG, PNG या WebP)</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" required></p>
 <p class="row"><span><label for="w">चौड़ाई (पिक्सेल)</label><input id="w" type="number" min="20" max="4000" value="200"></span><span><label for="h">ऊँचाई (पिक्सेल)</label><input id="h" type="number" min="20" max="4000" value="230"></span><span><label for="kb">ज़्यादा से ज़्यादा KB</label><input id="kb" type="number" min="3" max="5000" value="50"></span></p>
 <p class="note">ऊपर के नंबर सिर्फ शुरुआत के लिए हैं। अपने फॉर्म के नोटिस में लिखा साइज़ डालें।</p><p><button class="btn">छोटा करें</button></p></form>

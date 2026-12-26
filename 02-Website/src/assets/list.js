@@ -1,7 +1,7 @@
 // The page with all vacancies: search, filters, order. Works on the whole list, not only on the 100 rows that came with the page.
 (() => {
   'use strict';
-  const $ = (s) => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], { num, left, canApply, words, hits, row } = Lookup;
+  const $ = (s) => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], { num, left, canApply, words, loose, hits, row } = Lookup;
   const list = $('#rows'); if (!list) return;
   const f = $('#f'), sift = $('#sift'), q = $('#q'), opener = $('#open'), show = $('#show'), on = $('#on'), strip = $('.strip ol'), tabs = $$('#lv button'), pages = $('#pages');
   const STEP = 60; let shown = [], drawn = 0, day = '', one = '', vague = false, mine = false, wide = false, turn = 0;
@@ -15,7 +15,7 @@
   const from = url.get('state'); if (Object.hasOwn(Lookup.STATE, from ?? '')) { if (![...f.state.options].some((o) => o.value === from)) f.state.add(new Option(Lookup.STATE[from], from)); f.state.value = from; }
   if (url.get('all') === '0') f.all.checked = false;
   if (/^[a-z0-9-]{1,90}$/.test(url.get('id') || '')) one = url.get('id');
-  for (const k of ['edu', 'within', 'sort', 'kind', 'level']) for (const v of url.getAll(k)) { const box = $$(`[name=${k}]`, f).find((x) => x.value === v); if (box) box.checked = true; }
+  for (const k of ['edu', 'work', 'within', 'sort', 'kind', 'level']) for (const v of url.getAll(k)) { const box = $$(`[name=${k}]`, f).find((x) => x.value === v); if (box) box.checked = true; }
   if (/^\d{4}-\d\d-\d\d$/.test(url.get('on') || '')) day = url.get('on');
   mine = url.has('saved');
 
@@ -28,8 +28,9 @@
     const me = ++turn, found = $('#found'), slow = setTimeout(() => { found.className = 'note'; found.textContent = 'सूची आ रही है…'; }, 350);
     let all; try { all = await Lookup.vacancies(list.dataset.src); } finally { clearTimeout(slow); } if (me !== turn) return; // a newer key press is on its way
     found.className = 'vh';
-    const want = words(q.value), state = f.state.value, edu = picked('edu')[0] || '', kind = picked('kind'), level = picked('level'), within = picked('within')[0] || '', sort = picked('sort')[0] || '', keep = mine && saved();
-    const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q)) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!want.length || hits(v.text, want));
+    let want = words(q.value); let where = 'text'; if (want.length && !all.some((v) => hits(v.text, want))) { want = loose(q.value); where = 'names'; } // a loose match looks at names only, not at the remarks
+    const job = picked('work')[0] || '', field = job && words(job), state = f.state.value, edu = picked('edu')[0] || '', kind = picked('kind'), level = picked('level'), within = picked('within')[0] || '', sort = picked('sort')[0] || '', keep = mine && saved();
+    const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q)) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!want.length || hits(v[where], want)) && (!job || hits(v.head, field));
     shown = all.filter((v) => but(v));
     if (sort === 'posts') shown.sort((a, b) => b.n - a.n); else if (sort === 'new') { const t = Lookup.today, begun = (v) => (v.b && v.b <= t ? v.b : ''); shown.sort((a, b) => begun(b).localeCompare(begun(a))); }
     draw(); if (pages) pages.hidden = true;
@@ -41,24 +42,25 @@
     $('#total').textContent = num(n); $('#posts').textContent = num(posts); $('#none').hidden = n > 0;
     $('#found').textContent = n ? num(n) + (n === 1 ? ' भर्ती मिली' : ' भर्तियाँ मिलीं') : 'कोई भर्ती नहीं मिली'; show.textContent = n ? num(n) + (n === 1 ? ' भर्ती देखें' : ' भर्तियाँ देखें') : 'कोई भर्ती नहीं मिली';
     const open = edu && !vague ? all.filter((v) => { const was = v.q; return was.join() === 'any' && but({ ...v, q: ['none'] }); }).length : 0, more = $('#more'); more.hidden = !open; more.querySelector('span').textContent = open === 1 ? '1 और भर्ती की योग्यता सिर्फ नोटिस में लिखी है।' : num(open) + ' और भर्तियों की योग्यता सिर्फ नोटिस में लिखी है।';
-    const said = [one && 'एक चुनी हुई भर्ती', mine && 'मेरी सूची', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और पूरा भारत' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'योग्यता नोटिस में', within && within + ' दिन के अंदर'].filter(Boolean);
+    const said = [one && 'एक चुनी हुई भर्ती', mine && 'मेरी सूची', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और पूरा भारत' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'योग्यता नोटिस में', job && label($('[name=work]:checked')), within && within + ' दिन के अंदर', q.value.trim() && `"${q.value.trim().slice(0, 30)}"`].filter(Boolean);
     on.hidden = !said.length; on.querySelector('span').textContent = said.join(', '); said.length ? opener.dataset.n = said.length : delete opener.dataset.n;
-    $$('[name=edu]', f).forEach((y) => { y.dataset.was = y.checked ? '1' : ''; });
+    $$('[name=edu],[name=work]', f).forEach((y) => { y.dataset.was = y.checked ? '1' : ''; });
     if (!write) return;
-    const u = new URLSearchParams(); for (const [k, v] of [['id', one], ['q', q.value.trim()], ['state', state], ['all', state && !f.all.checked ? '0' : ''], ['edu', edu], ['within', within], ['sort', sort], ['on', day], ['saved', mine ? '1' : '']]) if (v) u.set(k, v);
+    const u = new URLSearchParams(); for (const [k, v] of [['id', one], ['q', q.value.trim()], ['state', state], ['all', state && !f.all.checked ? '0' : ''], ['edu', edu], ['work', job], ['within', within], ['sort', sort], ['on', day], ['saved', mine ? '1' : '']]) if (v) u.set(k, v);
     kind.forEach((v) => u.append('kind', v)); level.forEach((v) => u.append('level', v));
     history.replaceState(null, '', '/sabhi-bharti/' + (String(u) ? '#' + u : '')); wide = true;
     if (list.getBoundingClientRect().top < 0) scrollTo({ top: $('.strip').offsetTop, behavior: 'instant' });
   }
-  const go = (write) => run(write).catch(() => { $('#found').className = 'note'; Lookup.failed($('#found'), () => go(write)); });
+  // Rows that do not fit what was chosen must not stand there as if they were the answer.
+  const go = (write) => run(write).catch(() => { $('#found').className = 'note'; Lookup.failed($('#found'), () => go(write)); if (wide || write) { list.replaceChildren(); show.textContent = 'सूची नहीं आई'; } });
   const clear = () => { f.reset(); f.state.value = ''; f.all.checked = true; $$('input', f).forEach((x) => { if (x.name !== 'all') x.checked = !x.value; }); mine = false; day = one = ''; vague = false; q.value = ''; go(true); };
 
   let wait; q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => go(true), 130); });
   q.form.addEventListener('submit', (e) => { e.preventDefault(); q.blur(); go(true); });
   f.addEventListener('change', () => { vague = false; go(true); }); $('#more button').addEventListener('click', () => { vague = true; go(true); scrollTo({ top: 0, behavior: 'instant' }); });
   // A filled circle can be emptied again by touching it once more.
-  f.addEventListener('click', (e) => { const x = e.target; if (x.name === 'edu' && x.dataset.was === '1') { x.checked = false; x.dataset.was = ''; go(true); } });
-  $('#clear').addEventListener('click', clear); on.querySelector('button').addEventListener('click', clear);
+  f.addEventListener('click', (e) => { const x = e.target; if (['edu', 'work'].includes(x.name) && x.dataset.was === '1') { x.checked = false; x.dataset.was = ''; go(true); } });
+  $('#clear').addEventListener('click', clear); $('#none button').addEventListener('click', clear); on.querySelector('button').addEventListener('click', clear);
   opener.addEventListener('click', () => sift.showModal()); sift.addEventListener('click', (e) => { if (e.target === sift) sift.close(); });
   strip.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); day = day === a.dataset.d ? '' : a.dataset.d; go(true); });
   $('.strip .all').addEventListener('click', (e) => { e.preventDefault(); day = ''; go(true); });
@@ -67,7 +69,7 @@
   // Near the end of what is drawn: add more. The first time this also fetches the whole list.
   const near = new IntersectionObserver(async (es) => {
     if (!es.some((e) => e.isIntersecting)) return;
-    if (!shown.length && !wide) { if (!pages) return; try { const all = await Lookup.vacancies(list.dataset.src); if (wide) return; wide = true; const have = [...list.children].map((li) => li.id), last = all.findIndex((v) => 'v-' + v.i === have.at(-1)); shown = [...all.filter((v) => have.includes('v-' + v.i)), ...all.slice(last + 1).filter((v) => !have.includes('v-' + v.i))]; drawn = shown.length - (all.length - last - 1); pages.querySelector('[rel=next]')?.remove(); } catch { return; } }
+    if (!shown.length && !wide) { if (!pages) return; try { const all = await Lookup.vacancies(list.dataset.src); if (wide) return; wide = true; const have = [...list.children].map((li) => li.id), last = all.findIndex((v) => 'v-' + v.i === have.at(-1)); shown = [...all.filter((v) => have.includes('v-' + v.i)), ...all.slice(last + 1).filter((v) => !have.includes('v-' + v.i))]; drawn = shown.length - (all.length - last - 1); pages.querySelector('[rel=next]')?.remove(); } catch { end.className = 'note'; Lookup.failed(end, () => { end.className = 'end-mark'; end.replaceChildren(); near.disconnect(); near.observe(end); }); return; } }
     if (drawn < shown.length) { draw(true); near.disconnect(); near.observe($('#none').nextElementSibling || $('#none')); }
   }, { rootMargin: '99999px 0px 900px 0px' });
   const end = document.createElement('p'); end.className = 'end-mark'; $('#none').after(end); near.observe(end);
