@@ -5,6 +5,8 @@
   const blobAt = (c, q) => new Promise((ok) => c.toBlob(ok, 'image/jpeg', q));
   let last = null; const say = (m, bad = true) => { out.className = 'lead ' + (bad ? 'bad' : 'good'); out.textContent = m; };
   f.file.addEventListener('invalid', () => f.file.setCustomValidity('पहले फोटो चुनें')); f.file.addEventListener('input', () => f.file.setCustomValidity(''));
+  // The browser's own bubble speaks the language of the phone, which may be English.
+  for (const [i, n] of [[f.w, 'चौड़ाई'], [f.h, 'ऊँचाई'], [f.kb, 'KB']]) { i.required = true; i.addEventListener('invalid', () => i.setCustomValidity(`${n}: ${i.min} से ${i.max} के बीच का पूरा नंबर लिखें`)); i.addEventListener('input', () => i.setCustomValidity('')); }
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const file = f.file.files[0]; const w = Number(f.w.value), h = Number(f.h.value), max = Number(f.kb.value) * 1024;

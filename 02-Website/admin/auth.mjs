@@ -13,16 +13,17 @@ export const ARGON = { alg: 'argon2id', m: 65536, t: 3, p: 1 };
 const IDLE = 15 * 60e3, HARD = 8 * 3600e3, FREE_TRIES = 5;
 const sha = (x) => createHash('sha256').update(x).digest();
 const same = (a, b) => a.length === b.length && timingSafeEqual(a, b);
-const COMMON = ['password', 'qwerty', '123456', 'admin', 'iloveyou', 'india', 'sarkari', 'bharti', 'darpan', 'welcome', 'abcdef'];
+/** Words and rows of keys that stand in every list of stolen passwords, and the ones people here would try first. */
+const COMMON = ['password', 'passw', 'qwerty', 'qwertyuiop', 'asdfghjkl', 'asdf', 'zxcvbnm', 'zxcv', 'qazwsx', '1q2w3e4r', '1qaz2wsx', '123456', '654321', 'abc123', 'abcdef', 'admin', 'administrator', 'login', 'letmein', 'secret', 'master', 'iloveyou', 'welcome', 'monkey', 'dragon', 'football', 'cricket', 'baseball', 'sunshine', 'princess', 'superman', 'batman', 'pokemon', 'computer', 'internet', 'google', 'facebook', 'whatsapp', 'samsung', 'windows', 'changeme', 'default', 'india', 'bharat', 'hindustan', 'bihar', 'patna', 'krishna', 'ganesh', 'hanuman', 'jaishreeram', 'jaimatadi', 'sairam', 'radhe', 'sarkari', 'naukri', 'bharti', 'result', 'darpan', 'formdarpan', 'portal'].sort((a, b) => b.length - a.length);
+const PLAIN = { '@': 'a', 4: 'a', 3: 'e', 1: 'i', '!': 'i', 0: 'o', $: 's', 5: 's', 7: 't' }; // P@ssw0rd is still "password"
 
 export function passwordProblem(p) {
   if (typeof p !== 'string' || p.length < 12) return 'पासवर्ड कम से कम 12 अक्षर का रखें। चार अलग-अलग शब्द जोड़ना सबसे आसान है।';
   if (p.length > 200) return 'पासवर्ड 200 अक्षर से छोटा रखें';
   if (new Set(p.toLowerCase()).size < 6) return 'पासवर्ड में एक ही अक्षर बार-बार है';
-  let rest = p.toLowerCase(); for (const c of COMMON) rest = rest.replaceAll(c, '');
   // Years, phone numbers and counting add length but no strength. What is left must be ten letters, or 14 mixed signs as a password manager makes them.
-  rest = rest.replace(/\d{5,}|(?:19|20)\d\d/g, '');
-  if (rest.replace(/[^\p{L}]/gu, '').length < 10 && rest.length < 14) return 'यह पासवर्ड आसानी से बूझा जा सकता है। चार-पाँच बेमेल शब्द जोड़ें';
+  const weak = (s) => { let rest = s; for (const c of COMMON) rest = rest.replaceAll(c, ''); rest = rest.replace(/\d{5,}|(?:19|20)\d\d/g, ''); return rest.replace(/[^\p{L}]/gu, '').length < 10 && rest.length < 14; };
+  const low = p.toLowerCase(); if (weak(low) || (low.length < 20 && COMMON.some((c) => c.length > 5 && !low.includes(c) && low.replace(/[@4310!$57]/g, (x) => PLAIN[x]).includes(c)) && weak(low.replace(/[@4310!$57]/g, (x) => PLAIN[x])))) return 'यह पासवर्ड आसानी से बूझा जा सकता है। चार-पाँच बेमेल शब्द जोड़ें';
   return '';
 }
 
@@ -75,7 +76,7 @@ export function createAuth(file, { now = Date.now, cost = argon ? ARGON : SCRYPT
         }
       }
       if (!good) throw new Error('पासवर्ड या कोड गलत है');
-      rec.fails = 0; rec.lockedUntil = 0; save();
+      rec.fails = 0; rec.lockedUntil = 0; save(); sessions.clear(); // one owner, one open login: an older one ends at this moment
       return { ...start(key), used, recoveryLeft: rec.recovery.length };
     }),
     session(id) {

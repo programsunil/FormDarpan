@@ -30,7 +30,7 @@ const look = async () => {
 };
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name === 'index.html' ? [join(d, e.name)] : []));
 
-export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port = 4711, sizes = [[375, 812], [1280, 900]], browser = EDGE } = {}) {
+export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port = 4711, sizes = [[360, 740], [768, 1024], [1280, 900]], browser = EDGE } = {}) {
   if (!browser) throw new Error('Edge या Chrome नहीं मिला');
   const all = pages ?? walk(resolve(dir)).map((f) => '/' + relative(resolve(dir), dirname(f)).replaceAll('\\', '/')).map((p) => (p === '/' ? p : p + '/')).sort(), site = previewServer({ dir, port }), prof = mkdtempSync(join(tmpdir(), 'screen-'));
   const edge = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--remote-debugging-port=0', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', `--user-data-dir=${prof}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -51,6 +51,6 @@ export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [dir, ...pages] = process.argv.slice(2), r = await checkScreen({ ...(dir ? { dir } : {}), pages: pages.length ? pages.map((p) => '/' + p.replace(/^\/+/, '')) : null });
-  console.log(`${r.pages} पेज, ${r.touched} लिंक और बटन देखे (मोबाइल और कंप्यूटर)।`); for (const x of r.out) console.log(`\n${x.page} (${x.width}):\n${[...new Set(x.bad)].slice(0, 8).map((b) => '  - ' + b).join('\n')}`);
+  console.log(`${r.pages} पेज, ${r.touched} लिंक और बटन देखे (मोबाइल, टैबलेट और कंप्यूटर)।`); for (const x of r.out) console.log(`\n${x.page} (${x.width}):\n${[...new Set(x.bad)].slice(0, 8).map((b) => '  - ' + b).join('\n')}`);
   if (!r.out.length) console.log('सब ठीक है।'); setTimeout(() => process.exit(r.out.length ? 1 : 0), 1700);
 }
