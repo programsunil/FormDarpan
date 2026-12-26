@@ -1,4 +1,5 @@
 // Turns content/ into a finished website in dist/.   node build.mjs [--production] [--ads-preview] [--out folder]
+import { askFirst } from './src/lib/ask.mjs';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,7 +59,10 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   posts.sort(byNewest);
   // The list of all open vacancies: the short rows and our own full posts together.
   const open = openVacancies(vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json')), { today, listed, warn: (m) => warnings.push(m) });
-  const rows = withPosts(open, posts.filter((p) => !p.sample || !production), today, (m) => warnings.push(m));
+  const ask = askFirst(root), waiting = open.filter((r) => ask(r.notice, r.apply)), strict = site.askFirst !== 'show';
+  if (waiting.length) warnings.push(`${waiting.length} भर्तियाँ ऐसी सरकारी साइटों की हैं जो लिंक लगाने से पहले पूछने को कहती हैं। ${strict ? 'इजाज़त आने तक वे लाइव साइट पर नहीं जातीं' : 'सेटिंग के हिसाब से वे लाइव साइट पर भी दिखेंगी'} (05-Legal/05-link-ki-anumati.md)`);
+  for (const p of posts) { const h = ask(...[...p.links, ...p.sources].map((l) => l.url)); if (h) warnings.push(`${p.slug}: ${h} लिंक लगाने से पहले पूछने को कहती है`); }
+  const rows = withPosts(production && strict ? open.filter((r) => !waiting.includes(r)) : open, posts.filter((p) => !p.sample || !production), today, (m) => warnings.push(m));
 
   // Everything is prepared in memory first. If any page fails, the finished site on disk stays untouched.
   const files = new Map(); const urls = []; let count = 0;
