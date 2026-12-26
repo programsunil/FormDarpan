@@ -55,6 +55,8 @@ const Lookup = (() => {
     const later = (k, f) => Object.defineProperty(v, k, { configurable: true, get() { const x = plain(f()); Object.defineProperty(v, k, { value: x }); return x; } });
     later('text', () => [v.t, v.o, STATE[v.s], v.s, ALSO[v.s], KIND[v.k], v.q.map((q) => QUAL[q]).join(' '), v.x, v.d, v.w, v.l === 'city' ? 'नगर निगम' : ''].join(' ')); later('head', () => v.t + ' ' + v.x); later('names', () => [v.t, v.o, v.x, STATE[v.s]].join(' ')); return v;
   };
+  /** Works the words out little by little, with a pause for the finger in between, before anybody has finished typing. */
+  const warm = async (l) => { for (let i = 0; i < l.length; i += 60) { for (const v of l.slice(i, i + 60)) void v.text; await new Promise((r) => { setTimeout(r); }); } };
   let all;
   /** Every open vacancy, without those whose last date is over by now. */
   const vacancies = (src) => (all ||= read(src).then((l) => l.map(ready)).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
@@ -79,5 +81,5 @@ const Lookup = (() => {
     const a = link('/' + encodeURIComponent(p.s) + '/', '', false), note = p.x ? 'भर्ती रद्द' : p.b && p.b > now() ? 'फॉर्म ' + day(p.b) + (p.bt ? ' (संभावित)' : '') + ' से' : p.e ? (p.e < now() ? 'आवेदन बंद' : 'आखिरी ' + day(p.e) + (p.l ? ' (संभावित)' : '')) : '';
     a.append(make('b', '', p.t), make('span', '', p.o2 || '')); if (!/[\u0900-\u097f]/.test(p.t)) a.firstChild.lang = 'en'; const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
   }
-  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, loose, hits, guess, vacancies, load, failed, row, item };
+  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, loose, hits, guess, warm, vacancies, load, failed, row, item };
 })();

@@ -28,9 +28,9 @@
     const me = ++turn, found = $('#found'), slow = setTimeout(() => { found.className = 'note'; found.textContent = 'सूची आ रही है…'; }, 350);
     let all; try { all = await Lookup.vacancies(list.dataset.src); } finally { clearTimeout(slow); } if (me !== turn) return; // a newer key press is on its way
     found.className = 'vh';
-    let want = words(q.value); let where = 'text'; if (want.length && !all.some((v) => hits(v.text, want))) { want = loose(q.value); where = 'names'; } // a loose match looks at names only, not at the remarks
+    const want = words(q.value); let fits = want.length ? new Set(all.filter((v) => hits(v.text, want))) : null; if (fits && !fits.size) { const near = loose(q.value); fits = new Set(all.filter((v) => hits(v.names, near))); } // every row is searched once; a loose match looks at names only, not at the remarks
     const job = picked('work')[0] || '', field = job && words(job), state = f.state.value, edu = picked('edu')[0] || '', kind = picked('kind'), level = picked('level'), within = picked('within')[0] || '', sort = picked('sort')[0] || '', keep = mine && saved();
-    const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (no === 'edu' || (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q))) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!want.length || hits(v[where], want)) && (!job || hits(v.head, field));
+    const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (no === 'edu' || (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q))) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!fits || fits.has(v)) && (!job || hits(v.head, field));
     shown = all.filter((v) => but(v));
     if (sort === 'posts') shown.sort((a, b) => b.n - a.n); else if (sort === 'new') { const t = Lookup.today, begun = (v) => (v.b && v.b <= t ? v.b : ''); shown.sort((a, b) => begun(b).localeCompare(begun(a))); }
     draw(); if (pages) pages.hidden = true;
@@ -57,7 +57,7 @@
 
   let wait; q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => go(true), 200); });
   // The whole list starts to come as soon as somebody turns to the search or the filters, not with the first letter.
-  const early = () => { Lookup.vacancies(list.dataset.src).catch(() => {}); }; q.addEventListener('focus', early, { once: true }); opener.addEventListener('pointerdown', early, { once: true });
+  const early = () => { Lookup.vacancies(list.dataset.src).then(Lookup.warm).catch(() => {}); }; q.addEventListener('focus', early, { once: true }); opener.addEventListener('pointerdown', early, { once: true });
   // "Straight to the information": the address behind # belongs to the filters here, so the jump is made by hand.
   $('.skip').addEventListener('click', (e) => { e.preventDefault(); const h = $('h2.vh'); h.tabIndex = -1; h.focus(); });
   q.form.addEventListener('submit', (e) => { e.preventDefault(); q.blur(); go(true); });
