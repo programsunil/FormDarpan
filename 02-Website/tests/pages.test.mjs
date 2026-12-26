@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { build } from '../build.mjs';
 import { sandbox, post, TODAY, ROOT } from './helpers.mjs';
 import { cleanPost, checkPost } from '../src/lib/content.mjs';
+import { scanFiles } from '../src/lib/scan.mjs';
 
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const read = (d, f) => readFileSync(join(d, 'dist', f), 'utf8');
@@ -36,6 +37,13 @@ test('hostile text in every field is shown as text only', (t) => {
   const dir = sandbox(t, { posts: [post({ titleHi: EVIL, org: EVIL, advtNo: EVIL, summary: EVIL.repeat(3), feeNote: EVIL, fees: [{ label: EVIL, amount: EVIL }], otherDates: [{ label: EVIL, text: EVIL }], tables: [{ title: EVIL, head: [EVIL], rows: [[EVIL]] }], selection: [EVIL], howTo: [EVIL], documents: [EVIL], body: `## ${EVIL}\n${EVIL}\n- ${EVIL}`, faq: [{ q: EVIL, a: EVIL }], links: [{ kind: 'apply', label: EVIL, url: 'https://bpsc.bihar.gov.in/' }], sources: [{ name: EVIL, url: 'https://bpsc.bihar.gov.in/' }], changes: [{ on: '2027-01-03', text: EVIL }], age: { note: EVIL } })] });
   build({ root: dir, out: join(dir, 'dist'), today: TODAY });
   for (const f of walk(join(dir, 'dist')).filter((x) => /\.(html|xml)$/.test(x))) { const s = readFileSync(f, 'utf8'); assert.ok(!s.includes('<script>alert') && !s.includes('<img src=x'), f); }
+});
+test('the day of the notice stands beside its source, in Hindi and through the scan; a source without it looks as before', (t) => {
+  const src = [{ name: 'पहला', url: 'https://bpsc.bihar.gov.in/a.pdf', date: '2026-12-30' }, { name: 'दूसरा', url: 'https://bpsc.bihar.gov.in/b.pdf' }], dir = sandbox(t, { posts: [post({ sources: src })] }), { files } = build({ root: dir, write: false, production: true, today: TODAY });
+  const li = [.../<h2 id="h-src">[\s\S]*?<\/ul>/.exec(files.get('test-board-clerk/index.html').toString())[0].matchAll(/<\/a> ([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  assert.deepEqual(li, ['<small>bpsc.bihar.gov.in, नोटिस की तारीख: <time datetime="2026-12-30">30 दिसंबर 2026</time></small>', '<small>bpsc.bihar.gov.in</small>']);
+  const site = JSON.parse(readFileSync(join(dir, 'site.config.json'), 'utf8')); assert.deepEqual(scanFiles(files, { site, base: new URL(site.url).origin }).problems, []);
+  const bad = sandbox(t, { posts: [post({ sources: [{ ...src[0], date: '2027-02-31' }] })] }); assert.throws(() => build({ root: bad, write: false, today: TODAY }), /नोटिस पर छपी तारीख/);
 });
 
 test('progress line: no "date still to come" for a stage that is already over', (t) => {

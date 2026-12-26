@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { esc, html, raw, safeUrl, isDate, dateHi, isSlug, slugify, todayIST, jsonForScript, examKey } from '../src/lib/util.mjs';
 import { md } from '../src/lib/markdown.mjs';
 import { officialKind } from '../src/lib/taxonomy.mjs';
-import { cleanPost, checkPost, stage } from '../src/lib/content.mjs';
+import { cleanPost, checkPost, stage, lost } from '../src/lib/content.mjs';
 import { csp, strictCsp, securityHeaders, cloudflareHeaders } from '../src/lib/headers.mjs';
 import { post, TODAY } from './helpers.mjs';
 
@@ -42,6 +42,15 @@ test('mistakes seen on real portals are caught', () => {
   assert.match(check({ links: [{ kind: 'notification', url: 'https://bit.ly/abc' }] }).errors.join(), /छोटा किया/);
   assert.match(check({ sources: [] }).errors.join(), /स्रोत/); assert.match(check({ checkedOn: '' }).errors.join(), /मिलान/); assert.match(check({ checkedOn: '2027-02-01' }).errors.join(), /आगे की/);
   assert.match(check({ age: { min: 40, max: 18 } }).errors.join(), /उम्र/); assert.match(check({ dates: { applyEnd: '2027-02-31' } }).errors.join(), /तारीख सही नहीं/);
+});
+test('the day printed on the notice: optional, a real day, not in the future; later than the comparison is only a warning', () => {
+  const src = { name: 'नोटिस', url: 'https://bpsc.bihar.gov.in/n.pdf' }, see = (date, o = {}) => check({ sources: [{ ...src, date }], ...o }), about = (l) => l.filter((x) => x.includes('नोटिस पर छपी तारीख'));
+  assert.deepEqual(cleanPost(post({ sources: [src] })).sources, [{ ...src, date: '' }]); assert.deepEqual(cleanPost(post({ sources: [{ ...src, date: '2026-12-30' }] })).sources, [{ ...src, date: '2026-12-30' }]);
+  assert.deepEqual(see(''), check({ sources: [src] })); assert.deepEqual(see('2026-12-30'), see('')); assert.deepEqual(see('2027-01-02'), see(''), 'the day of the comparison itself');
+  for (const bad of ['2027-02-31', '2026-13-01', '30-12-2026', 'कल']) assert.match(about(see(bad).errors).join(), /सही नहीं/, bad);
+  assert.match(about(see('2027-01-06').errors).join(), /6 जनवरी 2027.*आगे की/); assert.deepEqual(see(TODAY, { checkedOn: TODAY }).errors, []);
+  const late = see('2027-01-04'); assert.deepEqual(late.errors, []); assert.match(about(late.warnings).join(), /4 जनवरी 2027.*2 जनवरी 2027.*के बाद/);
+  assert.match(check({ sources: [src, { date: '2026-12-30' }] }).errors.join(), /सिर्फ तारीख/, 'a day alone is not dropped in silence'); assert.match(lost({ sources: [{ ...src, date: '2026-12-301' }] }).join(), /तारीख/);
 });
 test('signs of a hacked post and reserved addresses are refused', () => {
   for (const body of ['Best online CASINO bonus', 'satta matka result', 'ブランド激安', 'सट्टा मटका']) assert.match(check({ body }).errors.join(), /हैक/, body);

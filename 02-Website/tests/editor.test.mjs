@@ -31,6 +31,15 @@ test('opening and saving a post in the editor changes nothing, for every real po
   const all = [odd, ...loadPosts(join(ROOT, 'content/posts'))]; assert.ok(all.length > 10);
   for (const p of all) { const back = JSON.parse(JSON.stringify(open(p).T.now())); assert.deepEqual(same(back), same(p), p.slug); assert.deepEqual(lost(back), [], p.slug); }
 });
+test('the day of the notice stays with its own source: open, type, save, reload, preview, old version', async () => {
+  const a = { name: 'पहला', url: 'https://ssc.gov.in/a.pdf', date: '2026-12-30' }, b = { name: 'दूसरा', url: 'https://ssc.gov.in/b.pdf', date: '' }, c = { name: '', url: 'https://ssc.gov.in/c.pdf', date: '2026-11-05' }, plain = (x) => JSON.parse(JSON.stringify(x));
+  const p = cleanPost(post({ sources: [a, b, c] })), old = cleanPost(post({ sources: [c, a] })), server = (u, o) => { const post = o?.body && JSON.parse(o.body).post; return u.endsWith('/save') ? { post: cleanPost(post), versions: [], rev: 'r' } : u.endsWith('/version') ? { post: old } : u.endsWith('/state') ? { today: '2027-01-05', lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS }, site: {}, prefs: {}, domains: [], posts: [] } : null; };
+  const e = open(p, p.slug, () => true, server), days = () => [...e.main.all()].filter((x) => x.tagName === 'LABEL' && x.words.startsWith('नोटिस पर छपी तारीख')).map((l) => [...l.all()].find((x) => x.tagName === 'INPUT')), sent = (end) => e.calls.findLast(([u]) => u.endsWith(end))[1].post.sources;
+  assert.deepEqual(days().map((x) => [x.type, x.value, x.max]), [['date', '2026-12-30', '2027-01-05'], ['date', '', '2027-01-05'], ['date', '2026-11-05', '2027-01-05']]); assert.deepEqual(plain(e.T.now().sources), [a, b, c]);
+  days()[1].value = '2027-01-01'; const now = [a, { ...b, date: '2027-01-01' }, c]; await e.press('देखें, कैसी दिखेगी'); assert.deepEqual(sent('/preview'), now);
+  await e.press('बदलाव छापें'); for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r)); assert.deepEqual(sent('/save'), now); assert.deepEqual(plain(e.T.now().sources), now, 'opened again from what was saved'); assert.deepEqual(days().map((x) => x.value), now.map((x) => x.date));
+  const v = open(p, p.slug, () => true, server); await v.press('5:30'); assert.deepEqual(plain(v.T.now().sources), [c, a]);
+});
 test('tables pasted from Excel or typed with outer bars are read correctly', () => {
   assert.deepEqual([...open(cleanPost(post())).T.cells('पद | Post\tसंख्या')], ['पद / Post', 'संख्या']);
   const { T } = open(cleanPost(post())), c = (x) => [...T.cells(x)]; assert.deepEqual(c('\tOBC\t5'), ['', 'OBC', '5']); assert.deepEqual(c('| a | b |'), ['a', 'b']); assert.deepEqual(c(' | UR | EWS'), ['', 'UR', 'EWS']); assert.deepEqual(c('a | b | '), ['a', 'b', '']);

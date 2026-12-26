@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import vm from 'node:vm';
 import { createAdmin } from '../admin/server.mjs';
 import { restoreBackup, readBackup, createStore } from '../admin/store.mjs';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
@@ -10,7 +11,7 @@ import { cleanPost } from '../src/lib/content.mjs';
 import { codeAt } from '../admin/totp.mjs';
 import { build } from '../build.mjs';
 import { todayIST } from '../src/lib/util.mjs';
-import { sandbox, post } from './helpers.mjs';
+import { sandbox, post, ROOT } from './helpers.mjs';
 
 let port = 47100 + (process.pid % 700);
 const add = (n) => new Date(Date.parse(todayIST()) + n * 864e5).toISOString().slice(0, 10);
@@ -98,4 +99,44 @@ test('the whole way of a notice: draft unseen, looked at, published and seen, wi
   const look = await call('preview', { post: { ...d.post, title: 'Test Board Clerk Dekho Form' }, was: slug }); assert.equal(look.code, 200); const page = await fetch(look.json.url); assert.equal(page.status, 200); assert.match(await page.text(), /Dekho Form/); assert.deepEqual(files(), [], 'looking publishes nothing'); assert.equal(JSON.parse(readFileSync(join(root, `content/posts/${slug}.json`), 'utf8')).status, 'draft');
   const p = (await call('save', { post: { ...d.post, status: 'published' }, was: slug, rev: d.rev })).json, seen = files(); for (const f of [`${slug}/index.html`, 'index.html', 'sitemap.xml', 'search-index.json', 'latest-jobs/index.html']) assert.ok(seen.includes(f), f); assert.match(readFileSync(join(out, slug, 'index.html'), 'utf8'), /Test Board Clerk Online Form/);
   assert.equal((await call('save', { post: { ...p.post, status: 'draft' }, was: slug, rev: p.rev })).code, 200); assert.deepEqual(files(), [], 'gone from every page'); assert.match(readFileSync(join(root, 'data/audit.jsonl'), 'utf8'), /साइट से हटाकर ड्राफ्ट/);
+});
+
+test('password route: without the code nothing changes, and the log says how it was done', async (t) => {
+  const { call, root, send } = await panel(t), body = { old: 'neela-hathi-udta-patang', fresh: 'naya-lamba-shabd-patti' };
+  assert.equal((await send('POST', '/api/password', { body })).code, 401); const no = await call('password', body); assert.equal(no.code, 400); assert.match(no.json.error, /पासवर्ड या कोड गलत/); assert.equal((await call('password', { ...body, code: ['x'] })).json.error, no.json.error); assert.match(readFileSync(join(root, 'data/audit.jsonl'), 'utf8'), /पासवर्ड बदलना नाकाम/);
+});
+test('a backup that did not reach the second folder, or was not made, stands on the first page until one works', async (t) => {
+  const { a, call, send, auth, root } = await panel(t), usb = join(root, 'usb'), today = async () => (await send('GET', '/api/today', { headers: auth })).json.trouble, log = () => readFileSync(join(root, 'data/audit.jsonl'), 'utf8'), none = { own: '', second: '' }, clear = () => { for (const f of readdirSync(join(root, 'data/backups'))) rmSync(join(root, 'data/backups', f)); };
+  assert.deepEqual(await today(), none, 'before the first backup'); a.daily(); assert.equal(a.store.backups().length, 1); assert.deepEqual(await today(), none, 'no second folder set, no alarm'); assert.ok(!/गड़बड़ी/.test(log()));
+  await call('settings', { prefs: { backupDir: usb, telegramChat: '' } }); assert.deepEqual(await today(), none, 'nothing was tried there yet'); clear(); a.daily(); assert.match((await today()).second, /दूसरी जगह नहीं मिली/); assert.match(log(), /बैकअप में गड़बड़ी/); assert.match(createStore(root).backupTrouble(usb).second, /नहीं मिली/, 'also after a restart');
+  a.store.backup(); assert.match((await today()).second, /नहीं मिली/, 'a backup without the second folder does not settle it'); await call('settings', { prefs: { backupDir: '', telegramChat: '' } }); assert.deepEqual(await today(), none, 'second folder given up'); await call('settings', { prefs: { backupDir: usb, telegramChat: '' } });
+  mkdirSync(usb); assert.equal((await call('backup', {})).json.problem, ''); assert.deepEqual(await today(), none); rmSync(usb, { recursive: true }); writeFileSync(usb, 'a file, no folder'); const r = await call('backup', {}); assert.equal(r.code, 200, 'the copy here was made all the same'); assert.match(r.json.problem, /दूसरी जगह सेव नहीं हुआ/); assert.match((await today()).second, /सेव नहीं हुआ/); rmSync(usb); mkdirSync(usb);
+  clear(); renameSync(join(root, 'content'), join(root, 'gone')); a.daily(); renameSync(join(root, 'gone'), join(root, 'content')); assert.match((await today()).own, /बैकअप नहीं बना/); a.daily(); assert.deepEqual(await today(), none); writeFileSync(join(root, 'data/backup-last.json'), '{half'); assert.deepEqual(await today(), none);
+});
+test('the first page knows when the site was sent and what the last live check said', async (t) => {
+  const { send, auth, root } = await panel(t), f = join(root, 'data/releases.jsonl'), at = (n) => new Date(Date.UTC(2027, 0, n)).toISOString(), sent = (n) => JSON.stringify({ at: at(n), what: 'भेजा', url: 'https://test-portal.in', commit: 'c', pages: 90, posts: 7, open: 5, code: 'x' }), check = (n, ok, url = 'site') => JSON.stringify({ at: at(n), what: 'जाँचा', url, ok, looked: 40, bad: ok ? 0 : 3 });
+  const see = async (...l) => { writeFileSync(f, l.join('\n') + '\n'); const r = await send('GET', '/api/today', { headers: auth }); assert.equal(r.code, 200); return r.json.online; }, none = { sent: null, check: null, due: false };
+  assert.deepEqual((await send('GET', '/api/today', { headers: auth })).json.online, none, 'no file'); assert.deepEqual(await see('', 'null', '{"at":5}', '[]', '{half'), none);
+  let o = await see(sent(1)); assert.deepEqual(o, { sent: { at: at(1), pages: 90, posts: 7 }, check: null, due: true }); o = await see(sent(1), check(2, true)); assert.equal(o.due, false); assert.equal(o.check.before, false); o = await see(sent(1), check(2, true), sent(3)); assert.equal(o.due, true); assert.equal(o.sent.at, at(3)); assert.deepEqual([o.check.at, o.check.before], [at(2), true]);
+  o = await see(sent(1), check(2, true), check(3, false)); assert.deepEqual([o.due, o.check.ok, o.check.bad], [true, false, 3]); o = await see(sent(1), check(2, true, 'https://x.pages.dev')); assert.deepEqual([o.due, o.check.trial], [true, 'https://x.pages.dev']); o = await see(sent(1), check(2, true), '{"at":"2027-01-0'); assert.equal(o.due, false, 'a line cut in the middle');
+  o = await see(sent(1), ...Array.from({ length: 20000 }, () => check(2, true))); assert.equal(o.sent.at, at(1)); assert.equal(o.due, false);
+});
+
+/** The first page and the safety page as the owner reads them. */
+async function read(over, { prefs = { backupDir: '' }, page = 'today' } = {}) {
+  class El { constructor(tag) { Object.assign(this, { tagName: tag.toUpperCase(), kids: [], on: {}, dataset: {}, className: '', textContent: '', value: '', type: '', required: false, inputMode: '', maxLength: 0, minLength: 0, autocomplete: '' }); } append(...k) { this.kids.push(...k); } replaceChildren(...k) { this.kids = k; } addEventListener(n, f) { this.on[n] = f; } setAttribute() {} toggleAttribute() {} querySelectorAll() { return []; } *all() { yield this; for (const k of this.kids) if (k instanceof El) yield* k.all(); } get words() { return this.textContent + this.kids.map((k) => (k instanceof El ? k.words : k)).join(''); } }
+  const app = new El('div'), toast = new El('div'), calls = [], T = { today: '2027-01-05', open: 0, ends: [0, 0, 0], stale: 0, wrong: 0, hidden: 0, over: 0, added: { posts: 0, checked: 0, rows: 0 }, fresh: [], drafts: [], closing: [], recheck: [], links: null, backup: '2027-01-05', broken: [], trouble: { own: '', second: '' }, waiting: { never: true, n: 0, gone: 0 }, online: { sent: null, check: null, due: false }, ...over }, state = { today: '2027-01-05', lists: {}, site: { name: 'x', url: 'https://x.in' }, prefs, posts: [], broken: [], backups: [], recoveryLeft: 9 };
+  const ctx = vm.createContext({ document: { createElement: (x) => new El(x), getElementById: (i) => (i === 'app' ? app : toast) }, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, scrollTo() {}, navigator: {}, URL, Intl, console, confirm: () => true, fetch: async (u, o) => { calls.push([u.slice(5), o?.body && JSON.parse(o.body)]); return { ok: true, status: 200, json: async () => ({ '/api/today': T, '/api/state': state, '/api/audit': { ok: true, rows: [] }, '/api/backup': { files: 3, second: '', problem: '' }, '/api/password': { csrf: 'new' } })[u] ?? {} }; } }), idle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r)); };
+  vm.runInContext(readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8') + '\n;globalThis.X = { home, safety: () => go("safety", safety) };', ctx); await idle(); await ctx.X.home(); await idle(); if (page === 'safety') { ctx.X.safety(); await idle(); } return { app, calls, idle, words: app.words, find: (tag, w) => [...app.all()].find((e) => e.tagName === tag && e.words.startsWith(w)) };
+}
+test('screen: never sent is said calmly; sent, checked, failed and not yet checked each have their words', async () => {
+  const at = '2027-01-04T06:00:00.000Z', sent = { at, pages: 90, posts: 7 }, ok = { at, ok: true, bad: 0, looked: 40, before: false, trial: '' }, waiting = { never: false, n: 0, gone: 0 }, say = async (online, w = waiting) => (await read({ online, waiting: w })).words;
+  const never = await read({}); assert.match(never.words, /अभी इंटरनेट पर नहीं भेजी गई है/); for (const x of ['आखिरी लाइव जाँच', 'जाँच बाकी', 'गड़बड़ी', 'सब भेजा जा चुका', 'undefined', 'null', 'Invalid']) assert.ok(!never.words.includes(x), x); assert.ok(never.words.includes('भेजने वाला पन्ना'));
+  assert.match(await say({ sent, check: null, due: true }), /आखिरी बार भेजी: .*90 पेज.*असली साइट की जाँच बाकी/); const fine = await say({ sent, check: ok, due: false }); assert.match(fine, /सब ठीक \(40/); assert.ok(!/बाकी है|दोबारा जाँचें/.test(fine));
+  assert.match(await say({ sent, check: { ...ok, before: true }, due: true }), /भेजने से पहले की है.*जाँच बाकी/); assert.match(await say({ sent, check: { ...ok, ok: false, bad: 3 }, due: true }), /गड़बड़ी मिली \(3\).*दोबारा जाँचें/); assert.match(await say({ sent, check: { ...ok, trial: 'https://x.pages.dev' }, due: true }), /परीक्षण वाले पते.*असली साइट की जाँच बाकी/); assert.match(await say({ sent: null, check: null, due: false }), /रिकॉर्ड इस कंप्यूटर पर नहीं मिला/);
+});
+test('screen: backup trouble says what to do and has the button; the password form sends the code', async () => {
+  const quiet = await read({}); assert.ok(!quiet.words.includes('बैकअप में गड़बड़ी')); const bad = await read({ trouble: { own: '', second: 'दूसरी जगह नहीं मिली' } }, { prefs: { backupDir: 'E:\\backup' } }); assert.match(bad.words, /दूसरी जगह नहीं मिली.*पेन ड्राइव लगाएँ.*E:\\backup/); const b = bad.find('BUTTON', 'अभी बैकअप बनाएँ'); await b.on.click({ currentTarget: b, preventDefault() {} }); await bad.idle(); assert.ok(bad.calls.some(([u]) => u === 'backup'));
+  const own = await read({ trouble: { own: 'बैकअप नहीं बना: डिस्क में जगह नहीं बची', second: '' } }); assert.match(own.words, /बैकअप नहीं बना.*क्या करें/);
+  const s = await read({}, { page: 'safety' }), put = (w, v) => { s.find('LABEL', w).kids.at(-1).value = v; }; put('पुराना पासवर्ड', 'o'); put('नया पासवर्ड', 'n'); put('फोन वाला', '123456'); const f = [...s.app.all()].find((e) => e.tagName === 'FORM'); await f.on.submit({ currentTarget: f, preventDefault() {} }); await s.idle(); assert.deepEqual(s.calls.find(([u]) => u === 'password')[1], { old: 'o', fresh: 'n', code: '123456' });
 });

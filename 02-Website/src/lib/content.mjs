@@ -52,7 +52,8 @@ export function cleanPost(p) {
     faq: arr(p.faq, MAX.faq).map((f) => ({ q: str(f?.q, 240), a: str(f?.a, 900) })).filter((f) => f.q && f.a),
     // Questions we wrote ourselves; `answer` counts from 0.
     practice: arr(p.practice, MAX.practice).map((x) => ({ q: str(x?.q, 400), options: arr(x?.options, 5).map((o) => str(o, 200)).filter(Boolean), answer: intOrNull(x?.answer), why: str(x?.why, 600) })).filter((x) => x.q || x.options.length),
-    sources: arr(p.sources, MAX.sources).map((s) => ({ name: str(s?.name, 160), url: str(s?.url, 900) })).filter((s) => s.name || s.url),
+    // `date` is the day printed on the notice itself; empty when it is not known, never guessed.
+    sources: arr(p.sources, MAX.sources).map((s) => ({ name: str(s?.name, 160), url: str(s?.url, 900), date: str(s?.date, 10) })).filter((s) => s.name || s.url || s.date),
     checkedOn: str(p.checkedOn, 10), checkedBy: p.checkedBy === 'owner' ? 'owner' : '',
     createdOn: str(p.createdOn, 10), publishedOn: str(p.publishedOn, 10), updatedOn: str(p.updatedOn, 10),
     changes: (Array.isArray(p.changes) ? p.changes.slice(-40) : []).map((c) => ({ on: str(c?.on, 10), text: str(c?.text, 300) })).filter((c) => c.on && c.text),
@@ -68,7 +69,7 @@ export function lost(p) {
   for (const [k, max, what] of [['title', LIM.title, 'शीर्षक'], ['titleHi', LIM.titleHi, 'हिंदी शीर्षक'], ['shortTitle', 80, 'छोटा नाम'], ['org', LIM.org, 'विभाग'], ['advtNo', LIM.advtNo, 'विज्ञापन संख्या'], ['summary', LIM.summary, 'छोटी जानकारी'], ['feeNote', LIM.line, 'फीस की और बात'], ['body', LIM.body, 'और जानकारी']]) long(p?.[k], max, what);
   long(p?.age?.note, LIM.line, 'उम्र में छूट की बात');
   for (const [v, what] of [[p?.age?.min, 'न्यूनतम उम्र'], [p?.age?.max, 'अधिकतम उम्र'], [p?.totalPosts, 'कुल पद']]) if (t(v) && intOrNull(v) === null) out.push(`${what}: "${few(v)}" नहीं चलता, पूरा अंक लिखें${what === 'कुल पद' ? '' : ' (साढ़े सत्रह के लिए 17) और महीने "छूट की बात" में बताएँ'}`);
-  list(p?.links).forEach((l) => { long(l?.label, 140, 'लिंक का नाम'); long(l?.url, 900, 'लिंक का पता'); }); list(p?.sources).forEach((s) => { long(s?.name, 160, 'स्रोत का नाम'); long(s?.url, 900, 'स्रोत का पता'); });
+  list(p?.links).forEach((l) => { long(l?.label, 140, 'लिंक का नाम'); long(l?.url, 900, 'लिंक का पता'); }); list(p?.sources).forEach((s) => { long(s?.name, 160, 'स्रोत का नाम'); long(s?.url, 900, 'स्रोत का पता'); long(s?.date, 10, 'स्रोत के नोटिस की तारीख'); });
   for (const [k, what] of [['selection', 'चयन प्रक्रिया की लाइनें'], ['howTo', 'फॉर्म भरने के कदम'], ['documents', 'कागज़ों की लाइनें']]) { const l = list(p?.[k]).filter((x) => t(x)); many(l, MAX[k], what); l.forEach((x) => long(x, LIM.line, `${what} ("${few(x)}")`)); }
   many(p?.links, MAX.links, 'लिंक'); many(p?.sources, MAX.sources, 'स्रोत'); many(p?.fees, MAX.fees, 'फीस की लाइनें'); many(p?.otherDates, MAX.otherDates, 'दूसरी तारीखें'); many(p?.faq, MAX.faq, 'सवाल'); many(p?.tables, MAX.tables, 'टेबल');
   list(p?.fees).forEach((f) => { both(f?.label, f?.amount, 'फीस की इस लाइन में "नाम | रकम" पूरा नहीं है'); long(f?.label, 160, 'फीस का नाम'); long(f?.amount, 80, 'फीस की रकम'); });
@@ -146,10 +147,15 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (!p.sources.length) errors.push('कम से कम एक आधिकारिक स्रोत लिखें (जानकारी कहाँ से ली)');
   for (const s of p.sources) {
     const h = hostOf(publicUrl(s.url) ?? '');
-    if (!h) errors.push(`स्रोत "${s.name || s.url}" का पता सही नहीं है`);
+    if (!h) errors.push(s.name || s.url ? `स्रोत "${s.name || s.url}" का पता सही नहीं है` : 'एक स्रोत में सिर्फ तारीख है; नोटिस का नाम और पता भी लिखें');
     else if (h === 'wa.me' || SHORTENERS.has(h)) errors.push(`स्रोत "${s.name || h}": छोटा किया हुआ लिंक (${h}) मना है, असली पता डालें`);
     else if (!officialKind(h, listed)) warnings.push(`स्रोत "${s.name || h}": ${h} सरकारी पता या जाँची हुई सूची में नहीं है`);
     old(h, `स्रोत "${s.name || h}"`);
+    if (!s.date) continue;
+    const what = `स्रोत "${s.name || h}": नोटिस पर छपी तारीख`;
+    if (!isDate(s.date)) errors.push(`${what} सही नहीं है: ${s.date}`);
+    else if (today && s.date > today) errors.push(`${what} (${dateHi(s.date)}) आगे की नहीं हो सकती`);
+    else if (isDate(p.checkedOn) && s.date > p.checkedOn) warnings.push(`${what} (${dateHi(s.date)}) मिलान की तारीख (${dateHi(p.checkedOn)}) के बाद की है; नोटिस से दोबारा मिलाएँ`);
   }
   if (bodyLinks(p.body).some((u) => /^mailto:/i.test(u) || hostOf(u) === 'wa.me')) errors.push('पोस्ट के अंदर ईमेल या WhatsApp का लिंक नहीं चलता; पता सादे शब्दों में लिखें');
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) old(hostOf(u), 'पोस्ट के अंदर का लिंक');

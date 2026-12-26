@@ -13,12 +13,16 @@ const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/, TRASH_RE = /^[a-z0-9][a-
 export function writeSafe(file, text) { writeFileSync(file + '.tmp', text, { flush: true }); renameSync(file + '.tmp', file); }
 
 export function createStore(root) {
-  const posts = join(root, 'content', 'posts'), data = join(root, 'data'), hist = join(data, 'history'), marks = join(data, 'posts-seen.json'), trash = join(data, 'trash'), backups = join(data, 'backups'), auditFile = join(data, 'audit.jsonl'), vacFile = join(root, 'content', 'vacancies.json');
+  const posts = join(root, 'content', 'posts'), data = join(root, 'data'), hist = join(data, 'history'), marks = join(data, 'posts-seen.json'), trash = join(data, 'trash'), backups = join(data, 'backups'), auditFile = join(data, 'audit.jsonl'), vacFile = join(root, 'content', 'vacancies.json'), copyFile = join(data, 'backup-last.json');
   for (const d of [posts, hist, trash, backups]) mkdirSync(d, { recursive: true });
   const fileOf = (slug) => { if (!isSlug(slug)) throw new Error('गलत slug'); return join(posts, slug + '.json'); };
   const keep = (slug) => { const f = fileOf(slug); if (!existsSync(f)) return; const d = join(hist, slug); mkdirSync(d, { recursive: true }); writeFileSync(join(d, stamp() + '.json'), readFileSync(f)); };
   // publish.mjs names every post whose file is not what the panel wrote.
   const mark = (name, text) => { let seen = {}; try { seen = JSON.parse(readFileSync(marks, 'utf8')); } catch { /* first one */ } seen[name] = sha(text); writeSafe(marks, JSON.stringify(seen)); };
+  // What went wrong with the last backup: here (`own`) and in the second folder (`second`). A backup made without the second folder says nothing about it.
+  let copyKept = null; const copyRead = () => { if (copyKept) return copyKept; try { const c = JSON.parse(readFileSync(copyFile, 'utf8')); return c && typeof c === 'object' ? c : {}; } catch { return {}; } };
+  const copyNote = (part) => { const c = { ...copyRead(), ...part }; try { writeSafe(copyFile, JSON.stringify(c)); copyKept = null; } catch { copyKept = c; } };
+  const whyNot = (e) => ({ ENOSPC: 'डिस्क में जगह नहीं बची', EACCES: 'लिखने की इजाज़त नहीं मिली', EPERM: 'लिखने की इजाज़त नहीं मिली', EROFS: 'वहाँ लिखने पर ताला लगा है' }[e.code] ?? e.message);
   let lastHash = 'start', count = 0;
   if (existsSync(auditFile)) { const all = readFileSync(auditFile, 'utf8').trim().split('\n'), l = all.at(-1); count = all.length; if (!readFileSync(auditFile, 'utf8').endsWith('\n')) appendFileSync(auditFile, '\n'); try { lastHash = JSON.parse(l).h; } catch { lastHash = 'broken'; } }
 
@@ -90,23 +94,28 @@ export function createStore(root) {
       for (const r of rows) { try { const { h, ...e } = JSON.parse(r); if (e.p !== prev || sha(JSON.stringify(e)) !== h) ok = false; prev = h; out.push({ at: e.at, action: e.action, detail: e.detail }); } catch { ok = false; } }
       return { ok, rows: out.slice(-n).reverse() };
     },
-    backup(extra = '') {
-      const files = {}, skipped = []; const walk = (d, rel) => { for (const x of readdirSync(d, { withFileTypes: true })) { if (x.isDirectory()) walk(join(d, x.name), rel + x.name + '/'); else if (NAME.test(rel + x.name)) files[rel + x.name] = readFileSync(join(d, x.name), 'utf8'); else skipped.push(rel + x.name); } };
-      walk(join(root, 'content'), 'content/');
-      for (const f of ['site.config.json', 'official-domains.json']) if (existsSync(join(root, f))) files[f] = readFileSync(join(root, f), 'utf8');
-      const body = JSON.stringify({ v: SHAPE, made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
-      const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
-      let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
-      if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
-      const say = second; second = '';
-      if (/^\s*[\\/]{2}/.test(extra)) second = 'नेटवर्क वाला फोल्डर नहीं चलता, दूसरी जगह सेव नहीं हुआ';
-      else if (extra) { if (!existsSync(extra)) second = 'दूसरी जगह नहीं मिली, वहाँ सेव नहीं हुआ। पेन ड्राइव लगी है और उसमें वह फोल्डर बना है?'; else { writeSafe(join(extra, name), body); second = 'दूसरी जगह भी सेव'; } }
-      second = [say, second].filter(Boolean).join('। ');
-      const mine = readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort(); const day = new Map(); for (const x of mine) if (!day.has(x.slice(7, 17))) day.set(x.slice(7, 17), x); const keepIt = new Set([...mine.slice(-20), ...[...day.values()].slice(-60)]); for (const x of mine) if (!keepIt.has(x)) rmSync(join(backups, x));
-      return { name, files: Object.keys(files).length, second };
-    },
+    /** `second` is said to the owner after pressing the button; `problem` is '' only when everything that was asked for was saved. */
+    backup(extra = '') { try { return makeBackup(extra); } catch (e) { const why = whyNot(e); copyNote({ own: 'बैकअप नहीं बना: ' + why }); throw new Error('बैकअप नहीं बना: ' + why, { cause: e }); } },
+    /** What the owner has to know about the last backup. The second folder counts only while it is the one in the settings. */
+    backupTrouble(extra = '') { const c = copyRead(), text = (v) => (typeof v === 'string' ? v : ''); return { own: text(c.own), second: extra && c.dir === extra ? text(c.second) : '' }; },
     backups: () => readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort().reverse(),
   };
+  function makeBackup(extra) {
+    const files = {}, skipped = []; const walk = (d, rel) => { for (const x of readdirSync(d, { withFileTypes: true })) { if (x.isDirectory()) walk(join(d, x.name), rel + x.name + '/'); else if (NAME.test(rel + x.name)) files[rel + x.name] = readFileSync(join(d, x.name), 'utf8'); else skipped.push(rel + x.name); } };
+    walk(join(root, 'content'), 'content/');
+    for (const f of ['site.config.json', 'official-domains.json']) if (existsSync(join(root, f))) files[f] = readFileSync(join(root, f), 'utf8');
+    const body = JSON.stringify({ v: SHAPE, made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
+    const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
+    let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
+    if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
+    const say = second; second = ''; let miss = '';
+    if (/^\s*[\\/]{2}/.test(extra)) second = miss = 'नेटवर्क वाला फोल्डर नहीं चलता, दूसरी जगह सेव नहीं हुआ';
+    else if (extra) { if (!existsSync(extra)) second = miss = 'दूसरी जगह नहीं मिली, वहाँ सेव नहीं हुआ। पेन ड्राइव लगी है और उसमें वह फोल्डर बना है?'; else try { writeSafe(join(extra, name), body); second = 'दूसरी जगह भी सेव'; } catch (e) { second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e); } }
+    second = [say, second].filter(Boolean).join('। ');
+    const mine = readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort(); const day = new Map(); for (const x of mine) if (!day.has(x.slice(7, 17))) day.set(x.slice(7, 17), x); const keepIt = new Set([...mine.slice(-20), ...[...day.values()].slice(-60)]); for (const x of mine) if (!keepIt.has(x)) rmSync(join(backups, x));
+    copyNote({ at: new Date().toISOString(), own: say, ...(extra ? { dir: extra, second: miss } : {}) });
+    return { name, files: Object.keys(files).length, second, problem: [say, miss].filter(Boolean).join('। ') };
+  }
   function keepMove(slug) { const file = `${slug}.${stamp()}.json`; renameSync(fileOf(slug), join(trash, file)); return file; }
 
   // The vacancy list is one file, also written by others. A change replaces its own row and leaves every other one exactly as it lies there; a damaged file is never written over.

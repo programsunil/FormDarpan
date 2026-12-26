@@ -22,6 +22,20 @@ test('one-time codes match the official RFC 6238 examples', () => {
   assert.deepEqual(totp.unbase32(totp.base32(Buffer.from('hello'))), Buffer.from('hello'));
 });
 test('password rules', () => { assert.deepEqual([SCRYPT.N, SCRYPT.r, SCRYPT.p], [131072, 8, 1]); for (const p of ['short', 'aaaaaaaaaaaaaaaa', 'password123456', 'admin1234567890', 'P@ssw0rd@Patna', 'Cr1cket@India2026', 'jaimatadi@786786', '']) assert.ok(passwordProblem(p), p); assert.equal(passwordProblem(PW), ''); });
+test('weak passwords are refused by kind, not only by name', () => {
+  const kinds = {
+    'a known word with look-alike signs, at any length': ['P@ssw0rdP@ssw0rd', 'P@ssw0rd-P@ssw0rd-P@ssw0rd', '@dm1n1str@t0r@dm1n', 'letmeinletmein12', 'we1come-we1come-2027', 'S@rk@r1-N@ukr1-2027', 'p.a.s.s.w.o.r.d.1.2.3', 'पासवर्ड12345पासवर्ड'],
+    'rows of keys, both ways and joined': ['qwertyuiopasdfgh', 'poiuytrewqlkjhgf', 'mnbvcxzlkjhgfdsa', 'qweasdzxcrtyfgh', '1qaz2wsx3edc4rfv', 'zaq1xsw2cde3vfr4', '1q2w3e4r5t6y7u8i', 'q1w2e3r4t5y6u7i8', '!@#$%^&*()_+qwerty', 'qwerty-asdfgh-zxcvbn'],
+    'a piece again and again': ['ravikumarravikumar', 'ravi-kumar-ravi-kumar', 'neelam1neelam2neelam3', 'Xk7pQzXk7pQzXk7pQz', 'hathihathihathi'],
+    'counting and the alphabet': ['abcdefghijklmnop', 'zyxwvutsrqponmlk', 'aabbccddeeffgghh', 'a1b2c3d4e5f6g7h8', 'abc123xyz789def456', '1234567890987654', 'कखगघचछजझटठडढ'],
+    'the name of the site': ['FormDarpan@2027', 'F0rmD@rp@n-F0rmD@rp@n', 'formdarpanportal!', 'form-darpan-form-darpan', 'फॉर्म दर्पण 2027'],
+  };
+  for (const [kind, l] of Object.entries(kinds)) for (const p of l) assert.ok(passwordProblem(p), kind + ': ' + p);
+});
+test('real passphrases pass, in Latin and Hindi letters, also with a common word among them', () => {
+  for (const p of ['neela hathi udta patang', 'correct horse battery staple', 'tamatar-jhola-badal-kursi', 'chaand4taare-nadi-pahaad', 'purana lota meetha aangan', 'winter copper lantern pigeon', 'cricket jhola badal tamatar', 'patna wali laal cycle hawa', 'google nahin kabutar chitthi', 'master of seven quiet rivers', 'monkey umbrella violin glacier', 'student defines first property', 'Barish2027 kaagaz naav mendhak', 'jhoom barabar chirag samosa',
+    'नीला हाथी उड़ती पतंग', 'आम नीम जल रेत', 'बिहार वाली लाल साइकिल हवा', 'पुराना लोटा मीठा आँगन', 'टमाटर झोला बादल कुर्सी', 'चिट्ठी-कबूतर-लालटेन-नदी', '7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(p), '', p);
+});
 test('login needs both password and code, and a code works only once', async (t) => {
   const { a, clock, code } = await ready(t); clock.t += 60e3;
   await assert.rejects(a.login('wrong-password-here', code()), /गलत/); await assert.rejects(a.login(PW, '000000'), /गलत/); await assert.rejects(a.login(PW, ''), /गलत/);
@@ -41,8 +55,16 @@ test('sessions end by themselves', async (t) => {
 test('file on disk holds no readable secret; changing the password ends sessions and keeps the phone', async (t) => {
   const { a, file, secret, codes, s, clock, code } = await ready(t); a.putSecret(a.session(s.id), 'telegram', '123456:SECRETTOKENVALUE');
   const disk = readFileSync(file, 'utf8'); for (const x of [PW, secret, codes[0].replace(/-/g, ''), 'SECRETTOKENVALUE']) assert.ok(!disk.includes(x));
-  await assert.rejects(a.changePassword(a.session(s.id), 'galat-purana-password', 'naya-lamba-shabd-patti'), /पुराना/); const n = await a.changePassword(a.session(s.id), PW, 'naya-lamba-shabd-patti');
+  clock.t += 60e3; await assert.rejects(a.changePassword(a.session(s.id), 'galat-purana-password', 'naya-lamba-shabd-patti', code()), /पुराना/); const n = await a.changePassword(a.session(s.id), PW, 'naya-lamba-shabd-patti', code());
   assert.equal(a.session(s.id), null); assert.equal(a.getSecret(a.session(n.id), 'telegram'), '123456:SECRETTOKENVALUE'); clock.t += 60e3; assert.ok((await a.login('naya-lamba-shabd-patti', code())).id);
+});
+test('a new password needs the one-time code too, under the rules of the login', async (t) => {
+  const { a, clock, s, code, codes, secret } = await ready(t), NEW = 'naya-lamba-shabd-patti', used = code(), change = (o, c, n = NEW) => a.changePassword(a.session(s.id), o, n, c), said = (p) => p.then(() => 'changed', (e) => e.message);
+  const wrong = await said(change(PW, '')); assert.match(wrong, /गलत है/); assert.equal(await said(change(PW, undefined)), wrong); assert.equal(await said(change(PW, used)), wrong, 'the code of the login does not work again'); clock.t += 60e3;
+  assert.match(await said(change(PW, code(), 'password123456')), /आसानी/); assert.equal(await said(change('galat-purana-password', code())), wrong, 'the answer must not tell which one was wrong'); assert.ok(a.session(s.id));
+  const c = code(), n = await a.changePassword(a.session(s.id), PW, NEW, c); assert.equal(n.used, 'code'); assert.equal(a.session(s.id), null); await assert.rejects(a.login(NEW, c), /गलत/, 'one code, one use');
+  const m = await a.changePassword(a.session(n.id), NEW, PW, codes[0].toLowerCase()); assert.equal(m.used, 'recovery'); assert.equal(a.recoveryLeft(), 9); await assert.rejects(a.login(PW, codes[0]), /गलत/); clock.t += 60e3; assert.ok((await a.login(PW, code())).id, 'the phone goes on working');
+  clock.t += 60e3; const r = await a.login(PW, code()), bad = code() === '000000' ? '111111' : '000000'; for (let i = 0; i < 5; i++) await assert.rejects(a.changePassword(a.session(r.id), PW, NEW, bad), /गलत है/); assert.equal(a.session(r.id), null, 'five wrong codes end the sessions'); clock.t += 30e3; await assert.rejects(a.login(PW, code()), /मिनट/); assert.ok(secret);
 });
 test('setup cannot be claimed without the code from the window, or done twice', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(dir, { recursive: true, force: true })); const a = createAuth(join(dir, 'x.json'), { cost });
