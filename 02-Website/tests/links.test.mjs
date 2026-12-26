@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import http from 'node:http';
+import vm from 'node:vm';
+import { checkLinks, runCurl } from '../tools/check-links.mjs';
+import { build } from '../build.mjs';
+import { cleanPost, checkPost } from '../src/lib/content.mjs';
+import { movedTo, nameProblem, officialKind } from '../src/lib/taxonomy.mjs';
+import { sandbox, post, TODAY } from './helpers.mjs';
+
+const page = (title, status = 200, headers = {}) => new Response(`<title>${title}</title>`, { status, headers: { 'content-type': 'text/html', ...headers } });
+const to = (location, more = {}) => new Response(null, { status: 302, headers: { location, ...more } });
+const no = async () => ({ exit: 7, code: 0, final: '' });
+const one = (t, url) => sandbox(t, { posts: [post({ links: [{ kind: 'other', label: 'लिंक', url }], sources: [{ name: 'स', url }] })] });
+const run = (dir, answer, o = {}) => checkLinks({ root: dir, fetchFn: async (u, x) => answer(u, x), curl: no, ...o });
+
+test('good links pass; each address is asked once however often it is used; drafts and samples are left alone', async (t) => {
+  const dir = sandbox(t, { posts: [post({ body: '[x](https://ssc.gov.in/a)' }), post({ slug: 'two' }), post({ slug: 'three', status: 'draft', links: [{ kind: 'other', url: 'https://draft.gov.in/' }] })] }); const asked = [];
+  const r = await run(dir, (u) => { asked.push(u); return page('ठीक'); }); assert.deepEqual([r.ok, r.total, r.bad, r.note], [true, 3, [], []]); assert.equal(new Set(asked).size, 3); assert.equal(asked.length, 3); assert.ok(existsSync(join(dir, 'data', 'links.json')));
+});
+test('a link that ends on somebody else\'s site is the worst case, also when the forwarding needs a cookie', async (t) => {
+  const url = 'https://er.indianrailways.gov.in/rrc'; const r = await run(one(t, url), (u, x) => (u === url ? (x.headers.Cookie === 'a=1' ? to('https://ww38.rrcer.com/') : to(url, { 'set-cookie': 'a=1; Path=/' })) : page('For sale'))); assert.equal(r.ok, false); assert.match(r.bad[0].m, /ww38\.rrcer\.com/); assert.equal(r.bad[0].more, 1);
+  assert.match((await run(one(t, url), () => to('javascript:alert(1)'))).note[0].m, /गलत पते/);
+  const seen = [], detour = await run(one(t, url), (u) => { seen.push(u); return u === url ? to('https://evil-gate.example/r') : to('https://er.indianrailways.gov.in/asli'); }); assert.match(detour.bad[0].m, /evil-gate\.example/); assert.deepEqual(seen, [url], 'the stranger is not even opened'); const home = await run(one(t, url), () => to('http://192.168.1.1/reboot')); assert.match(home.bad[0].m, /192\.168\.1\.1/);
+  const viaCurl = await run(one(t, url), () => page('x', 403), { curl: async () => ({ exit: 0, code: 0, final: url, strange: 'evil-gate.example' }) }); assert.match(viaCurl.bad[0].m, /evil-gate/);
+});
+test('missing pages, moved sites, refused programs and expired certificates are told apart', async (t) => {
+  const url = 'https://ssc.gov.in/a'; let r = await run(one(t, url), () => page('x', 404)); assert.match(r.bad[0].m, /अब नहीं है/);
+  r = await run(one(t, url), () => page('x', 403)); assert.ok(r.ok); assert.match(r.note[0].m, /ब्राउज़र में/);
+  r = await run(one(t, 'https://crpf.gov.in/'), (u) => (u.includes('mha') ? page('CRPF') : to('https://crpf.mha.gov.in/'))); assert.ok(r.ok); assert.match(r.note[0].m, /crpf\.mha\.gov\.in/);
+  r = await run(one(t, url), (u) => (u === url ? to('/') : page('Home'))); assert.match(r.note[0].m, /मुख्य पेज/);
+  r = await run(one(t, url), () => { throw new Error('x'); }, { curl: async () => ({ exit: 60, code: 0, final: '' }) }); assert.match(r.bad[0].m, /प्रमाणपत्र/);
+  r = await run(one(t, url), () => { throw new Error('x'); }, { curl: async () => ({ exit: 0, code: 200, final: url }) }); assert.deepEqual([r.ok, r.note], [true, []]);
+});
+test('a site that is down is called broken only the second time; a changed page title is pointed out', async (t) => {
+  const dir = one(t, 'https://ssc.gov.in/a'), down = () => { throw new Error('ECONNRESET'); }; let r = await run(dir, down); assert.ok(r.ok); assert.match(r.note[0].m, /अभी नहीं खुला/); r = await run(dir, down); assert.ok(!r.ok); assert.match(r.bad[0].m, /पिछली बार भी/);
+  assert.ok((await run(dir, () => page('पहला'))).ok); assert.equal(JSON.parse(readFileSync(join(dir, 'data/links.json'), 'utf8'))['https://ssc.gov.in/a'].fails, 0); r = await run(dir, () => page('दूसरा')); assert.match(r.note[0].m, /पहला.*दूसरा/);
+  mkdirSync(join(dir, 'data'), { recursive: true }); writeFileSync(join(dir, 'data', 'links.json'), '{broken'); assert.ok((await run(dir, () => page('ठीक'))).ok);
+});
+test('old addresses are refused or pointed out, with the new one named', () => {
+  const c = (url) => checkPost(cleanPost(post({ links: [{ kind: 'notification', url }] })), { today: TODAY });
+  assert.match(c('https://ssc.nic.in/x').errors.join(), /ssc\.gov\.in/); assert.match(c('https://www.crpf.gov.in/').warnings.join(), /crpf\.mha\.gov\.in/); assert.deepEqual(c('https://rect.crpf.gov.in/').errors, []);
+  assert.equal(movedTo('rrbpatna.gov.in').to, 'rrb.indianrailways.gov.in'); assert.equal(movedTo('rrbapply.gov.in'), null); assert.equal(movedTo('constructor'), null); assert.equal(officialKind('xn--d1.xn--11b7cb3a6a.xn--h2brj9c'), 'gov');
+  assert.match(checkPost(cleanPost(post({ body: '[x](https://sscmpr.org/a)' })), { today: TODAY }).errors.join(), /पोस्ट के अंदर/);
+});
+test('dates marked "tentative" say so on the page; unknown or empty ones are dropped', (t) => {
+  assert.deepEqual(cleanPost(post({ tentative: ['examDate', 'examDate', 'admitDate', '__proto__', 5] })).tentative, ['examDate']);
+  const { files } = build({ root: sandbox(t, { posts: [post({ tentative: ['examDate'] })] }), production: true, write: false, today: TODAY }), s = files.get('test-board-clerk/index.html').toString(); assert.equal(s.split('10 मार्च 2027 (संभावित)').length - 1, 2); assert.ok(!s.includes('20 जनवरी 2027 (संभावित)'));
+  const soon = build({ root: sandbox(t, { posts: [post({ dates: { applyStart: '2027-01-15' }, tentative: ['applyStart'] })] }), production: true, write: false, today: TODAY }).files; assert.match(soon.get('last-date/index.html').toString(), /फॉर्म की शुरू होने की तारीख संभावित है[\s\S]*फॉर्म 15 जन से/); assert.equal(JSON.parse(soon.get('search-index.json').toString())[0].bt, true);
+});
+test('a disputed or government-like website name never goes live', (t) => {
+  for (const n of ['Sarkari Result Bihar', 'sarkariresult.co', 'my-sarkari-exam.in', 'Rojgar Bihar', 'NaukriDarpan', 'BhartiDarpan', 'bhartisuchak.in', 'सरकारी रिजल्ट', 'job-gov.in', 'Bihar Sarkar Jobs', 'official jobs']) assert.ok(nameProblem(n), n);
+  for (const n of ['फॉर्म दर्पण', 'FormDarpan', 'formdarpan.com', 'भर्ती दर्पण', 'Picnic Technic', 'test-portal.in']) assert.equal(nameProblem(n), '', n);
+  assert.throws(() => build({ root: sandbox(t, { posts: [post()], config: { url: 'https://sarkari-result-new.in' } }), production: true, write: false, today: TODAY }), /नाम बदलें/);
+});
+test('the second reader works with the real curl: cookies, big files, forwarding and forged answers', { skip: process.platform !== 'win32' }, async (t) => {
+  const big = Buffer.alloc(2e6, 'x'), s = http.createServer((q, r) => {
+    if (q.url === '/ok') { r.writeHead(200, { 'Set-Cookie': 'a=1' }); return r.end('hi'); } if (q.url === '/big') { r.writeHead(200, { 'Content-Length': big.length }); return r.end(big); }
+    if (q.url === '/loop') { r.writeHead(q.headers.cookie ? 200 : 302, q.headers.cookie ? {} : { 'Set-Cookie': 'k=1; Path=/', Location: '/loop' }); return r.end(); } if (q.url === '/go') { r.writeHead(302, { Location: '/scam' }); return r.end(); } r.writeHead(200, { 'Set-Cookie': 'x=200 https://right.gov.in/' }); r.end('scam');
+  }).listen(0, '127.0.0.1'); await new Promise((r) => s.once('listening', r)); t.after(() => { s.closeAllConnections(); s.close(); }); const base = `http://127.0.0.1:${s.address().port}`;
+  const seen = []; s.on('request', (q) => seen.push(q.url)); const [ok, large, loop, go, none] = await Promise.all([...['/ok', '/big', '/loop'].map((p) => runCurl(base + p)), runCurl(base + '/go', () => false), runCurl('http://127.0.0.1:9/')]);
+  assert.deepEqual([ok.exit, ok.code, ok.final], [0, 200, base + '/ok']); assert.deepEqual([large.exit, large.code], [0, 200]); assert.equal(loop.code, 200); assert.equal(go.strange, '127.0.0.1'); assert.ok(!seen.includes('/scam'), 'a strange stop is never opened'); assert.notEqual(none.exit, 0);
+});
+test('a slow site cannot swallow the whole result, and a page whose title is gone or carries screen commands is handled', async (t) => {
+  const url = 'https://ssc.gov.in/a', dir = one(t, url); assert.ok((await run(dir, () => page('SSC'))).ok); const late = await run(dir, () => page('SSC'), { limit: -1 }); assert.deepEqual([late.ok, late.total, late.skipped, late.sites], [true, 0, 1, ['ssc.gov.in']]); assert.equal(JSON.parse(readFileSync(join(dir, 'data/links.json'), 'utf8'))[url].title, 'SSC', 'what was known is kept');
+  const many = sandbox(t, { posts: Array.from({ length: 12 }, (_, i) => post({ slug: 'p-' + i, links: [{ kind: 'other', url: `https://ssc.gov.in/${i}` }], sources: [{ name: 'स', url: `https://ssc.gov.in/${i}` }] })) }), got = new Set(); let cut = 0; for (let i = 0; i < 40 && got.size < 12; i++) cut += (await run(many, async (u) => { got.add(u); await new Promise((r) => setTimeout(r, 60)); return page('x'); }, { limit: 100 })).skipped; assert.ok(cut > 0, 'the limit was reached'); assert.equal(got.size, 12, 'what was left out comes first the next time');
+  const hang = sandbox(t, { posts: Array.from({ length: 9 }, (_, i) => post({ slug: 'p-' + i, links: [{ kind: 'other', url: `https://${i < 8 ? 'slow' : 'ok'}.gov.in/${i}` }], sources: [{ name: 'स', url: `https://${i < 8 ? 'slow' : 'ok'}.gov.in/${i}` }] })) }); let tries = 0; const h = await run(hang, (u) => { if (u.includes('ok.')) return page('x'); tries++; throw new Error('slow'); }, { curl: async () => ({ exit: 28, code: 0, final: '' }) }); assert.ok(tries <= 3, String(tries)); assert.deepEqual(h.sites, ['slow.gov.in']);
+  assert.match((await run(dir, () => new Response('<h1>Lottery</h1>', { headers: { 'content-type': 'text/html' } }))).note[0].m, /कोई नाम नहीं/); const r = await run(dir, () => page('\u001b[2Jसब ठीक')); assert.ok(!r.note[0].m.includes('\u001b'));
+});
+test('e-mail and WhatsApp number links are stopped in the panel, not at publishing; brackets in an address work', (t) => {
+  const c = (o) => checkPost(cleanPost(post(o)), { today: TODAY }).errors.join(); assert.match(c({ body: '[ईमेल](mailto:a@bpsc.gov.in)' }), /सादे शब्दों/); assert.match(c({ links: [{ kind: 'other', url: 'https://wa.me/919999999999' }] }), /WhatsApp/); assert.match(c({ body: '[x](HTTPS://bit.ly/x)' }), /bit\.ly/); assert.match(c({ type: 'result', dates: { resultDate: '2027-02-20', examDate: '2027-05-10' } }), /दूसरी तारीखें/);
+  const { files, warnings } = build({ root: sandbox(t, { posts: [post({ body: '[क](https://ssc.gov.in/Notice(1).pdf) [ख](/about/) [ग](/hat-gaya/)\n\n|---|---|' })] }), production: true, write: false, today: TODAY }), s = files.get('test-board-clerk/index.html').toString(); assert.ok(s.includes('href="https://ssc.gov.in/Notice(1).pdf"')); assert.deepEqual(warnings.filter((w) => w.includes('पेज का लिंक')), ['test-board-clerk: इसमें हमारे ऐसे पेज का लिंक है जो अब नहीं है: /hat-gaya/']);
+});
+test('a cancelled recruitment keeps its page but leaves every open list; a link that starts later says so on the button', (t) => {
+  const { files } = build({ root: sandbox(t, { posts: [post({ cancelled: true, featured: true }), post({ slug: 'admit', type: 'admit-card', quals: ['12th'], links: [{ kind: 'admit', url: 'https://ssc.gov.in/a', from: '2027-02-01' }] })] }), production: true, write: false, today: TODAY }), s = (f) => files.get(f).toString(), page = s('test-board-clerk/index.html');
+  assert.match(page, /रद्द हो चुकी है/); assert.ok(!page.includes('bpsc.bihar.gov.in/apply')); assert.ok(!page.includes('data-ics')); assert.ok(!s('last-date/index.html').includes('test-board-clerk')); assert.ok(!s('index.html').includes('v-test-board-clerk')); assert.ok(!s('index.html').includes('id="top"')); assert.match(page, /<title>भर्ती रद्द: Test Board/); assert.match(s('feed.xml'), /<title>भर्ती रद्द: Test Board/); assert.ok(page.includes(encodeURIComponent('भर्ती रद्द: '))); assert.match(s('latest-jobs/index.html'), /<span class="chip closed">भर्ती रद्द<\/span>/); assert.equal(JSON.parse(s('search-index.json')).find((x) => x.s === 'test-board-clerk').x, true);
+  assert.match(s('admit/index.html'), /class="btn"[^>]*>एडमिट कार्ड डाउनलोड<small>1 फरवरी 2027 से चालू/); assert.ok(files.has('yogyata/12th/index.html')); assert.match(s('yogyata/12th/index.html'), /test-board-clerk[\s\S]*भर्ती रद्द/); assert.ok(!s('sabhi-bharti/index.html').includes('test-board-clerk'));
+});
+test('the finder counts only forms that can be filled today', async () => {
+  const Lookup = { today: '2027-01-05', num: String, make: () => ({}), canApply: (m, a) => a.includes(m), item: (p) => ({ id: p.s, append() {} }), row: (v) => ({ id: v.i }), vacancies: async () => [{ i: 'short', s: 'bihar', q: ['10th'] }, { i: 'has-page', s: 'bihar', q: ['10th'], g: '/open/' }, { i: 'other', s: 'bihar', q: ['any'] }], load: async () => [{ s: 'open', c: 'job', r: 'bihar', q: ['any'], a: [null, null], e: '2027-01-20', b: '2027-01-01' }, { s: 'soon', c: 'job', r: 'bihar', q: ['any'], a: [null, null], e: '2027-01-10', b: '2027-01-08' }, { s: 'gone', c: 'job', r: 'bihar', q: ['any'], a: [null, null], x: true }] }, found = {}, more = { firstElementChild: {} }; let rows, short, submit;
+  const box = { value: '10th', dataset: { rank: '2' } }, form = { dob: { value: '' }, st: { value: '' }, relax: { checked: false }, querySelectorAll: () => [box], addEventListener: (_, f) => { submit = f; } };
+  vm.runInNewContext(readFileSync(new URL('../src/assets/finder.js', import.meta.url), 'utf8'), { Lookup, document: { getElementById: (i) => ({ finder: form, found, hits: { replaceChildren: (...r) => { rows = r.map((x) => x.id); } }, more, rows: { dataset: { src: '' }, replaceChildren: (...r) => { short = r.map((x) => x.id); } } })[i] } }); await submit({ preventDefault() {} }); assert.equal(found.textContent, 'आपके लिए 1 चालू सूचना मिली, और 1 फॉर्म जल्द शुरू होंगे। 1 और भर्तियाँ आपकी पढ़ाई से मिलती हैं; उनकी उम्र सीमा नोटिस में देखें।'); assert.deepEqual([rows, short], [['open', 'soon'], ['short']]);
+});
+test('the weekly check opens the links of the open vacancies too, not those that are over, hidden or refused by the build', async (t) => {
+  const dir = sandbox(t, { posts: [] }), v = (id, x) => ({ id, org: 'Test Office', orgHi: 'विभाग', title: 'Clerk', titleHi: 'क्लर्क ' + id, posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', applyEnd: '2027-02-01', notice: `https://${id}.gov.in/n`, apply: `https://${id}.gov.in/a`, mode: 'online', checkedOn: '2027-01-01', ...x });
+  mkdirSync(join(dir, 'content'), { recursive: true }); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: [v('khuli'), v('purani', { applyEnd: '2026-12-31' }), v('chhipi', { hidden: true }), v('bahar', { notice: 'https://evil.example/n' }), v('ghar', { apply: 'http://192.168.1.1/reboot' })] }));
+  const seen = [], r = await checkLinks({ root: dir, today: TODAY + 'T05:00:00.000Z', fetchFn: async (u) => { seen.push(u); return new Response('', { status: u.endsWith('/a') ? 404 : 200 }); }, curl: async () => ({ exit: 1, code: 0 }) });
+  assert.deepEqual(seen.sort(), ['https://khuli.gov.in/a', 'https://khuli.gov.in/n']); assert.match(r.bad[0].at, /भर्ती सूची: क्लर्क khuli › आवेदन/);
+});

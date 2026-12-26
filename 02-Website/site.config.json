@@ -1,0 +1,38 @@
+{
+  "name": "फॉर्म दर्पण",
+  "nameEn": "FormDarpan",
+  "tagline": "सरकारी भर्ती, एडमिट कार्ड और रिजल्ट की जाँची हुई सूचना",
+  "url": "https://CHANGE-ME.com",
+  "ownerName": "CHANGE-ME",
+  "city": "CHANGE-ME",
+  "email": "CHANGE-ME",
+  "grievanceEmail": "CHANGE-ME",
+  "securityEmail": "CHANGE-ME",
+  "hostName": "Cloudflare",
+  "hostPolicy": "https://www.cloudflare.com/privacypolicy/",
+  "policyDate": "26 दिसंबर 2026",
+  "startedYear": 2027,
+  "social": {
+    "telegram": "",
+    "whatsapp": "",
+    "youtube": "",
+    "instagram": "",
+    "facebook": "",
+    "x": ""
+  },
+  "googleVerification": "",
+  "bingVerification": "",
+  "cloudflareAnalyticsToken": "",
+  "ads": {
+    "mode": "off",
+    "client": "",
+    "slots": {
+      "postTop": "",
+      "postMid": "",
+      "postEnd": ""
+    },
+    "extraAdsTxt": []
+  },
+  "blockAiTraining": true,
+  "httpsStep": 1
+}

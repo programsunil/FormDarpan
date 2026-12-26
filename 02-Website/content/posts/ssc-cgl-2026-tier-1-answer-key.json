@@ -1,0 +1,134 @@
+{
+  "slug": "ssc-cgl-2026-tier-1-answer-key",
+  "type": "answer-key",
+  "status": "published",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "SSC CGL 2026 Tier-1: Answer Key की अवधि खत्म, 10,731 पद, आगे क्या",
+  "titleHi": "संयुक्त स्नातक स्तरीय परीक्षा 2026, टियर-1",
+  "shortTitle": "SSC CGL 2026 Tier-1 Answer Key",
+  "org": "कर्मचारी चयन आयोग (SSC)",
+  "advtNo": "",
+  "state": "all-india",
+  "quals": [],
+  "exam": "ssc-cgl-2026",
+  "totalPosts": 10731,
+  "summary": "SSC CGL 2026 की टियर-1 परीक्षा 30 सितंबर से 28 अक्टूबर 2026 तक हुई। शुरुआती आंसर की पर आपत्ति 7 नवंबर तक ली गई। संभावित पद 10,731 हैं। 26 दिसंबर तक SSC के नोटिस बोर्ड पर रिजल्ट नहीं आया था।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2026-09-30",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "टियर-1 परीक्षा",
+      "text": "30 सितंबर से 28 अक्टूबर 2026"
+    },
+    {
+      "label": "आपत्ति",
+      "text": "4 नवंबर रात 9 बजे से 7 नवंबर 2026 रात 9 बजे तक (बंद)"
+    },
+    {
+      "label": "टियर-1 का रिजल्ट",
+      "text": "अभी नहीं आया (26 दिसंबर को देखा)"
+    }
+  ],
+  "fees": [],
+  "feeNote": "",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": ""
+  },
+  "tables": [
+    {
+      "title": "किस वर्ग के कितने पद (संभावित)",
+      "head": [
+        "वर्ग",
+        "पद"
+      ],
+      "rows": [
+        [
+          "UR",
+          "4,412"
+        ],
+        [
+          "SC",
+          "1,715"
+        ],
+        [
+          "ST",
+          "804"
+        ],
+        [
+          "OBC",
+          "2,772"
+        ],
+        [
+          "EWS",
+          "1,028"
+        ],
+        [
+          "कुल",
+          "10,731"
+        ]
+      ]
+    }
+  ],
+  "selection": [],
+  "howTo": [],
+  "documents": [],
+  "body": "## अभी क्या स्थिति है\n- शुरुआती आंसर की और अपनी उत्तर पुस्तिका देखने का समय 7 नवंबर 2026 को खत्म हो गया। अब यह लॉगिन में नहीं मिलेगी।\n- हर सवाल पर आपत्ति की फीस ₹50 थी।\n- आपत्तियाँ देखने के बाद आयोग रिजल्ट निकालेगा। उसकी तारीख किसी नोटिस में नहीं बताई गई है।\n\n## पदों के बारे में\n10,731 पद की सूची 24 सितंबर 2026 की है और आयोग ने इसे संभावित कहा है। किस विभाग में कितने पद हैं, यह नीचे की PDF में है।\n\nरिजल्ट आते ही इसी पेज पर लिंक लगेगा।",
+  "links": [
+    {
+      "kind": "official",
+      "label": "SSC की वेबसाइट",
+      "url": "https://ssc.gov.in/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "आंसर की की सूचना, 4 नवंबर (PDF)",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "संभावित पदों की पूरी सूची (PDF)",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Tentative_vacancy_CGLE2026_24092026.pdf",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "CGL टियर-1 का रिजल्ट कब आएगा?",
+      "a": "आयोग ने तारीख नहीं बताई है। सोशल मीडिया पर चल रही तारीखों पर भरोसा न करें।"
+    },
+    {
+      "q": "क्या अब आंसर की डाउनलोड हो सकती है?",
+      "a": "नहीं। नोटिस में लिखा है कि तय समय के बाद यह नहीं मिलेगी और अलग से माँगने पर भी नहीं दी जाएगी।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "SSC की सूचना, 04-11-2026",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf"
+    },
+    {
+      "name": "CGL 2026 के संभावित पद, 24-09-2026",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Tentative_vacancy_CGLE2026_24092026.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-26",
+  "createdOn": "2026-12-26",
+  "updatedOn": "2026-12-26",
+  "changes": []
+}

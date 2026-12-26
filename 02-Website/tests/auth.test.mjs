@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import * as totp from '../admin/totp.mjs';
+import { qr } from '../admin/qr.mjs';
+import { createAuth, passwordProblem, SCRYPT } from '../admin/auth.mjs';
+
+const PW = 'neela-hathi-udta-patang', cost = { N: 1024, r: 8, p: 1 }; // light setting: only the tests use it
+async function ready(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const clock = { t: Date.parse('2027-01-05T06:00:00Z') }, file = join(dir, 'admin.json'), opt = { now: () => clock.t, cost };
+  const a = createAuth(file, opt); const { secret, codes } = await a.setupStart(a.setupCode, PW); const s = a.setupFinish(totp.codeAt(secret, Math.floor(clock.t / 30000)));
+  const code = () => totp.codeAt(secret, Math.floor(clock.t / 30000));
+  return { a, clock, file, opt, secret, codes, s, code };
+}
+
+test('one-time codes match the official RFC 6238 examples', () => {
+  const secret = totp.base32(Buffer.from('12345678901234567890'));
+  for (const [time, want] of [[59, '94287082'], [1111111109, '07081804'], [1234567890, '89005924'], [20000000000, '65353130']]) assert.equal(totp.codeAt(secret, Math.floor(time / 30), 8), want);
+  assert.deepEqual(totp.unbase32(totp.base32(Buffer.from('hello'))), Buffer.from('hello'));
+});
+test('password rules', () => { assert.deepEqual([SCRYPT.N, SCRYPT.r, SCRYPT.p], [131072, 8, 1]); for (const p of ['short', 'aaaaaaaaaaaaaaaa', 'password123456', 'admin1234567890', '']) assert.ok(passwordProblem(p), p); assert.equal(passwordProblem(PW), ''); });
+test('login needs both password and code, and a code works only once', async (t) => {
+  const { a, clock, code } = await ready(t); clock.t += 60e3;
+  await assert.rejects(a.login('wrong-password-here', code()), /गलत/); await assert.rejects(a.login(PW, '000000'), /गलत/); await assert.rejects(a.login(PW, ''), /गलत/);
+  const c = code(); const r = await a.login(PW, c); assert.ok(a.session(r.id)); await assert.rejects(a.login(PW, c), /गलत/, 'used code accepted again');
+});
+test('repeated guesses lock the login, also after a restart and when sent together', async (t) => {
+  const { a, clock, file, opt, code } = await ready(t); clock.t += 60e3;
+  const r = await Promise.allSettled(Array.from({ length: 12 }, () => a.login('bad-guess-bad-guess', '111111'))); assert.equal(r.filter((x) => /मिनट/.test(x.reason?.message)).length, 7);
+  await assert.rejects(a.login(PW, code()), /मिनट/); await assert.rejects(createAuth(file, opt).login(PW, code()), /मिनट/);
+  clock.t += 61e3; assert.ok((await a.login(PW, code())).id);
+});
+test('recovery code works once', async (t) => { const { a, codes } = await ready(t); assert.equal(codes.length, 10); assert.equal((await a.login(PW, codes[0].toLowerCase())).used, 'recovery'); await assert.rejects(a.login(PW, codes[0]), /गलत/); });
+test('sessions end by themselves', async (t) => {
+  const { a, clock, s } = await ready(t); assert.ok(a.session(s.id)); clock.t += 14 * 60e3; assert.ok(a.session(s.id)); clock.t += 16 * 60e3; assert.equal(a.session(s.id), null); assert.equal(a.session('x'), null);
+});
+test('file on disk holds no readable secret; changing the password ends sessions and keeps the phone', async (t) => {
+  const { a, file, secret, codes, s, clock, code } = await ready(t); a.putSecret(a.session(s.id), 'telegram', '123456:SECRETTOKENVALUE');
+  const disk = readFileSync(file, 'utf8'); for (const x of [PW, secret, codes[0].replace(/-/g, ''), 'SECRETTOKENVALUE']) assert.ok(!disk.includes(x));
+  await assert.rejects(a.changePassword(a.session(s.id), 'galat-purana-password', 'naya-lamba-shabd-patti'), /पुराना/); const n = await a.changePassword(a.session(s.id), PW, 'naya-lamba-shabd-patti');
+  assert.equal(a.session(s.id), null); assert.equal(a.getSecret(a.session(n.id), 'telegram'), '123456:SECRETTOKENVALUE'); clock.t += 60e3; assert.ok((await a.login('naya-lamba-shabd-patti', code())).id);
+});
+test('setup cannot be claimed without the code from the window, or done twice', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(dir, { recursive: true, force: true })); const a = createAuth(join(dir, 'x.json'), { cost });
+  for (let i = 0; i < 10; i++) await assert.rejects(a.setupStart('AAAA', PW), /कोड गलत/); await assert.rejects(a.setupStart(a.setupCode, PW), /बहुत बार/);
+  const { a: b } = await ready(t); await assert.rejects(b.setupStart('x', PW), /पहले से/); assert.throws(() => b.setupFinish('123456'));
+});
+
+// An independent reader for the QR drawer: finds the layout from the QR standard, removes the mask, checks the error words, reads the text.
+function readQr(m) {
+  const N = m.length, v = (N - 17) / 4, al = v === 1 ? [] : v < 7 ? [6, N - 7] : [6, (N - 1) / 2, N - 7];
+  const isF = (x, y) => (x < 9 && y < 9) || (x < 9 && y >= N - 8) || (x >= N - 8 && y < 9) || x === 6 || y === 6 || (v >= 7 && ((x < 6 && y >= N - 11 && y < N - 8) || (y < 6 && x >= N - 11 && x < N - 8))) || al.some((a) => al.some((b) => Math.abs(x - a) <= 2 && Math.abs(y - b) <= 2 && !((a === 6 && b === 6) || (a === 6 && b === N - 7) || (a === N - 7 && b === 6))));
+  let f = 0; for (const [x, y] of [[0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8], [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]]) f = (f << 1) | (m[y][x] ? 1 : 0);
+  f ^= 0x5412; assert.equal(f >> 13, 0, 'level M'); const mask = (f >> 10) & 7; let r = f; for (let i = 14; i >= 10; i--) if ((r >> i) & 1) r ^= 0x537 << (i - 10); assert.equal(r, 0, 'format check bits'); assert.ok(m[N - 8][8], 'dark module');
+  const K = [(i, j) => (i + j) % 2 === 0, (i) => i % 2 === 0, (i, j) => j % 3 === 0, (i, j) => (i + j) % 3 === 0, (i, j) => ((i >> 1) + Math.floor(j / 3)) % 2 === 0, (i, j) => ((i * j) % 2) + ((i * j) % 3) === 0, (i, j) => (((i * j) % 2) + ((i * j) % 3)) % 2 === 0, (i, j) => (((i + j) % 2) + ((i * j) % 3)) % 2 === 0][mask];
+  const bits = []; let up = true; for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let k = 0; k < N; k++) { const y = up ? N - 1 - k : k; for (const x of [c, c - 1]) if (!isF(x, y)) bits.push(m[y][x] !== K(y, x) ? 1 : 0); } up = !up; }
+  const w = []; for (let i = 0; i + 8 <= bits.length; i += 8) w.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  const T = { 5: [[2, 43], 24], 6: [[4, 27], 16], 7: [[4, 31], 18], 8: [[2, 38, 2, 39], 22], 9: [[3, 36, 2, 37], 22], 10: [[4, 43, 1, 44], 26] }[v], ec = T[1], lens = []; for (let i = 0; i < T[0].length; i += 2) for (let k = 0; k < T[0][i]; k++) lens.push(T[0][i + 1]);
+  const blocks = lens.map(() => []); let p = 0; for (let i = 0; i < Math.max(...lens); i++) lens.forEach((n, b) => { if (i < n) blocks[b].push(w[p++]); }); const data = blocks.map((b) => [...b]).flat(); for (let i = 0; i < ec; i++) blocks.forEach((b) => b.push(w[p++]));
+  const E = [1]; for (let i = 1; i < 255; i++) { let x = E[i - 1] << 1; if (x > 255) x ^= 0x11d; E.push(x); } const L = Object.fromEntries(E.map((x, i) => [x, i])); for (const b of blocks) for (let k = 0; k < ec; k++) assert.equal(b.reduce((s, x) => (s ? E[(L[s] + k) % 255] : 0) ^ x, 0), 0, 'error words');
+  const S = data.map((x) => x.toString(2).padStart(8, '0')).join(''), cl = v < 10 ? 8 : 16, n = parseInt(S.slice(4, 4 + cl), 2); assert.equal(S.slice(0, 4), '0100'); return Buffer.from(Array.from({ length: n }, (_, i) => parseInt(S.slice(4 + cl + i * 8, 12 + cl + i * 8), 2))).toString('utf8');
+}
+test('QR picture can be read back by an independent reader', () => { for (const n of [70, 90, 110, 130, 160, 200]) { const text = 'otpauth://totp/Portal%20Admin:admin?secret='.padEnd(n, 'JBSWY3DPEHPK3PXP'); assert.equal(readQr(qr(text)), text); } });

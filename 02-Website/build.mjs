@@ -1,0 +1,178 @@
+// Turns content/ into a finished website in dist/.   node build.mjs [--production] [--ads-preview] [--out folder]
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
+import { todayIST, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
+import { TYPES, STATES, QUALS, nameProblem } from './src/lib/taxonomy.mjs';
+import { png, emblem } from './src/lib/png.mjs';
+import { loadVacancies, openVacancies, withPosts } from './src/lib/vacancies.mjs';
+import { cloudflareHeaders, htaccess, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
+import { homePage, lastDatePage } from './src/templates/home.mjs';
+import { postPage } from './src/templates/post.mjs';
+import { listPages } from './src/templates/list.mjs';
+import { vacancyPages, eligible, EDU } from './src/templates/vacancies.mjs';
+import { packed } from './src/templates/parts.mjs';
+import * as pages from './src/templates/pages.mjs';
+
+export const ROOT = dirname(fileURLToPath(import.meta.url));
+const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
+const hasPlaceholder = (v) => JSON.stringify(v).includes('CHANGE-ME');
+
+/** @returns {{pages:number, posts:number, drafts:number, warnings:string[], out:string}} */
+export function build({ root = ROOT, out = join(root, 'dist'), production = false, adsPreview = false, today = todayIST(), source = null, vacancies = null, write = true } = {}) {
+  const site = readJson(join(root, 'site.config.json'));
+  const listed = existsSync(join(root, 'official-domains.json')) ? readJson(join(root, 'official-domains.json')).domains.map((d) => d.domain) : [];
+  const warnings = [];
+  if (hasPlaceholder(site)) {
+    const missing = Object.entries(site).filter(([, v]) => hasPlaceholder(v)).map(([k]) => k).join(', ');
+    if (production) throw new Error(`site.config.json में ये चीजें अभी भरी नहीं हैं: ${missing}`);
+    warnings.push(`लाइव करने से पहले site.config.json में भरें: ${missing}`);
+  }
+  const adsOn = site.ads.mode === 'live';
+  if ((adsPreview || adsOn) && !production) site.ads.mode = 'preview'; // on this computer only empty boxes: looking at one's own ads can cost the AdSense account
+  if (production && site.ads.mode === 'preview') throw new Error('ads.mode "preview" सिर्फ देखने के लिए है; लाइव साइट के लिए "off" या "live" रखें');
+  if (adsOn && !/^ca-pub-\d{16}$/.test(site.ads.client)) throw new Error('ads.client "ca-pub-" और 16 अंकों का होना चाहिए');
+  const base = hasPlaceholder(site.url) ? 'http://127.0.0.1:4701' : new URL(site.url).origin;
+  if (production) for (const v of [site.name, site.nameEn, new URL(base).hostname]) if (nameProblem(v)) throw new Error(`वेबसाइट का नाम बदलें: ${nameProblem(v)}`);
+  if (production && !base.startsWith('https://')) throw new Error('site.config.json में url https:// से शुरू होना चाहिए');
+
+  if (production) { // The site is made only from our own code. Other people's packages are the usual way in for attackers.
+    const pk = existsSync(join(root, 'package.json')) ? readJson(join(root, 'package.json')) : {};
+    if (['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].some((k) => Object.keys(pk[k] || {}).length) || existsSync(join(root, 'node_modules'))) throw new Error('बाहर का कोड (npm package या node_modules) मिला। लाइव साइट सिर्फ अपने कोड से बनती है; पहले उसे हटाएँ');
+  }
+
+  // Posts: published ones must pass every check, drafts are left out.
+  const all = source ?? loadPosts(join(root, 'content', 'posts'));
+  const posts = [];
+  for (const p of all) {
+    if (p.status !== 'published') continue;
+    if (p.sample && production) { warnings.push(`${p.slug}: नमूना पोस्ट लाइव साइट में नहीं डाली गई`); continue; }
+    const r = checkPost(p, { today, listed });
+    if (r.errors.length) throw new Error(`${p.slug}: ${r.errors.join('; ')}`);
+    r.warnings.forEach((w) => warnings.push(`${p.slug}: ${w}`));
+    posts.push(p);
+  }
+  posts.sort(byNewest);
+  // The list of all open vacancies: the short rows and our own full posts together.
+  const open = openVacancies(vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json')), { today, listed, warn: (m) => warnings.push(m) });
+  const rows = withPosts(open, posts.filter((p) => !p.sample || !production), today, (m) => warnings.push(m));
+
+  // Everything is prepared in memory first. If any page fails, the finished site on disk stays untouched.
+  const files = new Map(); const urls = []; let count = 0;
+  const put = (path, body) => {
+    const p = path.replace(/^\//, '');
+    if (!p || p.split('/').includes('..')) throw new Error('गलत पता: ' + path);
+    if (files.has(p)) throw new Error(`एक ही पते पर दो पेज: ${path}`);
+    files.set(p, Buffer.isBuffer(body) ? body : Buffer.from(body, 'utf8'));
+  };
+  const page = (path, body, { sitemap = true, mod = '' } = {}) => {
+    put(path.endsWith('/') ? path + 'index.html' : path, body); count++;
+    if (sitemap && !body.includes('content="noindex')) urls.push([path, mod]);
+  };
+
+  // Scripts and styles get a fingerprint in their name, so browsers can keep them for a year.
+  const names = {};
+  for (const f of readdirSync(join(root, 'src', 'assets'))) {
+    if (!/^[a-z-]+\.(js|css)$/.test(f)) throw new Error(`src/assets/${f}: इस फोल्डर की हर फाइल सबको दिखती है। यहाँ सिर्फ .js और .css रखें`);
+    const body = readFileSync(join(root, 'src', 'assets', f));
+    if (f === 'sw.js') { put('sw.js', body); continue; }
+    const h = createHash('sha256').update(body).digest('hex').slice(0, 10);
+    names[f] = `/assets/${f.replace(/(\.\w+)$/, `.${h}$1`)}`; put(names[f].slice(1), body);
+  }
+  const pack = Buffer.from(JSON.stringify(rows.map(packed)), 'utf8'), data = `/assets/bharti.${createHash('sha256').update(pack).digest('hex').slice(0, 10)}.json`; put(data.slice(1), pack);
+  const groups = { state: {}, qual: {}, exam: {} };
+  for (const p of posts) { (groups.state[p.state] ??= []).push(p); if (['job', 'admission'].includes(p.type)) for (const q of p.quals) if (EDU.includes(q)) (groups.qual[q] ??= []).push(p); }
+  const near = { state: Object.groupBy(rows, (r) => r.state), qual: Object.fromEntries(EDU.map((q) => [q, eligible(rows, q)])) };
+  for (const s of Object.keys(near.state)) groups.state[s] ??= []; for (const q of EDU) if (near.qual[q].length) groups.qual[q] ??= [];
+  for (const p of posts) { const k = examKey(p.exam); if (isSlug(k)) (groups.exam[k] ??= []).push(p); }
+  for (const k of Object.keys(groups.exam)) if (groups.exam[k].length < 2) delete groups.exam[k];
+  const biggest = Object.fromEntries(Object.entries(near.state).map(([s, l]) => [s, [...l].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, 12)]));
+  const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
+
+  const newest = posts[0]?.updatedOn || posts[0]?.createdOn || today;
+  page('/', homePage(ctx), { mod: newest });
+  for (const p of posts) { let body; try { body = postPage(ctx, p); } catch (e) { throw new Error(`${p.slug}: ${e.message}`); } page(`/${p.slug}/`, body, { mod: p.updatedOn || p.createdOn }); }
+  const lists = [
+    ...Object.entries(TYPES).map(([k, T]) => ({ base: `/${T.path}/`, title: `${T.hi} (${T.en}) ${ctx.year}`, desc: `${T.hi} की ताज़ा सूची, आखिरी तारीख और आधिकारिक लिंक के साथ।`, intro: k === 'job' ? 'आखिरी तारीख के क्रम में। पंचायत से केंद्र तक सभी भर्तियाँ "भर्तियाँ" पेज पर हैं।' : 'सबसे नई सूचना सबसे ऊपर है। हर पेज पर आधिकारिक स्रोत और मिलान की तारीख लिखी है।', posts: ['result', 'answer-key'].includes(k) ? posts.filter((p) => p.type === k).sort((a, b) => (b.dates.resultDate || b.updatedOn || b.createdOn).localeCompare(a.dates.resultDate || a.updatedOn || a.createdOn)) : posts.filter((p) => p.type === k), rows: k === 'job' ? rows.filter((r) => r.page && r.kind !== 'admission') : [] })),
+    ...Object.keys(groups.state).map((s) => ({ base: `/state/${s}/`, title: `${STATES[s]}: सरकारी भर्ती और रिजल्ट`, desc: `${STATES[s]} की खुली सरकारी भर्तियाँ, पंचायत और जिले से लेकर राज्य तक, आखिरी तारीख के साथ। एडमिट कार्ड और रिजल्ट भी।`, intro: near.state[s] ? `${near.state[s].length} खुली भर्तियाँ, सबसे छोटे स्तर से ऊपर की ओर।` : `${STATES[s]} से जुड़ी सभी सूचनाएँ, नई सबसे ऊपर।`, posts: groups.state[s], rows: near.state[s] || [], grouped: true, query: `#state=${s}`, thin: groups.state[s].length + (near.state[s]?.length || 0) < 5 })),
+    ...Object.keys(groups.qual).map((q) => ({ base: `/yogyata/${q}/`, title: `${QUALS[q].hi} के लिए सरकारी भर्ती`, desc: `${QUALS[q].hi} उम्मीदवारों के लिए सरकारी भर्ती की सूची।`, intro: `जो भर्तियाँ ${QUALS[q].hi} वाले भर सकते हैं, आखिरी तारीख के क्रम में।`, posts: groups.qual[q], rows: near.qual[q], query: `#edu=${q}`, thin: groups.qual[q].length + near.qual[q].length < 5 })),
+    // One lasting address per exam, whatever the year: links and trust collect here instead of starting again each time.
+    ...Object.keys(groups.exam).map((k) => ({ base: `/pariksha/${k}/`, title: `${examName(k)}: भर्ती, एडमिट कार्ड, रिजल्ट और सिलेबस`, desc: `${examName(k)} की सभी सूचनाएँ एक जगह: आवेदन, परीक्षा की तारीख, एडमिट कार्ड, आंसर की और रिजल्ट।`, intro: `${examName(k)} से जुड़ी हर सूचना यहीं जुड़ती रहेगी, नई सबसे ऊपर। पुराने साल की सूचनाएँ भी यहीं मिलेंगी।`, posts: groups.exam[k], thin: groups.exam[k].length < 3 })),
+  ];
+  for (const l of lists) for (const x of listPages(ctx, l)) page(x.path, x.html, { mod: l.posts[0]?.updatedOn || '' });
+  for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: today });
+  page('/last-date/', lastDatePage(ctx), { mod: newest });
+  page('/search/', pages.searchPage(ctx)); page('/mere-liye/', pages.finderPage(ctx)); page('/tools/', pages.toolsPage(ctx));
+  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false });
+
+  // Text pages: first line "# title", second line "> description", {{name}} is filled from site.config.json.
+  const dir = join(root, 'content', 'pages');
+  for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.md')).sort() : []) {
+    const flags = { ads: adsOn, analytics: !!site.cloudflareAnalyticsToken };
+    // {{#ads}}...{{/ads}} stays only when ads are on, {{^ads}}...{{/ads}} only when they are off: the policy always matches the settings.
+    const text = readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').replace(/\{\{([#^])(\w+)\}\}([\s\S]*?)\{\{\/\2\}\}/g, (m, how, k, body) => { if (!(k in flags)) throw new Error(`${f}: ${k}`); return flags[k] === (how === '#') ? body : ''; }).replace(/\{\{(\w+)\}\}/g, (m, k) => {
+      const v = k === 'host' ? new URL(base).host : site[k];
+      if (typeof v !== 'string' && typeof v !== 'number') throw new Error(`${f}: ${m} site.config.json में नहीं है`);
+      return String(v).includes('CHANGE-ME') ? '(यहाँ आपकी जानकारी आएगी)' : v;
+    });
+    const m = /^# (.+)\n+> (.+)\n([\s\S]*)$/.exec(text.trim());
+    if (!m) throw new Error(`${f}: पहली लाइन "# शीर्षक" और दूसरी "> विवरण" होनी चाहिए`);
+    const slug = f.slice(0, -3); if (!NO_AD_PATHS.includes(`/${slug}/`)) throw new Error(`${f}: नया नीति पेज पहले src/lib/headers.mjs की NO_AD_PATHS सूची में जोड़ें`); page(`/${slug}/`, pages.textPage(ctx, { slug, title: m[1], desc: m[2], text: m[3] }));
+  }
+
+  put('search-index.json', JSON.stringify(posts.filter((p) => !p.sample || !production).slice(0, 6000).map((p) => ({ s: p.slug, t: p.title, o2: p.org, k: [p.titleHi, p.shortTitle, p.org, p.advtNo, STATES[p.state], TYPES[p.type].hi, TYPES[p.type].en].filter(Boolean).join(' '), c: p.type, r: p.state, q: p.quals, e: p.dates.applyEnd, a: [p.age.min, p.age.max], o: p.age.asOn, m: p.age.maxOn || undefined, b: p.dates.applyStart || undefined, bt: p.tentative.includes('applyStart') || undefined, x: p.cancelled || undefined, l: p.tentative.includes('applyEnd') || undefined, u: p.updatedOn || p.createdOn }))));
+  put('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description><language>hi</language><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>${posts.filter((p) => !p.sample).slice(0, 40).map((p) => `<item><title>${esc(p.cancelled ? `भर्ती रद्द: ${p.title}` : p.title)}</title><link>${base}/${p.slug}/</link><guid isPermaLink="true">${base}/${p.slug}/</guid><pubDate>${new Date((p.updatedOn || p.createdOn) + 'T03:30:00Z').toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join('')}</channel></rss>`);
+  const maps = []; for (let i = 0; i * 5000 < urls.length; i++) maps.push(urls.slice(i * 5000, (i + 1) * 5000));
+  maps.forEach((m, i) => put(maps.length === 1 ? 'sitemap.xml' : `sitemap-${i + 1}.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${m.map(([u, d]) => `<url><loc>${base}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('')}</urlset>`));
+  if (maps.length > 1) put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${maps.map((_, i) => `<sitemap><loc>${base}/sitemap-${i + 1}.xml</loc></sitemap>`).join('')}</sitemapindex>`);
+  const training = ['GPTBot', 'CCBot', 'Google-Extended', 'Applebot-Extended', 'ClaudeBot', 'meta-externalagent', 'Bytespider', 'Amazonbot'];
+  put('robots.txt', `User-agent: *\nAllow: /\n${site.blockAiTraining ? `\n# These collect text to train AI models. Search engines are not affected.\n${training.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /\n` : ''}\nSitemap: ${base}/sitemap.xml\n`);
+  if (site.ads.mode === 'live') put('ads.txt', [`google.com, ${site.ads.client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`, ...site.ads.extraAdsTxt].join('\n') + '\n');
+  if (!hasPlaceholder(site.securityEmail)) put('.well-known/security.txt', `Contact: mailto:${site.securityEmail}\nExpires: ${new Date(Date.parse(today) + 330 * 864e5).toISOString()}\nPreferred-Languages: hi, en\nCanonical: ${base}/.well-known/security.txt\n`);
+  put('speculation.json', JSON.stringify(SPECULATION));
+  put('_headers', cloudflareHeaders(site)); put('.htaccess', htaccess(site));
+  put('site.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, start_url: '/', scope: '/', display: 'minimal-ui', lang: 'hi', background_color: '#47102f', theme_color: '#47102f', icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })) }));
+  for (const s of [192, 512]) put(`icon-${s}.png`, png(s, s, '#47102f', emblem(s * 0.2, s * 0.2, s * 0.6)));
+  put('og.png', existsSync(join(root, 'src', 'og.png')) ? readFileSync(join(root, 'src', 'og.png')) : png(1200, 630, '#47102f', [['#ffd21f', 0, 606, 1200, 24], ...emblem(430, 135, 340)]));
+  put('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#47102f"/><path fill="#fff" d="M9 6h15l7 7v21H9z"/><path stroke="#47102f" stroke-width="2.6" d="M13 17h11M13 23h7"/><path fill="#ffd21f" d="M20 23h15v12H20z"/><path stroke="#47102f" stroke-width="2.6" fill="none" d="m23.5 29 3 3 5.5-6"/></svg>');
+
+  for (const p of posts) for (const u of bodyLinks(p.body)) { const f = /^\/([^?#]*)/.exec(u)?.[1]; if (f !== undefined && !files.has(f) && !files.has(f.replace(/\/?$/, '/index.html').replace(/^\//, ''))) warnings.push(`${p.slug}: इसमें हमारे ऐसे पेज का लिंक है जो अब नहीं है: ${u}`); }
+
+  const changed = write ? writeChanged(out, files) : { files };
+  return { pages: count, posts: posts.length, open: rows.length, drafts: all.length - posts.length, warnings, out, ...changed };
+}
+
+const LIST = '.build-files.json';
+/** Writes only files whose content changed, and removes only files that an earlier build made. */
+export function writeChanged(out, files) {
+  let written = 0, removed = 0; const base = resolve(out); mkdirSync(base, { recursive: true });
+  const made = new Set();
+  for (const [p, body] of files) {
+    const f = join(base, p); let same = false;
+    try { same = readFileSync(f).equals(body); } catch { /* new file */ }
+    if (same) continue;
+    const d = dirname(f); if (!made.has(d)) { mkdirSync(d, { recursive: true }); made.add(d); }
+    writeFileSync(f, body); written++;
+  }
+  const listFile = base + LIST; let old = [];
+  try { old = JSON.parse(readFileSync(listFile, 'utf8')); } catch { /* first build */ }
+  for (const p of old) {
+    const f = resolve(base, String(p));
+    if (!files.has(p) && f.startsWith(base + sep) && existsSync(f)) { rmSync(f); removed++; }
+  }
+  writeFileSync(listFile, JSON.stringify([...files.keys()]));
+  return { written, removed };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = process.argv.slice(2);
+  try {
+    const t = performance.now();
+    const o = a.indexOf('--out');
+    const r = build({ production: a.includes('--production'), adsPreview: a.includes('--ads-preview'), ...(o >= 0 ? { out: resolve(a[o + 1]) } : {}) });
+    r.warnings.forEach((w) => console.log('ध्यान दें: ' + w));
+    console.log(`साइट बन गई: ${r.pages} पेज, ${r.posts} पोस्ट, ${r.drafts} ड्राफ्ट, ${r.written} फाइलें बदलीं (${Math.round(performance.now() - t)} ms)\n${r.out}`);
+  } catch (e) { console.error('साइट नहीं बनी: ' + e.message); process.exitCode = 1; }
+}

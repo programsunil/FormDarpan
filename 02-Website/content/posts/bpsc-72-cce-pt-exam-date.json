@@ -1,0 +1,86 @@
+{
+  "slug": "bpsc-72-cce-pt-exam-date",
+  "type": "admit-card",
+  "status": "published",
+  "sample": false,
+  "featured": true,
+  "title": "BPSC 72वीं PT 17 जनवरी 2027 को, 12 से 2 बजे: Admit Card अभी नहीं आया",
+  "titleHi": "एकीकृत 72वीं संयुक्त (प्रारंभिक) प्रतियोगिता परीक्षा",
+  "shortTitle": "BPSC 72वीं PT की तारीख",
+  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "advtNo": "",
+  "state": "bihar",
+  "quals": [],
+  "exam": "bpsc-72-cce",
+  "totalPosts": null,
+  "summary": "BPSC की एकीकृत 72वीं संयुक्त प्रारंभिक परीक्षा 17 जनवरी 2027 को दोपहर 12 से 2 बजे तक होगी। एडमिट कार्ड का लिंक और तारीख आयोग ने इस सूचना में नहीं दी है।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2027-01-17",
+    "resultDate": ""
+  },
+  "otherDates": [
+    {
+      "label": "परीक्षा का समय",
+      "text": "दोपहर 12:00 से 2:00 बजे"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "text": "तारीख अभी नहीं बताई गई"
+    }
+  ],
+  "fees": [],
+  "feeNote": "",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": ""
+  },
+  "tables": [],
+  "selection": [],
+  "howTo": [],
+  "documents": [],
+  "body": "## अभी क्या करें\n- [BPSC के लॉगिन पेज](https://bpsconline.bihar.gov.in/candidate/login) पर अपना पासवर्ड अभी जाँच लें, ताकि एडमिट कार्ड वाले दिन दिक्कत न हो।\n- फॉर्म की कॉपी और अपना फोटो वाला पहचान पत्र ढूँढकर रखें।\n- एडमिट कार्ड सिर्फ आयोग की साइट से निकालें। WhatsApp पर आई PDF या \"एडमिट कार्ड ऐप\" पर भरोसा मत करें।\n\nएडमिट कार्ड आते ही इसी पेज पर सीधा लिंक लगेगा। यह पेज सेव कर लें।",
+  "links": [
+    {
+      "kind": "login",
+      "label": "BPSC लॉगिन",
+      "url": "https://bpsconline.bihar.gov.in/candidate/login",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "परीक्षा की तारीख वाली सूचना (PDF)",
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "BPSC की वेबसाइट",
+      "url": "https://bpsc.bihar.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "परीक्षा कहाँ होगी?",
+      "a": "सूचना में लिखा है कि परीक्षा राज्य के जिलों में होगी। आपका केंद्र एडमिट कार्ड पर मिलेगा।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BPSC की आवश्यक सूचना",
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-26",
+  "createdOn": "2026-12-26",
+  "updatedOn": "2026-12-26",
+  "changes": []
+}

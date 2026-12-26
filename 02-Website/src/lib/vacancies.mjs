@@ -1,0 +1,104 @@
+// The list of every open government vacancy: short rows, one file (content/vacancies.json), no page of their own.
+// The same check runs in the panel and in the build. A row with a mistake is left out and named; it never stops the site.
+import { readFileSync, existsSync } from 'node:fs';
+import { isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi } from './util.mjs';
+import { STATES, QUALS, officialKind, movedTo, SHORTENERS } from './taxonomy.mjs';
+
+/** Kinds of vacancy, in the order they are shown. */
+export const KINDS = { regular: 'पक्की नौकरी', contract: 'संविदा', apprentice: 'अप्रेंटिस', walkin: 'वॉक-इन इंटरव्यू', exam: 'पात्रता परीक्षा' };
+export const MODES = { online: 'ऑनलाइन', offline: 'डाक या दफ्तर में', walkin: 'सीधे इंटरव्यू' };
+/** Where the job is given out, from the top down to the village. */
+export const LEVELS = { central: 'केंद्र सरकार', state: 'राज्य', district: 'जिला', city: 'नगर निगम, नगर पालिका', village: 'पंचायत, वार्ड, आँगनवाड़ी' };
+export const MAX_ROWS = 3000;
+export const LIM = { place: 80, id: 80, org: 120, orgHi: 120, title: 130, titleHi: 130, advt: 80, note: 220, proof: 400, url: 900 };
+
+const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufffe\uffff]/g, '').replace(/ {2,}/g, ' ').trim().slice(0, max).replace(/[\ud800-\udbff]$/, '').toWellFormed() : '');
+const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
+
+/** Rebuild a row from known fields only. */
+export function cleanVacancy(v) {
+  v = v && typeof v === 'object' ? v : {};
+  const n = v.posts === '' || v.posts === null || v.posts === undefined ? null : Number(v.posts);
+  const quals = Object.keys(QUALS).filter((q) => Array.isArray(v.quals) && v.quals.includes(q));
+  return {
+    id: str(v.id, LIM.id), org: str(v.org, LIM.org), orgHi: str(v.orgHi, LIM.orgHi), title: str(v.title, LIM.title), titleHi: str(v.titleHi, LIM.titleHi),
+    posts: Number.isInteger(n) && n > 0 && n < 1e7 ? n : null, state: pick(STATES, v.state), quals, kind: pick(KINDS, v.kind), advt: str(v.advt, LIM.advt),
+    applyStart: str(v.applyStart, 10), applyEnd: str(v.applyEnd, 10), notice: str(v.notice, LIM.url), apply: str(v.apply, LIM.url), mode: pick(MODES, v.mode),
+    level: pick(LEVELS, v.level, v.state === 'all-india' ? 'central' : 'state'), place: str(v.place, LIM.place), note: str(v.note, LIM.note), post: str(v.post, 80), checkedOn: str(v.checkedOn, 10), proof: str(v.proof, LIM.proof), hidden: v.hidden === true,
+  };
+}
+
+const far = '9999-12-31';
+const SPAM = /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
+/** @returns {{errors:string[], warnings:string[]}} errors keep the row off the site */
+export function checkVacancy(v, { today, listed = [] } = {}) {
+  const errors = [], warnings = [];
+  if (!isSlug(v.id)) errors.push('पहचान (id) सिर्फ छोटे अंग्रेज़ी अक्षर, अंक और - से बने');
+  for (const [k, n] of [['org', 'विभाग का नाम (अंग्रेज़ी)'], ['orgHi', 'विभाग का नाम (हिंदी)'], ['title', 'भर्ती का नाम (अंग्रेज़ी)'], ['titleHi', 'भर्ती का नाम (हिंदी)']]) if (v[k].length < 2) errors.push(`${n} लिखें`);
+  if (/[<>]/.test(v.title + v.titleHi)) errors.push('भर्ती के नाम में < या > नहीं चलता; "से कम" या "से ज़्यादा" लिखें');
+  const spam = SPAM.exec([v.org, v.orgHi, v.title, v.titleHi, v.note, v.notice, v.apply].join(' '));
+  if (spam) errors.push(`"${spam[0]}" मिला। हैक हुई साइटों में यही भरा जाता है`);
+  if (!v.state) errors.push('राज्य चुनें'); if (!v.kind) errors.push('भर्ती का प्रकार चुनें'); if (!v.mode) errors.push('आवेदन का तरीका चुनें'); if (!v.quals.length) errors.push('योग्यता चुनें');
+  for (const [k, n] of [['applyStart', 'शुरू होने की तारीख'], ['applyEnd', 'आखिरी तारीख'], ['checkedOn', 'मिलान की तारीख']]) if (v[k] && !isDate(v[k])) errors.push(`${n} सही नहीं है: ${v[k]}`);
+  if (!v.applyEnd && !v.note) errors.push('आखिरी तारीख लिखें, या "ध्यान दें" में बताएँ कि तारीख कब आएगी');
+  if (isDate(v.applyStart) && isDate(v.applyEnd) && v.applyStart > v.applyEnd) errors.push('आखिरी तारीख शुरू होने की तारीख से पहले की है');
+  if (today && isDate(v.applyEnd) && daysBetween(today, v.applyEnd) > 400) errors.push(`आखिरी तारीख एक साल से ज़्यादा दूर है (${dateHi(v.applyEnd)}); साल जाँचें`);
+  if (!isDate(v.checkedOn)) errors.push('मिलान की तारीख लिखें'); else if (today && v.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
+  if (v.post && !isSlug(v.post)) errors.push('पूरी पोस्ट का पता सही नहीं है');
+  if (!v.notice) errors.push('आधिकारिक नोटिस का पता डालें');
+  for (const [k, n] of [['notice', 'नोटिस'], ['apply', 'आवेदन']]) {
+    if (!v[k]) continue; const u = safeUrl(v[k]), host = hostOf(u ?? '');
+    if (!u || !v[k].startsWith('https://')) errors.push(`${n} का पता https:// से शुरू होना चाहिए`);
+    else if (host === 'wa.me' || SHORTENERS.has(host)) errors.push(`${n}: छोटा किया हुआ लिंक (${host}) मना है`);
+    else if (!officialKind(host, listed)) errors.push(`${n}: ${host} सरकारी पता या जाँची हुई सूची में नहीं है`);
+    const m = movedTo(host); if (m) (m.dead ? errors : warnings).push(`${n}: ${host} पुराना पता है, नया ${m.to} है`);
+  }
+  if (v.mode === 'online' && !v.apply) warnings.push('ऑनलाइन आवेदन का पता नहीं है; पाठक को नोटिस से ढूँढ़ना पड़ेगा');
+  if (today && isDate(v.applyEnd) && v.applyEnd < today) warnings.push('आखिरी तारीख निकल गई; साइट पर नहीं दिखेगी');
+  return { errors, warnings };
+}
+
+/** @returns {object[]} cleaned rows; a damaged file stops the build with its name */
+export function loadVacancies(file) {
+  if (!existsSync(file)) return [];
+  let j; try { j = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { throw new Error(`vacancies.json: फाइल पढ़ी नहीं जा सकी (${e.message})`); }
+  if (!Array.isArray(j?.items)) throw new Error('vacancies.json: सूची (items) नहीं मिली');
+  if (j.items.length > MAX_ROWS) throw new Error(`vacancies.json: ${j.items.length} लाइनें हैं, ${MAX_ROWS} से ज़्यादा नहीं चलतीं`);
+  return j.items.map(cleanVacancy);
+}
+
+/** Rows a reader may see today: checked, not hidden, not over. */
+export function openVacancies(all, { today, listed = [], warn = () => {} }) {
+  const seen = new Set(), out = [];
+  for (const v of all) {
+    if (v.hidden || (isDate(v.applyEnd) && v.applyEnd < today)) continue;
+    const { errors } = checkVacancy(v, { today, listed });
+    if (seen.has(v.id)) errors.push('यही पहचान (id) दो बार है');
+    if (errors.length) { warn(`भर्ती सूची, ${v.id || v.title || 'बिना नाम'}: ${errors.join('; ')}`); continue; }
+    if (!v.applyEnd && daysBetween(v.checkedOn, today) > 21) warn(`भर्ती सूची, ${v.id}: आखिरी तारीख नहीं है और ${dateHi(v.checkedOn)} के बाद नहीं मिलाई गई`);
+    seen.add(v.id); out.push(v);
+  }
+  return sortRows(out);
+}
+/** The soonest last date first, on the same day the one with more posts; rows without a date at the end. */
+export const sortRows = (rows) => rows.sort((a, b) => (a.applyEnd || far).localeCompare(b.applyEnd || far) || (b.posts || 0) - (a.posts || 0) || a.id.localeCompare(b.id));
+
+const CITY = /नगर (?:निगम|पालिका|परिषद|पंचायत)/;
+/** Our own full posts stand in the same list. `page` is the address of the post; the short row for the same notice gives way to it. */
+export function withPosts(vacancies, posts, today, warn = () => {}) {
+  const link = (p, k) => p.links.find((l) => l.kind === k && l.url.startsWith('https://'))?.url || '';
+  const used = new Set(), own = [], byNotice = new Map(), byPost = new Map(vacancies.filter((v) => v.post).map((v) => [v.post, v]));
+  for (const v of vacancies) { const k = `${v.state} ${v.notice}`; byNotice.set(k, byNotice.has(k) ? null : v); } // one address for several vacancies proves nothing
+  for (const p of posts) {
+    const seen = byPost.get(p.slug) || (link(p, 'notification') && byNotice.get(`${p.state} ${link(p, 'notification')}`));
+    if (p.cancelled && ['job', 'admission'].includes(p.type)) { if (seen) used.add(seen); else warn(`${p.slug}: यह भर्ती रद्द है। देखें कि "भर्ती सूची" में इसी की छोटी लाइन तो नहीं बची`); }
+    if (p.cancelled || !['job', 'admission'].includes(p.type) || (isDate(p.dates.applyEnd) ? p.dates.applyEnd < today : !(p.dates.applyStart > today) && !(p.dates.applyStart && isDate(p.checkedOn) && daysBetween(p.checkedOn, today) <= 30))) continue;
+    const notice = link(p, 'notification') || link(p, 'official'), twin = seen && !used.has(seen) ? seen : null; if (twin) used.add(twin);
+    const guess = [['applyStart', 'शुरू होने की'], ['applyEnd', 'आखिरी']].filter(([k]) => p.tentative.includes(k)).map(([, n]) => n).join(' और ');
+    const fee = guess ? `फॉर्म की ${guess} तारीख संभावित है` : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd ? `फीस ${dateHi(p.dates.feeEnd)} तक ही जमा होगी` : '';
+    own.push({ id: p.slug, page: `/${p.slug}/`, org: p.org, orgHi: p.org, title: p.title, titleHi: p.shortTitle || p.title, posts: p.totalPosts, state: p.state, quals: p.quals.length ? p.quals : ['any'], kind: p.type === 'admission' ? 'admission' : twin?.kind || 'regular', advt: p.advtNo,
+      applyStart: p.dates.applyStart, applyEnd: p.dates.applyEnd, notice, apply: link(p, 'apply'), mode: twin?.mode || 'online', level: twin?.level || (p.state === 'all-india' ? 'central' : CITY.test(p.org) ? 'city' : 'state'), place: twin?.place || '', note: fee || twin?.note || (p.dates.applyEnd ? '' : 'आखिरी तारीख अभी नहीं आई, नोटिस देखते रहें'), was: twin?.id || '', checkedOn: p.checkedOn });
+  }
+  const slugs = new Set(posts.map((p) => p.slug));
+  return sortRows([...own, ...vacancies.filter((v) => !used.has(v)).map((v) => ({ ...v, id: slugs.has(v.id) ? `${v.id}-suchi` : v.id, page: v.post && slugs.has(v.post) ? `/${v.post}/` : '' }))]);
+}

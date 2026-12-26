@@ -1,0 +1,90 @@
+// Prepares the live website and, with --send, puts it online.
+//   node tools/publish.mjs            build for live + scan + write into live/
+//   node tools/publish.mjs --send     the same, then send live/ to GitHub, from where the host picks it up
+//   --accept <code>                   go on after reading the questions; the code belongs to exactly those questions
+// Exit codes: 0 done, 1 stopped by a problem, 2 needs the owner's confirmation.
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build, writeChanged } from '../build.mjs';
+import { scanFiles, sha256 } from '../src/lib/scan.mjs';
+import { runGit, compareTree, treeOk } from './git.mjs';
+import { dateHi, todayIST, plain } from '../src/lib/util.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const walk = (d, rel = '') => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (rel === '' && e.name === '.git' ? [] : e.isDirectory() ? walk(join(d, e.name), rel + e.name + '/') : [rel + e.name])) : []);
+const show = (s) => String(s).split(/\r?\n/).map(plain).join('\n'); // git's own words, with any screen commands taken out
+const few = (l, n = 12) => l.slice(0, n).join(', ') + (l.length > n ? ` और ${l.length - n} और` : '');
+
+/** Fingerprints of our programs, the policy pages, each setting and each published post. */
+export function identity(root) {
+  const code = {}, cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
+  for (const d of ['src', 'tools', 'admin', 'content/pages']) for (const f of walk(join(root, d))) code[`${d}/${f}`] = sha256(readFileSync(join(root, d, f)));
+  if (existsSync(join(root, 'build.mjs'))) code['build.mjs'] = sha256(readFileSync(join(root, 'build.mjs')));
+  const settings = {}; for (const [k, v] of Object.entries(cfg)) if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) settings[`${k}.${k2}`] = v2; else settings[k] = v;
+  const posts = {}; for (const f of walk(join(root, 'content/posts'))) { const b = readFileSync(join(root, 'content/posts', f)); if (JSON.parse(b).status === 'published') posts[f.replace(/\.json$/, '')] = sha256(b); }
+  const list = join(root, 'content/vacancies.json'); if (existsSync(list)) posts._vacancies = sha256(readFileSync(list)); // the list of vacancies counts as one more piece of content
+  return { code, settings, posts };
+}
+const differs = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).sort();
+/** The policy text as readers see it, without its date. */
+const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
+
+export function publish({ root = ROOT, send = false, accept = '', today, git = runGit, message = 'content update' } = {}) {
+  const out = join(root, 'live'), seenFile = join(root, 'data', 'published.json'), say = [], json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d), stop = (...m) => ({ code: 1, text: [...say, ...m].join('\n') });
+  const r = build({ root, out, production: true, write: false, ...(today ? { today } : {}) });
+  r.warnings.forEach((w) => say.push('ध्यान दें: ' + w));
+  const site = json(join(root, 'site.config.json')), listed = json(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain), seen = json(seenFile, { hosts: [], pages: 0 }), now = identity(root), policy = { text: policyOf(r.files, site.policyDate), date: site.policyDate };
+  const day = dateHi(today ?? todayIST()), wrote = json(join(root, 'data', 'posts-seen.json'), {}), first = !seen.settings || !seen.listed || !seen.code || !seen.posts;
+  const s = scanFiles(r.files, { site, base: new URL(site.url).origin, listed });
+  for (const f of walk(out)) if (!r.files.has(f) && !json(out + '.build-files.json', []).includes(f)) s.problems.push(`live/${f}: यह फाइल हमने नहीं बनाई। देखें कि यह कहाँ से आई, फिर हटाएँ।`);
+  if (seen.policy && seen.policy.text !== policy.text && seen.policy.date === policy.date && policy.date !== day) s.problems.push(`प्राइवेसी या कुकी नीति बदली है, पर उसकी तारीख पुरानी है। एडमिन की सेटिंग में "नीति की तारीख" में यह लिखें: ${day}`);
+  if (seen.posts?._vacancies && !now.posts._vacancies) s.problems.push('भर्ती सूची की फाइल (content/vacancies.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ');
+  if (s.problems.length) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', ...s.problems);
+  if (r.files.size > 18000) say.push(`ध्यान दें: ${r.files.size} फाइलें हो गई हैं। Cloudflare के मुफ्त प्लान की सीमा 20,000 है; बहुत पुरानी पोस्ट हटाने या प्लान बदलने की तैयारी करें।`);
+
+  const ask = [], fresh = s.hosts.filter((h) => !seen.hosts.includes(h));
+  if (fresh.length) ask.push(`ये साइटें पहली बार हमारे पेजों में आई हैं। हर एक खोलकर पक्का करें कि सही है: ${fresh.join(', ')}`);
+  if (seen.open > 20 && r.open < seen.open * 0.6) ask.push(`खुली भर्तियाँ अचानक घट गईं: ${seen.open} से ${r.open}। तारीख निकलने से इतनी एक साथ कम हुई हों तो ठीक है; वरना पैनल में भर्ती सूची देखें`);
+  if (seen.pages && r.pages < seen.pages * 0.8 && seen.pages - r.pages > 5) ask.push(`पेज अचानक घट गए: ${seen.pages} से ${r.pages}`);
+  if (seen.pages && r.pages > seen.pages * 1.5 && r.pages - seen.pages > 60) ask.push(`पेज अचानक बढ़ गए: ${seen.pages} से ${r.pages}`);
+  if (first) { // Nothing to compare with: the first launch, a new computer, or somebody removed the memory. Then every line that matters is shown.
+    const c = site.ads || {}; ask.push(`इस कंप्यूटर से पहली बार भेज रहे हैं, इसलिए ये बातें एक बार मिला लें। एक लाइन भी अनजान या गलत लगे तो आगे न बढ़ें।
+   पता: ${site.url}\n   संचालक: ${site.ownerName}, ${site.city}\n   ईमेल: ${[...new Set([site.email, site.grievanceEmail, site.securityEmail])].join(', ')}\n   विज्ञापन: ${c.mode === 'live' ? c.client : 'बंद'}${c.extraAdsTxt?.length ? `, ads.txt की और लाइनें: ${c.extraAdsTxt.join(' / ')}` : ''}
+   सोशल: ${Object.values(site.social || {}).filter(Boolean).join(', ') || 'कोई नहीं'}\n   गिनती वाला टूल: ${site.cloudflareAnalyticsToken || 'बंद'}\n   Google और Bing के कोड: ${[site.googleVerification, site.bingVerification].filter(Boolean).join(', ') || 'कोई नहीं'}\n   .gov.in के बाहर की मानी हुई साइटें (IBPS, LIC जैसी 17 साइटें प्रोग्राम के साथ आई हैं): ${listed.join(', ') || 'कोई नहीं'}\n   पोस्ट (${Object.keys(now.posts).filter((k) => k !== '_vacancies').length}): ${few(Object.keys(now.posts).filter((k) => k !== '_vacancies'), 40)}\n   भर्ती सूची: ${now.posts._vacancies ? 'है, सबसे ऊपर की कुछ भर्तियाँ "सभी सरकारी भर्तियाँ" पेज पर देख लें' : 'खाली'}
+   नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "संपर्क और शिकायत" और "हमारे बारे में" खोलकर पढ़ लें`);
+  } else {
+    const odd = Object.keys(now.posts).filter((k) => now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k]);
+    if (odd.length) ask.push(`ये पोस्ट एडमिन पैनल के बाहर से बदली या जोड़ी गई हैं (बैकअप वापस लाने पर भी ऐसा दिखता है): ${few(odd.map((k) => (k === '_vacancies' ? 'भर्ती सूची' : k)))}\nहर एक खोलकर देखें। बदलाव आपका न हो तो आगे न बढ़ें।`);
+  }
+  if (seen.listed) { const more = listed.filter((d) => !seen.listed.includes(d)); if (more.length) ask.push(`"जाँची हुई साइट" की सूची में ये नई जुड़ी हैं। क्या आपने जोड़ी हैं? ${more.join(', ')}`); }
+  if (seen.settings) { const d = differs(seen.settings, now.settings); if (d.length) ask.push(`ये सेटिंग पिछली बार से बदली हैं। क्या आपने बदली हैं?\n${d.map((k) => `   ${k}: ${JSON.stringify(now.settings[k] ?? '') || '(खाली)'}`).join('\n')}`); }
+  if (seen.code) { const d = differs(seen.code, now.code); if (d.length) ask.push(`वेबसाइट का प्रोग्राम या नीति वाले पेज बदले हैं: ${few(d)}\nआपने खुद या किसी जानकार से नहीं बदलवाया तो "रुकें" दबाएँ और 06-Security की गाइड देखें।`); }
+  const key = sha256(JSON.stringify([ask, now, listed])).slice(0, 12);
+  if (ask.length && accept !== key) return { code: 2, key, text: [...(accept ? ['सवाल पूछने के बाद कुछ और बदला है, इसलिए दोबारा पूछ रहा हूँ।'] : []), ...ask, ...say].join('\n\n') };
+
+  const w = writeChanged(out, r.files); say.push(`लाइव फोल्डर तैयार: ${r.pages} पेज, ${r.posts} पोस्ट; ${w.written} फाइलें बदलीं, ${w.removed} हटीं। स्कैन में कोई गड़बड़ी नहीं मिली।`);
+  if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d, 20)}`); }
+  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(seenFile, JSON.stringify({ hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, policy: sent ? policy : seen.policy, at: new Date().toISOString() })); };
+  if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
+
+  if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');
+  if (git(['rev-parse', '-q', '--verify', 'HEAD'], out).code) git(['symbolic-ref', 'HEAD', 'refs/heads/main'], out); // a fresh clone may start on another name, but the host listens to main
+  const add = git(['add', '-A'], out); if (add.code) return stop(show(add.out));
+  if (git(['diff', '--cached', '--quiet'], out).code) { const c = git(['commit', '-q', '-m', String(message).replace(/[\r\n]+/g, ' ').slice(0, 120)], out); if (c.code) return stop(show(c.out)); } else say.push('पिछली बार से कुछ नहीं बदला।');
+  // The last look before sending: what git holds must be the scanned files, no more, no less, byte for byte.
+  const t = compareTree(git, out, 'HEAD', r.files); if (!treeOk(t)) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया: git में रखी फाइलें हमारी जाँची हुई फाइलों से अलग हैं।', ...(t ? [t.extra.length && `फालतू फाइलें: ${few(t.extra)}`, t.changed.length && `बदली हुई: ${few(t.changed)}`, t.missing.length && `गायब: ${few(t.missing)}`].filter(Boolean) : []), 'किसी ने live फोल्डर के अंदर छेड़छाड़ की हो सकती है। 06-Security की "हैक हो जाए तो" गाइड देखें।');
+  // The branch is named, so a planted rule in live/.git/config cannot send something else.
+  const on = (git(['symbolic-ref', '--short', 'HEAD'], out).text ?? '').trim() || 'main'; if (on !== 'main') return stop('GitHub पर मुख्य शाखा "main" नहीं है, इसलिए नहीं भेजा। GitHub → site-live → Settings में Default branch को main करें, live फोल्डर का नाम बदलें और 03-Hosting की गाइड का clone वाला कदम दोहराएँ।');
+  const p = git(['push', '-u', 'origin', `HEAD:refs/heads/${on}`], out); if (p.code) return stop('GitHub पर नहीं गया:', ...(/rejected|fetch first|non-fast-forward/.test(p.out) ? ['GitHub पर ऐसा बदलाव है जो इस कंप्यूटर से नहीं गया। आपने किसी और जगह से नहीं भेजा तो किसी ने आपका GitHub खाता खोला हो सकता है: पासवर्ड बदलें और 06-Security की "हैक हो जाए तो" गाइड देखें।'] : []), show(p.out));
+  if (!treeOk(compareTree(git, out, '@{u}', r.files))) return stop('GitHub पर पहुँची फाइलें हमारी जाँची हुई फाइलों से अलग हैं। 06-Security की "हैक हो जाए तो" गाइड देखें।');
+  remember(true); say.push('GitHub पर भेज दिया। करीब दो मिनट बाद "लाइव साइट जाँचें" दबाएँ।'); return { code: 0, text: say.join('\n') };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = process.argv.slice(2), after = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
+  try {
+    const m = after('--message'), r = publish({ send: a.includes('--send'), accept: after('--accept') ?? '', ...(m ? { message: m } : {}) });
+    console.log(r.text); if (r.code === 2) console.log(`पुष्टि कोड: ${r.key}`); process.exitCode = r.code;
+  } catch (e) { console.error('साइट तैयार नहीं हुई: ' + e.message); process.exitCode = 1; }
+}

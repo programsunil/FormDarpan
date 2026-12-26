@@ -1,0 +1,55 @@
+// Shared by the list, search, finder and "my list" pages: finds words and draws rows. Nothing leaves the phone.
+const Lookup = (() => {
+  'use strict';
+  const now = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); // date in India, asked anew each time: a page can stay open past midnight
+  const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const num = (n) => Number(n).toLocaleString('en-IN');
+  const MON = ['जन', 'फर', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुल', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'];
+  const day = (s) => Number(s.slice(8)) + ' ' + MON[Number(s.slice(5, 7)) - 1];
+  const left = (d) => Math.round((Date.parse(d) - Date.parse(now())) / 864e5);
+  const STATE = { 'all-india': 'पूरा भारत', bihar: 'बिहार', 'uttar-pradesh': 'उत्तर प्रदेश', jharkhand: 'झारखंड', 'madhya-pradesh': 'मध्य प्रदेश', rajasthan: 'राजस्थान', delhi: 'दिल्ली', haryana: 'हरियाणा', uttarakhand: 'उत्तराखंड', chhattisgarh: 'छत्तीसगढ़', 'west-bengal': 'पश्चिम बंगाल', punjab: 'पंजाब', 'himachal-pradesh': 'हिमाचल प्रदेश', gujarat: 'गुजरात', maharashtra: 'महाराष्ट्र', odisha: 'ओडिशा', assam: 'असम', 'andhra-pradesh': 'आंध्र प्रदेश', telangana: 'तेलंगाना', karnataka: 'कर्नाटक', kerala: 'केरल', 'tamil-nadu': 'तमिलनाडु', goa: 'गोवा', 'jammu-kashmir': 'जम्मू-कश्मीर', ladakh: 'लद्दाख', chandigarh: 'चंडीगढ़', puducherry: 'पुदुचेरी', sikkim: 'सिक्किम', tripura: 'त्रिपुरा', manipur: 'मणिपुर', meghalaya: 'मेघालय', mizoram: 'मिजोरम', nagaland: 'नागालैंड', 'arunachal-pradesh': 'अरुणाचल प्रदेश', 'andaman-nicobar': 'अंडमान-निकोबार', 'dadra-daman-diu': 'दादरा-नगर हवेली और दमन-दीव', lakshadweep: 'लक्षद्वीप' };
+  const QUAL = { any: 'योग्यता नोटिस में', none: 'पढ़ाई की शर्त नहीं', '4th': 'चौथी', '8th': '8वीं', '10th': '10वीं', iti: 'ITI', '12th': '12वीं', diploma: 'डिप्लोमा', graduate: 'ग्रेजुएट', btech: 'B.Tech', bed: 'B.Ed', medical: 'मेडिकल', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
+  const KIND = { regular: '', contract: 'संविदा', apprentice: 'अप्रेंटिस', walkin: 'वॉक-इन', exam: 'परीक्षा का फॉर्म', admission: 'एडमिशन' };
+  // How far each pass reaches, as in canApply() of taxonomy.mjs.
+  const RANK = { '4th': 0.5, '8th': 1, '10th': 2, '12th': 3, graduate: 4, pg: 5, phd: 6 }, HAS = { ...RANK, iti: 2, diploma: 2, medical: 3, btech: 4, bed: 4, law: 4 };
+  const canApply = (mine, asked) => asked.some((q) => q === 'none' || q === mine || (RANK[q] > 0 && RANK[q] <= (HAS[mine] || 0)));
+
+  // The same word in Hindi and English, and the ways people spell it.
+  const tidy = (s) => String(s).toLowerCase().normalize('NFC').replace(/[\u200b-\u200d]/g, '').replace(/\u093c/g, '').replace(/\u0901/g, '\u0902').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  // Two words that mean one thing are joined before anything else happens, in the search and in the text alike.
+  const PHRASE = [['प्रवेश पत्र', 'एडमिट कार्ड'], ['उत्तर कुंजी', 'आंसरकी'], ['answer key', 'आंसरकी'], ['आंसर की', 'आंसरकी'], ['डाक से', ''], ['पोस्ट ऑफिस', 'डाकघर'], ['post office', 'डाकघर'], ['india post', 'डाकघर'], ['भारतीय डाक', 'डाकघर'], ['डाक विभाग', 'डाकघर'], ['डाक सेवक', 'डाकघर सेवक'], ['सफाई कर्मचारी', 'सफाईकर्मी'], ['सफाई कर्मी', 'सफाईकर्मी'], ['होम गार्ड', 'होमगार्ड'], ['home guard', 'होमगार्ड'], ['नगर निगम', 'नगरनिगम'], ['नगर पालिका', 'नगरपालिका'], ['नगर परिषद', 'नगरपरिषद'], ['नगर पंचायत', 'नगरपंचायत'], ['nagar nigam', 'नगरनिगम'], ['municipal corporation', 'नगरनिगम']].map((p) => p.map(tidy));
+  const plain = (s) => { let t = ' ' + tidy(s) + ' '; for (const [a, b] of PHRASE) t = t.replaceAll(' ' + a + ' ', ' ' + b + ' '); return t.trim(); };
+  const SAME = 'police पुलिस|teacher शिक्षक टीचर अध्यापक|constable सिपाही कांस्टेबल आरक्षी|si दरोगा दारोगा|clerk क्लर्क लिपिक|bank बैंक|railway रेलवे रेल|apprentice अप्रेंटिस अपरेंटिस प्रशिक्षु|nurse नर्स नर्सिंग|engineer इंजीनियर अभियंता|driver ड्राइवर चालक|army सेना आर्मी|court कोर्ट न्यायालय अदालत|doctor डॉक्टर चिकित्सक|professor प्रोफेसर प्राध्यापक|officer अधिकारी पदाधिकारी|anganwadi आंगनबाडी आंगनवाडी|panchayat पंचायत|municipal नगरनिगम नगरपालिका नगरपरिषद नगरपंचायत महानगरपालिका|ssc एसएससी|bpsc बीपीएससी|upsc यूपीएससी|rrb आरआरबी|nhm एनएचएम|ibps आईबीपीएस|worker कार्यकर्ता कार्यकत्री सेविका|helper सहायिका|peon चपरासी परिचारी भृत्य अनुसेवक|sweeper सफाईकर्मी सफाई स्वीपर|guard गार्ड रक्षक|result रिजल्ट परिणाम|admit एडमिट प्रवेशपत्र|answer आंसर आंसरकी|syllabus सिलेबस पाठ्यक्रम|scholarship स्कॉलरशिप छात्रवृत्ति|admission एडमिशन प्रवेश|yojana योजना|bihar बिहार|up यूपी|jharkhand झारखंड|lekhpal लेखपाल|post डाक|card कार्ड|8th 8वीं आठवीं|10th 10वीं दसवीं matric मैट्रिक|12th 12वीं बारहवीं inter इंटर'.split('|').map((l) => l.split(' ').map(plain));
+  const SKIP = /^(भर्ती|भर्तियां|फॉर्म|नौकरी|नौकरियां|पास|pass|naukri|वैकेंसी|सरकारी|की|के|का|में|bharti|vacancy|recruitment|form|job|jobs|sarkari|20\d\d)$/;
+  /** What was typed, as a list of words; each word is a list of spellings that all count. */
+  const words = (q) => plain(q).split(' ').filter((w) => w && !SKIP.test(w)).map((w) => SAME.find((s) => s.includes(w)) || [w]);
+  const ALSO = { 'uttar-pradesh': 'up यूपी', 'madhya-pradesh': 'mp एमपी', 'himachal-pradesh': 'hp हिमाचल', 'andhra-pradesh': 'ap', 'tamil-nadu': 'tn', 'west-bengal': 'wb बंगाल', 'jammu-kashmir': 'jk', uttarakhand: 'uk', delhi: 'ncr' };
+  const hits = (text, want) => want.every((w) => w.some((x) => (x.length < 3 ? (' ' + text + ' ').includes(' ' + x + ' ') : (' ' + text).includes(' ' + x)))); // short words whole, longer ones from the beginning of a word
+
+  const read = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); };
+  let all;
+  /** Every open vacancy, without those whose last date is over by now. */
+  const vacancies = (src) => (all ||= read(src).then((l) => l.map((v) => ({ ...v, text: plain([v.t, v.o, STATE[v.s], v.s, ALSO[v.s], KIND[v.k], v.q.map((q) => QUAL[q]).join(' '), v.x, v.d, v.w, v.l === 'city' ? 'नगर निगम' : ''].join(' ')) }))).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
+  const load = () => read('/search-index.json');
+
+  const link = (href, text, out = true) => { const a = make('a', '', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+  /** One vacancy, the same line as row() in parts.mjs. */
+  function row(v) {
+    const li = make('li'), n = v.e ? left(v.e) : 0, soon = v.b && v.b > now(); li.id = 'v-' + v.i; Object.assign(li.dataset, { n: v.n, b: v.b || '', a: v.d || '', s: STATE[v.s], c: v.c || '' });
+    const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'जल्द' : 'खुली') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'तारीख नोटिस में' : n < 2 ? 'तक ही' : 'दिन'));
+    if (v.e) { cell.dataset.end = v.e; const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
+    const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); who.append(' ', make('span', '', v.o));
+    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g)), who); if (v.w) text.append(make('p', 'n', v.w));
+    const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', 'पद')) : many.append(make('i', '', 'पद नोटिस में'));
+    const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'नोटिस'));
+    acts.append(v.a && !soon ? link(v.a, 'फॉर्म भरें') : make('span', '', soon ? 'फॉर्म ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे इंटरव्यू' : v.m === 'offline' ? 'ऑफलाइन फॉर्म' : 'ऑनलाइन'));
+    li.append(cell, text, make('p', 'f', many, make('span', '', QUAL[qs[0]] + (qs[1] ? ' / ' + QUAL[qs[1]] : ''))), acts);
+    return li;
+  }
+  /** One of our posts, as a line of news. */
+  function item(p) {
+    const a = link('/' + encodeURIComponent(p.s) + '/', '', false), note = p.x ? 'भर्ती रद्द' : p.b && p.b > now() ? 'फॉर्म ' + day(p.b) + (p.bt ? ' (संभावित)' : '') + ' से' : p.e ? (p.e < now() ? 'आवेदन बंद' : 'आखिरी ' + day(p.e) + (p.l ? ' (संभावित)' : '')) : '';
+    a.append(make('b', '', p.t), make('span', '', p.o2 || '')); const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
+  }
+  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, hits, vacancies, load, row, item };
+})();

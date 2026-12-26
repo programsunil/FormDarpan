@@ -1,0 +1,191 @@
+{
+  "slug": "bpsc-prosecution-officer-2026-pt-result",
+  "type": "result",
+  "status": "published",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "BPSC Prosecution Officer PT Result 2026: 3,175 पास, देखें Cut Off",
+  "titleHi": "अभियोजन पदाधिकारी, प्रारंभिक परीक्षा (विज्ञापन 13/2026)",
+  "shortTitle": "BPSC Prosecution Officer PT Result",
+  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "advtNo": "13/2026",
+  "state": "bihar",
+  "quals": [],
+  "exam": "bpsc-prosecution-officer-2026",
+  "totalPosts": null,
+  "summary": "BPSC अभियोजन पदाधिकारी (विज्ञापन 13/2026) की प्रारंभिक परीक्षा का रिजल्ट 19 नवंबर 2026 को आया। 23,218 उम्मीदवार बैठे थे और 3,175 मुख्य परीक्षा के लिए पास हुए। सभी वर्गों का कट ऑफ यहाँ है।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2026-07-15",
+    "resultDate": "2026-11-19"
+  },
+  "tentative": [],
+  "otherDates": [],
+  "fees": [],
+  "feeNote": "",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": ""
+  },
+  "tables": [
+    {
+      "title": "PT का कट ऑफ",
+      "head": [
+        "वर्ग",
+        "कट ऑफ",
+        "महिला का कट ऑफ"
+      ],
+      "rows": [
+        [
+          "अनारक्षित",
+          "169.50",
+          "169.00"
+        ],
+        [
+          "EWS",
+          "151.50",
+          "146.50"
+        ],
+        [
+          "SC",
+          "120.50",
+          "114.00"
+        ],
+        [
+          "ST",
+          "84.50",
+          "85.00"
+        ],
+        [
+          "अत्यंत पिछड़ा वर्ग (EBC)",
+          "126.00",
+          "118.50"
+        ],
+        [
+          "पिछड़ा वर्ग (BC)",
+          "153.00",
+          "148.00"
+        ],
+        [
+          "पिछड़े वर्ग की महिलाएँ (BCL)",
+          "-",
+          "140.00"
+        ],
+        [
+          "दृष्टि दिव्यांग (VI)",
+          "80.50",
+          "-"
+        ],
+        [
+          "मूक-बधिर (DD)",
+          "80.00",
+          "-"
+        ],
+        [
+          "चलने में दिव्यांग (OH)",
+          "109.50",
+          "-"
+        ],
+        [
+          "मनोविकार या बहु दिव्यांग (MD)",
+          "81.33",
+          "-"
+        ],
+        [
+          "स्वतंत्रता सेनानी के पोता-पोती, नाती-नतीनी",
+          "80.00",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": "किस वर्ग के कितने पास हुए",
+      "head": [
+        "वर्ग",
+        "पास"
+      ],
+      "rows": [
+        [
+          "अनारक्षित",
+          "1,403"
+        ],
+        [
+          "EWS",
+          "308"
+        ],
+        [
+          "SC",
+          "425"
+        ],
+        [
+          "ST",
+          "70"
+        ],
+        [
+          "EBC",
+          "669"
+        ],
+        [
+          "BC",
+          "258"
+        ],
+        [
+          "पिछड़े वर्ग की महिलाएँ",
+          "42"
+        ],
+        [
+          "कुल",
+          "3,175"
+        ]
+      ]
+    }
+  ],
+  "selection": [],
+  "howTo": [
+    "नीचे की PDF खोलें।",
+    "यह PDF स्कैन की हुई तस्वीर है। इसमें Ctrl + F या खोज से नंबर नहीं मिलेगा, भले ही आप पास हों।",
+    "रोल नंबर छोटे से बड़े क्रम में हैं। हर पेज का पहला और आखिरी नंबर देखकर अपना पेज पकड़ें, फिर आँख से खोजें।",
+    "अंक पत्र बाद में आपके BPSC लॉगिन में आएगा।"
+  ],
+  "documents": [],
+  "body": "## आगे क्या\n- पास उम्मीदवार मुख्य परीक्षा दे सकेंगे। मुख्य परीक्षा के फॉर्म और तारीख की सूचना आयोग की साइट पर देखते रहें।\n- अंक पत्र के बारे में आयोग ने लिखा है कि वह जल्द लॉगिन में मिलेगा।\n- टाइपिंग की गलती मिलने पर रिजल्ट में सुधार हो सकता है, यह बात रिजल्ट में ही लिखी है।",
+  "links": [
+    {
+      "kind": "result",
+      "label": "PT का रिजल्ट और कट ऑफ (PDF)",
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Results-132026-Prosecution-Officer-Preliminary-Examination_BPSC-20261119-d637of.pdf",
+      "from": ""
+    },
+    {
+      "kind": "login",
+      "label": "BPSC लॉगिन",
+      "url": "https://bpsconline.bihar.gov.in/candidate/login",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "BPSC की वेबसाइट",
+      "url": "https://bpsc.bihar.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [],
+  "sources": [
+    {
+      "name": "BPSC का रिजल्ट, विज्ञापन 13/2026, 19-11-2026",
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Results-132026-Prosecution-Officer-Preliminary-Examination_BPSC-20261119-d637of.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-26",
+  "createdOn": "2026-12-26",
+  "updatedOn": "2026-12-26",
+  "changes": []
+}

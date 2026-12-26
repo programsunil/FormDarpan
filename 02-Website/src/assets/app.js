@@ -1,0 +1,105 @@
+// Runs on every page. No tracking, no network calls except the offline helper (service worker).
+(() => {
+  'use strict';
+  const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+  const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  let today; const days = (to) => Math.round((Date.parse(to) - Date.parse(today)) / 864e5);
+
+  /** Counts every "days left" again: the page may have been built days ago, or the reader comes back to it the next morning. */
+  function count() {
+    const now = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); if (now === today) return; today = now; // date in India
+    for (const el of $$('.chip[data-to]')) {
+      const from = el.dataset.from, to = el.dataset.to;
+      if (from && today < from) continue;
+      let key = 'open', text = 'आवेदन चालू';
+      if (to) { const n = days(to); if (n < 0) { key = 'closed'; text = 'आवेदन बंद'; } else { key = n <= 5 ? 'last' : 'open'; text = n === 0 ? 'आज आखिरी दिन' : n + ' दिन बाकी'; } }
+      el.className = 'chip ' + key; el.textContent = text;
+    }
+    for (const c of $$('.d[data-end]')) {
+      const n = days(c.dataset.end); if (n < 0) { c.closest('li')?.remove(); continue; }
+      c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही' : 'दिन';
+    }
+    for (const s of $$('[data-left]')) { const n = days(s.dataset.left); s.textContent = n < 0 ? 'बंद हो गई' : n < 1 ? 'आज तक ही' : n + ' दिन बाकी'; }
+    // The chart of days on the home page: days that are over go, and the names "today" and "tomorrow" move on.
+    for (const li of $$('.sky li[data-d]')) { const n = days(li.dataset.d); if (n < 0) li.remove(); else if (n < 2) $('span:not(.z)', li).textContent = n ? 'कल' : 'आज'; }
+    // Numbers printed on an earlier day are named as such, instead of calling them today's.
+    const head = $('h1[data-built]');
+    if (head && head.dataset.built < today) { const day = new Date(head.dataset.built).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }), all = $('.hero ~ * a.btn, main a.btn'); $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), day + ' को'); if (all && /\d/.test(all.textContent)) all.textContent = 'सभी भर्तियाँ देखें'; const soon = $('.soon'); if (soon) { $('.sub', soon).hidden = true; if (!$('.rows li', soon)) $('h2', soon).hidden = true; } }
+    const big = $('.big[data-big]');
+    if (big) { const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); }
+    for (const ol of $$('.route ol')) {
+      let next = false;
+      for (const li of $$('li[data-on]', ol)) { const past = li.dataset.on < today; li.className = past ? 'done' : next ? 'wait' : 'now'; if (!past) next = true; }
+      let over = false;
+      for (const li of [...ol.children].reverse()) { if (li.dataset.on) over ||= li.dataset.on <= today; else if (over) li.remove(); }
+    }
+  }
+  count(); addEventListener('pageshow', (e) => { if (e.persisted) count(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) count(); });
+
+  // Saved posts stay in this browser only.
+  const post = document.querySelector('.post[data-slug]');
+  const read = () => { try { const v = JSON.parse(localStorage.getItem('saved') || '[]'); return Array.isArray(v) ? v.slice(0, 200) : []; } catch { return []; } };
+  const btn = document.querySelector('[data-save]');
+  if (post && btn) {
+    const { slug, title } = post.dataset;
+    const draw = () => { btn.textContent = read().some((x) => x.s === slug) ? 'सूची में है, हटाएँ' : 'मेरी सूची में रखें'; };
+    btn.addEventListener('click', () => {
+      const list = read(); const i = list.findIndex((x) => x.s === slug);
+      if (i >= 0) list.splice(i, 1); else list.unshift({ s: slug, t: title });
+      try { localStorage.setItem('saved', JSON.stringify(list)); } catch { /* private mode */ }
+      draw();
+    });
+    draw(); btn.hidden = false;
+  }
+
+  /** The share sheet of the phone; a computer without one copies the text instead. */
+  const send = async (title, url, b) => {
+    try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'कॉपी हो गया'; setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
+  };
+  const go = $('#share'); if (go && post) go.addEventListener('click', () => send(post.dataset.title, location.origin + location.pathname, go));
+
+  // Vacancies kept on this phone, and the sheet that opens when a row is touched.
+  const KEY = 'fd-list', kept = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, 500) : []; } catch { return []; } };
+  let sheet;
+  function open(li) {
+    if (!sheet) { sheet = make('dialog'); sheet.id = 'one'; sheet.setAttribute('aria-labelledby', 'one-h'); document.body.append(sheet); sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); }
+    const title = $('h3 a', li).textContent, id = li.id.slice(2), d = li.dataset, h = make('h2', '', title), shut = make('button', 'x', '\u00d7'), dl = make('dl'), cell = $('.d', li).cloneNode(true), note = $('.n', li);
+    h.id = 'one-h'; shut.type = 'button'; shut.setAttribute('aria-label', 'बंद करें'); shut.addEventListener('click', () => sheet.close());
+    const start = d.b && new Date(d.b).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    for (const [k, v] of [['कहाँ', d.s], ['विभाग', $('.o span', li).textContent], ['पद', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'नोटिस में देखें'], ['कम से कम पढ़ाई', $('.f span', li).textContent], ['नौकरी का प्रकार', $('.k', li)?.textContent], ['आवेदन', $('.l span', li)?.textContent || 'ऑनलाइन'], ['फॉर्म शुरू', start], ['विज्ञापन संख्या', d.a], ['नोटिस से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
+    const keep = make('button', 'mini'), share = make('button', 'mini', 'दोस्त को भेजें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'सूची में है, हटाएँ' : 'मेरी सूची में रखें'; }; keep.type = share.type = 'button';
+    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* private mode */ } if (i >= 0 && document.getElementById('saved')) li.remove(); paint(); }); paint();
+    share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
+    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', note.textContent)); body.append(make('p', 'pair', keep, share), make('p', 'note', 'फॉर्म भरने से पहले नोटिस ज़रूर पढ़ें।'));
+    const foot = make('div', 'sf', ...$$('.l a', li).map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'नोटिस' ? 'btn alt' : 'btn'; if (a.textContent === 'नोटिस') b.textContent = 'नोटिस पढ़ें'; return b; }));
+    sheet.replaceChildren(make('div', 'sh', h, shut), body, foot); sheet.showModal(); body.scrollTop = 0;
+  }
+  // Rows with a page of their own open that page; the others open the sheet.
+  document.addEventListener('click', (e) => { const a = e.target.closest('.rows h3 a'); if (!a || !a.target || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(a.closest('li')); });
+
+  // The small menu of a post follows the reader.
+  const toc = $$('.toc a');
+  if (toc.length) {
+    const seen = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) for (const a of toc) { const is = a.hash === '#' + e.target.id; a.classList.toggle('on', is); if (is) a.closest('ol').scrollTo({ left: a.offsetLeft - 80 }); } }, { rootMargin: '-60px 0px -70% 0px' });
+    for (const a of toc) { const h = document.getElementById(a.hash.slice(1)); if (h) seen.observe(h); }
+  }
+
+  // "Remind me": makes a calendar file inside the browser.
+  const ics = document.querySelector('[data-ics]');
+  if (post && ics) {
+    ics.hidden = false;
+    ics.addEventListener('click', () => {
+      const d = ics.dataset.ics.replace(/-/g, '');
+      const t = ('आखिरी तारीख: ' + post.dataset.title).replace(/([\\;,])/g, '\\$1');
+      const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//HI', 'BEGIN:VEVENT', 'UID:' + post.dataset.slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = make('a');
+      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
+  }
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const url = window.trustedTypes ? window.trustedTypes.createPolicy('sw', { createScriptURL: () => '/sw.js' }).createScriptURL('') : '/sw.js';
+    navigator.serviceWorker.register(url).catch(() => {});
+  }
+})();

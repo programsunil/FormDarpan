@@ -1,0 +1,225 @@
+// Admin panel. Listens on this computer only (127.0.0.1); it is never put on the internet.
+import { createServer } from 'node:http';
+import { readFileSync, existsSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+import { createAuth } from './auth.mjs';
+import { createStore, writeSafe } from './store.mjs';
+import { qrSvg } from './qr.mjs';
+import { otpauth } from './totp.mjs';
+import { cleanPost, checkPost, lost } from '../src/lib/content.mjs';
+import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS } from '../src/lib/vacancies.mjs';
+import { todayIST, isSlug, safeUrl, slugify } from '../src/lib/util.mjs';
+import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem } from '../src/lib/taxonomy.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+const STATIC = { '/': ['index.html', 'text/html; charset=utf-8'], '/admin.css': ['admin.css', 'text/css; charset=utf-8'], '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'] };
+const HOST_RE = /^(?=.{4,120}$)([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
+const MAX_BODY = 600 * 1024;
+
+const VAC_TEXT = { id: 'पहचान (id)', org: 'विभाग (अंग्रेज़ी)', orgHi: 'विभाग (हिंदी)', title: 'भर्ती का नाम (अंग्रेज़ी)', titleHi: 'भर्ती का नाम (हिंदी)', advt: 'विज्ञापन संख्या', applyStart: 'शुरू होने की तारीख', applyEnd: 'आखिरी तारीख', notice: 'नोटिस का पता', apply: 'आवेदन का पता', note: 'ध्यान दें', post: 'पूरी पोस्ट', checkedOn: 'मिलान की तारीख', proof: 'कहाँ लिखा है' };
+const VAC_MARK = { hide: ['छिपाई', () => ({ hidden: true })], show: ['दिखाई', () => ({ hidden: false })], checked: ['आज मिलाई', () => ({ checkedOn: todayIST() })] };
+
+class Bad extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
+
+export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, name } = {}) {
+  const store = createStore(root), auth = createAuth(join(root, 'data', 'admin.json'), { now, cost });
+  const cfgFile = join(root, 'site.config.json'), domFile = join(root, 'official-domains.json'), prefFile = join(root, 'data', 'prefs.json');
+  const json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d);
+  const domains = () => json(domFile, { domains: [] }).domains;
+  const listed = () => domains().map((d) => d.domain);
+  const prefs = () => json(prefFile, { backupDir: '', telegramChat: '' });
+  const nameFile = join(root, 'data', 'panel-name.txt'); if (!name) { name = existsSync(nameFile) ? readFileSync(nameFile, 'utf8').trim() : ''; if (!/^panel-[0-9a-f]{20}\.localhost$/.test(name)) writeSafe(nameFile, name = `panel-${randomBytes(10).toString('hex')}.localhost`); }
+  const host = `${name}:${port}`, origin = `http://${host}`;
+  runBuild ??= () => run(process.execPath, [join(root, 'build.mjs')], root);
+  runTool ??= (name, args = []) => run(process.execPath, [join(root, 'tools', name + '.mjs'), ...args], root);
+
+  /** Two pages for one notice compete with each other in Google; better to correct the first one. */
+  const twins = (p, was) => { const n = (s) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ''); return store.list().filter((x) => x.slug !== was && x.slug !== p.slug && x.type === p.type && ((p.advtNo && n(x.advtNo) === n(p.advtNo) && n(x.org) === n(p.org)) || (p.title && n(x.title) === n(p.title)))).slice(0, 3).map((x) => `यही सूचना पहले से है: "${x.shortTitle || x.title}"। नई पोस्ट बनाने के बजाय उसी को खोलकर सुधारें।`); };
+
+  const hostKinds = (urls) => Object.fromEntries(urls.map((u) => { try { const h = new URL(u).hostname.replace(/^www\./, ''); return [h, officialKind(h, listed())]; } catch { return ['', null]; } }).filter(([h]) => h));
+
+  /** One row of the vacancy list as it would be saved, with every mistake: those of the build, a taken id, and whatever cleaning would have cut off silently. */
+  const vet = (raw, was = '', rev = '') => {
+    const v = cleanVacancy(raw), { rows } = store.vacancies(todayIST()), used = (id) => rows.filter((x) => x.row.id === id).length, same = (s) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ''), bare = (s) => String(s ?? '').replace(/[\p{C}\s]+/gu, '');
+    if (!v.id && !rev) { const base = slugify(`${v.org} ${v.title}`).slice(0, 74).replace(/-+$/, '') || 'bharti'; for (let n = 1; !isSlug(v.id) || used(v.id); n++) v.id = n === 1 ? base : `${base}-${n}`; }
+    const r = checkVacancy(v, { today: todayIST(), listed: listed() });
+    if (used(v.id) > (rev && was === v.id ? 1 : 0)) r.errors.push(`पहचान (id) "${v.id}" वाली भर्ती सूची में पहले से है`);
+    for (const [k, n] of Object.entries(VAC_TEXT)) if (bare(raw?.[k]) && bare(raw[k]) !== bare(v[k])) r.errors.push(`${n}: बहुत लंबा है या इसमें न चलने वाले अक्षर हैं, सेव करने पर कुछ हिस्सा मिट जाता`);
+    if (bare(raw?.posts) && v.posts === null) r.errors.push('कुल पद: पूरा अंक लिखें, या खाली छोड़ें');
+    const twin = rows.find((x) => x.rev !== rev && x.row.id !== v.id && v.org && v.title && same(x.row.org) === same(v.org) && same(x.row.title) === same(v.title)); if (twin) r.warnings.push(`इसी विभाग और नाम की भर्ती पहले से है (${twin.row.id})। वही हो तो दूसरी न बनाएँ, उसी को बदलें।`);
+    return { v, ...r };
+  };
+  const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
+  let building = Promise.resolve();
+
+  const api = {
+    'GET state': () => ({ today: todayIST(), site: json(cfgFile, {}), prefs: prefs(), telegram: auth.hasSecret('telegram'), recoveryLeft: auth.recoveryLeft(), git: existsSync(join(root, 'live', '.git')), domains: domains(), backups: store.backups().slice(0, 5),
+      lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS },
+      broken: store.broken(), posts: store.list().map((p) => ({ slug: p.slug, title: p.shortTitle || p.title, type: p.type, state: p.state, status: p.status, sample: p.sample, end: p.dates.applyEnd, updated: p.updatedOn || p.createdOn, checked: p.checkedOn, bad: checkPost(p, { today: todayIST(), listed: listed() }).errors.length })) }),
+    'POST get': ({ slug }) => { const p = store.get(slug); if (!p) throw new Bad('पोस्ट नहीं मिली', 404); return { post: p, versions: store.versions(slug) }; },
+    'POST version': ({ slug, name }) => ({ post: store.version(slug, name) }),
+    'POST check': ({ post, was = '' }) => { const p = cleanPost(post), r = checkPost(p, { today: todayIST(), listed: listed() }); r.errors.push(...lost(post)); r.warnings.push(...twins(p, was)); return { ...r, hosts: hostKinds(p.links.concat(p.sources).map((l) => l.url)) }; },
+    'POST save': ({ post, was = '', change = '' }) => {
+      const gone = lost(post); if (gone.length) throw new Bad('सेव नहीं किया, वरना आपका लिखा हुआ कुछ हिस्सा मिट जाता:\n' + gone.join('\n'));
+      const p = cleanPost(post); const today = todayIST();
+      if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें');
+      const old = was ? store.get(was) : null;
+      if (old?.status === 'published' && was !== p.slug) throw new Bad('छपी हुई पोस्ट का पता नहीं बदलता, वरना Google और लोगों के पुराने लिंक टूट जाएँगे');
+      const r = checkPost(p, { today, listed: listed() });
+      if (p.status === 'published' && r.errors.length) throw new Bad('पहले ये गलतियाँ ठीक करें:\n' + r.errors.join('\n'));
+      const note = String(change).trim().slice(0, 300); if (note) p.changes.push({ on: today, text: note });
+      // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
+      p.createdOn ||= today; p.updatedOn = old?.status === 'published' && p.status === 'published' && !note ? old.updatedOn || old.createdOn : today;
+      store.save(p, was); store.log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : 'पोस्ट सेव (ड्राफ्ट)', p.slug);
+      return { post: p, ...r, versions: store.versions(p.slug) };
+    },
+    'POST trash': ({ slug }) => { store.trash(slug); store.log('पोस्ट कचरे में', slug); return {}; },
+    'GET vacancies': () => {
+      const today = todayIST(), known = listed(), list = store.vacancies(today), ids = new Map(); for (const { row } of list.rows) ids.set(row.id, (ids.get(row.id) ?? 0) + 1);
+      return { today, ...list, rows: list.rows.map((x) => { const r = checkVacancy(x.row, { today, listed: known }); if (ids.get(x.row.id) > 1) r.errors.push('यही पहचान (id) दो बार है'); return { ...x, ...r }; }) };
+    },
+    'POST vacancy-check': ({ row, id, rev }) => { const { v, errors, warnings } = vet(row, id, rev); return { errors, warnings, id: v.id, hosts: hostKinds([v.notice, v.apply]) }; },
+    'POST vacancy-save': ({ row, id = '', rev = '' }) => { if (id || rev) store.vacancy(id, rev); const { v, errors, warnings } = vet(row, id, rev); refuse(errors); const r = store.saveVacancy(v, id, rev); store.log(rev ? 'भर्ती सूची: बदली' : 'भर्ती सूची: जोड़ी', v.id); return { ...r, warnings }; },
+    // Hiding always works: a row with a mistake is the one that has to go.
+    'POST vacancy-mark': ({ id, rev, what }) => { if (typeof what !== 'string' || !Object.hasOwn(VAC_MARK, what)) throw new Bad('यह काम नहीं पता'); const [word, part] = VAC_MARK[what], { v, errors, warnings } = vet({ ...store.vacancy(id, rev), ...part() }, id, rev); if (what !== 'hide') refuse(errors); const r = store.saveVacancy(v, id, rev); store.log('भर्ती सूची: ' + word, v.id); return { ...r, warnings }; },
+    'POST vacancy-delete': ({ id, rev }) => { store.dropVacancy(id, rev); store.log('भर्ती सूची: हटाई', id); return {}; },
+    'POST vacancy-clear': ({ rev }) => { const { over } = store.vacancies(todayIST()); if (over && over === rev) store.backup(); const n = store.dropOver(todayIST(), rev); store.log('भर्ती सूची: बीती हुई हटाईं', n); return { n }; },
+    // One after another: of two builds at once the older one could finish last and leave old pages behind.
+    'POST build': () => (building = building.catch(() => {}).then(async () => { const r = await runBuild(); store.log('साइट बनाई', r.code === 0 ? 'ठीक' : 'गलती'); return { ok: r.code === 0, out: r.out }; })),
+    'POST backup': () => { const r = store.backup(prefs().backupDir); store.log('बैकअप', r.name); return r; },
+    'POST domain': ({ domain, note }) => {
+      const d = String(domain || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+      if (!HOST_RE.test(d)) throw new Bad('साइट का पता ऐसे लिखें: ibps.in');
+      const n = String(note || '').trim().slice(0, 160); if (n.length < 5) throw new Bad('लिखें कि यह साइट आधिकारिक है, यह कहाँ से पक्का किया');
+      const list = domains(); if (!list.some((x) => x.domain === d)) list.push({ domain: d, note: n, addedOn: todayIST() });
+      writeSafe(domFile, JSON.stringify({ domains: list.sort((a, b) => a.domain.localeCompare(b.domain)) }, null, 2) + '\n'); store.log('जाँची हुई साइट जोड़ी', d); return { domains: list };
+    },
+    'POST settings': ({ site, prefs: pr }) => {
+      const cur = json(cfgFile, {}); const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+      if (site) {
+        for (const k of ['name', 'nameEn', 'tagline', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail', 'hostName', 'policyDate', 'googleVerification', 'bingVerification', 'cloudflareAnalyticsToken']) if (k in site) cur[k] = text(site[k], 160);
+        for (const k of ['name', 'nameEn']) if (nameProblem(cur[k])) throw new Bad(nameProblem(cur[k]) + '। दूसरा नाम रखें');
+        for (const k of ['email', 'grievanceEmail', 'securityEmail']) if (cur[k] !== 'CHANGE-ME' && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(cur[k])) throw new Bad('ईमेल सही नहीं है: ' + cur[k]);
+        if ('url' in site) { const u = text(site.url, 120).replace(/\/+$/, ''); if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u)) throw new Bad('वेबसाइट का पता ऐसे लिखें: https://example.com'); if (nameProblem(new URL(u).hostname)) throw new Bad(nameProblem(new URL(u).hostname) + '। दूसरा पता लें'); cur.url = u; }
+        for (const k of Object.keys(cur.social)) if (site.social && k in site.social) { const v = text(site.social[k], 300); if (v && !safeUrl(v)?.startsWith('https://')) throw new Bad(`${k} का लिंक https:// से शुरू होना चाहिए`); if (/^https:\/\/(www\.)?wa\.me\//i.test(v)) throw new Bad('WhatsApp में नंबर वाला लिंक (wa.me) नहीं चलेगा; चैनल का लिंक डालें, जैसे https://whatsapp.com/channel/…'); cur.social[k] = v; }
+        if ('hostPolicy' in site) { const v = text(site.hostPolicy, 300); if (!safeUrl(v)?.startsWith('https://')) throw new Bad('होस्टिंग की प्राइवेसी पॉलिसी का लिंक https:// से शुरू होना चाहिए'); cur.hostPolicy = v; }
+        if ('httpsStep' in site) { const n = Number(site.httpsStep); if (![1, 2, 3, 4].includes(n)) throw new Bad('https वाला कदम 1 से 4 तक होता है'); cur.httpsStep = n; }
+        if (site.ads) {
+          const mode = ['off', 'preview', 'live'].includes(site.ads.mode) ? site.ads.mode : 'off', client = text(site.ads.client, 40);
+          if (mode === 'live' && !/^ca-pub-\d{16}$/.test(client)) throw new Bad('AdSense का नंबर ca-pub- और 16 अंकों का होता है');
+          cur.ads.mode = mode; cur.ads.client = client;
+          for (const k of Object.keys(cur.ads.slots)) { const v = text(site.ads.slots?.[k], 20); if (v && !/^\d{6,14}$/.test(v)) throw new Bad(`ऐड स्लॉट ${k} में सिर्फ अंक होने चाहिए`); cur.ads.slots[k] = v; }
+        }
+        writeSafe(cfgFile, JSON.stringify(cur, null, 2) + '\n');
+      }
+      if (pr && /^\s*[\\/]{2}/.test(String(pr.backupDir ?? ''))) throw new Bad('नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलेगा; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें');
+      if (pr) writeSafe(prefFile, JSON.stringify({ backupDir: text(pr.backupDir, 260), telegramChat: text(pr.telegramChat, 80) }, null, 2));
+      store.log('सेटिंग बदली'); return {};
+    },
+    'POST telegram-token': ({ token }, s) => { const t = String(token || '').trim(); if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('Telegram bot token सही नहीं लग रहा'); auth.putSecret(s, 'telegram', t); store.log(t ? 'Telegram token रखा' : 'Telegram token हटाया'); return {}; },
+    'POST telegram': async ({ slug, text }, s) => {
+      const token = auth.getSecret(s, 'telegram'), chat = prefs().telegramChat; if (!token || !chat) throw new Bad('पहले सेटिंग में Telegram token और चैनल का नाम डालें');
+      const p = store.get(slug); if (!p || p.status !== 'published' || p.sample) throw new Bad('सिर्फ छपी हुई असली पोस्ट भेजी जा सकती है');
+      const body = String(text || '').trim().slice(0, 3500); if (!body) throw new Bad('संदेश खाली है');
+      let r; try { r = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: body }), redirect: 'error', signal: AbortSignal.timeout(15000) }); } catch { throw new Bad('Telegram से जुड़ नहीं पाया। इंटरनेट जाँचें।', 502); }
+      const j = await r.json().catch(() => ({})); if (!j.ok) throw new Bad('Telegram ने मना किया: ' + String(j.description || r.status).slice(0, 200), 502);
+      store.log('Telegram पर भेजा', slug); return {};
+    },
+    // Builds for live, scans the pages, and sends them when `send` is true. Exit code 2 means "ask the owner first".
+    'POST publish': async ({ send = false, accept = '' }) => {
+      const r = await runTool('publish', [...(send === true ? ['--send'] : []), ...(/^[0-9a-f]{12}$/.test(accept) ? ['--accept', accept] : [])]);
+      store.log(send === true ? 'ऑनलाइन भेजा' : 'लाइव फोल्डर बनाया', ['ठीक', 'रुका', 'पूछा गया'][r.code] ?? 'रुका'); return { ok: r.code === 0, ask: r.code === 2, key: /पुष्टि कोड: ([0-9a-f]{12})/.exec(r.out)?.[1] ?? '', out: r.out.replace(/\n?पुष्टि कोड: .*/, '') };
+    },
+    'POST check-live': async () => { const r = await runTool('check-live'); store.log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी'); return { ok: r.code === 0, out: r.out }; },
+    'POST check-links': async () => { const r = await runTool('check-links'); store.log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें'); return { ok: r.code === 0, out: r.out }; },
+    'POST password': async ({ old, fresh }, s) => ({ session: await auth.changePassword(s, old, fresh).then((n) => { store.log('पासवर्ड बदला'); return n; }, (e) => { if (!e.locked) store.log('पासवर्ड बदलना नाकाम'); throw e; }) }),
+    'GET audit': (_, s) => store.audit(150, auth.getSecret(s, 'audit')),
+  };
+
+  const handler = async (req, res) => {
+    const reply = (code, body, type = 'application/json; charset=utf-8', extra = {}) => {
+      res.writeHead(code, { 'Content-Type': type, 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', ...extra });
+      res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+    };
+    try {
+      // Only this exact address is served. Stops "DNS rebinding", where a hostile website points its own name at this computer.
+      if (req.headers.host !== host) throw new Bad('wrong host', 421);
+      const path = new URL(req.url, origin).pathname;
+      if (req.method === 'GET' && Object.hasOwn(STATIC, path)) { const [f, type] = STATIC[path]; return reply(200, readFileSync(join(HERE, 'ui', f)), type); }
+      if (!path.startsWith('/api/')) throw new Bad('not found', 404);
+      const site = req.headers['sec-fetch-site'];
+      if (site && site !== 'same-origin') throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
+      let body = {};
+      if (req.method === 'POST') {
+        if (req.headers.origin !== origin) throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
+        if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Bad('JSON चाहिए', 415);
+        body = await readBody(req);
+      } else if (req.method !== 'GET') throw new Bad('method not allowed', 405);
+
+      const name = path.slice(5), key = `${req.method} ${name}`, sid = cookie(req, '__Host-sid');
+      const setCookie = (id) => ({ 'Set-Cookie': `__Host-sid=${id}; Secure; HttpOnly; SameSite=Strict; Path=/${id ? '' : '; Max-Age=0'}` });
+      const s = auth.session(sid);
+      if (key === 'GET hello') return reply(200, { ready: auth.ready, in: !!s, csrf: s?.csrf });
+      if (key === 'POST setup-start') { const r = await auth.setupStart(body.code, body.password); return reply(200, { secret: r.secret, codes: r.codes, qr: qrSvg(otpauth(r.secret, 'Portal Admin', 'admin')) }); }
+      if (key === 'POST setup-finish') { const r = auth.setupFinish(body.code); store.log('लॉगिन बनाया'); anchor(auth.session(r.id)); return reply(200, { csrf: r.csrf }, undefined, setCookie(r.id)); }
+      if (key === 'POST login') {
+        try { const r = await auth.login(body.password, body.code); let mark = ''; try { mark = auth.getSecret(auth.session(r.id), 'audit'); } catch { /* unreadable counts as missing */ } if (!mark || !store.audit(1, mark).ok) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); store.log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); daily(); return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft }, undefined, setCookie(r.id)); }
+        catch (e) { if (!e.locked) store.log('लॉगिन नाकाम'); throw new Bad(e.message, e.locked ? 429 : 401); }
+      }
+      if (!s) throw new Bad('लॉगिन करें', 401);
+      if (req.method === 'POST' && !auth.csrfOk(s, req.headers['x-csrf'])) throw new Bad('पेज दोबारा खोलें', 403);
+      if (key === 'POST logout') { auth.logout(sid); store.log('लॉगआउट'); return reply(200, {}, undefined, setCookie('')); }
+      if (!Object.hasOwn(api, key)) throw new Bad('not found', 404);
+      const out = await api[key](body, s); if (!out.session) anchor(s);
+      if (out.session) { const { id, csrf } = out.session; return reply(200, { csrf }, undefined, setCookie(id)); }
+      return reply(200, out);
+    } catch (e) {
+      const known = e instanceof Bad || /[\u0900-\u097f]/.test(e.message);
+      if (!known) console.error(e);
+      if (!res.headersSent) reply(e.code >= 400 && e.code < 600 ? e.code : known ? 400 : 500, { error: known ? e.message : 'अंदर की गड़बड़ी। काली विंडो में ब्योरा है।' });
+    }
+  };
+  // Browsers try the IPv6 address first for *.localhost, so both must be ours.
+  const server = createServer(handler), server6 = createServer(handler); for (const x of [server, server6]) { x.requestTimeout = 30e3; x.headersTimeout = 10e3; x.maxHeadersCount = 60; }
+  const open = (x, at) => new Promise((ok, no) => { x.once('error', no); x.listen(port, at, ok); });
+  // One automatic backup on the first login of each day.
+  // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
+  function anchor(s) { const h = store.head(); if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; }
+  function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { store.backup(prefs().backupDir); } catch (e) { console.error('बैकअप नहीं बना:', e.message); } } }
+  return { server, auth, store, server6, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
+}
+
+function cookie(req, name) { for (const c of (req.headers.cookie || '').split(';')) { const i = c.indexOf('='); if (c.slice(0, i).trim() === name) return c.slice(i + 1).trim(); } return ''; }
+function readBody(req) {
+  return new Promise((ok, no) => {
+    let n = 0; const parts = [];
+    req.on('data', (c) => { n += c.length; if (n > MAX_BODY) { no(new Bad('बहुत बड़ा डेटा', 413)); req.destroy(); } else parts.push(c); });
+    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8') || '{}'); if (!b || typeof b !== 'object' || Array.isArray(b)) throw 0; ok(b); } catch { no(new Bad('JSON सही नहीं है')); } });
+    req.on('error', no);
+  });
+}
+/** Runs a fixed program with fixed arguments; no shell, so typed text can never become a command. */
+function run(cmd, args, cwd) {
+  return new Promise((ok) => {
+    let out = ''; const p = spawn(cmd, args, { cwd, shell: false, windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+    const add = (d) => { out = (out + d).slice(-20000); }; p.stdout.on('data', add); p.stderr.on('data', add);
+    const t = setTimeout(() => { add('\nतीन मिनट में पूरा नहीं हुआ, इसलिए रोक दिया गया।'); p.kill(); }, 180e3);
+    p.on('error', (e) => { clearTimeout(t); ok({ code: 1, out: `${cmd} नहीं चला: ${e.message}` }); }); p.on('close', (code) => { clearTimeout(t); ok({ code: code ?? 1, out }); });
+  });
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { previewServer } = await import('../preview.mjs');
+  try {
+    const a = createAdmin();
+    const url = await a.start();
+    previewServer().on('error', () => console.log('प्रीव्यू पहले से चल रहा है।'));
+    console.log(`\n  PANEL: ${url}\n  SITE (सिर्फ देखने के लिए): http://127.0.0.1:4701\n\n  इस विंडो को खुला रखें। काम खत्म हो तब इसे बंद करें।\n`);
+    if (process.argv.includes('--open') && process.platform === 'win32') spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
+    if (!a.auth.ready) console.log(`  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  यह कोड ब्राउज़र में डालें। इसे किसी को न बताएँ।\n`);
+  } catch (e) { console.error(e.code === 'EADDRINUSE' ? 'पैनल नहीं खुला: 4700 पर कोई प्रोग्राम पहले से है। अगर पैनल की दूसरी काली विंडो खुली है तो उसी का पता इस्तेमाल करें। नहीं खुली है तो ब्राउज़र में पासवर्ड न डालें; कंप्यूटर दोबारा चालू करें।' : /[\u0900-\u097f]/.test(e.message) ? e.message : e); process.exitCode = 1; }
+}

@@ -1,0 +1,56 @@
+// Opens the finished pages in Edge without a window, on a phone and on a computer screen, and touches every link and button:
+// is anything lying on top of it, is it big enough for a thumb, does the page move sideways, does a script complain?
+//   node tools/check-screen.mjs [folder] [page ...]      for example: node tools/check-screen.mjs dist result/ state/bihar/
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { join, dirname, resolve, relative } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { previewServer } from '../preview.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+/** Runs inside the page. */
+const look = async () => {
+  const bad = [], seen = (e) => e.checkVisibility({ visibilityProperty: true }) && !(e.closest('details:not([open])') && e.tagName !== 'SUMMARY'), name = (e) => (e.textContent || e.getAttribute('aria-label') || e.name || '').replace(/\s+/g, ' ').trim().slice(0, 40); let n = 0;
+  // Long lists repeat the same row: after the first 60 things, a sample of the rest is enough.
+  const all = [...document.querySelectorAll('a[href],button,input,select,summary')], step = Math.max(1, Math.ceil((all.length - 120) / 60)), end = performance.now() + 5000;
+  for (const e of all.filter((_, i) => i < 60 || i >= all.length - 60 || i % step === 0)) {
+    if (performance.now() > end) break; if (!seen(e) || e.classList.contains('skip') || e.disabled) continue;
+    e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const box = e.closest('h3')?.getBoundingClientRect(); // lines of a long title that are cut off are not on the screen
+    const b = [...e.getClientRects()].filter((r) => !box || r.y + r.height / 2 < box.bottom).sort((x, y) => y.width * y.height - x.width * x.height)[0]; if (!b || b.width < 2 || b.height < 2) continue;
+    const x = b.x + b.width / 2, y = b.y + b.height / 2; if (y < 0 || y > innerHeight || x < 0 || x > innerWidth) { bad.push(`दिखता नहीं: ${name(e)}`); continue; }
+    n++; const hit = document.elementFromPoint(x, y), label = e.closest('label');
+    if (!(hit && (hit === e || e.contains(hit) || hit.closest('a,button,summary,select') === e || (label && hit.closest('label') === label)))) bad.push(`इसके ऊपर कुछ और है: ${name(e)} (ऊपर: ${hit ? name(hit.closest('a,button') || hit) : 'कुछ नहीं'})`);
+    else if (innerWidth < 500 && !e.closest('p,li,article,details,.foot') && Math.max(b.height, label?.getBoundingClientRect().height || 0) < 40) bad.push(`छोटा बटन (${Math.round(b.height)}): ${name(e)}`);
+  }
+  scrollTo(0, 0); if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('पेज दाएँ-बाएँ हिलता है');
+  return { n, bad, at: location.href };
+};
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name === 'index.html' ? [join(d, e.name)] : []));
+
+export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port = 4711, sizes = [[375, 812], [1280, 900]], browser = EDGE } = {}) {
+  if (!browser) throw new Error('Edge या Chrome नहीं मिला');
+  const all = pages ?? walk(resolve(dir)).map((f) => '/' + relative(resolve(dir), dirname(f)).replaceAll('\\', '/')).map((p) => (p === '/' ? p : p + '/')).sort(), site = previewServer({ dir, port }), prof = mkdtempSync(join(tmpdir(), 'screen-'));
+  const edge = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--remote-debugging-port=0', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', `--user-data-dir=${prof}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  try {
+    const ws = await new Promise((ok, no) => { let t = ''; const late = setTimeout(() => no(new Error('ब्राउज़र नहीं खुला')), 20000); edge.stderr.on('data', (d) => { t += d; const m = /ws:\/\/[^\s]+/.exec(t); if (m) { clearTimeout(late); ok(m[0]); } }); });
+    const list = await (await fetch(`http://${new URL(ws).host}/json`)).json(), c = new WebSocket(list.find((x) => x.type === 'page').webSocketDebuggerUrl); await new Promise((r) => { c.onopen = r; });
+    let id = 0; const wait = new Map(), on = {}; let said = [];
+    c.onmessage = (m) => { const j = JSON.parse(m.data); if (j.id) { wait.get(j.id)?.(j); wait.delete(j.id); } else { if (j.method === 'Runtime.exceptionThrown') said.push(j.params.exceptionDetails.exception?.description?.split('\n')[0] || j.params.exceptionDetails.text); if (j.method === 'Log.entryAdded' && j.params.entry.level === 'error') said.push(j.params.entry.text); on[j.method]?.(j.params); } };
+    const go = (method, params = {}) => new Promise((r) => { const k = ++id; wait.set(k, r); c.send(JSON.stringify({ id: k, method, params })); });
+    for (const m of ['Page', 'Runtime', 'Log', 'Network']) await go(m + '.enable'); await go('Network.setCacheDisabled', { cacheDisabled: false });
+    const out = []; let n = 0;
+    for (const [w, h] of sizes) { await go('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 });
+      for (const p of all) { said = []; const loaded = new Promise((r) => { on['Page.loadEventFired'] = r; }); await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` }); await Promise.race([loaded, new Promise((r) => { setTimeout(r, 8000); })]); await new Promise((r) => { setTimeout(r, /\?/.test(p) ? 500 : 60); });
+        const r = await Promise.race([go('Runtime.evaluate', { expression: `(${look})()`, awaitPromise: true, returnByValue: true }), new Promise((x) => { setTimeout(() => x({ late: true }), 9000); })]), v = r.result?.result?.value; n += v?.n || 0; if (v && !v.at.startsWith(`http://127.0.0.1:${port}/`)) v.bad.push('पेज नहीं खुला');
+        const bad = [...(v?.bad ?? ['जाँच नहीं चली: ' + JSON.stringify(r).slice(0, 200)]), ...said.map((x) => 'गलती-संदेश: ' + x)]; if (bad.length) out.push({ page: p, width: w, bad }); } }
+    c.close(); return { pages: all.length, touched: n, out };
+  } finally { edge.kill(); site.close(); site.closeAllConnections?.(); setTimeout(() => { try { rmSync(prof, { recursive: true, force: true }); } catch { /* still in use; Windows clears it later */ } }, 1500); }
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [dir, ...pages] = process.argv.slice(2), r = await checkScreen({ ...(dir ? { dir } : {}), pages: pages.length ? pages.map((p) => '/' + p.replace(/^\/+/, '')) : null });
+  console.log(`${r.pages} पेज, ${r.touched} लिंक और बटन देखे (मोबाइल और कंप्यूटर)।`); for (const x of r.out) console.log(`\n${x.page} (${x.width}):\n${[...new Set(x.bad)].slice(0, 8).map((b) => '  - ' + b).join('\n')}`);
+  if (!r.out.length) console.log('सब ठीक है।'); setTimeout(() => process.exit(r.out.length ? 1 : 0), 1700);
+}

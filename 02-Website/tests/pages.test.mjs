@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { build } from '../build.mjs';
+import { sandbox, post, TODAY } from './helpers.mjs';
+
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+const read = (d, f) => readFileSync(join(d, 'dist', f), 'utf8');
+const EVIL = '"><script>alert(1)</script><img src=x onerror=alert(1)>';
+
+test('complete site: every internal link, heading and label is in place', (t) => {
+  const dir = sandbox(t, { posts: [post({ exam: 'test-exam', featured: true }), post({ slug: 'test-board-clerk-admit-card', type: 'admit-card', exam: 'test-exam', title: 'Test Board Clerk Admit Card', links: [{ kind: 'admit', url: 'https://www.ibps.in/a' }] }), post({ slug: 'hidden-draft', status: 'draft', title: 'Hidden draft must not appear' })] });
+  const r = build({ root: dir, out: join(dir, 'dist'), production: true, today: TODAY });
+  assert.equal(r.posts, 2); const files = walk(join(dir, 'dist')); const pages = files.filter((f) => f.endsWith('.html')); assert.ok(pages.length > 20);
+  const bad = [];
+  for (const f of pages) {
+    const s = readFileSync(f, 'utf8'); const name = f.slice(join(dir, 'dist').length);
+    if ((s.match(/<h1[\s>]/g) || []).length !== 1) bad.push(name + ' h1');
+    if (!/<title>[^<]{5,}<\/title>/.test(s) || !/<meta name="description" content="[^"]{10,}"/.test(s)) bad.push(name + ' title/description');
+    if (/<script(?![^>]*(src=|application\/ld\+json))/.test(s) || /\son\w+=|style="|javascript:/.test(s)) bad.push(name + ' inline code');
+    const ids = [...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); if (new Set(ids).size !== ids.length) bad.push(name + ' repeated id');
+    for (const [, u] of s.matchAll(/(?:href|src)="(\/[^"]*)"/g)) { const p = decodeURIComponent(u.split(/[?#]/)[0]); if (!existsSync(join(dir, 'dist', p, p.endsWith('/') ? 'index.html' : ''))) bad.push(`${name} -> ${u}`); }
+    for (const [, j] of s.matchAll(/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j);
+    for (const [, a] of s.matchAll(/<a ([^>]*target="_blank"[^>]*)>/g)) if (!/rel="[^"]*noopener/.test(a)) bad.push(name + ' noopener');
+  }
+  assert.deepEqual(bad, []);
+  assert.ok(!files.some((f) => readFileSync(f, 'utf8').includes('Hidden draft')), 'draft leaked');
+  assert.match(read(dir, 'test-board-clerk/index.html'), /href="\/test-board-clerk-admit-card\/"/);
+  for (const f of ['_headers', '.htaccess', 'robots.txt', 'sitemap.xml', 'feed.xml', '.well-known/security.txt', 'site.webmanifest', 'sw.js', 'icon-512.png', 'og.png', 'search-index.json']) assert.ok(existsSync(join(dir, 'dist', f)), f);
+  assert.match(read(dir, 'sitemap.xml'), /https:\/\/test-portal\.in\/test-board-clerk\//); assert.ok(!/\/search\//.test(read(dir, 'sitemap.xml')));
+});
+test('hostile text in every field is shown as text only', (t) => {
+  for (const k of ['title', 'shortTitle']) { const d = sandbox(t, { posts: [post({ [k]: 'Bad ' + EVIL })] }); assert.throws(() => build({ root: d, write: false, today: TODAY }), /< या >/); }
+  const dir = sandbox(t, { posts: [post({ titleHi: EVIL, org: EVIL, advtNo: EVIL, summary: EVIL.repeat(3), feeNote: EVIL, fees: [{ label: EVIL, amount: EVIL }], otherDates: [{ label: EVIL, text: EVIL }], tables: [{ title: EVIL, head: [EVIL], rows: [[EVIL]] }], selection: [EVIL], howTo: [EVIL], documents: [EVIL], body: `## ${EVIL}\n${EVIL}\n- ${EVIL}`, faq: [{ q: EVIL, a: EVIL }], links: [{ kind: 'apply', label: EVIL, url: 'https://bpsc.bihar.gov.in/' }], sources: [{ name: EVIL, url: 'https://bpsc.bihar.gov.in/' }], changes: [{ on: '2027-01-03', text: EVIL }], age: { note: EVIL } })] });
+  build({ root: dir, out: join(dir, 'dist'), today: TODAY });
+  for (const f of walk(join(dir, 'dist')).filter((x) => /\.(html|xml)$/.test(x))) { const s = readFileSync(f, 'utf8'); assert.ok(!s.includes('<script>alert') && !s.includes('<img src=x'), f); }
+});
+
+test('progress line: no "date still to come" for a stage that is already over', (t) => {
+  const none = { applyStart: '', applyEnd: '', feeEnd: '', correctionEnd: '', admitDate: '', examDate: '', resultDate: '' };
+  const mk = (slug, type, dates) => post({ slug, type, title: `Test Board ${slug}`, dates: { ...none, ...dates } });
+  const dir = sandbox(t, { posts: [mk('r-over', 'result', { examDate: '2026-01-10', resultDate: '2026-02-10' }), mk('r-ahead', 'admit-card', { admitDate: '2026-01-10', examDate: '2099-01-10' }), mk('r-form', 'job', { applyStart: '2026-01-10', applyEnd: '2099-01-10' }), mk('r-exam', 'job', { applyEnd: '2026-01-10', examDate: '2099-01-10' })] });
+  build({ root: dir, out: join(dir, 'dist'), today: TODAY });
+  const steps = (s) => [...(/<section class="route"[\s\S]*?<\/section>/.exec(read(dir, `${s}/index.html`))?.[0] ?? '').matchAll(/<li[^>]*><b>(?:<a[^>]*>)?([^<]+)[\s\S]*?<span>([^<]*)/g)].map((m) => m[1] + (m[2].includes('आनी बाकी') ? '?' : ''));
+  assert.deepEqual(steps('r-over'), ['परीक्षा', 'रिजल्ट']);
+  assert.deepEqual(steps('r-ahead'), ['एडमिट कार्ड', 'परीक्षा', 'रिजल्ट?']);
+  assert.deepEqual(steps('r-form'), ['आवेदन शुरू', 'आखिरी तारीख', 'एडमिट कार्ड?', 'परीक्षा?', 'रिजल्ट?']);
+  assert.deepEqual(steps('r-exam'), ['आखिरी तारीख', 'एडमिट कार्ड?', 'परीक्षा', 'रिजल्ट?']);
+});

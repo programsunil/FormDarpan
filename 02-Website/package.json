@@ -1,0 +1,19 @@
+{
+  "name": "bharti-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Government-notification portal: static site generator and local admin panel. No third-party packages.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "publish:prepare": "node tools/publish.mjs",
+    "publish:send": "node tools/publish.mjs --send",
+    "check-live": "node tools/check-live.mjs",
+    "check-links": "node tools/check-links.mjs",
+    "restore": "node tools/restore.mjs",
+    "admin": "node admin/server.mjs",
+    "preview": "node preview.mjs",
+    "test": "node --test tests/"
+  }
+}

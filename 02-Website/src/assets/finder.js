@@ -1,0 +1,41 @@
+(() => {
+  'use strict';
+  const { make, num, canApply } = Lookup, form = document.getElementById('finder'), found = document.getElementById('found'), hits = document.getElementById('hits'), rows = document.getElementById('rows'), more = document.getElementById('more');
+  const ageOn = (dob, on) => { const [y, m, d] = dob.split('-').map(Number), [Y, M, D] = on.split('-').map(Number); return Y - y - (M < m || (M === m && D < d) ? 1 : 0); };
+  const soon = (p) => (p.b && p.b > Lookup.today ? 1 : 0); // the form has not opened yet
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = [...form.querySelectorAll('input[name=qual]:checked')].map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
+    if (!quals.length) { found.textContent = 'पहले अपनी पढ़ाई चुनें।'; hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
+    found.textContent = 'देख रहे हैं…';
+    try {
+      const [posts, vac] = await Promise.all([Lookup.load(), Lookup.vacancies(rows.dataset.src)]);
+      const list = posts.filter((p) => {
+        if (p.c !== 'job' && p.c !== 'admission') return false;
+        if (p.x || (p.e && p.e < Lookup.today)) return false;
+        if (st && p.r !== st && p.r !== 'all-india') return false;
+        if (!p.q.includes('any') && !can(p.q)) return false;
+        if (dob) {
+          const age = ageOn(dob, p.o || Lookup.today);
+          if (p.a[0] !== null && age < p.a[0]) return false;
+          // Some boards count the upper limit on an earlier date than the lower one (`m`).
+          if (!relax && p.a[1] !== null && (p.m ? ageOn(dob, p.m) : age) > p.a[1]) return false;
+        }
+        return true;
+      }).sort((a, b) => soon(a) - soon(b) || (a.e || '9').localeCompare(b.e || '9'));
+      // The short rows carry no age limits: they are shown apart and say so.
+      const others = vac.filter((v) => !v.g && (!st || v.s === st || v.s === 'all-india') && can(v.q)), later = list.filter(soon).length, now = list.length - later;
+      found.textContent = list.length ? [now === 1 ? 'आपके लिए 1 चालू सूचना मिली' : now ? `आपके लिए ${now} चालू सूचनाएँ मिलीं` : '', later ? `${now ? 'और ' : ''}${later} फॉर्म जल्द शुरू होंगे` : ''].filter(Boolean).join(', ') : 'अभी इस चुनाव पर कोई चालू फॉर्म नहीं है। राज्य हटाकर या छूट वाला खाना चुनकर देखें।';
+      if (others.length) found.textContent = (list.length ? found.textContent + '। ' : '') + `${num(others.length)} ${list.length ? 'और ' : ''}भर्तियाँ आपकी पढ़ाई से मिलती हैं; उनकी उम्र सीमा नोटिस में देखें।`;
+      hits.replaceChildren(...list.map((p) => {
+        const li = Lookup.item(p), on = p.m || p.o;
+        // "37 years at most" can mean that 37 years and one month is too old, so the edge is pointed out, never decided here.
+        if (dob && on && p.a[1] !== null && ageOn(dob, on) >= p.a[1]) li.append(make('small', 'edge', ageOn(dob, on) > p.a[1] ? 'आपकी उम्र सामान्य सीमा से ऊपर है। छूट मिलती है या नहीं, नोटिस में देखें।' : 'आप उम्र की आखिरी सीमा पर हैं। नोटिस में जन्मतिथि की शर्त ज़रूर देखें।'));
+        return li;
+      }));
+      rows.replaceChildren(...others.slice(0, 40).map(Lookup.row)); more.hidden = others.length <= 40;
+      const many = (q) => others.filter((v) => canApply(q, v.q)).length, best = quals.reduce((a, b) => (many(b) > many(a) ? b : a)); // the list page takes one schooling
+      more.firstElementChild.href = '/sabhi-bharti/#edu=' + best + (st ? '&state=' + st : '');
+    } catch { found.textContent = 'सूची नहीं खुली। इंटरनेट जाँचकर दोबारा दबाएँ।'; }
+  });
+})();

@@ -1,0 +1,17 @@
+# निजी: लॉगिन, चाबियाँ, बैकअप, हिसाब की डायरी। ये कभी इतिहास में नहीं जाते।
+02-Website/data/
+02-Website/live/
+*.key
+*.pem
+.env*
+# अपने आप बनने वाली चीज़ें
+02-Website/dist/
+02-Website/dist.build-files.json
+02-Website/dist*/
+node_modules/
+# खोज के औज़ार और कच्चा डेटा: इनमें इस कंप्यूटर के फोल्डर के नाम हैं
+08-Khoj/*
+!08-Khoj/README.md
+*.log
+Thumbs.db
+desktop.ini

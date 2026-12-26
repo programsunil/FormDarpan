@@ -1,0 +1,84 @@
+// Attacks found by the security review of the admin panel. Each one worked once; none may work again.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import net from 'node:net';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { createAdmin } from '../admin/server.mjs';
+import { createAuth, passwordProblem } from '../admin/auth.mjs';
+import { createStore } from '../admin/store.mjs';
+import { codeAt } from '../admin/totp.mjs';
+import { restore } from '../tools/restore.mjs';
+import { previewServer } from '../preview.mjs';
+import { cleanPost, checkPost } from '../src/lib/content.mjs';
+import { sandbox, post, TODAY } from './helpers.mjs';
+
+const cost = { N: 1024, r: 8, p: 1 }, PW = 'neela-hathi-udta-patang', step = () => Math.floor(Date.now() / 30000); let port = 48200 + (process.pid % 700);
+const ask = (p, { method = 'GET', path = '/', headers = {}, body, host = '127.0.0.1' } = {}) => new Promise((ok, no) => { const r = http.request({ host, port: p, method, path, headers }, (res) => { let s = ''; res.on('data', (d) => { s += d; }); res.on('end', () => ok({ code: res.statusCode, headers: res.headers, text: s })); }); r.on('error', no); if (body) r.write(body); r.end(); });
+async function start(t, root, extra = {}) { const p = ++port, a = createAdmin({ root, port: p, cost, ...extra }), origin = await a.start(); t.after(() => { for (const x of [a.server, a.server6]) { x.closeAllConnections(); x.close(); } }); const Host = new URL(origin).host; return { a, p, origin, Host, post: (name, body, headers = {}) => ask(p, { method: 'POST', path: '/api/' + name, body: JSON.stringify(body), headers: { Host, Origin: origin, 'Content-Type': 'application/json', ...headers } }) }; }
+
+test('setup: only five guesses at the phone code, then even the right one is refused', async (t) => {
+  const dir = sandbox(t), a = createAuth(join(dir, 'data/admin.json'), { cost }), { secret } = await a.setupStart(a.setupCode, PW), right = codeAt(secret, step()), wrong = right === '000000' ? '111111' : '000000';
+  for (let i = 0; i < 6; i++) assert.throws(() => a.setupFinish(wrong)); assert.throws(() => a.setupFinish(right)); assert.ok(!existsSync(join(dir, 'data/admin.json')));
+});
+test('the panel answers only under its own secret name, on both loopback addresses, and refuses to start beside another program', async (t) => {
+  const dir = sandbox(t), { p, Host, origin, a } = await start(t, dir); assert.match(origin, /^http:\/\/panel-[0-9a-f]{20}\.localhost:\d+$/); assert.equal((await ask(p, { headers: { Host } })).code, 200); assert.equal((await ask(p, { headers: { Host: `127.0.0.1:${p}` } })).code, 421); assert.equal((await ask(p, { path: '/api/hello', headers: { Host: `localhost:${p}` } })).code, 421);
+  if (a.server6.listening) assert.equal((await ask(p, { host: '::1', headers: { Host } })).code, 200); assert.equal(readFileSync(join(dir, 'data/panel-name.txt'), 'utf8'), Host.split(':')[0]);
+  const q = ++port, thief = net.createServer().listen(q, '127.0.0.1'); await new Promise((r) => thief.once('listening', r)); t.after(() => thief.close()); const b = createAdmin({ root: dir, port: q, cost }); await assert.rejects(b.start(), /EADDRINUSE/); b.server6.close();
+});
+test('changing the password: five wrong guesses lock it and end every session', async (t) => {
+  const dir = sandbox(t), a = createAuth(join(dir, 'data/admin.json'), { cost }), { secret } = await a.setupStart(a.setupCode, PW), s = a.setupFinish(codeAt(secret, step())); for (let i = 0; i < 5; i++) await assert.rejects(a.changePassword(a.session(s.id) ?? {}, 'galat', PW + '1'), /गलत है/); await assert.rejects(a.changePassword({}, PW, PW + '1'), /मिनट/); assert.equal(a.session(s.id), null);
+  for (const x of ['7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(x), '', x); for (const x of ['patna@9876512345', 'Raju@1990#2027$12', 'bihar@123456', 'Kumar@123456', 'bhartidarpan', 'password123456']) assert.ok(passwordProblem(x), x); for (const x of [PW, 'नीला हाथी उड़ती पतंग', 'correct horse battery']) assert.equal(passwordProblem(x), '', x);
+});
+test('a cut, replaced or deleted activity log is reported at the next login', async (t) => {
+  for (const how of ['cut', 'gone', 'forged']) {
+    const dir = sandbox(t), one = await start(t, dir), f = join(dir, 'data/audit.jsonl'), s1 = JSON.parse((await one.post('setup-start', { code: one.a.auth.setupCode, password: PW })).text), s2 = await one.post('setup-finish', { code: codeAt(s1.secret, step()) }), auth = { Cookie: s2.headers['set-cookie'][0].split(';')[0], 'X-CSRF': JSON.parse(s2.text).csrf };
+    for (let i = 0; i < 6; i++) await one.post('backup', {}, auth); const good = JSON.parse((await ask(one.p, { path: '/api/audit', headers: { Host: one.Host, ...auth } })).text); assert.equal(good.ok, true);
+    const rows = readFileSync(f, 'utf8').trim().split('\n'); if (how === 'gone') rmSync(f); else if (how === 'cut') writeFileSync(f, rows.slice(0, 2).join('\n') + '\n'); else { let prev = 'start'; writeFileSync(f, rows.map((r) => { const { h, ...e } = JSON.parse(r); e.p = prev; e.detail = 'x'; prev = createHash('sha256').update(JSON.stringify(e)).digest('hex'); return JSON.stringify({ ...e, h: prev }); }).join('\n') + '\n'); }
+    const two = await start(t, dir); await two.post('login', { password: PW, code: s1.codes[0] }); assert.match(readFileSync(f, 'utf8'), /चेतावनी/, how);
+  }
+});
+test('sixty quick backups do not push out the older days', (t) => {
+  const dir = sandbox(t), store = createStore(dir), d = join(dir, 'data/backups'); for (let i = 1; i <= 9; i++) writeFileSync(join(d, `backup-2026-12-0${i}T10-00-00-000Z.json`), '{}'); for (let i = 0; i < 60; i++) { store.backup(); } const l = readdirSync(d); for (let i = 1; i <= 9; i++) assert.ok(l.includes(`backup-2026-12-0${i}T10-00-00-000Z.json`)); assert.ok(l.length <= 31, String(l.length));
+});
+test('backup folder on a network address is refused', async (t) => {
+  const dir = sandbox(t), x = await start(t, dir), s1 = JSON.parse((await x.post('setup-start', { code: x.a.auth.setupCode, password: PW })).text), s2 = await x.post('setup-finish', { code: codeAt(s1.secret, step()) }), auth = { Cookie: s2.headers['set-cookie'][0].split(';')[0], 'X-CSRF': JSON.parse(s2.text).csrf };
+  for (const backupDir of ['\\\\1.2.3.4\\x', '//1.2.3.4/x', ' \\\\a\\b']) assert.equal((await x.post('settings', { prefs: { backupDir } }, auth)).code, 400, backupDir); assert.equal((await x.post('settings', { prefs: { backupDir: 'E:\\backup' } }, auth)).code, 200);
+  writeFileSync(join(dir, 'content/posts/tooti.json'), 'not json'); const st = await ask(x.p, { path: '/api/state', headers: { Host: x.Host, ...auth } }); assert.equal(st.code, 200); assert.match(JSON.parse(st.text).broken[0], /tooti\.json/);
+});
+test('restore refuses an empty, half or damaged backup and writes it into the activity log when it works', (t) => {
+  const dir = sandbox(t, { posts: [post()] }), pack = (files) => { const f = join(dir, 'b.json'); writeFileSync(f, JSON.stringify({ made: '2026-12-26T00:00:00Z', sha256: createHash('sha256').update(JSON.stringify(files)).digest('hex'), files })); return f; }, was = readFileSync(join(dir, 'content/posts/test-board-clerk.json'), 'utf8'), full = { 'site.config.json': readFileSync(join(dir, 'site.config.json'), 'utf8'), 'content/pages/about.md': '# a\n> b\nc', 'content/posts/test-board-clerk.json': was };
+  for (const bad of [{}, { 'site.config.json': '{}' }, { ...full, 'content/posts/nul.json': '{"slug":"nul"}' }, { ...full, 'content/posts/a.json': 'not json' }, { ...full, 'content/posts/a.json': '{"slug":"b"}' }, { ...full, 'content/posts/a.json': 5 }]) { assert.throws(() => restore({ root: dir, file: pack(bad), apply: true })); assert.equal(readFileSync(join(dir, 'content/posts/test-board-clerk.json'), 'utf8'), was); }
+  restore({ root: dir, file: pack(full), apply: true }); assert.match(readFileSync(join(dir, 'data/audit.jsonl'), 'utf8'), /बैकअप वापस लगाया/);
+});
+test('the preview survives odd addresses and never sends anyone to another site', async (t) => {
+  const dir = join(sandbox(t), 'd'); mkdirSync(join(dir, 'assets'), { recursive: true }); mkdirSync(join(dir, 'about')); writeFileSync(join(dir, 'about/index.html'), 'ok'); const p = ++port, s = previewServer({ dir, port: p }); t.after(() => { s.closeAllConnections(); s.close(); }); await new Promise((r) => s.once('listening', r)); const headers = { Host: `127.0.0.1:${p}` };
+  for (const path of ['/x%0a%5c..%5cassets', '/%5cevil.example%5c..', '/%00', '/%', '//evil.example/..', '/%2f%2fevil.example%2f..']) { const r = await ask(p, { path, headers }); assert.ok(!/evil|^\/\/|^\/\\/.test(r.headers.location ?? ''), path + ' ' + r.headers.location); } const r = await ask(p, { path: '/about', headers }); assert.equal(r.code, 301); assert.equal(r.headers.location, '/about/'); assert.equal((await ask(p, { path: '/about/', headers })).text, 'ok');
+});
+test('posts: a list instead of text cannot skip the official-site check; short links and broken characters are caught everywhere', () => {
+  const see = (o) => checkPost(cleanPost(post(o)), { today: TODAY }), p = cleanPost(post({ links: [{ kind: ['apply'], url: 'https://evil-login.example/' }], type: ['job'], state: ['bihar'], quals: [['12th']] })); assert.equal(p.links[0].kind, 'other'); assert.equal(p.type, ''); assert.equal(p.state, ''); assert.deepEqual(p.quals, []);
+  assert.ok(see({ body: 'देखें [यहाँ](https://bit.ly/x)' }).errors.length); assert.ok(see({ sources: [{ name: 'a', url: 'https://bit.ly/x' }] }).errors.length); assert.ok(see({ sources: [{ name: 'a', url: 'https://some-blog.example/x' }] }).warnings.some((w) => w.includes('some-blog')));
+  const long = cleanPost(post({ title: 'क'.repeat(139) + '😀', body: 'a\nb', org: 'x\ny\uffff' })); assert.ok(long.title.isWellFormed()); encodeURIComponent(long.title); assert.equal(long.org, 'x y'); assert.equal(long.body, 'a\nb');
+});
+const login = async (t, dir, extra) => { const x = await start(t, dir, extra), s1 = JSON.parse((await x.post('setup-start', { code: x.a.auth.setupCode, password: PW })).text), s2 = await x.post('setup-finish', { code: codeAt(s1.secret, step()) }), auth = { Cookie: s2.headers['set-cookie'][0].split(';')[0], 'X-CSRF': JSON.parse(s2.text).csrf }; return { ...x, auth, codes: s1.codes }; };
+test('changing the password while a long job runs does not lock the owner out', async (t) => {
+  const dir = sandbox(t); let done; const x = await login(t, dir, { runTool: () => new Promise((ok) => { done = () => ok({ code: 0, out: 'ok' }); }) }), job = x.post('check-links', {}, x.auth); while (!done) await new Promise((r) => setTimeout(r, 5));
+  const c = await x.post('password', { old: PW, fresh: PW + '-naya' }, x.auth); assert.equal(c.code, 200); done(); assert.equal((await job).code, 200); assert.equal((await x.post('login', { password: PW + '-naya', code: x.codes[0] })).code, 200); const y = await start(t, dir); assert.equal((await y.post('login', { password: PW + '-naya', code: x.codes[1] })).code, 200); assert.ok(!/चेतावनी/.test(readFileSync(join(dir, 'data/audit.jsonl'), 'utf8')));
+});
+test('a log cut together with its marker, or with a spoiled marker, is reported and does not block the login', async (t) => {
+  for (const how of ['gone', 'spoiled']) { const dir = sandbox(t), x = await login(t, dir), f = join(dir, 'data/audit.jsonl'), a = join(dir, 'data/admin.json'); await x.post('backup', {}, x.auth); writeFileSync(f, readFileSync(f, 'utf8').split('\n')[0] + '\n'); const j = JSON.parse(readFileSync(a, 'utf8')); assert.ok(j.box.audit); if (how === 'gone') delete j.box.audit; else j.box.audit = j.totp; if (how === 'spoiled') j.box.audit = j.box.audit.slice(0, -6) + 'AAAAAA'; writeFileSync(a, JSON.stringify(j));
+    const y = await start(t, dir); assert.equal((await y.post('login', { password: PW, code: x.codes[0] })).code, 200, how); assert.match(readFileSync(f, 'utf8'), /चेतावनी/, how); }
+});
+test('nothing typed is thrown away silently: too long, half filled or too wide input is refused also for a draft', async (t) => {
+  const dir = sandbox(t), x = await login(t, dir), save = async (o) => { const r = await x.post('save', { post: { ...post(o), status: 'draft' }, was: '' }, x.auth); return [r.code, JSON.parse(r.text).error ?? '']; }, many = (n, v) => Array.from({ length: n }, () => v);
+  for (const [o, want] of [[{ tables: [{ title: 'जिले', head: ['क'], rows: many(301, ['x']) }] }, /301 लाइनें/], [{ tables: [{ title: 'क', head: many(13, 'x'), rows: [['1']] }] }, /13 खाने/], [{ tables: [{ title: 'क', head: ['a'], rows: [['1', '2']] }] }, /ज़्यादा खाने/], [{ tables: [{ title: 'क', head: ['a'], rows: [] }] }, /कम से कम एक लाइन/], [{ body: 'x'.repeat(12001) }, /12000/], [{ fees: [{ label: 'SC/ST: ₹25', amount: '' }] }, /SC\/ST: ₹25/], [{ otherDates: [{ label: 'x', text: '' }] }, /दूसरी तारीखें/], [{ faq: [{ q: 'क्या?', a: '' }] }, /सवाल/], [{ howTo: many(21, 'x') }, /21/], [{ age: { min: '17.5', max: 21 } }, /न्यूनतम उम्र/], [{ totalPosts: '1,200' }, /कुल पद/], [{ tables: [{ title: 'क', head: ['x'.repeat(121)], rows: [['1']] }] }, /120 अक्षर/], [{ links: [{ kind: 'other', label: 'x'.repeat(141), url: 'https://ssc.gov.in/' }] }, /लिंक का नाम/]]) { const [code, error] = await save(o); assert.equal(code, 400, String(want)); assert.match(error, want); }
+  assert.equal(existsSync(join(dir, 'content/posts/test-board-clerk.json')), false); assert.equal((await save({ tables: [{ title: '', head: [], rows: [] }, { title: 'x', head: ['पद', 'सं', ...many(12, '')], rows: [['a', '1', ...many(12, '')]] }], faq: [{ q: '', a: '' }], tables2: 1 }))[0], 200);
+  assert.equal(cleanPost(post({ changes: Array.from({ length: 41 }, (_, i) => ({ on: '2027-01-01', text: 'c' + i })) })).changes.at(-1).text, 'c40');
+});
+test('a network folder in the settings file is not touched; crafted backups with the wrong shape are refused', (t) => {
+  const dir = sandbox(t, { posts: [post()] }); assert.match(createStore(dir).backup('\\\\1.2.3.4\\x').second, /नहीं चलता/); assert.match(createStore(dir).backup(join(dir, 'nahin-hai')).second, /नहीं मिली/);
+  const cfg = readFileSync(join(dir, 'site.config.json'), 'utf8'), pack = (files, made = '2026-12-26T00:00:00Z') => { const f = join(dir, 'b.json'); writeFileSync(f, JSON.stringify({ made, sha256: createHash('sha256').update(JSON.stringify(files)).digest('hex'), files })); return f; }, full = { 'site.config.json': cfg, 'content/pages/about.md': '# a\n> b\nc', 'content/posts/test-board-clerk.json': JSON.stringify(post()) };
+  for (const bad of [{ ...full, 'official-domains.json': '{}' }, { ...full, 'official-domains.json': '{"domains":[1]}' }, { ...full, 'site.config.json': '{"name":"x"}' }]) assert.throws(() => restore({ root: dir, file: pack(bad), apply: true }), /अधूरी/); assert.throws(() => restore({ root: dir, file: pack(full, null), apply: true }), /खराब/); assert.equal(readdirSync(join(dir, 'data')).filter((x) => x.startsWith('before-restore')).length, 0); restore({ root: dir, file: pack(full), apply: true });
+});

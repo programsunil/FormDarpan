@@ -1,0 +1,95 @@
+{
+  "slug": "ssc-chsl-2026-tier-1-admit-card",
+  "type": "admit-card",
+  "status": "published",
+  "sample": false,
+  "featured": true,
+  "cancelled": false,
+  "title": "SSC CHSL 2026 Tier-1 Admit Card: परीक्षा 31 दिसंबर तक, ऐसे निकालें",
+  "titleHi": "संयुक्त उच्चतर माध्यमिक (10+2) स्तर परीक्षा 2026",
+  "shortTitle": "SSC CHSL 2026 Admit Card",
+  "org": "कर्मचारी चयन आयोग (SSC)",
+  "advtNo": "",
+  "state": "all-india",
+  "quals": [],
+  "exam": "ssc-chsl-2026",
+  "totalPosts": null,
+  "summary": "SSC CHSL 2026 की टियर-1 परीक्षा 3 से 31 दिसंबर 2026 तक चल रही है। एडमिट कार्ड आपकी परीक्षा से लगभग 2-3 दिन पहले SSC के लॉगिन में आता है। परीक्षा का शहर पहले से दिख रहा है।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2026-12-03",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "टियर-1 परीक्षा",
+      "text": "3 दिसंबर से 31 दिसंबर 2026"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "text": "अपनी परीक्षा से 2-3 दिन पहले (संभावित)"
+    },
+    {
+      "label": "परीक्षा का शहर",
+      "text": "लॉगिन में देख सकते हैं"
+    }
+  ],
+  "fees": [],
+  "feeNote": "",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": ""
+  },
+  "tables": [],
+  "selection": [],
+  "howTo": [
+    "ssc.gov.in खोलें और अपने रजिस्ट्रेशन नंबर और पासवर्ड से लॉगिन करें।",
+    "पहले परीक्षा के शहर की जानकारी देखें।",
+    "परीक्षा से लगभग 2-3 दिन पहले उसी लॉगिन से \"Admission Certificate\" डाउनलोड करें।",
+    "प्रिंट निकालकर उस पर लिखी पहुँचने की समय-सीमा और नियम पढ़ लें।"
+  ],
+  "documents": [],
+  "body": "## ध्यान रखें\n- एडमिट कार्ड सबका एक साथ नहीं आता। जिसकी परीक्षा पहले है उसका पहले आता है।\n- पहले आयोग ने 30 नवंबर से परीक्षा सोची थी। बाद के नोटिस में शुरुआत 3 दिसंबर से हुई।\n- परीक्षा से पहले आधार की बायोमेट्रिक खुली रखें। [SSC की आधार वाली सलाह](/ssc-aadhaar-biometric-unlock/) में पूरा तरीका है।\n\n## अपना लेखक (स्क्राइब) ले जाने वाले\n- 5 नवंबर 2025 से पहले किए गए लेखक के रजिस्ट्रेशन हटा दिए गए थे। नया रजिस्ट्रेशन आधार की जाँच के साथ होता है।\n- लेखक का नंबर जोड़ने की आखिरी तारीख 28 नवंबर 2026 रात 11 बजे थी। जिन्होंने जोड़ा है उन्हीं को लेखक का प्रवेश पास मिलेगा।",
+  "links": [
+    {
+      "kind": "login",
+      "label": "SSC लॉगिन",
+      "url": "https://ssc.gov.in/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "शहर और एडमिट कार्ड की सूचना, 23 नवंबर (PDF)",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "मेरा एडमिट कार्ड क्यों नहीं दिख रहा?",
+      "a": "नोटिस के अनुसार वह आपकी परीक्षा से लगभग 2-3 दिन पहले आता है। लॉगिन में शहर की जानकारी देखें और एडमिट कार्ड के लिए बीच-बीच में दोबारा लॉगिन करते रहें।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "SSC की सूचना, 23-11-2026",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf"
+    },
+    {
+      "name": "परीक्षाओं की तारीख का नोटिस, 01-10-2026",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_01102026.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-26",
+  "createdOn": "2026-12-26",
+  "updatedOn": "2026-12-26",
+  "changes": []
+}

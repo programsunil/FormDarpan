@@ -1,0 +1,93 @@
+import { html, raw, jsonForScript } from '../lib/util.mjs';
+import { TYPES } from '../lib/taxonomy.mjs';
+import { icon } from './parts.mjs';
+
+/** The mark: a form with its box ticked. Drawn here, used nowhere else. */
+export const mark = raw('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M7 4h18l8 8v24H7z"/><path fill="#d9c3cf" d="M25 4v8h8z"/><path stroke="#47102f" stroke-width="2.6" d="M12 16h11M12 22h7"/><path fill="#ffd21f" d="M20 24h17v13H20z"/><path stroke="#47102f" stroke-width="2.6" fill="none" d="m24.5 30.5 3 3 5.5-6"/></svg>');
+
+/** The five places people go to most; on a phone they sit at the thumb. Everything else is one tap away at the foot of every page. */
+const TABS = [['/', 'home', 'होम'], ['/sabhi-bharti/', 'list', 'भर्तियाँ'], ['/admit-card/', 'card', 'एडमिट कार्ड'], ['/result/', 'done', 'रिजल्ट'], ['/tools/', 'save', 'मेरी सूची']];
+const MORE = [...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].hi]), ['/last-date/', 'आखिरी तारीख'], ['/mere-liye/', 'मेरे लिए भर्ती'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर'], ['/tools/photo-resize/', 'फोटो छोटा करें']];
+
+/** Only places where there is something to read: a kind without a single post is not offered. */
+export const moreLinks = (ctx) => MORE.filter(([h]) => { const t = Object.keys(TYPES).find((k) => `/${TYPES[k].path}/` === h); return !t || ctx.posts.some((p) => p.type === t); });
+
+const SOCIAL = { telegram: 'Telegram', whatsapp: 'WhatsApp चैनल', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X' };
+
+const AD_NAMES = { postTop: 'तारीख और फीस के बाद', postMid: 'टेबल के बाद', postEnd: 'सवाल-जवाब के बाद' };
+/** An ad position, on post pages only. Off: nothing. Preview: a labelled grey box. Live: the AdSense unit with its space reserved. */
+export function adSlot(ctx, id) {
+  const { ads } = ctx.site;
+  if (ads.mode === 'preview') return html`<aside class="ad ad-demo" aria-label="विज्ञापन की जगह"><span>विज्ञापन की जगह: ${AD_NAMES[id]}</span></aside>`;
+  if (ads.mode !== 'live' || !ads.client || !ads.slots?.[id]) return '';
+  // Fixed sizes come from style.css. Age treatment 2 asks Google for ads that are fit for teenagers.
+  return html`<aside class="ad" aria-label="विज्ञापन"><small>विज्ञापन</small><ins class="adsbygoogle" data-ad-client="${ads.client}" data-ad-slot="${ads.slots[id]}" data-tag-for-age-treatment="2"></ins></aside>`;
+}
+
+/** The dark band on top of an inner page: the way back, the name of the page, one line about it. */
+export const band = (h1, sub = '', crumbs = []) => html`<div class="ph"><div class="w">${crumbs.length ? html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">होम</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>` : ''}<h1>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
+
+export function layout(ctx, { title, desc, path, body, ld = [], crumbs = [], noindex = false, scripts = [], ogType = 'website', ads = true, modified = '', cls = 'plain' }) {
+  const { site, asset } = ctx;
+  const abs = (p) => ctx.base + p;
+  const crumbLd = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'होम'], ...crumbs].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) }] : [];
+  const adsLive = ads && site.ads.mode === 'live' && site.ads.client && String(body).includes('class="adsbygoogle"'); // no ad on the page, no ad company on the page
+  const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
+  return '<!doctype html>\n' + html`<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${fullTitle}</title>
+<meta name="description" content="${desc}">
+${noindex ? html`<meta name="robots" content="noindex, follow">` : html`<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${abs(path)}">`}
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${abs(path)}">
+<meta property="og:image" content="${abs('/og.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="hi_IN">
+${modified ? html`<meta property="article:modified_time" content="${modified}">` : ''}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#47102f">
+${site.googleVerification ? html`<meta name="google-site-verification" content="${site.googleVerification}">` : ''}
+${site.bingVerification ? html`<meta name="msvalidate.01" content="${site.bingVerification}">` : ''}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="${site.name}" href="/feed.xml">
+<link rel="stylesheet" href="${asset('style.css')}">
+<script src="${asset('app.js')}" defer></script>
+${scripts.map((s) => html`<script src="${asset(s)}" defer></script>\n`)}
+${adsLive ? html`<script src="${asset('ads-first.js')}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.ads.client}" crossorigin="anonymous"></script>
+<script src="${asset('ads.js')}" defer></script>` : ''}
+${site.cloudflareAnalyticsToken ? html`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${JSON.stringify({ token: site.cloudflareAnalyticsToken })}"></script>` : ''}
+${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(jsonForScript(o))}</script>\n`)}
+</head>
+<body class="${cls}${ads && site.ads.mode !== 'off' ? ' has-ads' : ''}">
+<a class="skip" href="#main">सीधे जानकारी पर जाएँ</a>
+<header class="top"><div class="w">
+<a class="brand" href="/">${mark}<span>${site.name}</span></a>
+<nav class="tabs" aria-label="मुख्य मेनू">${TABS.map(([h, i, t]) => html`<a href="${h}"${(h === '/' ? path === '/' : h === '/tools/' ? path === h : path.startsWith(h)) ? raw(' aria-current="page"') : ''}>${icon(i)}<span>${t}</span></a>`)}</nav>
+<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b></p>
+</div></header>
+<main id="main">
+${body}
+</main>
+<footer class="foot"><div class="w">
+<div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी नोटिस पढ़कर तारीख, पद और योग्यता लिखते हैं और उसी नोटिस का लिंक देते हैं।</p>
+<p>तारीख बदल सकती है। फॉर्म और फीस हमेशा सरकारी साइट पर ही भरें, और भरने से पहले नोटिस एक बार ज़रूर मिला लें।</p>
+${Object.entries(site.social).some(([, u]) => u) ? html`<p>${Object.entries(site.social).filter(([, u]) => u).map(([k, u]) => html`<a href="${u}" rel="noopener me" target="_blank">${SOCIAL[k]}</a> `)}</p>` : ''}</div>
+<nav aria-label="और सूचनाएँ"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
+<nav aria-label="हमारे बारे में और नियम"><ul>
+<li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/">संपर्क और शिकायत</a></li><li><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a></li><li><a href="/cookies-and-ads/">कुकी और विज्ञापन नीति</a></li><li><a href="/disclaimer/">डिस्क्लेमर</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">कॉपीराइट और हटाने का अनुरोध</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS फ़ीड</a></li></ul></nav>
+<p class="end">© ${ctx.year} ${site.name}</p>
+</div></footer>
+</body>
+</html>`;
+}

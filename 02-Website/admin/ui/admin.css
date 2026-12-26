@@ -1,0 +1,29 @@
+:root{color-scheme:light;--y:#ffd21f;--k:#14120b;--line:#c9ced4;--bg:#f1f3f5;--soft:#4a4f57;--go:#0b6338;--stop:#b3261e;--link:#0a3d9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--k);font:400 1rem/1.6 "Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.15rem;margin:0 0 .6rem}p{margin:0 0 .7rem}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=checkbox]),select,textarea{width:100%;padding:.45rem .55rem;border:1px solid #6b7078;background:#fff}
+textarea{resize:vertical;min-height:4.6rem}input[type=checkbox]{width:1.15rem;height:1.15rem;margin:.25rem .45rem 0 0;flex:none}
+label{display:block;font-weight:700}label.ck{display:flex;font-weight:400}button+.hint{margin-top:.6rem}.hint{display:block;font-weight:400;font-size:.9rem;color:var(--soft)}
+button,.b{display:inline-block;padding:.45rem .95rem;border:2px solid var(--k);background:#fff;font-weight:700;cursor:pointer;text-decoration:none;color:var(--k)}
+button:hover,.b:hover{background:#e9ecef}button.main{background:var(--go);border-color:var(--go);color:#fff}button.main:hover{filter:brightness(1.12)}button.red{border-color:var(--stop);color:var(--stop)}button.sm{padding:.15rem .6rem;border-width:1px;font-weight:600}button:disabled{opacity:.55;cursor:wait}
+.bar{background:var(--y);border-bottom:4px solid var(--k);padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;flex:1}.tabs button{border-color:transparent;background:none}.tabs button[aria-current]{background:var(--k);color:var(--y)}
+.body{max-width:1320px;margin:0 auto;padding:1rem}.box{background:#fff;border:1px solid var(--line);padding:1rem 1.1rem;margin-bottom:1rem}
+.gate{max-width:470px;margin:6vh auto;padding:0 1rem}.gate .box{border:2px solid var(--k)}.wait{text-align:center;margin-top:20vh}
+.f{margin-bottom:.85rem}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1rem}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:start}.side{position:sticky;top:.6rem;max-height:calc(100vh - 1.2rem);overflow:auto}
+.rowx{display:grid;gap:.4rem;margin-bottom:.45rem;align-items:start}.rowx.l{grid-template-columns:150px 1fr 1.7fr 150px auto}.rowx.s{grid-template-columns:1fr 1.6fr auto}
+.checks{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+fieldset{margin-bottom:.9rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #e2e5e9;vertical-align:top}.tw{overflow-x:auto}
+.st{font-weight:700;white-space:nowrap}.st.p{color:var(--go)}.st.d{color:var(--soft)}
+.err,.wrn,.fine{padding:.5rem .7rem;margin:0 0 .45rem;border-left:5px solid var(--stop);background:#fdecea}.wrn{border-color:#a86a00;background:#fff6dc}.fine{border-color:var(--go);background:#e8f5ee}
+pre{white-space:pre-wrap;background:var(--k);color:#fff;padding:.8rem;overflow:auto;font:.9rem/1.5 Consolas,"Nirmala UI",monospace}
+.codes{font:700 1.05rem Consolas,monospace;columns:2;list-style:none;padding:.6rem;margin:0 0 .8rem;border:1px dashed var(--k)}.qr{display:block;width:230px;height:230px;margin:.4rem auto}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--k);color:#fff;padding:.6rem 1.1rem;max-width:min(92vw,620px);white-space:pre-line;opacity:0;pointer-events:none}#toast.on{opacity:1}#toast.bad{background:var(--stop)}
+@media (max-width:960px){.ed{grid-template-columns:1fr}.side{position:static;max-height:none}.rowx.l,.rowx.s{grid-template-columns:1fr}.rowx{border:1px solid var(--line);padding:.5rem}}
+.mini{display:flex;flex-wrap:wrap;gap:.35rem}.vac td:first-child{min-width:260px}.vac td:last-child{min-width:215px}.vac .err,.vac .wrn{margin:.35rem 0 0;padding:.3rem .6rem;font-size:.92rem}.late{color:var(--stop);font-weight:700}.box>.wrn+.mini{margin-top:.6rem}
+.poster{width:min(100%,400px);height:auto;border:1px solid var(--line)}

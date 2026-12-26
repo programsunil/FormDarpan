@@ -1,0 +1,82 @@
+{
+  "slug": "bssc-field-assistant-mains-sthagit",
+  "type": "admit-card",
+  "status": "published",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "BSSC Field Assistant 03/25: 14 दिसंबर की मुख्य परीक्षा टली, नई तारीख बाकी",
+  "titleHi": "क्षेत्र सहायक मुख्य परीक्षा, विज्ञापन 03/25",
+  "shortTitle": "BSSC क्षेत्र सहायक मुख्य परीक्षा टली",
+  "org": "बिहार कर्मचारी चयन आयोग (BSSC)",
+  "advtNo": "03/25",
+  "state": "bihar",
+  "quals": [],
+  "exam": "bssc-field-assistant-2025",
+  "totalPosts": null,
+  "summary": "BSSC क्षेत्र सहायक (विज्ञापन 03/25) की 14 दिसंबर 2026 को होने वाली मुख्य परीक्षा टाल दी गई है। आयोग ने कहा है कि नई तारीख जल्द बताई जाएगी। अभी परीक्षा रद्द नहीं हुई है, सिर्फ आगे बढ़ी है।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "पहले तय तारीख",
+      "text": "14 दिसंबर 2026 (टल गई)"
+    },
+    {
+      "label": "नई तारीख",
+      "text": "अभी नहीं आई"
+    }
+  ],
+  "fees": [],
+  "feeNote": "",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": ""
+  },
+  "tables": [],
+  "selection": [],
+  "howTo": [],
+  "documents": [],
+  "body": "## पूरी बात\n- परीक्षा पटना के केंद्र पर दो पालियों में कंप्यूटर से होनी थी।\n- 8 दिसंबर 2026 के नोटिस में इसे \"अपरिहार्य कारण\" से स्थगित किया गया। कारण इससे ज़्यादा नहीं बताया गया।\n- परीक्षा रद्द नहीं हुई है, सिर्फ आगे बढ़ी है। मुख्य परीक्षा के लिए भरा हुआ फॉर्म संभालकर रखें।\n\nनई तारीख आते ही इसी पेज पर लिखी जाएगी।",
+  "links": [
+    {
+      "kind": "notification",
+      "label": "परीक्षा टलने की सूचना, 8 दिसंबर (PDF)",
+      "url": "https://bssc.bihar.gov.in/Advertisement/5405_03_25_exam_postpone.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "BSSC की वेबसाइट",
+      "url": "https://bssc.bihar.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "क्या फिर से फॉर्म भरना होगा?",
+      "a": "नोटिस में ऐसी कोई बात नहीं है। उसमें सिर्फ परीक्षा टलने और नई तारीख जल्द बताने की बात है।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BSSC की सूचना, ज्ञापांक 5405, 08-12-2026",
+      "url": "https://bssc.bihar.gov.in/Advertisement/5405_03_25_exam_postpone.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-26",
+  "createdOn": "2026-12-26",
+  "updatedOn": "2026-12-26",
+  "changes": []
+}
