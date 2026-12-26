@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
 import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, mkdirSync, renameSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
@@ -156,7 +158,7 @@ test('second folder: calm words only after more than eight days without a new co
   mkdirSync(usb); await call('backup', {}); assert.deepEqual(await today(), { own: '', second: '', late: '' }); tell({ second: 'दूसरी जगह सेव नहीं हुआ: x', failedOn: add(-3) }); writeFileSync(join(usb, `formdarpan-${add(-1)}.copy`), 'x'); assert.equal((await today()).second, '', 'a copy newer than the failure settles it');
 });
 test('the first page knows when the site was sent and what the last live check said', async (t) => {
-  const { send, auth, root } = await panel(t), f = join(root, 'data/releases.jsonl'), at = (n) => new Date(Date.UTC(2027, 0, n)).toISOString(), sent = (n) => JSON.stringify({ at: at(n), what: 'भेजा', url: 'https://test-portal.in', commit: 'c', pages: 90, posts: 7, open: 5, code: 'x' }), check = (n, ok, url = 'site') => JSON.stringify({ at: at(n), what: 'जाँचा', url, ok, looked: 40, bad: ok ? 0 : 3 });
+  const { send, auth, root } = await panel(t), f = join(root, 'data/releases.jsonl'), at = (n) => new Date(Date.UTC(2027, 0, n)).toISOString(), sent = (n) => JSON.stringify({ at: at(n), what: 'भेजा', url: 'https://test-portal.in', commit: 'c', pages: 90, posts: 7, open: 5, code: 'x' }), check = (n, ok, url = 'site', looked = ok || url !== 'site' ? 40 : 0) => JSON.stringify({ at: at(n), what: 'जाँचा', url, ok, looked, bad: ok ? 0 : 3 });
   const see = async (...l) => { writeFileSync(f, l.join('\n') + '\n'); const r = await send('GET', '/api/today', { headers: auth }); assert.equal(r.code, 200); return r.json.online; }, none = { sent: null, check: null, due: false, passed: false, trialOk: false };
   assert.deepEqual((await send('GET', '/api/today', { headers: auth })).json.online, none, 'no file'); assert.deepEqual(await see('', 'null', '{"at":5}', '[]', '{half'), none);
   let o = await see(sent(1)); assert.deepEqual(o, { sent: { at: at(1), pages: 90, posts: 7 }, check: null, due: true, passed: false, trialOk: false }); o = await see(sent(1), check(2, true)); assert.equal(o.due, false); assert.equal(o.check.before, false); o = await see(sent(1), check(2, true), sent(3)); assert.equal(o.due, true); assert.equal(o.sent.at, at(3)); assert.deepEqual([o.check.at, o.check.before], [at(2), true]);
@@ -164,6 +166,7 @@ test('the first page knows when the site was sent and what the last live check s
   const T = 'https://x.pages.dev'; assert.equal((await see(sent(1), check(2, true, T))).trialOk, true); for (const l of [[check(2, true, T), sent(3)], [sent(1), check(2, true, T), check(3, false, T)], [sent(1), check(2, true), check(3, true, T)], [check(1, true), sent(2), check(3, true, T)]]) assert.equal((await see(...l)).trialOk, false, JSON.stringify(l));
   // The button asks the real address, which cannot answer before the domain is connected. That takes a good trial check neither away nor makes it impossible.
   for (const l of [[sent(1), check(2, true, T), check(3, false)], [sent(1), check(2, false), check(3, true, T)], [sent(1), check(2, true, T), check(3, false), check(4, false)]]) { const x = await see(...l); assert.deepEqual([x.trialOk, x.passed, x.due], [true, false, true], JSON.stringify(l)); }
+  o = await see(sent(1), check(2, true, T), check(3, false, 'site', 40)); assert.deepEqual([o.trialOk, o.due], [false, true], 'the real address answered, and wrongly: that is a fault, also the first time');
   o = await see(check(1, true), sent(2), check(3, false)); assert.deepEqual([o.passed, o.trialOk, o.due], [true, false, true], 'once it has passed, a failure of the real address is a real one');
   for (const url of [{ toString: 1 }, {}, ['site'], 5, null]) assert.equal((await see(sent(1), check(2, true, url))).check, null, 'an address that is no text: ' + JSON.stringify(url)); o = await see(JSON.stringify({ at: at(1), what: 'भेजा', pages: -5, posts: 1e300 })); assert.deepEqual([o.sent.pages, o.sent.posts], [0, 0]); o = await see(JSON.stringify({ at: at(1), what: 'भेजा', pages: 1.5, posts: { a: 1 } })); assert.deepEqual([o.sent.pages, o.sent.posts], [0, 0]);
   o = await see(sent(1), ...Array.from({ length: 20000 }, () => check(2, true))); assert.equal(o.sent.at, at(1)); assert.equal(o.due, false);
@@ -270,4 +273,32 @@ test('days that are still to come in the note about the second folder are not be
 test('refusing an empty setting names the field as the screen does', async (t) => {
   const { call } = await panel(t), more = { site: { name: 'x', nameEn: 'y', ownerName: 'z', city: 'c', url: 'https://x.in', social: {}, ads: { slots: {} } }, domains: [] }, s = await read({}, { page: 'settings', more });
   for (const k of ['name', 'nameEn', 'ownerName', 'city']) { const label = /^"([^"]+)"/.exec((await call('settings', { site: { [k]: '' } })).json.error)[1]; const l = s.find('LABEL', label); assert.ok(l, label); assert.equal(l.kids.at(-1).value, more.site[k], label); }
+});
+
+test('a cut log is not forgotten because it was locked at the moment of login: the mark stays where it was until the warning is in the file', async (t) => {
+  for (const shut of [lock, block]) {
+    const { a, root, codes } = await panel(t), log = join(root, 'data/audit.jsonl'); for (let i = 0; i < 3; i++) a.store.log('पुरानी लाइन', i);
+    const first = a.auth.session((await a.auth.login(PW, codes[0])).id); assert.ok(a.auth.putSecret(first, 'audit', a.store.head()));
+    for (const x of [a.server, a.server6]) { x.closeAllConnections(); x.close(); } writeFileSync(log, readFileSync(log, 'utf8').trim().split('\n').slice(0, -2).join('\n') + '\n');
+    const p = ++port, b = createAdmin({ root, port: p, cost: { N: 1024, r: 8, p: 1 }, runBuild: async () => ({ code: 0, out: 'ok' }) }), origin = await b.start(); t.after(() => { for (const x of [b.server, b.server6]) { x.closeAllConnections(); x.close(); } });
+    const send = (path, body, h = {}) => new Promise((ok, no) => { const r = http.request({ host: '127.0.0.1', port: p, method: body ? 'POST' : 'GET', path: '/api/' + path, headers: { Host: new URL(origin).host, ...(body ? { Origin: origin, 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin' } : {}), ...h } }, (res) => { let s = ''; res.on('data', (d) => { s += d; }); res.on('end', () => ok({ code: res.statusCode, headers: res.headers, json: JSON.parse(s) })); }); r.on('error', no); r.end(body && JSON.stringify(body)); });
+    await quietly(async () => {
+      const free = shut(log), l = await send('login', { password: PW, code: codes[1] }); assert.equal(l.code, 200); assert.match(l.json.notice, shut === lock ? /काटा या बदला गया है/ : /नहीं देखा जा सका/);
+      const h = { Cookie: l.headers['set-cookie'][0].split(';')[0] }; await send('state', null, h); free();
+      assert.equal((await send('audit', null, h)).code, 200); assert.match(readFileSync(log, 'utf8'), /चेतावनी: पुराना रिकॉर्ड काटा/, 'written as soon as the file can be written again'); await send('state', null, h); assert.equal(readFileSync(log, 'utf8').match(/चेतावनी: पुराना/g).length, 1, 'once');
+    });
+  }
+});
+
+test('half a line on a full disk does not make the next line look forged', async (t) => {
+  const { root, a } = await panel(t), log = join(root, 'data/audit.jsonl'), real = fs.appendFileSync; t.after(() => { fs.appendFileSync = real; syncBuiltinESMExports(); });
+  fs.appendFileSync = (f, s) => { real(f, String(s).slice(0, 40)); throw Object.assign(new Error('full'), { code: 'ENOSPC' }); }; syncBuiltinESMExports(); assert.throws(() => a.store.log('आधी', ''), /full/); fs.appendFileSync = real; syncBuiltinESMExports();
+  a.store.log('अगली', ''); assert.equal(a.store.audit(9, a.store.head()).ok, true); assert.ok(!/आधी/.test(readFileSync(log, 'utf8')));
+});
+
+test('a free host that got into the list can always be taken out, and the panel names the posts to correct', async (t) => {
+  const { call, root } = await panel(t), file = join(root, 'official-domains.json'); const s = await call('save', { post: good({ sources: [...good().sources, { name: 'फॉर्म', url: 'https://docs.google.com/forms/x' }] }) }); assert.equal(s.code, 200, s.text);
+  const l = JSON.parse(readFileSync(file, 'utf8')); l.domains.push({ domain: 'docs.google.com', note: 'by hand' }); writeFileSync(file, JSON.stringify(l));
+  const r = await call('domain-remove', { domain: 'docs.google.com' }); assert.equal(r.code, 200, r.text); assert.match(r.json.notice, /Test Board|जाँच बोर्ड/); assert.equal((await call('save', { post: { ...s.json.post, sources: good().sources }, was: s.json.post.slug, change: 'स्रोत' })).code, 200);
+  for (const d of ['google.co.in', 'docs.google.co.in', 'forms.microsoft.com', 'zfrmz.in', 'onedrive.com', 'bit.ly', 'in']) assert.ok(sharedHost(d), d);
 });

@@ -1,5 +1,5 @@
 // Files behind the admin panel: posts, the vacancy list, their older versions, trash, activity log and backups.
-import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync, statSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync, statSync, truncateSync, realpathSync } from 'node:fs';
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
@@ -109,7 +109,9 @@ export function createStore(root) {
     /** Removes exactly the rows the owner was shown. Readers did not see them any more, so the date of the list stays. */
     dropOver(today, rev) { const j = vacRead(), o = vacOver(vacRows(j), today); if (!o.rev || o.rev !== rev) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं हटाया। दोबारा देखकर हटाएँ'); vacDrop(j, 'over', o.at); return o.at.length; },
     /** Every line carries the fingerprint of the line before it, so a removed or edited line shows up. */
-    log(action, detail = '') { const e = { at: new Date().toISOString(), action, detail: String(detail).slice(0, 200), p: lastHash }, h = sha(JSON.stringify(e)); appendFileSync(auditFile, JSON.stringify({ ...e, h }) + '\n'); lastHash = h; count++; }, // counted only when it is really there, or the next line would look forged
+    log(action, detail = '') { const e = { at: new Date().toISOString(), action, detail: String(detail).slice(0, 200), p: lastHash }, h = sha(JSON.stringify(e)), size = existsSync(auditFile) ? statSync(auditFile).size : 0;
+      try { appendFileSync(auditFile, JSON.stringify({ ...e, h }) + '\n'); } catch (err) { try { if (existsSync(auditFile) && statSync(auditFile).size > size) truncateSync(auditFile, size); } catch { /* the file is locked: then nothing was written either */ } throw err; } // half a line on a full disk would make the next one look forged
+      lastHash = h; count++; }, // counted only when it is really there
     head: () => `${count}:${lastHash}`,
     audit(n = 100, mark = '') {
       if (!existsSync(auditFile)) return { ok: !mark, rows: [] };

@@ -45,6 +45,8 @@ class Bad extends Error { constructor(m, code = 400) { super(m); this.code = cod
 /** Our own sentences may be shown. What the computer itself reports is English and names folders; it goes to the black window and gets a number. */
 const ours = (e) => e instanceof Bad || (/[\u0900-\u097f]/.test(e.message) && !e.syscall && !/\bE[A-Z]{3,}: /.test(e.message));
 const NO_LINE = 'अलग से ध्यान दें: इस काम की लाइन "किसने कब क्या किया" वाले रिकॉर्ड में नहीं लिखी जा सकी। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है और data फोल्डर की audit.jsonl किसी दूसरे प्रोग्राम में खुली नहीं है।';
+const CUT = 'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड काटा या बदला गया है, और यह बात उसमें लिखी भी नहीं जा सकी। अगर यह आपने नहीं किया, तो 06-Security की "हैक हो जाए तो" गाइड देखें।';
+const NOT_READ = 'अलग से ध्यान दें: "किसने कब क्या किया" वाला रिकॉर्ड अभी खुला नहीं, इसलिए यह नहीं देखा जा सका कि उसमें किसी ने छेड़छाड़ की है या नहीं। पैनल अपने आप फिर देखेगा।';
 const NO_MARK = 'अलग से ध्यान दें: रिकॉर्ड का पहरा देने वाला निशान लॉगिन वाली फाइल में नहीं लिखा जा सका। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है; अगले काम के साथ निशान अपने-आप फिर लिखा जाएगा।';
 
 export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, name, lookPort = 4702 } = {}) {
@@ -111,6 +113,12 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** What went wrong beside a finished piece of work. It goes with the answer of its own request and never turns the answer into a failure. */
   const asides = new AsyncLocalStorage(), aside = (m, e) => { console.error(e.code ?? e.name, m); asides.getStore()?.add(m); }, extra = () => { const l = [...(asides.getStore() ?? [])]; return l.length ? { notice: l.join('\n') } : {}; };
   const log = (...x) => { try { store.log(...x); } catch (e) { aside(NO_LINE, e); } };
+  /** Was the log cut or changed while the panel was closed? Until this question is answered, and a warning is really in the file, `unsettled` stays set and the mark of the log's end is not moved: it is the only proof. */
+  let unsettled = false;
+  const settle = (s) => {
+    let mark = '', cut = false; try { mark = auth.getSecret(s, 'audit'); } catch { /* unreadable counts as missing */ }
+    try { cut = !mark || !store.audit(1, mark).ok; if (cut) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); unsettled = false; } catch (e) { unsettled = true; aside(cut ? CUT : NOT_READ, e); }
+  };
   /** At most 20 lines in an hour of what somebody can cause without a login, so that nobody can fill the log. */
   const sparing = () => { let hour = 0, n = 0; return (action, detail) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; n = 0; } if (++n <= 20) log(action, `${detail}${n === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); }; };
   /** Refused requests are written down too. */
@@ -128,8 +136,9 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       else if (e.what === 'जाँचा' && typeof e.url === 'string') { const c = { at: e.at, ok: e.ok === true, bad: num(e.bad), looked: num(e.looked), before: !!sent, trial: e.url === 'site' ? '' : e.url.slice(0, 80) }; check ??= c; if (!sent) { if (c.trial) trial ??= c; else real ??= c; } if (!c.trial && c.ok) passed = true; }
     }
     // A check of the trial address says nothing about the real one. But until the real one has passed for the first time the domain may not be connected yet:
-    // then the trial address is all there is, and the button, which asks the real one, can only fail and takes nothing away.
-    return { sent, check, due: !!sent && !real?.ok, passed, trialOk: !passed && !!sent && !!trial?.ok };
+    // then the trial address is all there is, and the button, which asks the real one, finds nobody there (looked 0) and takes nothing away.
+    // An address that did answer, and wrongly, is a real fault, also the first time.
+    return { sent, check, due: !!sent && !real?.ok, passed, trialOk: !passed && !!sent && !!trial?.ok && !real?.looked };
   };
 
   /** Who counts on this entry of the list: published posts and open vacancies with a link that would no longer be on a checked site. */
@@ -227,8 +236,11 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     },
     'POST domain-remove': ({ domain }) => {
       const list = domains(), gone = typeof domain === 'string' ? list.find((x) => x.domain === domain) : null; if (!gone) throw new Bad('यह साइट सूची में नहीं है। "सेटिंग" दोबारा खोलें', 404);
-      const by = needs(domain); if (by.length) throw new Bad(`${domain} अभी नहीं हटी, क्योंकि ${by.length} जगह इसी साइट का लिंक लगा है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}\nपहले उनका लिंक बदलें, या उन्हें छिपाएँ या हटाएँ।`, 409);
-      store.backup(); const rest = list.filter((x) => x !== gone); writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n'); log('जाँची हुई साइट हटाई', domain); return { domains: rest, gone };
+      const by = needs(domain), free = sharedHost(domain); if (by.length && !free) throw new Bad(`${domain} अभी नहीं हटी, क्योंकि ${by.length} जगह इसी साइट का लिंक लगा है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}\nपहले उनका लिंक बदलें, या उन्हें छिपाएँ या हटाएँ।`, 409);
+      store.backup(); const rest = list.filter((x) => x !== gone); writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n'); log('जाँची हुई साइट हटाई', domain);
+      // A host that never belonged on the list must be able to go, or the post could not be corrected either: its check fails as long as the host stands there.
+      if (by.length) asides.getStore()?.add(`${domain} हट गई। इन जगहों पर उसका लिंक लगा है, अब उसे बदलें या हटाएँ (तब तक साइट नहीं बनेगी):\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}`);
+      return { domains: rest, gone };
     },
     'POST settings': ({ site, prefs: pr }) => {
       const cur = json(cfgFile, {}), old = { ...cur }; const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
@@ -305,8 +317,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (key === 'POST login') {
         let r; try { r = await auth.login(body.password, body.code); } catch (e) { if (!ours(e)) throw e; failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
         // The owner is in from here on. Whatever fails now is said beside the answer and does not take the login back.
-        heldEnd(); let mark = '', whole = true; try { mark = auth.getSecret(auth.session(r.id), 'audit'); } catch { /* unreadable counts as missing */ } try { whole = !!mark && store.audit(1, mark).ok; } catch (e) { aside(NO_LINE, e); }
-        if (!whole) log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); }
+        heldEnd(); settle(auth.session(r.id)); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); }
         return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft, ...extra() }, undefined, setCookie(r.id));
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
@@ -327,7 +338,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const open = (x, at) => new Promise((ok, no) => { x.once('error', no); x.listen(port, at, ok); });
   // One automatic backup on the first login of each day.
   // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
-  function anchor(s) { const h = store.head(); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
+  function anchor(s) { if (unsettled) { settle(s); if (unsettled) return; } const h = store.head(); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
   function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { const { problem } = store.backup(prefs().backupDir); if (problem) store.log('बैकअप में गड़बड़ी', problem); } catch (e) { console.error(e.message); try { store.log('बैकअप में गड़बड़ी', e.message); } catch { /* the same full disk stops the log too */ } } } }
   return { server, auth, store, server6, daily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
 }
