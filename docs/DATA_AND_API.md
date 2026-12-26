@@ -4,7 +4,7 @@ For the next developer or AI session. Covers requirement sections 08 and 09. The
 
 There is no database and no public API. Data is in files; the only API is the local admin panel's. SQL, migrations, connection pools, object storage and signed URLs do not apply.
 
-Code is cited by file and function, not by line; all paths are under `02-Website/` unless a citation says otherwise. Checked against commit `5ff69dd`.
+Code is cited by file and function, not by line; all paths are under `02-Website/` unless a citation says otherwise. Checked against commit `5ff69dd`; sources, the panel routes named in section 5 and `data/` again on `9641282`.
 
 In Hindi and shorter, for the owner: [pages and fields](../00-Yojana/04-dhaancha.md). Personal data, who gets it and for how long: [data map](../05-Legal/04-data-ka-naksha.md). Panel login and input checks against a standard: [ASVS list](../06-Security/05-asvs.md).
 
@@ -76,7 +76,7 @@ Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
 | `links` | up to 25 of `kind`, `label` 140, `url` 900, `from` date | `url` may be empty only with `from` (link not open yet). All kinds except `syllabus` and `other` must go to an official host |
 | `faq` | up to 12 of `q` 240, `a` 900 | Both parts needed |
 | `practice` | up to 20 of `q` 400, `options` 2 to 5 of 200, `answer`, `why` 600 | Our own questions. `answer` counts from 0 and must name an option; options must differ; warning without `why` |
-| `sources` | up to 10 of `name` 160, `url` 900 | At least one, with a valid address. Unofficial host is a warning |
+| `sources` | up to 10 of `name` 160, `url` 900, `date` | Every address valid, and at least one on an official or listed host, else an error; a further unofficial host is a warning. `date` is the day printed on the notice, optional and never guessed: not a real day, before 2000 or in the future is an error; after `checkedOn` or more than three years before it is a warning |
 | `checkedOn` | date | Required, not in the future. When it was compared with the notice |
 | `checkedBy` | `owner` or empty | Set by the panel when the owner saves a new `checkedOn`. Empty means compared by computer, and the page says so |
 | `createdOn`, `publishedOn`, `updatedOn` | date | Set by the panel. `publishedOn` is the first day of publishing and stays. `updatedOn` moves for a published post only when a change is written down (`POST save`) |
@@ -137,14 +137,15 @@ How rows are collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-
 
 **`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, for posts that were renamed, merged or removed. The old address must be a slug without a live page, the new one a live page of ours, or the build stops. It becomes `_redirects` and rules in `.htaccess` (301), and `strictFiles()` checks both again. Written by hand; the panel cannot edit it. Test `seo`: "an old address leads to a page of our own and nowhere else". Not tried on a real host.
 
-**`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` says where the proof came from: 5 to 160 characters in the panel. The part before the first `;` is shown to readers as the name (`build()`). Shared endings such as `co.in` or `github.io` are refused in the panel (`SHARED` in `admin/server.mjs`).
+**`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` says where the proof came from: 5 to 160 characters in the panel. The part before the first `;` is shown to readers as the name (`build()`). Shared endings such as `co.in`, `bihar.in` or `github.io` are refused in the panel (`SHARED` in `admin/server.mjs`). An entry can be taken out again (`POST domain-remove`).
 
 **`site.config.json`.** Rules in the panel: `POST settings` in `admin/server.mjs`.
 
 | Field | Rule |
 |---|---|
-| `name`, `nameEn` | 160; refused if it looks like a government name or a disputed one (`nameProblem()`) |
-| `tagline`, `ownerName`, `city`, `hostName`, `policyDate` | 160, free text |
+| `name`, `nameEn` | 160; refused if it looks like a government name or a disputed one (`nameProblem()`). Once filled it cannot be emptied |
+| `ownerName`, `city` | 160, free text. Once filled they cannot be emptied; never filled, they stay `CHANGE-ME` |
+| `tagline`, `hostName`, `policyDate` | 160, free text |
 | `url` | `https://` and a host, nothing after it; the same name check |
 | `email`, `grievanceEmail`, `securityEmail` | E-mail form |
 | `hostPolicy` | `https://` link, 300 |
@@ -183,7 +184,7 @@ Checked in this order (`handler`):
 
 Success is 200 with JSON. An error is `{ "error": "message" }`, in Hindi except a few such as `not found`. Messages the code wrote itself are shown with 400 unless another code is named; anything unexpected is 500 with a number; the same number stands in the activity log and, with the detail, in the console.
 
-Requests refused for a foreign origin or a wrong CSRF mark are logged, at most 20 an hour (`stopped`).
+Requests refused for a foreign origin or a wrong CSRF mark are logged, at most 20 an hour (`stopped`). Tries during a lock give one line at the first and one with their number afterwards (`failed`, `heldEnd`), wrong codes of the first set-up are logged too (`guess`), those from the window at most 11 lines per start.
 
 Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`createAdmin()`). Build and tools: 180 s, last 20000 characters of output (`run()`). There is no general rate limit and no pagination: `state` and `vacancies` return everything.
 
@@ -194,7 +195,7 @@ Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`create
 | GET `/api/hello` | | `ready`, `in`, `csrf` | |
 | POST `/api/setup-start` | `code`, `password` | `secret`, `codes`, `qr` | 400 if a login exists, the code is wrong, more than 10 tries, or the password is weak (`setupStart`) |
 | POST `/api/setup-finish` | `code` | `csrf`, sets the cookie | 400; 5 tries, within 30 minutes (`setupFinish`) |
-| POST `/api/login` | `password`, `code` (one-time or recovery) | `csrf`, `recoveryLeft`, sets the cookie | 401 wrong; 429 locked. From the fifth failure a wait of 1, 2, 4 minutes and so on, up to 60 (`login` in `admin/auth.mjs`) |
+| POST `/api/login` | `password`, `code` (one-time or recovery) | `csrf`, `recoveryLeft`, sets the cookie | 401 wrong; 429 locked; 500 when the login file cannot be written or Node.js is too old for this login, which counts as no wrong try. From the fifth failure a wait of 1, 2, 4 minutes and so on, up to 60 (`prove` in `admin/auth.mjs`) |
 
 A login ends any older session. It also makes a backup if none exists yet for that day (UTC date), as does starting the panel (`daily()`).
 
@@ -207,8 +208,8 @@ A POST also needs `x-csrf`. All are in `api` in `admin/server.mjs`, except `logo
 | Method and path | Body | What it does | Own errors |
 |---|---|---|---|
 | POST `/api/logout` | | Ends the session | |
-| GET `/api/state` | | Settings, fixed lists, domains, post list, damaged files, last 5 backups | |
-| GET `/api/today` | | Page of the day: open vacancies, closing soon, not compared for 14 days, drafts, broken links, last backup, changes not sent yet | |
+| GET `/api/state` | | Settings, fixed lists, domains, post list, damaged files, last 5 backups. Also looks into the second folder and notes the day of its newest copy (`backupTrouble()`) | |
+| GET `/api/today` | | Page of the day: open vacancies, closing soon, not compared for 14 days, drafts, broken links, last backup, changes not sent yet; `trouble` and `online`, see below | |
 | POST `/api/get` | `slug` | One post, its versions and `rev` | 404; 400 bad slug |
 | POST `/api/version` | `slug`, `name` | One older version | 404; 400 bad slug |
 | POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | |
@@ -218,7 +219,14 @@ A POST also needs `x-csrf`. All are in `api` in `admin/server.mjs`, except `logo
 | GET `/api/trash` | | Newest 60 removed posts and 60 removed groups of vacancies | |
 | POST `/api/trash-restore` | `kind` (`posts` or `vacancies`), `file` | Puts it back. A post published before comes back as a draft if it lay there for more than a day. Of a group, rows whose `id` is in the list again stay in the trash | 409 gone, or address taken; 400 bad name or list full |
 
-Facts on a published post are dates, fees and fee note, age, number of posts, qualifications, links and `cancelled` (`FACTS`).
+Facts on a published post are dates, other dates, the `tentative` marks, fees and fee note, age, number of posts, qualifications, links, tables and `cancelled` (`FACTS`). A missing field against an empty one, empty cells at the end of a row and another order of ticks are no change (`bare`).
+
+Two parts of the answer of `GET /api/today`:
+
+| Part | Fields |
+|---|---|
+| `trouble` (`backupTrouble()` in `admin/store.mjs`) | `own`: the backup here failed; `second`: the second folder was there and could not be written; `late`: no new copy seen there for more than 8 days, no fault. Empty text means nothing to say |
+| `online` (`online` in `admin/server.mjs`, from `data/releases.jsonl`) | `sent` (`at`, `pages`, `posts`) or `null`; `check` (`at`, `ok`, `bad`, `looked`, `before`: older than the last sending, `trial`: the trial address or empty) or `null`; `due`: no good check of the real address since the last sending; `trialOk`: since then only the trial address was checked, last with a good result |
 
 **Vacancies**
 
@@ -244,15 +252,16 @@ Facts on a published post are dates, fees and fee note, age, number of posts, qu
 | Method and path | Body | What it does | Own errors |
 |---|---|---|---|
 | POST `/api/build` | | Builds `dist/`. Builds and publishing run one after another | `ok: false` with output |
-| POST `/api/backup` | | Makes a backup, also in the second folder if set | Second folder's result is in `second` |
-| POST `/api/domain` | `domain`, `note` | Adds an official site. There is no route to remove one | 400 bad address, shared ending, or note under 5 characters |
-| POST `/api/settings` | `site`, `prefs` | Saves settings, see section 4 | 400 per field; nothing is written then |
+| POST `/api/backup` | | Makes a backup, also in the second folder if set. Answers `name`, `files`, `second` (words for the owner), `away`: `true` when the second folder is not there now, `problem`: empty unless something went wrong; a folder that is away is no problem | 400 the backup here could not be made |
+| POST `/api/domain` | `domain`, `note` | Adds an official site. Answers `domains` | 400 bad address, shared ending, or note under 5 characters |
+| POST `/api/domain-remove` | `domain` | Makes a backup, then takes the site out of the list. Answers `domains` and `gone`, the entry removed | 404 not in the list; 409 a link or source of a published post, or an open vacancy, still needs it; the message names them (`needs`). Drafts and hidden rows do not count |
+| POST `/api/settings` | `site`, `prefs` | Saves settings, see section 4. Answers `away`: `true` when the second folder is not there now | 400 per field, also for emptying `name`, `nameEn`, `ownerName` or `city` once filled; nothing is written then |
 | POST `/api/telegram-token` | `token` | Stores it encrypted; empty removes it | 400 |
 | POST `/api/telegram` | `slug`, `text` (cut at 3500), `again` | Sends a message about a published post. 15 s limit | 409 the same message was sent before, unless `again` is `true`; 400; 502 Telegram refused or not reached |
 | POST `/api/publish` | `send`, `accept` | Production build and scan; sends if `send` is `true` | `ok: false`; `ask: true` with `key` means the owner must confirm |
 | POST `/api/check-live` | | Compares the online site with what was sent | `ok: false` with output |
 | POST `/api/check-links` | | Opens outside links | `ok: false` with output |
-| POST `/api/password` | `old`, `fresh` | New password; ends all sessions, returns a new one. Failures count as failed logins; at the fifth all sessions end (`changePassword`) | 400, also while locked |
+| POST `/api/password` | `old`, `fresh`, `code` (one-time or recovery) | New password; ends all sessions, returns a new one. A weak new password is refused before the code is used up. Failures count as failed logins; at the fifth all sessions end (`changePassword`, `prove`) | 400, also while locked |
 | GET `/api/audit` | | Last 150 log lines and `ok` (log is unbroken) | |
 
 A failed build, publish or check still answers 200: read `ok`, not the status.
@@ -288,7 +297,7 @@ The open vacancies, as an array. Made by `packed()` in `src/templates/parts.mjs`
 | `b`, `e` | first and last date | `x` | English name and title, for search |
 | `h` | 1 if the owner compared it | | |
 
-`h` is missing in the check, so one open row with it stops publishing: [ARCHITECTURE, section 10](ARCHITECTURE.md).
+A new key must also go into `ROW` in `src/lib/strict.mjs`, or publishing stops.
 
 ### `/search-index.json`
 
@@ -341,6 +350,7 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows. After a bulk change, `many.<time>.json` also holds the new fingerprints in `after`, which undo needs (`vacAside()`) |
 | `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically; restoring one takes it out |
 | `backups/backup-<time>.json` | All of `content/`, settings and domains, with a SHA-256 value. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`) |
+| `backup-last.json` | Last backup: `at`, `own` (what went wrong here), and for the second folder `dir`, `since` (day it was first asked about), `reached` (day of the newest copy seen there), `second`, `failedOn` (last failure and its day). `secondNow`, `copyNote` in `admin/store.mjs` |
 | `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`) |
 | `posts-seen.json` | Fingerprint of each file as the panel wrote it (`mark`) |
 | `published.json` | What was last prepared or sent: outside sites, page count, settings, fingerprints of programs and posts, for the questions before the next one; `sent` holds the same for the last real sending (`remember` in `tools/publish.mjs`) |
@@ -352,7 +362,7 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`checkLinks()`) |
 | `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`restore()`) |
 
-Backups do not hold `data/` itself, so the login, history, trash and log are not in them, and they are not encrypted. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup and the log, also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
+Backups do not hold `data/` itself, so the login, history, trash and log are not in them, and they are not encrypted. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log and `releases.jsonl`, also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
 
 No automatic deletion exists for history, trash or the log.
 

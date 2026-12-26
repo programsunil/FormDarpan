@@ -10,10 +10,13 @@ Run in `02-Website`. Needs Node.js 24.7 or newer; the screen tools also need Edg
 | Every link and button at 360, 768 and 1280 px | `node tools/check-screen.mjs <built folder> [page/ ...]` | half a minute for ten pages |
 | 320 to 1920 px, letters twice as big, keyboard, contrast, dark | `node tools/check-access.mjs <built folder> [--shots <folder>]` | a minute |
 | Screens, reading aids, speed on a slow phone, crowd; writes a report | `9-poori-jaanch.bat` | a few minutes |
+| The photo tool: size, KB, white behind transparency, refusals | `node tools/check-photo.mjs [built folder]` | some seconds, also part of `photo` in the tests |
 | Links to government sites | `7-link-janchen.bat` | 2 minutes, needs the internet |
 | The site as people see it | `4-live-site-janchen.bat` | after launch |
 
 Do not run two full test runs at once: they compete for ports and time.
+
+`check-access` first asks whether the page really opened: a wrong address or folder is reported as "पेज नहीं खुला" and ends with 1.
 
 ## What the files cover
 
@@ -23,6 +26,8 @@ Do not run two full test runs at once: they compete for ports and time.
 | `seo` | links to every page of the site map, titles, descriptions, weight, dates, old addresses |
 | `realsite` | real-site check, exam calendar, search suggestions, offline page, channels |
 | `access` | reading aids, closed forms, keyboard, large letters |
+| `photo` | the photo tool in Edge without a window, through `tools/check-photo.mjs`; fails with a reason if there is no Edge or Chrome |
+| `calendar` | the calendar file that `app.js` makes: day, line ends, special signs, length of lines |
 | `vacancies`, `vacancies-admin` | list of vacancies on the site and in the panel, trash, Excel, bulk edit |
 | `auth`, `admin`, `editor` | login, panel routes, editor without loss |
 | `strict`, `harden`, `safety` | scan before publishing, headers, planted code and git settings, secrets, reserved addresses |
@@ -38,6 +43,9 @@ Do not run two full test runs at once: they compete for ports and time.
 | 2026-12-27 | f73bb57 | `check-access`, 10 pages in 7 views | no problem |
 | 2026-12-27 | f73bb57 | `check-screen`, 123 pages in 3 sizes, run by a second session | no problem |
 | 2026-12-27 | dd129b5 | all tests | 170 passed, 0 failed |
+| 2026-12-27 | 9641282, one open change in `admin/ui/admin.js` | all tests, 125 seconds | 206 passed, 0 failed, 0 skipped |
+| 2026-12-27 | the same | `check-photo`, 8 cases | no problem |
+| 2026-12-27 | the same | `check-access`, home and one post in 7 views | no problem |
 
 ## Measured speed
 
@@ -57,6 +65,8 @@ Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four t
 | What | Why | Who |
 |---|---|---|
 | Firefox, Safari, a real cheap phone | only Edge is driven by the tools | owner, 10 minutes with an iPhone and Firefox |
+| The calendar file in a calendar program; the photo tool on a phone | the tests read the file and drive Edge on this computer | owner |
+| The panel with a real USB stick, or on a Node.js older than 24.7 | tried with folders and an imitated old version | owner, at the first copy |
 | Listening with NVDA or TalkBack | needs a person | owner or a tester |
 | Anything on the real host: TLS, headers, 404, speed, going back | site is not online | after the rehearsal in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) |
 | Many readers at once | the test with 1,500 requests at once runs on this computer only and says nothing about the host, which may not be load-tested without its permission | - |

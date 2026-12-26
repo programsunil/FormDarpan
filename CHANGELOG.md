@@ -2,6 +2,19 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, second batch: panel, source rule, checks
+
+- Password: weak ones are refused by kind (names, slogans, counting, rows of keys, in both scripts). Changing it asks for the phone code, and for the new password twice. The full copy on USB follows the same rule.
+- Login: a full disk or an old Node.js no longer counts as a wrong try, and the message says what to do. Tries during a lock and wrong set-up codes are in the log.
+- Page "आज": when the site was last sent, what the last live check said, a failed backup until it works, and a calm reminder after more than 8 days without a new copy on the stick.
+- Checked sites can be taken out in the settings, unless a published post or an open vacancy needs them. More endings that anybody can buy are refused. Name, owner and city cannot be emptied.
+- Posts: at least one source must be on an official or checked site. The date printed on the notice can be written beside a source and is shown to readers.
+- Changing other dates, "tentative" marks or tables of a published post needs a line for the readers. Before a published post goes to the trash, the panel warns about its old links.
+- Post page: the share button appears only when it works; the sentence above the practice questions is clearer.
+- Calendar file: long lines and line breaks follow the format.
+- Full copy: read back before it gets its name, holds the list of sendings; an old Node.js is told so in words.
+- New check `tools/check-photo.mjs` and tests for the photo tool and the calendar file. `tools/check-access.mjs` no longer calls a page good that did not open.
+
 ## 2026-12-27, multi-agent guide, audited revision
 
 - Added from the newer guide: who is lead and who is helper, how a branch is joined, what the usual npm commands mean here, what to do when something is stuck, questions the owner can ask.

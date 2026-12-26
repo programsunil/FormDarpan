@@ -40,7 +40,7 @@ All are free. Nothing is sold. "Built" means that the code exists; nothing has b
 | Finder by age, schooling, state | built | `assets/finder.js` | `links`: "the finder counts only forms that can be filled today" |
 | My list, kept in the browser, with a button that removes it | built | `assets/app.js`, `assets/saved.js` | none for the behaviour; `pages` compares the stored names with the cookie page |
 | Age calculator, photo and signature resizing | built | `assets/age.js`, `assets/photo.js` | none for the calculation; `pages` tests only the finished page |
-| Calendar reminder, share button | built | `assets/app.js` | none for the behaviour |
+| Calendar reminder, share button | built | `assets/app.js` | `calendar`; `pages`: "the share button is hidden until app.js runs" |
 | Real-site check, exam calendar | built | `assets/check.js`, `realSitePage()`, `examPage()` | `realsite` |
 | Reading without internet, `/offline/` page | built | `assets/sw.js` | `realsite`: "offline page" |
 | Feed, sitemap, structured data, old addresses lead on | built | `build.mjs`, `lib/seo.mjs` | `seo`, `strict`, `pages` |

@@ -224,12 +224,13 @@ More are listed in [ARCHITECTURE, section 10](ARCHITECTURE.md) and [SECURITY, se
 
 Open on 27 December 2026:
 
-**The release record is in no backup.** `data/releases.jsonl`, `data/sent.json` and `data/published.json` are neither in the daily backup (`backup` in `02-Website/admin/store.mjs`) nor in the full copy (`collect()` in `02-Website/tools/full-copy.mjs`). After a lost disk the history of releases is gone, and the first sending from a new PC has nothing to compare with, so it asks everything again. Until fixed: copy `releases.jsonl` to the USB stick by hand. Found by reading.
+**The memory of the last sending is in no backup.** `data/sent.json` and `data/published.json` are neither in the daily backup (`makeBackup()` in `02-Website/admin/store.mjs`) nor in the full copy (`collect()` in `02-Website/tools/full-copy.mjs`). After a lost disk the first sending from a new PC has nothing to compare with, so it asks everything again. Found by reading.
 
 Fixed since the first version of this page:
 
 | Defect | Now | Proof |
 |---|---|---|
+| The list of sendings, `data/releases.jsonl`, was in no backup | It is in the full copy, not in the daily backup | Test `publish`: "the locked full copy" |
 | Preparing counted as sending | Two memories; `--send` compares only with what was last sent | Test `safety`: "a yes given while preparing does not count for sending; an untested program is never sent" |
 | Tests were a question, not a gate | `--send` stops when the tests have not passed on this program | Same test |
 | A failed or only prepared release made the live check report differences | It compares with `data/sent.json` | Test `safety`: "a sending that fails is no 'hacked site'" |

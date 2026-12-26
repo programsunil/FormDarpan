@@ -9,10 +9,10 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Stage | State |
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
-| Tested | 170 tests passed on `dd129b5` (27 December 2026); screens checked by program |
+| Tested | 206 tests passed on `9641282` with one open change of the panel (27 December 2026); screens checked by program |
 | Online | no: no domain, no host account, panel login not set up yet |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 328 done with evidence, 40 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 336 done with evidence, 32 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
@@ -29,12 +29,13 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 328 done with evidence,
 
 | What | Where | Who |
 |---|---|---|
-| Longer list of common passwords, phone code when changing the password, sign when the second backup fails, last sending on the day page, date of the notice, unofficial source refused, change notes for extra dates, warning before deleting a published post, checks of the photo tool and the calendar file | branch `khep-2`, `admin/`, `src/lib/content.mjs`, `src/templates/post.mjs` | second AI session |
+| Second batch: panel, source rule, checks ([CHANGELOG](../CHANGELOG.md)). Written and tested; last review, all tests on the joined state and joining are left | branch `khep-2` | lead session |
 
 ## Open, nobody on it
 
 | What | Ledger |
 |---|---|
+| Date of the notice into the 27 posts, when the owner compares them; a request with a wrong Host into the log; the 3,000 most common passwords; asking before a published post becomes a draft | 09-16, 11-I2, 11-B2, 09-31 |
 | Matched exam dates into posts, so that the exam calendar holds more than one | 02-C2, 16-C1 |
 | Outside scanners (Gitleaks, Semgrep, ZAP); needs the owner's yes to the downloads | 11-K1 |
 | Very long lines in the program files; one writer, one quiet moment | 06-08 |

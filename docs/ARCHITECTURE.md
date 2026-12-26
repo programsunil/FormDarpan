@@ -132,7 +132,7 @@ Rules that exist twice and must change together:
 
 - `canApply()` in `src/lib/taxonomy.mjs` and `src/assets/lookup.js`.
 - The vacancy row: `row()` in `src/templates/parts.mjs` and `src/assets/lookup.js`.
-- The keys of the vacancy file: `packed()` in `src/templates/parts.mjs` and `ROW` in `src/lib/strict.mjs`. They differ today, see section 10.
+- The keys of the vacancy file: `packed()` in `src/templates/parts.mjs` and `ROW` in `src/lib/strict.mjs`.
 - State and qualification names in `src/lib/taxonomy.mjs` and `src/assets/lookup.js`.
 - The stage of a post (open, last days, closed): `stage()` in `src/lib/content.mjs` and `count()` in `src/assets/app.js`.
 - Government endings and the rule for old RRB addresses in `src/lib/taxonomy.mjs` and `src/assets/check.js`. The listed and moved sites themselves are written into the page from one list.
@@ -153,6 +153,9 @@ Rules that exist twice and must change together:
 | Same post open in two tabs | The second save gets 409 and nothing is written (`POST save`, `rev`) | Copy the text, reopen the post |
 | Post or vacancies removed by mistake | They lie in the trash | Put them back in the panel (`untrash()`); after a day a published post returns as a draft |
 | Damaged login file | Panel refuses to start (`createAuth()`) | `6-password-bhool-gaye.bat` |
+| Login file cannot be written, for example a full disk | The record from before goes on counting and the message says so (`put` in `admin/auth.mjs`) | Make room, do it again |
+| Backup fails, or the second folder cannot be written | The page "आज" says so until a new copy arrives (`backupTrouble()` in `admin/store.mjs`) | Do what stands there, press the button |
+| Node.js too old | `1-admin-kholen.bat`, the login and the full copy say so in words | Install the LTS version |
 | Port 4700 in use | Panel does not start and warns against typing the password (end of `admin/server.mjs`) | Use the open panel, or restart the PC |
 | Build or tool runs over 3 minutes | It is stopped and reported as failed (`run()` in `admin/server.mjs`) | Run it from the command line to see where it hangs |
 | Scan finds a problem | Nothing is written to `live/` or sent (`publish()`) | Read the message; see [incident guide](../06-Security/03-hack-ho-jaye-to.md) |
@@ -211,10 +214,7 @@ Reproducible setup: install Node.js, open `02-Website`, run the files listed in 
 
 ## 10. Known defects
 
-Open on 27 December 2026. Defects of the release step are in [DEPLOYMENT, section 9](DEPLOYMENT.md), security findings in [SECURITY, section 4](SECURITY.md).
-
-1. **No way to remove an official site in the panel.** `POST domain` only adds. A wrong entry has to be taken out of `official-domains.json` by hand.
-2. **The panel saves an empty site name, owner name or city.** `POST settings` does not refuse them. The mistake shows only when the production build stops.
+None open on 27 December 2026. Defects of the release step are in [DEPLOYMENT, section 9](DEPLOYMENT.md), security findings in [SECURITY, section 4](SECURITY.md).
 
 Fixed since the first version of this page:
 
@@ -225,6 +225,8 @@ Fixed since the first version of this page:
 | A live build passed with empty owner details | `build()` stops and names the field | Test `safety`: "an empty owner, city or e-mail stops the live build..." |
 | A post without `createdOn` gave a broken date | `build()` uses `updatedOn` or `checkedOn` | Same test |
 | A post saved in two windows lost the first save | 409 when `rev` no longer matches | Test `admin`: "a published post: ... two windows do not undo each other..." |
-| Endings such as `co.in` could be listed as official | `SHARED` in `admin/server.mjs` refuses them | The pattern was run on `co.in`, `org.in` and `github.io`; no test of its own |
+| Endings such as `co.in` could be listed as official | `SHARED` in `admin/server.mjs` refuses them | Test `admin`: "a checked site can be taken out again ... endings anybody can buy never go in" |
+| No way to remove an official site in the panel | `POST domain-remove` in `admin/server.mjs`, with a button in the settings; refused while a published post or an open vacancy needs the site | Same test |
+| The panel saved an empty site name, owner name or city | `POST settings` refuses to empty what was filled | Test `admin`: "name, owner and city cannot be emptied once they are filled" |
 | Settings were half saved when the backup folder was refused | The folder is checked before anything is written | Read in `POST settings`; test `harden` proves the refusal, not that the site settings stay as they were |
 | A question to the owner named an old number of official sites | `publish()` counts the list | Read in the code; no test of its own |

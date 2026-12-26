@@ -1,6 +1,6 @@
 # Release report
 
-Section 23 of the [master prompt](MASTER_PROMPT.md), 27 December 2026, version `dd129b5`.
+Section 23 of the [master prompt](MASTER_PROMPT.md), 27 December 2026, version `dd129b5`; rows touched by batch `khep-2` on `9641282`.
 
 ## Verdict: not ready to go online
 
@@ -10,13 +10,13 @@ The program is ready for a rehearsal on the trial address of the host. The real 
 |---|---|---|---|---|
 | Planning and ownership | BLOCKED | [plan](../00-Yojana/01-kya-bana-rahe-hain.md), [phases and risks](../00-Yojana/04-charan-jokhim-hisab.md) | domain, trademark search, accounts in the owner's name | owner |
 | Look and use | PASS by program | `check-access` and `check-screen` in [TESTING](TESTING.md) | a real phone, TalkBack, iPhone, Firefox | owner |
-| Panel and data | PASS, small points open | `tests/admin`, `editor`, `vacancies-admin` | rows 06-19, 09-01, 09-16, 09-31 of the [ledger](REQUIREMENTS_TRACEABILITY.md) | in work, `khep-2` |
-| Security of the program | PASS, small points open | [SECURITY](SECURITY.md), [ASVS list](../06-Security/05-asvs.md), `tests/strict`, `harden`, `safety`, `auth` | password list, phone code at password change; outside scanners not run | in work, `khep-2`; scanners need the owner's yes |
+| Panel and data | PASS, small points open | `tests/admin`, `editor`, `vacancies-admin` | rows 09-16 and 09-31 of the [ledger](REQUIREMENTS_TRACEABILITY.md) | later |
+| Security of the program | PASS, small points open | [SECURITY](SECURITY.md), [ASVS list](../06-Security/05-asvs.md), `tests/strict`, `harden`, `safety`, `auth` | list of the most common passwords (V-13), wrong Host not in the log (V-08); outside scanners not run | later; scanners need the owner's yes |
 | Security of the computer and accounts | BLOCKED | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Windows updates, folder lock, two-step login everywhere | owner |
 | Privacy and law | BLOCKED | [data map](../05-Legal/04-data-ka-naksha.md), 11 policy pages | owner name, city, e-mail; lawyer | owner |
-| Content | PARTIAL | every post names its source; 27 posts matched by program and AI | no person has recorded comparing them; an unofficial source is not refused yet | owner; `khep-2` |
+| Content | PARTIAL | every post names a source on an official or checked site, or it is refused; 27 posts matched by program and AI | no person has recorded comparing them | owner |
 | Search engines and speed | PASS in the lab | [SEO](SEO.md), `tests/seo` | Search Console, measurements from real readers | after launch |
-| Tests | PASS | 170 of 170 | - | - |
+| Tests | PASS | 206 of 206, run on `9641282` with one open change of the panel | once more on the joined state | lead |
 | Trial address | BLOCKED | steps in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) | host account | owner |
 | Backup and going back | PARTIAL | [BACKUP_RECOVERY](BACKUP_RECOVERY.md) | first USB copy, new computer, going back at the host never tried | owner |
 | Watching | BLOCKED | [bell when the site is down](../03-Hosting/03-live-hone-ke-baad.md), [when to do what](../03-Hosting/05-email-dns-aur-nigrani.md) | account and a trial alarm | owner |
