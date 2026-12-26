@@ -1,25 +1,25 @@
 # Design system
 
-For the next developer or AI session. Covers requirement sections 04 and 05. Checked on 27 December 2026 against branch `master-prompt`: the working tree after commit `ed2da76`, with its later fixes. The code is still being changed: line numbers move, so search for the selector if one does not fit.
+For the next developer or AI session. Covers requirement sections 04 and 05. Checked on 27 December 2026 against branch `master-prompt`, commit `cf12b7b`. Places are named by file and function or selector, because line numbers move.
 
 All styles are in one file, `02-Website/src/assets/style.css` (called `style.css` below). There is no CSS framework, no web font and no build step for CSS. The panel has its own style and is not covered here.
 
 ## 1. Rules that must not change
 
-1. **Yellow means days left to fill in a form.** Nothing else may be yellow (`style.css:1`). Where the code already breaks this: section 9, defects 3 and 4.
-2. **Never colour alone.** Every yellow day cell also says it in words: a number and "days", or "today" / "tomorrow" (`02-Website/src/templates/parts.mjs:32-36`).
-3. **"Not a government site" stays in the header of every page** (`02-Website/src/templates/layout.mjs:80`). The publishing scan refuses a page without that element, but does not read its wording (`02-Website/src/lib/strict.mjs:72`).
-4. **No government look:** no emblem, no department logo. The mark is our own drawing (`02-Website/src/templates/layout.mjs:6`).
-5. **CSS stays local and plain.** The scan refuses `@import`, `url(`, `image-set`, outside addresses and any backslash (`02-Website/src/lib/strict.mjs:105`). Write the character itself, not an escape.
-6. **No inline style or script:** the content rule allows only our own files (`02-Website/src/lib/headers.mjs:11`). With ads switched on, posts get a wider rule (`02-Website/src/lib/headers.mjs:17`); keep to the strict one all the same.
-7. **A new tag, attribute or `id` must be allowed in `02-Website/src/lib/strict.mjs:13-32`**, or publishing stops.
-8. **The vacancy row is drawn twice** and both must change together: `02-Website/src/templates/parts.mjs:48` and `02-Website/src/assets/lookup.js:60`.
+1. **Yellow means days left to fill in a form.** Nothing else may be yellow (first line of `style.css`). Where the code already breaks this: section 9, defects 2 and 3.
+2. **Never colour alone.** Every yellow day cell also says it in words: a number and "days", or "today" / "tomorrow" (`daysCell()` in `02-Website/src/templates/parts.mjs`).
+3. **"Not a government site" stays in the header of every page** (`layout()` in `02-Website/src/templates/layout.mjs`). The publishing scan refuses a page without exactly this line (`page()` in `02-Website/src/lib/strict.mjs`), so a new wording has to be changed in both files.
+4. **No government look:** no emblem, no department logo. The mark is our own drawing (`mark` in `02-Website/src/templates/layout.mjs`).
+5. **CSS stays local and plain.** The scan refuses `@import`, `url(`, `image-set`, outside addresses and any backslash (`strictFiles()` in `02-Website/src/lib/strict.mjs`). Write the character itself, not an escape.
+6. **No inline style or script:** the content rule allows only our own files (`strictCsp()` in `02-Website/src/lib/headers.mjs`). With ads switched on, posts get a wider rule (`ADS_CSP` in the same file); keep to the strict one all the same.
+7. **A new tag, attribute or `id` must be allowed in `TAGS` in `02-Website/src/lib/strict.mjs`**, or publishing stops.
+8. **The vacancy row is drawn twice** and both must change together: `row()` in `02-Website/src/templates/parts.mjs` and `row` in `02-Website/src/assets/lookup.js`.
 
 The master prompt suggests another palette (navy, green, amber) and allows adapting it. This project uses plum and yellow instead.
 
 ## 2. Colour tokens
 
-Light: `style.css:2-5`. Dark follows the device setting (`style.css:10`); there is no switch on the page. A token without a dark value keeps the light one.
+Light: `:root` at the top of `style.css`. Dark follows the device setting (`prefers-color-scheme:dark`, just below); there is no switch on the page. A token without a dark value keeps the light one.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -41,141 +41,143 @@ Light: `style.css:2-5`. Dark follows the device setting (`style.css:10`); there 
 | `--no` / `--yes` | `#b3261e` / `#0b6338` | `#ff9c92` / `#7ddba3` | Sign and side line of an error / a success message |
 | `--btn` / `--onbtn` | `#47102f` / `#fff` | `#ffb3d9` / `#330a21` | Filled buttons |
 
-Error and success messages use `.bad` and `.good`: a sign, a side line and text, so not colour alone (`style.css:32-33`).
+Error and success messages use `.bad` and `.good`: a sign, a side line and text, so not colour alone.
 
 ## 3. Contrast
 
-Computed on 27 December 2026 from the values above with the WCAG 2.x formula. Limits: 4.5:1 for normal text, 3:1 for large text and for parts of controls. This table was worked out from the pairs seen in `style.css`; it is not a certificate.
+Computed on 27 December 2026 from the values above with the WCAG 2.x formula. Limits: 4.5:1 for normal text, 3:1 for large text and for parts of controls. This table was worked out from the pairs seen in `style.css`; it is not a certificate. The test "colours: every pair of text and ground can be read" (`access`) recomputes most text pairs and four shape pairs from the style sheet on every run.
 
 ### Text
 
 | Text on background | Where (example) | Light | Dark |
 |---|---|---|---|
-| `ink` on `paper` | body, `style.css:14` | 18.20 | 15.82 |
-| `ink` on `ground` | small button, `style.css:229` | 16.30 | 16.83 |
-| `ink` on `press` | touched row, `style.css:127` | 15.35 | 14.10 |
-| `ink` on `yel2` | 8 to 21 days, `style.css:120` | 15.88 | 7.86 |
-| `mute` on `paper` | second lines, `style.css:128` | 7.09 | 9.19 |
-| `mute` on `ground` | footer, `style.css:334` | 6.35 | 9.77 |
-| `mute` on `press` | touched menu item, `style.css:48` | 5.98 | 8.19 |
-| `jam3` on `paper` | links, `style.css:19` | 8.64 | 10.20 |
-| `jam3` on `press` | touched link, `style.css:142` | 7.29 | 9.10 |
-| `jam3` on `yel2` | link in a warning box, `style.css:312` | 7.54 | 5.07 |
-| `onjam` on `jam` | header, hero, `style.css:36` | 15.18 | 16.58 |
-| `onjam2` on `jam` | quiet text in the band, `style.css:236` | 11.08 | 12.09 |
-| `onjam` on `jam2` | "all" cell, `style.css:170` | 11.98 | 12.73 |
-| `onbtn` on `btn` | search button, `style.css:56` | 15.18 | 10.53 |
-| `yink` on `yel` | 7 days or fewer, `style.css:119` | 11.85 | 11.85 |
-| `paper` on `jam3` | filter count, `style.css:155` | 8.64 | 10.20 |
-| `no` on `paper` | sign of an error, `style.css:33` | 6.54 | 8.96 |
-| `yes` on `paper` | sign of a success, `style.css:33` | 7.35 | 10.78 |
-| `onbtn` at 85 % on `btn` | small line in main button, `style.css:214` | 11.21 | 7.62 |
-| `jam3` at 85 % on `paper` | small line in outlined button, `style.css:214` | 6.17 | 7.66 |
+| `ink` on `paper` | body, `body` | 18.20 | 15.82 |
+| `ink` on `ground` | small button, `.mini` | 16.30 | 16.83 |
+| `ink` on `press` | touched row, `.rows>li:active` | 15.35 | 14.10 |
+| `ink` on `yel2` | 8 to 21 days, `.warm` | 15.88 | 7.86 |
+| `mute` on `paper` | second lines, `.o` | 7.09 | 9.19 |
+| `mute` on `ground` | footer, `.foot` | 6.35 | 9.77 |
+| `mute` on `press` | touched menu item, `.tabs a:active` | 5.98 | 8.19 |
+| `jam3` on `paper` | links, `a` | 8.64 | 10.20 |
+| `jam3` on `press` | touched link, `.l a:active` | 7.29 | 9.10 |
+| `jam3` on `yel2` | link in a warning box, `.warn a` | 7.54 | 5.07 |
+| `onjam` on `jam` | header, hero, `.top` | 15.18 | 16.58 |
+| `onjam2` on `jam` | quiet text in the band, `.ph p` | 11.08 | 12.09 |
+| `onjam` on `jam2` | "all" cell, `.strip .all` | 11.98 | 12.73 |
+| `onbtn` on `btn` | search button, `.ask button` | 15.18 | 10.53 |
+| `yink` on `yel` | 7 days or fewer, `.hot` | 11.85 | 11.85 |
+| `paper` on `jam3` | filter count, `.dock .hm[data-n]::after` | 8.64 | 10.20 |
+| `no` on `paper` | sign of an error, `.bad, .good` | 6.54 | 8.96 |
+| `yes` on `paper` | sign of a success, `.bad, .good` | 7.35 | 10.78 |
+| `onbtn` at 85 % on `btn` | small line in main button, `.btn small` | 11.21 | 7.62 |
+| `jam3` at 85 % on `paper` | small line in outlined button, `.btn small` | 6.17 | 7.66 |
 
-**No active text pair is under 4.5:1.** A disabled level button at 45 % opacity gives 2.08 light and 2.83 dark (`style.css:158`); WCAG exempts disabled controls.
+**No active text pair is under 4.5:1.** A disabled level button at 45 % opacity gives 2.08 light and 2.83 dark (`.lv button`); WCAG exempts disabled controls.
 
 ### Controls and shapes
 
 | Pair | Where | Light | Dark | Result |
 |---|---|---|---|---|
-| Field border `mute` on `paper` | `style.css:189`, `style.css:324` | 7.09 | 9.19 | ok |
-| Circle and focus ring `jam3` on `paper` | `style.css:25`, `style.css:208` | 8.64 | 10.20 | ok |
-| Focus ring `yel` on `jam` | `style.css:41` | 10.48 | 11.44 | ok |
-| Bar `yink` on its track | `style.css:246-249` | 5.59 | 5.59 | ok; Edge paints the track tint twice (lines 246 and 247), with one coat it is 8.00 |
-| Focus ring `jam3` on `jam`, home search field | `style.css:41` | **1.76** | 9.37 | defect 1 |
-| Main button `btn` on `paper` | `style.css:212` | 15.18 | 10.92 | ok |
-| Home search field `paper` on `jam` | `style.css:52` | 15.18 | **1.09** | defect 2 |
-| List search field `ground` on `paper` / its `line` edge | `style.css:152` | **1.12 / 1.36** | **1.06 / 1.40** | defect 2 |
-| Small button `ground` on `paper` | `style.css:229` | **1.12** | **1.06** | defect 2 |
-| Pressed small button `yel2` on `paper` | `style.css:230` | **1.15** | **2.01** | defects 2, 3; the label also changes |
-| Waiting stage `line` on `paper` | `style.css:309` | 1.36 | 1.40 | decoration; the text says the state |
+| Field border `mute` on `paper` | `select`, `.panel input` | 7.09 | 9.19 | ok |
+| Circle and focus ring `jam3` on `paper` | `:focus-visible`, `.omrs input` | 8.64 | 10.20 | ok |
+| Focus ring `yel` on `jam` | `.top :focus-visible` | 10.48 | 11.44 | ok; also the home search field |
+| Bar `yink` on its track | `.big progress` | 5.59 | 5.59 | ok; Edge paints the track tint twice (the element and its `-webkit-progress-bar`), with one coat it is 8.00 |
+| Main button `btn` on `paper` | `.b1, .btn` | 15.18 | 10.92 | ok |
+| Home search field `paper` on `jam` | `.ask` | 15.18 | **1.09** | defect 1 |
+| List search field `ground` on `paper` / its `line` edge | `.dock .ask` | **1.12 / 1.36** | **1.06 / 1.40** | defect 1 |
+| Small button `ground` on `paper` | `.mini` | **1.12** | **1.06** | defect 1 |
+| Pressed small button `yel2` on `paper` | `.mini[aria-pressed=true]` | **1.15** | **2.01** | defects 1, 2; the label also changes |
+| Waiting stage `line` on `paper` | `.route li::after` | 1.36 | 1.40 | decoration; the text says the state |
 | Separators `line` on `paper` | many | 1.36 | 1.40 | decoration |
 
 ## 4. Type, spacing, shape
 
-- **Fonts:** Hindi text `Noto Sans Devanagari`, `Nirmala UI`, `Noto Sans`, then the system font; numbers `Roboto`, `Segoe UI`, then the system font (`style.css:6-7`). Nothing is downloaded, so the look differs a little between devices.
-- **Body:** 1.0625rem (17px at the default setting), line height 1.6 (`style.css:14`). Sizes are in `rem`, so they follow the reader's browser setting.
+- **Fonts:** Hindi text `Noto Sans Devanagari`, `Nirmala UI`, `Noto Sans`, then the system font; numbers `Roboto`, `Segoe UI`, then the system font (`--font`, `--num`). Nothing is downloaded, so the look differs a little between devices.
+- **Body:** 1.0625rem (17px at the default setting), line height 1.6. Sizes are in `rem`, so they follow the reader's browser setting.
 
-| Role | Phone | From 960px | Line |
+| Role | Phone | From 960px | Selector |
 |---|---|---|---|
-| Page title (`.ph h1`) | 1.5rem | 2rem | `style.css:235`, `409` |
-| Home title | 1.5rem | 1.75rem | `style.css:61`, `369` |
-| Home number | 5.25rem | 7.75rem | `style.css:62`, `370` |
-| Days left on a post | 5rem | same | `style.css:239` |
-| `h2` | 1.4rem | same | `style.css:17` |
-| `h3` | 1.0625rem; in an article 1.125rem | same | `style.css:18`, `268` |
-| Days left in a row | 2rem | same | `style.css:116` |
-| Second lines | 0.9375rem | same | `style.css:128` |
-| Menu label | 0.8125rem | 1rem | `style.css:45`, `362` |
-| Smallest text | 0.75rem | same | `style.css:112`, `214` |
+| Page title | 1.5rem | 2rem | `.ph h1` |
+| Home title | 1.5rem | 1.75rem | `.hero h1` |
+| Home number | 5.25rem | 7.75rem | `.hero h1 b` |
+| Days left on a post | 5rem | same | `.big b` |
+| `h2` | 1.4rem | same | `h2` |
+| `h3` | 1.0625rem; in an article 1.125rem | same | `h3`, `article h3` |
+| Days left in a row | 2rem | same | `.d b` |
+| Second lines | 0.9375rem | same | `.o`, `.n` |
+| Menu label | 0.8125rem | 1rem | `.tabs a` |
+| Smallest text | 0.8125rem | same | `.strip a`, `.dock .hm[data-n]::after` |
 
-The smallest size drops to 0.7rem only in the very-large-letters layout, where 1rem is itself bigger (`style.css:350`). The `.hero .th` rules (`style.css:64`, `370`) are not used by any template.
+Text gets smaller than that in two layouts only: 0.7rem when the reader's letters are very large, where 1rem is itself bigger, and 0.6875rem for menu labels below 320px. The `.hero .th` rules are not used by any template.
 
-- **Spacing:** no tokens. Values are written in place; 8, 10, 12 and 16px are the most common. Side padding is 16px, 32px from 960px (`style.css:26`, `358`). Reuse a value that is already there.
-- **Container:** 1200px (`style.css:26`); reading text 46em (`style.css:265`).
-- **Shape:** `--r` 10px, `--r2` 12px; shadows `--lift` (bottom bar) and `--drop` (day strip) (`style.css:8`).
-- **Touch height:** `--bar` 64px (`style.css:9`), main buttons 52px (`style.css:211`), small buttons 46px (`style.css:229`), links in lists 44px or more (`style.css:140`).
-- **Layers (`z-index`):** links in a row 1, contents bar 4, day strip 5, bottom bar 9, skip link 20 (`style.css:140`, `261`, `160`, `44`, `28`). Sheets are native `<dialog>` and need none.
-- **Motion:** sheet 0.26s, circles 0.16 to 0.18s, chart bars 0.45s once, change of page 0.14s (`style.css:178`, `85`, `208`, `428`, `426`). All of it is off when the device asks for less motion (`style.css:427`, `431`).
+- **Spacing:** no tokens. Values are written in place; 8, 10, 12 and 16px are the most common. Side padding is 16px, 32px from 960px (`.w`). Reuse a value that is already there.
+- **Container:** 1200px (`.w`); reading text 46em (`article section`, `.prose`).
+- **Shape:** `--r` 10px, `--r2` 12px; shadows `--lift` (bottom bar) and `--drop` (day strip).
+- **Touch height:** `--bar` 64px, main buttons 52px (`.btn`), small buttons 46px (`.mini`), links in lists 44px or more (`.l a`).
+- **Layers (`z-index`):** links in a row 1, contents bar 4, day strip 5, bottom bar 9, skip link 20. Sheets are native `<dialog>` and need none.
+- **Motion:** sheet 0.26s, circles 0.16 to 0.18s, chart bars 0.45s once, change of page 0.14s. All of it is off when the device asks for less motion (the two `prefers-reduced-motion` blocks).
 
 ## 5. Breakpoints
 
-| Width | What changes | Line |
-|---|---|---|
-| up to 374px | Smaller home title; "notice" and "form" links of a row go below | `style.css:345-346` |
-| default | Phone layout, bar at the bottom | |
-| up to 959px | Room kept above the bottom bar. With ads on, the bar stops floating | `style.css:339-344` |
-| from 480px | Bigger ad space | `style.css:332` |
-| from 960px | Menu on top, two columns, filters beside the list | `style.css:356-422` |
-| up to 16em | Reader has made letters much bigger: things stack | `style.css:348-351` |
+| Condition | What changes |
+|---|---|
+| default | Phone layout, bar at the bottom |
+| width up to 319px | Smaller menu labels and home number |
+| width up to 374px | Smaller home title; "notice" and "form" links of a row go below |
+| width up to 959px | Room kept above the bottom bar. With ads on, the bar stops floating (`.has-ads`) |
+| width from 480px | Bigger ad space |
+| width from 960px | Menu on top, two columns, filters beside the list |
+| width up to 16em | Reader has made letters much bigger: things stack |
+| height up to 480px, width up to 959px | Phone held sideways or far zoomed in: bars no longer float |
+| `forced-colors` | Chosen circles and keys stay visible in the system's own colours |
 
-There is no separate layout for 768px or for very wide screens; the container stops at 1200px. Print hides bars and menus only (`style.css:432`).
+There is no separate layout for 768px or for very wide screens; the container stops at 1200px. Print hides bars and menus only.
 
 ## 6. Components
 
 Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 
-| Component | Made in | Style (`style.css`) |
+| Component | Made in | Main selectors |
 |---|---|---|
-| Page frame, header, menu, footer | `layout.mjs:33` | 36-49, 334 |
-| Page band with breadcrumbs | `layout.mjs:13`, `layout.mjs:31` | 233-236 |
-| Icons, drawn as inline SVG | `parts.mjs:11-16` | 30 |
-| Vacancy row and day cell | `parts.mjs:32`, `parts.mjs:48`; `lookup.js:60` | 108-142 |
-| News line | `parts.mjs:26`; `lookup.js:73` | 99-105 |
-| Stage label | `parts.mjs:19`; recounted in `app.js:11-17` | 304-305 |
-| Chart of closing days | `home.mjs:12` | 67-78 |
-| Schooling circles as links / as form fields | `home.mjs:35` / `vacancies.mjs:30` | 83-87 / 206-209 |
-| Search field | `home.mjs:31`, `vacancies.mjs:48`, `pages.mjs:19` | 52-57, 150-154 |
-| Day strip, level buttons | `vacancies.mjs:19`, `vacancies.mjs:51` | 156-171 |
-| Filter sheet | `vacancies.mjs:24` | 177-213, 395-400 |
-| Vacancy sheet | `app.js:68-81` | 216-226, 407 |
-| Big day counter with bar | `post.mjs:44` | 237-250 |
-| Action bar of a post | `post.mjs:86` | 251-253 |
-| Contents bar | `post.mjs:95`, `app.js:86-90` | 261-264 |
-| Stages of a recruitment | `post.mjs:12` | 306-311 |
-| Practice questions with the answer folded away | `post.mjs:108` | 315 |
-| Tables, scroll inside their own box | `post.mjs:51`, `../lib/markdown.mjs` | 279-286 |
-| Buttons `.btn`, `.btn.alt`, `.b1`, `.b2`, `.more`, `.mini` | several | 88, 211-215, 229 |
-| Forms of the tools and the real-site check | `pages.mjs:23-57`, `pages.mjs:65` | 323-327 |
-| Page numbers | `list.mjs:17`, `vacancies.mjs:58` | 173 |
-| Ad space, preview box | `layout.mjs:22` | 330-332 |
+| Page frame, header, menu, footer | `layout()` in `layout.mjs` | `.top`, `.tabs`, `.foot` |
+| Page band with breadcrumbs | `band()`, `trail()` in `layout.mjs` | `.ph`, `.crumbs` |
+| Icons, drawn as inline SVG | `icon()` in `parts.mjs` | `.i` |
+| Vacancy row and day cell | `row()`, `daysCell()` in `parts.mjs`; `row` in `lookup.js` | `.rows`, `.d`, `.t`, `.f`, `.l` |
+| News line | `newsItem()` in `parts.mjs`; its browser version in `lookup.js` | `.news` |
+| Stage label | `chip()` in `parts.mjs`; recounted by `count()` in `app.js` | `.chip` |
+| Chart of closing days | `skyline()` in `home.mjs` | `.sky` |
+| Schooling circles as links / as form fields | `homePage()` in `home.mjs` / `filters()` in `vacancies.mjs`, `finderPage()` in `pages.mjs` | `.omr` / `.omrs` |
+| Search field | `homePage()`, `vacancyPages()`, `searchPage()` | `.ask`, `.dock`, `.big-ask` |
+| Day strip, level buttons | `dayStrip()`, `vacancyPages()` in `vacancies.mjs` | `.strip`, `.lv` |
+| Filter sheet | `filters()` in `vacancies.mjs` | `#sift`, `.keys` |
+| Vacancy sheet | `open()` in `app.js` | `#one` |
+| Big day counter with bar | `clock()` in `post.mjs` | `.big`, `.til`, `.ends` |
+| Action bar, contents bar of a post | `postPage()` in `post.mjs` | `.act`, `.toc` |
+| Stages of a recruitment | `route()` in `post.mjs` | `.route` |
+| Practice questions with the answer folded away | `postPage()` in `post.mjs` | `.quiz` |
+| Tables, scroll inside their own box | `table()` in `post.mjs`, `md()` in `../lib/markdown.mjs` | `.tw`, `.num`, `.wide` |
+| Buttons | several | `.btn`, `.btn.alt`, `.b1`, `.b2`, `.more`, `.mini` |
+| Forms of the tools and the real-site check | `finderPage()`, `agePage()`, `photoPage()`, `realSitePage()` in `pages.mjs` | `.panel`, `.answer` |
+| Page numbers | `listPages()`, `vacancyPages()` | `.pages` |
+| Ad space, preview box | `adSlot()` in `layout.mjs` | `.ad`, `.ad-demo` |
 
 ## 7. States
 
 | State | How |
 |---|---|
-| Hover | Rows and links: background, from 960px only (`style.css:386-388`). Schooling circles: at any width (`style.css:86`) |
-| Touched | `--press` background or slight shrink (`style.css:127`, `215`) |
-| Focus | 3px ring, shown for keyboard use (`style.css:25`, `41`) |
-| Chosen | `aria-current`, `aria-pressed` or `:checked`, with an underline, tick, filled circle or icon, or another label besides colour (`style.css:47`, `158`, `202`, `209`) |
-| Disabled | Level button without entries (`02-Website/src/assets/list.js:41`) |
-| Loading | "List is coming" after 350ms (`02-Website/src/assets/list.js:28`) |
-| Failed or offline | Reason and "try again" button, choices kept (`02-Website/src/assets/lookup.js:49-52`); `/offline/` page (`02-Website/src/templates/pages.mjs:84`) |
-| Nothing found | Message on the list (`02-Website/src/templates/vacancies.mjs:56`), a button that clears the filters, one-letter spelling help (`02-Website/src/assets/lookup.js:41`) |
-| Wrong input | Message with `.bad`. The finder also moves the focus to the first choice (`02-Website/src/assets/finder.js:12`); the age tool does not (`02-Website/src/assets/age.js:21`). Empty required fields: the browser's own bubble, in Hindi in the age tool (`02-Website/src/assets/age.js:17`) |
-| Confirmation | Hidden status line for screen readers and a changed button label (`02-Website/src/assets/app.js:55`). No toasts |
-| No JavaScript | Plain pages and lists work; tools say what they need (`02-Website/src/templates/pages.mjs:15`) |
-| Not found | `02-Website/src/templates/pages.mjs:89` |
+| Hover | Rows and links: background, from 960px only. Schooling circles: at any width (`.omr a:hover`) |
+| Touched | `--press` background or slight shrink |
+| Focus | 3px ring, shown for keyboard use (`:focus-visible`) |
+| Chosen | `aria-current`, `aria-pressed` or `:checked`, with an underline, tick, filled circle or icon, or another label besides colour |
+| Disabled | Level button without entries (`run()` in `list.js`) |
+| Loading | "List is coming" after 350ms (`run()` in `list.js`) |
+| Failed or offline | Reason and "try again" button, choices kept (`failed` in `lookup.js`); `/offline/` page (`offlinePage()`) |
+| Nothing found | Message on the list, a button that clears the filters, one-letter spelling help (`guess` in `lookup.js`) |
+| Form is over | The box of a post turns grey and says "closed", the form button goes (`clock()`, `over()` in `post.mjs`; `count()` in `app.js` for older builds). Test `access`: "a form that is over does not invite any more" |
+| Wrong input | Message with `.bad`. The finder also moves the focus to the first choice (`finder.js`); the age tool does not (`age.js`). Empty required fields: the browser's own bubble, in Hindi in the age tool |
+| Confirmation | Hidden status line for screen readers and a changed button label (`say()` in `app.js`). No toasts |
+| No JavaScript | Plain pages and lists work; tools say what they need (`noscript` in `pages.mjs`) |
+| Not found | `notFoundPage()` in `pages.mjs` |
 
 A language switch and a "server error" page are not built: the site has one language and no server program.
 
@@ -183,26 +185,33 @@ A language switch and a "server error" page are not built: the site has one lang
 
 Goal: WCAG 2.2 AA. The public text is `02-Website/content/pages/accessibility.md`; it states the goal, what is missing and how to report a problem. No certification is claimed.
 
-In the code: skip link (`02-Website/src/templates/layout.mjs:76`); one `h1` and one `main` per page, enforced by the scan (`02-Website/src/lib/strict.mjs:70`); labels on fields; native `<dialog>`, which brings Escape and focus handling; `lang="en"` on titles without Hindi letters (`02-Website/src/lib/util.mjs:85`); tables with column headers in a scroll box that the keyboard can reach (`02-Website/src/templates/post.mjs:51`); a fixed bar that moves the page when it would cover the focused item (`02-Website/src/assets/app.js:57`).
+In the code: skip link (`layout()`); one `h1` and one `main` per page, enforced by the scan (`page()` in `02-Website/src/lib/strict.mjs`); labels on fields; native `<dialog>`, which brings Escape and focus handling; `lang="en"` on titles without Hindi letters (`langOf()` in `02-Website/src/lib/util.mjs`); tables with column headers in a scroll box that the keyboard can reach (`table()` in `post.mjs`); the page moves when a fixed bar would cover the focused item (the `focusin` listener in `app.js`).
+
+Tests in `access`: "colours: every pair of text and ground can be read" and "every page: language, one heading, no level left out".
 
 **Not verified:** NVDA, TalkBack or VoiceOver; real phones; axe or Lighthouse; Firefox and Safari. Official PDFs are not ours and many are scans.
 
-## 9. Defects open on 27 December 2026
+## 9. Defects
 
-None is fixed here.
+Open on 27 December 2026:
 
-1. **Weak keyboard ring on the home search field in light mode.** `style.css:41` gives everything inside the search box a `--jam3` ring. For the button, which stands on white, that is right. The field fills the whole height of the box, so its ring lies on the plum band: 1.76:1. Seen on a screenshot. Give the ring of the field the yellow colour and keep `--jam3` for the button.
-2. **Weak edges of controls.** Home search field in dark (`style.css:52`), list search field (`style.css:152`) and small buttons (`style.css:229`) are under 3:1. Icon, placeholder or label still name them, so whether this fails WCAG 1.4.11 is a judgement; the edge is weak either way.
-3. **Yellow used for other things:** squares beside the levels on the home page (`style.css:94`), next stage of a recruitment, which may be an exam (`style.css:311`), pressed "keep" button of the vacancy sheet (`style.css:230`), warnings (`style.css:312`) and the age note (`style.css:329`). The logo and the focus ring on plum are yellow as well.
-4. **Big yellow box for a form that has not opened** shows the opening day, not days left (`02-Website/src/templates/post.mjs:47`).
-5. **Long table cells get page padding.** `td` with class `w` (`02-Website/src/templates/post.mjs:51`) also matches the container `.w` (`style.css:26`, `358`): 16px or 32px at the sides instead of 10px, so text does not line up with its heading. Measured in Edge at 375 and 1280px. Six of the 27 posts have such cells.
-6. **Numbers in tables stand right, their headings left** (`style.css:283`; headings get no such class in `02-Website/src/templates/post.mjs:51`). Measured in Edge.
-7. **"Last days" starts at two different points:** cells turn yellow at 7 days (`02-Website/src/templates/parts.mjs:35`), the label on a post at 5 (`02-Website/src/lib/content.mjs:188`; `02-Website/src/assets/app.js:15`).
-8. **Old number on the home button.** When the page was built on an earlier day, `02-Website/src/assets/app.js:27` should take the number out of "see all 1,619 vacancies". It looks for `a.btn`, but the button has the class `more` (`02-Website/src/templates/home.mjs:36`), so the old number stays. Confirmed in Edge with the clock one day ahead.
+1. **Weak edges of controls.** Home search field in dark (`.ask`), list search field (`.dock .ask`) and small buttons (`.mini`) are under 3:1. Icon, placeholder or label still name them, so whether this fails WCAG 1.4.11 is a judgement; the edge is weak either way. The colour test in `access` does not contain these pairs.
+2. **Yellow used for other things:** squares beside the levels on the home page (`.steps5 a::before`), next stage of a recruitment, which may be an exam (`.route .now`), pressed "keep" button of the vacancy sheet (`.mini[aria-pressed=true]`), warnings (`.warn`) and the age note (`.edge`). The logo and the focus ring on plum are yellow as well.
+3. **Big yellow box for a form that has not opened** shows the opening day, not days left (`clock()` in `post.mjs`, class `big soon`).
+4. **Numbers in tables stand right, their headings left** (`.num`; `table()` in `post.mjs` gives headings no such class). 19 of the 27 posts in the build have number cells.
+5. **"Last days" starts at two different points:** cells turn yellow at 7 days (`daysCell()` in `parts.mjs`), the label on a post at 5 (`stage()` in `02-Website/src/lib/content.mjs`; `count()` in `app.js`).
+
+Fixed since the first version of this page. None of the three has a test of its own:
+
+| Defect | Now | Proof |
+|---|---|---|
+| Weak keyboard ring on the home search field in light mode | The field gets the yellow ring, 10.48:1 on plum; only the button keeps `--jam3` (`.hero .ask button:focus-visible`) | Read in `style.css`, ratio from section 3. The colour test in `access` covers yellow on plum, not which ring is used |
+| Long table cells got page padding | Their class is `wide` and no longer matches the container `.w` | Read in `table()` and `style.css`; 6 posts of the build have such cells |
+| Old number on the home button when the page was built earlier | `count()` in `app.js` looks for `.soon a.more`, the class the button has | Read in `app.js` and `home.mjs`; not repeated with a moved clock |
 
 ## 10. How to check
 
-Run in `02-Website`. Both tools need Edge or Chrome and look at finished pages.
+Run in `02-Website`. Both tools need Edge or Chrome and look at finished pages. Times: [TESTING](TESTING.md).
 
 ```
 node build.mjs --out <scratch folder>
@@ -210,16 +219,15 @@ node tools/check-screen.mjs <scratch folder> [page/ ...]
 node tools/check-access.mjs <scratch folder> [--shots <folder>] [page/ ...]
 ```
 
-- `tools/check-screen.mjs`: at 375 and 1280px, tries links and buttons: covered, off screen, too low for a thumb, page moving sideways, script errors (`02-Website/tools/check-screen.mjs:14-30`). On long pages it takes a sample. Its port is fixed (4711), so two runs at once fail (`02-Website/tools/check-screen.mjs:33`).
-- `tools/check-access.mjs`: 7 views (`02-Website/tools/check-access.mjs:15`): 320, 375, 768 and 1920px, landscape phone, double letters, dark. All 7 test for sideways movement. Heading order, names and text contrast are tested only at 375px, light and dark; the keyboard only at 375px light, first 45 stops (`02-Website/tools/check-access.mjs:42`, `56-58`). It sees a missing focus ring but not a weak one, and no edges of controls, so it does not report defects 1 and 2.
-- **`check-access` can give a false alarm on the home page:** "contrast 1.45:1" for the number on a chart bar. It measures 80 ms after loading (`02-Website/tools/check-access.mjs:55`), but some bars start growing later (`style.css:429`); a bar without height counts as the background of its number. It comes in one view or another, not always the same. The finished chart is fine.
-- In Git Bash, `/` as a page is turned into a Windows path. Set `MSYS_NO_PATHCONV=1` or use PowerShell. `check-access` does not notice that it then looks at the 404 page.
+- `tools/check-screen.mjs`: at 360, 768 and 1280px, tries links and buttons: covered, off screen, too low for a thumb (phone only), page moving sideways, script errors. On long pages it takes a sample. Without page names it opens every page.
+- `tools/check-access.mjs`: 7 views (`VIEWS`): 320, 375, 768 and 1920px, landscape phone, double letters, dark. All 7 test for sideways movement. Heading order, names and text contrast are tested only at 375px, light and dark; the keyboard only at 375px light, first 45 stops. It sees a missing focus ring but not a weak one, and no edges of controls, so it does not report defect 1. It asks the browser for less motion, so growing chart bars no longer give a false alarm.
+- Name pages without a slash in front: Git Bash turns `/` into a Windows path. For the home page in `check-screen` give an empty name, `""`.
 
-Run for this document, on a scratch build:
+Run for this document on 27 December 2026, on a scratch build of the code that became commit `fc7e9d4`. Not repeated for `cf12b7b`, which changed the height of the chart, buttons without JavaScript and language marks:
 
 | Tool | Pages | Result |
 |---|---|---|
-| `check-screen` | home, all vacancies, one post, Maharashtra, real-site check, my list; 2 widths | no problem, 1241 links and buttons touched |
-| `check-access` | home, all vacancies, one post, 7 views each | no problem in the last run; in earlier runs only the false alarm above |
+| `check-screen` | home, all vacancies, one post, Maharashtra, real-site check, my list; 3 widths | no problem, 1853 links and buttons touched |
+| `check-access` | its own list of 10 pages, 7 views each | no problem |
 
 Still open from section 04: 2560px, a real slow connection, and a review of every page by eye. Screenshots are not stored in the project; `--shots` makes them.
