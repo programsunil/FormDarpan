@@ -67,6 +67,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
     if (r?.strange) { state[url] = { ...was, on: today }; return say(officialKind(from, listed) ? bad : note, `यह लिंक अब ${plain(r.strange)} पर या उससे होकर जाता है, जो सरकारी या जाँची हुई साइट नहीं है। लिंक तुरंत हटाएँ और नया पता ढूँढें`); }
     const down = !r || r.code >= 500, fails = down || err ? (was.fails || 0) + 1 : 0; state[url] = { title: r?.title || was.title || '', fails, on: today };
     if (err === 'certificate') return say(bad, 'साइट का सुरक्षा प्रमाणपत्र खराब या खत्म है। लोगों को चेतावनी लिखें; कभी न कहें कि चेतावनी पार कर लो');
+    if (!r && err === 'ECONNRESET') return say(note, 'साइट प्रोग्राम को बीच में ही काट देती है। ब्राउज़र में खुद खोलकर देखें'); // a dead site does not answer at all; this one hangs up on programs
     if (down) return fails > 1 ? say(bad, `पिछली बार भी नहीं खुला था (${r ? r.code : err})`) : say(note, `अभी नहीं खुला (${r ? r.code : err})। कुछ घंटे बाद दोबारा जाँचें`);
     if (r.code === 404 || r.code === 410) return say(bad, `यह पेज अब नहीं है (${r.code})। नया लिंक ढूँढें`);
     if (r.code >= 400) return say(note, `साइट ने प्रोग्राम को रोका (${r.code})। ब्राउज़र में खुद खोलकर देखें`);

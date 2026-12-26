@@ -1,7 +1,7 @@
 // Looks through the finished pages before they go online. If something slipped in (a strange script, a hidden frame,
 // a link to an unknown site), publishing stops here.
 import { createHash } from 'node:crypto';
-import { officialKind } from './taxonomy.mjs';
+import { officialKind, unsafe } from './taxonomy.mjs';
 import { strictFiles } from './strict.mjs';
 
 const ADS = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=', CF = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -53,6 +53,7 @@ export function scanFiles(files, { site, base, listed = [] }) {
   }
   strictFiles(files, { site, base, listed }).forEach((m) => { if (problems.length < 60) problems.push(m); });
   const mine = new Set([...KNOWN_HOSTS, ...LINK_HOSTS]); for (const u of [site.hostPolicy, ...Object.values(site.social || {})]) { try { mine.add(new URL(u).hostname); } catch { /* empty */ } }
+  for (const h of hosts) if (unsafe(h)) problems.push(unsafe(h)); // wherever the link stands: in a post, a source, the text or the list
   return { problems, pages, hosts: [...hosts].filter((h) => !mine.has(h) && !officialKind(h.replace(/^www\./, ''), listed)).sort() };
 }
 export const sha256 = (b) => createHash('sha256').update(b).digest('hex');

@@ -3,7 +3,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { raise } from './shape.mjs';
 import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi } from './util.mjs';
-import { STATES, QUALS, officialKind, movedTo, SHORTENERS } from './taxonomy.mjs';
+import { STATES, QUALS, officialKind, unsafe, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 /** Kinds of vacancy, in the order they are shown. */
 export const KINDS = { regular: 'पक्की नौकरी', contract: 'संविदा', apprentice: 'अप्रेंटिस', walkin: 'वॉक-इन इंटरव्यू', exam: 'पात्रता परीक्षा' };
@@ -50,6 +50,7 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
     if (!v[k]) continue; const u = safeUrl(v[k]), host = hostOf(u ?? '');
     if (!u || !v[k].startsWith('https://')) errors.push(`${n} का पता https:// से शुरू होना चाहिए`);
     else if (host === 'wa.me' || SHORTENERS.has(host)) errors.push(`${n}: छोटा किया हुआ लिंक (${host}) मना है`);
+    else if (unsafe(host)) errors.push(`${n}: ${unsafe(host)}`);
     else if (!officialKind(host, listed)) errors.push(`${n}: ${host} सरकारी पता या जाँची हुई सूची में नहीं है`);
     const m = movedTo(host); if (m) (m.dead ? errors : warnings).push(`${n}: ${host} पुराना पता है, नया ${m.to} है`);
   }
