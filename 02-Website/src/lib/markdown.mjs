@@ -23,7 +23,7 @@ export function md(text, { base = 2 } = {}) {
     if (table?.length) {
       const [head, ...rows] = table;
       const w = head.length;
-      out.push(`<div class="tw"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${Array.from({ length: w }, (_, i) => `<td>${inline(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="tw" role="region" tabindex="0" aria-label="तालिका"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${Array.from({ length: w }, (_, i) => `<td>${inline(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
     }
     table = null;
   };

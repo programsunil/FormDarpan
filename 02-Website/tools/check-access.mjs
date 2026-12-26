@@ -1,0 +1,70 @@
+// Can everybody use the finished pages? Opens them in Edge without a window and measures: small and very wide screens, letters
+// twice as big, the keyboard (is the reached thing visible?), names of controls, order of headings, contrast in light and dark.
+//   node tools/check-access.mjs [folder] [--shots folder] [page/ ...]
+// It finds what a program can find. Listening with a real screen reader stays a job for a person.
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { previewServer } from '../preview.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+const PAGES = ['/', '/sabhi-bharti/', '/bpsc-aedo-bharti-2026/', '/result/', '/mere-liye/', '/search/?q=police', '/tools/photo-resize/', '/asli-site/', '/privacy-policy/', '/404.html'];
+const VIEWS = [{ name: '320', w: 320, h: 640 }, { name: '375', w: 375, h: 812, deep: true }, { name: '375-bade-akshar', w: 375, h: 812, font: 32 }, { name: 'aada-phone', w: 812, h: 375 }, { name: '768', w: 768, h: 1024 }, { name: '1920', w: 1920, h: 1080 }, { name: '375-gahra', w: 375, h: 812, dark: true, deep: true }];
+
+/** Runs inside the page. */
+const wide = () => {
+  const d = document.documentElement; if (d.scrollWidth <= d.clientWidth) return [];
+  const out = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh')).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className);
+  return [`पेज ${d.scrollWidth - d.clientWidth}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
+};
+const deep = async () => {
+  const bad = [], shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.vh,.skip');
+  let last = 0; for (const h of document.querySelectorAll('h1,h2,h3,h4')) { const n = +h.tagName[1]; if (n > last + 1) bad.push(`शीर्षक h${last} के बाद सीधे h${n}: ${h.textContent.slice(0, 30)}`); last = n; }
+  for (const e of document.querySelectorAll('a[href],button,input,select')) { const name = e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent; if (shown(e) && !name.trim()) bad.push(`बिना नाम का बटन या खाना: ${e.outerHTML.slice(0, 80)}`); }
+  const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }, rgb = (s) => (/[\d.]+/.test(s) ? s.match(/[\d.]+/g).map(Number) : [0, 0, 0, 0]), over = (a, b) => { const k = a[3] ?? 1; return [0, 1, 2].map((i) => a[i] * k + b[i] * (1 - k)); };
+  const ground = (e) => { const s = [], at = e.getBoundingClientRect(), y = at.y + at.height / 2; for (let n = e; n; n = n.parentElement) { const box = n.getBoundingClientRect(); if (n !== document.body && n !== document.documentElement && (y < box.top || y > box.bottom)) continue; /* a label that stands above its bar is not on the bar */ const c = rgb(getComputedStyle(n).backgroundColor); if ((c[3] ?? 1) > 0) { s.push(c); if ((c[3] ?? 1) === 1) break; } } return s.reverse().reduce((b, a) => over(a, b), [255, 255, 255]); };
+  const seen = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || !shown(e) || e.closest('[disabled],svg,script,noscript')) continue;
+    const st = getComputedStyle(e), px = parseFloat(st.fontSize), big = px >= 24 || (px >= 18.66 && +st.fontWeight >= 700), bg = ground(e), fg = over(rgb(st.color), bg), a = lum(fg), b = lum(bg), r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), k = `${fg.map(Math.round)}|${bg.map(Math.round)}|${big}`;
+    if (r < (big ? 3 : 4.5) && !seen.has(k)) { seen.add(k); bad.push(`रंग का अंतर ${r.toFixed(2)}:1, "${walk.currentNode.data.trim().slice(0, 25)}" (${fg.map(Math.round)} / ${bg.map(Math.round)})`); } }
+  return bad;
+};
+const reached = () => {
+  const e = document.activeElement; if (!e || e === document.body) return { end: true }; const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+  const id = (e.textContent || e.id || e.name || e.tagName).trim().slice(0, 30), x = Math.min(innerWidth - 2, Math.max(1, r.x + Math.min(r.width / 2, 60))), y = r.y + r.height / 2;
+  if (e.type === 'radio' || e.type === 'checkbox' || e.classList.contains('skip')) return { id };
+  const hit = y > 0 && y < innerHeight && document.elementFromPoint(x, y); return { id, hidden: !hit || !(e === hit || e.contains(hit) || hit.contains(e) || hit.closest('a,button') === e || hit.closest('li') === e.closest('li')), plain: cs.outlineStyle === 'none' && !e.closest('.rows h3,.ask') };
+};
+
+export async function checkAccess({ dir = join(ROOT, 'dist'), pages = PAGES, shots = '', port = 4720 + (process.pid % 900), browser = EDGE, keys = 45 } = {}) {
+  if (!browser) throw new Error('Edge या Chrome नहीं मिला');
+  const site = previewServer({ dir, port }), prof = mkdtempSync(join(tmpdir(), 'access-')); if (shots) mkdirSync(shots, { recursive: true });
+  const edge = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--remote-debugging-port=0', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', `--user-data-dir=${prof}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  try {
+    const ws = await new Promise((ok, no) => { let t = ''; const late = setTimeout(() => no(new Error('ब्राउज़र नहीं खुला')), 20000); edge.stderr.on('data', (d) => { t += d; const m = /ws:\/\/[^\s]+/.exec(t); if (m) { clearTimeout(late); ok(m[0]); } }); });
+    const c = new WebSocket((await (await fetch(`http://${new URL(ws).host}/json`)).json()).find((x) => x.type === 'page').webSocketDebuggerUrl); await new Promise((r) => { c.onopen = r; });
+    let id = 0, loaded = () => {}; const wait = new Map(); c.onmessage = (m) => { const j = JSON.parse(m.data); if (j.id) { wait.get(j.id)?.(j); wait.delete(j.id); } else if (j.method === 'Page.loadEventFired') loaded(); };
+    const go = (method, params = {}) => new Promise((r) => { const k = ++id; wait.set(k, r); c.send(JSON.stringify({ id: k, method, params })); }), run = async (f) => (await go('Runtime.evaluate', { expression: `(${f})()`, awaitPromise: true, returnByValue: true })).result?.result?.value;
+    await go('Page.enable'); const out = []; let looked = 0;
+    for (const v of VIEWS) {
+      await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 }); await go('Page.setFontSizes', { fontSizes: { standard: v.font || 16, fixed: 13 } }); await go('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: v.dark ? 'dark' : 'light' }] });
+      for (const p of pages) {
+        const ready = new Promise((r) => { loaded = r; setTimeout(r, 8000); }); await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` }); await ready; await new Promise((r) => { setTimeout(r, p.includes('?') ? 500 : 80); });
+        const bad = await run(wide) ?? ['जाँच नहीं चली']; if (v.deep) bad.push(...((await run(deep)) ?? ['जाँच नहीं चली'])); looked++;
+        if (shots) { const s = await go('Page.captureScreenshot', { format: 'jpeg', quality: 60 }); writeFileSync(join(shots, `${p.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home'}.${v.name}.jpg`), Buffer.from(s.result.data, 'base64')); }
+        if (v.deep && !v.dark) for (let i = 0; i < keys; i++) { for (const type of ['keyDown', 'keyUp']) await go('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 }); await run(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); })); let r = await run(reached); if (r?.hidden) { await new Promise((x) => { setTimeout(x, 400); }); r = await run(reached); } if (!r || r.end) break; if (r.hidden) bad.push(`कीबोर्ड यहाँ पहुँचा पर दिखा नहीं: ${r.id}`); if (r.plain) bad.push(`कीबोर्ड का घेरा नहीं दिखता: ${r.id}`); }
+        if (bad.length) out.push({ page: p, view: v.name, bad: [...new Set(bad)] });
+      }
+    }
+    c.close(); return { looked, out };
+  } finally { edge.kill(); site.close(); site.closeAllConnections?.(); setTimeout(() => { try { rmSync(prof, { recursive: true, force: true }); } catch { /* still in use; Windows clears it later */ } }, 1500); }
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = process.argv.slice(2), i = a.indexOf('--shots'), shots = i >= 0 ? a.splice(i, 2)[1] : '', [dir, ...pages] = a;
+  const r = await checkAccess({ ...(dir ? { dir } : {}), shots, ...(pages.length ? { pages: pages.map((p) => '/' + p.replace(/^\/+/, '')) } : {}) });
+  console.log(`${r.looked} बार पेज खोले: छोटी-बड़ी स्क्रीन, दुगने अक्षर, कीबोर्ड, रंग का अंतर, नाम और शीर्षक।`); for (const x of r.out) console.log(`\n${x.page} (${x.view}):\n${x.bad.slice(0, 8).map((b) => '  - ' + b).join('\n')}`);
+  if (!r.out.length) console.log('सब ठीक है।'); setTimeout(() => process.exit(r.out.length ? 1 : 0), 1700);
+}

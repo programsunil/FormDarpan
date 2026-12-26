@@ -47,14 +47,19 @@
       const list = read(); const i = list.findIndex((x) => x.s === slug);
       if (i >= 0) list.splice(i, 1); else list.unshift({ s: slug, t: title });
       try { localStorage.setItem('saved', JSON.stringify(list)); } catch { /* private mode */ }
-      draw();
+      draw(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया');
     });
     draw(); btn.hidden = false;
   }
 
+  /** Says a short result to people who listen to the page. Inside an open sheet the line has to be in the sheet. */
+  const say = (t) => { const p = $('dialog[open] [role=status]') || $('#said'); if (p) p.textContent = t; };
+  /** The bar at the bottom of a phone never covers what the keyboard has reached. */
+  document.addEventListener('focusin', (e) => { const bar = $$('.act,.dock,.tabs').find((b) => getComputedStyle(b).position === 'fixed' && b.offsetHeight && !b.contains(e.target)); if (!bar || !e.target.matches(':focus-visible') || e.target.closest('dialog,.act,.dock,.tabs')) return; requestAnimationFrame(() => { const over = e.target.getBoundingClientRect().bottom + 6 - bar.getBoundingClientRect().top; if (over > 0) scrollBy({ top: over, behavior: 'instant' }); }); });
+
   /** The share sheet of the phone; a computer without one copies the text instead. */
   const send = async (title, url, b) => {
-    try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'कॉपी हो गया'; setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
+    try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'कॉपी हो गया'; say('कॉपी हो गया'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
   };
   const go = $('#share'); if (go && post) go.addEventListener('click', () => send(post.dataset.title, location.origin + location.pathname, go));
 
@@ -68,9 +73,10 @@
     const start = d.b && new Date(d.b).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     for (const [k, v] of [['कहाँ', d.s], ['विभाग', $('.o span', li).textContent], ['पद', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'नोटिस में देखें'], ['कम से कम पढ़ाई', $('.f span', li).textContent], ['नौकरी का प्रकार', $('.k', li)?.textContent], ['आवेदन', $('.l span', li)?.textContent || 'ऑनलाइन'], ['फॉर्म शुरू', start], ['विज्ञापन संख्या', d.a], ['नोटिस से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
     const keep = make('button', 'mini'), share = make('button', 'mini', 'दोस्त को भेजें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'सूची में है, हटाएँ' : 'मेरी सूची में रखें'; }; keep.type = share.type = 'button';
-    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* private mode */ } if (i >= 0 && document.getElementById('saved')) li.remove(); paint(); }); paint();
+    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* private mode */ } if (i >= 0 && document.getElementById('saved')) li.remove(); paint(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया'); }); paint();
     share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
-    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', note.textContent)); body.append(make('p', 'pair', keep, share), make('p', 'note', 'फॉर्म भरने से पहले नोटिस ज़रूर पढ़ें।'));
+    const told = make('p', 'vh'); told.setAttribute('role', 'status');
+    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', note.textContent)); body.append(make('p', 'pair', keep, share), make('p', 'note', 'फॉर्म भरने से पहले नोटिस ज़रूर पढ़ें।'), told);
     const foot = make('div', 'sf', ...$$('.l a', li).map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'नोटिस' ? 'btn alt' : 'btn'; if (a.textContent === 'नोटिस') b.textContent = 'नोटिस पढ़ें'; return b; }));
     sheet.replaceChildren(make('div', 'sh', h, shut), body, foot); sheet.showModal(); body.scrollTop = 0;
   }

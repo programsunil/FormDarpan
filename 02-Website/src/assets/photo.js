@@ -9,6 +9,7 @@
     const file = f.file.files[0]; const w = Number(f.w.value), h = Number(f.h.value), max = Number(f.kb.value) * 1024;
     prev.hidden = dl.hidden = true;
     if (!file || file.size > 40 * 1048576) { out.textContent = 'फोटो चुनें (40 MB से छोटी)।'; return; }
+    if (![w, h, max].every((n) => n > 0) || w > 4000 || h > 4000) { out.textContent = 'चौड़ाई, ऊँचाई और KB तीनों में सही नंबर लिखें।'; return; }
     try {
       const img = await createImageBitmap(file);
       const c = document.createElement('canvas'); c.width = w; c.height = h;

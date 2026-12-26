@@ -27,7 +27,7 @@ export function homePage(ctx) {
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${STATES[s]}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
 <h1 data-built="${ctx.today}"><b>${inr(now)}</b> <span>सरकारी फॉर्म<br>अभी खुले हैं</span></h1>
-<form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">पद, विभाग, जिला या परीक्षा खोजें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="पद, जिला या परीक्षा लिखें" autocomplete="off" enterkeyhint="search" maxlength="60"><button>ढूँढें</button></form>
+<form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">पद, विभाग, जिला या परीक्षा खोजें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="पद, जिला या परीक्षा" autocomplete="off" enterkeyhint="search" maxlength="60"><button>ढूँढें</button></form>
 <div class="when"><h2>किस दिन कितने फॉर्म बंद होंगे</h2>${skyline(ctx)}</div>
 </div></section>
 <div class="w cols">

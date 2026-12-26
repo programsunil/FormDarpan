@@ -1,4 +1,4 @@
-import { html, raw, jsonForScript } from '../lib/util.mjs';
+import { html, raw, jsonForScript, langOf } from '../lib/util.mjs';
 import { TYPES } from '../lib/taxonomy.mjs';
 import { icon, comingExams } from './parts.mjs';
 
@@ -27,7 +27,7 @@ export function adSlot(ctx, id) {
 /** The dark band on top of an inner page: the way back, the name of the page, one line about it. */
 /** Where am I: home, then the pages above this one. */
 export const crumbNav = (crumbs) => (crumbs.length ? html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">होम</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>` : '');
-export const band = (h1, sub = '', crumbs = []) => html`<div class="ph"><div class="w">${crumbNav(crumbs)}<h1>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
+export const band = (h1, sub = '', crumbs = []) => html`<div class="ph"><div class="w">${crumbNav(crumbs)}<h1${langOf(String(h1))}>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
 
 export function layout(ctx, { title, desc, path, body, ld = [], crumbs = [], noindex = false, scripts = [], ogType = 'website', ads = true, modified = '', cls = 'plain' }) {
   const { site, asset } = ctx;
@@ -81,6 +81,7 @@ ${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(j
 <main id="main">
 ${body}
 </main>
+<p class="vh" id="said" role="status"></p>
 <footer class="foot"><div class="w">
 <div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी नोटिस पढ़कर तारीख, पद और योग्यता लिखते हैं और उसी नोटिस का लिंक देते हैं।</p>
 <p>तारीख बदल सकती है। फॉर्म और फीस हमेशा सरकारी साइट पर ही भरें, और भरने से पहले नोटिस एक बार ज़रूर मिला लें।</p>

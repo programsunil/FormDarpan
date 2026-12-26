@@ -60,3 +60,22 @@ test('channels: the invitation appears only when a channel is set; the share pic
   assert.match(s, /चैनल से जुड़ें: <a href="https:\/\/t\.me\/formdarpan" target="_blank" rel="noopener">Telegram चैनल<\/a>।/);
   const own = readFileSync(join(ROOT, 'src', 'og-FormDarpan.png')); assert.ok(files({ nameEn: 'FormDarpan' }).get('og.png').equals(own)); assert.ok(!files({}).get('og.png').equals(own));
 });
+test('search: Hindi words in Roman letters, and a proposal for one wrong letter, never for a word that exists', () => {
+  const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), texts = ['पुलिस सिपाही भर्ती बिहार', 'प्राथमिक शिक्षक', 'आंगनवाड़ी सेविका', 'delhi police constable'].map(L.plain);
+  const found = (q) => texts.filter((t) => L.hits(t, L.words(q))).length;
+  for (const q of ['sipahi', 'shikshak', 'anganbadi', 'sevika', 'teacher']) assert.ok(found(q) > 0, q);
+  assert.equal(L.guess('ploice', texts), 'police'); assert.equal(L.guess('पोलिस', texts), 'पुलिस'); assert.equal(L.guess('constble bharti', texts), 'constable bharti');
+  assert.equal(L.guess('police', texts), ''); assert.equal(L.guess('zzzzzz', texts), ''); assert.equal(L.guess('abc', texts), '');
+});
+test('offline page: hidden from search engines and the site map, kept with its own style by the offline helper', async (t) => {
+  const { files } = build({ root: sandbox(t, { posts: [post()] }), write: false, production: true, today: TODAY }), page = files.get('offline/index.html').toString();
+  assert.match(page, /noindex, follow/); assert.ok(!files.get('sitemap.xml').toString().includes('/offline/'));
+  const on = {}, stores = new Map(), key = (r) => (typeof r === 'string' ? r : new URL(r.url).pathname), mk = () => { const m = new Map(); return { put: async (r, x) => { m.set(key(r), x.clone()); }, addAll: async (l) => { for (const p of l) { assert.ok(files.has(p.slice(1)), p); m.set(p, new Response(files.get(p.slice(1)))); } }, match: async (r) => m.get(key(r))?.clone(), keys: async () => [], delete: async () => {} }; };
+  const caches = { open: async (n) => { if (!stores.has(n)) stores.set(n, mk()); return stores.get(n); }, keys: async () => [...stores.keys()], delete: async (n) => stores.delete(n), match: async (r, o) => stores.get(o.cacheName)?.match(r) };
+  let up = true; const self = { addEventListener: (k, f) => { on[k] = f; }, skipWaiting() {}, clients: { claim: async () => {} }, registration: {} }, fetch = async (r) => { if (!up) throw new TypeError('offline'); return new Response(files.get(key(r).slice(1) + 'index.html') ?? 'x'); };
+  vm.runInNewContext(files.get('sw.js').toString(), { self, caches, fetch, URL, location: { origin: 'https://test-portal.in' } });
+  let job; on.install({ waitUntil: (p) => { job = p; } }); await job; on.activate({ waitUntil: (p) => { job = p; } }); await job; assert.deepEqual([...stores.keys()], ['help-v1']);
+  up = false; const ask = async (path, mode = 'navigate') => { let a; on.fetch({ request: { url: 'https://test-portal.in' + path, mode, method: 'GET' }, respondWith: (p) => { a = p; }, waitUntil() {} }); return (await a).text(); };
+  for (const p of ['/never-seen/', '/search/?q=x']) assert.match(await ask(p), /इंटरनेट नहीं चल रहा/, p);
+  await ask(/\/assets\/style\.[0-9a-f]{10}\.css/.exec(page)[0], 'no-cors'); await assert.rejects(ask('/assets/other.js', 'no-cors'));
+});

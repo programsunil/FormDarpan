@@ -74,3 +74,6 @@ export const examKey = (exam) => String(exam || '').replace(/-(19|20)\d\d(-(19|2
 export const examName = (key) => key.split('-').map((w) => (w.length <= 4 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ');
 
 export const inr = (n) => Number(n).toLocaleString('en-IN');
+
+/** ' lang="en"' for a text without a single Hindi letter, so that a screen reader does not read English with a Hindi voice. */
+export const langOf = (t) => raw(/[a-z]{3}/i.test(t) && !/[\u0900-\u097f]/.test(t) ? ' lang="en"' : '');

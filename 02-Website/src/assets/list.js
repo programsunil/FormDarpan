@@ -16,7 +16,7 @@
   if (url.get('all') === '0') f.all.checked = false;
   if (/^[a-z0-9-]{1,90}$/.test(url.get('id') || '')) one = url.get('id');
   for (const k of ['edu', 'within', 'sort', 'kind', 'level']) for (const v of url.getAll(k)) { const box = $$(`[name=${k}]`, f).find((x) => x.value === v); if (box) box.checked = true; }
-  if (/^\d{4}-\d\d-\d\d$/.test(url.get('on') || '')) day = url.get('on');
+  const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d; if (real(url.get('on') || '')) day = url.get('on'); // 2026-02-31 is no day
   mine = url.has('saved');
 
   /** Rows are added as the reader comes near the end, so that a cheap phone never has to build a thousand at once. */
@@ -38,7 +38,7 @@
     for (const a of $$('a', strip)) { const c = days.get(a.dataset.d) || 0; a.parentNode.hidden = !c; a.querySelector('i').textContent = c + ' फॉर्म'; a.setAttribute('aria-label', Lookup.day(a.dataset.d) + ': ' + c + ' फॉर्म बंद होंगे'); const is = a.dataset.d === day; a.classList.toggle('on', is); is ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
     let month = ''; for (const li of strip.children) if (!li.hidden) { const m = li.firstElementChild.dataset.d.slice(0, 7); li.classList.toggle('m', m !== month); if (m !== month) li.dataset.m = new Date(m + '-01').toLocaleDateString('hi-IN', { month: 'long', timeZone: 'UTC' }); month = m; }
     for (const b of tabs) { const c = b.dataset.l ? levels.get(b.dataset.l) || 0 : sum; b.querySelector('i').textContent = num(c); b.setAttribute('aria-pressed', String(b.dataset.l ? level.length === 1 && level[0] === b.dataset.l : !level.length)); b.disabled = !c; }
-    $('#total').textContent = num(n); $('#posts').textContent = num(posts); $('#none').hidden = n > 0;
+    $('#total').textContent = num(n); $('#posts').textContent = num(posts); const none = $('#none'), g = !n && want.length ? Lookup.guess(q.value, all.map((v) => v.text)) : ''; none.hidden = n > 0; none.querySelector('button')?.remove(); if (g) { const b = Lookup.make('button', 'mini', g + ' खोजें'); b.type = 'button'; b.addEventListener('click', () => { q.value = g; go(true); }); none.append(' ', b); }
     $('#found').textContent = n ? num(n) + (n === 1 ? ' भर्ती मिली' : ' भर्तियाँ मिलीं') : 'कोई भर्ती नहीं मिली'; show.textContent = n ? num(n) + (n === 1 ? ' भर्ती देखें' : ' भर्तियाँ देखें') : 'कोई भर्ती नहीं मिली';
     const open = edu && !vague ? all.filter((v) => { const was = v.q; return was.join() === 'any' && but({ ...v, q: ['none'] }); }).length : 0, more = $('#more'); more.hidden = !open; more.querySelector('span').textContent = open === 1 ? '1 और भर्ती की योग्यता सिर्फ नोटिस में लिखी है।' : num(open) + ' और भर्तियों की योग्यता सिर्फ नोटिस में लिखी है।';
     const said = [one && 'एक चुनी हुई भर्ती', mine && 'मेरी सूची', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और पूरा भारत' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'योग्यता नोटिस में', within && within + ' दिन के अंदर'].filter(Boolean);

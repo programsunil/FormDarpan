@@ -1,4 +1,4 @@
-import { html, raw, dateHi, inr, isDate, daysBetween } from '../lib/util.mjs';
+import { html, raw, dateHi, inr, isDate, daysBetween, langOf } from '../lib/util.mjs';
 import { STATES, QUAL_SHORT, QUALS } from '../lib/taxonomy.mjs';
 import { stage } from '../lib/content.mjs';
 
@@ -25,7 +25,7 @@ export function chip(ctx, p) {
 /** One line in a list of news: result, admit card, scheme ... */
 export function newsItem(ctx, p) {
   const [, ...rest] = p.title.split(':'), when = p.dates.resultDate || p.dates.examDate;
-  return html`<li><a href="/${p.slug}/"><b>${p.shortTitle || p.title}</b><span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `परीक्षा ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
+  return html`<li><a href="/${p.slug}/"><b${langOf(p.shortTitle || p.title)}>${p.shortTitle || p.title}</b><span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `परीक्षा ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
 }
 
 /** The yellow cell says how long there is still time. app.js says the same thing again with the day on the phone. */
@@ -49,7 +49,7 @@ export function row(ctx, r) {
   const to = r.page || r.notice || r.apply;
   return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}">
 ${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${r.page ? '' : raw(' rel="noopener" target="_blank"')}>${shortName(r.titleHi)}</a></h3><p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<div class="t"><h3><a href="${to}"${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${shortName(r.titleHi)}</a></h3><p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>पद</i>` : html`<i>पद नोटिस में</i>`}</b><span>${qualText(r.quals)}</span></p>
 <p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">नोटिस</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">फॉर्म भरें</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;

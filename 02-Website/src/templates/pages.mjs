@@ -50,7 +50,7 @@ export function photoPage(ctx) {
   return layout(ctx, { title: 'फोटो और हस्ताक्षर का साइज़ छोटा करें (KB में)', desc: 'सरकारी फॉर्म के लिए फोटो और हस्ताक्षर को माँगे गए KB और पिक्सेल में बदलें। फोटो आपके फोन में ही रहती है।', path: '/tools/photo-resize/', ads: false, scripts: ['photo.js'], crumbs: [['/tools/', 'टूल्स'], ['/tools/photo-resize/', 'फोटो छोटा करें']],
     body: inner('फोटो और हस्ताक्षर छोटे करें', 'फोटो आपके फोन या कंप्यूटर में ही बदलती है। वह इंटरनेट पर नहीं भेजी जाती।', [['/tools/', 'टूल्स'], ['/tools/photo-resize/', 'फोटो छोटा करें']], html`${noscript}
 <form id="photo" class="panel" autocomplete="off"><p><label for="file">फोटो चुनें (JPG, PNG या WebP)</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" required></p>
-<p class="row"><span><label for="w">चौड़ाई (पिक्सेल)</label><input id="w" type="number" min="20" max="4000" value="200"></span><span><label for="h">ऊँचाई (पिक्सेल)</label><input id="h" type="number" min="20" max="4000" value="230"></span><span><label for="kb">ज़्यादा से ज़्यादा KB</label><input id="kb" type="number" min="3" max="5000" value="50"></span></p>
+<p class="row"><span><label for="w">चौड़ाई (पिक्सेल)</label><input id="w" type="number" min="20" max="4000" value="200" required></span><span><label for="h">ऊँचाई (पिक्सेल)</label><input id="h" type="number" min="20" max="4000" value="230" required></span><span><label for="kb">ज़्यादा से ज़्यादा KB</label><input id="kb" type="number" min="3" max="5000" value="50" required></span></p>
 <p class="note">ऊपर के नंबर सिर्फ शुरुआत के लिए हैं। अपने फॉर्म के नोटिस में लिखा साइज़ डालें।</p><p><button class="btn">छोटा करें</button></p></form>
 <p id="out" class="lead" role="status"></p><p><img id="prev" alt="बदली हुई फोटो" hidden></p><p><a id="dl" class="btn" download="photo.jpg" hidden>डाउनलोड करें</a></p>`) });
 }
@@ -76,6 +76,12 @@ export function examPage(ctx) {
   return layout(ctx, { title: `परीक्षा कैलेंडर: आने वाली सरकारी परीक्षाओं की तारीख`, desc: 'आने वाली सरकारी परीक्षाएँ तारीख के क्रम में, सरकारी नोटिस के लिंक वाली पूरी सूचना के साथ।', path: '/exam-calendar/', ads: false, crumbs, noindex: list.length < 3,
     body: inner('परीक्षा कैलेंडर', 'जिन परीक्षाओं की तारीख सरकारी नोटिस में आ चुकी है, सिर्फ वही यहाँ हैं।', crumbs, html`${list.length ? Object.entries(months).map(([m, l]) => html`<section class="lvl"><h2>${dateHi(m + '-01').slice(2)}</h2><ul class="line">${l.map((p) => html`<li><b>${longDay(ctx, p.dates.examDate)}, ${weekday(p.dates.examDate)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}</b><span><a href="/${p.slug}/">${p.shortTitle || p.title}</a></span></li>`)}</ul></section>`) : html`<p class="empty">अभी किसी आने वाली परीक्षा की पक्की तारीख हमारे पास नहीं है। नोटिस आते ही यहीं दिखेगी।</p>`}
 <p class="note">परीक्षा कई दिन चले तो यहाँ पहला दिन लिखा है। अपना दिन और समय एडमिट कार्ड पर देखें। सूची ${dateHi(ctx.today)} को बनी।</p>`) });
+}
+
+/** Kept on the phone by sw.js and shown when there is no connection and no copy of the page that was asked for. */
+export function offlinePage(ctx) {
+  return layout(ctx, { title: 'इंटरनेट नहीं है', desc: 'इंटरनेट बंद है, इसलिए यह पेज नहीं खुला।', path: '/offline/', noindex: true, ads: false,
+    body: inner('इंटरनेट नहीं चल रहा', 'यह पेज आपने पहले नहीं खोला था, इसलिए इसकी कॉपी फोन में नहीं है। इंटरनेट चालू करके दोबारा खोलें।', [], html`<p class="note">जो पेज आप पहले देख चुके हैं, वे बिना इंटरनेट के भी खुल सकते हैं। उनमें तारीख पुरानी हो सकती है।</p><section class="links2"><ul><li><a href="/">होम पेज</a></li><li><a href="/sabhi-bharti/">सभी खुली भर्तियाँ</a></li></ul></section>`) });
 }
 
 export function notFoundPage(ctx) {

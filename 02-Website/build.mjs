@@ -105,7 +105,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: today });
   page('/last-date/', lastDatePage(ctx), { mod: newest });
   page('/search/', pages.searchPage(ctx)); page('/mere-liye/', pages.finderPage(ctx)); page('/tools/', pages.toolsPage(ctx));
-  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/asli-site/', pages.realSitePage(ctx)); page('/exam-calendar/', pages.examPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false });
+  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/asli-site/', pages.realSitePage(ctx)); page('/exam-calendar/', pages.examPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false }); page('/offline/', pages.offlinePage(ctx), { sitemap: false });
 
   // Text pages: first line "# title", second line "> description", {{name}} is filled from site.config.json.
   const dir = join(root, 'content', 'pages');

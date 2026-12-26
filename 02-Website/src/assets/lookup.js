@@ -19,12 +19,25 @@ const Lookup = (() => {
   // Two words that mean one thing are joined before anything else happens, in the search and in the text alike.
   const PHRASE = [['प्रवेश पत्र', 'एडमिट कार्ड'], ['उत्तर कुंजी', 'आंसरकी'], ['answer key', 'आंसरकी'], ['आंसर की', 'आंसरकी'], ['डाक से', ''], ['पोस्ट ऑफिस', 'डाकघर'], ['post office', 'डाकघर'], ['india post', 'डाकघर'], ['भारतीय डाक', 'डाकघर'], ['डाक विभाग', 'डाकघर'], ['डाक सेवक', 'डाकघर सेवक'], ['सफाई कर्मचारी', 'सफाईकर्मी'], ['सफाई कर्मी', 'सफाईकर्मी'], ['होम गार्ड', 'होमगार्ड'], ['home guard', 'होमगार्ड'], ['नगर निगम', 'नगरनिगम'], ['नगर पालिका', 'नगरपालिका'], ['नगर परिषद', 'नगरपरिषद'], ['नगर पंचायत', 'नगरपंचायत'], ['nagar nigam', 'नगरनिगम'], ['municipal corporation', 'नगरनिगम']].map((p) => p.map(tidy));
   const plain = (s) => { let t = ' ' + tidy(s) + ' '; for (const [a, b] of PHRASE) t = t.replaceAll(' ' + a + ' ', ' ' + b + ' '); return t.trim(); };
-  const SAME = 'police पुलिस|teacher शिक्षक टीचर अध्यापक|constable सिपाही कांस्टेबल आरक्षी|si दरोगा दारोगा|clerk क्लर्क लिपिक|bank बैंक|railway रेलवे रेल|apprentice अप्रेंटिस अपरेंटिस प्रशिक्षु|nurse नर्स नर्सिंग|engineer इंजीनियर अभियंता|driver ड्राइवर चालक|army सेना आर्मी|court कोर्ट न्यायालय अदालत|doctor डॉक्टर चिकित्सक|professor प्रोफेसर प्राध्यापक|officer अधिकारी पदाधिकारी|anganwadi आंगनबाडी आंगनवाडी|panchayat पंचायत|municipal नगरनिगम नगरपालिका नगरपरिषद नगरपंचायत महानगरपालिका|ssc एसएससी|bpsc बीपीएससी|upsc यूपीएससी|rrb आरआरबी|nhm एनएचएम|ibps आईबीपीएस|worker कार्यकर्ता कार्यकत्री सेविका|helper सहायिका|peon चपरासी परिचारी भृत्य अनुसेवक|sweeper सफाईकर्मी सफाई स्वीपर|guard गार्ड रक्षक|result रिजल्ट परिणाम|admit एडमिट प्रवेशपत्र|answer आंसर आंसरकी|syllabus सिलेबस पाठ्यक्रम|scholarship स्कॉलरशिप छात्रवृत्ति|admission एडमिशन प्रवेश|yojana योजना|bihar बिहार|up यूपी|jharkhand झारखंड|lekhpal लेखपाल|post डाक|card कार्ड|8th 8वीं आठवीं|10th 10वीं दसवीं matric मैट्रिक|12th 12वीं बारहवीं inter इंटर'.split('|').map((l) => l.split(' ').map(plain));
+  const SAME = 'police पुलिस|teacher shikshak adhyapak शिक्षक टीचर अध्यापक|constable sipahi सिपाही कांस्टेबल आरक्षी|si daroga दरोगा दारोगा|clerk lipik क्लर्क लिपिक|bank बैंक|railway रेलवे रेल|apprentice अप्रेंटिस अपरेंटिस प्रशिक्षु|nurse नर्स नर्सिंग|engineer इंजीनियर अभियंता|driver chalak ड्राइवर चालक|army sena सेना आर्मी|court कोर्ट न्यायालय अदालत|doctor डॉक्टर चिकित्सक|professor प्रोफेसर प्राध्यापक|officer अधिकारी पदाधिकारी|anganwadi anganbadi aanganwadi आंगनबाडी आंगनवाडी|panchayat पंचायत|municipal नगरनिगम नगरपालिका नगरपरिषद नगरपंचायत महानगरपालिका|ssc एसएससी|bpsc बीपीएससी|upsc यूपीएससी|rrb आरआरबी|nhm एनएचएम|ibps आईबीपीएस|worker sevika karyakarta कार्यकर्ता कार्यकत्री सेविका|helper sahayika सहायिका|peon chaprasi चपरासी परिचारी भृत्य अनुसेवक|sweeper safai सफाईकर्मी सफाई स्वीपर|guard गार्ड रक्षक|result रिजल्ट परिणाम|admit एडमिट प्रवेशपत्र|answer आंसर आंसरकी|syllabus सिलेबस पाठ्यक्रम|scholarship स्कॉलरशिप छात्रवृत्ति|admission एडमिशन प्रवेश|yojana योजना|bihar बिहार|up यूपी|jharkhand झारखंड|lekhpal lekhpaal लेखपाल|post डाक|card कार्ड|8th 8वीं आठवीं|10th 10वीं दसवीं matric मैट्रिक|12th 12वीं बारहवीं inter इंटर'.split('|').map((l) => l.split(' ').map(plain));
   const SKIP = /^(भर्ती|भर्तियां|फॉर्म|नौकरी|नौकरियां|पास|pass|naukri|वैकेंसी|सरकारी|की|के|का|में|bharti|vacancy|recruitment|form|job|jobs|sarkari|20\d\d)$/;
   /** What was typed, as a list of words; each word is a list of spellings that all count. */
   const words = (q) => plain(q).split(' ').filter((w) => w && !SKIP.test(w)).map((w) => SAME.find((s) => s.includes(w)) || [w]);
   const ALSO = { 'uttar-pradesh': 'up यूपी', 'madhya-pradesh': 'mp एमपी', 'himachal-pradesh': 'hp हिमाचल', 'andhra-pradesh': 'ap', 'tamil-nadu': 'tn', 'west-bengal': 'wb बंगाल', 'jammu-kashmir': 'jk', uttarakhand: 'uk', delhi: 'ncr' };
   const hits = (text, want) => want.every((w) => w.some((x) => (x.length < 3 ? (' ' + text + ' ').includes(' ' + x + ' ') : (' ' + text).includes(' ' + x)))); // short words whole, longer ones from the beginning of a word
+
+  /** Is `b` the word `a` with one slip: a letter wrong, missing, too many, or two changed places? */
+  const slip = (a, b) => {
+    if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    if (a.length > b.length) return a.slice(i + 1) === b.slice(i); if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  };
+  /** Nothing was found: the same search with each unknown word replaced by a known one that is one slip away, or ''. */
+  const guess = (q, texts) => {
+    const seen = new Map(); for (const t of texts) for (const w of t.split(' ')) if (w.length > 3) seen.set(w, (seen.get(w) || 0) + 1); for (const s of SAME) if (s.some((w) => seen.has(w))) for (const w of s) if (!seen.has(w) && w.length > 3) seen.set(w, 1);
+    let changed = false; const out = plain(q).split(' ').map((w) => { if (w.length < 4 || SKIP.test(w) || SAME.some((s) => s.includes(w)) || [...seen.keys()].some((x) => x.startsWith(w))) return w; const best = [...seen.keys()].filter((x) => slip(w, x)).sort((a, b) => seen.get(b) - seen.get(a))[0]; if (best) changed = true; return best || w; }).join(' ');
+    return changed && texts.some((t) => hits(t, words(out))) ? out : '';
+  };
 
   const read = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(url); return r.json(); };
   /** Says why a list did not come and offers to try once more, without losing what was typed or chosen. */
@@ -44,7 +57,7 @@ const Lookup = (() => {
     const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'जल्द' : 'खुली') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'तारीख नोटिस में' : n < 2 ? 'तक ही' : 'दिन'));
     if (v.e) { cell.dataset.end = v.e; const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
     const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); who.append(' ', make('span', '', v.o));
-    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g)), who); if (v.w) text.append(make('p', 'n', v.w));
+    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g)), who); if (!v.g) text.firstChild.firstChild.setAttribute('aria-haspopup', 'dialog'); if (v.w) text.append(make('p', 'n', v.w));
     const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', 'पद')) : many.append(make('i', '', 'पद नोटिस में'));
     const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'नोटिस'));
     acts.append(v.a && !soon ? link(v.a, 'फॉर्म भरें') : make('span', '', soon ? 'फॉर्म ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे इंटरव्यू' : v.m === 'offline' ? 'ऑफलाइन फॉर्म' : 'ऑनलाइन'));
@@ -54,7 +67,7 @@ const Lookup = (() => {
   /** One of our posts, as a line of news. */
   function item(p) {
     const a = link('/' + encodeURIComponent(p.s) + '/', '', false), note = p.x ? 'भर्ती रद्द' : p.b && p.b > now() ? 'फॉर्म ' + day(p.b) + (p.bt ? ' (संभावित)' : '') + ' से' : p.e ? (p.e < now() ? 'आवेदन बंद' : 'आखिरी ' + day(p.e) + (p.l ? ' (संभावित)' : '')) : '';
-    a.append(make('b', '', p.t), make('span', '', p.o2 || '')); const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
+    a.append(make('b', '', p.t), make('span', '', p.o2 || '')); if (!/[\u0900-\u097f]/.test(p.t)) a.firstChild.lang = 'en'; const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
   }
-  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, hits, vacancies, load, failed, row, item };
+  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, hits, guess, vacancies, load, failed, row, item };
 })();

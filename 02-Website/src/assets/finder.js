@@ -3,10 +3,14 @@
   const { make, num, canApply } = Lookup, form = document.getElementById('finder'), found = document.getElementById('found'), hits = document.getElementById('hits'), rows = document.getElementById('rows'), more = document.getElementById('more');
   const ageOn = (dob, on) => { const [y, m, d] = dob.split('-').map(Number), [Y, M, D] = on.split('-').map(Number); return Y - y - (M < m || (M === m && D < d) ? 1 : 0); };
   const soon = (p) => (p.b && p.b > Lookup.today ? 1 : 0); // the form has not opened yet
+  // Schooling, state and relaxation stay behind # so that they are still there after a look at one vacancy. The birth date is never written anywhere.
+  const boxes = [...form.querySelectorAll('input[name=qual]')], was = new URLSearchParams(location.hash.slice(1)), show = () => found.scrollIntoView({ block: 'center', behavior: 'instant' }); let quiet = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = [...form.querySelectorAll('input[name=qual]:checked')].map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
-    if (!quals.length) { found.textContent = 'पहले अपनी पढ़ाई चुनें।'; hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
+    const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = boxes.filter((c) => c.checked).map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
+    if (!quals.length) { found.textContent = 'पहले अपनी पढ़ाई चुनें।'; hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; boxes[0].closest('fieldset').setAttribute('aria-describedby', 'found'); show(); boxes[0].focus({ preventScroll: true }); return; }
+    boxes[0].closest('fieldset').removeAttribute('aria-describedby');
+    const keep = new URLSearchParams(quals.map((q) => ['qual', q])); if (st) keep.set('state', st); if (relax) keep.set('relax', '1'); history.replaceState(null, '', '#' + keep);
     found.textContent = 'देख रहे हैं…';
     try {
       const [posts, vac] = await Promise.all([Lookup.load(), Lookup.vacancies(rows.dataset.src)]);
@@ -37,5 +41,7 @@
       const many = (q) => others.filter((v) => canApply(q, v.q)).length, best = quals.reduce((a, b) => (many(b) > many(a) ? b : a)); // the list page takes one schooling
       more.firstElementChild.href = '/sabhi-bharti/#edu=' + best + (st ? '&state=' + st : '');
     } catch { Lookup.failed(found, () => form.requestSubmit()); }
+    if (quiet) quiet = false; else show(); // coming back to the page keeps the place where the reader was
   });
+  if (was.has('qual')) { for (const b of boxes) b.checked = was.getAll('qual').includes(b.value); if ([...form.st.options].some((o) => o.value === was.get('state'))) form.st.value = was.get('state'); form.relax.checked = was.has('relax'); if (boxes.some((b) => b.checked)) { quiet = true; form.requestSubmit(); } }
 })();
