@@ -9,6 +9,13 @@
 02-Website/dist.build-files.json
 02-Website/dist*/
 node_modules/
+coverage/
+.vercel/
+.wrangler/
+# Claude Code: सिर्फ इस कंप्यूटर की सेटिंग और अलग कार्य-प्रतियाँ
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
 # खोज के औज़ार और कच्चा डेटा: इनमें इस कंप्यूटर के फोल्डर के नाम हैं
 08-Khoj/*
 !08-Khoj/README.md

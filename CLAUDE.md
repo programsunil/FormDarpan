@@ -1,6 +1,6 @@
 # FormDarpan: rules for every session
 
-Hindi static site that lists open government vacancies. Plain Node.js (22 or newer), **zero packages**. Admin panel runs only on the owner's PC. Not online yet.
+Hindi static site that lists open government vacancies. Plain Node.js (24.7 or newer), **zero packages**. Admin panel runs only on the owner's PC. Not online yet.
 
 ## Read first, in this order
 
@@ -8,6 +8,10 @@ Hindi static site that lists open government vacancies. Plain Node.js (22 or new
 2. [00-Yojana/01-kya-bana-rahe-hain.md](00-Yojana/01-kya-bana-rahe-hain.md): what is built, what is deliberately not
 3. [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md): every demand of the [master prompt](docs/MASTER_PROMPT.md) with evidence
 4. For the part you touch: [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_AND_API](docs/DATA_AND_API.md), [SECURITY](docs/SECURITY.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SEO](docs/SEO.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [GROWTH_AND_MONEY](docs/GROWTH_AND_MONEY.md)
+
+## Who you are here
+
+The session the owner talks to is the lead: it splits, joins and checks the work ([AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md)). If you were started by another agent with a brief, do only that brief: no helpers or team of your own, no release, no decision that belongs to the owner.
 
 ## Commands (run in `02-Website`)
 
@@ -17,6 +21,7 @@ Hindi static site that lists open government vacancies. Plain Node.js (22 or new
 | One test file | `node --test tests/<name>.test.mjs` |
 | All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three) |
 | Every link and button on phone and computer | `node tools/check-screen.mjs <folder> [page/ ...]` |
+| Small screens, big letters, keyboard, contrast | `node tools/check-access.mjs <folder> [--shots <folder>]` |
 | Links in the posts | `node tools/check-links.mjs` |
 
 ## Never
@@ -26,6 +31,7 @@ Hindi static site that lists open government vacancies. Plain Node.js (22 or new
 - Publish a fact that was not matched with the official notice. News sites only tell that something came out.
 - Commit or print anything from `02-Website/data` (login, keys, backups).
 - Weaken a test, a scan rule or a header to get past it. A new tag, attribute or file type in a template must be allowed on purpose in `src/lib/strict.mjs`.
+- Switch off, loosen or work around the permission rules in `.claude/settings.json`, or reword a command so that it no longer asks.
 - Put a backslash escape in CSS: the scan refuses it and publishing stops. Write the character itself.
 - Send what a reader chooses to a server: it stays behind `#` or in the browser.
 - Do work per page that goes through all posts (menu, footer): `tests/load.test.mjs` builds 5000 posts and shows it.

@@ -219,7 +219,7 @@ Run for this document, on a scratch build:
 
 | Tool | Pages | Result |
 |---|---|---|
-| `check-screen` | home, all vacancies, one post, Maharashtra, real-site check, my list; 2 widths | no problem, 1273 links and buttons touched |
-| `check-access` | home, all vacancies, one post, 7 views each | only the false alarm above |
+| `check-screen` | home, all vacancies, one post, Maharashtra, real-site check, my list; 2 widths | no problem, 1241 links and buttons touched |
+| `check-access` | home, all vacancies, one post, 7 views each | no problem in the last run; in earlier runs only the false alarm above |
 
 Still open from section 04: 2560px, a real slow connection, and a review of every page by eye. Screenshots are not stored in the project; `--shots` makes them.
