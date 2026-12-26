@@ -46,8 +46,7 @@
     btn.addEventListener('click', () => {
       const list = read(); const i = list.findIndex((x) => x.s === slug);
       if (i >= 0) list.splice(i, 1); else list.unshift({ s: slug, t: title });
-      try { localStorage.setItem('saved', JSON.stringify(list)); } catch { /* private mode */ }
-      draw(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया');
+      try { localStorage.setItem('saved', JSON.stringify(list)); draw(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया'); } catch { btn.textContent = 'इस ब्राउज़र में सेव नहीं हो सका'; say(btn.textContent); }
     });
     draw(); btn.hidden = false;
   }
@@ -73,10 +72,10 @@
     const start = d.b && new Date(d.b).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     for (const [k, v] of [['कहाँ', d.s], ['विभाग', $('.o span', li).textContent], ['पद', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'नोटिस में देखें'], ['कम से कम पढ़ाई', $('.f span', li).textContent], ['नौकरी का प्रकार', $('.k', li)?.textContent], ['आवेदन', $('.l span', li)?.textContent || 'ऑनलाइन'], ['फॉर्म शुरू', start], ['विज्ञापन संख्या', d.a], ['नोटिस से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
     const keep = make('button', 'mini'), share = make('button', 'mini', 'दोस्त को भेजें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'सूची में है, हटाएँ' : 'मेरी सूची में रखें'; }; keep.type = share.type = 'button';
-    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* private mode */ } if (i >= 0 && document.getElementById('saved')) li.remove(); paint(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया'); }); paint();
+    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'इस ब्राउज़र में सेव नहीं हो सका'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया'); }); paint();
     share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
     const told = make('p', 'vh'); told.setAttribute('role', 'status');
-    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', note.textContent)); body.append(make('p', 'pair', keep, share), make('p', 'note', 'फॉर्म भरने से पहले नोटिस ज़रूर पढ़ें।'), told);
+    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', note.textContent)); const wrong = make('a', '', 'गलती बताएँ'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('गलती: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share), make('p', 'note', 'फॉर्म भरने से पहले नोटिस ज़रूर पढ़ें। कुछ गलत दिखे तो ', wrong, '।'), told);
     const foot = make('div', 'sf', ...$$('.l a', li).map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'नोटिस' ? 'btn alt' : 'btn'; if (a.textContent === 'नोटिस') b.textContent = 'नोटिस पढ़ें'; return b; }));
     sheet.replaceChildren(make('div', 'sh', h, shut), body, foot); sheet.showModal(); body.scrollTop = 0;
   }
@@ -99,7 +98,7 @@
       const t = ('आखिरी तारीख: ' + post.dataset.title).replace(/([\\;,])/g, '\\$1');
       const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//HI', 'BEGIN:VEVENT', 'UID:' + post.dataset.slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       const a = make('a');
-      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click();
+      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर सेव करें'; setTimeout(() => { ics.textContent = was; }, 4000);
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
   }

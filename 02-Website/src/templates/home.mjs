@@ -1,7 +1,7 @@
 import { html, inr, isDate, daysBetween } from '../lib/util.mjs';
 import { STATES, QUAL_SHORT } from '../lib/taxonomy.mjs';
 import { LEVELS } from '../lib/vacancies.mjs';
-import { layout, band, moreLinks } from './layout.mjs';
+import { layout, band } from './layout.mjs';
 import { icon, rows, newsItem, shortDay, weekday, longDay } from './parts.mjs';
 import { LIST, EDU, countBy, stateCounts, eligible } from './vacancies.mjs';
 import { siteLd } from '../lib/seo.mjs';
@@ -21,8 +21,9 @@ export function homePage(ctx) {
   const all = ctx.rows, now = all.filter((r) => !(r.applyStart > ctx.today)).length, states = stateCounts(all), levels = countBy(all, (r) => r.level), by = (...t) => ctx.posts.filter((p) => t.includes(p.type));
   const big = (a, b) => (b.posts || 0) - (a.posts || 0), week = all.filter((r) => r.applyEnd && daysBetween(ctx.today, r.applyEnd) <= 7 && !(r.applyStart > ctx.today));
   const soon = [...week].sort((a, b) => !!b.page - !!a.page || big(a, b)).slice(0, 7).sort((a, b) => a.applyEnd.localeCompare(b.applyEnd) || big(a, b));
-  const fresh = all.filter((r) => isDate(r.applyStart) && r.applyStart <= ctx.today && !soon.includes(r)).sort((a, b) => b.applyStart.localeCompare(a.applyStart) || big(a, b)).slice(0, 7);
+  const fresh = all.filter((r) => isDate(r.applyStart) && r.applyStart <= ctx.today && !soon.includes(r)).sort((a, b) => b.applyStart.localeCompare(a.applyStart) || big(a, b)).slice(0, 5);
   const top = ctx.posts.filter((p) => p.featured && !p.cancelled && !['job', 'admission'].includes(p.type)).slice(0, 5);
+  const came = (p) => p.dates.resultDate || p.updatedOn || p.createdOn;
   const news = (id, h, list, more, limit) => (list.length ? html`<section class="news" id="${id}"><h2>${h}</h2><ul>${list.slice(0, limit).map((p) => newsItem(ctx, p))}</ul>${list.length > limit || more[2] ? html`<p class="all"><a href="${more[0]}">${more[1]}</a></p>` : ''}</section>` : '');
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${STATES[s]}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
@@ -39,10 +40,9 @@ ${fresh.length ? html`<section class="fresh"><h2>अभी शुरू हु�
 <div class="side3">
 ${news('top', 'अभी सबसे ज़रूरी', top, ['/', '', false], 5)}
 ${news('admit', 'एडमिट कार्ड और परीक्षा की तारीख', by('admit-card').filter((p) => !top.includes(p)), ['/admit-card/', 'सभी एडमिट कार्ड', false], 6)}
-${news('result', 'रिजल्ट और आंसर की', by('result', 'answer-key').filter((p) => !top.includes(p)), ['/result/', 'सभी रिजल्ट', true], 7)}
-${news('help', 'सिलेबस और काम की जानकारी', by('syllabus', 'yojana', 'service', 'admission'), ['/syllabus/', 'सभी सिलेबस', false], 6)}
+${news('result', 'रिजल्ट और आंसर की', by('result', 'answer-key').filter((p) => !top.includes(p)).sort((a, b) => came(b).localeCompare(came(a))), ['/result/', 'सभी रिजल्ट', true], 7)}
+${news('help', 'सिलेबस और काम की जानकारी', by('syllabus', 'yojana', 'service', 'admission').filter((p) => !top.includes(p)), ['/syllabus/', 'सभी सिलेबस', false], 6)}
 </div>
-<section class="links2"><h2>और क्या मिलेगा</h2><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></section>
 <section class="about"><h2>${ctx.site.name} पर भरोसा क्यों करें</h2>
 <p>हर भर्ती उसके सरकारी नोटिस से मिलाकर लिखी जाती है और नोटिस का सीधा लिंक साथ में रहता है। हम फॉर्म नहीं भरवाते, फीस नहीं लेते और आपसे मोबाइल नंबर या ईमेल नहीं माँगते। कोई हमारे नाम से पैसे माँगे तो <a href="/contact/">हमें बताएँ</a>।</p></section>
 </div>`;

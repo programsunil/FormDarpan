@@ -35,7 +35,7 @@ export function daysCell(ctx, r) {
   return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'तक ही' : 'दिन'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
 }
 export const KIND_SHORT = { regular: '', contract: 'संविदा', apprentice: 'अप्रेंटिस', walkin: 'वॉक-इन', exam: 'परीक्षा का फॉर्म', admission: 'एडमिशन' };
-export const qualText = (quals) => { const q = Object.keys(QUALS).filter((k) => quals.includes(k) && (k !== 'any' || quals.length === 1)); return QUAL_SHORT[q[0]] + (q.length > 1 ? ' / ' + QUAL_SHORT[q[1]] : ''); };
+export const qualText = (quals) => { const q = Object.keys(QUALS).filter((k) => quals.includes(k) && (k !== 'any' || quals.length === 1)); return QUAL_SHORT[q[0]] + (q.length > 1 ? ' / ' + QUAL_SHORT[q[1]] : '') + (q.length > 2 ? ` +${q.length - 2}` : ''); };
 /** In a list of vacancies every title ends in "भर्ती 2026"; the heading of the list has said it already. */
 export const shortName = (t) => { const s = t.trim().replace(/\s+(की |के लिए |हेतु )?(सीधी )?भर्ती,?( 20\d\d(-\d\d)?)?$/, ''); return s.length > 7 ? s : t.trim(); };
 /** Where: the place first, then the body, without saying the same word twice. */

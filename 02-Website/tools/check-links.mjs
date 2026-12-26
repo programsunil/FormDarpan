@@ -80,7 +80,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
   const hosts = Map.groupBy([...where.keys()].sort((a, b) => (old[a]?.on ?? '').localeCompare(old[b]?.on ?? '')), (u) => new URL(u).host), lanes = [...hosts.values()].flatMap((l) => [l.filter((_, i) => i % 2 === 0), l.filter((_, i) => i % 2)]).filter((l) => l.length);
   await Promise.all(Array.from({ length: 8 }, async () => { while (lanes.length) for (const u of lanes.shift()) await look(u); }));
   mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(stateFile, JSON.stringify(state, null, 1));
-  const left = [...skipped.values()].reduce((a, b) => a + b, 0); return { ok: !bad.length, total: where.size - left, skipped: left, sites: [...skipped.keys()], bad, note };
+  const left = [...skipped.values()].reduce((a, b) => a + b, 0); writeFileSync(join(root, 'data', 'links-last.json'), JSON.stringify({ on: today, total: where.size - left, skipped: left, bad, note }, null, 1)); return { ok: !bad.length, total: where.size - left, skipped: left, sites: [...skipped.keys()], bad, note };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

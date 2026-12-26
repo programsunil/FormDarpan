@@ -8,8 +8,9 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = boxes.filter((c) => c.checked).map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
-    if (!quals.length) { found.textContent = 'पहले अपनी पढ़ाई चुनें।'; hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; boxes[0].closest('fieldset').setAttribute('aria-describedby', 'found'); show(); boxes[0].focus({ preventScroll: true }); return; }
-    boxes[0].closest('fieldset').removeAttribute('aria-describedby');
+    const first = boxes[0], set = first.closest('fieldset'); found.className = 'lead';
+    if (!quals.length) { found.classList.add('bad'); found.textContent = 'पहले अपनी पढ़ाई चुनें।'; first.setAttribute('aria-invalid', 'true'); set.setAttribute('aria-describedby', 'found'); set.scrollIntoView({ block: 'center' }); first.focus({ preventScroll: true }); hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
+    first.removeAttribute('aria-invalid'); set.removeAttribute('aria-describedby');
     const keep = new URLSearchParams(quals.map((q) => ['qual', q])); if (st) keep.set('state', st); if (relax) keep.set('relax', '1'); history.replaceState(null, '', '#' + keep);
     found.textContent = 'देख रहे हैं…';
     try {

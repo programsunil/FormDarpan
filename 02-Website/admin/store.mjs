@@ -8,7 +8,7 @@ import { isSlug, isDate, todayIST } from '../src/lib/util.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
-const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/;
+const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/, TRASH_RE = /^[a-z0-9][a-z0-9-]{0,90}\.\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$/;
 export function writeSafe(file, text) { writeFileSync(file + '.tmp', text, { flush: true }); renameSync(file + '.tmp', file); }
 
 export function createStore(root) {
@@ -33,7 +33,22 @@ export function createStore(root) {
       if (was && was !== p.slug) { keep(was); keepMove(was); } else keep(p.slug);
       const text = JSON.stringify(p, null, 2) + '\n'; writeSafe(f, text); mark(p.slug, text);
     },
-    trash(slug) { const f = fileOf(slug); if (!existsSync(f)) throw new Error('पोस्ट नहीं मिली'); keepMove(slug); },
+    trash(slug) { const f = fileOf(slug); if (!existsSync(f)) throw new Error('पोस्ट नहीं मिली'); return keepMove(slug); },
+    /** What was removed, the newest first. Nothing in the trash is ever deleted by the program. */
+    trashed(n = 60) {
+      const read = (d, f) => { try { return JSON.parse(readFileSync(join(d, f), 'utf8')); } catch { return null; } }, at = (f) => f.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.'), files = (d) => (existsSync(d) ? readdirSync(d).filter((f) => TRASH_RE.test(f)).sort((a, b) => b.slice(-29).localeCompare(a.slice(-29))).slice(0, n) : []);
+      return { posts: files(trash).map((file) => { const p = read(trash, file); return { file, at: at(file), title: p ? p.shortTitle || p.title : 'फाइल पढ़ी नहीं गई', slug: p?.slug ?? '', there: !p || existsSync(join(posts, p.slug + '.json')) }; }),
+        vacancies: files(join(trash, '_vacancies')).map((file) => { const l = read(join(trash, '_vacancies'), file)?.items ?? []; return { file, at: at(file), n: l.length, titles: l.slice(0, 5).map((x) => x?.titleHi || x?.title || x?.id || '?') }; }) };
+    },
+    /** Puts one removed thing back. A post comes back as it was; after more than a day it comes back as a draft, because its dates may be old. */
+    untrash(kind, file) {
+      if (!TRASH_RE.test(file)) throw new Error('गलत नाम'); const f = join(kind === 'vacancies' ? join(trash, '_vacancies') : trash, file); if (!existsSync(f)) throw moved('यह कचरे में अब नहीं है। पन्ना दोबारा खोलें');
+      const j = JSON.parse(readFileSync(f, 'utf8'));
+      if (kind === 'vacancies') { const list = vacRead(), ids = new Set(list.items.map((x) => x.id)), back = j.items.filter((x) => !ids.has(x.id)); if (!back.length) throw moved(j.items.length === 1 ? 'यह भर्ती सूची में पहले से है' : 'ये सभी भर्तियाँ सूची में पहले से हैं'); if (list.items.length + back.length > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`); vacWrite({ ...list, items: [...list.items, ...back], updatedOn: todayIST() }); rmSync(f); return { n: back.length, left: j.items.length - back.length }; }
+      const p = cleanPost(j), to = fileOf(p.slug); if (existsSync(to)) throw moved(`इसी पते (${p.slug}) की पोस्ट पहले से है। पहले उसे देखें`);
+      const old = Date.now() - Date.parse(file.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')) > 864e5, draft = p.status === 'published' && old; if (draft) p.status = 'draft';
+      const text = JSON.stringify(p, null, 2) + '\n'; writeSafe(to, text); mark(p.slug, text); rmSync(f); return { slug: p.slug, draft };
+    },
     versions(slug) { fileOf(slug); const d = join(hist, slug); return existsSync(d) ? readdirSync(d).filter((x) => VERSION_RE.test(x)).sort().reverse().slice(0, 50) : []; },
     version(slug, name) { if (!VERSION_RE.test(name)) throw new Error('गलत नाम'); fileOf(slug); return cleanPost(JSON.parse(readFileSync(join(hist, slug, name), 'utf8'))); },
     /** Every row with `rev`, the fingerprint of what the browser is shown; `over` is the same for all rows whose last date has passed, '' when there are none. */
@@ -46,7 +61,16 @@ export function createStore(root) {
       else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`); else j.items.push(row);
       vacWrite({ ...j, updatedOn: todayIST() }); return { row, rev: revOf(row) };
     },
-    dropVacancy(id, rev) { const j = vacRead(), i = vacAt(j, id, rev); vacDrop({ ...j, updatedOn: todayIST() }, id, [i]); },
+    dropVacancy(id, rev) { const j = vacRead(), i = vacAt(j, id, rev); return vacDrop({ ...j, updatedOn: todayIST() }, id, [i]); },
+    /** Many rows in one step: all of it is written, or nothing. `replace` names every row as it was shown. */
+    manyVacancies({ replace = [], add = [], drop = [] }) {
+      const j = vacRead(), at = new Map(vacRows(j).map((x, i) => [x.row.id + ' ' + x.rev, i])), where = (x) => { const i = at.get(x.id + ' ' + x.rev); if (i === undefined) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं बदला। दोबारा देखकर करें'); return i; };
+      const r = replace.map((x) => [where(x), x.row]), d = new Set(drop.map(where)); if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
+      if (r.length) vacAside(join(hist, '_vacancies'), 'many', r.map(([i]) => j.items[i])); let file = ''; if (d.size) file = vacAside(join(trash, '_vacancies'), 'many', [...d].map((i) => j.items[i]));
+      for (const [i, row] of r) j.items[i] = row; vacWrite({ ...j, items: [...j.items.filter((_, i) => !d.has(i)), ...add], updatedOn: todayIST() }); return { file };
+    },
+    /** One fingerprint for the whole list: a preview is only carried out on the list it was made from. */
+    vacMark(rows) { return sha(rows.map((x) => x.row.id + x.rev).join()).slice(0, 16); },
     /** Removes exactly the rows the owner was shown. Readers did not see them any more, so the date of the list stays. */
     dropOver(today, rev) { const j = vacRead(), o = vacOver(vacRows(j), today); if (!o.rev || o.rev !== rev) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं हटाया। दोबारा देखकर हटाएँ'); vacDrop(j, 'over', o.at); return o.at.length; },
     /** Every line carries the fingerprint of the line before it, so a removed or edited line shows up. */
@@ -75,7 +99,7 @@ export function createStore(root) {
     },
     backups: () => readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort().reverse(),
   };
-  function keepMove(slug) { renameSync(fileOf(slug), join(trash, `${slug}.${stamp()}.json`)); }
+  function keepMove(slug) { const file = `${slug}.${stamp()}.json`; renameSync(fileOf(slug), join(trash, file)); return file; }
 
   // The vacancy list is one file, also written by others. A change replaces its own row and leaves every other one exactly as it lies there; a damaged file is never written over.
   const moved = (m) => Object.assign(new Error(m), { code: 409 }), revOf = (row) => sha(JSON.stringify(row)).slice(0, 16);
@@ -83,8 +107,8 @@ export function createStore(root) {
   function vacRows(j) { return j.items.map((x) => { const row = cleanVacancy(x); return { row, rev: revOf(row) }; }); }
   function vacAt(j, id, rev) { const rows = vacRows(j), i = rows.findIndex((x) => x.row.id === id && x.rev === rev); if (i < 0) throw moved(rows.some((x) => x.row.id === id) ? 'यह भर्ती इस बीच कहीं और से बदल गई है, इसलिए कुछ नहीं किया। "भर्ती सूची" दोबारा खोलकर नया रूप देखें, फिर बदलें' : 'यह भर्ती अब सूची में नहीं है। "भर्ती सूची" दोबारा खोलें'); return i; }
   function vacOver(rows, today) { const at = rows.flatMap(({ row }, i) => (isDate(row.applyEnd) && row.applyEnd < today ? [i] : [])); return { at, rev: at.length ? sha(at.map((i) => rows[i].row.id + rows[i].rev).join()).slice(0, 16) : '' }; }
-  function vacAside(dir, id, items) { mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, `${isSlug(id) ? id : 'row'}.${stamp()}.json`), JSON.stringify({ items }, null, 2) + '\n', { flush: true }); }
-  function vacDrop(j, id, at) { vacAside(join(trash, '_vacancies'), id, at.map((i) => j.items[i])); const gone = new Set(at); vacWrite({ ...j, items: j.items.filter((_, i) => !gone.has(i)) }); }
+  function vacAside(dir, id, items) { mkdirSync(dir, { recursive: true }); const file = `${isSlug(id) ? id : 'row'}.${stamp()}.json`; writeFileSync(join(dir, file), JSON.stringify({ items }, null, 2) + '\n', { flush: true }); return file; }
+  function vacDrop(j, id, at) { const file = vacAside(join(trash, '_vacancies'), id, at.map((i) => j.items[i])), gone = new Set(at); vacWrite({ ...j, items: j.items.filter((_, i) => !gone.has(i)) }); return file; }
   function vacWrite(j) { const text = JSON.stringify(j, null, 2) + '\n'; writeSafe(vacFile, text); mark('_vacancies', text); }
   return store;
 }

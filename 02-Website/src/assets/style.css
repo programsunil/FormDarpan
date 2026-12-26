@@ -6,8 +6,8 @@
 --num:Roboto,"Segoe UI",system-ui,sans-serif;
 --font:"Noto Sans Devanagari","Nirmala UI","Noto Sans",system-ui,sans-serif;
 --r:10px;--r2:12px;--lift:0 -6px 18px rgb(50 10 32/.07);--drop:0 5px 14px rgb(50 10 32/.07);
---bar:64px;--safe:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--jam:#3a0d27;--jam2:#5a1a3d;--jam3:#ffa9d3;--ink:#f8edf3;--mute:#c9b3bf;--line:#45293a;--paper:#241019;--ground:#190a12;--press:#341826;--yel2:#5a4708;--btn:#ffb3d9;--onbtn:#330a21;--yline:#c79f00}}
+--no:#b3261e;--yes:#0b6338;--bar:64px;--safe:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--jam:#3a0d27;--jam2:#5a1a3d;--jam3:#ffa9d3;--ink:#f8edf3;--mute:#c9b3bf;--line:#45293a;--paper:#241019;--ground:#190a12;--press:#341826;--yel2:#5a4708;--btn:#ffb3d9;--onbtn:#330a21;--yline:#c79f00;--no:#ff9c92;--yes:#7ddba3}}
 
 *,::before,::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:62px}
@@ -29,6 +29,8 @@ button{cursor:pointer}
 .skip:focus{left:0}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 .sub{color:var(--mute);font-size:1rem}
+/* something went wrong / something is done: said with a sign and a line, never by the colour alone */
+.bad,.good{border-left:4px solid var(--no);padding:4px 0 4px 12px;color:var(--ink)}.good{border-color:var(--yes)}.bad::before{content:"! ";color:var(--no);font-weight:800}.good::before{content:"✓ ";color:var(--yes);font-weight:800}
 
 /* top */
 .top{background:var(--jam);color:var(--onjam)}
@@ -105,7 +107,7 @@ button{cursor:pointer}
 /* the row: how many days, what, how many, who, where */
 .rows{margin:12px -16px 0;border-top:1px solid var(--line)}
 .rows>li{position:relative;display:grid;grid-template-columns:70px 1fr auto}
-.rows>li:nth-child(n+9){content-visibility:auto;contain-intrinsic-size:auto 118px}
+.rows>li:nth-child(n+9){content-visibility:auto;contain-intrinsic-size:auto 142px}
 .rows:empty{display:none}
 .open b{font:700 1.125rem/1.5 var(--font);letter-spacing:0}.open i{font-size:.75rem}
 .d{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 2px;font-size:.875rem;line-height:1.5;font-weight:600;border-top:1px solid var(--line)}
@@ -125,12 +127,12 @@ button{cursor:pointer}
 .rows>li:active{background:var(--press)}
 .o,.n{color:var(--mute);font-size:.9375rem;line-height:1.4}
 .o{white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}
-.o b{color:var(--ink);font-weight:600}
+.o b{color:var(--ink);font-weight:500}
 .n{color:var(--ink)}
 .rows .r{display:none}
-.rows .n{white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}
+.rows .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow:clip}
 .f span{min-width:0;white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}.f b{white-space:nowrap}
-.f{grid-column:2;display:flex;align-items:center;align-content:center;gap:0 9px;min-height:35px;padding:0 0 8px 13px;font-size:.9375rem;line-height:1.5;font-weight:600;min-width:0}
+.f{grid-column:2;display:flex;align-items:center;align-content:center;gap:0 9px;min-height:35px;padding:0 0 8px 13px;font-size:.9375rem;line-height:1.5;font-weight:500;min-width:0}
 .f b{font:800 1.125rem/1.6 var(--num)}
 .f b i{font:600 .9375rem/1.5 var(--font)}
 .o .k::before{content:", "}.o .k:first-child::before{content:none}
@@ -139,12 +141,12 @@ button{cursor:pointer}
 .l span{color:var(--mute);font-weight:600}
 .l a:active{background:var(--press)}
 /* leads to somebody else's site, in a new window; the words after the slash are for screen readers */
-.l a[target]::after,.go b::after,.prose a[target]::after,.trust a[target]::after,.sf a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
+.l a[target]::after,.go b::after,.prose a[target]::after,.trust a[target]::after,.sf a[target]::after,.acts a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
 
 /* the list page */
 .lh p b{color:var(--onjam);font-family:var(--num)}
-#on{margin-top:8px;color:var(--onjam);font-weight:600}
-#on button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--onjam);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+p#on{margin-top:8px;color:var(--onjam);font-weight:600}
+p#on button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--onjam);text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .dock{gap:4px;align-items:center;padding-inline:4px}
 .dock .hm{flex:0 0 58px;position:relative}
 .dock .ask{flex:1;background:var(--ground);box-shadow:inset 0 0 0 1px var(--line)}
@@ -278,7 +280,7 @@ article section>ul:not([class])>li::before{content:"";position:absolute;left:2px
 table{border-collapse:collapse;width:100%}
 th,td{padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.5;font-weight:400}
 th:first-child,td:first-child{padding-left:16px}td:first-child{font-weight:600}
-.num{font-family:var(--num),var(--font);font-size:1.0625rem;font-weight:500}td.w{min-width:15em}
+.num{font-family:var(--num),var(--font);font-size:1.0625rem;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}td.w{min-width:15em}
 td:last-child,th:last-child{padding-right:16px}
 thead th{background:var(--ground);font-weight:600;font-size:.9375rem;vertical-align:bottom}
 .sum>*{font-weight:700}

@@ -1,12 +1,14 @@
 import { html, raw, inr, dateHi } from '../lib/util.mjs';
 import { STATES, QUALS, QUAL_SHORT, canApply } from '../lib/taxonomy.mjs';
 import { KINDS, LEVELS } from '../lib/vacancies.mjs';
-import { layout, crumbNav } from './layout.mjs';
+import { layout, trail } from './layout.mjs';
 import { icon, row, weekday, longDay } from './parts.mjs';
 
 export const PAGE = 100;
 export const EDU = ['8th', '10th', '12th', 'iti', 'diploma', 'graduate', 'btech', 'bed', 'medical', 'law', 'pg', 'phd'];
 export const LIST = '/sabhi-bharti/';
+/** Fields of work people look for: the word that is searched in the name of the vacancy, and what is shown. */
+export const WORK = [['police', 'पुलिस'], ['teacher', 'शिक्षक'], ['railway', 'रेलवे'], ['bank', 'बैंक'], ['nurse', 'नर्स'], ['anganwadi', 'आँगनवाड़ी'], ['clerk', 'क्लर्क'], ['engineer', 'इंजीनियर'], ['driver', 'ड्राइवर'], ['doctor', 'डॉक्टर'], ['apprentice', 'अप्रेंटिस'], ['kotwal', 'कोतवाल']];
 const MONTH = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 export const countBy = (list, f) => { const m = new Map(); for (const x of list) { const k = f(x); m.set(k, (m.get(k) || 0) + 1); } return m; };
 /** States with open vacancies, the ones with most of them first. */
@@ -26,6 +28,7 @@ function filters(ctx, list) {
 <div class="sb">
 <fieldset><legend>राज्य</legend><select name="state" aria-label="राज्य"><option value="">पूरा देश</option>${stateCounts(list).filter(([s]) => s !== 'all-india').map(([s, n]) => html`<option value="${s}">${STATES[s]} (${n})</option>`)}</select><label class="sw"><input type="checkbox" name="all" value="1" checked><span>पूरे भारत वाली भर्तियाँ भी दिखाएँ</span></label></fieldset>
 <fieldset><legend>मैंने यहाँ तक पढ़ा है</legend><div class="omrs">${EDU.map((q) => opt('radio', 'edu', q, QUAL_SHORT[q]))}</div></fieldset>
+<fieldset><legend>किस काम की</legend><div class="keys">${WORK.map(([v, t]) => opt('radio', 'work', v, t))}</div></fieldset>
 <fieldset><legend>किस स्तर की</legend><div class="keys two">${Object.entries(LEVELS).reverse().filter(([k]) => levels.get(k)).map(([k, t]) => opt('checkbox', 'level', k, t, levels.get(k)))}</div></fieldset>
 <fieldset><legend>आखिरी तारीख</legend><div class="keys two">${[['', 'कभी भी'], ['3', '3 दिन के अंदर'], ['7', '7 दिन के अंदर'], ['30', '30 दिन के अंदर']].map(([v, t]) => opt('radio', 'within', v, t, null, !v))}</div></fieldset>
 <fieldset><legend>नौकरी का प्रकार</legend><div class="keys two">${Object.entries({ ...KINDS, admission: 'एडमिशन' }).filter(([k]) => kinds.get(k)).map(([k, t]) => opt('checkbox', 'kind', k, t, kinds.get(k)))}</div></fieldset>
@@ -40,7 +43,7 @@ export function vacancyPages(ctx) {
   const all = ctx.rows, n = Math.max(1, Math.ceil(all.length / PAGE)), url = (i) => (i === 1 ? LIST : `${LIST}page/${i}/`), posts = all.reduce((s, r) => s + (r.posts || 0), 0), levels = countBy(all, (r) => r.level);
   return Array.from({ length: n }, (_, k) => {
     const i = k + 1, part = all.slice(k * PAGE, i * PAGE);
-    const body = html`<div class="ph lh"><div class="w">${crumbNav([[LIST, 'सभी भर्तियाँ']])}<h1>सभी सरकारी भर्तियाँ</h1><p>कुल <b id="posts">${inr(posts)}</b> पद। जो पहले बंद होगी, वह ऊपर।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
+    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी भर्तियाँ']])}<h1>सभी सरकारी भर्तियाँ</h1><p>कुल <b id="posts">${inr(posts)}</b> पद। जो पहले बंद होगी, वह ऊपर।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
 <div class="w lp">
 <form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>होम</span></a><div class="ask"><label class="vh" for="q">पद, विभाग, जिला या राज्य खोजें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="पद, विभाग या जिला" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>छाँटें</span></button></form>
 ${dayStrip(ctx, all)}
@@ -50,12 +53,12 @@ ${filters(ctx, all)}
 <p id="found" class="vh" role="status"></p>
 <h2 class="vh">भर्तियों की सूची</h2>
 ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.map((r) => row(ctx, r))}</ol>` : html`<p class="empty">अभी कोई खुली भर्ती सूची में नहीं है।</p>`}
-<p class="none" id="none" hidden><b>इस छँटाई में अभी कोई भर्ती खुली नहीं है।</b> कोई एक शर्त हटाकर देखें।</p>
+<p class="none" id="none" hidden><b>इस छँटाई में अभी कोई भर्ती खुली नहीं है।</b> कोई एक शर्त हटाकर देखें। <button type="button" class="mini">सब हटाएँ, पूरी सूची देखें</button></p>
 <p class="note" id="more" hidden><span></span> <button type="button">उन्हें देखें</button></p>
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="पेज">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला पेज</a>` : ''}<span>पेज ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला पेज</a>` : ''}</nav>` : ''}
 <p class="note">हर भर्ती उसके सरकारी नोटिस से मिलाई गई है। सूची ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>।</p>
 </div>`;
-    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `सभी सरकारी भर्तियाँ (पेज ${i})` : `सभी सरकारी भर्तियाँ ${ctx.year}: ${inr(all.length)} भर्तियाँ, आखिरी तारीख के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली सरकारी भर्तियाँ, आखिरी तारीख के क्रम में, सीधे सरकारी नोटिस के लिंक के साथ।`, path: url(i), body, scripts: ['lookup.js', 'list.js'], ads: false, crumbs: [[LIST, 'सभी भर्तियाँ']], noindex: !all.length || i > 1 }) };
+    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `सभी सरकारी भर्तियाँ (पेज ${i})` : `सभी सरकारी भर्तियाँ ${ctx.year}: ${inr(all.length)} भर्तियाँ, आखिरी तारीख के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली सरकारी भर्तियाँ, आखिरी तारीख के क्रम में, सीधे सरकारी नोटिस के लिंक के साथ।`, path: url(i), body, crumbs: [[LIST, 'सभी भर्तियाँ']], scripts: ['lookup.js', 'list.js'], ads: false, noindex: !all.length || i > 1 }) };
   });
 }
 
