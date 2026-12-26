@@ -24,6 +24,8 @@ export function badPlace(dir, root) {
 const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/, TRASH_RE = /^[a-z0-9][a-z0-9-]{0,90}\.\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$/;
 export function writeSafe(file, text) { writeFileSync(file + '.tmp', text, { flush: true }); renameSync(file + '.tmp', file); }
 
+/** Only a file that is not there counts as empty; any other trouble is trouble. */
+const sizeOf = (f) => { try { return statSync(f).size; } catch (e) { if (e.code === 'ENOENT') return 0; throw e; } };
 export function createStore(root) {
   const posts = join(root, 'content', 'posts'), data = join(root, 'data'), hist = join(data, 'history'), marks = join(data, 'posts-seen.json'), trash = join(data, 'trash'), backups = join(data, 'backups'), auditFile = join(data, 'audit.jsonl'), vacFile = join(root, 'content', 'vacancies.json'), copyFile = join(data, 'backup-last.json');
   for (const d of [posts, hist, trash, backups]) mkdirSync(d, { recursive: true });
@@ -109,11 +111,12 @@ export function createStore(root) {
     /** Removes exactly the rows the owner was shown. Readers did not see them any more, so the date of the list stays. */
     dropOver(today, rev) { const j = vacRead(), o = vacOver(vacRows(j), today); if (!o.rev || o.rev !== rev) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं हटाया। दोबारा देखकर हटाएँ'); vacDrop(j, 'over', o.at); return o.at.length; },
     /** Every line carries the fingerprint of the line before it, so a removed or edited line shows up. */
-    log(action, detail = '') { const e = { at: new Date().toISOString(), action, detail: String(detail).slice(0, 200), p: lastHash }, h = sha(JSON.stringify(e)), size = existsSync(auditFile) ? statSync(auditFile).size : 0;
-      try { appendFileSync(auditFile, JSON.stringify({ ...e, h }) + '\n'); } catch (err) { try { if (existsSync(auditFile) && statSync(auditFile).size > size) truncateSync(auditFile, size); } catch { /* the file is locked: then nothing was written either */ } throw err; } // half a line on a full disk would make the next one look forged
+    log(action, detail = '') { const e = { at: new Date().toISOString(), action, detail: String(detail).slice(0, 200), p: lastHash }, h = sha(JSON.stringify(e)), size = sizeOf(auditFile);
+      try { appendFileSync(auditFile, JSON.stringify({ ...e, h }) + '\n'); } catch (err) { try { if (sizeOf(auditFile) > size) truncateSync(auditFile, size); } catch { /* cannot be mended now; the log then says itself that it is damaged */ } throw err; } // half a line on a full disk would make the next one look forged
       lastHash = h; count++; }, // counted only when it is really there
     head: () => `${count}:${lastHash}`,
     audit(n = 100, mark = '') {
+      if (mark === '0:start') mark = ''; // the first set-up could not write a line: nothing was there that could have been cut
       if (!existsSync(auditFile)) return { ok: !mark, rows: [] };
       const rows = readFileSync(auditFile, 'utf8').trim().split('\n').filter(Boolean); let prev = 'start', ok = true; const out = [], [at, want] = mark.split(':'); if (mark) { try { if (JSON.parse(rows[at - 1]).h !== want) ok = false; } catch { ok = false; } }
       for (const r of rows) { try { const { h, ...e } = JSON.parse(r); if (e.p !== prev || sha(JSON.stringify(e)) !== h) ok = false; prev = h; out.push({ at: e.at, action: e.action, detail: e.detail }); } catch { ok = false; } }

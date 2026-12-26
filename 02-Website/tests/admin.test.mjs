@@ -293,12 +293,13 @@ test('a cut log is not forgotten because it was locked at the moment of login: t
 test('half a line on a full disk does not make the next line look forged', async (t) => {
   const { root, a } = await panel(t), log = join(root, 'data/audit.jsonl'), real = fs.appendFileSync; t.after(() => { fs.appendFileSync = real; syncBuiltinESMExports(); });
   fs.appendFileSync = (f, s) => { real(f, String(s).slice(0, 40)); throw Object.assign(new Error('full'), { code: 'ENOSPC' }); }; syncBuiltinESMExports(); assert.throws(() => a.store.log('आधी', ''), /full/); fs.appendFileSync = real; syncBuiltinESMExports();
+  assert.equal(createStore(sandbox(t)).audit(1, '0:start').ok, true, 'nothing written yet is no cut');
   a.store.log('अगली', ''); assert.equal(a.store.audit(9, a.store.head()).ok, true); assert.ok(!/आधी/.test(readFileSync(log, 'utf8')));
 });
 
 test('a free host that got into the list can always be taken out, and the panel names the posts to correct', async (t) => {
   const { call, root } = await panel(t), file = join(root, 'official-domains.json'); const s = await call('save', { post: good({ sources: [...good().sources, { name: 'फॉर्म', url: 'https://docs.google.com/forms/x' }] }) }); assert.equal(s.code, 200, s.text);
   const l = JSON.parse(readFileSync(file, 'utf8')); l.domains.push({ domain: 'docs.google.com', note: 'by hand' }); writeFileSync(file, JSON.stringify(l));
-  const r = await call('domain-remove', { domain: 'docs.google.com' }); assert.equal(r.code, 200, r.text); assert.match(r.json.notice, /Test Board|जाँच बोर्ड/); assert.equal((await call('save', { post: { ...s.json.post, sources: good().sources }, was: s.json.post.slug, change: 'स्रोत' })).code, 200);
+  const r = await call('domain-remove', { domain: 'docs.google.com' }); assert.equal(r.code, 200, r.text); assert.match(r.json.notice, /Test Board|जाँच बोर्ड/); assert.match(r.json.notice, /भेजने से पहले.*पाठकों तक जा सकता है/, 'the build does not stop for a link beside an official source, so it must not be promised'); assert.equal((await call('save', { post: { ...s.json.post, sources: good().sources }, was: s.json.post.slug, change: 'स्रोत' })).code, 200);
   for (const d of ['google.co.in', 'docs.google.co.in', 'forms.microsoft.com', 'zfrmz.in', 'onedrive.com', 'bit.ly', 'in']) assert.ok(sharedHost(d), d);
 });

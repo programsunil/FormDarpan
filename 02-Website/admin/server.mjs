@@ -239,7 +239,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const by = needs(domain), free = sharedHost(domain); if (by.length && !free) throw new Bad(`${domain} अभी नहीं हटी, क्योंकि ${by.length} जगह इसी साइट का लिंक लगा है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}\nपहले उनका लिंक बदलें, या उन्हें छिपाएँ या हटाएँ।`, 409);
       store.backup(); const rest = list.filter((x) => x !== gone); writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n'); log('जाँची हुई साइट हटाई', domain);
       // A host that never belonged on the list must be able to go, or the post could not be corrected either: its check fails as long as the host stands there.
-      if (by.length) asides.getStore()?.add(`${domain} हट गई। इन जगहों पर उसका लिंक लगा है, अब उसे बदलें या हटाएँ (तब तक साइट नहीं बनेगी):\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}`);
+      if (by.length) asides.getStore()?.add(`${domain} हट गई। इन जगहों पर उसका लिंक लगा है, साइट भेजने से पहले उसे बदलें या हटाएँ, वरना वह पाठकों तक जा सकता है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}`);
       return { domains: rest, gone };
     },
     'POST settings': ({ site, prefs: pr }) => {
