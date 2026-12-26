@@ -19,7 +19,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 |---|---|
 | Build to a folder of your own | `node build.mjs --out <scratch folder>` |
 | One test file | `node --test tests/<name>.test.mjs` |
-| All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three) |
+| All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three). Before a release `node tools/run-tests.mjs`: the same tests, and publishing asks for its pass |
 | Every link and button on phone and computer | `node tools/check-screen.mjs <folder> [page/ ...]` |
 | Small screens, big letters, keyboard, contrast | `node tools/check-access.mjs <folder> [--shots <folder>]` |
 | Links in the posts | `node tools/check-links.mjs` |
