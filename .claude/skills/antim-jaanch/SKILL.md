@@ -1,0 +1,16 @@
+---
+name: antim-jaanch
+description: FormDarpan की छापने से पहले वाली पूरी स्वतंत्र जाँच, मास्टर प्रॉम्प्ट के हिस्से 00 से 24 तक। Use before the first launch or a large release, or when the owner says "अंतिम जाँच", "पूरी जाँच करो", "final audit".
+---
+
+1. Fix one commit. Everyone reads that commit; nobody changes files during the audit.
+2. Let these work side by side, at most three or four at once. Each gets the commit and its sections, not your opinion:
+   - `security-reviewer`: 11 and 12. Panel, publishing path, secrets, privacy promises.
+   - `qa-tester`: 07, 08, 09, 13, 19. All tests, restoring a backup on a copy, broken input.
+   - `ui-accessibility`, reading only: 04, 05, 14. Phone, doubled letters, keyboard, contrast, speed.
+   - `seo-content`, reading only: 15, 16. Titles, sitemap, policies against real behaviour, and ten posts drawn at random against their notices.
+   - `release-engineer`, reading only: 03, 10, 20, 21. Release steps, way back, guides against real buttons.
+   - `independent-reviewer`, last: 00 to 02, 06, 17, 18, 22 to 24, and a sample of what the others marked PASS.
+3. Every requirement ends as PASS, FAIL, BLOCKED, DEFERRED or N/A, with evidence and reason, in `docs/REQUIREMENTS_TRACEABILITY.md`.
+4. Repair what blocks a launch, with a test that shows the fault. Then run the whole test suite again on the new commit.
+5. Tell the owner in Hindi: how many of each kind, what blocks the launch, what only they can do, what nobody could check (real phone, screen reader, live host). Do not write "ready" while a blocking point is open, and do not promise that the site cannot be hacked.

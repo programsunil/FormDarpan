@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "Bash(npm run publish:send *)",
+      "Bash(node *publish.mjs* --send*)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npx *)",
+      "Bash(gh repo create *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(vercel *)",
+      "Bash(wrangler *)",
+      "Bash(git -C * push*)",
+      "Bash(git reset *--hard*)",
+      "Bash(git -C * reset *--hard*)",
+      "Bash(git clean *)",
+      "Bash(git -C * clean*)",
+      "Bash(git worktree remove *)",
+      "Bash(git -C * worktree remove*)",
+      "Bash(git branch -D *)",
+      "Bash(git branch * -f*)",
+      "Bash(git -C * branch *-D*)",
+      "PowerShell(git push *)",
+      "PowerShell(npm run publish:send *)",
+      "PowerShell(node *publish.mjs* --send*)",
+      "PowerShell(npm install *)",
+      "PowerShell(npm i *)",
+      "PowerShell(npx *)",
+      "PowerShell(gh repo create *)",
+      "PowerShell(gh pr create *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(vercel *)",
+      "PowerShell(wrangler *)",
+      "PowerShell(git -C * push*)",
+      "PowerShell(git reset *--hard*)",
+      "PowerShell(git -C * reset *--hard*)",
+      "PowerShell(git clean *)",
+      "PowerShell(git -C * clean*)",
+      "PowerShell(git worktree remove *)",
+      "PowerShell(git -C * worktree remove*)",
+      "PowerShell(git branch -D *)",
+      "PowerShell(git branch * -f*)",
+      "PowerShell(git -C * branch *-D*)"
+    ],
+    "deny": [
+      "Read(/02-Website/data/admin.json)",
+      "Read(/02-Website/data/backups/**)",
+      "Edit(/02-Website/data/**)",
+      "Edit(/02-Website/live/**)",
+      "Edit(/02-Website/dist/**)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "PowerShell(git push --force *)",
+      "PowerShell(git push -f *)"
+    ]
+  }
+}
