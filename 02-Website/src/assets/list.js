@@ -25,7 +25,9 @@
     list.append(...shown.slice(drawn, drawn + STEP).map(row)); drawn = Math.min(shown.length, drawn + STEP);
   }
   async function run(write) {
-    const me = ++turn, all = await Lookup.vacancies(list.dataset.src); if (me !== turn) return; // a newer key press is on its way
+    const me = ++turn, found = $('#found'), slow = setTimeout(() => { found.className = 'note'; found.textContent = 'सूची आ रही है…'; }, 350);
+    let all; try { all = await Lookup.vacancies(list.dataset.src); } finally { clearTimeout(slow); } if (me !== turn) return; // a newer key press is on its way
+    found.className = 'vh';
     const want = words(q.value), state = f.state.value, edu = picked('edu')[0] || '', kind = picked('kind'), level = picked('level'), within = picked('within')[0] || '', sort = picked('sort')[0] || '', keep = mine && saved();
     const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q)) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!want.length || hits(v.text, want));
     shown = all.filter((v) => but(v));
@@ -48,7 +50,7 @@
     history.replaceState(null, '', '/sabhi-bharti/' + (String(u) ? '#' + u : '')); wide = true;
     if (list.getBoundingClientRect().top < 0) scrollTo({ top: $('.strip').offsetTop, behavior: 'instant' });
   }
-  const go = (write) => run(write).catch(() => { $('#found').className = 'note'; $('#found').textContent = 'पूरी सूची नहीं खुली। इंटरनेट जाँचकर दोबारा दबाएँ।'; });
+  const go = (write) => run(write).catch(() => { $('#found').className = 'note'; Lookup.failed($('#found'), () => go(write)); });
   const clear = () => { f.reset(); f.state.value = ''; f.all.checked = true; $$('input', f).forEach((x) => { if (x.name !== 'all') x.checked = !x.value; }); mine = false; day = one = ''; vague = false; q.value = ''; go(true); };
 
   let wait; q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => go(true), 130); });

@@ -36,6 +36,6 @@
       rows.replaceChildren(...others.slice(0, 40).map(Lookup.row)); more.hidden = others.length <= 40;
       const many = (q) => others.filter((v) => canApply(q, v.q)).length, best = quals.reduce((a, b) => (many(b) > many(a) ? b : a)); // the list page takes one schooling
       more.firstElementChild.href = '/sabhi-bharti/#edu=' + best + (st ? '&state=' + st : '');
-    } catch { found.textContent = 'सूची नहीं खुली। इंटरनेट जाँचकर दोबारा दबाएँ।'; }
+    } catch { Lookup.failed(found, () => form.requestSubmit()); }
   });
 })();

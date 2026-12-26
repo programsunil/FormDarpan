@@ -26,7 +26,12 @@ const Lookup = (() => {
   const ALSO = { 'uttar-pradesh': 'up यूपी', 'madhya-pradesh': 'mp एमपी', 'himachal-pradesh': 'hp हिमाचल', 'andhra-pradesh': 'ap', 'tamil-nadu': 'tn', 'west-bengal': 'wb बंगाल', 'jammu-kashmir': 'jk', uttarakhand: 'uk', delhi: 'ncr' };
   const hits = (text, want) => want.every((w) => w.some((x) => (x.length < 3 ? (' ' + text + ' ').includes(' ' + x + ' ') : (' ' + text).includes(' ' + x)))); // short words whole, longer ones from the beginning of a word
 
-  const read = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); };
+  const read = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(url); return r.json(); };
+  /** Says why a list did not come and offers to try once more, without losing what was typed or chosen. */
+  const failed = (el, again) => {
+    const b = make('button', 'mini', 'फिर कोशिश करें'); b.type = 'button'; b.addEventListener('click', () => { el.textContent = 'फिर से मँगा रहे हैं…'; again(); });
+    el.replaceChildren(navigator.onLine ? 'सूची नहीं आई, इंटरनेट धीमा या रुका हुआ है। ' : 'इंटरनेट बंद है, इसलिए सूची नहीं आई। ', b);
+  };
   let all;
   /** Every open vacancy, without those whose last date is over by now. */
   const vacancies = (src) => (all ||= read(src).then((l) => l.map((v) => ({ ...v, text: plain([v.t, v.o, STATE[v.s], v.s, ALSO[v.s], KIND[v.k], v.q.map((q) => QUAL[q]).join(' '), v.x, v.d, v.w, v.l === 'city' ? 'नगर निगम' : ''].join(' ')) }))).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
@@ -51,5 +56,5 @@ const Lookup = (() => {
     const a = link('/' + encodeURIComponent(p.s) + '/', '', false), note = p.x ? 'भर्ती रद्द' : p.b && p.b > now() ? 'फॉर्म ' + day(p.b) + (p.bt ? ' (संभावित)' : '') + ' से' : p.e ? (p.e < now() ? 'आवेदन बंद' : 'आखिरी ' + day(p.e) + (p.l ? ' (संभावित)' : '')) : '';
     a.append(make('b', '', p.t), make('span', '', p.o2 || '')); const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
   }
-  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, hits, vacancies, load, row, item };
+  return { get today() { return now(); }, make, num, day, left, STATE, QUAL, canApply, plain, words, hits, vacancies, load, failed, row, item };
 })();

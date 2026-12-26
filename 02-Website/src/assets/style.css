@@ -137,6 +137,8 @@ button{cursor:pointer}
 .l a,.l span{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 7px;font-size:.9375rem;font-weight:700;white-space:nowrap}
 .l span{color:var(--mute);font-weight:600}
 .l a:active{background:var(--press)}
+/* leads to somebody else's site, in a new window; the words after the slash are for screen readers */
+.l a[target]::after,.go b::after,.trust a[target]::after,.sf a[target]::after{content:"\2197";content:"\2197" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
 
 /* the list page */
 .lh p b{color:var(--onjam);font-family:var(--num)}
