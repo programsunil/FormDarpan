@@ -20,11 +20,11 @@
 4. **साफ साइट वापस न आए, या आपका नाम किसी और की साइट खोल रहा हो**, तो नाम को साइट से काट दें। बंद साइट हमलावर के पेज से अच्छी है:
    - **DNS → Records** की फोटो लें।
    - `formdarpan.com` और `www` वाली लाइनों पर **Edit → Delete**।
-   - **Workers & Pages → project → Custom domains** में दोनों नाम के तीन बिंदु → **Remove domain**।
+   - **Workers & Pages → project → Custom domains** में `formdarpan.com` के तीन बिंदु → **Remove domain**।
    - चैनल पर लिखें: "हमारी साइट कुछ समय के लिए बंद है। इस बीच हमारे नाम से आए किसी लिंक पर कुछ न भरें।"
-   - बाद में वापस जोड़ने का तरीका: [03-Hosting की गाइड](../03-Hosting/02-site-live-karne-ke-kadam.md) के भाग घ का कदम 2।
+   - बाद में वापस जोड़ने का तरीका: [03-Hosting की गाइड](../03-Hosting/02-site-live-karne-ke-kadam.md) के भाग घ का कदम 2, और `www` के लिए कदम 7।
 
-Cloudflare का खाता ही न खुले तो उसके **Support** में टिकट खोलें ([तरीका](../03-Hosting/04-cloudflare-ticket.md)) और नीचे कदम 6 से ईमेल पहले बचाएँ।
+**Cloudflare का खाता ही न खुले** तो टिकट भी नहीं खुलेगा, क्योंकि वह खाते के अंदर से खुलता है। पहले नीचे कदम 6 से गुप्त ईमेल बचाएँ, फिर `dash.cloudflare.com/account-recovery` खोलें। ईमेल पर भी चिट्ठी न आए तो `dash.cloudflare.com/login-help` ([उनकी गाइड](https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/))। खाता खुल जाए तो **Support** में [टिकट](../03-Hosting/04-cloudflare-ticket.md) भी डालें।
 
 ## सबूत बचाएँ, सफाई से पहले (10 मिनट)
 
@@ -34,18 +34,21 @@ Cloudflare का खाता ही न खुले तो उसके **Sup
    - **Cloudflare → Manage Account → Audit Logs**: किसने कब क्या बदला। **Download** का बटन दिखे तो वह फाइल भी
    - **Cloudflare → DNS → Records**, और Pages की **Deployments** सूची
    - **GitHub → Settings → Sessions**, और **Settings → Security log**
-   - **Search Console → Settings → Users**
+   - **Search Console → Settings → Users and permissions**
 
    फिर एक **खाली USB** में पूरा `D:\Research Website` फोल्डर कॉपी करें, `data` के साथ। हिसाब की डायरी (`data\audit.jsonl`) और बदली हुई फाइलें उसी में हैं। USB पर "सबूत, न खोलें" और तारीख लिखें। इसमें से कोई फाइल वापस काम में न लाएँ।
 
-GitHub यह रिकॉर्ड सिर्फ 90 दिन रखता है और Cloudflare 18 महीने, इसलिए फोटो उसी दिन लें ([GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log), [Cloudflare](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/))।
+GitHub यह रिकॉर्ड सिर्फ 90 दिन रखता है। Cloudflare 18 महीने रखता है, पर पन्ने पर पिछले 90 दिन ही दिखाता है। इसलिए फोटो उसी दिन लें ([GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log), [Cloudflare](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/))।
 
 ## पहला 1 घंटा: चाबियाँ बदलें
 
 6. इसी क्रम में हर खाते का पासवर्ड बदलें और "सब जगह से logout" करें:
    **ईमेल → डोमेन → Cloudflare → GitHub → Google → Telegram**
+   Cloudflare में लॉगआउट **My Profile → Sessions → Revoke** में है, GitHub में **Settings → Sessions → Revoke session** में।
 7. हर खाते में अनजान passkey, फोन नंबर, ईमेल या सदस्य हटाएँ। ईमेल में "forwarding" और "filter" भी देखें: चोर अक्सर चिट्ठियाँ अपने पास भिजवाने का नियम छोड़ जाता है।
-8. GitHub और Cloudflare के सारे token रद्द करें।
+8. GitHub और Cloudflare के सारे token रद्द करें। token वह चाबी है जिससे कोई प्रोग्राम बिना पासवर्ड आपके खाते में काम करता है।
+   - GitHub: **Settings → Applications → Authorized OAuth Apps → Revoke all**। फिर **Settings → Developer settings → Personal access tokens** में जो भी हो, **Delete**।
+   - Cloudflare: **My Profile → API Tokens**। अनजान token मिटाएँ। अपने बनाए token के तीन बिंदु → **Roll**, इससे पुराना बेकार हो जाता है।
 9. **Telegram का bot token बदलें।** token जिसके पास है वह आपके चैनल पर कुछ भी लिख सकता है, और सिर्फ पैनल से मिटाने पर वह बंद नहीं होता।
    - जल्दी हो तो पहले चैनल के **Administrators** में से bot को हटा दें।
    - Telegram में **@BotFather** खोलें, `/token` भेजें, अपना bot चुनें और नया token बनाएँ। सूची में `/revoke` दिखे तो वही चुनें ([Telegram की गाइड](https://core.telegram.org/bots/features#generating-an-authentication-token))।
@@ -92,7 +95,7 @@ GitHub यह रिकॉर्ड सिर्फ 90 दिन रखता �
 > [आपका नाम], [साइट का नाम]
 
 15. **13 मई 2027 से** डेटा कानून (DPDP) का यह हिस्सा लागू होगा। तब Data Protection Board को भी बताना होगा: **पहली सूचना तुरंत, पूरी रिपोर्ट पता चलने के 72 घंटे में** ([नियम 7](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf), [तारीख, सवाल 3](https://dpbi.gov.in/faqs/))। रिपोर्ट में ये लिखें:
-    - क्या हुआ, कितना, कब और कहाँ
+    - क्या हुआ, कितना, कब और कहाँ, और क्या असर हो सकता है (पहली सूचना में बस यही)
     - वजह क्या थी
     - नुकसान कम करने के लिए क्या किया
     - किसने किया, अगर पता हो

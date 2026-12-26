@@ -1,223 +1,244 @@
-﻿name,state,category,official_url,notice_url,http_status_2026_12_26,notes
-UPSC (संघ लोक सेवा आयोग),केंद्र,भर्ती,https://www.upsc.gov.in/,https://www.upsc.gov.in/advertisements/,200,"जाँच: खुली; छपता है: IAS, NDA, CDS, सीधी भर्ती, कैलेंडर, रिजल्ट; साइट नई बनी है, पुराने गहरे लिंक टूट सकते हैं। RSS: upsc.gov.in/rss-feed/"
-UPSC आवेदन पोर्टल,केंद्र,भर्ती (आवेदन),https://upsconline.nic.in/,,200,"जाँच: खुली; छपता है: फॉर्म, OTR; upsconline.gov.in भी खुला"
-"SSC (कर्मचारी चयन आयोग, मुख्य)",केंद्र,भर्ती,https://ssc.gov.in/,https://ssc.gov.in/home/notice-board,200,"जाँच: खुली; छपता है: CGL, CHSL, MTS, GD, कैलेंडर, रिजल्ट; JavaScript साइट है: ब्राउज़र में ही पढ़ी जाती है। पुराना ssc.nic.in नहीं खुला"
-"SSC पूर्वी क्षेत्र (ER, कोलकाता)",केंद्र,भर्ती (क्षेत्र),https://sscer.org/,https://sscer.org/notices,200,"जाँच: खुली; छपता है: एडमिट कार्ड, क्षेत्र के नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट rect.crpf.gov.in पर इसका लिंक मिला"
-"SSC मध्य क्षेत्र (CR, प्रयागराज: बिहार, UP)",केंद्र,भर्ती (क्षेत्र),https://ssccr.gov.in/,https://ssccr.gov.in/admit-card,200,"जाँच: खुली; छपता है: एडमिट कार्ड, परीक्षा की स्थिति; बिहार और UP के लिए सबसे काम का। पुराना ssc-cr.org अब 403 देता है"
-"SSC पूर्वोत्तर (NER, गुवाहाटी)",केंद्र,भर्ती (क्षेत्र),https://sscner.org.in/,,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: एडमिट कार्ड, नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट sscmpr.gov.in पर इसका लिंक मिला; अभी इसका लिंक न दें"
-"SSC उत्तरी क्षेत्र (NR, दिल्ली)",केंद्र,भर्ती (क्षेत्र),https://sscnr.nic.in/,,connection error,"जाँच: पक्की नहीं हुई; छपता है: एडमिट कार्ड, नोटिस; sscnr.net.in असली नहीं, निजी ब्लॉग है"
-"SSC पश्चिमी क्षेत्र (WR, मुंबई)",केंद्र,भर्ती (क्षेत्र),https://www.sscwr.net/,https://www.sscwr.net/notice_board.php,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट sscmpr.gov.in पर इसका लिंक मिला"
-"SSC दक्षिणी क्षेत्र (SR, चेन्नई)",केंद्र,भर्ती (क्षेत्र),https://sscsr.gov.in/,https://sscsr.gov.in/Indexes/notice,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस"
-"SSC कर्नाटक-केरल (KKR, बेंगलुरु)",केंद्र,भर्ती (क्षेत्र),https://ssckkr.gov.in/,https://ssckkr.gov.in/Notifications/Index,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; पुराना ssckkr.kar.nic.in यहीं भेजता है"
-"SSC मध्य प्रदेश क्षेत्र (MPR, रायपुर)",केंद्र,भर्ती (क्षेत्र),https://sscmpr.gov.in/newlook/site/index.html,,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; पुराना sscmpr.org अब सीमेंट कंपनी का नमूना पेज है"
-"SSC उत्तर-पश्चिम (NWR, चंडीगढ़)",केंद्र,भर्ती (क्षेत्र),https://www.sscnwr.org/,https://www.sscnwr.org/archive-notice.php,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट sscmpr.gov.in पर इसका लिंक मिला"
-"RRB (सभी रेलवे भर्ती बोर्ड, नई साझा साइट)",केंद्र,भर्ती,https://rrb.indianrailways.gov.in/,,200,"जाँच: खुली; छपता है: NTPC, Group D, ALP, JE: CEN, परीक्षा तारीख, रिजल्ट; पुरानी 21 RRB साइटें बंद होने वाली हैं"
-RRB पटना,बिहार,भर्ती,https://rrb.indianrailways.gov.in/patna,,200,"जाँच: खुली; छपता है: पटना के CEN नोटिस, रिजल्ट; पुराना rrbpatna.gov.in अब यहीं भेजता है"
-RRB मुज़फ्फरपुर,बिहार,भर्ती,https://rrb.indianrailways.gov.in/muzaffarpur,,200,जाँच: खुली; छपता है: मुज़फ्फरपुर के CEN नोटिस
-RRB आवेदन पोर्टल,केंद्र,भर्ती (आवेदन),https://www.rrbapply.gov.in/,,200,"जाँच: खुली; छपता है: फॉर्म, आधार जाँच, लॉगिन"
-"RRC पूर्व मध्य रेलवे (ECR, हाजीपुर)",बिहार,भर्ती,https://ecr.indianrailways.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: अप्रेंटिस, खेल कोटा, विभागीय भर्ती; rrcecr.gov.in नहीं खुला"
-RRC पश्चिम रेलवे (WR),केंद्र,भर्ती,https://www.rrc-wr.com/,https://www.rrc-wr.com/Home/Notifications,200,"जाँच: खुली; छपता है: अप्रेंटिस, खेल कोटा; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-RRC मध्य रेलवे (CR),केंद्र,भर्ती,https://www.rrccr.com/,,200,"जाँच: खुली; छपता है: अप्रेंटिस, खेल कोटा; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-RRC पूर्व रेलवे (ER),केंद्र,भर्ती,https://www.rrcer.org/,,406,जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पूर्व रेलवे के अपने पेज का भर्ती लिंक ww38.rrcer.com पर जाता है: न खोलें
-RRC उत्तर रेलवे (NR),केंद्र,भर्ती,https://www.rrcnr.org/,,403 (bot check),"जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस, Group D; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें"
-RRC उत्तर मध्य रेलवे (प्रयागराज),केंद्र,भर्ती,https://www.rrcpryj.org/,,403 (bot check),जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें
-IBPS,केंद्र,बैंक,https://www.ibps.in/,https://www.ibps.in/index.php/recruitment/,200,"जाँच: खुली; छपता है: PO, Clerk, SO, RRB (ग्रामीण बैंक), कैलेंडर; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; फॉर्म ibpsreg.ibps.in पर भरते हैं। इसका RSS बेकार है"
-SBI Careers,केंद्र,बैंक,https://sbi.bank.in/web/careers,https://sbi.bank.in/web/careers/current-openings,200,"जाँच: खुली; छपता है: PO, Clerk, SO, अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; sbi.co.in अब यहीं भेजता है"
-RBI (मुख्य),केंद्र,बैंक,https://www.rbi.org.in/,,200,"जाँच: खुली; छपता है: नियम, प्रेस विज्ञप्ति; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-RBI भर्ती,केंद्र,बैंक,https://opportunities.rbi.org.in/,https://opportunities.rbi.org.in/Scripts/Vacancies.aspx,200,"जाँच: खुली; छपता है: Grade B, Assistant, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-NABARD,केंद्र,बैंक,https://www.nabard.org/,,timeout,"जाँच: पक्की नहीं हुई; छपता है: Grade A/B, Development Assistant; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में भी नहीं खुली"
-SIDBI,केंद्र,बैंक,https://www.sidbi.in/en/careers,,200,जाँच: खुली; छपता है: Grade A/B; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-IPPB (इंडिया पोस्ट पेमेंट्स बैंक),केंद्र,बैंक,https://ippbonline.bank.in/,,200,जाँच: खुली; छपता है: Executive भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना ippbonline.com अब नहीं खुलता
-LIC,केंद्र,बीमा,https://licindia.in/web/guest/careers,,200,"जाँच: खुली; छपता है: AAO, ADO, Assistant; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-NTA (नई मुख्य साइट),केंद्र,प्रवेश परीक्षा,https://nta.gov.in/,https://nta.gov.in/notices/,200,"जाँच: खुली; छपता है: सभी परीक्षाएँ, नोटिस, तारीखें; गलत पता डालने पर भी मुख्य पेज 200 के साथ दिखता है, इसलिए पेज आँख से देखें"
-NTA (पुरानी साइट),केंद्र,प्रवेश परीक्षा,https://nta.ac.in/,,200,"जाँच: खुली; छपता है: पुराने नोटिस और PDF; .gov.in/.nic.in नहीं; सरकारी साइट exams.nta.nic.in पर इसका लिंक मिला; अभी भी खुली है, नए नोटिस PDF यहाँ भी मिले"
-NTA प्रोफाइल और परीक्षा पोर्टल,केंद्र,प्रवेश परीक्षा (आवेदन),https://exams.nta.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: My NTA Profile, फॉर्म; दिसंबर 2026 में शुरू"
-JEE Main,केंद्र,प्रवेश परीक्षा,https://jeemain.nta.nic.in/,https://nta.gov.in/exams/jee-main,200,जाँच: खुली; छपता है: इंजीनियरिंग प्रवेश
-NEET UG,केंद्र,प्रवेश परीक्षा,https://neet.nta.nic.in/,https://nta.gov.in/exams/neet-ug,200,जाँच: खुली; छपता है: मेडिकल प्रवेश; 2027 की तारीख अभी नहीं आई
-CUET UG,केंद्र,प्रवेश परीक्षा,https://cuet.nta.nic.in/,,200,जाँच: खुली; छपता है: स्नातक प्रवेश; पेज का शीर्षक अब भी 2025 का है
-CUET PG,केंद्र,प्रवेश परीक्षा,https://exams.nta.nic.in/cuet-pg/,https://nta.gov.in/exams/cuet-pg,200,जाँच: खुली; छपता है: PG प्रवेश
-UGC-NET,केंद्र,पात्रता परीक्षा,https://ugcnet.nta.nic.in/,,200,"जाँच: खुली; छपता है: JRF, Assistant Professor"
-CSIR-NET,केंद्र,पात्रता परीक्षा,https://csirnet.nta.nic.in/,,200,जाँच: खुली; छपता है: विज्ञान विषयों का NET
-CMAT,केंद्र,प्रवेश परीक्षा,https://nta.gov.in/exams/cmat/,,200,जाँच: खुली; छपता है: MBA प्रवेश; पुराना exams.nta.nic.in/cmat/ 404 है
-सैनिक स्कूल (AISSEE),केंद्र,प्रवेश परीक्षा,https://exams.nta.nic.in/sainik-school-society/,,200,जाँच: खुली; छपता है: कक्षा 6 और 9
-GATE 2027 (IIT मद्रास),केंद्र,प्रवेश परीक्षा,https://gate2027.iitm.ac.in/,https://gate2027.iitm.ac.in/notifications,200,जाँच: खुली; छपता है: M.Tech और PSU भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पता हर साल बदलता है
-JEE Advanced 2027 (IIT दिल्ली),केंद्र,प्रवेश परीक्षा,https://jeeadv.ac.in/,,200,जाँच: खुली; छपता है: IIT प्रवेश; .gov.in/.nic.in नहीं; सरकारी साइट jeemain.nta.nic.in पर इसका लिंक मिला
-CLAT,केंद्र,प्रवेश परीक्षा,https://consortiumofnlus.ac.in/,,200,जाँच: खुली; छपता है: कानून (LLB/LLM); .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-JoSAA,केंद्र,काउंसलिंग,https://josaa.nic.in/,,200,जाँच: खुली; छपता है: IIT/NIT सीट आवंटन
-MCC,केंद्र,काउंसलिंग,https://mcc.nic.in/,,200,जाँच: खुली; छपता है: मेडिकल काउंसलिंग
-AIIMS परीक्षा,केंद्र,भर्ती और प्रवेश,https://www.aiimsexams.ac.in/,https://www.aiimsexams.ac.in/landingpage/key-dates,200,"जाँच: खुली; छपता है: NORCET, INI-CET, स्टाफ भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-AIIMS पटना,बिहार,भर्ती,https://aiimspatna.edu.in/,,307 (bot check),"जाँच: पक्की नहीं हुई; छपता है: नर्सिंग, फैकल्टी, टेक्नीशियन; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें"
-NBEMS,केंद्र,प्रवेश परीक्षा,https://natboard.edu.in/,,403 (bot check),"जाँच: पक्की नहीं हुई; छपता है: NEET PG, FMGE; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें"
-UGC,केंद्र,नियम,https://www.ugc.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: नियम, फर्जी विश्वविद्यालय सूची"
-IGNOU,केंद्र,प्रवेश,https://www.ignou.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, date sheet, रिजल्ट; .gov.in/.nic.in नहीं; सरकारी साइट jac.jharkhand.gov.in पर इसका लिंक मिला"
-NIOS,केंद्र,बोर्ड,https://www.nios.ac.in/,,200,जाँच: खुली; छपता है: ओपन स्कूल 10वीं/12वीं; .gov.in/.nic.in नहीं; सरकारी साइट kvs.gov.in पर इसका लिंक मिला
-CTET,केंद्र,पात्रता परीक्षा,https://ctet.nic.in/,,200,जाँच: खुली; छपता है: शिक्षक पात्रता; लिंक देने से पहले अनुमति माँगता है
-CBSE (मुख्य),केंद्र,बोर्ड,https://www.cbse.gov.in/,https://www.cbse.gov.in/cbsenew/cbse.html,200,"जाँच: खुली; छपता है: date sheet, सर्कुलर, भर्ती; results.cbse.nic.in उस रात नहीं खुला"
-CBSE Academic,केंद्र,बोर्ड,https://cbseacademic.nic.in/,,200,"जाँच: खुली; छपता है: सिलेबस, सैंपल पेपर"
-NCERT,केंद्र,भर्ती और किताब,https://ncert.nic.in/,https://ncert.nic.in/vacancies.php,200,"जाँच: खुली; छपता है: किताब PDF, भर्ती"
-भारतीय सेना,केंद्र,सेना,https://joinindianarmy.nic.in/,https://joinindianarmy.nic.in/whats_new_jco_or_agniveer.htm,200,"जाँच: खुली; छपता है: अग्निवीर, JCO/OR, अफसर, रिजल्ट"
-भारतीय नौसेना,केंद्र,सेना,https://www.joinindiannavy.gov.in/,,200,"जाँच: खुली; छपता है: अग्निवीर SSR/MR, अफसर; agniveernavy.cdac.in 503 था"
-वायु सेना: अग्निवीरवायु,केंद्र,सेना,https://iafrecruitment.edcil.co.in/,https://iafrecruitment.edcil.co.in/agniveervayu/,200,"जाँच: खुली; छपता है: अग्निवीरवायु, Airmen; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना agnipathvayu.cdac.in अब नहीं खुलता"
-वायु सेना: AFCAT,केंद्र,सेना,https://afcat.edcil.co.in/,,200,जाँच: खुली; छपता है: अफसर भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना afcat.cdac.in अब नहीं खुलता
-तटरक्षक (Coast Guard) भर्ती,केंद्र,सेना,https://joinindiancoastguard.cdac.in/,https://indiancoastguard.gov.in/recruitment,200,"जाँच: खुली; छपता है: नाविक, यांत्रिक, AC; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-CRPF भर्ती,केंद्र,सशस्त्र बल,https://rect.crpf.gov.in/,https://crpf.mha.gov.in/hi/Important-Notification,200,"जाँच: खुली; छपता है: Constable, HC, SI; मुख्य साइट अब crpf.mha.gov.in"
-BSF भर्ती,केंद्र,सशस्त्र बल,https://rectt.bsf.gov.in/,https://rectt.bsf.gov.in/updates,200,"जाँच: खुली; छपता है: Constable, HC, ट्रेड्समैन; मुख्य साइट अब bsf.mha.gov.in"
-CISF भर्ती,केंद्र,सशस्त्र बल,https://cisfrectt.cisf.gov.in/,,200,"जाँच: खुली; छपता है: Constable, HC, ASI; मुख्य साइट अब cisf.mha.gov.in"
-ITBP भर्ती,केंद्र,सशस्त्र बल,https://recruitment.itbpolice.nic.in/,,200,"जाँच: खुली; छपता है: Constable, SI"
-SSB भर्ती,केंद्र,सशस्त्र बल,https://recruitment.ssb.gov.in/,https://ssb.mha.gov.in/recruitment,200,"जाँच: खुली; छपता है: Constable, HC, SI; पुराना ssbrectt.gov.in अब नहीं खुलता"
-असम राइफल्स,केंद्र,सशस्त्र बल,https://assamrifles.mha.gov.in/,,200 (JavaScript shell),जाँच: खुली; छपता है: Technical/Tradesman
-गृह मंत्रालय (IB की भर्ती भी),केंद्र,भर्ती,https://www.mha.gov.in/,,200,"जाँच: खुली; छपता है: IB ACIO, SA, MTS"
-इंडिया पोस्ट,केंद्र,डाक,https://www.indiapost.gov.in/,,503,"जाँच: पक्की नहीं हुई; छपता है: डाक भर्ती, नोटिस; ब्राउज़र में भी बंद मिली"
-इंडिया पोस्ट GDS,केंद्र,डाक,https://indiapostgdsonline.gov.in/,,200,"जाँच: खुली; छपता है: ग्रामीण डाक सेवक, मेरिट सूची"
-DRDO,केंद्र,विज्ञान,https://www.drdo.gov.in/,https://www.drdo.gov.in/drdo/en/offerings/vacancies,200,"जाँच: खुली; छपता है: CEPTAM, JRF, अप्रेंटिस; हिंदी पता डीआरडीओ.सरकार.भारत भी असली है"
-DRDO-RAC,केंद्र,विज्ञान,https://rac.gov.in/,,200,जाँच: खुली; छपता है: Scientist B
-ISRO,केंद्र,विज्ञान,https://www.isro.gov.in/Careers.html,https://www.isro.gov.in/CareerOpportunities.html,200,"जाँच: खुली; छपता है: Scientist, Technician"
-BARC,केंद्र,विज्ञान,https://www.barc.gov.in/,https://www.barc.gov.in/careers/recruitment.html,200,"जाँच: खुली; छपता है: OCES/DGFS, Stipendiary Trainee; फॉर्म: recruit.barc.gov.in"
-NPCIL,केंद्र,PSU,https://www.npcilcareers.co.in/,,200,"जाँच: खुली; छपता है: Executive Trainee, Technician; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-ESIC,केंद्र,भर्ती,https://esic.gov.in/recruitments,,200,"जाँच: खुली; छपता है: UDC, Nursing Officer, डॉक्टर; लिंक के लिए ई-मेल से अनुमति माँगता है"
-EPFO,केंद्र,भर्ती,https://www.epfo.gov.in/,https://www.epfo.gov.in/recruitments/,200,"जाँच: खुली; छपता है: SSA, EO/AO, PF सेवा; पुराना epfindia.gov.in अब यहीं आता है"
-FCI,केंद्र,भर्ती,https://fci.gov.in/,https://fci.gov.in/whatsnewdetails,200,"जाँच: खुली; छपता है: AG-III, Manager; पुराना recruitmentfci.in बंद (410)"
-NVS (नवोदय),केंद्र,भर्ती और प्रवेश,https://navodaya.gov.in/nvs/,,200 (JavaScript shell),"जाँच: खुली; छपता है: TGT/PGT, गैर-शिक्षण, नोटिस; सिर्फ ढाँचा मिला, नोटिस ब्राउज़र में देखें"
-NVS कक्षा 6/9 प्रवेश,केंद्र,प्रवेश परीक्षा,https://cbseitms.rcil.gov.in/nvs/,,200,"जाँच: खुली; छपता है: JNVST फॉर्म, एडमिट कार्ड"
-KVS (केंद्रीय विद्यालय),केंद्र,भर्ती और प्रवेश,https://kvs.gov.in/,,200,"जाँच: खुली; छपता है: PRT/TGT/PGT, प्रवेश; kvsangathan.nic.in यहीं भेजता है"
-EMRS / NESTS,केंद्र,भर्ती,https://nests.tribal.gov.in/,,200,"जाँच: खुली; छपता है: एकलव्य स्कूल भर्ती; इसका अपना ""Fake Alerts"" पेज है"
-NHM (राष्ट्रीय),केंद्र,स्वास्थ्य,https://nhm.gov.in/,,200,जाँच: खुली; छपता है: संविदा भर्ती
-सुप्रीम कोर्ट,केंद्र,न्यायालय,https://www.sci.gov.in/recruitments/,,200,"जाँच: खुली; छपता है: JCA, Law Clerk"
-NIC,केंद्र,भर्ती,https://www.nic.gov.in/,,200,"जाँच: खुली; छपता है: Scientist B, Scientific Officer"
-NIELIT,केंद्र,भर्ती और कोर्स,https://www.nielit.gov.in/,,200,"जाँच: खुली; छपता है: O Level, CCC, भर्ती"
-ICMR,केंद्र,विज्ञान,https://www.icmr.gov.in/employment-opportunities,,200,"जाँच: खुली; छपता है: Project, Technical"
-CSIR,केंद्र,विज्ञान,https://www.csir.res.in/,,200,"जाँच: खुली; छपता है: JSA, SO/ASO; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-NTPC,केंद्र,PSU,https://careers.ntpc.co.in/recruitment/,,200,"जाँच: खुली; छपता है: इंजीनियर, डिप्लोमा ट्रेनी; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; यह बिजली कंपनी है, रेलवे का NTPC नहीं"
-ONGC,केंद्र,PSU,https://ongcindia.com/web/eng/career,https://ongcindia.com/web/eng/career/recruitment-notice,200,"जाँच: खुली; छपता है: Executive, अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-SAIL,केंद्र,PSU,https://sailcareers.com/,,200,"जाँच: खुली; छपता है: Management Trainee, OCT/ACT; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-BEL,केंद्र,PSU,https://bel-india.in/job-notifications/,,200,जाँच: खुली; छपता है: Probationary/Project Engineer; .gov.in/.nic.in नहीं; सरकारी साइट www.ddpmod.gov.in पर इसका लिंक मिला
-HAL,केंद्र,PSU,https://hal-india.co.in/career,,200,"जाँच: खुली; छपता है: Trainee, अप्रेंटिस; .gov.in/.nic.in नहीं; सरकारी साइट www.ddpmod.gov.in पर इसका लिंक मिला"
-कोल इंडिया,केंद्र,PSU,https://www.coalindia.in/career-cil/,https://www.coalindia.in/career-cil/jobs-coal-india/,200,जाँच: खुली; छपता है: Management Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-HPCL,केंद्र,PSU,https://www.hindustanpetroleum.com/careers,https://www.hindustanpetroleum.com/job-openings,200,"जाँच: खुली; छपता है: इंजीनियर, टेक्नीशियन; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-BPCL,केंद्र,PSU,https://www.bharatpetroleum.in/,,200,"जाँच: खुली; छपता है: भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; careers पेज पर error था, सिर्फ मुख्य पेज खुला"
-IOCL,केंद्र,PSU,https://iocl.com/latest-job-opening,,307 (bot check),"जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस, इंजीनियर; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें"
-GAIL,केंद्र,PSU,https://www.gailonline.com/,https://www.gailonline.com/vacancies.html,200,जाँच: खुली; छपता है: Executive Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-POWERGRID,केंद्र,PSU,https://www.powergrid.in/,,200,जाँच: खुली; छपता है: Engineer/Diploma Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; careers.powergrid.in ने खाली जवाब दिया
-BHEL,केंद्र,PSU,https://careers.bhel.in/,,"200 (Node, near-empty page; curl TLS error)",जाँच: पक्की नहीं हुई; छपता है: Engineer/Supervisor Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; लगभग खाली पेज मिला
-AAI (हवाई अड्डा प्राधिकरण),केंद्र,PSU,https://aai.aero.in/,,200,"जाँच: खुली; छपता है: ATC, Junior Executive; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना aai.aero यहीं भेजता है"
-DFCCIL,केंद्र,PSU,https://dfccil.com/Home/DynemicPages?MenuId=78,,200,"जाँच: खुली; छपता है: MTS, Executive; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-DMRC,केंद्र,PSU,https://www.delhimetrorail.com/career,,200 (Node; curl TLS error),जाँच: खुली; छपता है: मेट्रो भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-NHPC,केंद्र,PSU,https://www.nhpcindia.com/welcome/job,,200,जाँच: खुली; छपता है: Trainee Engineer; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-RITES,केंद्र,PSU,https://www.rites.com/Career,,200,जाँच: खुली; छपता है: संविदा इंजीनियर; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ
-NHAI,केंद्र,भर्ती,https://nhai.gov.in/,,200,जाँच: खुली; छपता है: Deputy Manager
-ECIL,केंद्र,PSU,https://www.ecil.co.in/jobopenings,,200,"जाँच: खुली; छपता है: GET, ITI ट्रेड; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-रोज़गार समाचार (Employment News),केंद्र,पोर्टल,https://employmentnews.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: हर हफ्ते की भर्ती सूची; www वाला पता प्रमाणपत्र की गलती देता है, बिना www के खोलें"
-NCS (राष्ट्रीय करियर सेवा),केंद्र,पोर्टल,https://ncs.gov.in/,https://ncs.gov.in/job-listing,200,"जाँच: खुली; छपता है: नौकरी सूची, रोज़गार मेले; निजी कंपनियों की नौकरियाँ भी हैं"
-अप्रेंटिस पोर्टल (NAPS),केंद्र,पोर्टल,https://www.apprenticeshipindia.gov.in/,,200,जाँच: खुली; छपता है: ITI अप्रेंटिस
-NATS,केंद्र,पोर्टल,https://nats.education.gov.in/,,200,जाँच: खुली; छपता है: डिप्लोमा/डिग्री अप्रेंटिस
-Skill India Digital,केंद्र,पोर्टल,https://www.skillindiadigital.gov.in/,,200,जाँच: खुली; छपता है: मुफ्त कोर्स
-DGT (ITI),केंद्र,पोर्टल,https://dgt.gov.in/,,200,"जाँच: खुली; छपता है: ITI, CTS/CITS"
-myScheme,केंद्र,योजना,https://www.myscheme.gov.in/,,200 (Node; curl TLS error),जाँच: खुली; छपता है: सरकारी योजनाओं की पात्रता
-PIB,केंद्र,जाँच,https://www.pib.gov.in/,https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3,200,"जाँच: खुली; छपता है: सरकार की प्रेस विज्ञप्ति; दूसरा लिंक हिंदी RSS है, चालू मिला"
-PIB Fact Check,केंद्र,जाँच,https://www.pib.gov.in/factcheck.aspx,,200,जाँच: खुली; छपता है: फर्जी खबर और साइट की चेतावनी
-e-Gazette (भारत का राजपत्र),केंद्र,जाँच,https://egazette.gov.in/,,200,"जाँच: खुली; छपता है: नियम, भर्ती नियमावली"
-NSP (राष्ट्रीय छात्रवृत्ति),केंद्र,छात्रवृत्ति,https://scholarships.gov.in/,,200,जाँच: खुली; छपता है: छात्रवृत्ति फॉर्म
-DigiLocker,केंद्र,पोर्टल,https://www.digilocker.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: मार्कशीट, प्रमाणपत्र"
-UMANG,केंद्र,पोर्टल,https://web.umang.gov.in/,,200 (Node; curl TLS error),जाँच: खुली; छपता है: सरकारी सेवाएँ
-e-Shram,केंद्र,योजना,https://eshram.gov.in/,,200,जाँच: खुली; छपता है: श्रमिक पंजीकरण
-PM-Kisan,केंद्र,योजना,https://pmkisan.gov.in/,,200,जाँच: खुली; छपता है: किसान किस्त
-आयुष्मान (लाभार्थी),केंद्र,योजना,https://beneficiary.nha.gov.in/,,200 (JavaScript shell),जाँच: खुली; छपता है: आयुष्मान कार्ड; pmjay.gov.in नहीं खुला
-UIDAI (आधार),केंद्र,पोर्टल,https://uidai.gov.in/,,200,जाँच: खुली; छपता है: आधार सेवाएँ
-BPSC,बिहार,भर्ती,https://bpsc.bihar.gov.in/,https://bpsc.bihar.gov.in/exam-calendar/,200,"जाँच: खुली; छपता है: CCE, TRE (शिक्षक), AEDO, कैलेंडर, रिजल्ट; TRE भी यहीं छपती है"
-BPSC आवेदन पोर्टल,बिहार,भर्ती (आवेदन),https://bpsconline.bihar.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: OTR, फॉर्म, एडमिट कार्ड"
-BSSC,बिहार,भर्ती,https://bssc.bihar.gov.in/,https://bssc.bihar.gov.in/NoticeBoard.htm,200,"जाँच: खुली; छपता है: CGL, Inter Level, Stenographer; onlinebssc.com अब नहीं खुलता"
-CSBC (सिपाही),बिहार,पुलिस,https://csbc.bihar.gov.in/,https://csbc.bihar.gov.in/Notices.htm,200,"जाँच: खुली; छपता है: सिपाही, चालक, मद्यनिषेध; इसी सूची में फर्जी खबर का खंडन भी छपता है"
-BPSSC (दारोगा),बिहार,पुलिस,https://bpssc.bihar.gov.in/,https://bpssc.bihar.gov.in/Notices.htm,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: SI, ASI, Range Officer; सूचना पेज: प्रमाणपत्र खत्म; ब्राउज़र चेतावनी देगा; चेतावनी पार करने को न कहें"
-BTSC,बिहार,भर्ती,https://btsc.bihar.gov.in/,https://btsc.bihar.gov.in/notice-board,200,"जाँच: खुली; छपता है: JE, Staff Nurse, डॉक्टर, कीट संग्रहकर्ता"
-BSUSC (विश्वविद्यालय सेवा आयोग),बिहार,भर्ती,https://bsusc.bihar.gov.in/,https://bsusc.bihar.gov.in/Home/Notifications,200,जाँच: खुली; छपता है: Assistant Professor
-पटना हाई कोर्ट,बिहार,न्यायालय,https://patnahighcourt.gov.in/,https://patnahighcourt.gov.in/notices/recruitments,200,"जाँच: खुली; छपता है: Assistant, Stenographer, District Judge"
-BSPHCL (बिजली),बिहार,भर्ती,https://bsphcl.co.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: Technician, JE, Clerk; .gov.in/.nic.in नहीं; सरकारी साइट state.bihar.gov.in पर इसका लिंक मिला; सिर्फ ढाँचा मिला, नोटिस ब्राउज़र में देखें"
-SHS बिहार (NHM),बिहार,स्वास्थ्य,https://shs.bihar.gov.in/,https://shs.bihar.gov.in/Advertisement.php,200,"जाँच: खुली; छपता है: CHO, ANM, लैब टेक्नीशियन"
-बिहार पुलिस (मुख्य),बिहार,पुलिस,https://police.bihar.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: सूचना, सीधी भर्ती (खेल); सिर्फ ढाँचा मिला"
-विधान सभा,बिहार,भर्ती,https://vidhansabha.bihar.gov.in/,https://vidhansabha.bihar.gov.in/Recruitment%20Notice.html,200,जाँच: खुली; छपता है: सचिवालय भर्ती
-WCDC (महिला एवं बाल विकास),बिहार,भर्ती,https://wcdc.bihar.gov.in/,https://wcdc.bihar.gov.in/Careers,200,जाँच: खुली; छपता है: ज़िला स्तर की संविदा भर्ती
-JEEViKA (BRLPS),बिहार,भर्ती,https://brlps.in/,https://brlps.in/Career,200,"जाँच: खुली; छपता है: Block Manager, Area Coordinator; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-BSEB (सरकारी पता),बिहार,बोर्ड,https://biharboardonline.bihar.gov.in/,,connection reset,"जाँच: पक्की नहीं हुई; छपता है: मैट्रिक, इंटर, STET; ब्राउज़र में भी नहीं खुली"
-BSEB (चालू पता),बिहार,बोर्ड,https://biharboardonline.com/,,200,"जाँच: खुली; छपता है: मैट्रिक, इंटर, रजिस्ट्रेशन, डमी कार्ड; .gov.in/.nic.in नहीं; सरकारी साइट state.bihar.gov.in पर इसका लिंक मिला; रूटीन वाला लिंक अब भी 2026 का है"
-BSEB इंटर,बिहार,बोर्ड,https://intermediate.biharboardonline.com/,,200,"जाँच: खुली; छपता है: 2027 का दूसरा डमी कार्ड, रजिस्ट्रेशन; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-OFSS (इंटर/डिग्री प्रवेश),बिहार,प्रवेश,https://www.ofssbihar.net/,,200,"जाँच: खुली; छपता है: 11वीं में प्रवेश, मेरिट सूची; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ofssbihar.in पर सिर्फ परीक्षण संदेश दिखा"
-BCECEB,बिहार,प्रवेश परीक्षा,https://bceceboard.bihar.gov.in/,https://bceceboard.bihar.gov.in/NoticeBoard.php,200,"जाँच: खुली; छपता है: पॉलिटेक्निक, ITI, पारा-मेडिकल, UGEAC"
-शिक्षा विभाग,बिहार,विभाग,https://state.bihar.gov.in/educationbihar/CitizenHome.html,,200,"जाँच: खुली; छपता है: आदेश, शिक्षक नियुक्ति; cookies बंद हों तो पेज घूमता रहता है"
-पटना विश्वविद्यालय,बिहार,विश्वविद्यालय,https://pup.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; www वाला पता TLS में रुका"
-पाटलिपुत्र विश्वविद्यालय,बिहार,विश्वविद्यालय,https://ppup.ac.in/,https://ppup.ac.in/notice,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-BRABU मुज़फ्फरपुर,बिहार,विश्वविद्यालय,https://brabu.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-मगध विश्वविद्यालय,बिहार,विश्वविद्यालय,https://www.magadhuniversity.ac.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-VKSU आरा,बिहार,विश्वविद्यालय,https://vksu.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-LNMU दरभंगा,बिहार,विश्वविद्यालय,https://lnmu.ac.in/,,403 (bot check; curl TLS error),"जाँच: पक्की नहीं हुई; छपता है: प्रवेश, रिजल्ट, B.Ed CET; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-BNMU मधेपुरा,बिहार,विश्वविद्यालय,https://bnmu.ac.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-मुंगेर विश्वविद्यालय,बिहार,विश्वविद्यालय,https://www.mungeruniversity.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-जय प्रकाश विश्वविद्यालय छपरा,बिहार,विश्वविद्यालय,https://jpv.ac.in/,,200 (Node; curl 403),"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-नालंदा खुला विश्वविद्यालय,बिहार,विश्वविद्यालय,https://www.nalandaopenuniversity.com/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-RTPS / ServicePlus,बिहार,सेवा,https://serviceonline.bihar.gov.in/,,200,"जाँच: खुली; छपता है: जाति, आय, निवास प्रमाणपत्र; rtps.bihar.gov.in पर खाली सर्वर पेज है, उसका लिंक न दें"
-7 निश्चय (MNSSBY),बिहार,योजना,https://www.7nishchay-yuvaupmission.bihar.gov.in/,https://www.7nishchay-yuvaupmission.bihar.gov.in/notifications,200,"जाँच: खुली; छपता है: Student Credit Card, स्वयं सहायता भत्ता, कुशल युवा"
-e-Kalyan,बिहार,छात्रवृत्ति,https://ekalyan.bih.nic.in/,,timeout,"जाँच: पक्की नहीं हुई; छपता है: कन्या उत्थान, प्रोत्साहन राशि; नया पता तय नहीं कर सका"
-Medhasoft,बिहार,छात्रवृत्ति,https://medhasoft.bihar.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: प्रोत्साहन राशि, DBT; पुराना medhasoft.bih.nic.in नहीं खुला"
-PMS छात्रवृत्ति,बिहार,छात्रवृत्ति,https://pmsonline.bihar.gov.in/,,certificate expired,जाँच: पक्की नहीं हुई; छपता है: पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/BC/EBC); लिंक देने से पहले दोबारा जाँचें
-श्रम संसाधन विभाग,बिहार,विभाग,https://state.bihar.gov.in/labour/CitizenHome.html,,200,"जाँच: खुली; छपता है: रोज़गार मेला, श्रम योजनाएँ; मुझे राज्य का सामान्य पेज मिला, विभाग की सामग्री नहीं पढ़ सका"
-BOCW (निर्माण श्रमिक),बिहार,योजना,https://bocwscheme.bihar.gov.in/,,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: श्रमिक पंजीकरण, सहायता; चेतावनी हटाकर भी पेज नहीं आया"
-उद्यमी योजना,बिहार,योजना,https://udyami.bihar.gov.in/,,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: मुख्यमंत्री उद्यमी, लघु उद्यमी; लिंक देने से पहले दोबारा जाँचें"
-SSPMIS (पेंशन),बिहार,योजना,https://www.sspmis.bihar.gov.in/,,200,"जाँच: खुली; छपता है: वृद्धा, विधवा, दिव्यांग पेंशन"
-DBT कृषि,बिहार,योजना,https://dbtagriculture.bihar.gov.in/,,200,"जाँच: खुली; छपता है: किसान पंजीकरण, अनुदान"
-ई-सुविधा (समाज कल्याण),बिहार,योजना,https://esuvidha.bihar.gov.in/,,200,"जाँच: खुली; छपता है: दिव्यांग, विवाह सहायता वगैरह"
-बिहार कौशल विकास मिशन,बिहार,योजना,https://www.biharskilldevelopmentmission.in/,,200,जाँच: खुली; छपता है: कौशल कोर्स; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना skillmissionbihar.org यहीं भेजता है
-बिहार सरकार (मुख्य पोर्टल),बिहार,पोर्टल,https://state.bihar.gov.in/main/CitizenHome.html,,200,जाँच: खुली; छपता है: सभी विभागों के लिंक; www.bihar.gov.in नहीं खुला
-बिहार गज़ट,बिहार,जाँच,https://egazette.bihar.gov.in/GazettePrinting/,,200,"जाँच: खुली; छपता है: नियमावली, अधिसूचना"
-UPPSC,उत्तर प्रदेश,भर्ती,https://uppsc.up.nic.in/,https://uppsc.up.nic.in/CandidatePages/Notifications.aspx,200,"जाँच: खुली; छपता है: PCS, RO/ARO, कैलेंडर; uppsc.gov.in जैसा पता नहीं खुलता"
-UPSSSC,उत्तर प्रदेश,भर्ती,https://upsssc.gov.in/,https://upsssc.gov.in/AllNotifications.aspx,200,"जाँच: खुली; छपता है: PET, लेखपाल, VDO"
-UP पुलिस भर्ती बोर्ड,उत्तर प्रदेश,पुलिस,https://uppbpb.gov.in/,https://uppbpb.gov.in/Home/Notice,200,"जाँच: खुली; छपता है: सिपाही, SI"
-UPESSC (शिक्षा सेवा चयन आयोग),उत्तर प्रदेश,भर्ती,https://www.upessc.up.gov.in/,https://www.upessc.up.gov.in/Home/Advertisment,200,"जाँच: खुली; छपता है: TGT, PGT, UPTET"
-UP बोर्ड (UPMSP),उत्तर प्रदेश,बोर्ड,https://upmsp.edu.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, date sheet; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; रिजल्ट: results.upmsp.edu.in"
-UP छात्रवृत्ति,उत्तर प्रदेश,छात्रवृत्ति,https://scholarship.up.gov.in/,,200,जाँच: खुली; छपता है: Pre/Post Matric
-इलाहाबाद हाई कोर्ट,उत्तर प्रदेश,न्यायालय,https://www.allahabadhighcourt.in/,,200,"जाँच: खुली; छपता है: RO, ARO, Group C/D; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-JPSC,झारखंड,भर्ती,https://www.jpsc.gov.in/,https://www.jpsc.gov.in/advertisement.php,200,जाँच: खुली; छपता है: राज्य सिविल सेवा
-JSSC,झारखंड,भर्ती,https://jssc.jharkhand.gov.in/,https://jssc.jharkhand.gov.in/whats-new,200,"जाँच: खुली; छपता है: CGL, सिपाही, शिक्षक; पुराना jssc.nic.in नहीं खुला"
-JAC (बोर्ड),झारखंड,बोर्ड,https://jac.jharkhand.gov.in/jac/,https://jac.jharkhand.gov.in/jac/notice.html,200,"जाँच: खुली; छपता है: 10वीं/12वीं, JTET; लिंक से पहले अनुमति माँगता है। रिजल्ट: jacresults.com"
-JCECEB,झारखंड,प्रवेश परीक्षा,https://jceceb.jharkhand.gov.in/,,200,"जाँच: खुली; छपता है: इंजीनियरिंग, पॉलिटेक्निक"
-MPPSC,मध्य प्रदेश,भर्ती,https://mppsc.mp.gov.in/,https://mppsc.mp.gov.in/Advertisement,200,"जाँच: खुली; छपता है: राज्य सेवा, वन सेवा"
-MPESB (कर्मचारी चयन मंडल),मध्य प्रदेश,भर्ती,https://esb.mp.gov.in/,,200,"जाँच: खुली; छपता है: पटवारी, पुलिस, शिक्षक"
-MP बोर्ड (MPBSE),मध्य प्रदेश,बोर्ड,https://mpbse.mp.gov.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, date sheet; पुराना mpbse.nic.in नहीं खुला"
-CGPSC,छत्तीसगढ़,भर्ती,https://psc.cg.gov.in/,,200,जाँच: खुली; छपता है: राज्य सेवा
-CG व्यापम,छत्तीसगढ़,भर्ती,https://vyapamcg.cgstate.gov.in/,,200,"जाँच: खुली; छपता है: पटवारी, शिक्षक, TET; पुराना vyapam.cgstate.gov.in नहीं खुला"
-CG बोर्ड (CGBSE),छत्तीसगढ़,बोर्ड,https://cgbse.nic.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, date sheet"
-RPSC,राजस्थान,भर्ती,https://rpsc.rajasthan.gov.in/,https://rpsc.rajasthan.gov.in/news,200,"जाँच: खुली; छपता है: RAS, शिक्षक ग्रेड 1/2"
-RSSB (राजस्थान कर्मचारी चयन बोर्ड),राजस्थान,भर्ती,https://rssb.rajasthan.gov.in/,,500,"जाँच: पक्की नहीं हुई; छपता है: पटवारी, LDC, CET; पुराना rsmssb.rajasthan.gov.in खुला"
-राजस्थान भर्ती पोर्टल,राजस्थान,भर्ती (आवेदन),https://recruitment.rajasthan.gov.in/,,200 (Node; curl 503),"जाँच: खुली; छपता है: RPSC/RSSB फॉर्म; पहली बार 503, दूसरी बार Node से खुली"
-राजस्थान पुलिस,राजस्थान,पुलिस,https://police.rajasthan.gov.in/,,200,जाँच: खुली; छपता है: सिपाही
-राजस्थान बोर्ड (RBSE),राजस्थान,बोर्ड,https://rajeduboard.rajasthan.gov.in/,,200 (page shows Error),"जाँच: पक्की नहीं हुई; छपता है: 10वीं/12वीं, REET; मुख्य पेज दोबारा जाँचें"
-DSSSB,दिल्ली,भर्ती,https://dsssb.delhi.gov.in/,https://dsssb.delhi.gov.in/dsssb-vacancies,200,"जाँच: खुली; छपता है: TGT/PGT, क्लर्क, जेल वार्डर; dsssbonline.nic.in पर प्रमाणपत्र की गड़बड़ी"
-दिल्ली पुलिस,दिल्ली,पुलिस,https://delhipolice.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: Constable, HC (भर्ती SSC से)"
-HPSC,हरियाणा,भर्ती,https://hpsc.gov.in/en-us/,,200,"जाँच: खुली; छपता है: HCS, PGT"
-HSSC,हरियाणा,भर्ती,https://hssc.gov.in/,https://hssc.gov.in/advertisement,200,"जाँच: खुली; छपता है: CET, सिपाही, Group C/D"
-हरियाणा बोर्ड (BSEH),हरियाणा,बोर्ड,https://bseh.org.in/home,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, HTET; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ"
-PPSC,पंजाब,भर्ती,https://ppsc.gov.in/,,200,जाँच: खुली; छपता है: राज्य सिविल सेवा
-PSSSB,पंजाब,भर्ती,https://sssb.punjab.gov.in/,,200,"जाँच: खुली; छपता है: क्लर्क, पटवारी"
-पंजाब बोर्ड (PSEB),पंजाब,बोर्ड,https://www.pseb.ac.in/,,403 (bot check),"जाँच: पक्की नहीं हुई; छपता है: 10वीं/12वीं, PSTET; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें"
-UKPSC,उत्तराखंड,भर्ती,https://psc.uk.gov.in/,https://psc.uk.gov.in/exam%20calendar,200,जाँच: खुली; छपता है: PCS और दूसरी राज्य परीक्षाएँ
-UKSSSC,उत्तराखंड,भर्ती,https://sssc.uk.gov.in/,https://sssc.uk.gov.in/exam-calender/,200,"जाँच: खुली; छपता है: समूह-ग, सिपाही"
-उत्तराखंड बोर्ड (UBSE),उत्तराखंड,बोर्ड,https://ubse.uk.gov.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, UTET"
-WBPSC,पश्चिम बंगाल,भर्ती,https://psc.wb.gov.in/,,200,"जाँच: खुली; छपता है: WBCS, Clerkship; पुराना wbpsc.gov.in नहीं खुला; wbpsc.in बिकाऊ डोमेन है"
-WBSSC,पश्चिम बंगाल,भर्ती,https://www.westbengalssc.com/,,200,जाँच: खुली; छपता है: शिक्षक (SLST); .gov.in/.nic.in नहीं; सरकारी साइट wbbse.wb.gov.in पर इसका लिंक मिला
-WB पुलिस भर्ती बोर्ड,पश्चिम बंगाल,पुलिस,https://prb.wb.gov.in/,,200,"जाँच: खुली; छपता है: Constable, SI"
-WB माध्यमिक बोर्ड,पश्चिम बंगाल,बोर्ड,https://wbbse.wb.gov.in/,,200,जाँच: खुली; छपता है: माध्यमिक (10वीं)
-WB उच्च माध्यमिक परिषद्,पश्चिम बंगाल,बोर्ड,https://wbchse.wb.gov.in/,,200,जाँच: खुली; छपता है: 12वीं
-WB स्वास्थ्य भर्ती बोर्ड,पश्चिम बंगाल,स्वास्थ्य,https://www.hrb.wb.gov.in/,,200,"जाँच: खुली; छपता है: Staff Nurse, डॉक्टर"
-MPSC,महाराष्ट्र,भर्ती,https://mpsc.gov.in/,,200,"जाँच: खुली; छपता है: राज्य सेवा, Group B/C; फॉर्म: mpsconline.gov.in"
-महाराष्ट्र बोर्ड (MSBSHSE),महाराष्ट्र,बोर्ड,https://mahahsscboard.in/,,200 (JavaScript shell),जाँच: खुली; छपता है: SSC/HSC; .gov.in/.nic.in नहीं; सरकारी साइट education.maharashtra.gov.in पर इसका लिंक मिला
-GPSC,गुजरात,भर्ती,https://gpsc.gujarat.gov.in/,,200 (Node; curl timeout),जाँच: खुली; छपता है: Class 1/2
-GSSSB,गुजरात,भर्ती,https://gsssb.gujarat.gov.in/,,200,जाँच: खुली; छपता है: Class 3
-OJAS,गुजरात,भर्ती (आवेदन),https://ojas.gujarat.gov.in/,,200,"जाँच: खुली; छपता है: गुजरात के सभी फॉर्म; मुख्य पेज नहीं खुला, विज्ञापन सूची वाला पेज खुला"
-OPSC,ओडिशा,भर्ती,https://opsc.gov.in/,https://opsc.gov.in/recruitment_calendar/,200,"जाँच: खुली; छपता है: OCS, ASO, डॉक्टर"
-OSSC,ओडिशा,भर्ती,https://www.ossc.gov.in/,,200,"जाँच: खुली; छपता है: CGL, शिक्षक"
-OSSSC,ओडिशा,भर्ती,https://www.osssc.gov.in/,,200,"जाँच: खुली; छपता है: RI, ARI, नर्सिंग"
-HPPSC,हिमाचल,भर्ती,https://hppsc.hp.gov.in/,,200,जाँच: खुली; छपता है: HAS; www वाला पता प्रमाणपत्र की गलती देता है
-JKSSB,जम्मू-कश्मीर,भर्ती,https://jkssb.nic.in/,,200,"जाँच: खुली; छपता है: क्लर्क, SI"
-APSC,असम,भर्ती,https://apsc.nic.in/,,200,जाँच: खुली; छपता है: CCE
-TNPSC,तमिलनाडु,भर्ती,https://www.tnpsc.gov.in/,,200,"जाँच: खुली; छपता है: Group 1, 2, 4"
-केरल PSC,केरल,भर्ती,https://www.keralapsc.gov.in/,,200,जाँच: खुली; छपता है: सभी राज्य भर्ती
-TGPSC,तेलंगाना,भर्ती,https://www.tgpsc.gov.in/,,200,जाँच: खुली; छपता है: Group 1 से 4
-APPSC,आंध्र प्रदेश,भर्ती,https://psc.ap.gov.in/,,200,"जाँच: खुली; छपता है: Group 1, 2"
+﻿name,state,category,official_url,notice_url,http_status_2026_12_26,notes,link_policy,copy_policy,policy_url,policy_read_on
+UPSC (संघ लोक सेवा आयोग),केंद्र,भर्ती,https://www.upsc.gov.in/,https://www.upsc.gov.in/advertisements/,200,"जाँच: खुली; छपता है: IAS, NDA, CDS, सीधी भर्ती, कैलेंडर, रिजल्ट; साइट नई बनी है, पुराने गहरे लिंक टूट सकते हैं। RSS: upsc.gov.in/rss-feed/",tell,ask,https://www.upsc.gov.in/website-policies/,2026-12-27
+UPSC आवेदन पोर्टल,केंद्र,भर्ती (आवेदन),https://upsconline.nic.in/,,200,"जाँच: खुली; छपता है: फॉर्म, OTR; upsconline.gov.in भी खुला",not opened,not opened,,
+"SSC (कर्मचारी चयन आयोग, मुख्य)",केंद्र,भर्ती,https://ssc.gov.in/,https://ssc.gov.in/home/notice-board,200,"जाँच: खुली; छपता है: CGL, CHSL, MTS, GD, कैलेंडर, रिजल्ट; JavaScript साइट है: ब्राउज़र में ही पढ़ी जाती है। पुराना ssc.nic.in नहीं खुला",not stated,free with source,https://ssc.gov.in/home/copyright-policies,2026-12-27
+"SSC पूर्वी क्षेत्र (ER, कोलकाता)",केंद्र,भर्ती (क्षेत्र),https://sscer.org/,https://sscer.org/notices,200,"जाँच: खुली; छपता है: एडमिट कार्ड, क्षेत्र के नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट rect.crpf.gov.in पर इसका लिंक मिला",not opened,not opened,,
+"SSC मध्य क्षेत्र (CR, प्रयागराज: बिहार, UP)",केंद्र,भर्ती (क्षेत्र),https://ssccr.gov.in/,https://ssccr.gov.in/admit-card,200,"जाँच: खुली; छपता है: एडमिट कार्ड, परीक्षा की स्थिति; बिहार और UP के लिए सबसे काम का। पुराना ssc-cr.org अब 403 देता है",not opened,not opened,,
+"SSC पूर्वोत्तर (NER, गुवाहाटी)",केंद्र,भर्ती (क्षेत्र),https://sscner.org.in/,,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: एडमिट कार्ड, नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट sscmpr.gov.in पर इसका लिंक मिला; अभी इसका लिंक न दें",not opened,not opened,,
+"SSC उत्तरी क्षेत्र (NR, दिल्ली)",केंद्र,भर्ती (क्षेत्र),https://sscnr.nic.in/,,connection error,"जाँच: पक्की नहीं हुई; छपता है: एडमिट कार्ड, नोटिस; sscnr.net.in असली नहीं, निजी ब्लॉग है",not opened,not opened,,
+"SSC पश्चिमी क्षेत्र (WR, मुंबई)",केंद्र,भर्ती (क्षेत्र),https://www.sscwr.net/,https://www.sscwr.net/notice_board.php,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट sscmpr.gov.in पर इसका लिंक मिला",not opened,not opened,,
+"SSC दक्षिणी क्षेत्र (SR, चेन्नई)",केंद्र,भर्ती (क्षेत्र),https://sscsr.gov.in/,https://sscsr.gov.in/Indexes/notice,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस",not opened,not opened,,
+"SSC कर्नाटक-केरल (KKR, बेंगलुरु)",केंद्र,भर्ती (क्षेत्र),https://ssckkr.gov.in/,https://ssckkr.gov.in/Notifications/Index,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; पुराना ssckkr.kar.nic.in यहीं भेजता है",not opened,not opened,,
+"SSC मध्य प्रदेश क्षेत्र (MPR, रायपुर)",केंद्र,भर्ती (क्षेत्र),https://sscmpr.gov.in/newlook/site/index.html,,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; पुराना sscmpr.org अब सीमेंट कंपनी का नमूना पेज है",not opened,not opened,,
+"SSC उत्तर-पश्चिम (NWR, चंडीगढ़)",केंद्र,भर्ती (क्षेत्र),https://www.sscnwr.org/,https://www.sscnwr.org/archive-notice.php,200,"जाँच: खुली; छपता है: एडमिट कार्ड, नोटिस; .gov.in/.nic.in नहीं; सरकारी साइट sscmpr.gov.in पर इसका लिंक मिला",not opened,not opened,,
+"RRB (सभी रेलवे भर्ती बोर्ड, नई साझा साइट)",केंद्र,भर्ती,https://rrb.indianrailways.gov.in/,,200,"जाँच: खुली; छपता है: NTPC, Group D, ALP, JE: CEN, परीक्षा तारीख, रिजल्ट; पुरानी 21 RRB साइटें बंद होने वाली हैं",not opened,not opened,https://rrb.indianrailways.gov.in/footer/websitepolicies,
+RRB पटना,बिहार,भर्ती,https://rrb.indianrailways.gov.in/patna,,200,"जाँच: खुली; छपता है: पटना के CEN नोटिस, रिजल्ट; पुराना rrbpatna.gov.in अब यहीं भेजता है",not opened,not opened,https://rrb.indianrailways.gov.in/patna/footer/websitepolicies,
+RRB मुज़फ्फरपुर,बिहार,भर्ती,https://rrb.indianrailways.gov.in/muzaffarpur,,200,जाँच: खुली; छपता है: मुज़फ्फरपुर के CEN नोटिस,not opened,not opened,,
+RRB आवेदन पोर्टल,केंद्र,भर्ती (आवेदन),https://www.rrbapply.gov.in/,,200,"जाँच: खुली; छपता है: फॉर्म, आधार जाँच, लॉगिन",not opened,not opened,,
+"RRC पूर्व मध्य रेलवे (ECR, हाजीपुर)",बिहार,भर्ती,https://ecr.indianrailways.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: अप्रेंटिस, खेल कोटा, विभागीय भर्ती; rrcecr.gov.in नहीं खुला",not opened,not opened,,
+RRC पश्चिम रेलवे (WR),केंद्र,भर्ती,https://www.rrc-wr.com/,https://www.rrc-wr.com/Home/Notifications,200,"जाँच: खुली; छपता है: अप्रेंटिस, खेल कोटा; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+RRC मध्य रेलवे (CR),केंद्र,भर्ती,https://www.rrccr.com/,,200,"जाँच: खुली; छपता है: अप्रेंटिस, खेल कोटा; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+RRC पूर्व रेलवे (ER),केंद्र,भर्ती,https://www.rrcer.org/,,406,जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पूर्व रेलवे के अपने पेज का भर्ती लिंक ww38.rrcer.com पर जाता है: न खोलें,not opened,not opened,,
+RRC उत्तर रेलवे (NR),केंद्र,भर्ती,https://www.rrcnr.org/,,403 (bot check),"जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस, Group D; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें",not opened,not opened,,
+RRC उत्तर मध्य रेलवे (प्रयागराज),केंद्र,भर्ती,https://www.rrcpryj.org/,,403 (bot check),जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें,not opened,not opened,,
+IBPS,केंद्र,बैंक,https://www.ibps.in/,https://www.ibps.in/index.php/recruitment/,200,"जाँच: खुली; छपता है: PO, Clerk, SO, RRB (ग्रामीण बैंक), कैलेंडर; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; फॉर्म ibpsreg.ibps.in पर भरते हैं। इसका RSS बेकार है",not opened,not opened,,
+SBI Careers,केंद्र,बैंक,https://sbi.bank.in/web/careers,https://sbi.bank.in/web/careers/current-openings,200,"जाँच: खुली; छपता है: PO, Clerk, SO, अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; sbi.co.in अब यहीं भेजता है",not opened,not opened,,
+RBI (मुख्य),केंद्र,बैंक,https://www.rbi.org.in/,,200,"जाँच: खुली; छपता है: नियम, प्रेस विज्ञप्ति; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+RBI भर्ती,केंद्र,बैंक,https://opportunities.rbi.org.in/,https://opportunities.rbi.org.in/Scripts/Vacancies.aspx,200,"जाँच: खुली; छपता है: Grade B, Assistant, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+NABARD,केंद्र,बैंक,https://www.nabard.org/,,timeout,"जाँच: पक्की नहीं हुई; छपता है: Grade A/B, Development Assistant; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में भी नहीं खुली",not opened,not opened,,
+SIDBI,केंद्र,बैंक,https://www.sidbi.in/en/careers,,200,जाँच: खुली; छपता है: Grade A/B; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,not opened,not opened,,
+IPPB (इंडिया पोस्ट पेमेंट्स बैंक),केंद्र,बैंक,https://ippbonline.bank.in/,,200,जाँच: खुली; छपता है: Executive भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना ippbonline.com अब नहीं खुलता,not opened,not opened,,
+LIC,केंद्र,बीमा,https://licindia.in/web/guest/careers,,200,"जाँच: खुली; छपता है: AAO, ADO, Assistant; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+NTA (नई मुख्य साइट),केंद्र,प्रवेश परीक्षा,https://nta.gov.in/,https://nta.gov.in/notices/,200,"जाँच: खुली; छपता है: सभी परीक्षाएँ, नोटिस, तारीखें; गलत पता डालने पर भी मुख्य पेज 200 के साथ दिखता है, इसलिए पेज आँख से देखें",tell,free with source,https://nta.gov.in/policies/hyperlinking/,2026-12-27
+NTA (पुरानी साइट),केंद्र,प्रवेश परीक्षा,https://nta.ac.in/,,200,"जाँच: खुली; छपता है: पुराने नोटिस और PDF; .gov.in/.nic.in नहीं; सरकारी साइट exams.nta.nic.in पर इसका लिंक मिला; अभी भी खुली है, नए नोटिस PDF यहाँ भी मिले",not opened,not opened,,
+NTA प्रोफाइल और परीक्षा पोर्टल,केंद्र,प्रवेश परीक्षा (आवेदन),https://exams.nta.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: My NTA Profile, फॉर्म; दिसंबर 2026 में शुरू",not opened,not opened,,
+JEE Main,केंद्र,प्रवेश परीक्षा,https://jeemain.nta.nic.in/,https://nta.gov.in/exams/jee-main,200,जाँच: खुली; छपता है: इंजीनियरिंग प्रवेश,not opened,not opened,,
+NEET UG,केंद्र,प्रवेश परीक्षा,https://neet.nta.nic.in/,https://nta.gov.in/exams/neet-ug,200,जाँच: खुली; छपता है: मेडिकल प्रवेश; 2027 की तारीख अभी नहीं आई,not opened,not opened,,
+CUET UG,केंद्र,प्रवेश परीक्षा,https://cuet.nta.nic.in/,,200,जाँच: खुली; छपता है: स्नातक प्रवेश; पेज का शीर्षक अब भी 2025 का है,not opened,not opened,,
+CUET PG,केंद्र,प्रवेश परीक्षा,https://exams.nta.nic.in/cuet-pg/,https://nta.gov.in/exams/cuet-pg,200,जाँच: खुली; छपता है: PG प्रवेश,not opened,not opened,,
+UGC-NET,केंद्र,पात्रता परीक्षा,https://ugcnet.nta.nic.in/,,200,"जाँच: खुली; छपता है: JRF, Assistant Professor",not opened,not opened,,
+CSIR-NET,केंद्र,पात्रता परीक्षा,https://csirnet.nta.nic.in/,,200,जाँच: खुली; छपता है: विज्ञान विषयों का NET,not opened,not opened,,
+CMAT,केंद्र,प्रवेश परीक्षा,https://nta.gov.in/exams/cmat/,,200,जाँच: खुली; छपता है: MBA प्रवेश; पुराना exams.nta.nic.in/cmat/ 404 है,not opened,not opened,,
+सैनिक स्कूल (AISSEE),केंद्र,प्रवेश परीक्षा,https://exams.nta.nic.in/sainik-school-society/,,200,जाँच: खुली; छपता है: कक्षा 6 और 9,not opened,not opened,,
+GATE 2027 (IIT मद्रास),केंद्र,प्रवेश परीक्षा,https://gate2027.iitm.ac.in/,https://gate2027.iitm.ac.in/notifications,200,जाँच: खुली; छपता है: M.Tech और PSU भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पता हर साल बदलता है,not opened,not opened,,
+JEE Advanced 2027 (IIT दिल्ली),केंद्र,प्रवेश परीक्षा,https://jeeadv.ac.in/,,200,जाँच: खुली; छपता है: IIT प्रवेश; .gov.in/.nic.in नहीं; सरकारी साइट jeemain.nta.nic.in पर इसका लिंक मिला,not opened,not opened,,
+CLAT,केंद्र,प्रवेश परीक्षा,https://consortiumofnlus.ac.in/,,200,जाँच: खुली; छपता है: कानून (LLB/LLM); .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,not opened,not opened,,
+JoSAA,केंद्र,काउंसलिंग,https://josaa.nic.in/,,200,जाँच: खुली; छपता है: IIT/NIT सीट आवंटन,not opened,not opened,,
+MCC,केंद्र,काउंसलिंग,https://mcc.nic.in/,,200,जाँच: खुली; छपता है: मेडिकल काउंसलिंग,not opened,not opened,,
+AIIMS परीक्षा,केंद्र,भर्ती और प्रवेश,https://www.aiimsexams.ac.in/,https://www.aiimsexams.ac.in/landingpage/key-dates,200,"जाँच: खुली; छपता है: NORCET, INI-CET, स्टाफ भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+AIIMS पटना,बिहार,भर्ती,https://aiimspatna.edu.in/,,307 (bot check),"जाँच: पक्की नहीं हुई; छपता है: नर्सिंग, फैकल्टी, टेक्नीशियन; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें",not opened,not opened,,
+NBEMS,केंद्र,प्रवेश परीक्षा,https://natboard.edu.in/,,403 (bot check),"जाँच: पक्की नहीं हुई; छपता है: NEET PG, FMGE; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें",not opened,not opened,,
+UGC,केंद्र,नियम,https://www.ugc.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: नियम, फर्जी विश्वविद्यालय सूची",not opened,not opened,,
+IGNOU,केंद्र,प्रवेश,https://www.ignou.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, date sheet, रिजल्ट; .gov.in/.nic.in नहीं; सरकारी साइट jac.jharkhand.gov.in पर इसका लिंक मिला",not opened,not opened,,
+NIOS,केंद्र,बोर्ड,https://www.nios.ac.in/,,200,जाँच: खुली; छपता है: ओपन स्कूल 10वीं/12वीं; .gov.in/.nic.in नहीं; सरकारी साइट kvs.gov.in पर इसका लिंक मिला,tell,free with source,https://nios.ac.in/terms-conditions.aspx,2026-12-27
+CTET,केंद्र,पात्रता परीक्षा,https://ctet.nic.in/,,200,जाँच: खुली; छपता है: शिक्षक पात्रता; लिंक देने से पहले अनुमति माँगता है,ask,ask,https://ctet.nic.in/hyperlink-policy/,2026-12-27
+CBSE (मुख्य),केंद्र,बोर्ड,https://www.cbse.gov.in/,https://www.cbse.gov.in/cbsenew/cbse.html,200,"जाँच: खुली; छपता है: date sheet, सर्कुलर, भर्ती; results.cbse.nic.in उस रात नहीं खुला",not opened,not opened,,
+CBSE Academic,केंद्र,बोर्ड,https://cbseacademic.nic.in/,,200,"जाँच: खुली; छपता है: सिलेबस, सैंपल पेपर",not opened,not opened,,
+NCERT,केंद्र,भर्ती और किताब,https://ncert.nic.in/,https://ncert.nic.in/vacancies.php,200,"जाँच: खुली; छपता है: किताब PDF, भर्ती",not opened,not opened,,
+भारतीय सेना,केंद्र,सेना,https://joinindianarmy.nic.in/,https://joinindianarmy.nic.in/whats_new_jco_or_agniveer.htm,200,"जाँच: खुली; छपता है: अग्निवीर, JCO/OR, अफसर, रिजल्ट",not opened,not opened,,
+भारतीय नौसेना,केंद्र,सेना,https://www.joinindiannavy.gov.in/,,200,"जाँच: खुली; छपता है: अग्निवीर SSR/MR, अफसर; agniveernavy.cdac.in 503 था",not stated,ask,https://www.joinindiannavy.gov.in/en/page/copyright-policy.html,2026-12-27
+वायु सेना: अग्निवीरवायु,केंद्र,सेना,https://iafrecruitment.edcil.co.in/,https://iafrecruitment.edcil.co.in/agniveervayu/,200,"जाँच: खुली; छपता है: अग्निवीरवायु, Airmen; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना agnipathvayu.cdac.in अब नहीं खुलता",not opened,not opened,,
+वायु सेना: AFCAT,केंद्र,सेना,https://afcat.edcil.co.in/,,200,जाँच: खुली; छपता है: अफसर भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना afcat.cdac.in अब नहीं खुलता,not opened,not opened,,
+तटरक्षक (Coast Guard) भर्ती,केंद्र,सेना,https://joinindiancoastguard.cdac.in/,https://indiancoastguard.gov.in/recruitment,200,"जाँच: खुली; छपता है: नाविक, यांत्रिक, AC; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+CRPF भर्ती,केंद्र,सशस्त्र बल,https://rect.crpf.gov.in/,https://crpf.mha.gov.in/hi/Important-Notification,200,"जाँच: खुली; छपता है: Constable, HC, SI; मुख्य साइट अब crpf.mha.gov.in",ask,ask,https://crpf.mha.gov.in/Hyperlinking-Policy,2026-12-27
+BSF भर्ती,केंद्र,सशस्त्र बल,https://rectt.bsf.gov.in/,https://rectt.bsf.gov.in/updates,200,"जाँच: खुली; छपता है: Constable, HC, ट्रेड्समैन; मुख्य साइट अब bsf.mha.gov.in",not opened,not opened,,
+CISF भर्ती,केंद्र,सशस्त्र बल,https://cisfrectt.cisf.gov.in/,,200,"जाँच: खुली; छपता है: Constable, HC, ASI; मुख्य साइट अब cisf.mha.gov.in",not opened,not opened,,
+ITBP भर्ती,केंद्र,सशस्त्र बल,https://recruitment.itbpolice.nic.in/,,200,"जाँच: खुली; छपता है: Constable, SI",not opened,not opened,,
+SSB भर्ती,केंद्र,सशस्त्र बल,https://recruitment.ssb.gov.in/,https://ssb.mha.gov.in/recruitment,200,"जाँच: खुली; छपता है: Constable, HC, SI; पुराना ssbrectt.gov.in अब नहीं खुलता",not opened,not opened,,
+असम राइफल्स,केंद्र,सशस्त्र बल,https://assamrifles.mha.gov.in/,,200 (JavaScript shell),जाँच: खुली; छपता है: Technical/Tradesman,not opened,not opened,,
+गृह मंत्रालय (IB की भर्ती भी),केंद्र,भर्ती,https://www.mha.gov.in/,,200,"जाँच: खुली; छपता है: IB ACIO, SA, MTS",not opened,not opened,,
+इंडिया पोस्ट,केंद्र,डाक,https://www.indiapost.gov.in/,,503,"जाँच: पक्की नहीं हुई; छपता है: डाक भर्ती, नोटिस; ब्राउज़र में भी बंद मिली",not opened,not opened,,
+इंडिया पोस्ट GDS,केंद्र,डाक,https://indiapostgdsonline.gov.in/,,200,"जाँच: खुली; छपता है: ग्रामीण डाक सेवक, मेरिट सूची",not opened,not opened,,
+DRDO,केंद्र,विज्ञान,https://www.drdo.gov.in/,https://www.drdo.gov.in/drdo/en/offerings/vacancies,200,"जाँच: खुली; छपता है: CEPTAM, JRF, अप्रेंटिस; हिंदी पता डीआरडीओ.सरकार.भारत भी असली है",tell,ask,https://drdo.gov.in/drdo/en/website-policy,2026-12-27
+DRDO-RAC,केंद्र,विज्ञान,https://rac.gov.in/,,200,जाँच: खुली; छपता है: Scientist B,not opened,not opened,,
+ISRO,केंद्र,विज्ञान,https://www.isro.gov.in/Careers.html,https://www.isro.gov.in/CareerOpportunities.html,200,"जाँच: खुली; छपता है: Scientist, Technician",not opened,not opened,,
+BARC,केंद्र,विज्ञान,https://www.barc.gov.in/,https://www.barc.gov.in/careers/recruitment.html,200,"जाँच: खुली; छपता है: OCES/DGFS, Stipendiary Trainee; फॉर्म: recruit.barc.gov.in",tell,ask,https://barc.gov.in/policy/,2026-12-27
+NPCIL,केंद्र,PSU,https://www.npcilcareers.co.in/,,200,"जाँच: खुली; छपता है: Executive Trainee, Technician; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",tell,free with source,https://npcilcareers.co.in/MainSiten/infoCopyright.aspx?info=NPCILContentPolicy,2026-12-27
+ESIC,केंद्र,भर्ती,https://esic.gov.in/recruitments,,200,"जाँच: खुली; छपता है: UDC, Nursing Officer, डॉक्टर; लिंक के लिए ई-मेल से अनुमति माँगता है",ask,ask,https://esic.gov.in/hyperlinking-policy,2026-12-27
+EPFO,केंद्र,भर्ती,https://www.epfo.gov.in/,https://www.epfo.gov.in/recruitments/,200,"जाँच: खुली; छपता है: SSA, EO/AO, PF सेवा; पुराना epfindia.gov.in अब यहीं आता है",not opened,not opened,,
+FCI,केंद्र,भर्ती,https://fci.gov.in/,https://fci.gov.in/whatsnewdetails,200,"जाँच: खुली; छपता है: AG-III, Manager; पुराना recruitmentfci.in बंद (410)",not opened,not opened,,
+NVS (नवोदय),केंद्र,भर्ती और प्रवेश,https://navodaya.gov.in/nvs/,,200 (JavaScript shell),"जाँच: खुली; छपता है: TGT/PGT, गैर-शिक्षण, नोटिस; सिर्फ ढाँचा मिला, नोटिस ब्राउज़र में देखें",not opened,not opened,,
+NVS कक्षा 6/9 प्रवेश,केंद्र,प्रवेश परीक्षा,https://cbseitms.rcil.gov.in/nvs/,,200,"जाँच: खुली; छपता है: JNVST फॉर्म, एडमिट कार्ड",not opened,not opened,,
+KVS (केंद्रीय विद्यालय),केंद्र,भर्ती और प्रवेश,https://kvs.gov.in/,,200,"जाँच: खुली; छपता है: PRT/TGT/PGT, प्रवेश; kvsangathan.nic.in यहीं भेजता है",not opened,not opened,,
+EMRS / NESTS,केंद्र,भर्ती,https://nests.tribal.gov.in/,,200,"जाँच: खुली; छपता है: एकलव्य स्कूल भर्ती; इसका अपना ""Fake Alerts"" पेज है",not opened,not opened,,
+NHM (राष्ट्रीय),केंद्र,स्वास्थ्य,https://nhm.gov.in/,,200,जाँच: खुली; छपता है: संविदा भर्ती,not opened,not opened,,
+सुप्रीम कोर्ट,केंद्र,न्यायालय,https://www.sci.gov.in/recruitments/,,200,"जाँच: खुली; छपता है: JCA, Law Clerk",not opened,not opened,,
+NIC,केंद्र,भर्ती,https://www.nic.gov.in/,,200,"जाँच: खुली; छपता है: Scientist B, Scientific Officer",not opened,not opened,,
+NIELIT,केंद्र,भर्ती और कोर्स,https://www.nielit.gov.in/,,200,"जाँच: खुली; छपता है: O Level, CCC, भर्ती",not opened,not opened,,
+ICMR,केंद्र,विज्ञान,https://www.icmr.gov.in/employment-opportunities,,200,"जाँच: खुली; छपता है: Project, Technical",tell,free with source,https://www.icmr.gov.in/hyperlinking-policy,2026-12-27
+CSIR,केंद्र,विज्ञान,https://www.csir.res.in/,,200,"जाँच: खुली; छपता है: JSA, SO/ASO; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",tell,ask,https://www.csir.res.in/hi/website-policies,2026-12-27
+NTPC,केंद्र,PSU,https://careers.ntpc.co.in/recruitment/,,200,"जाँच: खुली; छपता है: इंजीनियर, डिप्लोमा ट्रेनी; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; यह बिजली कंपनी है, रेलवे का NTPC नहीं",not opened,not opened,,
+ONGC,केंद्र,PSU,https://ongcindia.com/web/eng/career,https://ongcindia.com/web/eng/career/recruitment-notice,200,"जाँच: खुली; छपता है: Executive, अप्रेंटिस; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+SAIL,केंद्र,PSU,https://sailcareers.com/,,200,"जाँच: खुली; छपता है: Management Trainee, OCT/ACT; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+BEL,केंद्र,PSU,https://bel-india.in/job-notifications/,,200,जाँच: खुली; छपता है: Probationary/Project Engineer; .gov.in/.nic.in नहीं; सरकारी साइट www.ddpmod.gov.in पर इसका लिंक मिला,not opened,not opened,,
+HAL,केंद्र,PSU,https://hal-india.co.in/career,,200,"जाँच: खुली; छपता है: Trainee, अप्रेंटिस; .gov.in/.nic.in नहीं; सरकारी साइट www.ddpmod.gov.in पर इसका लिंक मिला",not opened,not opened,,
+कोल इंडिया,केंद्र,PSU,https://www.coalindia.in/career-cil/,https://www.coalindia.in/career-cil/jobs-coal-india/,200,जाँच: खुली; छपता है: Management Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,not opened,not opened,,
+HPCL,केंद्र,PSU,https://www.hindustanpetroleum.com/careers,https://www.hindustanpetroleum.com/job-openings,200,"जाँच: खुली; छपता है: इंजीनियर, टेक्नीशियन; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+BPCL,केंद्र,PSU,https://www.bharatpetroleum.in/,,200,"जाँच: खुली; छपता है: भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; careers पेज पर error था, सिर्फ मुख्य पेज खुला",not opened,not opened,,
+IOCL,केंद्र,PSU,https://iocl.com/latest-job-opening,,307 (bot check),"जाँच: पक्की नहीं हुई; छपता है: अप्रेंटिस, इंजीनियर; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें",not opened,not opened,,
+GAIL,केंद्र,PSU,https://www.gailonline.com/,https://www.gailonline.com/vacancies.html,200,जाँच: खुली; छपता है: Executive Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,not opened,not opened,,
+POWERGRID,केंद्र,PSU,https://www.powergrid.in/,,200,जाँच: खुली; छपता है: Engineer/Diploma Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; careers.powergrid.in ने खाली जवाब दिया,not opened,not opened,,
+BHEL,केंद्र,PSU,https://careers.bhel.in/,,"200 (Node, near-empty page; curl TLS error)",जाँच: पक्की नहीं हुई; छपता है: Engineer/Supervisor Trainee; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; लगभग खाली पेज मिला,not opened,not opened,,
+AAI (हवाई अड्डा प्राधिकरण),केंद्र,PSU,https://aai.aero.in/,,200,"जाँच: खुली; छपता है: ATC, Junior Executive; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना aai.aero यहीं भेजता है",not opened,not opened,,
+DFCCIL,केंद्र,PSU,https://dfccil.com/Home/DynemicPages?MenuId=78,,200,"जाँच: खुली; छपता है: MTS, Executive; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",ask,ask,https://dfccil.com/Home/DynemicPages?MenuId=155,2026-12-27
+DMRC,केंद्र,PSU,https://www.delhimetrorail.com/career,,200 (Node; curl TLS error),जाँच: खुली; छपता है: मेट्रो भर्ती; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,not opened,not opened,,
+NHPC,केंद्र,PSU,https://www.nhpcindia.com/welcome/job,,200,जाँच: खुली; छपता है: Trainee Engineer; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,not opened,not opened,,
+RITES,केंद्र,PSU,https://www.rites.com/Career,,200,जाँच: खुली; छपता है: संविदा इंजीनियर; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ,ask,ask,https://rites.com/HyperlinkingPolicy,2026-12-27
+NHAI,केंद्र,भर्ती,https://nhai.gov.in/,,200,जाँच: खुली; छपता है: Deputy Manager,not opened,not opened,,
+ECIL,केंद्र,PSU,https://www.ecil.co.in/jobopenings,,200,"जाँच: खुली; छपता है: GET, ITI ट्रेड; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+रोज़गार समाचार (Employment News),केंद्र,पोर्टल,https://employmentnews.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: हर हफ्ते की भर्ती सूची; www वाला पता प्रमाणपत्र की गलती देता है, बिना www के खोलें",not opened,not opened,,
+NCS (राष्ट्रीय करियर सेवा),केंद्र,पोर्टल,https://ncs.gov.in/,https://ncs.gov.in/job-listing,200,"जाँच: खुली; छपता है: नौकरी सूची, रोज़गार मेले; निजी कंपनियों की नौकरियाँ भी हैं",not opened,not opened,,
+अप्रेंटिस पोर्टल (NAPS),केंद्र,पोर्टल,https://www.apprenticeshipindia.gov.in/,,200,जाँच: खुली; छपता है: ITI अप्रेंटिस,not opened,not opened,,
+NATS,केंद्र,पोर्टल,https://nats.education.gov.in/,,200,जाँच: खुली; छपता है: डिप्लोमा/डिग्री अप्रेंटिस,not opened,not opened,,
+Skill India Digital,केंद्र,पोर्टल,https://www.skillindiadigital.gov.in/,,200,जाँच: खुली; छपता है: मुफ्त कोर्स,not opened,not opened,,
+DGT (ITI),केंद्र,पोर्टल,https://dgt.gov.in/,,200,"जाँच: खुली; छपता है: ITI, CTS/CITS",not opened,not opened,,
+myScheme,केंद्र,योजना,https://www.myscheme.gov.in/,,200 (Node; curl TLS error),जाँच: खुली; छपता है: सरकारी योजनाओं की पात्रता,not opened,not opened,,
+PIB,केंद्र,जाँच,https://www.pib.gov.in/,https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3,200,"जाँच: खुली; छपता है: सरकार की प्रेस विज्ञप्ति; दूसरा लिंक हिंदी RSS है, चालू मिला",not opened,free with source,https://www.pib.gov.in/content/137_2_CopyrightPolicy.aspx,2026-12-27
+PIB Fact Check,केंद्र,जाँच,https://www.pib.gov.in/factcheck.aspx,,200,जाँच: खुली; छपता है: फर्जी खबर और साइट की चेतावनी,not opened,not opened,,
+e-Gazette (भारत का राजपत्र),केंद्र,जाँच,https://egazette.gov.in/,,200,"जाँच: खुली; छपता है: नियम, भर्ती नियमावली",not opened,not opened,,
+NSP (राष्ट्रीय छात्रवृत्ति),केंद्र,छात्रवृत्ति,https://scholarships.gov.in/,,200,जाँच: खुली; छपता है: छात्रवृत्ति फॉर्म,not opened,not opened,,
+DigiLocker,केंद्र,पोर्टल,https://www.digilocker.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: मार्कशीट, प्रमाणपत्र",not opened,not opened,,
+UMANG,केंद्र,पोर्टल,https://web.umang.gov.in/,,200 (Node; curl TLS error),जाँच: खुली; छपता है: सरकारी सेवाएँ,not opened,not opened,,
+e-Shram,केंद्र,योजना,https://eshram.gov.in/,,200,जाँच: खुली; छपता है: श्रमिक पंजीकरण,not opened,not opened,,
+PM-Kisan,केंद्र,योजना,https://pmkisan.gov.in/,,200,जाँच: खुली; छपता है: किसान किस्त,not opened,not opened,,
+आयुष्मान (लाभार्थी),केंद्र,योजना,https://beneficiary.nha.gov.in/,,200 (JavaScript shell),जाँच: खुली; छपता है: आयुष्मान कार्ड; pmjay.gov.in नहीं खुला,not opened,not opened,,
+UIDAI (आधार),केंद्र,पोर्टल,https://uidai.gov.in/,,200,जाँच: खुली; छपता है: आधार सेवाएँ,tell,free with source,https://uidai.gov.in/hi/website-policies,2026-12-27
+BPSC,बिहार,भर्ती,https://bpsc.bihar.gov.in/,https://bpsc.bihar.gov.in/exam-calendar/,200,"जाँच: खुली; छपता है: CCE, TRE (शिक्षक), AEDO, कैलेंडर, रिजल्ट; TRE भी यहीं छपती है",not stated,not stated,https://bpsc.bihar.gov.in/,2026-12-27
+BPSC आवेदन पोर्टल,बिहार,भर्ती (आवेदन),https://bpsconline.bihar.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: OTR, फॉर्म, एडमिट कार्ड",not opened,not opened,,
+BSSC,बिहार,भर्ती,https://bssc.bihar.gov.in/,https://bssc.bihar.gov.in/NoticeBoard.htm,200,"जाँच: खुली; छपता है: CGL, Inter Level, Stenographer; onlinebssc.com अब नहीं खुलता",not stated,ask,https://bssc.bihar.gov.in/,2026-12-27
+CSBC (सिपाही),बिहार,पुलिस,https://csbc.bihar.gov.in/,https://csbc.bihar.gov.in/Notices.htm,200,"जाँच: खुली; छपता है: सिपाही, चालक, मद्यनिषेध; इसी सूची में फर्जी खबर का खंडन भी छपता है",not stated,not stated,https://csbc.bihar.gov.in/,2026-12-27
+BPSSC (दारोगा),बिहार,पुलिस,https://bpssc.bihar.gov.in/,https://bpssc.bihar.gov.in/Notices.htm,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: SI, ASI, Range Officer; सूचना पेज: प्रमाणपत्र खत्म; ब्राउज़र चेतावनी देगा; चेतावनी पार करने को न कहें",not opened,not opened,,
+BTSC,बिहार,भर्ती,https://btsc.bihar.gov.in/,https://btsc.bihar.gov.in/notice-board,200,"जाँच: खुली; छपता है: JE, Staff Nurse, डॉक्टर, कीट संग्रहकर्ता",not opened,not opened,,
+BSUSC (विश्वविद्यालय सेवा आयोग),बिहार,भर्ती,https://bsusc.bihar.gov.in/,https://bsusc.bihar.gov.in/Home/Notifications,200,जाँच: खुली; छपता है: Assistant Professor,not opened,not opened,,
+पटना हाई कोर्ट,बिहार,न्यायालय,https://patnahighcourt.gov.in/,https://patnahighcourt.gov.in/notices/recruitments,200,"जाँच: खुली; छपता है: Assistant, Stenographer, District Judge",not opened,not opened,,
+BSPHCL (बिजली),बिहार,भर्ती,https://bsphcl.co.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: Technician, JE, Clerk; .gov.in/.nic.in नहीं; सरकारी साइट state.bihar.gov.in पर इसका लिंक मिला; सिर्फ ढाँचा मिला, नोटिस ब्राउज़र में देखें",not opened,not opened,,
+SHS बिहार (NHM),बिहार,स्वास्थ्य,https://shs.bihar.gov.in/,https://shs.bihar.gov.in/Advertisement.php,200,"जाँच: खुली; छपता है: CHO, ANM, लैब टेक्नीशियन",not opened,not opened,,
+बिहार पुलिस (मुख्य),बिहार,पुलिस,https://police.bihar.gov.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: सूचना, सीधी भर्ती (खेल); सिर्फ ढाँचा मिला",not opened,not opened,,
+विधान सभा,बिहार,भर्ती,https://vidhansabha.bihar.gov.in/,https://vidhansabha.bihar.gov.in/Recruitment%20Notice.html,200,जाँच: खुली; छपता है: सचिवालय भर्ती,not opened,not opened,,
+WCDC (महिला एवं बाल विकास),बिहार,भर्ती,https://wcdc.bihar.gov.in/,https://wcdc.bihar.gov.in/Careers,200,जाँच: खुली; छपता है: ज़िला स्तर की संविदा भर्ती,not opened,not opened,,
+JEEViKA (BRLPS),बिहार,भर्ती,https://brlps.in/,https://brlps.in/Career,200,"जाँच: खुली; छपता है: Block Manager, Area Coordinator; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+BSEB (सरकारी पता),बिहार,बोर्ड,https://biharboardonline.bihar.gov.in/,,connection reset,"जाँच: पक्की नहीं हुई; छपता है: मैट्रिक, इंटर, STET; ब्राउज़र में भी नहीं खुली",not opened,not opened,,
+BSEB (चालू पता),बिहार,बोर्ड,https://biharboardonline.com/,,200,"जाँच: खुली; छपता है: मैट्रिक, इंटर, रजिस्ट्रेशन, डमी कार्ड; .gov.in/.nic.in नहीं; सरकारी साइट state.bihar.gov.in पर इसका लिंक मिला; रूटीन वाला लिंक अब भी 2026 का है",not stated,not stated,https://biharboardonline.com/privacypolicy.html,2026-12-27
+BSEB इंटर,बिहार,बोर्ड,https://intermediate.biharboardonline.com/,,200,"जाँच: खुली; छपता है: 2027 का दूसरा डमी कार्ड, रजिस्ट्रेशन; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+OFSS (इंटर/डिग्री प्रवेश),बिहार,प्रवेश,https://www.ofssbihar.net/,,200,"जाँच: खुली; छपता है: 11वीं में प्रवेश, मेरिट सूची; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ofssbihar.in पर सिर्फ परीक्षण संदेश दिखा",not opened,not opened,,
+BCECEB,बिहार,प्रवेश परीक्षा,https://bceceboard.bihar.gov.in/,https://bceceboard.bihar.gov.in/NoticeBoard.php,200,"जाँच: खुली; छपता है: पॉलिटेक्निक, ITI, पारा-मेडिकल, UGEAC",not opened,not opened,,
+शिक्षा विभाग,बिहार,विभाग,https://state.bihar.gov.in/educationbihar/CitizenHome.html,,200,"जाँच: खुली; छपता है: आदेश, शिक्षक नियुक्ति; cookies बंद हों तो पेज घूमता रहता है",not opened,not opened,,
+पटना विश्वविद्यालय,बिहार,विश्वविद्यालय,https://pup.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; www वाला पता TLS में रुका",not opened,not opened,,
+पाटलिपुत्र विश्वविद्यालय,बिहार,विश्वविद्यालय,https://ppup.ac.in/,https://ppup.ac.in/notice,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+BRABU मुज़फ्फरपुर,बिहार,विश्वविद्यालय,https://brabu.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+मगध विश्वविद्यालय,बिहार,विश्वविद्यालय,https://www.magadhuniversity.ac.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+VKSU आरा,बिहार,विश्वविद्यालय,https://vksu.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+LNMU दरभंगा,बिहार,विश्वविद्यालय,https://lnmu.ac.in/,,403 (bot check; curl TLS error),"जाँच: पक्की नहीं हुई; छपता है: प्रवेश, रिजल्ट, B.Ed CET; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+BNMU मधेपुरा,बिहार,विश्वविद्यालय,https://bnmu.ac.in/,,200 (JavaScript shell),"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+मुंगेर विश्वविद्यालय,बिहार,विश्वविद्यालय,https://www.mungeruniversity.ac.in/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+जय प्रकाश विश्वविद्यालय छपरा,बिहार,विश्वविद्यालय,https://jpv.ac.in/,,200 (Node; curl 403),"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+नालंदा खुला विश्वविद्यालय,बिहार,विश्वविद्यालय,https://www.nalandaopenuniversity.com/,,200,"जाँच: खुली; छपता है: प्रवेश, रिजल्ट; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+RTPS / ServicePlus,बिहार,सेवा,https://serviceonline.bihar.gov.in/,,200,"जाँच: खुली; छपता है: जाति, आय, निवास प्रमाणपत्र; rtps.bihar.gov.in पर खाली सर्वर पेज है, उसका लिंक न दें",not opened,not opened,,
+7 निश्चय (MNSSBY),बिहार,योजना,https://www.7nishchay-yuvaupmission.bihar.gov.in/,https://www.7nishchay-yuvaupmission.bihar.gov.in/notifications,200,"जाँच: खुली; छपता है: Student Credit Card, स्वयं सहायता भत्ता, कुशल युवा",not opened,not opened,,
+e-Kalyan,बिहार,छात्रवृत्ति,https://ekalyan.bih.nic.in/,,timeout,"जाँच: पक्की नहीं हुई; छपता है: कन्या उत्थान, प्रोत्साहन राशि; नया पता तय नहीं कर सका",not opened,not opened,,
+Medhasoft,बिहार,छात्रवृत्ति,https://medhasoft.bihar.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: प्रोत्साहन राशि, DBT; पुराना medhasoft.bih.nic.in नहीं खुला",not opened,not opened,,
+PMS छात्रवृत्ति,बिहार,छात्रवृत्ति,https://pmsonline.bihar.gov.in/,,certificate expired,जाँच: पक्की नहीं हुई; छपता है: पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/BC/EBC); लिंक देने से पहले दोबारा जाँचें,not opened,not opened,,
+श्रम संसाधन विभाग,बिहार,विभाग,https://state.bihar.gov.in/labour/CitizenHome.html,,200,"जाँच: खुली; छपता है: रोज़गार मेला, श्रम योजनाएँ; मुझे राज्य का सामान्य पेज मिला, विभाग की सामग्री नहीं पढ़ सका",not opened,not opened,,
+BOCW (निर्माण श्रमिक),बिहार,योजना,https://bocwscheme.bihar.gov.in/,,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: श्रमिक पंजीकरण, सहायता; चेतावनी हटाकर भी पेज नहीं आया",not opened,not opened,,
+उद्यमी योजना,बिहार,योजना,https://udyami.bihar.gov.in/,,certificate expired,"जाँच: पक्की नहीं हुई; छपता है: मुख्यमंत्री उद्यमी, लघु उद्यमी; लिंक देने से पहले दोबारा जाँचें",not opened,not opened,,
+SSPMIS (पेंशन),बिहार,योजना,https://www.sspmis.bihar.gov.in/,,200,"जाँच: खुली; छपता है: वृद्धा, विधवा, दिव्यांग पेंशन",not opened,not opened,,
+DBT कृषि,बिहार,योजना,https://dbtagriculture.bihar.gov.in/,,200,"जाँच: खुली; छपता है: किसान पंजीकरण, अनुदान",not opened,not opened,,
+ई-सुविधा (समाज कल्याण),बिहार,योजना,https://esuvidha.bihar.gov.in/,,200,"जाँच: खुली; छपता है: दिव्यांग, विवाह सहायता वगैरह",not opened,not opened,,
+बिहार कौशल विकास मिशन,बिहार,योजना,https://www.biharskilldevelopmentmission.in/,,200,जाँच: खुली; छपता है: कौशल कोर्स; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; पुराना skillmissionbihar.org यहीं भेजता है,not opened,not opened,,
+बिहार सरकार (मुख्य पोर्टल),बिहार,पोर्टल,https://state.bihar.gov.in/main/CitizenHome.html,,200,जाँच: खुली; छपता है: सभी विभागों के लिंक; www.bihar.gov.in नहीं खुला,not opened,not opened,,
+बिहार गज़ट,बिहार,जाँच,https://egazette.bihar.gov.in/GazettePrinting/,,200,"जाँच: खुली; छपता है: नियमावली, अधिसूचना",not opened,not opened,,
+UPPSC,उत्तर प्रदेश,भर्ती,https://uppsc.up.nic.in/,https://uppsc.up.nic.in/CandidatePages/Notifications.aspx,200,"जाँच: खुली; छपता है: PCS, RO/ARO, कैलेंडर; uppsc.gov.in जैसा पता नहीं खुलता",not opened,not opened,,
+UPSSSC,उत्तर प्रदेश,भर्ती,https://upsssc.gov.in/,https://upsssc.gov.in/AllNotifications.aspx,200,"जाँच: खुली; छपता है: PET, लेखपाल, VDO",tell,free with source,https://upsssc.gov.in/OuterPages/HyperlinkingPolicy.aspx,2026-12-27
+UP पुलिस भर्ती बोर्ड,उत्तर प्रदेश,पुलिस,https://uppbpb.gov.in/,https://uppbpb.gov.in/Home/Notice,200,"जाँच: खुली; छपता है: सिपाही, SI",ask,ask,https://uppbpb.gov.in/Home/Hyperlink_Policy,2026-12-27
+UPESSC (शिक्षा सेवा चयन आयोग),उत्तर प्रदेश,भर्ती,https://www.upessc.up.gov.in/,https://www.upessc.up.gov.in/Home/Advertisment,200,"जाँच: खुली; छपता है: TGT, PGT, UPTET",not opened,not opened,,
+UP बोर्ड (UPMSP),उत्तर प्रदेश,बोर्ड,https://upmsp.edu.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, date sheet; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; रिजल्ट: results.upmsp.edu.in",not opened,not opened,,
+UP छात्रवृत्ति,उत्तर प्रदेश,छात्रवृत्ति,https://scholarship.up.gov.in/,,200,जाँच: खुली; छपता है: Pre/Post Matric,not opened,not opened,,
+इलाहाबाद हाई कोर्ट,उत्तर प्रदेश,न्यायालय,https://www.allahabadhighcourt.in/,,200,"जाँच: खुली; छपता है: RO, ARO, Group C/D; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+JPSC,झारखंड,भर्ती,https://www.jpsc.gov.in/,https://www.jpsc.gov.in/advertisement.php,200,जाँच: खुली; छपता है: राज्य सिविल सेवा,not opened,not opened,,
+JSSC,झारखंड,भर्ती,https://jssc.jharkhand.gov.in/,https://jssc.jharkhand.gov.in/whats-new,200,"जाँच: खुली; छपता है: CGL, सिपाही, शिक्षक; पुराना jssc.nic.in नहीं खुला",tell,ask,https://jssc.jharkhand.gov.in/website-policy,2026-12-27
+JAC (बोर्ड),झारखंड,बोर्ड,https://jac.jharkhand.gov.in/jac/,https://jac.jharkhand.gov.in/jac/notice.html,200,"जाँच: खुली; छपता है: 10वीं/12वीं, JTET; लिंक से पहले अनुमति माँगता है। रिजल्ट: jacresults.com",ask,ask,https://jac.jharkhand.gov.in/hyperlink-policy.html,2026-12-27
+JCECEB,झारखंड,प्रवेश परीक्षा,https://jceceb.jharkhand.gov.in/,,200,"जाँच: खुली; छपता है: इंजीनियरिंग, पॉलिटेक्निक",not opened,not opened,,
+MPPSC,मध्य प्रदेश,भर्ती,https://mppsc.mp.gov.in/,https://mppsc.mp.gov.in/Advertisement,200,"जाँच: खुली; छपता है: राज्य सेवा, वन सेवा",tell,not stated,https://mppsc.mp.gov.in/hyperlink-policy,2026-12-27
+MPESB (कर्मचारी चयन मंडल),मध्य प्रदेश,भर्ती,https://esb.mp.gov.in/,,200,"जाँच: खुली; छपता है: पटवारी, पुलिस, शिक्षक",not opened,not opened,,
+MP बोर्ड (MPBSE),मध्य प्रदेश,बोर्ड,https://mpbse.mp.gov.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, date sheet; पुराना mpbse.nic.in नहीं खुला",not opened,not opened,,
+CGPSC,छत्तीसगढ़,भर्ती,https://psc.cg.gov.in/,,200,जाँच: खुली; छपता है: राज्य सेवा,not opened,not opened,,
+CG व्यापम,छत्तीसगढ़,भर्ती,https://vyapamcg.cgstate.gov.in/,,200,"जाँच: खुली; छपता है: पटवारी, शिक्षक, TET; पुराना vyapam.cgstate.gov.in नहीं खुला",not opened,not opened,,
+CG बोर्ड (CGBSE),छत्तीसगढ़,बोर्ड,https://cgbse.nic.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, date sheet",not opened,not opened,,
+RPSC,राजस्थान,भर्ती,https://rpsc.rajasthan.gov.in/,https://rpsc.rajasthan.gov.in/news,200,"जाँच: खुली; छपता है: RAS, शिक्षक ग्रेड 1/2",not opened,not opened,,
+RSSB (राजस्थान कर्मचारी चयन बोर्ड),राजस्थान,भर्ती,https://rssb.rajasthan.gov.in/,,500,"जाँच: पक्की नहीं हुई; छपता है: पटवारी, LDC, CET; पुराना rsmssb.rajasthan.gov.in खुला",not opened,not opened,,
+राजस्थान भर्ती पोर्टल,राजस्थान,भर्ती (आवेदन),https://recruitment.rajasthan.gov.in/,,200 (Node; curl 503),"जाँच: खुली; छपता है: RPSC/RSSB फॉर्म; पहली बार 503, दूसरी बार Node से खुली",not opened,not opened,,
+राजस्थान पुलिस,राजस्थान,पुलिस,https://police.rajasthan.gov.in/,,200,जाँच: खुली; छपता है: सिपाही,not opened,not opened,,
+राजस्थान बोर्ड (RBSE),राजस्थान,बोर्ड,https://rajeduboard.rajasthan.gov.in/,,200 (page shows Error),"जाँच: पक्की नहीं हुई; छपता है: 10वीं/12वीं, REET; मुख्य पेज दोबारा जाँचें",not opened,not opened,,
+DSSSB,दिल्ली,भर्ती,https://dsssb.delhi.gov.in/,https://dsssb.delhi.gov.in/dsssb-vacancies,200,"जाँच: खुली; छपता है: TGT/PGT, क्लर्क, जेल वार्डर; dsssbonline.nic.in पर प्रमाणपत्र की गड़बड़ी",not stated,ask,https://dsssb.delhi.gov.in/dsssb/copyright-policy,2026-12-27
+दिल्ली पुलिस,दिल्ली,पुलिस,https://delhipolice.gov.in/,,200 (Node; curl TLS error),"जाँच: खुली; छपता है: Constable, HC (भर्ती SSC से)",not opened,not opened,,
+HPSC,हरियाणा,भर्ती,https://hpsc.gov.in/en-us/,,200,"जाँच: खुली; छपता है: HCS, PGT",not opened,not opened,,
+HSSC,हरियाणा,भर्ती,https://hssc.gov.in/,https://hssc.gov.in/advertisement,200,"जाँच: खुली; छपता है: CET, सिपाही, Group C/D",not opened,not opened,,
+हरियाणा बोर्ड (BSEH),हरियाणा,बोर्ड,https://bseh.org.in/home,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, HTET; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ",not opened,not opened,,
+PPSC,पंजाब,भर्ती,https://ppsc.gov.in/,,200,जाँच: खुली; छपता है: राज्य सिविल सेवा,not opened,not opened,,
+PSSSB,पंजाब,भर्ती,https://sssb.punjab.gov.in/,,200,"जाँच: खुली; छपता है: क्लर्क, पटवारी",not opened,not opened,,
+पंजाब बोर्ड (PSEB),पंजाब,बोर्ड,https://www.pseb.ac.in/,,403 (bot check),"जाँच: पक्की नहीं हुई; छपता है: 10वीं/12वीं, PSTET; .gov.in/.nic.in नहीं; भरोसे की सूची में डालने से पहले छपे विज्ञापन से मिलाएँ; ब्राउज़र में खुद देखें",not opened,not opened,,
+UKPSC,उत्तराखंड,भर्ती,https://psc.uk.gov.in/,https://psc.uk.gov.in/exam%20calendar,200,जाँच: खुली; छपता है: PCS और दूसरी राज्य परीक्षाएँ,not opened,not opened,,
+UKSSSC,उत्तराखंड,भर्ती,https://sssc.uk.gov.in/,https://sssc.uk.gov.in/exam-calender/,200,"जाँच: खुली; छपता है: समूह-ग, सिपाही",not stated,ask,https://sssc.uk.gov.in/website-policies/,2026-12-27
+उत्तराखंड बोर्ड (UBSE),उत्तराखंड,बोर्ड,https://ubse.uk.gov.in/,,200,"जाँच: खुली; छपता है: 10वीं/12वीं, UTET",not opened,not opened,,
+WBPSC,पश्चिम बंगाल,भर्ती,https://psc.wb.gov.in/,,200,"जाँच: खुली; छपता है: WBCS, Clerkship; पुराना wbpsc.gov.in नहीं खुला; wbpsc.in बिकाऊ डोमेन है",not opened,not opened,,
+WBSSC,पश्चिम बंगाल,भर्ती,https://www.westbengalssc.com/,,200,जाँच: खुली; छपता है: शिक्षक (SLST); .gov.in/.nic.in नहीं; सरकारी साइट wbbse.wb.gov.in पर इसका लिंक मिला,not opened,not opened,,
+WB पुलिस भर्ती बोर्ड,पश्चिम बंगाल,पुलिस,https://prb.wb.gov.in/,,200,"जाँच: खुली; छपता है: Constable, SI",not opened,not opened,,
+WB माध्यमिक बोर्ड,पश्चिम बंगाल,बोर्ड,https://wbbse.wb.gov.in/,,200,जाँच: खुली; छपता है: माध्यमिक (10वीं),not opened,not opened,,
+WB उच्च माध्यमिक परिषद्,पश्चिम बंगाल,बोर्ड,https://wbchse.wb.gov.in/,,200,जाँच: खुली; छपता है: 12वीं,not opened,not opened,,
+WB स्वास्थ्य भर्ती बोर्ड,पश्चिम बंगाल,स्वास्थ्य,https://www.hrb.wb.gov.in/,,200,"जाँच: खुली; छपता है: Staff Nurse, डॉक्टर",not opened,not opened,,
+MPSC,महाराष्ट्र,भर्ती,https://mpsc.gov.in/,,200,"जाँच: खुली; छपता है: राज्य सेवा, Group B/C; फॉर्म: mpsconline.gov.in",not opened,not opened,,
+महाराष्ट्र बोर्ड (MSBSHSE),महाराष्ट्र,बोर्ड,https://mahahsscboard.in/,,200 (JavaScript shell),जाँच: खुली; छपता है: SSC/HSC; .gov.in/.nic.in नहीं; सरकारी साइट education.maharashtra.gov.in पर इसका लिंक मिला,not opened,not opened,,
+GPSC,गुजरात,भर्ती,https://gpsc.gujarat.gov.in/,,200 (Node; curl timeout),जाँच: खुली; छपता है: Class 1/2,not opened,not opened,,
+GSSSB,गुजरात,भर्ती,https://gsssb.gujarat.gov.in/,,200,जाँच: खुली; छपता है: Class 3,not opened,not opened,,
+OJAS,गुजरात,भर्ती (आवेदन),https://ojas.gujarat.gov.in/,,200,"जाँच: खुली; छपता है: गुजरात के सभी फॉर्म; मुख्य पेज नहीं खुला, विज्ञापन सूची वाला पेज खुला",not opened,not opened,,
+OPSC,ओडिशा,भर्ती,https://opsc.gov.in/,https://opsc.gov.in/recruitment_calendar/,200,"जाँच: खुली; छपता है: OCS, ASO, डॉक्टर",not opened,not opened,,
+OSSC,ओडिशा,भर्ती,https://www.ossc.gov.in/,,200,"जाँच: खुली; छपता है: CGL, शिक्षक",not opened,not opened,,
+OSSSC,ओडिशा,भर्ती,https://www.osssc.gov.in/,,200,"जाँच: खुली; छपता है: RI, ARI, नर्सिंग",not opened,not opened,,
+HPPSC,हिमाचल,भर्ती,https://hppsc.hp.gov.in/,,200,जाँच: खुली; छपता है: HAS; www वाला पता प्रमाणपत्र की गलती देता है,not opened,not opened,,
+JKSSB,जम्मू-कश्मीर,भर्ती,https://jkssb.nic.in/,,200,"जाँच: खुली; छपता है: क्लर्क, SI",not opened,not opened,,
+APSC,असम,भर्ती,https://apsc.nic.in/,,200,जाँच: खुली; छपता है: CCE,not opened,not opened,,
+TNPSC,तमिलनाडु,भर्ती,https://www.tnpsc.gov.in/,,200,"जाँच: खुली; छपता है: Group 1, 2, 4",not opened,not opened,,
+केरल PSC,केरल,भर्ती,https://www.keralapsc.gov.in/,,200,जाँच: खुली; छपता है: सभी राज्य भर्ती,ask,free with source,https://keralapsc.gov.in/hyperlinking-policy,2026-12-27
+TGPSC,तेलंगाना,भर्ती,https://www.tgpsc.gov.in/,,200,जाँच: खुली; छपता है: Group 1 से 4,not opened,not opened,,
+APPSC,आंध्र प्रदेश,भर्ती,https://psc.ap.gov.in/,,200,"जाँच: खुली; छपता है: Group 1, 2",not opened,not opened,,
+जिलों की फ़ाइलें (S3WaaS भंडार),केंद्र,पोर्टल,https://cdn.s3waas.gov.in/,,,"जिले की सरकारी साइटों के नोटिस की PDF यहीं रखी रहती है; यह पता अकेले नहीं खुलता। नियम हर जिले की अपनी साइट का चलता है: 141 साइटें खोलीं, कॉपी से पहले सब अनुमति माँगती हैं। लिंक पर ज़्यादातर चुप हैं; चंद्रपुर (chanda.nic.in) लिंक से पहले भी अनुमति माँगता है",not stated,ask,https://yavatmal.nic.in/website-policies/,2026-12-27
+जिला अदालत और राज्य दफ्तरों की फ़ाइलें (S3WaaS भंडार),केंद्र,पोर्टल,https://cdnbbsr.s3waas.gov.in/,,,"ज़्यादातर जिला अदालत और विधिक सेवा प्राधिकरण के नोटिस की PDF। नियम उसी अदालत या दफ्तर की साइट का चलता है: अदालत वाली 47 साइटें स्रोत लिखकर कॉपी करने देती हैं, बाकी 7 पहले अनुमति माँगती हैं; लिंक पर कोई नियम नहीं मिला",not stated,ask,https://sssc.uk.gov.in/website-policies/,2026-12-27
+छत्तीसगढ़ आँगनवाड़ी भर्ती,छत्तीसगढ़,भर्ती (आवेदन),https://aww.e-bharti.in/,https://aww.e-bharti.in/advertiesments,,जाँच (27 दिसंबर): खुली; छपता है: आँगनवाड़ी कार्यकर्ता और सहायिका; .gov.in/.nic.in नहीं; जशपुर जिले की साइट पर इसका लिंक मिला; नीचे लिखा है कि सारी सामग्री विभाग की है,not stated,not stated,https://aww.e-bharti.in/,2026-12-27
+टाटा मेमोरियल सेंटर (TMC),केंद्र,स्वास्थ्य,https://tmc.gov.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: रेज़िडेंट, प्रोजेक्ट, अस्पताल स्टाफ",tell,ask,https://tmc.gov.in/TERMPOLI,2026-12-27
+केरल PSC आवेदन पोर्टल,केरल,भर्ती (आवेदन),https://thulasi.psc.kerala.gov.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: फॉर्म और प्रोफाइल; अपना कोई नियम नहीं लिखा, पर इसी आयोग की मुख्य साइट keralapsc.gov.in लिंक से पहले अनुमति माँगती है",not stated,not stated,https://thulasi.psc.kerala.gov.in/,2026-12-27
+AIIMS दिल्ली,केंद्र,स्वास्थ्य,https://aiims.edu/,,,"जाँच (27 दिसंबर): खुली; छपता है: प्रोजेक्ट रिसर्च, डाटा एंट्री ऑपरेटर; लिंक से पहले अनुमति माँगता है",ask,ask,https://aiims.edu/index.php/en/disclaimer?id=6921,2026-12-27
+JIPMER पुडुचेरी,केंद्र,स्वास्थ्य,https://jipmer.edu.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: प्रोजेक्ट स्टाफ, डाटा एंट्री ऑपरेटर",tell,ask,https://jipmer.edu.in/website-policy,2026-12-27
+IIT इंदौर,केंद्र,भर्ती,https://www.iiti.ac.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: JRF, प्रोजेक्ट, सहायक स्टाफ; नीति वाले नाम हैं, पर उनके पीछे कोई पेज नहीं खुलता",not stated,not stated,https://www.iiti.ac.in/,2026-12-27
+IARI पूसा,केंद्र,विज्ञान,https://iari.res.in/en/index.php,,,"जाँच (27 दिसंबर): खुली; छपता है: यंग प्रोफेशनल, JRF, प्रोजेक्ट असिस्टेंट; नीति का पेज नहीं मिला",not stated,not stated,https://iari.res.in/en/index.php,2026-12-27
+KEA कर्नाटक,कर्नाटक,भर्ती और प्रवेश,https://cetonline.karnataka.gov.in/kea/,,,"जाँच (27 दिसंबर): खुली; छपता है: राज्य की भर्तियाँ, CET; ""Terms"" वाले पेज पर सिर्फ दाखिले के नियम हैं",not stated,not stated,https://cetonline.karnataka.gov.in/kea/Terms.html,2026-12-27
+IIT कानपुर,केंद्र,भर्ती,https://iitk.ac.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: प्रोजेक्ट इंजीनियर, JRF; नीति का पेज नहीं मिला",not stated,not stated,https://iitk.ac.in/,2026-12-27
+दिल्ली विश्वविद्यालय,दिल्ली,विश्वविद्यालय,https://www.du.ac.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: लैब स्टाफ, अतिथि शिक्षक, JRF; ""Disclaimer"" में लिंक या कॉपी का नियम नहीं",not stated,not stated,https://www.du.ac.in/index.php?page=disclaimer,2026-12-27
+ANGRAU (कृषि विश्वविद्यालय),आंध्र प्रदेश,विश्वविद्यालय,https://angrau.ac.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: टीचिंग एसोसिएट, रिसर्च एसोसिएट; नीति वाले नाम हैं, पर उनके पीछे कोई पेज नहीं खुलता",not stated,not stated,https://angrau.ac.in/,2026-12-27
+ECHS (पूर्व सैनिक स्वास्थ्य योजना),केंद्र,स्वास्थ्य,https://www.echs.gov.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: पॉलीक्लिनिक का संविदा स्टाफ; ""Website Policy"" लिखा है, पर उस पर लिंक नहीं लगा",not stated,not stated,https://www.echs.gov.in/,2026-12-27
+FOCUS मिज़ोरम,मिज़ोरम,विभाग,https://focus.mizoram.gov.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: परियोजना के पद; ""Disclaimer"" में लिंक या कॉपी का नियम नहीं",not stated,not stated,https://focus.mizoram.gov.in/page/disclaimer,2026-12-27
+"ACTREC (टाटा मेमोरियल, नवी मुंबई)",केंद्र,स्वास्थ्य,https://actrec.gov.in/,,,जाँच (27 दिसंबर): खुली; छपता है: सीधे इंटरव्यू वाले पद,tell,ask,https://actrec.gov.in/index.php/hyperlink-policy,2026-12-27
+दिल्ली स्वास्थ्य विभाग,दिल्ली,स्वास्थ्य,https://health.delhi.gov.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: अस्पतालों के नोटिस; नीति के पेज खुलते हैं, पर उन पर ""No content available"" लिखा है",not stated,not stated,https://health.delhi.gov.in/health/hyperlink-policy,2026-12-27
+JNU,केंद्र,विश्वविद्यालय,https://jnu.ac.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: JRF, प्रोजेक्ट",tell,ask,https://www.jnu.ac.in/website-policy,2026-12-27
+KPESRB (केरल की सरकारी कंपनियाँ),केरल,भर्ती,https://kpesrb.kerala.gov.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: केरल की सरकारी कंपनियों की भर्ती; ""Policy"" पेज सिर्फ फीस के बारे में है",not stated,not stated,https://kpesrb.kerala.gov.in/policy/,2026-12-27
+IIT खड़गपुर (ERP पोर्टल),केंद्र,भर्ती (आवेदन),https://erp.iitkgp.ac.in/,,,"जाँच (27 दिसंबर): खुली; छपता है: प्रोजेक्ट, JRF; अपना नियम नहीं लिखा; मुख्य साइट लिखती है कि सामग्री पर कॉपीराइट है, पर अनुमति का तरीका नहीं बताती",not stated,not stated,https://www.iitkgp.ac.in/legal-disclaimer,2026-12-27
+केरल हाई कोर्ट भर्ती,केरल,न्यायालय,https://hckrecruitment.keralacourts.in/hckrecruitment/,,,जाँच (27 दिसंबर): खुली; छपता है: हाई कोर्ट और जिला अदालतों के पद; .gov.in/.nic.in नहीं; नीति का पेज नहीं मिला,not stated,not stated,https://hckrecruitment.keralacourts.in/hckrecruitment/,2026-12-27

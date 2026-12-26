@@ -60,7 +60,7 @@
   const send = async (title, url, b) => {
     try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'कॉपी हो गया'; say('कॉपी हो गया'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
   };
-  const go = $('#share'); if (go && post) go.addEventListener('click', () => send(post.dataset.title, location.origin + location.pathname, go));
+  const go = $('#share'); if (go) go.hidden = false; if (go && post) go.addEventListener('click', () => send(post.dataset.title, location.origin + location.pathname, go));
 
   // Vacancies kept on this phone, and the sheet that opens when a row is touched.
   const KEY = 'fd-list', kept = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, 500) : []; } catch { return []; } };
@@ -98,7 +98,7 @@
       const t = ('आखिरी तारीख: ' + post.dataset.title).replace(/([\\;,])/g, '\\$1');
       const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//HI', 'BEGIN:VEVENT', 'UID:' + post.dataset.slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       const a = make('a');
-      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर सेव करें'; setTimeout(() => { ics.textContent = was; }, 4000);
+      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); say('कैलेंडर की फाइल बन गई'); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर सेव करें'; setTimeout(() => { ics.textContent = was; }, 4000);
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
   }

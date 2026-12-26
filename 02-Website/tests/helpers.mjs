@@ -2,6 +2,7 @@ import { mkdtempSync, mkdirSync, cpSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { codeMark, identity } from '../tools/publish.mjs';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** A throwaway copy of the project in the system temp folder; the real content is never touched by tests. */
 export function sandbox(t, { posts = [], config = {} } = {}) {
@@ -24,4 +25,8 @@ export const post = (o = {}) => ({
 });
 export const TODAY = '2027-01-05';
 /** The first publish from a computer always asks once; this answers it. `go` takes the options of publish(). */
+/** As if run-tests.mjs had just passed on this copy. */
+export const tested = (dir) => { mkdirSync(join(dir, 'data'), { recursive: true }); writeFileSync(join(dir, 'data', 'tests.json'), JSON.stringify({ code: codeMark(identity(dir).code) })); };
+/** The first real sending asks everything once more; this answers it. */
+export const sendYes = (go, dir) => { tested(dir); const r = go({ send: true }); if (r.code !== 2) throw new Error('first sending did not ask: ' + r.code + ' ' + r.text); return go({ send: true, accept: r.key }); };
 export const firstYes = (go) => { const r = go({}); if (r.code !== 2 || !/पहली बार/.test(r.text)) throw new Error('first publish did not ask: ' + r.code + ' ' + r.text); return go({ accept: r.key }); };

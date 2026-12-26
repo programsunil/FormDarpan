@@ -36,7 +36,7 @@ HetrixTools इसलिए कि सर्टिफिकेट, डोमे�
 1. [ ] hetrixtools.com खुद टाइप करके खोलें और **Start free** दबाएँ। गुप्त ईमेल दें और अलग लंबा पासवर्ड रखें।
 2. [ ] Telegram में एक निजी **group** बनाएँ, जैसे "साइट की घंटी"। उसमें आप और **एक भरोसेमंद दूसरा आदमी** हो। आप सो रहे हों तो वह आपको फोन कर सके।
 3. [ ] उसी group में bot जोड़ें। उसका पूरा नाम यही है: `hetrixtools_bot`। फिर group में `/start` लिखें। जो नंबर आए उसे निशान (-) के साथ कॉपी करें।
-4. [ ] HetrixTools में **Contact Lists → Default Contact** खोलें और **Telegram** वाले खाने में वही नंबर डालकर सेव करें।
+4. [ ] HetrixTools में **Contact Lists** खोलें और पहले से बनी सूची (Default Contact) बदलें। **Add a channel → Telegram** दबाएँ, **Chat ID** में वही नंबर डालें और **Save changes** दबाएँ ([उनकी गाइड](https://docs.hetrixtools.com/telegram-integration-group-notifications/))।
 5. [ ] **Uptime Monitors → Add Monitor → Website**। फिर ये भरें:
 
 | खाना | क्या भरें |
@@ -62,7 +62,7 @@ HetrixTools इसलिए कि सर्टिफिकेट, डोमे�
 
 ## AdSense: कब और कैसे
 
-**आवेदन:** 30 से 50 पूरी पोस्ट होने पर। Google ने कोई गिनती नहीं लिखी; यह हमारी अपनी सीमा है। साइट Search Console में पक्की हो चुकी है तो AdSense उसे ही मान लेता है। **मंज़ूरी से पहले साइट में Google का कोई कोड न लगाएँ।**
+**आवेदन:** 30 से 50 पूरी पोस्ट होने पर। Google ने कोई गिनती नहीं लिखी; यह हमारी अपनी सीमा है। साइट Search Console में पक्की हो चुकी है तो AdSense उसे ही मान लेता है ([Google](https://support.google.com/adsense/answer/12176698?hl=en))। **मंज़ूरी से पहले साइट में Google का कोई कोड न लगाएँ।**
 
 **विज्ञापन चालू करने से पहले एक काम बाकी है:** भारत में सहमति के मुख्य नियम **13 मई 2027** से लागू होंगे ([डेटा बोर्ड के सवाल-जवाब](https://dpbi.gov.in/faqs/), सवाल 3)। अभी हमारी साइट में "विज्ञापन ठीक है / नहीं" पूछने वाली पट्टी **बनी नहीं है**। विज्ञापन जब भी चालू करना हो, और देर से देर अप्रैल 2027 में, मुझे यह पट्टी और "विज्ञापन की पसंद बदलें" वाला लिंक बनाने को कहें। वकील से भी पूछें कि हमें यह कब से चाहिए।
 
@@ -82,12 +82,12 @@ HetrixTools इसलिए कि सर्टिफिकेट, डोमे�
 2. छोटी पोस्ट पर 1, बीच की पर 2 और लंबी पर 3 विज्ञापन अपने-आप लगते हैं। होम और सूची वाले पेज पर एक भी नहीं। इसे बढ़ाने से कमाई नहीं, जोखिम बढ़ता है।
 3. साथ में दूसरा विज्ञापन नेटवर्क न जोड़ें, खासकर पीछे से खुलने वाला (popunder)।
 
-पैसा: कुल 100 डॉलर होने पर बैंक में आता है। 10 डॉलर पर Google डाक से PIN भेजता है, इसलिए पता बैंक वाला ही लिखें।
+पैसा: कुल 100 डॉलर होने पर बैंक में आता है। 10 डॉलर पर Google पहले पहचान पत्र देखता है, फिर डाक से PIN भेजता है ([Google की गाइड](https://support.google.com/adsense/answer/1709858?hl=en))। इसलिए नाम बैंक वाला और पता वह लिखें जहाँ डाक पहुँचती हो।
 
 ## सुरक्षा के लिए Cloudflare में
 
 - [ ] **DNS → Settings → DNSSEC** चालू करें।
-- [ ] **SSL/TLS → Edge Certificates → Certificate Transparency Monitoring** चालू करें। कोई आपके नाम का नकली सर्टिफिकेट बनाए तो ईमेल आएगा।
+- [ ] **SSL/TLS → Edge Certificates → Certificate Transparency Monitoring** चालू करें, फिर **Add Email** दबाकर गुप्त ईमेल डालें। ईमेल न डालें तो सूचना नहीं आती। Cloudflare के बाहर कोई आपके नाम का सर्टिफिकेट बनाए तो ईमेल आएगा ([Cloudflare की गाइड](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/certificate-transparency-monitoring/))।
 - [ ] **Bot Fight Mode बंद रखें।** वह पाठक के फोन में `__cf_bm` नाम की कुकी रखता है ([Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/)), और हमारा कुकी वाला पेज कहता है कि हम कोई कुकी नहीं रखते।
 - [ ] **DNS → Records** के पेज की एक फोटो लें और कागज़ वाली फाइल में रखें। हर महीने इसी से मिलाना है।
 
@@ -100,7 +100,7 @@ HetrixTools इसलिए कि सर्टिफिकेट, डोमे�
 | **Pages → Project updates** | नई साइट चढ़ी (Deployment success) या नहीं चढ़ी (failed) | **आपने कुछ भेजा नहीं और ईमेल आया, तो यह हमले का निशान है।** [यह कागज़](../06-Security/03-hack-ho-jaye-to.md) खोलें |
 | **Security Insights** | Cloudflare को आपके खाते की सेटिंग में कमी दिखी | पढ़ें, समझ न आए तो मुझे दिखाएँ |
 | **Abuse report** | किसी ने आपकी साइट की शिकायत की | उसी दिन पढ़ें और [जवाब वाला कागज़](../05-Legal/02-shikayat-aaye-to.md) देखें |
-| **New Blocks** | Cloudflare ने साइट का कोई हिस्सा रोक दिया | वजह ठीक करें, फिर dashboard में review माँगें |
+| **New Blocks** | Cloudflare ने साइट का कोई हिस्सा रोक दिया | वजह ठीक करें, फिर **Blocked Content** पन्ने पर **Request Review** दबाएँ |
 
 ये ईमेल गुप्त ईमेल पर आएँगे। इसलिए वह ईमेल आपके फोन में जुड़ा हो और उसकी सूचना चालू हो ([कैसे](../06-Security/01-shuruaati-suraksha.md))।
 

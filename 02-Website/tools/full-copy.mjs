@@ -39,6 +39,7 @@ const README = `यह फॉर्म दर्पण की पूरी क�
 code.bundle        पूरा कोड, पोस्ट, गाइड और उनके पुराने रूप (git)
 backup-....json    सबसे नया बैकअप: पोस्ट, भर्ती सूची, नीति पेज, सेटिंग
 audit.jsonl        किसने कब क्या किया
+releases.jsonl     कौन सा रूप कब ऑनलाइन गया
 
 नए कंप्यूटर पर वापस लाना:
 1. nodejs.org से Node.js LTS और git-scm.com से Git for Windows लगाएँ।
@@ -50,6 +51,7 @@ audit.jsonl        किसने कब क्या किया
 export function collect(root = ROOT, git = runGit) {
   const files = new Map([['PADHEN.txt', Buffer.from(README)]]), say = [], home = resolve(root, '..'), name = createStore(root).backup().name; files.set(name, readFileSync(join(root, 'data', 'backups', name)));
   const log = join(root, 'data', 'audit.jsonl'); if (existsSync(log)) files.set('audit.jsonl', readFileSync(log));
+  const sendings = join(root, 'data', 'releases.jsonl'); if (existsSync(sendings)) files.set('releases.jsonl', readFileSync(sendings));
   if (existsSync(join(home, '.git'))) {
     const s = git(['status', '--porcelain'], home).text.split('\n').filter(Boolean).length; if (s) say.push(`${s} फाइलों के नए बदलाव अभी इतिहास में दर्ज नहीं हैं; बैकअप में पोस्ट और भर्तियों का नया रूप है, कोड का नहीं।`);
     const tmp = mkdtempSync(join(tmpdir(), 'copy-')), f = join(tmp, 'code.bundle'); try { const r = git(['bundle', 'create', f, '--all'], home); if (r.code) throw new Error('कोड की कॉपी नहीं बनी: ' + r.out.slice(-300)); files.set('code.bundle', readFileSync(f)); } finally { rmSync(tmp, { recursive: true, force: true }); }

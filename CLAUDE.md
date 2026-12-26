@@ -7,7 +7,7 @@ Hindi static site that lists open government vacancies. Plain Node.js (24.7 or n
 1. [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md): where things stand, what waits for the owner
 2. [00-Yojana/01-kya-bana-rahe-hain.md](00-Yojana/01-kya-bana-rahe-hain.md): what is built, what is deliberately not
 3. [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md): every demand of the [master prompt](docs/MASTER_PROMPT.md) with evidence
-4. For the part you touch: [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_AND_API](docs/DATA_AND_API.md), [SECURITY](docs/SECURITY.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SEO](docs/SEO.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [GROWTH_AND_MONEY](docs/GROWTH_AND_MONEY.md)
+4. For the part you touch: [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_AND_API](docs/DATA_AND_API.md), [SECURITY](docs/SECURITY.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SEO](docs/SEO.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [GROWTH_AND_MONEY](docs/GROWTH_AND_MONEY.md), [TESTING](docs/TESTING.md), [BACKUP_RECOVERY](docs/BACKUP_RECOVERY.md)
 
 ## Who you are here
 
@@ -19,7 +19,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 |---|---|
 | Build to a folder of your own | `node build.mjs --out <scratch folder>` |
 | One test file | `node --test tests/<name>.test.mjs` |
-| All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three) |
+| All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three). Before a release `node tools/run-tests.mjs`: the same tests, and publishing asks for its pass |
 | Every link and button on phone and computer | `node tools/check-screen.mjs <folder> [page/ ...]` |
 | Small screens, big letters, keyboard, contrast | `node tools/check-access.mjs <folder> [--shots <folder>]` |
 | Links in the posts | `node tools/check-links.mjs` |

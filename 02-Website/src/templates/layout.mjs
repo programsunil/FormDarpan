@@ -13,7 +13,8 @@ const MORE = [['/sabhi-bharti/', 'सभी भर्तियाँ'], ['/admit
 export const trail = (crumbs) => html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">होम</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>`;
 
 /** Only places where there is something to read: a kind without a single post is not offered. */
-export const moreLinks = (ctx) => MORE.filter(([h]) => { if (h === '/exam-calendar/') return comingExams(ctx).length > 0; const t = Object.keys(TYPES).find((k) => `/${TYPES[k].path}/` === h); return !t || ctx.posts.some((p) => p.type === t); });
+const kindsOf = new WeakMap(), kinds = (ctx) => { if (!kindsOf.has(ctx)) kindsOf.set(ctx, new Set(ctx.posts.map((p) => p.type))); return kindsOf.get(ctx); }; // asked for on every page, counted once
+export const moreLinks = (ctx) => MORE.filter(([h]) => { if (h === '/exam-calendar/') return comingExams(ctx).length > 0; const t = Object.keys(TYPES).find((k) => `/${TYPES[k].path}/` === h); return !t || kinds(ctx).has(t); });
 
 const SOCIAL = { telegram: 'Telegram', whatsapp: 'WhatsApp चैनल', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X' };
 

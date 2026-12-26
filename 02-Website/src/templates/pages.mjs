@@ -39,7 +39,7 @@ export function toolsPage(ctx) {
   return layout(ctx, { title: 'मेरी सूची और फॉर्म भरने के मुफ्त टूल्स', desc: 'रखी हुई भर्तियाँ, उम्र कैलकुलेटर और फोटो-हस्ताक्षर का साइज़ छोटा करने का टूल। फाइल आपके फोन से बाहर नहीं जाती।', path: '/tools/', ads: false, crumbs: [['/tools/', 'मेरी सूची']], scripts: ['lookup.js', 'saved.js'],
     body: inner('मेरी सूची', 'यह सूची सिर्फ इसी फोन या कंप्यूटर में रहती है।', [['/tools/', 'मेरी सूची']], html`<ol class="rows" id="rows" data-src="${ctx.data}"></ol><section class="news"><ul id="saved"></ul></section><p id="saved-none" class="empty">अभी कुछ सेव नहीं है। किसी भी भर्ती को खोलकर "मेरी सूची में रखें" दबाएँ।</p>
 <section class="links2"><h2>फॉर्म भरने के टूल</h2><ul><li><a href="/mere-liye/">मेरे लिए कौन-सी भर्ती है</a></li><li><a href="/tools/umar-calculator/">उम्र कैलकुलेटर</a></li><li><a href="/tools/photo-resize/">फोटो और हस्ताक्षर छोटे करें</a></li><li><a href="/last-date/">आखिरी तारीख की सूची</a></li></ul></section>
-<p class="note">फोन किसी और का है या साइबर कैफे में हैं? <button type="button" class="mini" id="wipe">इस फोन से मेरी सूची और देखे हुए पेज मिटाएँ</button></p>`) });
+<p class="note">फोन किसी और का है या साइबर कैफे में हैं? <button type="button" class="mini" id="wipe" hidden>इस फोन से मेरी सूची और देखे हुए पेज मिटाएँ</button></p>`) });
 }
 
 export function agePage(ctx) {

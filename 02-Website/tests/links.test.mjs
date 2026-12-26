@@ -95,3 +95,11 @@ test('a broken link stays on the list until it was opened again, also when a run
   await run(dir, (u) => new Response('', { status: u.endsWith('/apply') ? 404 : 200 }), at('2027-01-05')); assert.equal(last().bad.length, 1); await run(dir, () => new Response(''), { ...at('2027-01-06'), limit: -1 }); assert.equal(last().bad.length, 1, 'not reached'); assert.ok(last().skipped > 0);
   await run(dir, () => new Response('ok'), at('2027-01-07')); assert.equal(last().bad.length, 0); assert.equal(last().never, 0);
 });
+
+test('sites that want to be asked first: their vacancies stay off the live site until the permission is written down', (t) => {
+  const dir = sandbox(t, { posts: [] }), v = (id, host) => ({ id, org: 'Test Office', orgHi: 'विभाग', title: 'Clerk', titleHi: 'क्लर्क ' + id, posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', applyEnd: '2027-02-01', notice: `https://${host}/n.pdf`, mode: 'offline', checkedOn: '2027-01-01' });
+  mkdirSync(join(dir, 'content'), { recursive: true }); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: [v('khuli', 'patna.nic.in'), v('poochho', 'www.esic.gov.in'), v('do-jawab', 'igrua.gov.in')] }));
+  const list = (o, hosts) => { writeFileSync(join(dir, 'ask-first.json'), JSON.stringify({ hosts })); const f = join(dir, 'site.config.json'); writeFileSync(f, JSON.stringify({ ...JSON.parse(readFileSync(f, 'utf8')), askFirst: '', ...o })); const r = build({ root: dir, today: TODAY, production: true, write: false }); return [r.open, r.warnings.filter((w) => /पूछने को कहती/.test(w)).length]; };
+  const esic = { host: 'esic.gov.in', kind: 'ask', allowedOn: '' }, two = { host: 'igrua.gov.in', kind: 'unclear', allowedOn: '' };
+  assert.deepEqual(list({}, [esic, two]), [2, 1]); assert.deepEqual(list({ askFirst: 'show' }, [esic, two]), [3, 1]); assert.deepEqual(list({}, [{ ...esic, allowedOn: '2027-01-03' }, two]), [3, 0]); assert.equal(build({ root: dir, today: TODAY, write: false }).open, 3, 'on this computer everything is seen');
+});
