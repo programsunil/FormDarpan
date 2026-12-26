@@ -16,7 +16,7 @@
 
 | फोल्डर | क्या है | कब पढ़ें |
 |---|---|---|
-| [00-Yojana](00-Yojana/01-kya-bana-rahe-hain.md) | साइट किसके लिए और क्या, 21 बिंदुओं की [जाँच-सूची](00-Yojana/02-jaanch-soochi.md), [खातों की सूची](00-Yojana/03-khaton-ki-suchi.md) | **पहले यही** |
+| [00-Yojana](00-Yojana/01-kya-bana-rahe-hain.md) | साइट किसके लिए और क्या, 21 बिंदुओं की [जाँच-सूची](00-Yojana/02-jaanch-soochi.md), [पूरे भारत की भर्ती रिपोर्ट](00-Yojana/07-pure-bharat-ki-report.md), [खातों की सूची](00-Yojana/03-khaton-ki-suchi.md) | **पहले यही** |
 | [01-Research](01-Research/) | बाज़ार, कमाई, SEO, कानून, सुरक्षा, होस्टिंग की रिसर्च और स्रोत | कोई बात गहराई से जाननी हो |
 | [02-Website](02-Website/README.md) | वेबसाइट और एडमिन पैनल का कोड | रोज़ का काम यहीं से |
 | [03-Hosting](03-Hosting/01-naam-aur-domain.md) | नाम, डोमेन, साइट को लाइव करना | लॉन्च करते समय |
