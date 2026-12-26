@@ -21,6 +21,8 @@ import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProble
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
 const STATIC = { '/': ['index.html', 'text/html; charset=utf-8'], '/admin.css': ['admin.css', 'text/css; charset=utf-8'], '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'] };
+/** Endings under which anybody can buy a name: whoever adds "co.in" would trust every shop in India. */
+const SHARED = /^((co|com|org|net|ac|edu|res|firm|gen|ind|bank|info|biz|me|io|web|nom|sch)\.[a-z]{2,3}|(github|gitlab|pages|web|netlify|vercel|firebaseapp|blogspot|wordpress|wixsite|weebly|business)\.(io|dev|app|com|site))$/;
 const HOST_RE = /^(?=.{4,120}$)([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 const MAX_BODY = 600 * 1024, MAX_TABLE = 4e6, MANY = 1000;
 
@@ -118,7 +120,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const p = cleanPost(post); const today = todayIST();
       if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें');
       const old = was ? store.get(was) : null;
-      if (old?.status === 'published' && was !== p.slug) throw new Bad('छपी हुई पोस्ट का पता नहीं बदलता, वरना Google और लोगों के पुराने लिंक टूट जाएँगे');
+      if ((old?.status === 'published' || old?.publishedOn) && was !== p.slug) throw new Bad('छपी हुई पोस्ट का पता नहीं बदलता, वरना Google और लोगों के पुराने लिंक टूट जाएँगे');
       const r = checkPost(p, { today, listed: listed() });
       if (p.status === 'published' && r.errors.length) throw new Bad('पहले ये गलतियाँ ठीक करें:\n' + r.errors.join('\n'));
       const note = String(change).trim(), facts = old?.status === 'published' && p.status === 'published' ? Object.keys(FACTS).filter((k) => JSON.stringify(old[k]) !== JSON.stringify(p[k])) : [];
@@ -171,11 +173,13 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     'POST domain': ({ domain, note }) => {
       const d = String(domain || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
       if (!HOST_RE.test(d)) throw new Bad('साइट का पता ऐसे लिखें: ibps.in');
+      if (SHARED.test(d)) throw new Bad(`${d} किसी एक की साइट नहीं है, इसके नीचे कोई भी नाम ले सकता है। पूरी साइट का पता लिखें`);
       const n = String(note || '').trim().slice(0, 160); if (n.length < 5) throw new Bad('लिखें कि यह साइट आधिकारिक है, यह कहाँ से पक्का किया');
       const list = domains(); if (!list.some((x) => x.domain === d)) list.push({ domain: d, note: n, addedOn: todayIST() });
       writeSafe(domFile, JSON.stringify({ domains: list.sort((a, b) => a.domain.localeCompare(b.domain)) }, null, 2) + '\n'); store.log('जाँची हुई साइट जोड़ी', d); return { domains: list };
     },
     'POST settings': ({ site, prefs: pr }) => {
+      if (pr && /^\s*[\\/]{2}/.test(String(pr.backupDir ?? ''))) throw new Bad('नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलेगा; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें');
       const cur = json(cfgFile, {}); const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
       if (site) {
         for (const k of ['name', 'nameEn', 'tagline', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail', 'hostName', 'policyDate', 'googleVerification', 'bingVerification', 'cloudflareAnalyticsToken']) if (k in site) cur[k] = text(site[k], 160);
@@ -193,7 +197,6 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
         }
         writeSafe(cfgFile, JSON.stringify(cur, null, 2) + '\n');
       }
-      if (pr && /^\s*[\\/]{2}/.test(String(pr.backupDir ?? ''))) throw new Bad('नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलेगा; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें');
       if (pr) writeSafe(prefFile, JSON.stringify({ backupDir: text(pr.backupDir, 260), telegramChat: text(pr.telegramChat, 80) }, null, 2));
       store.log('सेटिंग बदली'); return {};
     },

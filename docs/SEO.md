@@ -1,6 +1,6 @@
 # SEO
 
-For the next developer or AI session. Covers requirement sections 14 and 15. Checked on 27 December 2026 against branch `master-prompt`: commit `ed2da76` plus the uncommitted changes on top of it. Line numbers move, so search for the function name if one does not fit.
+For the next developer or AI session. Covers requirement sections 14 and 15. Checked on 27 December 2026 against branch `master-prompt`: the working tree after commit `ed2da76`, with its later fixes. Line numbers move, so search for the function name if one does not fit.
 
 **The site is not online and has no domain.** Nothing about indexing, ranking, traffic or real speed can be known yet. Research, Google's rules and sources are in [02-seo-aur-growth.md](../01-Research/02-seo-aur-growth.md). This file says what the code does.
 
@@ -92,7 +92,7 @@ The working routine is in [04-Updates](../04-Updates/01-roz-ka-kaam.md); the pub
 - A published post needs a summary of at least 40 characters, at least one source and the date of matching (`02-Website/src/lib/content.mjs:105`, `146`, `158`). A source that is neither a government address nor on the checked list gives only a warning (`02-Website/src/lib/content.mjs:151`).
 - The "updated" date of a published post moves only when a change is written down (`02-Website/admin/server.mjs:126-128`). When a date, fee, age limit, number of posts, schooling or link of a published post changes, the panel demands that line (`02-Website/admin/server.mjs:124-125`).
 - Closed recruitments stay online and are marked closed; the browser recounts this every day (`02-Website/src/assets/app.js:9-36`).
-- AI text for a post is a draft until a person has matched it with the notice. The short vacancy rows are matched twice by program and AI, not one by one by a person. The page then says "by computer" beside the matching date (`02-Website/src/templates/post.mjs:93`), and the public policy explains it. No bulk pages, no copied text, no keyword lists, no bought links.
+- AI text for a post should stay a draft until a person has matched it with the notice. The build does not enforce this: a post or vacancy row that the owner has not matched says "by computer" beside the matching date (`02-Website/src/templates/post.mjs:93`, `02-Website/src/assets/app.js:73`), and the public policy explains it. On 27 December 2026 the owner is recorded as checker for 0 of the 27 published posts. No bulk pages, no copied text, no keyword lists, no bought links.
 - No page only to say "result coming soon".
 - Links between posts: same exam, exam hub, same state or kind (`02-Website/src/templates/post.mjs:119-122`). A link in a post to a page of ours that is gone gives a warning in the build (`02-Website/build.mjs:152`).
 - Paid or affiliate links: none exist. The allow-list has no `rel="sponsored"` (`02-Website/src/lib/strict.mjs:19`); add it before the first one.
@@ -127,7 +127,7 @@ All sizes in KB. The two "largest" columns may come from different pages. A stat
 | `search-index.json` | 3.2 | 16.5 |
 | `og.png` (only for shared links) | 37.1 | 39.9 |
 
-The vacancy data is by far the heaviest file. Search, finder and saved list load it when they need it. The list page loads it on a search or filter, near the end of the first 100 rows, when a filter is in the address (most links on the home page have one), or at once when the first day of the strip is over (`02-Website/src/assets/list.js:27-29`, `70-76`). So with a build from the day before, every visitor of the list can be sent the full file; confirmed in Edge with the clock one day ahead. Publishing every day keeps this away.
+The vacancy data is by far the heaviest file. Search, finder and saved list load it when they need it. The list page loads it on a search or filter, near the end of the first 100 rows, when a filter is in the address (the day, schooling and level links of the home page have one), or at once when the first day of the strip is over (`02-Website/src/assets/list.js:27-29`, `70-76`). So with a build from the day before, every visitor of the list can be sent the full file; confirmed in Edge with the clock one day ahead. Publishing every day keeps this away.
 
 ### Why pages are light
 

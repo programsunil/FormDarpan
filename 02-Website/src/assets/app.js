@@ -24,7 +24,7 @@
     for (const li of $$('.sky li[data-d]')) { const n = days(li.dataset.d); if (n < 0) li.remove(); else if (n < 2) $('span:not(.z)', li).textContent = n ? 'कल' : 'आज'; }
     // Numbers printed on an earlier day are named as such, instead of calling them today's.
     const head = $('h1[data-built]');
-    if (head && head.dataset.built < today) { const day = new Date(head.dataset.built).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }), all = $('.hero ~ * a.btn, main a.btn'); $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), day + ' को'); if (all && /\d/.test(all.textContent)) all.textContent = 'सभी भर्तियाँ देखें'; const soon = $('.soon'); if (soon) { $('.sub', soon).hidden = true; if (!$('.rows li', soon)) $('h2', soon).hidden = true; } }
+    if (head && head.dataset.built < today) { const day = new Date(head.dataset.built).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }), all = $('.soon a.more'); $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), day + ' को'); if (all && /\d/.test(all.textContent)) all.textContent = 'सभी भर्तियाँ देखें'; const soon = $('.soon'); if (soon) { $('.sub', soon).hidden = true; if (!$('.rows li', soon)) $('h2', soon).hidden = true; } }
     const big = $('.big[data-big]');
     if (big) { const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); }
     for (const ol of $$('.route ol')) {

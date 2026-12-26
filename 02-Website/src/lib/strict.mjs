@@ -69,8 +69,9 @@ function page(f, s, base, bad, site, files) {
   }
   for (const t of ['html', 'head', 'title', 'body', 'main', 'h1', 'footer']) if (seen[t] !== 1) bad(f, `<${t}> एक बार होना चाहिए, ${seen[t] || 0} बार है`);
   if (!s.startsWith('<!doctype html>') || !s.endsWith('</html>')) bad(f, 'पेज की शुरुआत या आखिरी हिस्सा बदला हुआ है');
-  if (!s.includes('<p class="notgov">')) bad(f, '"यह सरकारी वेबसाइट नहीं है" वाली पट्टी गायब है');
+  if (!s.includes('<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b></p>')) bad(f, '"यह सरकारी वेबसाइट नहीं है" वाली पट्टी गायब है');
   if (!robots) bad(f, 'robots वाली लाइन गायब है');
+  if (robots === ROBOTS[1] && !canonical) bad(f, 'असली पता बताने वाली लाइन गायब है');
   // Google punishes ads beside download buttons, and so do readers. Ads belong in posts only, three at most, never next to a button.
   const ads = s.split('<aside class="ad"');
   if (ads.length > 1 && (!s.includes('<article class="post"') || ads.length > 4)) bad(f, 'विज्ञापन ऐसी जगह है जहाँ नहीं होना चाहिए');

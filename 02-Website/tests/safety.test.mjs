@@ -62,3 +62,17 @@ test('a changed program is asked about until its tests have run', (t) => {
   assert.match(go({}).text, /टेस्ट अभी नहीं चले/); mkdirSync(join(dir, 'data'), { recursive: true }); passed(); assert.ok(!/टेस्ट अभी नहीं/.test(go({}).text)); firstYes(go);
   appendFileSync(join(dir, 'src', 'assets', 'age.js'), '\n// x\n'); assert.match(go({}).text, /टेस्ट अभी नहीं चले/); passed(); const r = go({}); assert.equal(r.code, 2); assert.ok(!/टेस्ट अभी नहीं/.test(r.text));
 });
+test('a second git settings file or another push address stops the sending', async (t) => {
+  const { plantedIn } = await import('../tools/git.mjs'), d = sandbox(t); mkdirSync(join(d, '.git')); const conf = (x) => writeFileSync(join(d, '.git', 'config'), x);
+  conf('[core]\n\tautocrlf = true\n[remote "origin"]\n\turl = https://github.com/a/b.git\n[branch "main"]\n\tremote = origin\n'); assert.deepEqual(plantedIn(d), []);
+  for (const x of ['[extensions]\n\tworktreeConfig = true\n', '[remote "origin"]\n\tpushurl = https://evil.example/x.git\n', '[include]\n\tpath = x\n']) { conf(x); assert.ok(plantedIn(d).length, x); }
+  conf(''); writeFileSync(join(d, '.git', 'config.worktree'), ''); assert.ok(plantedIn(d).length);
+});
+test('restoring sees an open panel; a trashed group keeps the rows that could not go back', async (t) => {
+  const { panelOpen } = await import('../tools/restore.mjs'), { createServer } = await import('node:net'), s = createServer().listen(0, '127.0.0.1'); await new Promise((r) => { s.once('listening', r); });
+  const { port } = s.address(); assert.equal(await panelOpen(port), true); await new Promise((r) => { s.close(r); }); assert.equal(await panelOpen(port), false);
+  const dir = sandbox(t), store = createStore(dir), row = (id, titleHi) => ({ id, org: 'Test', orgHi: 'जाँच', title: 'Clerk', titleHi, state: 'bihar', quals: ['12th'], kind: 'regular', notice: 'https://ssc.gov.in/n', checkedOn: '2027-01-01' }), bin = join(dir, 'data', 'trash', '_vacancies');
+  mkdirSync(bin, { recursive: true }); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: [row('a', 'पुरानी'), row('b', 'दूसरी')] }));
+  const f = 'x.2027-01-04T10-00-00-000Z.json'; writeFileSync(join(bin, f), JSON.stringify({ items: [row('a', 'पुरानी'), row('b', 'दूसरी')] })); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: [row('a', 'नई')] }));
+  const r = store.untrash('vacancies', f); assert.deepEqual([r.n, r.left], [1, 1]); assert.deepEqual(JSON.parse(readFileSync(join(bin, f), 'utf8')).items.map((x) => x.titleHi), ['पुरानी']);
+});

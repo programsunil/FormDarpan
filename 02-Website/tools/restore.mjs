@@ -9,6 +9,8 @@ import { createStore, readBackup, restoreBackup } from '../admin/store.mjs';
 import { plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+/** An open panel holds posts and the log in memory and would write the old ones back. */
+export const panelOpen = (port = 4700) => new Promise((ok) => { const c = connect(port, '127.0.0.1', () => { c.destroy(); ok(true); }).on('error', () => ok(false)); });
 export function restore({ root = ROOT, file, apply = false }) {
   const text = readFileSync(file, 'utf8'), names = Object.keys(readBackup(text).files); if (apply && (!names.includes('site.config.json') || !['posts', 'pages'].every((d) => names.some((x) => x.startsWith(`content/${d}/`))))) throw new Error('बैकअप अधूरा है, लगाया नहीं गया'); const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   if (!apply) { const to = join(root, 'data', 'opened-' + stamp); mkdirSync(to, { recursive: true }); return { ...restoreBackup(text, to), to }; }
@@ -24,7 +26,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const a = process.argv.slice(2), dir = join(ROOT, 'data', 'backups'), name = a.find((x) => !x.startsWith('--'));
   try {
     if (!name) { const l = existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')).sort().reverse() : []; console.log(l.length ? 'बैकअप (नया ऊपर):\n' + l.slice(0, 20).join('\n') : 'अभी कोई बैकअप नहीं है।'); }
-    else if (a.includes('--apply') && await new Promise((ok) => { const c = connect(4700, '127.0.0.1', () => { c.destroy(); ok(true); }).on('error', () => ok(false)); })) { console.log('पहले एडमिन पैनल की काली खिड़की बंद करें, फिर यह दोबारा चलाएँ। खुला पैनल पुरानी चीज़ें वापस लिख देता।'); process.exitCode = 1; }
+    else if (a.includes('--apply') && await panelOpen()) { console.log('पहले एडमिन पैनल की काली खिड़की बंद करें, फिर यह दोबारा चलाएँ। खुला पैनल पुरानी चीज़ें वापस लिख देता।'); process.exitCode = 1; }
     else { const file = existsSync(name) ? name : join(dir, basename(name)); const r = restore({ file, apply: a.includes('--apply') }); console.log(`${r.files} फाइलें वापस आईं (बैकअप ${plain(r.made.slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`); }
   } catch (e) { console.error('नहीं हुआ: ' + plain(e.message)); process.exitCode = 1; }
 }

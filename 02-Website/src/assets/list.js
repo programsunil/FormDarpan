@@ -73,5 +73,7 @@
     if (drawn < shown.length) { draw(true); near.disconnect(); near.observe($('#none').nextElementSibling || $('#none')); }
   }, { rootMargin: '99999px 0px 900px 0px' });
   const end = document.createElement('p'); end.className = 'end-mark'; $('#none').after(end); near.observe(end);
-  if ([...url.keys()].length || $('.strip ol a')?.dataset.d < Lookup.today) { wide = true; go(false); }
+  // A page made on an earlier day only hides its past days; the whole list is fetched when somebody searches, filters or reads on.
+  for (const a of $$('a[data-d]', strip)) if (a.dataset.d < Lookup.today) a.parentNode.hidden = true; else break;
+  if ([...url.keys()].length) { wide = true; go(false); }
 })();

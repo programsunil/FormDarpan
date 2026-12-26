@@ -1,6 +1,6 @@
 # Design system
 
-For the next developer or AI session. Covers requirement sections 04 and 05. Checked on 27 December 2026 against branch `master-prompt`: commit `ed2da76` plus the uncommitted changes on top of it. The code is still being changed: line numbers move, so search for the selector if one does not fit.
+For the next developer or AI session. Covers requirement sections 04 and 05. Checked on 27 December 2026 against branch `master-prompt`: the working tree after commit `ed2da76`, with its later fixes. The code is still being changed: line numbers move, so search for the selector if one does not fit.
 
 All styles are in one file, `02-Website/src/assets/style.css` (called `style.css` below). There is no CSS framework, no web font and no build step for CSS. The panel has its own style and is not covered here.
 

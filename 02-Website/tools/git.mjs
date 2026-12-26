@@ -2,7 +2,7 @@
 // files we scanned and starts no other program.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { plain } from '../src/lib/util.mjs';
 
@@ -19,7 +19,8 @@ export const blob = (b) => createHash('sha1').update(`blob ${b.length}\0`).updat
 /** Lines in live/.git that would make git start another program or talk to another address. Our own setup never has them. */
 export function plantedIn(cwd) {
   const read = (f) => { try { return readFileSync(join(cwd, '.git', f), 'utf8'); } catch { return ''; } }, out = [];
-  for (const l of read('config').split(/\r?\n/)) if (/^\s*\[\s*(filter|include|includeif|diff|url|gpg|credential)\b/i.test(l) || /^\s*(\[.*\]\s*)?(attributesfile|sshcommand|askpass|pager|editor|receivepack|uploadpack|worktree)\s*=/i.test(l)) out.push('.git/config: ' + l.trim().slice(0, 80));
+  for (const l of read('config').split(/\r?\n/)) if (/^\s*\[\s*(filter|include|includeif|diff|url|gpg|credential|extensions)\b/i.test(l) || /^\s*(\[.*\]\s*)?(attributesfile|sshcommand|askpass|pager|editor|receivepack|uploadpack|worktree|pushurl|proxy)\s*=/i.test(l)) out.push('.git/config: ' + l.trim().slice(0, 80));
+  if (existsSync(join(cwd, '.git', 'config.worktree'))) out.push('.git/config.worktree');
   if (read('info/attributes').split(/\r?\n/).some((l) => l.trim() && !l.trim().startsWith('#'))) out.push('.git/info/attributes');
   return out.map(plain);
 }
