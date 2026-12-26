@@ -1,6 +1,6 @@
 # Requirement ledger, all sections of the master prompt
 
-Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep-2` again on `9641282` with one open change in `admin/ui/admin.js`. Source: [MASTER_PROMPT.md](MASTER_PROMPT.md). One row per separately checkable demand. PASS means that somebody opened the proof or ran it; it does not mean "online", because the site is not online yet. Checked by AI readers in two or three passes, not by an outside auditor.
+Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep-2` again on `bba29dd`. Source: [MASTER_PROMPT.md](MASTER_PROMPT.md). One row per separately checkable demand. PASS means that somebody opened the proof or ran it; it does not mean "online", because the site is not online yet. Checked by AI readers in two or three passes, not by an outside auditor.
 
 ## Summary
 
@@ -552,7 +552,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 
 | ID | P | Status | Demand | हिंदी में | Evidence | Gap and next step | Who |
 |---|---|---|---|---|---|---|---|
-| 19-01 | P0 | PASS | Unit and integration tests exist and pass | छोटे-छोटे टेस्ट चलें और पास हों | Whole suite, 27 December 2026: all 206 tests pass, run 27 Dec 2026 on commit 9641282 plus one open change in admin/ui/admin.js, 0 failed, 0 skipped (docs/TESTING.md) |  |  |
+| 19-01 | P0 | PASS | Unit and integration tests exist and pass | छोटे-छोटे टेस्ट चलें और पास हों | Whole suite, 27 December 2026: all 227 tests pass, run 27 Dec 2026 on commit 9641282 plus one open change in admin/ui/admin.js, 0 failed, 0 skipped (docs/TESTING.md) |  |  |
 | 19-02 | P0 | PASS | End-to-end: draft, preview, publish, correct, trash, restore | पोस्ट लिखने से छपने तक का पूरा रास्ता जाँचना | tests/admin.test.mjs "the whole way of a notice" and "post life" through the real HTTP panel, 14/14; vacancies-admin 18/18 at commit f73bb57. Browser clicks in the panel are simulated |  |  |
 | 19-03 | P1 | PASS | Public navigation, search, filters, pagination | मेन्यू, खोज और छँटाई चलें | tests/realsite (search, spelling), tests/vacancies.test.mjs:51 (script and page agree); check-screen on /sabhi-bharti/, /search/, state, post, age: no covered button, no script error |  |  |
 | 19-04 | P1 | PASS | Downloads work: photo and calendar file | फोटो और कैलेंडर की फाइल सच में डाउनलोड हो | Photo: tools/check-photo.mjs gives the photo page eight pictures and requests in Edge without a window and measures the result: under the asked KB, exact size, white behind transparency, refusals in words, nothing sent out; own run 27 Dec 2026: all right. Calendar: tests/calendar.test.mjs, 6 tests on the text that app.js makes: the right day, closed blocks, CR LF, special signs, at most 75 bytes a line. tests/photo.test.mjs runs the photo check with every full test run. Not tried in a calendar program or on a phone (19-17) |  |  |
@@ -658,7 +658,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 23-08 | P0 | NA | Payment, refund, child safeguards | पैसे और बच्चों से जुड़ी सुरक्षा | No payment, no accounts, no reader data |  |  |
 | 23-09 | P1 | PASS | SEO gate | Google वाली तैयारी | Sitemap, canonical, robots, schema, redirects, thin lists, dates: tests/seo 5/5 and tests/strict 7/7 at commit f73bb57. Three long titles stay open in 15-03; Search Console is 15-25 |  |  |
 | 23-10 | P1 | PARTIAL | Speed gate | स्पीड की तैयारी | Sizes under budget and tested (home 9.5, list 28.5, Maharashtra 17.3 KB). Lab: LCP mostly 0.7-1.6 s | Page shift repaired; data file for the search about 330 KB; no real phone → Owner tries a cheap phone; split the file by state when the warning at 450 KB comes | Claude |
-| 23-11 | P0 | PASS | Tests gate: full suite green on the release version | सारे टेस्ट पास | Whole suite, 27 December 2026: all 206 tests pass, run 27 Dec 2026 on commit 9641282 plus one open change in admin/ui/admin.js, 0 failed, 0 skipped (docs/TESTING.md) |  |  |
+| 23-11 | P0 | PASS | Tests gate: full suite green on the release version | सारे टेस्ट पास | Whole suite, 27 December 2026: all 227 tests pass, run 27 Dec 2026 on commit 9641282 plus one open change in admin/ui/admin.js, 0 failed, 0 skipped (docs/TESTING.md) |  |  |
 | 23-12 | P1 | DEFERRED | Authorized load test | भीड़ की जाँच | Static files, no server of ours; docs/DEPLOYMENT.md section 6 says no number of readers may be claimed | Readers at the same time not measured. A test on this PC would only show this PC; the public host may not be load-tested without its rules → After launch read the host rules, then decide; until then claim no number | Claude |
 | 23-13 | P0 | BLOCKED | Staging verified | खोलने से पहले टेस्ट वाली जगह पर देखना | check-live.mjs --base accepts a pages.dev trial address (committed); steps in 03-Hosting/02 | Trial address needs the owner accounts → First deploy: live check with --base before connecting the domain | मालिक |
 | 23-14 | P0 | BLOCKED | Production authorization, rollback, monitoring and alerts | खोलने की हाँ, वापसी और बंद होने की सूचना | Steps in docs/DEPLOYMENT.md 4-5 and 03-Hosting/05 | Owner yes, uptime account → Owner | मालिक |

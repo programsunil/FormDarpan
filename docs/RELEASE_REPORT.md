@@ -16,7 +16,7 @@ The program is ready for a rehearsal on the trial address of the host. The real 
 | Privacy and law | BLOCKED | [data map](../05-Legal/04-data-ka-naksha.md), 11 policy pages | owner name, city, e-mail; lawyer | owner |
 | Content | PARTIAL | every post names a source on an official or checked site, or it is refused; 27 posts matched by program and AI | no person has recorded comparing them | owner |
 | Search engines and speed | PASS in the lab | [SEO](SEO.md), `tests/seo` | Search Console, measurements from real readers | after launch |
-| Tests | PASS | 206 of 206, run on `9641282` with one open change of the panel | once more on the joined state | lead |
+| Tests | PASS | 227 of 227, run on `bba29dd` | once more on the joined state | lead |
 | Trial address | BLOCKED | steps in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) | host account | owner |
 | Backup and going back | PARTIAL | [BACKUP_RECOVERY](BACKUP_RECOVERY.md) | first USB copy, new computer, going back at the host never tried | owner |
 | Watching | BLOCKED | [bell when the site is down](../03-Hosting/03-live-hone-ke-baad.md), [when to do what](../03-Hosting/05-email-dns-aur-nigrani.md) | account and a trial alarm | owner |

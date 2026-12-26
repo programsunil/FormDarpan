@@ -9,7 +9,7 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Stage | State |
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
-| Tested | 206 tests passed on `9641282` with one open change of the panel (27 December 2026); screens checked by program |
+| Tested | 227 tests passed on `bba29dd` (27 December 2026); screens checked by program |
 | Online | no: no domain, no host account, panel login not set up yet |
 
 Of 490 demands of the [master prompt](MASTER_PROMPT.md): 336 done with evidence, 32 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.

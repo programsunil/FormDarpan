@@ -44,6 +44,7 @@ Do not run two full test runs at once: they compete for ports and time.
 | 2026-12-27 | f73bb57 | `check-screen`, 123 pages in 3 sizes, run by a second session | no problem |
 | 2026-12-27 | dd129b5 | all tests | 170 passed, 0 failed |
 | 2026-12-27 | 9641282, one open change in `admin/ui/admin.js` | all tests, 125 seconds | 206 passed, 0 failed, 0 skipped |
+| 2026-12-27 | bba29dd | all tests, three files at a time; then 129 pages with `check-screen` in three sizes on d0f2f36 (no page changed after it) | 227 passed, 0 failed, 0 skipped; 37,749 links and buttons, no fault |
 | 2026-12-27 | the same | `check-photo`, 8 cases | no problem |
 | 2026-12-27 | the same | `check-access`, home and one post in 7 views | no problem |
 
