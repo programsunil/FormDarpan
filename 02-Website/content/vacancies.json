@@ -1422,6 +1422,34 @@
    "hidden": false
   },
   {
+   "id": "nfdc-electrician-chennai-2026",
+   "org": "National Film Development Corporation (NFDC)",
+   "orgHi": "राष्ट्रीय फिल्म विकास निगम (NFDC)",
+   "title": "NFDC Chennai Electrician (Electrical, Plumbing, Civil Maintenance) 2026",
+   "titleHi": "NFDC इलेक्ट्रीशियन भर्ती 2026, चेन्नई",
+   "posts": null,
+   "state": "tamil-nadu",
+   "quals": [
+    "10th"
+   ],
+   "kind": "contract",
+   "advt": "75/Contractual/17.12.2026",
+   "applyStart": "",
+   "applyEnd": "2026-12-27",
+   "notice": "https://nfdcindia.com/nfdcapi/apifile/1797513445817_8377291.pdf",
+   "apply": "",
+   "mode": "online",
+   "level": "central",
+   "place": "चेन्नई",
+   "note": "27 दिसंबर 2026 शाम 6 बजे तक; तमिलनाडु सरकार का बिजली लाइसेंस ज़रूरी; उम्र 30 साल तक; फॉर्म सिर्फ NFDC के लिंक्डइन पेज पर; भर्ती एजेंसी के जरिए।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p2: 'fill up the application form on NFDC LinkedIn Portal on or before 27/12/2026 till 6:00 pm'; p1: 'Regional Office, Chennai', '10th passed', 'Tamil Nadu Government Electrical ... licence'",
+   "hidden": false
+  },
+  {
    "id": "nielit-delhi-cris-it-resource-360-2026",
    "org": "NIELIT Delhi",
    "orgHi": "नाइलिट (NIELIT), दिल्ली",
@@ -4372,6 +4400,34 @@
    "checkedBy": "",
    "addedOn": "2026-12-27",
    "proof": "p1: walk-in interview ... at Division of Pathology, ICAR-IVRI, Izatnagar, Bareilly on 28.12.2026 at 10:30 AM onwards for engagement of one Young professional II",
+   "hidden": false
+  },
+  {
+   "id": "icar-rcrrs-naira-young-professional-48-walkin-2026",
+   "org": "ICAR Regional Coastal Rice Research Station, Naira",
+   "orgHi": "आईसीएआर क्षेत्रीय तटीय चावल अनुसंधान केंद्र, नायरा (श्रीकाकुलम)",
+   "title": "ICAR Rice Research Station Naira Young Professional-I Walk-in 2026",
+   "titleHi": "ICAR चावल अनुसंधान केंद्र नायरा यंग प्रोफेशनल-I वॉक-इन",
+   "posts": 1,
+   "state": "andhra-pradesh",
+   "quals": [
+    "graduate"
+   ],
+   "kind": "walkin",
+   "advt": "48/YP-I/RCRRS/2026-27",
+   "applyStart": "",
+   "applyEnd": "2026-12-28",
+   "notice": "https://icar-crri.in/wp-content/uploads/2026/12/EAP-490.pdf",
+   "apply": "",
+   "mode": "walkin",
+   "level": "central",
+   "place": "नायरा, श्रीकाकुलम",
+   "note": "इंटरव्यू 28 दिसंबर 2026 सुबह 10 बजे; कृषि विज्ञान में B.Sc. ज़रूरी; काम मार्च 2027 या परियोजना खत्म होने तक।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p1: 'Date & time of interview 28.12.2026 at 10.00 AM.'; 'Number of Position One (01)'; 'B. Sc. in Agriculture Sciences'",
    "hidden": false
   },
   {
@@ -14185,6 +14241,35 @@
    "hidden": false
   },
   {
+   "id": "medical-college-kolkata-mru-scientist-2026",
+   "org": "Medical College, Kolkata",
+   "orgHi": "मेडिकल कॉलेज, कोलकाता",
+   "title": "Medical College Kolkata MRU Research Scientist-I Recruitment 2026",
+   "titleHi": "मेडिकल कॉलेज कोलकाता रिसर्च साइंटिस्ट-I भर्ती 2026",
+   "posts": 1,
+   "state": "west-bengal",
+   "quals": [
+    "medical",
+    "phd"
+   ],
+   "kind": "contract",
+   "advt": "Memo No. 7441/2026",
+   "applyStart": "2026-12-16",
+   "applyEnd": "2026-12-30",
+   "notice": "https://www.medicalcollegekolkata.in/Download_file/file_doc/notice_for_the_recruitment_of_research_scientist-1.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "state",
+   "place": "कोलकाता",
+   "note": "MBBS या PhD ज़रूरी। आवेदन ईमेल से भेजना है और प्राचार्य कार्यालय के ड्रॉप-बॉक्स में भी डालना है, 30 दिसंबर दोपहर 2 बजे तक।",
+   "post": "",
+   "checkedOn": "2026-12-26",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p1: The last date of submission of the application is 30-12-2026 at 2.00 PM.",
+   "hidden": false
+  },
+  {
    "id": "mgu-kottayam-coordinator-food-science-2026",
    "org": "Mahatma Gandhi University, Kottayam",
    "orgHi": "महात्मा गांधी विश्वविद्यालय, कोट्टायम",
@@ -23689,6 +23774,34 @@
    "hidden": false
   },
   {
+   "id": "iav-project-research-scientist-2026",
+   "org": "Institute of Advanced Virology (IAV), Kerala",
+   "orgHi": "उन्नत विषाणु विज्ञान संस्थान (IAV), केरल",
+   "title": "IAV Kerala Project Research Scientist-I (Non-Medical) 2026",
+   "titleHi": "IAV केरल प्रोजेक्ट रिसर्च साइंटिस्ट-I (नॉन-मेडिकल) भर्ती 2026",
+   "posts": 1,
+   "state": "kerala",
+   "quals": [
+    "phd"
+   ],
+   "kind": "contract",
+   "advt": "IAV/485/R&D/2026",
+   "applyStart": "",
+   "applyEnd": "2026-12-31",
+   "notice": "https://iav.res.in/wp-content/uploads/2026/12/Notification.pdf",
+   "apply": "",
+   "mode": "online",
+   "level": "state",
+   "place": "तिरुवनंतपुरम",
+   "note": "पीएचडी के साथ छपा हुआ शोध-पत्र और लैब का अनुभव चाहिए; उम्र 35 साल तक। ऑनलाइन फॉर्म का पता नोटिस में है।",
+   "post": "",
+   "checkedOn": "2026-12-26",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p1: Last date for submission of online application: 31 December 2026, 05.00 PM",
+   "hidden": false
+  },
+  {
    "id": "icar-cife-yp2-legal-2026",
    "org": "ICAR-CIFE Mumbai",
    "orgHi": "ICAR केंद्रीय मात्स्यिकी शिक्षा संस्थान, मुंबई",
@@ -27524,6 +27637,35 @@
    "hidden": false
   },
   {
+   "id": "jkdfc-executive-2027",
+   "org": "Jammu & Kashmir Development Finance Corporation (JKDFC)",
+   "orgHi": "जम्मू-कश्मीर विकास वित्त निगम (JKDFC)",
+   "title": "JKDFC Management Executive (Accounts & Finance) and Executive Assistant (CS) 2027",
+   "titleHi": "JKDFC मैनेजमेंट एग्जीक्यूटिव और एग्जीक्यूटिव असिस्टेंट (कंपनी सेक्रेटरी) भर्ती",
+   "posts": 2,
+   "state": "jammu-kashmir",
+   "quals": [
+    "graduate",
+    "pg"
+   ],
+   "kind": "regular",
+   "advt": "JKDFC/51/2026/1054",
+   "applyStart": "2026-12-12",
+   "applyEnd": "2027-01-01",
+   "notice": "https://www.jkdfc.org/assets/front/files/careers/Detailed%20Advt%20(ME&EA(CS)%2012122026.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "state",
+   "place": "जम्मू",
+   "note": "उम्र 32 साल से कम। असिस्टेंट पद: स्नातक के साथ कंपनी सेक्रेटरी (CS) की सदस्यता; मैनेजमेंट पद: 5 साल का अनुभव। आवेदन डाक या ई-मेल से।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p2: \"must reach JKDFC on or before 1700 hrs. (IST) on 01.01.2027\"; p2 table: Management Executive 1, Executive Assistant (CS) 1; p1: \"(A Government of India Enterprise)\"; p4: \"Graduate with Associate/ Fellow Membership of the Institute of Company Secretaries of India\"",
+   "hidden": false
+  },
+  {
    "id": "raigad-ictc-lab-technician-counsellor-2026",
    "org": "Civil Surgeon, District Hospital Raigad-Alibag (MSACS)",
    "orgHi": "जिला शल्य चिकित्सक, जिला अस्पताल रायगड-अलिबाग (महाराष्ट्र राज्य एड्स नियंत्रण संस्था)",
@@ -28453,6 +28595,34 @@
    "checkedBy": "",
    "addedOn": "2026-12-27",
    "proof": "Notice page 19321: 'Advt. No. R&P/328/2026 dt. 02.12.2026 for the various Non - Teaching Post (Notice for Extension of last date for receipt of applications upto 02-01-2027)'; Vacancy PDF 02122026-2Advt. 328 Vacancy.pdf p1: totals 19 + 3 + 33 + 30 + 27 = 112; Qualifications PDF p4: Laboratory Assistant 'Bachelor's degree with minimum two years of working ... experience'",
+   "hidden": false
+  },
+  {
+   "id": "gmc-amritsar-senior-resident-2026",
+   "org": "Government Medical College, Amritsar",
+   "orgHi": "राजकीय मेडिकल कॉलेज, अमृतसर",
+   "title": "GMC Amritsar Senior Resident Recruitment 2026 (49 Posts)",
+   "titleHi": "जीएमसी अमृतसर सीनियर रेजिडेंट भर्ती",
+   "posts": 49,
+   "state": "punjab",
+   "quals": [
+    "medical"
+   ],
+   "kind": "contract",
+   "advt": "4540; 48071/E-36",
+   "applyStart": "2026-12-03",
+   "applyEnd": "2027-01-02",
+   "notice": "https://www.gmc.edu.in/_files/ugd/9090ab_ffa122319b8142d3960581c0860ef714.pdf",
+   "apply": "https://www.gmc.edu.in/recruitments",
+   "mode": "online",
+   "level": "district",
+   "place": "अमृतसर",
+   "note": "पीजी कर चुके डॉक्टरों के लिए। आखिरी तारीख 18 दिसंबर से बढ़कर 2 जनवरी 2027 शाम 5 बजे हुई। आवेदन सिर्फ ऑनलाइन।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "corrigendum 49671/E-36 of 17-12-2026 (saved as -ext): \"the date has been extended upto 02-01-2027 at 5-00 PM to apply for the posts of Senior Residents\"; advertisement p1: \"Senior Resident ... Number of Vacancies 49\"",
    "hidden": false
   },
   {
@@ -40104,6 +40274,34 @@
    "hidden": false
   },
   {
+   "id": "icar-crri-young-professional-2-46-walkin-2027",
+   "org": "ICAR-Central Rice Research Institute (CRRI), Cuttack",
+   "orgHi": "आईसीएआर-केंद्रीय चावल अनुसंधान संस्थान (CRRI), कटक",
+   "title": "ICAR Rice Research Institute Cuttack Young Professional-II Walk-in 2027",
+   "titleHi": "चावल अनुसंधान संस्थान कटक यंग प्रोफेशनल-II वॉक-इन",
+   "posts": 1,
+   "state": "odisha",
+   "quals": [
+    "pg"
+   ],
+   "kind": "walkin",
+   "advt": "46/YP-II/2026-27",
+   "applyStart": "",
+   "applyEnd": "2027-01-06",
+   "notice": "https://icar-crri.in/wp-content/uploads/2026/12/EAP-209.pdf",
+   "apply": "",
+   "mode": "walkin",
+   "level": "central",
+   "place": "कटक",
+   "note": "इंटरव्यू 6 जनवरी 2027 सुबह 10 बजे; बायोटेक्नोलॉजी या मॉलिक्यूलर बायोलॉजी में M.Sc. ज़रूरी।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p1: 'Date & time of interview 06.01.2027 (10:00 A.M.)'; 'Number of Position One (01)'; 'M.Sc. in Biotechnology / Molecular Biology'",
+   "hidden": false
+  },
+  {
    "id": "icar-ctcri-bhubaneswar-field-lab-assistant-walkin-2027",
    "org": "ICAR-CTCRI Regional Station, Bhubaneswar",
    "orgHi": "आईसीएआर-केंद्रीय कंद फसल अनुसंधान संस्थान (CTCRI), क्षेत्रीय केंद्र, भुवनेश्वर",
@@ -42380,6 +42578,34 @@
    "checkedBy": "",
    "addedOn": "",
    "proof": "p1: \"Last Date of receiving applications: 07/01/2027\"",
+   "hidden": false
+  },
+  {
+   "id": "icar-crri-agricultural-field-operator-45-2026",
+   "org": "ICAR-Central Rice Research Institute (CRRI), Cuttack",
+   "orgHi": "आईसीएआर-केंद्रीय चावल अनुसंधान संस्थान (CRRI), कटक",
+   "title": "ICAR CRRI Cuttack Agricultural Field Operator (Uttarakhand) Interview 2027",
+   "titleHi": "चावल अनुसंधान संस्थान कटक कृषि फील्ड ऑपरेटर (उत्तराखंड के लिए) इंटरव्यू",
+   "posts": 2,
+   "state": "uttarakhand",
+   "quals": [
+    "10th"
+   ],
+   "kind": "walkin",
+   "advt": "45/AFO/2026-27",
+   "applyStart": "",
+   "applyEnd": "2027-01-07",
+   "notice": "https://icar-crri.in/wp-content/uploads/2026/12/EAP-440.pdf",
+   "apply": "",
+   "mode": "walkin",
+   "level": "central",
+   "place": "इंटरव्यू कटक (ओडिशा) में",
+   "note": "काम उत्तराखंड में; इंटरव्यू 7 जनवरी 2027 सुबह 10:30 बजे कटक में, ऑनलाइन इंटरव्यू के लिए 4 जनवरी शाम 5 बजे तक ईमेल करें; 10वीं के साथ कृषि डिप्लोमा या खेती के काम का 2 साल का अनुभव।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p1: 'Date & time of interview : 07.01.2027 (10:30 AM)', 'Hybrid mode'; 'interested to attend the interview through online mode ... submit their application by E-Mail ... on or before 04.01.2027 (5 P.M.)'; 'Place of posting : Project sites of Uttarakhand'; 'Two (02)'; 'Matriculation with two (02) years of work experience'",
    "hidden": false
   },
   {
@@ -50584,6 +50810,34 @@
    "hidden": false
   },
   {
+   "id": "pvnrtvu-assistant-professor-backlog-2026",
+   "org": "PV Narsimha Rao Telangana Veterinary University",
+   "orgHi": "पी.वी. नरसिम्हा राव तेलंगाना पशु चिकित्सा विश्वविद्यालय",
+   "title": "PVNRTVU Assistant Professor (Backlog) 2026",
+   "titleHi": "तेलंगाना पशु चिकित्सा विश्वविद्यालय असिस्टेंट प्रोफेसर (बैकलॉग)",
+   "posts": 67,
+   "state": "telangana",
+   "quals": [
+    "pg"
+   ],
+   "kind": "regular",
+   "advt": "02/RC/2026",
+   "applyStart": "",
+   "applyEnd": "2027-01-13",
+   "notice": "https://pvnrtvu.ac.in/wp-content/uploads/2026/12/Assistant-Prof-Notification.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "state",
+   "place": "हैदराबाद",
+   "note": "सभी पद SC, ST, BC और दिव्यांग के बैकलॉग के हैं। M.V.Sc. और NET (या Ph.D.) तथा तेलुगु ज़रूरी। फॉर्म छह प्रतियों में डाक या हाथ से, और ईमेल से भी।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p.1: \"so as to reach the Registrar ... on or before 13.01.2027 by 4.30 p.m.\"",
+   "hidden": false
+  },
+  {
    "id": "nmdc-cmdc-dantewada-2026",
    "org": "NMDC-CMDC",
    "orgHi": "एनएमडीसी-सीएमडीसी",
@@ -50612,6 +50866,34 @@
    "checkedBy": "",
    "addedOn": "",
    "proof": "p4: \"available/activated from 10:00 AM on 24/12/2026 to 11:30 PM on 13/01/2027\"; p1-p2 posts 2+2+1+3+2+6+5+4+6+2+4+12+4+2 = 55",
+   "hidden": false
+  },
+  {
+   "id": "pvnrtvu-associate-professor-backlog-2026",
+   "org": "PV Narsimha Rao Telangana Veterinary University",
+   "orgHi": "पी.वी. नरसिम्हा राव तेलंगाना पशु चिकित्सा विश्वविद्यालय",
+   "title": "PVNRTVU Associate Professor (Backlog) 2026",
+   "titleHi": "तेलंगाना पशु चिकित्सा विश्वविद्यालय एसोसिएट प्रोफेसर (बैकलॉग)",
+   "posts": 50,
+   "state": "telangana",
+   "quals": [
+    "phd"
+   ],
+   "kind": "regular",
+   "advt": "01/RC/2026",
+   "applyStart": "",
+   "applyEnd": "2027-01-13",
+   "notice": "https://pvnrtvu.ac.in/wp-content/uploads/2026/12/Assoc.Prof-Notification.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "state",
+   "place": "हैदराबाद",
+   "note": "सभी पद SC, ST, BC और दिव्यांग के बैकलॉग के हैं। Ph.D. और 8 साल का अनुभव ज़रूरी। फॉर्म छह प्रतियों में डाक या हाथ से, और ईमेल से भी।",
+   "post": "",
+   "checkedOn": "2026-12-27",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "p.1: \"so as to reach the Registrar ... on or before 13.01.2027 by 4.30 p.m.\"",
    "hidden": false
   },
   {
