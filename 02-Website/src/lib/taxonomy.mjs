@@ -57,6 +57,8 @@ const UNSAFE = {
   'zposmanabad.gov.in': 'virus', 'mspcl.in': 'virus', 'sbsstu.ac.in': 'virus', 'igmcri.edu.in': 'virus', 'alagappauniversity.ac.in': 'virus', 'aiimsrishikesh.edu.in': 'virus', // 26 and 27 December 2026
   'rrcer.com': 'taken', 'cghealthuniv.com': 'taken', 'sainikschoolbhubaneswar.org': 'taken', 'sainikschoolsambalpur.in': 'taken', 'kimshubballi.org': 'taken', 'gmcbettiah.org': 'taken', 'keralacobank.com': 'taken', 'icdspsbdn.in': 'taken',
 };
+/** The same names by reason; check.js repeats them and tests/realsite.test.mjs compares. */
+export const unsafeHosts = (why) => Object.keys(UNSAFE).filter((h) => UNSAFE[h] === why);
 /** @returns {string} why nobody may be sent to this host, in words for the owner, or '' */
 export function unsafe(host) {
   const h = String(host || '').toLowerCase().replace(/\.$/, ''), d = Object.keys(UNSAFE).find((x) => h === x || h.endsWith('.' + x));

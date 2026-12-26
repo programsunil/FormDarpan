@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from '../build.mjs';
-import { officialKind, movedTo, MOVED_LIST } from '../src/lib/taxonomy.mjs';
+import { officialKind, movedTo, MOVED_LIST, unsafeHosts, unsafe } from '../src/lib/taxonomy.mjs';
 import { strictFiles } from '../src/lib/strict.mjs';
 import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
 
@@ -36,6 +36,12 @@ test('real-site check in the browser agrees with the rule used for publishing', 
     if (movedTo(h)) { assert.match(say(h), /पुराना पता/, h); continue; }
     const want = officialKind(h, hosts); assert.equal(/^सरकारी पता है/.test(say(h)), want === 'gov', h); assert.equal(/^जाँचा हुआ/.test(say(h)), want === 'listed', h);
   }
+});
+test('real-site check: an address we send nobody to is never called good, whatever its ending; it is not in the printed list either', () => {
+  const src = readFileSync(join(ROOT, 'src', 'assets', 'check.js'), 'utf8'), names = (k) => new RegExp(`const ${k} = '([^']+)'`).exec(src)[1].split(' ').sort(); assert.deepEqual(names('WAIT'), unsafeHosts('virus').sort()); assert.deepEqual(names('GONE'), unsafeHosts('taken').sort());
+  const say = checker(); for (const h of unsafeHosts('virus')) for (const x of [h, 'www.' + h, 'https://a.' + h + '/x.pdf']) assert.match(say(x), /^रुकिए/, x);
+  for (const h of unsafeHosts('taken')) assert.match(say(h), /^सावधान|पुराना पता/, h); assert.match(say('patna.gov.in'), /^सरकारी पता है/); assert.match(say('notmspcl.in'), /सूची में नहीं/);
+  const page = build({ root: ROOT, write: false }).files.get('asli-site/index.html').toString(); for (const [, h] of page.slice(page.indexOf('id="hosts"')).matchAll(/data-h="([^"]+)"/g)) assert.equal(unsafe(h), '', h);
 });
 test('exam calendar: only coming exams, each once, tentative named; thin calendar stays out of search', (t) => {
   const mk = (slug, examDate, o = {}) => post({ slug, title: `Board ${slug} Exam`, dates: { applyStart: '', applyEnd: '', examDate }, exam: slug, ...o });

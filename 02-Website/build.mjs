@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
-import { TYPES, STATES, QUALS, nameProblem } from './src/lib/taxonomy.mjs';
+import { TYPES, STATES, QUALS, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts } from './src/lib/vacancies.mjs';
 import { cloudflareHeaders, htaccess, redirectText, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
@@ -94,7 +94,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   for (const p of posts) { const k = examKey(p.exam); if (isSlug(k)) (groups.exam[k] ??= []).push(p); }
   for (const k of Object.keys(groups.exam)) if (groups.exam[k].length < 2) delete groups.exam[k];
   const biggest = Object.fromEntries(Object.entries(near.state).map(([s, l]) => [s, [...l].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, 12)]));
-  const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, sites, year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
+  const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, sites: sites.filter((x) => !unsafe(x.domain)), year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
 
   // When a page last changed, as far as we know it: the newest date among the things it shows. Unknown stays empty, never "today".
   const fresh = (ps, rs = []) => [...ps.map((p) => p.updatedOn || p.createdOn), ...rs.map((r) => r.checkedOn)].filter((d) => isDate(d) && d <= today).reduce((a, b) => (a > b ? a : b), '');
