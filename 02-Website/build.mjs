@@ -99,7 +99,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   // When a page last changed, as far as we know it: the newest date among the things it shows. Unknown stays empty, never "today".
   const fresh = (ps, rs = []) => [...ps.map((p) => p.updatedOn || p.createdOn), ...rs.map((r) => r.checkedOn)].filter((d) => isDate(d) && d <= today).reduce((a, b) => (a > b ? a : b), '');
   /** Different things on a list; an open form of our own stands in both lists and counts once. */
-  const entries = (ps, rs = []) => ps.length + rs.filter((r) => !ps.some((p) => r.page === `/${p.slug}/`)).length;
+  const entries = (ps, rs = []) => { const own = new Set(ps.map((p) => `/${p.slug}/`)); return ps.length + rs.filter((r) => !own.has(r.page)).length; };
   const newest = fresh(posts, rows);
   page('/', homePage(ctx), { mod: newest });
   for (const p of posts) { let body; try { body = postPage(ctx, p); } catch (e) { throw new Error(`${p.slug}: ${e.message}`); } page(`/${p.slug}/`, body, { mod: p.updatedOn || p.createdOn }); }

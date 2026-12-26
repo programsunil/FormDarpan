@@ -11,12 +11,12 @@ const any = /^/, empty = /^$/, num = /^\d+(\.\d+)?$/, date = /^\d{4}-\d\d-\d\d$/
 const heading = { id: word, 'data-built': date, class: word, lang: /^(hi|en)$/, 'aria-hidden': /^true$/ };
 /** tag -> attributes it may have -> what the value may look like */
 const TAGS = {
-  html: { lang: /^hi$/ }, head: {}, title: {}, body: { class: /^[a-z -]{1,40}$/ }, b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|h\d\d?)$/ }, strong: { 'data-left': date }, em: {}, br: {}, dt: {}, dd: {}, ol: { class: word, id: /^rows$/, 'data-src': /^\/assets\/bharti\.[0-9a-f]{10}\.json$/ }, summary: {}, details: {}, thead: {}, tbody: {}, fieldset: {}, legend: {}, noscript: {}, h3: {},
+  html: { lang: /^hi$/ }, head: {}, title: {}, body: { class: /^[a-z -]{1,40}$/ }, b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|h\d\d?)$/ }, strong: { 'data-left': date }, em: {}, br: {}, dt: {}, dd: {}, ol: { class: word, id: /^rows$/, 'data-src': /^\/assets\/bharti\.[0-9a-f]{10}\.json$/ }, summary: {}, details: {}, thead: {}, tbody: {}, fieldset: {}, legend: {}, noscript: {}, h3: { lang: /^en$/ },
   meta: { charset: /^utf-8$/, name: /^(viewport|description|robots|twitter:card|theme-color|google-site-verification|msvalidate\.01)$/, property: /^(og:(type|site_name|title|description|url|image|image:width|image:height|locale)|article:modified_time)$/, content: any },
   link: { rel: /^(canonical|icon|apple-touch-icon|manifest|alternate|stylesheet)$/, href: any, type: /^(image\/svg\+xml|image\/png|application\/rss\+xml)$/, sizes: /^192x192$/, title: any },
   script: { src: any, defer: empty, async: empty, type: /^application\/ld\+json$/, crossorigin: /^anonymous$/, 'data-cf-beacon': any },
   dialog: { id: /^sift$/, 'aria-labelledby': word }, progress: { max: num, value: num, 'aria-label': any },
-  a: { href: any, class: any, 'data-mail': /^[\w.+-]+@[\w.-]+$/, id: /^dl$/, 'aria-label': any, 'data-d': date, 'data-kind': /^apply$/, rel: /^(noopener|noopener me|prev|next)$/, target: /^_blank$/, 'aria-haspopup': /^dialog$/, 'aria-current': /^page$/, download: /^photo\.jpg$/, hidden: empty },
+  a: { href: any, class: any, lang: /^en$/, 'data-mail': /^[\w.+-]+@[\w.-]+$/, id: /^dl$/, 'aria-label': any, 'data-d': date, 'data-kind': /^apply$/, rel: /^(noopener|noopener me|prev|next)$/, target: /^_blank$/, 'aria-haspopup': /^dialog$/, 'aria-current': /^page$/, download: /^photo\.jpg$/, hidden: empty },
   img: { id: /^prev$/, alt: any, hidden: empty },
   button: { class: any, id: /^(open|show|clear|share|wipe)$/, 'aria-label': any, 'aria-haspopup': /^dialog$/, 'aria-pressed': /^(true|false)$/, 'data-l': /^[a-z]*$/, type: /^(button|submit)$/, hidden: empty, 'data-save': empty, 'data-ics': date },
   form: { class: any, id: /^(finder|age|photo|f|check)$/, action: /^\/search\/$/, method: /^(get|dialog)$/, role: /^search$/, autocomplete: /^off$/ },
@@ -27,7 +27,7 @@ const TAGS = {
   header: { class: any }, footer: { class: any }, main: { id: /^main$/, class: any }, div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day }, dl: { class: any }, ul: { class: any, id: /^(hits|saved|hosts|moved)$/ }, li: { class: any, 'data-h': /^(1|[a-z0-9.-]{4,80})$/, 'data-now': /^[a-z0-9.-]{4,80}$/, 'data-dead': yes, id: /^v-[a-z0-9-]{1,90}$/, 'data-on': date, 'data-d': date, 'data-m': any, 'data-n': num, 'data-b': day, 'data-a': any, 'data-s': any, 'data-c': day }, small: { class: any },
   article: { class: any, 'data-slug': word, 'data-title': any }, section: { class: any, id: /^(top|admit|result|help)$/, 'aria-label': any, 'aria-labelledby': word }, nav: { class: any, id: /^pages$/, 'aria-label': any },
   span: { class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day }, time: { datetime: date }, i: { lang: /^en$/ },
-  p: { class: any, lang: /^en$/, id: /^(said|found|saved-none|out|on|none|more|qual-err)$/, role: /^(status|alert)$/, hidden: empty, 'data-end': date }, h1: heading, h2: heading, h4: {},
+  p: { class: any, lang: /^en$/, id: /^(said|found|saved-none|out|on|none|more|qual-err)$/, role: /^(status|alert)$/, hidden: empty, 'data-end': date }, h1: heading, h2: heading, h4: { lang: /^en$/ },
   table: { class: any }, tr: { class: any, 'data-to': date }, td: { class: any, 'data-l': any }, th: { scope: /^(col|row)$/ },
 };
 const ROBOTS = ['noindex, follow', 'index, follow, max-image-preview:large'];
@@ -79,14 +79,14 @@ function page(f, s, base, bad, site, files) {
   return robots === ROBOTS[1] ? own : '';
 }
 
-const ROW = { i: 'string', t: 'string', o: 'string', s: 'string', l: 'string', k: 'string', q: 'object', n: 'number', b: 'string', e: 'string', u: 'string', a: 'string', m: 'string', w: 'string', d: 'string', g: 'string', p: 'string', c: 'string', x: 'string' };
+const ROW = { i: 'string', t: 'string', o: 'string', s: 'string', l: 'string', k: 'string', q: 'object', n: 'number', b: 'string', e: 'string', u: 'string', a: 'string', m: 'string', w: 'string', d: 'string', g: 'string', p: 'string', c: 'string', h: 'number', x: 'string' };
 /** The list of vacancies for the browser: only known fields with known values, and links that lead to official sites or to our own pages. */
 function vacancyFile(f, s, files, listed, bad) {
   let l; try { l = JSON.parse(s); } catch { return bad(f, 'भर्तियों की सूची टूटी है'); }
   if (!Array.isArray(l)) return bad(f, 'भर्तियों की सूची टूटी है');
   for (const v of l) {
     const id = String(v?.i).slice(0, 60), own = /^\/([a-z0-9-]+)\/$/.exec(v?.g ?? '');
-    const wrong = !v || Object.keys(v).some((k) => !Object.hasOwn(ROW, k) || typeof v[k] !== ROW[k]) || !/^[a-z0-9-]+$/.test(v.i) || !Object.hasOwn(STATES, v.s) || !Object.hasOwn(LEVELS, v.l) || !(Object.hasOwn(KINDS, v.k) || v.k === 'admission') || (v.m && !Object.hasOwn(MODES, v.m)) || !Array.isArray(v.q) || !v.q.length || v.q.some((q) => !Object.hasOwn(QUALS, q)) || [v.b, v.e, v.c].some((d) => d && !isDate(d)) || /[<>]/.test(v.t);
+    const wrong = !v || Object.keys(v).some((k) => !Object.hasOwn(ROW, k) || typeof v[k] !== ROW[k]) || !/^[a-z0-9-]+$/.test(v.i) || !Object.hasOwn(STATES, v.s) || !Object.hasOwn(LEVELS, v.l) || !(Object.hasOwn(KINDS, v.k) || v.k === 'admission') || (v.m && !Object.hasOwn(MODES, v.m)) || !Array.isArray(v.q) || !v.q.length || v.q.some((q) => !Object.hasOwn(QUALS, q)) || (v.h !== undefined && v.h !== 1) || [v.b, v.e, v.c].some((d) => d && !isDate(d)) || /[<>]/.test(v.t);
     if (wrong) { bad(f, `अनजान या गलत चीज़ वाली भर्ती: ${id}`); continue; }
     if (v.g && !(own && files.has(own[1] + '/index.html'))) bad(f, `ऐसा पेज नहीं है: ${id}`);
     for (const u of [v.u, v.a]) if (u && !(safeUrl(u) && u.startsWith('https://') && officialKind(hostOf(u), listed))) bad(f, `बिना जाँचा पता: ${id}: ${u.slice(0, 80)}`);

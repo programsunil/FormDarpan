@@ -1,6 +1,6 @@
 // A deliberately tiny text format. The text is escaped FIRST, so no HTML typed into a post can ever run.
 // Supported: ## heading, ### heading, - list, 1. list, | table |, **bold**, [label](https://link) and [label](/page/).
-import { esc, publicUrl, raw, BODY_LINK } from './util.mjs';
+import { esc, publicUrl, raw, langOf, BODY_LINK } from './util.mjs';
 
 function inline(t) {
   let s = esc(t);
@@ -18,7 +18,7 @@ export function md(text, { base = 2 } = {}) {
   const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
   const out = []; let para = [], list = null, table = null;
   const flush = () => {
-    if (para.length) { out.push(`<p>${para.map(inline).join('<br>')}</p>`); para = []; }
+    if (para.length) { out.push(`<p${langOf(para.join(' '))}>${para.map(inline).join('<br>')}</p>`); para = []; }
     if (list) { out.push(`<${list.tag}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`); list = null; }
     if (table?.length) {
       const [head, ...rows] = table;

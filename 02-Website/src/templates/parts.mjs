@@ -49,7 +49,7 @@ export function row(ctx, r) {
   const to = r.page || r.notice || r.apply;
   return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
 ${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${shortName(r.titleHi)}</a></h3><p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<div class="t"><h3><a href="${to}"${langOf(shortName(r.titleHi))}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${shortName(r.titleHi)}</a></h3><p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>पद</i>` : html`<i>पद नोटिस में</i>`}</b><span>${qualText(r.quals)}</span></p>
 <p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">नोटिस</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">फॉर्म भरें</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;

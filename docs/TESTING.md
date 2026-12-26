@@ -1,0 +1,65 @@
+# Testing
+
+Run in `02-Website`. Needs Node.js 24.7 or newer; the screen tools also need Edge or Chrome. No packages.
+
+| What | How | Time here |
+|---|---|---|
+| Everything, noted for the release question | `3-sab-test-chalayen.bat` or `node tools/run-tests.mjs` | 1 to 3 minutes |
+| Everything, without the note | `node --test --test-concurrency=3 tests/` | about 75 seconds on a quiet computer |
+| One file | `node --test tests/<name>.test.mjs` | seconds; `load` and `publish` up to a minute |
+| Every link and button at 360, 768 and 1280 px | `node tools/check-screen.mjs <built folder> [page/ ...]` | half a minute for ten pages |
+| 320 to 1920 px, letters twice as big, keyboard, contrast, dark | `node tools/check-access.mjs <built folder> [--shots <folder>]` | a minute |
+| Screens, reading aids, speed on a slow phone, crowd; writes a report | `9-poori-jaanch.bat` | a few minutes |
+| Links to government sites | `7-link-janchen.bat` | 2 minutes, needs the internet |
+| The site as people see it | `4-live-site-janchen.bat` | after launch |
+
+Do not run two full test runs at once: they compete for ports and time.
+
+## What the files cover
+
+| File | Covers |
+|---|---|
+| `core`, `build`, `pages`, `window` | helpers, build, every page kind, hostile text, internal links |
+| `seo` | links to every page of the site map, titles, descriptions, weight, dates, old addresses |
+| `realsite` | real-site check, exam calendar, search suggestions, offline page, channels |
+| `access` | reading aids, closed forms, keyboard, large letters |
+| `vacancies`, `vacancies-admin` | list of vacancies on the site and in the panel, trash, Excel, bulk edit |
+| `auth`, `admin`, `editor` | login, panel routes, editor without loss |
+| `strict`, `harden`, `safety` | scan before publishing, headers, planted code and git settings, secrets, reserved addresses |
+| `publish`, `links` | sending, live check, restore, weekly link check |
+| `load`, `speed` | 5000 posts; 1,500 requests at once to a server on this computer |
+| `agent-setup` | rules for AI helpers |
+
+## Last results
+
+| Date | Version | What | Result |
+|---|---|---|---|
+| 2026-12-27 | f73bb57 (merge before it) | all tests | 166 passed, 0 failed |
+| 2026-12-27 | f73bb57 | `check-access`, 10 pages in 7 views | no problem |
+| 2026-12-27 | f73bb57 | `check-screen`, 123 pages in 3 sizes, run by a second session | no problem |
+| 2026-12-27 | dd129b5 | all tests | 170 passed, 0 failed |
+
+## Measured speed
+
+Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four times, 1.6 Mbit/s, 150 ms delay, local server. A hint, not what readers will see.
+
+| What | Before | Now | Target |
+|---|---|---|---|
+| Largest picture or text shown (LCP), home, list, post, tools | - | mostly 0.7 to 1.6 s; two of ten loads 3.0 and 3.6 s while the computer was busy | 2.5 s |
+| Page shift (CLS), home, list, state, post, tools | - | 0 | 0.1 |
+| Page shift, search with results | 0.57 | 0 | 0.1 |
+| Page shift, list with a filter in the address | 0.05 to 0.12 | 0.07 | 0.1 |
+| Page of Maharashtra, compressed | 38.8 KB | 17.3 KB | 40 KB, a test |
+| Data file for search and filters, compressed | - | about 330 KB | warning at 450 KB |
+
+## Not verified
+
+| What | Why | Who |
+|---|---|---|
+| Firefox, Safari, a real cheap phone | only Edge is driven by the tools | owner, 10 minutes with an iPhone and Firefox |
+| Listening with NVDA or TalkBack | needs a person | owner or a tester |
+| Anything on the real host: TLS, headers, 404, speed, going back | site is not online | after the rehearsal in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) |
+| Many readers at once | the test with 1,500 requests at once runs on this computer only and says nothing about the host, which may not be load-tested without its permission | - |
+| Outside scanners (Semgrep, Gitleaks, ZAP) | not installed; own checks in `safety`, `strict`, `harden` instead | needs the owner's yes to the download |
+
+Open defects are in the lists of [SECURITY](SECURITY.md), [DESIGN_SYSTEM](DESIGN_SYSTEM.md) and [DEPLOYMENT](DEPLOYMENT.md), and as rows of the [ledger](REQUIREMENTS_TRACEABILITY.md).

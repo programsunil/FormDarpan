@@ -69,7 +69,7 @@ const Lookup = (() => {
     const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'जल्द' : 'खुली') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'तारीख नोटिस में' : n < 2 ? 'तक ही' : 'दिन'));
     if (v.e) { cell.dataset.end = v.e; const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
     const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); who.append(' ', make('span', '', v.o));
-    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g)), who); if (!v.g) text.firstChild.firstChild.setAttribute('aria-haspopup', 'dialog'); if (v.w) text.append(make('p', 'n', v.w));
+    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g)), who); const name = text.firstChild.firstChild; if (!v.g) name.setAttribute('aria-haspopup', 'dialog'); if (/[a-z]{3}/i.test(v.t) && !/[\u0900-\u097f]/.test(v.t)) name.lang = 'en'; if (v.w) text.append(make('p', 'n', v.w));
     const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', 'पद')) : many.append(make('i', '', 'पद नोटिस में'));
     const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'नोटिस'));
     acts.append(v.a && !soon ? link(v.a, 'फॉर्म भरें') : make('span', '', soon ? 'फॉर्म ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे इंटरव्यू' : v.m === 'offline' ? 'ऑफलाइन फॉर्म' : 'ऑनलाइन'));

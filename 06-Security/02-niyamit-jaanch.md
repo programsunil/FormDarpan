@@ -27,7 +27,7 @@
 - [ ] **Windows Update**
 - [ ] **Node.js का नया रूप:** काली खिड़की या PowerShell में `node --version` लिखें और [nodejs.org](https://nodejs.org/en/about/previous-releases) पर **LTS** के आगे लिखा नंबर देखें। अलग हो तो वहीं से LTS वाला installer डालें। "Current" या "Alpha" वाला न लें
 - [ ] **Git for Windows का नया रूप:** `git --version` लिखें और [gitforwindows.org](https://gitforwindows.org/) पर लिखे नंबर से मिलाएँ
-- [ ] दोनों में से कुछ भी नया डाला हो तो **`3-sab-test-chalayen.bat`** चलाएँ। न डाला हो तो भी महीने में एक बार चलाएँ। `fail 0` आना चाहिए
+- [ ] दोनों में से कुछ भी नया डाला हो तो **`3-sab-test-chalayen.bat`** चलाएँ। न डाला हो तो भी महीने में एक बार चलाएँ। आखिर में `sab thik hai` आना चाहिए। यह न चले तो नया प्रोग्राम ऑनलाइन नहीं जाता
 
 27 दिसंबर 2026 को इस कंप्यूटर पर Node.js 26.15.1 और Git 2.56.1.2 थे, और उस दिन दोनों साइटों पर भी यही सबसे नए थे।
 
