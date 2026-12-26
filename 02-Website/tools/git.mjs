@@ -2,7 +2,7 @@
 // files we scanned and starts no other program.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { plain } from '../src/lib/util.mjs';
 
@@ -20,7 +20,9 @@ export const blob = (b) => createHash('sha1').update(`blob ${b.length}\0`).updat
 export function plantedIn(cwd) {
   const read = (f) => { try { return readFileSync(join(cwd, '.git', f), 'utf8'); } catch { return ''; } }, out = [];
   for (const l of read('config').split(/\r?\n/)) if (/^\s*\[\s*(filter|include|includeif|diff|url|gpg|credential|extensions)\b/i.test(l) || /^\s*(\[.*\]\s*)?(attributesfile|sshcommand|askpass|pager|editor|receivepack|uploadpack|worktree|pushurl|proxy)\s*=/i.test(l)) out.push('.git/config: ' + l.trim().slice(0, 80));
-  if (existsSync(join(cwd, '.git', 'config.worktree'))) out.push('.git/config.worktree');
+  // .git has to be a real folder of its own: as a file, a link or with a commondir it takes its settings from somewhere we do not look.
+  if (existsSync(join(cwd, '.git')) && !lstatSync(join(cwd, '.git')).isDirectory()) out.push('.git');
+  for (const f of ['config.worktree', 'commondir']) if (existsSync(join(cwd, '.git', f))) out.push('.git/' + f);
   if (read('info/attributes').split(/\r?\n/).some((l) => l.trim() && !l.trim().startsWith('#'))) out.push('.git/info/attributes');
   return out.map(plain);
 }

@@ -92,7 +92,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   // What is online now, for the live check and for the question "which version was up that day". live/ itself may already hold the next one.
   const at = new Date().toISOString(), commit = (git(['rev-parse', 'HEAD'], out).text ?? '').trim();
   writeFileSync(join(root, 'data', 'sent.json'), JSON.stringify({ at, commit, files: Object.fromEntries([...r.files].map(([f, b]) => [f, [sha256(b), blob(b)]])) }));
-  appendFileSync(join(root, 'data', 'releases.jsonl'), JSON.stringify({ at, what: 'भेजा', url: site.url, commit, pages: r.pages, posts: r.posts, open: r.open, code: codeMark(now.code).slice(0, 12) }) + '\n');
+  appendFileSync(join(root, 'data', 'releases.jsonl'), JSON.stringify({ at, what: 'भेजा', url: site.url, commit, pages: r.pages, posts: r.posts, open: r.open, code: codeMark(now.code).slice(0, 12), node: process.version }) + '\n');
   say.push('GitHub पर भेज दिया। करीब दो मिनट बाद "लाइव साइट जाँचें" दबाएँ।'); return { code: 0, text: say.join('\n') };
 }
 

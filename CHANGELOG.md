@@ -2,6 +2,12 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, multi-agent guide, audited revision
+
+- Added from the newer guide: who is lead and who is helper, how a branch is joined, what the usual npm commands mean here, what to do when something is stuck, questions the owner can ask.
+- Claude Code asks before more commands: throwing away changes, making or merging on GitHub, other hosting tools. Private Claude files are ignored by git.
+- The command for sending stops on unsaved changes and no longer runs `publish.mjs` without `--send`.
+
 ## 2026-12-27, master prompt
 
 - New page `/asli-site/`: paste an address and see whether it is the government's; 27 moved addresses, the checked sites outside .gov.in. Runs in the browser only.

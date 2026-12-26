@@ -5,7 +5,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { headersFor } from '../src/lib/headers.mjs';
 import { sha256 } from '../src/lib/scan.mjs';
-import { runGit, compareTree } from './git.mjs';
+import { runGit, compareTree, plantedIn } from './git.mjs';
 import { plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,6 +50,7 @@ export async function checkLive({ root = ROOT, dir = join(root, 'live'), base, s
 
   // A stolen GitHub login shows up as files there that we never made.
   if (existsSync(join(dir, '.git'))) {
+    const planted = plantedIn(dir); if (planted.length) { bad.push(`live फोल्डर की git सेटिंग में ऐसी चीज़ है जो हमने नहीं डाली: ${planted.join(', ')}`); return { ok: false, asked, looked, bad, note }; } // git is not started with such settings
     const got = git(['fetch', '-q'], dir), all = new Map(made.map((f) => [f, sent ? sent[f][1] : readFileSync(join(dir, f))])), t = got.code ? null : compareTree(git, dir, '@{u}', all);
     if (!t) note.push('GitHub की कॉपी से मिलान नहीं हो पाया: ' + plain(got.out.trim()).slice(0, 200));
     else { if (t.extra.length) bad.push(`GitHub पर ऐसी फाइलें हैं जो हमने नहीं बनाईं: ${t.extra.slice(0, 10).join(', ')}`); if (t.changed.length || t.missing.length) bad.push(`GitHub की कॉपी हमारी कॉपी से अलग है: ${[...t.changed, ...t.missing].slice(0, 10).join(', ')}`); }
