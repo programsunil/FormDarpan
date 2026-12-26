@@ -1,6 +1,6 @@
 // Files behind the admin panel: posts, the vacancy list, their older versions, trash, activity log and backups.
-import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync, statSync } from 'node:fs';
-import { join, resolve, sep } from 'node:path';
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync, statSync, realpathSync } from 'node:fs';
+import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts } from '../src/lib/content.mjs';
@@ -13,6 +13,14 @@ const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
 const COPY_DAYS = 8;
 /** An address in the network. It is never opened, not even to look: Windows would send the login of this computer there. */
 const NET = /^\s*[\\/]{2}/;
+/** Why this folder cannot be the second place for backups, or ''. A copy inside the project is lost together with it, and a half address ("backup", "E:backup") means another folder each time. */
+export function badPlace(dir, root) {
+  if (NET.test(dir)) return 'नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलता; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें'; // asked first: nothing below may touch the network
+  if (process.platform === 'win32' ? !/^[a-z]:[\\/]/i.test(dir) : !isAbsolute(dir)) return 'दूसरी बैकअप जगह का पूरा पता लिखें, ड्राइव के अक्षर से शुरू करके, जैसे E:\\backup';
+  const up = resolve(root, '..'), home = existsSync(join(up, '.git')) || basename(resolve(root)) === '02-Website' ? up : resolve(root), real = (p) => { try { return realpathSync.native(p); } catch { return resolve(p); } };
+  const inside = (a, b) => { const r = relative(a, b); return !r || !(r === '..' || r.startsWith('..' + sep) || isAbsolute(r)); };
+  return inside(home, resolve(dir)) || inside(real(home), real(dir)) ? 'दूसरी बैकअप जगह इसी प्रोजेक्ट के फोल्डर के अंदर है; फोल्डर मिटा तो बैकअप भी मिट जाएगा। पेन ड्राइव या बाहर का कोई फोल्डर दें' : '';
+}
 const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/, TRASH_RE = /^[a-z0-9][a-z0-9-]{0,90}\.\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$/;
 export function writeSafe(file, text) { writeFileSync(file + '.tmp', text, { flush: true }); renameSync(file + '.tmp', file); }
 
@@ -28,16 +36,16 @@ export function createStore(root) {
   const copyNote = (part) => { const c = { ...copyRead(), ...part }; try { writeSafe(copyFile, JSON.stringify(c)); copyKept = null; } catch { copyKept = c; } };
   /** The day of the newest copy that lies in the second folder: a finished full copy or a backup. '' when there is none or the folder is away. */
   const newestIn = (dir) => {
-    if (NET.test(dir)) return ''; const today = todayIST(); let best = ''; try {
+    if (badPlace(dir, root)) return ''; const today = todayIST(); let best = ''; try {
       for (const x of readdirSync(dir)) { const m = /^formdarpan-(\d{4}-\d\d-\d\d)\.copy$/.exec(x) ?? /^backup-(\d{4}-\d\d-\d\d)T[\d-]+Z\.json$/.exec(x); if (m && isDate(m[1]) && m[1] <= today && m[1] > best && statSync(join(dir, x)).size > 0) best = m[1]; }
     } catch { /* not there now */ } return best;
   };
   /** What is known about the second folder in the settings. The stick is not always there, so the day of its newest copy is written down when it is seen. */
   const secondNow = (dir) => {
-    const c = copyRead(), day = (v) => (isDate(v) ? v : ''), was = c.dir === dir ? c : {}, seen = newestIn(dir), reached = [day(was.reached), seen].sort().at(-1), failed = typeof was.second === 'string' ? was.second : '', failedOn = day(was.failedOn);
-    const now = { dir, since: day(was.since) || todayIST(), reached, second: failed && seen && failedOn && seen > failedOn ? '' : failed, failedOn }; if (Object.keys(now).some((k) => now[k] !== c[k])) copyNote(now); return now;
+    const c = copyRead(), today = todayIST(), day = (v) => (isDate(v) && v <= today ? v : ''), was = c.dir === dir ? c : {}, seen = newestIn(dir), reached = [day(was.reached), seen].sort().at(-1), failed = typeof was.second === 'string' ? was.second : '', failedOn = day(was.failedOn) || (failed ? today : ''); // a day that is still to come was written while the clock was wrong
+    const now = { dir, since: day(was.since) || today, reached, second: failed && seen && failedOn && seen > failedOn ? '' : failed, failedOn }; if (Object.keys(now).some((k) => now[k] !== c[k])) copyNote(now); return now;
   };
-  const whyNot = (e) => ({ ENOSPC: 'डिस्क में जगह नहीं बची', EACCES: 'लिखने की इजाज़त नहीं मिली', EPERM: 'लिखने की इजाज़त नहीं मिली', EROFS: 'वहाँ लिखने पर ताला लगा है' }[e.code] ?? e.message);
+  const whyNot = (e) => ({ ENOSPC: 'डिस्क में जगह नहीं बची', EACCES: 'लिखने की इजाज़त नहीं मिली', EPERM: 'लिखने की इजाज़त नहीं मिली', EROFS: 'वहाँ लिखने पर ताला लगा है', EBUSY: 'फाइल किसी और प्रोग्राम में खुली है', ENOENT: 'फाइल या फोल्डर नहीं मिला' }[e.code] ?? (/[\u0900-\u097f]/.test(e.message) && !e.syscall ? e.message : `कंप्यूटर ने मना किया (${e.code ?? e.name})`)) + (e.syscall && e.path ? `: ${basename(e.path)}` : ''); // never the whole path
   let lastHash = 'start', count = 0;
   if (existsSync(auditFile)) { const all = readFileSync(auditFile, 'utf8').trim().split('\n'), l = all.at(-1); count = all.length; if (!readFileSync(auditFile, 'utf8').endsWith('\n')) appendFileSync(auditFile, '\n'); try { lastHash = JSON.parse(l).h; } catch { lastHash = 'broken'; } }
 
@@ -101,7 +109,7 @@ export function createStore(root) {
     /** Removes exactly the rows the owner was shown. Readers did not see them any more, so the date of the list stays. */
     dropOver(today, rev) { const j = vacRead(), o = vacOver(vacRows(j), today); if (!o.rev || o.rev !== rev) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं हटाया। दोबारा देखकर हटाएँ'); vacDrop(j, 'over', o.at); return o.at.length; },
     /** Every line carries the fingerprint of the line before it, so a removed or edited line shows up. */
-    log(action, detail = '') { const e = { at: new Date().toISOString(), action, detail: String(detail).slice(0, 200), p: lastHash }; lastHash = sha(JSON.stringify(e)); appendFileSync(auditFile, JSON.stringify({ ...e, h: lastHash }) + '\n'); count++; },
+    log(action, detail = '') { const e = { at: new Date().toISOString(), action, detail: String(detail).slice(0, 200), p: lastHash }, h = sha(JSON.stringify(e)); appendFileSync(auditFile, JSON.stringify({ ...e, h }) + '\n'); lastHash = h; count++; }, // counted only when it is really there, or the next line would look forged
     head: () => `${count}:${lastHash}`,
     audit(n = 100, mark = '') {
       if (!existsSync(auditFile)) return { ok: !mark, rows: [] };
@@ -128,7 +136,7 @@ export function createStore(root) {
     let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
     if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
     const say = second; second = ''; let miss = '', away = false;
-    if (NET.test(extra)) second = miss = 'नेटवर्क वाला फोल्डर नहीं चलता, दूसरी जगह सेव नहीं हुआ';
+    const wrong = extra && badPlace(extra, root); if (wrong) second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + wrong;
     else if (extra) { if (!existsSync(extra)) { away = true; second = 'दूसरी जगह अभी नहीं मिली, इसलिए कॉपी सिर्फ इसी कंप्यूटर में बनी। पेन ड्राइव पर भी चाहिए तो उसे लगाकर दोबारा दबाएँ'; } else try { writeSafe(join(extra, name), body); second = 'दूसरी जगह भी सेव'; } catch (e) { second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e); } }
     second = [say, second].filter(Boolean).join('। ');
     const mine = readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort(); const day = new Map(); for (const x of mine) if (!day.has(x.slice(7, 17))) day.set(x.slice(7, 17), x); const keepIt = new Set([...mine.slice(-20), ...[...day.values()].slice(-60)]); for (const x of mine) if (!keepIt.has(x)) rmSync(join(backups, x));

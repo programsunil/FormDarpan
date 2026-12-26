@@ -3,7 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import net from 'node:net';
-import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
+import fs, { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createAdmin } from '../admin/server.mjs';
@@ -77,8 +79,24 @@ test('nothing typed is thrown away silently: too long, half filled or too wide i
   assert.equal(existsSync(join(dir, 'content/posts/test-board-clerk.json')), false); assert.equal((await save({ tables: [{ title: '', head: [], rows: [] }, { title: 'x', head: ['पद', 'सं', ...many(12, '')], rows: [['a', '1', ...many(12, '')]] }], faq: [{ q: '', a: '' }], tables2: 1 }))[0], 200);
   assert.equal(cleanPost(post({ changes: Array.from({ length: 41 }, (_, i) => ({ on: '2027-01-01', text: 'c' + i })) })).changes.at(-1).text, 'c40');
 });
+/** Every address handed to the file system while `fn` runs. One in the network is written down and refused, so the test itself asks nobody. */
+async function watched(fn) {
+  const seen = [], real = {}, kept = fs.realpathSync.native; for (const k of Object.keys(fs).filter((k) => /Sync$/.test(k) && typeof fs[k] === 'function')) { real[k] = fs[k]; }
+  const spy = (f) => (p, ...r) => { if (typeof p === 'string' && /^\s*[\\/]{2}/.test(p)) { seen.push(p); throw Object.assign(new Error('network'), { code: 'ENOENT' }); } return f(p, ...r); };
+  for (const k of Object.keys(real)) fs[k] = Object.assign(spy(real[k]), k === 'realpathSync' ? { native: spy(kept) } : {}); syncBuiltinESMExports();
+  try { await fn(); } finally { Object.assign(fs, real); syncBuiltinESMExports(); } return seen;
+}
+test('a network folder for backups is never opened, not even to look: by the store, the settings, the first page or a login', async (t) => {
+  const dir = sandbox(t), x = await login(t, dir), prefs = join(dir, 'data/prefs.json'), ask2 = (path) => ask(x.p, { path, headers: { Host: x.Host, ...x.auth } });
+  assert.deepEqual(await watched(() => { try { existsSync('//1.2.3.4/x'); } catch { /* the watcher itself */ } }), ['//1.2.3.4/x'], 'the watcher sees such an address');
+  for (const net of ['\\\\1.2.3.4\\x', '//1.2.3.4/x', ' \\\\1.2.3.4\\x']) {
+    writeFileSync(prefs, JSON.stringify({ backupDir: net, telegramChat: '' })); for (const f of readdirSync(join(dir, 'data/backups'))) rmSync(join(dir, 'data/backups', f)); let r;
+    const seen = await watched(async () => { const s = createStore(dir); assert.match(s.backup(net).second, /नहीं चलता/); s.backupTrouble(net); assert.equal((await x.post('settings', { prefs: { backupDir: net } }, x.auth)).code, 400); for (const p of ['/api/state', '/api/today']) { r = await ask2(p); assert.equal(r.code, 200); } assert.equal((await x.post('backup', {}, x.auth)).code, 200); x.a.daily(); });
+    assert.deepEqual(seen, [], net);
+  }
+});
 test('a network folder in the settings file is not touched; crafted backups with the wrong shape are refused', (t) => {
-  const dir = sandbox(t, { posts: [post()] }); assert.match(createStore(dir).backup('\\\\1.2.3.4\\x').second, /नहीं चलता/); const at = Date.now(); createStore(dir).backupTrouble('\\\\1.2.3.4\\x'); assert.ok(Date.now() - at < 1500, 'nobody asks the network'); assert.match(createStore(dir).backup(join(dir, 'nahin-hai')).second, /नहीं मिली/);
+  const dir = sandbox(t, { posts: [post()] }); assert.match(createStore(dir).backup('\\\\1.2.3.4\\x').second, /नहीं चलता/); const usb = mkdtempSync(join(tmpdir(), 'usb-')); t.after(() => rmSync(usb, { recursive: true, force: true })); assert.match(createStore(dir).backup(join(usb, 'nahin-hai')).second, /नहीं मिली/);
   const cfg = readFileSync(join(dir, 'site.config.json'), 'utf8'), pack = (files, made = '2026-12-26T00:00:00Z') => { const f = join(dir, 'b.json'); writeFileSync(f, JSON.stringify({ made, sha256: createHash('sha256').update(JSON.stringify(files)).digest('hex'), files })); return f; }, full = { 'site.config.json': cfg, 'content/pages/about.md': '# a\n> b\nc', 'content/posts/test-board-clerk.json': JSON.stringify(post()) };
   for (const bad of [{ ...full, 'official-domains.json': '{}' }, { ...full, 'official-domains.json': '{"domains":[1]}' }, { ...full, 'site.config.json': '{"name":"x"}' }]) assert.throws(() => restore({ root: dir, file: pack(bad), apply: true }), /अधूरी/); assert.throws(() => restore({ root: dir, file: pack(full, null), apply: true }), /खराब/); assert.equal(readdirSync(join(dir, 'data')).filter((x) => x.startsWith('before-restore')).length, 0); restore({ root: dir, file: pack(full), apply: true });
 });

@@ -28,6 +28,9 @@ test('weak passwords are refused by kind, not only by name', () => {
     'rows of keys, both ways and joined': ['qwertyuiopasdfgh', 'poiuytrewqlkjhgf', 'mnbvcxzlkjhgfdsa', 'qweasdzxcrtyfgh', '1qaz2wsx3edc4rfv', 'zaq1xsw2cde3vfr4', '1q2w3e4r5t6y7u8i', 'q1w2e3r4t5y6u7i8', '!@#$%^&*()_+qwerty', 'qwerty-asdfgh-zxcvbn'],
     'a piece again and again': ['ravikumarravikumar', 'ravi-kumar-ravi-kumar', 'neelam1neelam2neelam3', 'Xk7pQzXk7pQzXk7pQz', 'hathihathihathi'],
     'counting and the alphabet': ['abcdefghijklmnop', 'zyxwvutsrqponmlk', 'aabbccddeeffgghh', 'a1b2c3d4e5f6g7h8', 'abc123xyz789def456', '1234567890987654', 'कखगघचछजझटठडढ'],
+    'keys taken in turn from two rows': ['1a2s3d4f5g6h7j8k', 'a1s2d3f4g5h6j7k8', '1z2x3c4v5b6n7m8', 'z1x2c3v4b5n6m7', 'k8j7h6g5f4d3s2a1', '1z2x3c4v-1a2s3d4f'],
+    'blocks of the same sign': ['xxxxkkkkppppmmmm', 'xxkkppmmqqzzttrr', 'xxx-kkk-ppp-mmm-qqq', '7777qqqq$$$$mmmm', 'कककखखखगगगघघघ'],
+    'the same with Hindi digits': ['१२३४५६७८९०१२', 'neela १२३४५६ ९८७६५४', 'patna@९८७६५१२३४५', 'रवि२०२७कुमार१९९०'],
     'the name of the site': ['FormDarpan@2027', 'F0rmD@rp@n-F0rmD@rp@n', 'formdarpanportal!', 'form-darpan-form-darpan', 'फॉर्म दर्पण 2027'],
   };
   for (const [kind, l] of Object.entries(kinds)) for (const p of l) assert.ok(passwordProblem(p), kind + ': ' + p);
@@ -37,7 +40,7 @@ test('real passphrases pass, in Latin and Hindi letters, also with a common word
     'नीला हाथी उड़ती पतंग', 'आम नीम जल रेत', 'बिहार वाली लाल साइकिल हवा', 'पुराना लोटा मीठा आँगन', 'टमाटर झोला बादल कुर्सी', 'चिट्ठी-कबूतर-लालटेन-नदी', '7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(p), '', p);
 });
 test('names, gods, slogans, counting and exam words are no password; four or five unrelated words still are, in both scripts', () => {
-  for (const p of ['रविकुमारसिंह', 'सुनीता देवी 1990', 'वन्दे मातरम्', 'वंदे मातरम 1947', 'हर हर महादेव', 'हनुमान चालीसा', 'एक दो तीन चार', 'मेरा भारत महान', 'बिहार पुलिस सिपाही 2027', 'santoshkumar', 'ravikumarsingh', 'omnamahshivaya', 'onetwothreefour', 'ek do teen char paanch', 'r@v1kum@rs1ngh', 'Sunita.Devi.Siwan', 'raajeshkumaar', 'vande.mataram.1947', 'SSC Constable 2027', 'jai mata di jai mata di']) assert.ok(passwordProblem(p), p);
+  for (const p of ['रविकुमारसिंह', 'सुनीता देवी 1990', 'वन्दे मातरम्', 'वंदे मातरम 1947', 'हर हर महादेव', 'हनुमान चालीसा', 'एक दो तीन चार', 'मेरा भारत महान', 'बिहार पुलिस सिपाही 2027', 'santoshkumar', 'ravikumarsingh', 'omnamahshivaya', 'onetwothreefour', 'ek do teen char paanch', 'r@v1kum@rs1ngh', 'Sunita.Devi.Siwan', 'raajeshkumaar', 'vande.mataram.1947', 'SSC Constable 2027', 'jai mata di jai mata di', 'lakshmanjanki', 'laxman.kumar.1990', 'lakhankumarsharma', 'janki-lakhan-janki', 'लक्ष्मण कुमार सिंह', 'लखन१९९०जानकी२०२७', 'लक्ष्मण जानकी लखन']) assert.ok(passwordProblem(p), p);
   for (const p of ['ravi neela patang kursi', 'sunita hathi jhola badal', 'राम नीला पतंग कुर्सी']) assert.equal(passwordProblem(p), '', 'a name among other words: ' + p);
   const pools = { latin: 'hathi patang kursi tamatar jhola badal nadi pahaad kabutar chitthi lota aangan mendhak naav kaagaz samosa chirag cycle hawa baarish purana meetha namkeen garam lamba dheema khidki darwaza deewar almari takiya chadar rumaal chappal chashma ghadi kitab botal gilas belan angoor santra jamun palak gilahri kachhua titli jugnu correct horse battery staple winter copper lantern pigeon quiet river umbrella violin glacier property program orange ladder candle marble thunder pillow basket garden mirror rocket turtle camera format mango ramp', hindi: 'हाथी पतंग कुर्सी टमाटर झोला बादल नदी पहाड़ कबूतर चिट्ठी लोटा आँगन मेंढक नाव कागज़ समोसा चिराग साइकिल हवा बारिश पुराना मीठा नमकीन गरम लंबा धीमा खिड़की दरवाज़ा दीवार अलमारी तकिया चादर रूमाल चप्पल चश्मा घड़ी किताब बोतल गिलास बेलन अंगूर संतरा जामुन पालक गिलहरी कछुआ तितली जुगनू लाल रेत नीम आम' };
   let seed = 20271227; const next = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
@@ -85,6 +88,10 @@ test('file on disk holds no readable secret; changing the password ends sessions
   const disk = readFileSync(file, 'utf8'); for (const x of [PW, secret, codes[0].replace(/-/g, ''), 'SECRETTOKENVALUE']) assert.ok(!disk.includes(x));
   clock.t += 60e3; await assert.rejects(a.changePassword(a.session(s.id), 'galat-purana-password', 'naya-lamba-shabd-patti', code()), /पुराना/); const n = await a.changePassword(a.session(s.id), PW, 'naya-lamba-shabd-patti', code());
   assert.equal(a.session(s.id), null); assert.equal(a.getSecret(a.session(n.id), 'telegram'), '123456:SECRETTOKENVALUE'); clock.t += 60e3; assert.ok((await a.login('naya-lamba-shabd-patti', code())).id);
+});
+test('the old password is no new one, however it is written; the code is not used up by that', async (t) => {
+  const { a, clock, s, code } = await ready(t); clock.t += 60e3; const c = code(); for (const same of [PW, PW.replace('a', '\uff41')]) await assert.rejects(a.changePassword(a.session(s.id), PW, same, c), /नया पासवर्ड वही है/);
+  assert.ok(a.session(s.id)); await assert.rejects(a.changePassword(a.session(s.id), 'galat-purana-password', PW, c), /गलत है/, 'the real old password is not given away'); assert.ok((await a.changePassword(a.session(s.id), PW, 'naya-lamba-shabd-patti', c)).id);
 });
 test('a new password needs the one-time code too, under the rules of the login', async (t) => {
   const { a, clock, s, code, codes, secret } = await ready(t), NEW = 'naya-lamba-shabd-patti', used = code(), change = (o, c, n = NEW) => a.changePassword(a.session(s.id), o, n, c), said = (p) => p.then(() => 'changed', (e) => e.message);

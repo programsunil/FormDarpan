@@ -88,6 +88,22 @@ export function lost(p) {
   return out;
 }
 
+/** Endings under which anybody can buy or get a name of his own: whoever lists "co.in" trusts every shop in India. The names below them can be listed. */
+const ENDINGS = /^((co|com|org|net|ac|edu|res|firm|gen|ind|bank|info|biz|me|io|web|nom|sch)\.[a-z]{2,3}|(5g|6g|ai|am|bihar|business|ca|cn|coop|cs|delhi|dr|er|gujarat|int|internet|pg|post|pro|travel|tv|uk|up|us)\.in|(gb|hu|in|jp|se|uk)\.net|(ae|eu|us)\.org|(br|cn|de|eu|gb|in|ru|sa|uk|us|za)\.com)$/;
+/** Hosts on which anybody puts up a page, a form or a file for nothing. No name below them can be listed either: "bpsc-form.github.io" costs a swindler one minute. */
+const FREE = new Set(`google.com forms.gle goo.gl g.page g.co googleusercontent.com googleapis.com withgoogle.com appspot.com run.app web.app firebaseapp.com page.link business.site blogger.com youtube.com youtu.be
+  t.me telegram.me telegram.dog telegra.ph whatsapp.com wa.me facebook.com fb.com fb.me instagram.com twitter.com x.com linkedin.com
+  notion.site notion.so wix.com wixsite.com wixstudio.com wixstudio.io editorx.io godaddysites.com weebly.com weeblysite.com square.site squarespace.com wordpress.com tumblr.com medium.com substack.com strikingly.com mystrikingly.com webflow.io carrd.co site123.me jimdofree.com jimdosite.com yolasite.com webnode.com webnode.in webnode.page tilda.ws framer.website framer.app framer.ai myshopify.com zohosites.com zohosites.in 000webhostapp.com infinityfreeapp.com epizy.com rf.gd altervista.org neocities.org canva.com canva.site linktr.ee beacons.ai bio.link
+  jotform.com jotform.me typeform.com zoho.com zoho.in zohopublic.com zohopublic.in tally.so surveymonkey.com surveyheart.com office.com office365.com cloud.microsoft sharepoint.com live.com 1drv.ms cognitoforms.com formstack.com wufoo.com paperform.co fillout.com airtable.com 123formbuilder.com
+  dropbox.com dropboxusercontent.com box.com mediafire.com mega.nz scribd.com slideshare.net issuu.com archive.org
+  github.io github.com githubusercontent.com gitlab.io gitlab.com bitbucket.io codeberg.page pages.dev workers.dev r2.dev trycloudflare.com netlify.app netlify.com vercel.app now.sh onrender.com herokuapp.com railway.app fly.dev deno.dev glitch.me replit.app replit.dev repl.co surge.sh ngrok.io ngrok.app ngrok-free.app loca.lt duckdns.org ddns.net amazonaws.com amplifyapp.com awsapprunner.com cloudfront.net azurewebsites.net azurestaticapps.net azureedge.net cloudapp.net windows.net digitaloceanspaces.com ondigitalocean.app b-cdn.net backblazeb2.com`.split(/\s+/));
+/** Does this name belong to no single office? Asked when a site is put on the checked list, and again by every check of a post, so that the build stops too. */
+export const sharedHost = (host) => { const h = String(host ?? '').trim().toLowerCase().replace(/\.$/, '').replace(/^www\./, ''), l = h.split('.'); return ENDINGS.test(h) || /(^|\.)blogspot\.[a-z.]+$/.test(h) || l.some((_, i) => FREE.has(l.slice(i).join('.'))); };
+const sharedIn = new WeakMap(), sharedOf = (listed) => { if (!sharedIn.has(listed)) sharedIn.set(listed, listed.filter(sharedHost)); return sharedIn.get(listed); }; // one list serves all posts of a build
+
+/** What is odd about an address although it opens: two pasted together, or only the front door of the site. */
+const twoInOne = (u) => /https?:\/\//i.test(String(u).trim().slice(8)), frontDoor = (u) => { const x = new URL(u); return /^\/((index|default|home)\.[a-z]{3,5})?$/i.test(x.pathname) && !x.search && !x.hash; };
+
 const RESERVED = new Set([...Object.values(TYPES).map((t) => t.path), 'state', 'yogyata', 'pariksha', 'last-date', 'sabhi-bharti', 'search', 'mere-liye', 'tools', 'assets', 'about', 'contact', 'terms', 'copyright', 'disclaimer', 'advertise', 'privacy-policy', 'cookies-and-ads', 'editorial-policy', 'correction-policy', 'accessibility', 'asli-site', 'exam-calendar', 'offline']); // tests/safety.test.mjs compares this with the pages that are really built
 
 /** @returns {{errors: string[], warnings: string[]}} errors block publishing, warnings are shown to the editor */
@@ -97,6 +113,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   else if (RESERVED.has(p.slug)) errors.push(`पता "${p.slug}" वेबसाइट के अपने पेज का है, दूसरा चुनें`);
   const spam = SPAM.exec(JSON.stringify(p));
   if (spam) errors.push(`पोस्ट में "${spam[0]}" मिला। हैक हुई साइटों में यही भरा जाता है; पोस्ट जाँचें`);
+  for (const d of sharedOf(listed)) errors.push(`"जाँची हुई साइट" की सूची में ${d} है, जहाँ कोई भी अपना पेज बना सकता है। पैनल की "सेटिंग" में उसे हटाएँ`);
   if (!p.type) errors.push('पोस्ट का प्रकार चुनें');
   if (p.title.length < 10) errors.push('शीर्षक बहुत छोटा है (कम से कम 10 अक्षर)');
   if (p.title.length > 75) warnings.push(`शीर्षक ${p.title.length} अक्षर का है; Google में लगभग 60 के बाद कट सकता है`);
@@ -141,6 +158,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
     else if (SHORTENERS.has(h)) errors.push(`लिंक "${name}": छोटा किया हुआ लिंक (${h}) मना है, असली पता डालें`);
     else if (MUST_BE_OFFICIAL.has(l.kind) && !officialKind(h, listed)) errors.push(`लिंक "${name}": ${h} सरकारी पता या जाँची हुई सूची में नहीं है। सही साइट हो तो यहीं नीचे "जाँचकर सूची में जोड़ें" दबाएँ`);
     old(h, `लिंक "${name}"`);
+    if (twoInOne(l.url)) warnings.push(`लिंक "${name}" के पते में दो पते जुड़े हुए लगते हैं; खोलकर देखें और एक ही पता रखें`);
     if (u.startsWith('http://')) warnings.push(`लिंक "${name}" http:// है; https:// चलता हो तो वही डालें`);
   }
   if (!p.links.some((l) => l.url)) warnings.push('कोई चालू लिंक नहीं है');
@@ -152,6 +170,12 @@ export function checkPost(p, { today, listed = [] } = {}) {
     else if (h === 'wa.me' || SHORTENERS.has(h)) errors.push(`स्रोत "${s.name || h}": छोटा किया हुआ लिंक (${h}) मना है, असली पता डालें`);
     else if (!officialKind(h, listed)) warnings.push(`स्रोत "${s.name || h}": ${h} सरकारी पता या जाँची हुई सूची में नहीं है`);
     old(h, `स्रोत "${s.name || h}"`);
+    if (h) {
+      const u = publicUrl(s.url), what = `स्रोत "${s.name || h}"`;
+      if (twoInOne(s.url)) warnings.push(`${what} के पते में दो पते जुड़े हुए लगते हैं; खोलकर देखें और एक ही पता रखें`);
+      if (frontDoor(u)) warnings.push(`${what} सिर्फ साइट का पहला पन्ना है; जिस नोटिस या पेज से जानकारी ली, उसी का पता डालें`);
+      if (u.startsWith('http://')) warnings.push(`${what} http:// है; https:// चलता हो तो वही डालें`);
+    }
     if (!s.date) continue;
     const what = `स्रोत "${s.name || h}": नोटिस पर छपी तारीख`;
     if (!isDate(s.date)) errors.push(`${what} सही नहीं है: ${s.date}`);
@@ -176,7 +200,7 @@ export function loadPosts(dir, broken = null) {
   return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
     try {
       let data;
-      try { data = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch (e) { throw new Error(`${f}: फाइल पढ़ी नहीं जा सकी (${e.message})`); }
+      try { data = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch (e) { throw new Error(`${f}: फाइल पढ़ी नहीं जा सकी (${e.syscall ? e.code : e.message})`); }
       const p = cleanPost(data);
       if (p.slug + '.json' !== f) throw new Error(`${f}: फाइल का नाम और slug (${p.slug}) अलग हैं`);
       return [p];

@@ -63,6 +63,13 @@ test('the day of the notice: before 2000 is a mistake, more than three years bef
   for (const d of ['2000-01-01', '2024-01-01']) { assert.deepEqual(see(d).errors, [], d); assert.match(see(d).warnings.join(), old, d); }
   assert.deepEqual(see('2024-01-02'), see(''), 'three years to the day');
 });
+test('two addresses pasted together, the front door of a site as source and a source on http are pointed out, not refused', () => {
+  const base = check({}).warnings, extra = (o) => { const r = check(o); assert.deepEqual(r.errors, []); return r.warnings.filter((w) => !base.includes(w)).join('\n'); }, src = (url) => ({ sources: [{ name: 'नोटिस', url }] }), G = 'https://bpsc.bihar.gov.in';
+  for (const u of [`${G}/n.pdfhttps://ssc.gov.in/x`, `${G}/go?to=http://ssc.gov.in/`]) { assert.match(extra(src(u)), /स्रोत "नोटिस" के पते में दो पते/, u); assert.match(extra({ links: [{ kind: 'apply', url: u }] }), /लिंक .*दो पते/, u); }
+  for (const u of [G, G + '/', G + '/index.html', G + '/Default.aspx', 'https://www.ibps.in/']) assert.match(extra(src(u)), /सिर्फ साइट का पहला पन्ना/, u);
+  assert.match(extra(src('http://bpsc.bihar.gov.in/n.pdf')), /स्रोत "नोटिस" http:\/\/ है/); assert.equal(extra({ links: [{ kind: 'official', url: G + '/' }] }), '', 'as a link the front door is fine');
+  for (const u of [G + '/n.pdf', G + '/?p=12', G + '/#/notice/5', G + '/index.php?id=3', G + '/notices/']) assert.equal(extra(src(u)), '', u);
+});
 test('signs of a hacked post and reserved addresses are refused', () => {
   for (const body of ['Best online CASINO bonus', 'satta matka result', 'ブランド激安', 'सट्टा मटका']) assert.match(check({ body }).errors.join(), /हैक/, body);
   assert.deepEqual(check({ body: 'Assistant and Settlement Officer, BCCI, Rummya' }).errors, []);

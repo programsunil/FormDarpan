@@ -5,14 +5,15 @@ import { randomBytes, createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createAuth } from './auth.mjs';
-import { createStore, writeSafe } from './store.mjs';
+import { createStore, writeSafe, badPlace } from './store.mjs';
 import { qrSvg } from './qr.mjs';
 import { otpauth } from './totp.mjs';
 import { build } from '../build.mjs';
 import { previewServer } from '../preview.mjs';
 import { identity } from '../tools/publish.mjs';
-import { cleanPost, checkPost, lost } from '../src/lib/content.mjs';
+import { cleanPost, checkPost, lost, sharedHost } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks } from '../src/lib/util.mjs';
@@ -21,8 +22,6 @@ import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProble
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
 const STATIC = { '/': ['index.html', 'text/html; charset=utf-8'], '/admin.css': ['admin.css', 'text/css; charset=utf-8'], '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'] };
-/** Endings under which anybody can buy a name: whoever adds "co.in" would trust every shop in India. The middle group are the endings the .in registry sells besides those. */
-const SHARED = /^((co|com|org|net|ac|edu|res|firm|gen|ind|bank|info|biz|me|io|web|nom|sch)\.[a-z]{2,3}|(5g|6g|ai|am|bihar|business|ca|cn|coop|cs|delhi|dr|er|gujarat|int|internet|pg|post|pro|travel|tv|uk|up|us)\.in|(github|gitlab|pages|web|workers|netlify|vercel|onrender|herokuapp|firebaseapp|blogspot|wordpress|wixsite|weebly|business)\.(io|dev|app|com|site)|(azurewebsites|cloudfront)\.net|amazonaws\.com)$/;
 const HOST_RE = /^(?=.{4,120}$)([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 const MAX_BODY = 600 * 1024, MAX_TABLE = 4e6, MANY = 1000;
 
@@ -43,6 +42,10 @@ const VAC_MARK = { hide: ['छिपाई', () => ({ hidden: true })], show: ['
 /** A moment as the day it was in India. */
 const istDay = (t) => (t ? new Date(Date.parse(t) + 5.5 * 36e5).toISOString().slice(0, 10) : '');
 class Bad extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
+/** Our own sentences may be shown. What the computer itself reports is English and names folders; it goes to the black window and gets a number. */
+const ours = (e) => e instanceof Bad || (/[\u0900-\u097f]/.test(e.message) && !e.syscall && !/\bE[A-Z]{3,}: /.test(e.message));
+const NO_LINE = 'अलग से ध्यान दें: इस काम की लाइन "किसने कब क्या किया" वाले रिकॉर्ड में नहीं लिखी जा सकी। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है और data फोल्डर की audit.jsonl किसी दूसरे प्रोग्राम में खुली नहीं है।';
+const NO_MARK = 'अलग से ध्यान दें: रिकॉर्ड का पहरा देने वाला निशान लॉगिन वाली फाइल में नहीं लिखा जा सका। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है; अगले काम के साथ निशान अपने-आप फिर लिखा जाएगा।';
 
 export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, name, lookPort = 4702 } = {}) {
   const store = createStore(root), auth = createAuth(join(root, 'data', 'admin.json'), { now, cost });
@@ -104,22 +107,29 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) => (v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' });
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
-  let building = Promise.resolve(), look = null, hour = 0, count = 0;
-  /** Refused requests are written down too, at most 20 in an hour, so that nobody can fill the log. */
-  const stopped = (why, path) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; count = 0; } if (++count <= 20) store.log('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}${count === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); };
+  let building = Promise.resolve(), look = null;
+  /** What went wrong beside a finished piece of work. It goes with the answer of its own request and never turns the answer into a failure. */
+  const asides = new AsyncLocalStorage(), aside = (m, e) => { console.error(e.code ?? e.name, m); asides.getStore()?.add(m); }, extra = () => { const l = [...(asides.getStore() ?? [])]; return l.length ? { notice: l.join('\n') } : {}; };
+  const log = (...x) => { try { store.log(...x); } catch (e) { aside(NO_LINE, e); } };
+  /** At most 20 lines in an hour of what somebody can cause without a login, so that nobody can fill the log. */
+  const sparing = () => { let hour = 0, n = 0; return (action, detail) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; n = 0; } if (++n <= 20) log(action, `${detail}${n === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); }; };
+  /** Refused requests are written down too. */
+  const refused = sparing(), stopped = (why, path) => refused('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}`), halted = sparing();
   /** What readers do not see yet: posts and lists that changed since the last time something was sent. */
   const waiting = () => { const sent = json(join(root, 'data', 'published.json'), null); if (!sent?.sent) return { never: true, n: 0, gone: 0 }; const now = identity(root).posts, k = new Set([...Object.keys(now), ...Object.keys(sent.sent)]), d = [...k].filter((x) => now[x] !== sent.sent[x]); return { never: false, n: d.length, gone: d.filter((x) => !now[x]).length }; };
 
   /** When the site was last really sent, and what the last live check said. The newest lines stand at the end; a broken line is passed over. */
   const online = () => {
     let l = []; try { l = readFileSync(join(root, 'data', 'releases.jsonl'), 'utf8').split('\n'); } catch { /* nothing sent from here yet */ }
-    let sent = null, check = null, real = null; const num = (v) => (Number.isSafeInteger(v) && v >= 0 && v < 1e7 ? v : 0);
-    for (let i = l.length - 1; i >= 0 && !(sent && check); i--) {
+    let sent = null, check = null, real = null, trial = null, passed = false; const num = (v) => (Number.isSafeInteger(v) && v >= 0 && v < 1e7 ? v : 0);
+    for (let i = l.length - 1; i >= 0 && !(sent && check && passed); i--) {
       let e; try { e = JSON.parse(l[i]); } catch { continue; } if (!e || typeof e.at !== 'string' || !Number.isFinite(Date.parse(e.at))) continue;
       if (e.what === 'भेजा') sent ??= { at: e.at, pages: num(e.pages), posts: num(e.posts) };
-      else if (e.what === 'जाँचा' && typeof e.url === 'string') { const c = { at: e.at, ok: e.ok === true, bad: num(e.bad), looked: num(e.looked), before: !!sent, trial: e.url === 'site' ? '' : e.url.slice(0, 80) }; check ??= c; if (!sent && !c.trial) real ??= c; }
+      else if (e.what === 'जाँचा' && typeof e.url === 'string') { const c = { at: e.at, ok: e.ok === true, bad: num(e.bad), looked: num(e.looked), before: !!sent, trial: e.url === 'site' ? '' : e.url.slice(0, 80) }; check ??= c; if (!sent) { if (c.trial) trial ??= c; else real ??= c; } if (!c.trial && c.ok) passed = true; }
     }
-    return { sent, check, due: !!sent && !real?.ok, trialOk: !!sent && !real && !!check?.trial && check.ok && !check.before }; // a check of the trial address says nothing about the real one, but until the domain is connected there is nothing else to check
+    // A check of the trial address says nothing about the real one. But until the real one has passed for the first time the domain may not be connected yet:
+    // then the trial address is all there is, and the button, which asks the real one, can only fail and takes nothing away.
+    return { sent, check, due: !!sent && !real?.ok, passed, trialOk: !passed && !!sent && !!trial?.ok };
   };
 
   /** Who counts on this entry of the list: published posts and open vacancies with a link that would no longer be on a checked site. */
@@ -129,12 +139,12 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`)];
   };
   /** Tries while the lock is on: the first is written down at once, the number when the lock is over. Nobody can fill the log with them. */
-  const held = { until: 0, n: 0, timer: null }, note = (...x) => { try { store.log(...x); } catch { /* a full disk stops the log too; the answer matters more */ } };
-  const heldEnd = () => { clearTimeout(held.timer); if (held.n > 1) note('ताले के दौरान कोशिशें', `कुल ${held.n}`); held.n = held.until = 0; };
+  const held = { until: 0, n: 0, timer: null };
+  const heldEnd = () => { clearTimeout(held.timer); if (held.n > 1) log('ताले के दौरान कोशिशें', `कुल ${held.n}`); held.n = held.until = 0; };
   const failed = (e, what) => {
-    if (!e.locked) { heldEnd(); if (auth.ready) note(e.fault ? what + ' रुका' : what + ' नाकाम', e.fault ? e.message : ''); return; }
+    if (!e.locked) { heldEnd(); if (auth.ready) { if (e.fault) halted(what + ' रुका', e.message); else log(what + ' नाकाम'); } return; }
     if (held.until !== e.until) { heldEnd(); held.until = e.until; held.timer = setTimeout(heldEnd, Math.min(Math.max(e.until - (now ?? Date.now)(), 0) + 1000, 2 ** 31 - 1)); held.timer.unref(); }
-    if (++held.n === 1) note('ताला लगा है, फिर भी कोशिश', what);
+    if (++held.n === 1) log('ताला लगा है, फिर भी कोशिश', what);
   };
 
   const api = {
@@ -165,12 +175,12 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
       p.createdOn ||= today; p.publishedOn = old?.publishedOn || (p.status === 'published' ? today : ''); p.checkedBy = mine(old, p).checkedBy; p.updatedOn = old?.status === 'published' && p.status === 'published' && !note ? old.updatedOn || old.createdOn : today;
-      store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; store.log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : ''));
+      store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : ''));
       return { post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
     },
-    'POST trash': ({ slug }) => { const file = store.trash(slug); store.log('पोस्ट कचरे में', slug); return { file }; },
+    'POST trash': ({ slug }) => { const file = store.trash(slug); log('पोस्ट कचरे में', slug); return { file }; },
     'GET trash': () => store.trashed(),
-    'POST trash-restore': ({ kind, file }) => { const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? '')); store.log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n); return r; },
+    'POST trash-restore': ({ kind, file }) => { const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? '')); log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n); return r; },
     /** The first page of the day: what is new, what closes, what is broken. */
     'GET today': () => {
       const today = todayIST(), { rows, known } = snapshot(), far = (d) => (Date.parse(d) - Date.parse(today)) / 864e5, live = rows.filter((x) => !x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)), ends = (n) => live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) === n).length, ok = (x) => !checkVacancy(x.row, { today, listed: known }).errors.length;
@@ -185,48 +195,48 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       return { today, ...list, rows: list.rows.map((x) => { const r = checkVacancy(x.row, { today, listed: known }); if (ids.get(x.row.id) > 1) r.errors.push('यही पहचान (id) दो बार है'); return { ...x, ...r }; }) };
     },
     'POST vacancy-check': ({ row, id, rev }) => { const { v, errors, warnings } = vet(row, id, rev); return { errors, warnings, id: v.id, hosts: hostKinds([v.notice, v.apply]) }; },
-    'POST vacancy-save': ({ row, id = '', rev = '' }) => { const old = id || rev ? store.vacancy(id, rev) : null, { v: typed, errors, warnings } = vet(row, id, rev), v = mine(old, old ? moved(old, typed) : typed); refuse(errors); const r = store.saveVacancy(v, id, rev); store.log(rev ? 'भर्ती सूची: बदली' : 'भर्ती सूची: जोड़ी', v.id); return { ...r, warnings }; },
+    'POST vacancy-save': ({ row, id = '', rev = '' }) => { const old = id || rev ? store.vacancy(id, rev) : null, { v: typed, errors, warnings } = vet(row, id, rev), v = mine(old, old ? moved(old, typed) : typed); refuse(errors); const r = store.saveVacancy(v, id, rev); log(rev ? 'भर्ती सूची: बदली' : 'भर्ती सूची: जोड़ी', v.id); return { ...r, warnings }; },
     // Hiding always works: a row with a mistake is the one that has to go.
-    'POST vacancy-mark': ({ id, rev, what }) => { if (typeof what !== 'string' || !Object.hasOwn(VAC_MARK, what)) throw new Bad('यह काम नहीं पता'); const [word, part] = VAC_MARK[what], { v, errors, warnings } = vet({ ...store.vacancy(id, rev), ...part() }, id, rev); if (what !== 'hide') refuse(errors); const r = store.saveVacancy(v, id, rev); store.log('भर्ती सूची: ' + word, v.id); return { ...r, warnings }; },
-    'POST vacancy-delete': ({ id, rev }) => { const file = store.dropVacancy(id, rev); store.log('भर्ती सूची: हटाई', id); return { file }; },
-    'POST vacancy-export': ({ ids }) => { const want = Array.isArray(ids) ? new Set(ids) : null, l = store.vacancies(todayIST()).rows.map((x) => x.row).filter((r) => !want || want.has(r.id)); store.log('भर्ती सूची: Excel के लिए निकाली', l.length); return { n: l.length, csv: toCsv(l) }; },
+    'POST vacancy-mark': ({ id, rev, what }) => { if (typeof what !== 'string' || !Object.hasOwn(VAC_MARK, what)) throw new Bad('यह काम नहीं पता'); const [word, part] = VAC_MARK[what], { v, errors, warnings } = vet({ ...store.vacancy(id, rev), ...part() }, id, rev); if (what !== 'hide') refuse(errors); const r = store.saveVacancy(v, id, rev); log('भर्ती सूची: ' + word, v.id); return { ...r, warnings }; },
+    'POST vacancy-delete': ({ id, rev }) => { const file = store.dropVacancy(id, rev); log('भर्ती सूची: हटाई', id); return { file }; },
+    'POST vacancy-export': ({ ids }) => { const want = Array.isArray(ids) ? new Set(ids) : null, l = store.vacancies(todayIST()).rows.map((x) => x.row).filter((r) => !want || want.has(r.id)); log('भर्ती सूची: Excel के लिए निकाली', l.length); return { n: l.length, csv: toCsv(l) }; },
     'POST vacancy-import-check': ({ text }) => { const { out, ...r } = compare(text); return { ...r, out: out.map(({ row, rev, ...x }) => x) }; },
     // Checked once more from the same text: what the browser says about a line does not count.
     'POST vacancy-import': ({ text, mark, change = false, twins = [] }) => {
       const { out, mark: now } = compare(text); if (mark !== now) throw new Bad('सूची इस बीच बदल गई है, इसलिए कुछ नहीं जोड़ा। "जाँचें" दोबारा दबाएँ', 409);
       const also = new Set(Array.isArray(twins) ? twins : []), add = out.filter((x) => x.kind === 'new' || (x.kind === 'twin' && also.has(x.line))), replace = change === true ? out.filter((x) => x.kind === 'change') : []; if (!add.length && !replace.length) throw new Bad('जोड़ने या बदलने लायक कोई लाइन नहीं है');
-      const { name } = store.backup(); store.manyVacancies({ add: add.map((x) => x.row), replace: replace.map(({ id, rev, row }) => ({ id, rev, row })) }); store.log('भर्ती सूची: Excel से', `जोड़ीं ${add.length}, बदलीं ${replace.length}: ${[...add, ...replace].slice(0, 8).map((x) => x.id).join(', ')}`); return { added: add.length, changed: replace.length, left: out.length - add.length - replace.length };
+      const { name } = store.backup(); store.manyVacancies({ add: add.map((x) => x.row), replace: replace.map(({ id, rev, row }) => ({ id, rev, row })) }); log('भर्ती सूची: Excel से', `जोड़ीं ${add.length}, बदलीं ${replace.length}: ${[...add, ...replace].slice(0, 8).map((x) => x.id).join(', ')}`); return { added: add.length, changed: replace.length, left: out.length - add.length - replace.length };
     },
     'POST vacancy-bulk-check': (b) => { const l = together(b); return { n: l.length, bad: l.filter((x) => x.errors.length).length, out: l.slice(0, 200).map(({ row, rev, ...x }) => x) }; },
     'POST vacancy-bulk': (b) => {
       const l = together(b), del = b.set.what === 'delete', bad = l.filter((x) => x.errors.length); if (b.sure !== l.length) throw new Bad(`पक्का करने के लिए गिनती ${l.length} लिखें`); if (bad.length) throw new Bad(`कुछ नहीं बदला। ${bad.length} भर्तियों में गलती है, जैसे "${bad[0].name}": ${bad[0].errors[0]}`);
-      const { name } = store.backup(), r = store.manyVacancies(del ? { drop: l } : { replace: l.filter((x) => x.changes.length) }); store.log('भर्ती सूची: एक साथ', `${del ? 'हटाईं' : 'बदलीं'} ${l.length}${b.set.field ? ' (' + LABEL[b.set.field] + ')' : ''}: ${l.slice(0, 8).map((x) => x.id).join(', ')}`); return { n: l.length, file: r.file, was: r.was, backup: name };
+      const { name } = store.backup(), r = store.manyVacancies(del ? { drop: l } : { replace: l.filter((x) => x.changes.length) }); log('भर्ती सूची: एक साथ', `${del ? 'हटाईं' : 'बदलीं'} ${l.length}${b.set.field ? ' (' + LABEL[b.set.field] + ')' : ''}: ${l.slice(0, 8).map((x) => x.id).join(', ')}`); return { n: l.length, file: r.file, was: r.was, backup: name };
     },
-    'POST vacancy-undo': ({ file }) => { const r = store.undoMany(String(file ?? '')); store.log('भर्ती सूची: एक साथ किया बदलाव वापस', r.n); return r; },
-    'POST vacancy-clear': ({ rev }) => { const { over } = store.vacancies(todayIST()); if (over && over === rev) store.backup(); const n = store.dropOver(todayIST(), rev); store.log('भर्ती सूची: बीती हुई हटाईं', n); return { n }; },
+    'POST vacancy-undo': ({ file }) => { const r = store.undoMany(String(file ?? '')); log('भर्ती सूची: एक साथ किया बदलाव वापस', r.n); return r; },
+    'POST vacancy-clear': ({ rev }) => { const { over } = store.vacancies(todayIST()); if (over && over === rev) store.backup(); const n = store.dropOver(todayIST(), rev); log('भर्ती सूची: बीती हुई हटाईं', n); return { n }; },
     // One after another: of two builds at once the older one could finish last and leave old pages behind.
-    'POST build': () => (building = building.catch(() => {}).then(async () => { const r = await runBuild(); store.log('साइट बनाई', r.code === 0 ? 'ठीक' : 'गलती'); return { ok: r.code === 0, out: r.out }; })),
-    'POST backup': () => { const r = store.backup(prefs().backupDir); store.log(r.problem ? 'बैकअप में गड़बड़ी' : 'बैकअप', r.name + (r.problem ? ': ' + r.problem : '')); return r; },
+    'POST build': () => (building = building.catch(() => {}).then(async () => { const r = await runBuild(); log('साइट बनाई', r.code === 0 ? 'ठीक' : 'गलती'); return { ok: r.code === 0, out: r.out }; })),
+    'POST backup': () => { const r = store.backup(prefs().backupDir); log(r.problem ? 'बैकअप में गड़बड़ी' : 'बैकअप', r.name + (r.problem ? ': ' + r.problem : '')); return r; },
     'POST domain': ({ domain, note }) => {
       const d = String(domain || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
       if (!HOST_RE.test(d)) throw new Bad('साइट का पता ऐसे लिखें: ibps.in');
-      if (SHARED.test(d)) throw new Bad(`${d} किसी एक की साइट नहीं है, इसके नीचे कोई भी नाम ले सकता है। पूरी साइट का पता लिखें`);
+      if (sharedHost(d)) throw new Bad(`${d} किसी एक संस्था की साइट नहीं है, यहाँ कोई भी नाम ले सकता है या अपना पेज बना सकता है। संस्था की अपनी साइट का पूरा पता लिखें`);
       const n = String(note || '').trim().slice(0, 160); if (n.length < 5) throw new Bad('लिखें कि यह साइट आधिकारिक है, यह कहाँ से पक्का किया');
       const list = domains(); if (!list.some((x) => x.domain === d)) list.push({ domain: d, note: n, addedOn: todayIST() });
-      writeSafe(domFile, JSON.stringify({ domains: list.sort((a, b) => a.domain.localeCompare(b.domain)) }, null, 2) + '\n'); store.log('जाँची हुई साइट जोड़ी', d); return { domains: list };
+      writeSafe(domFile, JSON.stringify({ domains: list.sort((a, b) => a.domain.localeCompare(b.domain)) }, null, 2) + '\n'); log('जाँची हुई साइट जोड़ी', d); return { domains: list };
     },
     'POST domain-remove': ({ domain }) => {
       const list = domains(), gone = typeof domain === 'string' ? list.find((x) => x.domain === domain) : null; if (!gone) throw new Bad('यह साइट सूची में नहीं है। "सेटिंग" दोबारा खोलें', 404);
       const by = needs(domain); if (by.length) throw new Bad(`${domain} अभी नहीं हटी, क्योंकि ${by.length} जगह इसी साइट का लिंक लगा है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}\nपहले उनका लिंक बदलें, या उन्हें छिपाएँ या हटाएँ।`, 409);
-      store.backup(); const rest = list.filter((x) => x !== gone); writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n'); store.log('जाँची हुई साइट हटाई', domain); return { domains: rest, gone };
+      store.backup(); const rest = list.filter((x) => x !== gone); writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n'); log('जाँची हुई साइट हटाई', domain); return { domains: rest, gone };
     },
     'POST settings': ({ site, prefs: pr }) => {
       const cur = json(cfgFile, {}), old = { ...cur }; const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
-      if (pr && /^[\\/]{2}/.test(text(pr.backupDir, 260))) throw new Bad('नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलेगा; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें');
+      const second = pr ? text(pr.backupDir, 260) : '', wrong = second && badPlace(second, root); if (wrong) throw new Bad(wrong + '। कुछ सेव नहीं हुआ');
       if (site) {
         for (const k of ['name', 'nameEn', 'tagline', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail', 'hostName', 'policyDate', 'googleVerification', 'bingVerification', 'cloudflareAnalyticsToken']) if (k in site) cur[k] = text(site[k], 160);
         // The build cannot do without these. A place that was never filled stays marked as such, so that the others can be saved before it.
-        for (const [k, n] of [['name', 'वेबसाइट का नाम'], ['nameEn', 'अंग्रेज़ी नाम'], ['ownerName', 'संचालक का नाम'], ['city', 'शहर, राज्य']]) if (k in site && !filled(cur[k])) { if (filled(old[k])) throw new Bad(`"${n}" खाली नहीं छोड़ सकते, यह वेबसाइट पर दिखता है। कुछ सेव नहीं हुआ; इसे भरकर दोबारा सेव करें`); cur[k] = old[k] ?? 'CHANGE-ME'; }
+        for (const [k, n] of [['name', 'नाम (हिंदी)'], ['nameEn', 'नाम (English)'], ['ownerName', 'संचालक का नाम'], ['city', 'शहर, राज्य']]) if (k in site && !filled(cur[k])) { if (filled(old[k])) throw new Bad(`"${n}" खाली नहीं छोड़ सकते, यह वेबसाइट पर दिखता है। कुछ सेव नहीं हुआ; इसे भरकर दोबारा सेव करें`); cur[k] = old[k] ?? 'CHANGE-ME'; }
         for (const k of ['name', 'nameEn']) if (nameProblem(cur[k])) throw new Bad(nameProblem(cur[k]) + '। दूसरा नाम रखें');
         for (const k of ['email', 'grievanceEmail', 'securityEmail']) if (cur[k] !== 'CHANGE-ME' && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(cur[k])) throw new Bad('ईमेल सही नहीं है: ' + cur[k]);
         if ('url' in site) { const u = text(site.url, 120).replace(/\/+$/, ''); if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u)) throw new Bad('वेबसाइट का पता ऐसे लिखें: https://example.com'); if (nameProblem(new URL(u).hostname)) throw new Bad(nameProblem(new URL(u).hostname) + '। दूसरा पता लें'); cur.url = u; }
@@ -241,10 +251,10 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
         }
         writeSafe(cfgFile, JSON.stringify(cur, null, 2) + '\n');
       }
-      if (pr) writeSafe(prefFile, JSON.stringify({ backupDir: text(pr.backupDir, 260), telegramChat: text(pr.telegramChat, 80) }, null, 2));
-      store.log('सेटिंग बदली'); return { away: !!pr && !!text(pr.backupDir, 260) && !existsSync(text(pr.backupDir, 260)) };
+      if (pr) writeSafe(prefFile, JSON.stringify({ backupDir: second, telegramChat: text(pr.telegramChat, 80) }, null, 2));
+      log('सेटिंग बदली'); return { away: !!second && !existsSync(second) };
     },
-    'POST telegram-token': ({ token }, s) => { const t = String(token || '').trim(); if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('Telegram bot token सही नहीं लग रहा'); auth.putSecret(s, 'telegram', t); store.log(t ? 'Telegram token रखा' : 'Telegram token हटाया'); return {}; },
+    'POST telegram-token': ({ token }, s) => { const t = String(token || '').trim(); if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('Telegram bot token सही नहीं लग रहा'); auth.putSecret(s, 'telegram', t); log(t ? 'Telegram token रखा' : 'Telegram token हटाया'); return {}; },
     'POST telegram': async ({ slug, text, again = false }, s) => {
       const token = auth.getSecret(s, 'telegram'), chat = prefs().telegramChat; if (!token || !chat) throw new Bad('पहले सेटिंग में Telegram token और चैनल का नाम डालें');
       const p = store.get(slug); if (!p || p.status !== 'published' || p.sample) throw new Bad('सिर्फ छपी हुई असली पोस्ट भेजी जा सकती है');
@@ -252,20 +262,20 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const sentFile = join(root, 'data', 'telegram-sent.json'), sent = json(sentFile, {}), print = createHash('sha256').update(slug + '\n' + body).digest('hex').slice(0, 20); if (sent[print] && again !== true) throw new Bad(`यही संदेश ${dateHi(sent[print])} को भेजा जा चुका है`, 409);
       let r; try { r = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: body }), redirect: 'error', signal: AbortSignal.timeout(15000) }); } catch (e) { throw new Bad(e.name === 'TimeoutError' ? 'Telegram से समय पर जवाब नहीं आया। संदेश शायद चला गया हो: पहले चैनल खोलकर देखें, फिर दोबारा भेजें।' : 'Telegram से जुड़ नहीं पाया। इंटरनेट जाँचें।', 502); }
       const j = await r.json().catch(() => ({})); if (!j.ok) throw new Bad('Telegram ने मना किया: ' + String(j.description || r.status).slice(0, 200), 502);
-      writeSafe(sentFile, JSON.stringify(Object.fromEntries([...Object.entries(sent), [print, todayIST()]].slice(-500)))); store.log('Telegram पर भेजा', slug); return {};
+      writeSafe(sentFile, JSON.stringify(Object.fromEntries([...Object.entries(sent), [print, todayIST()]].slice(-500)))); log('Telegram पर भेजा', slug); return {};
     },
     // Builds for live, scans the pages, and sends them when `send` is true. Exit code 2 means "ask the owner first".
     'POST publish': ({ send = false, accept = '' }) => (building = building.catch(() => {}).then(async () => { // in one line with the builds: two programs must not write the same folder
       const r = await runTool('publish', [...(send === true ? ['--send'] : []), ...(/^[0-9a-f]{12}$/.test(accept) ? ['--accept', accept] : [])]);
-      store.log(send === true ? 'ऑनलाइन भेजा' : 'लाइव फोल्डर बनाया', ['ठीक', 'रुका', 'पूछा गया'][r.code] ?? 'रुका'); return { ok: r.code === 0, ask: r.code === 2, key: /पुष्टि कोड: ([0-9a-f]{12})/.exec(r.out)?.[1] ?? '', out: r.out.replace(/\n?पुष्टि कोड: .*/, '') };
+      log(send === true ? 'ऑनलाइन भेजा' : 'लाइव फोल्डर बनाया', ['ठीक', 'रुका', 'पूछा गया'][r.code] ?? 'रुका'); return { ok: r.code === 0, ask: r.code === 2, key: /पुष्टि कोड: ([0-9a-f]{12})/.exec(r.out)?.[1] ?? '', out: r.out.replace(/\n?पुष्टि कोड: .*/, '') };
     })),
-    'POST check-live': async () => { const r = await runTool('check-live'); store.log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी'); return { ok: r.code === 0, out: r.out }; },
-    'POST check-links': async () => { const r = await runTool('check-links'); store.log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें'); return { ok: r.code === 0, out: r.out }; },
-    'POST password': async ({ old, fresh, code }, s) => ({ session: await auth.changePassword(s, old, fresh, code).then((n) => { store.log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : ''); return n; }, (e) => { failed(e, 'पासवर्ड बदलना'); throw e; }) }),
+    'POST check-live': async () => { const r = await runTool('check-live'); log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी'); return { ok: r.code === 0, out: r.out }; },
+    'POST check-links': async () => { const r = await runTool('check-links'); log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें'); return { ok: r.code === 0, out: r.out }; },
+    'POST password': async ({ old, fresh, code }, s) => ({ session: await auth.changePassword(s, old, fresh, code).then((n) => { log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : ''); return n; }, (e) => { if (ours(e)) failed(e, 'पासवर्ड बदलना'); throw e; }) }),
     'GET audit': (_, s) => store.audit(150, auth.getSecret(s, 'audit')),
   };
 
-  const handler = async (req, res) => {
+  const handler = (req, res) => asides.run(new Set(), () => handle(req, res)), handle = async (req, res) => {
     const reply = (code, body, type = 'application/json; charset=utf-8', extra = {}) => {
       res.writeHead(code, { 'Content-Type': type, 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', ...extra });
       res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -289,24 +299,27 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const setCookie = (id) => ({ 'Set-Cookie': `__Host-sid=${id}; Secure; HttpOnly; SameSite=Strict; Path=/${id ? '' : '; Max-Age=0'}` });
       const s = auth.session(sid);
       if (key === 'GET hello') return reply(200, { ready: auth.ready, in: !!s, csrf: s?.csrf });
-      const guess = (e) => { if (e.wrong) note('सेटअप का कोड गलत', e.wrong); throw e; }; // at most ten from the window and five from the phone, so the log stays short
+      const guess = (e) => { if (e.wrong) log('सेटअप का कोड गलत', e.wrong); throw e; }; // at most ten from the window and five from the phone, so the log stays short
       if (key === 'POST setup-start') { const r = await auth.setupStart(body.code, body.password).catch(guess); return reply(200, { secret: r.secret, codes: r.codes, qr: qrSvg(otpauth(r.secret, 'Portal Admin', 'admin')) }); }
-      if (key === 'POST setup-finish') { let r; try { r = auth.setupFinish(body.code); } catch (e) { guess(e); } store.log('लॉगिन बनाया'); anchor(auth.session(r.id)); return reply(200, { csrf: r.csrf }, undefined, setCookie(r.id)); }
+      if (key === 'POST setup-finish') { let r; try { r = auth.setupFinish(body.code); } catch (e) { guess(e); } log('लॉगिन बनाया'); anchor(auth.session(r.id)); return reply(200, { csrf: r.csrf, ...extra() }, undefined, setCookie(r.id)); }
       if (key === 'POST login') {
-        try { const r = await auth.login(body.password, body.code); heldEnd(); let mark = ''; try { mark = auth.getSecret(auth.session(r.id), 'audit'); } catch { /* unreadable counts as missing */ } if (!mark || !store.audit(1, mark).ok) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); store.log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); daily(); return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft }, undefined, setCookie(r.id)); }
-        catch (e) { failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
+        let r; try { r = await auth.login(body.password, body.code); } catch (e) { if (!ours(e)) throw e; failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
+        // The owner is in from here on. Whatever fails now is said beside the answer and does not take the login back.
+        heldEnd(); let mark = '', whole = true; try { mark = auth.getSecret(auth.session(r.id), 'audit'); } catch { /* unreadable counts as missing */ } try { whole = !!mark && store.audit(1, mark).ok; } catch (e) { aside(NO_LINE, e); }
+        if (!whole) log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); }
+        return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft, ...extra() }, undefined, setCookie(r.id));
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
       if (req.method === 'POST' && !auth.csrfOk(s, req.headers['x-csrf'])) { stopped('निशान (CSRF) गलत', path); throw new Bad('पेज दोबारा खोलें', 403); }
-      if (key === 'POST logout') { auth.logout(sid); store.log('लॉगआउट'); return reply(200, {}, undefined, setCookie('')); }
+      if (key === 'POST logout') { auth.logout(sid); log('लॉगआउट'); return reply(200, extra(), undefined, setCookie('')); }
       if (!Object.hasOwn(api, key)) throw new Bad('not found', 404);
       const out = await api[key](body, s); if (!out.session) anchor(s);
-      if (out.session) { const { id, csrf } = out.session; return reply(200, { csrf }, undefined, setCookie(id)); }
-      return reply(200, out);
+      if (out.session) { const { id, csrf } = out.session; return reply(200, { csrf, ...extra() }, undefined, setCookie(id)); }
+      return reply(200, { ...out, ...extra() });
     } catch (e) {
-      const known = e instanceof Bad || /[\u0900-\u097f]/.test(e.message);
-      const no = known ? '' : randomBytes(3).toString('hex'); if (!known) { console.error(no, e); try { store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).slice(0, 60)} ${e.name}`); } catch { /* the log itself may be what broke */ } }
-      if (!res.headersSent) reply(e.code >= 400 && e.code < 600 ? e.code : known ? 400 : 500, { error: known ? e.message : `अंदर की गड़बड़ी (नंबर ${no})। यही नंबर "सुरक्षा और बैकअप" की सूची में भी लिखा है।` });
+      const known = ours(e); let there = true;
+      const no = known ? '' : randomBytes(3).toString('hex'); if (!known) { console.error(no, e); try { store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).slice(0, 60)} ${e.name}`); } catch { there = false; /* the log itself may be what broke */ } }
+      if (!res.headersSent) reply(e.code >= 400 && e.code < 600 ? e.code : known ? 400 : 500, { error: known ? e.message : `अंदर की गड़बड़ी (नंबर ${no})। यही नंबर ${there ? '"सुरक्षा और बैकअप" की सूची में भी' : 'काली विंडो में'} लिखा है।` });
     }
   };
   // Browsers try the IPv6 address first for *.localhost, so both must be ours.
@@ -314,7 +327,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const open = (x, at) => new Promise((ok, no) => { x.once('error', no); x.listen(port, at, ok); });
   // One automatic backup on the first login of each day.
   // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
-  function anchor(s) { const h = store.head(); if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; }
+  function anchor(s) { const h = store.head(); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
   function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { const { problem } = store.backup(prefs().backupDir); if (problem) store.log('बैकअप में गड़बड़ी', problem); } catch (e) { console.error(e.message); try { store.log('बैकअप में गड़बड़ी', e.message); } catch { /* the same full disk stops the log too */ } } } }
   return { server, auth, store, server6, daily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
 }
@@ -334,7 +347,7 @@ function run(cmd, args, cwd) {
     let out = ''; const p = spawn(cmd, args, { cwd, shell: false, windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
     const add = (d) => { out = (out + d).slice(-20000); }; p.stdout.on('data', add); p.stderr.on('data', add);
     const t = setTimeout(() => { add('\nतीन मिनट में पूरा नहीं हुआ, इसलिए रोक दिया गया।'); p.kill(); }, 180e3);
-    p.on('error', (e) => { clearTimeout(t); ok({ code: 1, out: `${cmd} नहीं चला: ${e.message}` }); }); p.on('close', (code) => { clearTimeout(t); ok({ code: code ?? 1, out }); });
+    p.on('error', (e) => { clearTimeout(t); console.error(e); ok({ code: 1, out: `प्रोग्राम नहीं चला (${e.code ?? e.name})। पैनल बंद करके दोबारा खोलें।` }); }); p.on('close', (code) => { clearTimeout(t); ok({ code: code ?? 1, out }); });
   });
 }
 
