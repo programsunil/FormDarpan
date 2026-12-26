@@ -10,7 +10,7 @@ import { publish, codeMark, identity } from '../tools/publish.mjs';
 import { checkLive } from '../tools/check-live.mjs';
 import { headersFor } from '../src/lib/headers.mjs';
 import { createStore } from '../admin/store.mjs';
-import { ROOT, TODAY, firstYes, post, sandbox } from './helpers.mjs';
+import { ROOT, TODAY, firstYes, post, sandbox, sendYes, tested } from './helpers.mjs';
 
 const tracked = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
 test('every program file can be read by Node', () => {
@@ -46,7 +46,7 @@ test('a post says what was not confirmed; the notice "not a government site" is 
 });
 test('a sending that fails is no "hacked site"; a real change still is; every release is written down; planted git settings stop it', async (t) => {
   const dir = sandbox(t, { posts: [post()] }), live = join(dir, 'live'), remote = join(dir, 'remote.git'), sh = (cwd, ...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@test-portal.in', ...a], { cwd, encoding: 'utf8' }); assert.equal(r.status, 0, a.join(' ') + r.stderr); return r.stdout; }, go = (o) => publish({ root: dir, today: TODAY, ...o });
-  sh(dir, 'init', '-q', '--bare', '-b', 'main', remote); sh(dir, 'clone', '-q', '--no-checkout', remote, live); sh(live, 'config', 'user.name', 't'); sh(live, 'config', 'user.email', 't@test-portal.in'); firstYes(go); assert.equal(go({ send: true }).code, 0);
+  sh(dir, 'init', '-q', '--bare', '-b', 'main', remote); sh(dir, 'clone', '-q', '--no-checkout', remote, live); sh(live, 'config', 'user.name', 't'); sh(live, 'config', 'user.email', 't@test-portal.in'); firstYes(go); assert.equal(sendYes(go, dir).code, 0);
   const rel = () => readFileSync(join(dir, 'data', 'releases.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)); assert.equal(rel().length, 1); assert.equal(rel()[0].node, process.version); assert.equal(rel()[0].commit, sh(live, 'rev-parse', 'HEAD').trim());
   const online = new Map(JSON.parse(readFileSync(live + '.build-files.json', 'utf8')).map((f) => [f, readFileSync(join(live, f))])), site = JSON.parse(readFileSync(join(dir, 'site.config.json'), 'utf8'));
   const host = async (u) => { const x = new URL(u); if (x.protocol === 'http:') return new Response(null, { status: 301, headers: { Location: 'https://test-portal.in/' } }); const f = x.pathname.replace(/\/$/, '/index.html').slice(1), b = online.get(f); return new Response(b ?? online.get('404.html'), { status: b ? 200 : 404, headers: headersFor(site, x.pathname) }); };
@@ -78,4 +78,10 @@ test('restoring sees an open panel; a trashed group keeps the rows that could no
   mkdirSync(bin, { recursive: true }); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: [row('a', 'पुरानी'), row('b', 'दूसरी')] }));
   const f = 'x.2027-01-04T10-00-00-000Z.json'; writeFileSync(join(bin, f), JSON.stringify({ items: [row('a', 'पुरानी'), row('b', 'दूसरी')] })); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: [row('a', 'नई')] }));
   const r = store.untrash('vacancies', f); assert.deepEqual([r.n, r.left], [1, 1]); assert.deepEqual(JSON.parse(readFileSync(join(bin, f), 'utf8')).items.map((x) => x.titleHi), ['पुरानी']);
+});
+test('a yes given while preparing does not count for sending; an untested program is never sent', (t) => {
+  const dir = sandbox(t, { posts: [post()] }), live = join(dir, 'live'), remote = join(dir, 'remote.git'), sh = (cwd, ...a) => { const r = spawnSync('git', a, { cwd, encoding: 'utf8' }); assert.equal(r.status, 0, a.join(' ') + r.stderr); }, go = (o) => publish({ root: dir, today: TODAY, ...o });
+  sh(dir, 'init', '-q', '--bare', '-b', 'main', remote); sh(dir, 'clone', '-q', '--no-checkout', remote, live); sh(live, 'config', 'user.name', 't'); sh(live, 'config', 'user.email', 't@test-portal.in'); firstYes(go); assert.equal(sendYes(go, dir).code, 0); assert.equal(go({ send: true }).code, 0, 'nothing changed, nothing asked');
+  const cfg = join(dir, 'site.config.json'); writeFileSync(cfg, JSON.stringify({ ...JSON.parse(readFileSync(cfg, 'utf8')), googleVerification: 'CHOR-code' })); let r = go({}); assert.equal(r.code, 2); assert.equal(go({ accept: r.key }).code, 0); r = go({ send: true }); assert.equal(r.code, 2); assert.match(r.text, /CHOR-code/); assert.equal(go({ send: true, accept: r.key }).code, 0); assert.equal(go({ send: true }).code, 0);
+  appendFileSync(join(dir, 'src', 'assets', 'age.js'), '\n// x\n'); r = go({}); go({ accept: r.key }); r = go({ send: true }); assert.equal(r.code, 1); assert.match(r.text, /टेस्ट अभी नहीं चले/); tested(dir); assert.equal(go({ send: true }).code, 2);
 });

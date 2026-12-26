@@ -38,7 +38,8 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   const out = join(root, 'live'), seenFile = join(root, 'data', 'published.json'), say = [], json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d), stop = (...m) => ({ code: 1, text: [...say, ...m].join('\n') });
   const r = build({ root, out, production: true, write: false, ...(today ? { today } : {}) });
   r.warnings.forEach((w) => say.push('ध्यान दें: ' + w));
-  const site = json(join(root, 'site.config.json')), listed = json(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain), seen = json(seenFile, { hosts: [], pages: 0 }), now = identity(root), policy = { text: policyOf(r.files, site.policyDate), date: site.policyDate };
+  const site = json(join(root, 'site.config.json')), listed = json(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain), last = json(seenFile, { hosts: [], pages: 0 }), seen = send ? last.sent ?? { hosts: [], pages: 0, policy: last.policy } : last, now = identity(root), policy = { text: policyOf(r.files, site.policyDate), date: site.policyDate };
+  // Two memories: what was prepared last, and what was really sent last. A yes given while preparing does not count for sending.
   const day = dateHi(today ?? todayIST()), wrote = json(join(root, 'data', 'posts-seen.json'), {}), first = !seen.settings || !seen.listed || !seen.code || !seen.posts;
   const s = scanFiles(r.files, { site, base: new URL(site.url).origin, listed });
   for (const f of walk(out)) if (!r.files.has(f) && !json(out + '.build-files.json', []).includes(f)) s.problems.push(`live/${f}: यह फाइल हमने नहीं बनाई। देखें कि यह कहाँ से आई, फिर हटाएँ।`);
@@ -50,6 +51,8 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   const heavy = [...r.files].filter(([f]) => /^assets\/bharti\./.test(f)).map(([, b]) => Math.round(gzipSync(b).length / 1024))[0]; if (heavy > 450) say.push(`ध्यान दें: भर्ती सूची की फाइल दबकर भी ${heavy} KB की है। धीमे फोन पर देर लगेगी; सूची को राज्यों में बाँटने का समय आ गया है।`);
   const polite = ['esic.gov.in', 'esic.nic.in', 'ctet.nic.in', 'jac.jharkhand.gov.in', 'rrb.indianrailways.gov.in', 'rrbapply.gov.in'].filter((h) => [...r.files].some(([f, b]) => /\.(html|json)$/.test(f) && b.includes(h + '/'))); if (polite.length) say.push(`ध्यान दें: ये साइटें लिंक से पहले अनुमति माँगती हैं: ${polite.join(', ')}। अनुमति या वकील की राय अभी न ली हो तो 05-Legal की सूची देखें।`);
 
+  const untested = (first || differs(seen.code, now.code).some((k) => !k.startsWith('content/'))) && json(join(root, 'data', 'tests.json'), {}).code !== codeMark(now.code), testWord = 'इस प्रोग्राम पर सारे टेस्ट अभी नहीं चले हैं। पहले 3-sab-test-chalayen.bat चलाएँ और "सब ठीक है" आने पर भेजें।';
+  if (untested && send) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', testWord);
   const ask = [], fresh = s.hosts.filter((h) => !seen.hosts.includes(h));
   if (fresh.length) ask.push(`ये साइटें पहली बार हमारे पेजों में आई हैं। हर एक खोलकर पक्का करें कि सही है: ${fresh.join(', ')}`);
   if (seen.open > 20 && r.open < seen.open * 0.6) ask.push(`खुली भर्तियाँ अचानक घट गईं: ${seen.open} से ${r.open}। तारीख निकलने से इतनी एक साथ कम हुई हों तो ठीक है; वरना पैनल में भर्ती सूची देखें`);
@@ -67,13 +70,13 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (seen.listed) { const more = listed.filter((d) => !seen.listed.includes(d)); if (more.length) ask.push(`"जाँची हुई साइट" की सूची में ये नई जुड़ी हैं। क्या आपने जोड़ी हैं? ${more.join(', ')}`); }
   if (seen.settings) { const d = differs(seen.settings, now.settings); if (d.length) ask.push(`ये सेटिंग पिछली बार से बदली हैं। क्या आपने बदली हैं?\n${d.map((k) => `   ${k}: ${JSON.stringify(now.settings[k] ?? '') || '(खाली)'}`).join('\n')}`); }
   if (seen.code) { const d = differs(seen.code, now.code); if (d.length) ask.push(`वेबसाइट का प्रोग्राम या नीति वाले पेज बदले हैं: ${few(d)}\nआपने खुद या किसी जानकार से नहीं बदलवाया तो "रुकें" दबाएँ और 06-Security की गाइड देखें।`); }
-  if ((first || differs(seen.code, now.code).some((k) => !k.startsWith('content/'))) && json(join(root, 'data', 'tests.json'), {}).code !== codeMark(now.code)) ask.push('इस प्रोग्राम पर सारे टेस्ट अभी नहीं चले हैं। पहले 3-sab-test-chalayen.bat चलाएँ और "सब ठीक है" आने पर भेजें।');
+  if (untested) ask.push(testWord);
   const key = sha256(JSON.stringify([ask, now, listed])).slice(0, 12);
   if (ask.length && accept !== key) return { code: 2, key, text: [...(accept ? ['सवाल पूछने के बाद कुछ और बदला है, इसलिए दोबारा पूछ रहा हूँ।'] : []), ...ask, ...say].join('\n\n') };
 
   const w = writeChanged(out, r.files); say.push(`लाइव फोल्डर तैयार: ${r.pages} पेज, ${r.posts} पोस्ट; ${w.written} फाइलें बदलीं, ${w.removed} हटीं। स्कैन में कोई गड़बड़ी नहीं मिली।`);
   if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d, 20)}`); }
-  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(seenFile, JSON.stringify({ hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, sent: sent ? now.posts : seen.sent, policy: sent ? policy : seen.policy, at: new Date().toISOString() })); };
+  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); const state = { hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, sent: sent ? now.posts : seen.sent, policy: sent ? policy : last.policy, at: new Date().toISOString() }; writeFileSync(seenFile, JSON.stringify({ ...state, sent: sent ? state : last.sent })); };
   if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
 
   if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');

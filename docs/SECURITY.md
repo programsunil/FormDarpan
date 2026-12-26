@@ -1,12 +1,19 @@
 # Security
 
-For the next developer or AI session. Checked on 27 December 2026 against the working tree of branch `master-prompt`: commit `ed2da76` plus another session's changes that were staged but not yet committed. Line numbers move when the code changes. Covers sections 11, 12 and 13 of the [requirement source](MASTER_PROMPT.md).
+For the next developer or AI session. Checked on 27 December 2026 against commit `5ff69dd` of branch `master-prompt`, plus one change to `tools/publish.mjs` that was not yet committed (separate memories for prepared and sent). Covers sections 11, 12 and 13 of the [requirement source](MASTER_PROMPT.md).
 
-**No independent professional security audit has been done.** This file is a self-review of the source by an AI session. It is not a penetration test, a certification or a claim of ASVS conformance. Likelihood and impact are judgements, not measurements. The site is not online, so nothing about the live host (TLS, headers as served, DNS, WAF) is verified.
+**No independent professional security audit has been done.** This is a self-review of the source by an AI session, not a penetration test, a certification or a claim of ASVS conformance. Likelihood and impact are judgements, not measurements. The site is not online, so nothing about the live host (TLS, headers as served, DNS, WAF) is verified.
 
-Status words: **met** = seen in the code; **gap** = not built or incomplete; **not verified** = nobody has checked; **owner** = only the owner can do it.
+**How to read the references.** Code is cited as file and function, because line numbers go stale. Paths that start with `src/`, `admin/`, `tools/` or `tests/`, and `build.mjs`, `preview.mjs`, `site.config.json` and `package.json`, are in `02-Website/`. A test is cited as test file and the start of its name: `auth`: "sessions end" is in `tests/auth.test.mjs`. A cited test exists; section 7 says which ones were run here.
 
-In progress in another session, so not assessed here: trash restore, Excel import and export, bulk edit, encrypted backups, data version number, data map, speed and load measurement, test report. A first part of the panel work is already in this branch (routes at `02-Website/admin/server.mjs:109` and `02-Website/admin/server.mjs:128-140`). Review it against this file when it is finished.
+Not repeated here:
+
+| Subject | Where |
+|---|---|
+| Roles, pages, post and vacancy fields | [00-Yojana/04-dhaancha.md](../00-Yojana/04-dhaancha.md) |
+| Whose data is where, for how long, how it is erased | [05-Legal/04-data-ka-naksha.md](../05-Legal/04-data-ka-naksha.md) |
+| Panel against OWASP ASVS 5.0.0, point by point | [06-Security/05-asvs.md](../06-Security/05-asvs.md) |
+| Panel routes and files | [DATA_AND_API](DATA_AND_API.md) |
 
 ## 1. What is being protected
 
@@ -16,21 +23,22 @@ In progress in another session, so not assessed here: trash restore, Excel impor
 |---|---|---|
 | Correct notices, dates and official links | `02-Website/content/`, `02-Website/official-domains.json` | A false apply link can send a reader to a fraud site |
 | Owner's accounts: e-mail, domain, Cloudflare, GitHub, Google | Outside the code; [account list](../00-Yojana/03-khaton-ki-suchi.md) | Any one of them can replace or take down the site |
-| Panel login, one-time-code secret, Telegram token | `02-Website/data/admin.json` (secrets encrypted, `02-Website/admin/auth.mjs:32`) | Control of content and channel |
-| Generator and tools | `02-Website/src`, `tools`, `admin`, `build.mjs` | A change here changes every page |
-| Backups and activity log | `02-Website/data/` (kept out of git, `.gitignore:2`) | Recovery and evidence |
-| Reader privacy | The reader's own browser | No reader records exist on our side (section 5) |
+| Panel login, one-time-code secret, Telegram token | `02-Website/data/admin.json` (secrets sealed by `seal` in `admin/auth.mjs`) | Control of content and channel |
+| Generator and tools | `src/`, `tools/`, `admin/`, `build.mjs` | A change here changes every page |
+| Backups, trash, old versions, activity log | `02-Website/data/`, kept out of git by `.gitignore` | Recovery and evidence |
+| Full copy | USB stick, encrypted | Recovery when the PC is lost |
 
 ### Actors
 
 | Actor | Can do today |
 |---|---|
 | Reader | Read static pages only |
-| Owner | The only panel user; no roles |
+| Owner | The only panel user |
 | Internet attacker | Attack the accounts, the host, or the owner by phishing; the panel is not reachable from outside |
 | Hostile website open in the owner's browser | Send requests to loopback addresses |
 | Malware or another Windows account on the owner's PC | Read or change files directly, below the panel's checks |
 | Holder of an expired official domain | Receive readers from an old link |
+| Finder or thief of the USB stick | Read the daily backups on it, try passwords on the full copy, swap the opener program (V-14) |
 | Ad or analytics supplier, once switched on | Run its script on some pages |
 
 ### Attack surface
@@ -38,13 +46,15 @@ In progress in another session, so not assessed here: trash restore, Excel impor
 | Entry point | Exposure |
 |---|---|
 | Static site | Not online. No server code, database, login, upload or comment |
-| Admin panel, port 4700 | Loopback only: `02-Website/admin/server.mjs:244` |
-| Local preview, port 4701 | Loopback only, read only: `02-Website/preview.mjs:15`, `02-Website/preview.mjs:19` |
+| Admin panel, port 4700 | Loopback only, under its own secret host name: `createAdmin` in `admin/server.mjs` |
+| Local preview, port 4701 | Loopback only, read only, checks Host: `previewServer` in `preview.mjs` |
+| Preview of one draft, port 4702 | Same server, opened by the panel route `POST preview`. **Needs no login**: once opened, any program on the PC can read that draft until the panel is closed. Nothing secret is in it |
+| Table from Excel | Pasted text, after login only: `compare` in `admin/server.mjs`, `readTable` in `src/lib/table.mjs` |
 | Command tools and `.bat` files | Whoever can use the PC |
-| Outgoing: weekly link check | Opens addresses found in content: `02-Website/tools/check-links.mjs:64` |
-| Outgoing: Telegram | One fixed host: `02-Website/admin/server.mjs:179` |
-| Outgoing: comparing the live site | Our own address, or a `pages.dev` trial address: `02-Website/tools/check-live.mjs:18` |
-| Outgoing: git push of `live/` | `02-Website/tools/publish.mjs:87` |
+| Outgoing: weekly link check | Opens addresses found in content: `checkLinks` in `tools/check-links.mjs` |
+| Outgoing: Telegram | One fixed host: route `POST telegram` in `admin/server.mjs` |
+| Outgoing: comparing the live site | Our own address, or a `pages.dev` trial address: `checkLive` in `tools/check-live.mjs` |
+| Outgoing: git push and fetch in `live/` | `publish` in `tools/publish.mjs`, `checkLive` |
 
 ### Trust boundaries
 
@@ -59,38 +69,38 @@ Panel and tools   --6-->  official sites, Telegram
 2. GitHub to host: whoever controls GitHub controls the site.
 3. PC to GitHub: the scan and the byte comparison sit here.
 4. Browser to panel: Host, Origin, session and CSRF checks sit here.
-5. Panel to disk: the panel checks what passes through it, but any program with file access can go round it. `publish.mjs` compares fingerprints to notice this.
-6. Replies from outside are untrusted; control characters are removed before display (`02-Website/src/lib/util.mjs:67`).
+5. Panel to disk: the panel checks what passes through it, but any program with file access can go round it. `publish` compares fingerprints to notice this.
+6. Replies from outside are untrusted; control characters are removed before display (`plain` in `src/lib/util.mjs`).
 
 ## 2. Threats
 
-Test names are shortened; the reference gives the file and line. "Tests" says a test exists. Only the tests listed in section 7 were run for this review.
-
 | Threat | Likelihood | Impact | Control | Test | Residual risk |
 |---|---|---|---|---|---|
-| **A01 Broken access control**: calling panel functions without login, path traversal | Low | High | Session required before any API function `02-Website/admin/server.mjs:224`; only named routes `02-Website/admin/server.mjs:227`; slug pattern `02-Website/src/lib/util.mjs:27`; version-name pattern `02-Website/admin/store.mjs:11` | `02-Website/tests/admin.test.mjs:31`, `02-Website/tests/vacancies-admin.test.mjs:29` | One user, so no roles and no object-level rules. File access goes round the panel |
-| **A01 CSRF and DNS rebinding** from a hostile page | Medium | High | Exact Host `02-Website/admin/server.mjs:201`; Sec-Fetch-Site `02-Website/admin/server.mjs:206`; Origin `02-Website/admin/server.mjs:209`; JSON only `02-Website/admin/server.mjs:210`; CSRF token `02-Website/admin/server.mjs:225`; SameSite=Strict cookie `02-Website/admin/server.mjs:215` | `02-Website/tests/admin.test.mjs:23`, `02-Website/tests/harden.test.mjs:26` | Low |
-| **A01 SSRF** through the link check | Low | Low | Redirects are followed only to the same or an official host `02-Website/tools/check-links.mjs:24`; http(s) and named hosts only `02-Website/src/lib/util.mjs:60` | `02-Website/tests/links.test.mjs:23`, `02-Website/tests/safety.test.mjs:34` | Bare IP addresses and home-network names are refused; a public name that resolves to a private address is not detected (V-06) |
-| **A02 Misconfiguration**: missing headers, preview settings online | Medium | Medium | Headers generated from one file `02-Website/src/lib/headers.mjs:23`; live build refuses placeholders `02-Website/build.mjs:30`; changed header file stops publishing `02-Website/src/lib/strict.mjs:120` | `02-Website/tests/core.test.mjs:60`, `02-Website/tests/build.test.mjs:22` | Host settings are not verified; the site is not live |
-| **A03 Supply chain**: poisoned package | Low | High | No packages; live build stops if any appear `02-Website/build.mjs:44` | `02-Website/tests/publish.test.mjs:38` | Node.js, Git, Windows and the browser are still trusted and updated by hand |
-| **A03 Supply chain**: our own program changed | Medium | High | Fingerprints of `src`, `tools`, `admin`, policy pages, the root programs and the `.bat` files `02-Website/tools/publish.mjs:23`, `02-Website/tools/publish.mjs:24`; owner is asked about a change `02-Website/tools/publish.mjs:68` and about a program whose tests have not passed `02-Website/tools/publish.mjs:69` | `02-Website/tests/publish.test.mjs:70`, `02-Website/tests/safety.test.mjs:59` | The checker and its records lie on the same PC as the files it checks |
-| **A04 Cryptographic failures**: stolen `admin.json` | Medium | High | scrypt N=2^17, r=8, p=1 `02-Website/admin/auth.mjs:9`; AES-256-GCM with a fresh IV `02-Website/admin/auth.mjs:32` | `02-Website/tests/auth.test.mjs:40` | Offline guessing of a weak password also opens the one-time-code secret, which is sealed with the password key `02-Website/admin/auth.mjs:47` |
-| **A05 Injection**: XSS from content | Medium | High | Escaping by default `02-Website/src/lib/util.mjs:21`; text format escapes first `02-Website/src/lib/markdown.mjs:6`; strict CSP `02-Website/src/lib/headers.mjs:9`; tag and attribute allow-list `02-Website/src/lib/strict.mjs:13` | `02-Website/tests/pages.test.mjs:33`, `02-Website/tests/core.test.mjs:12`, `02-Website/tests/publish.test.mjs:23` | Weaker CSP on ad pages if ads go live (V-04) |
-| **A05 Injection**: commands | Low | High | Programs start without a shell and with fixed arguments `02-Website/admin/server.mjs:259`; only a 12-digit hex code is passed on `02-Website/admin/server.mjs:185` | `02-Website/tests/admin.test.mjs:60` | Low. SQL injection does not apply: no database |
-| **A06 Insecure design**: fake or look-alike official link | Medium | High | Kind-of-link rule `02-Website/src/lib/content.mjs:138`; official endings `02-Website/src/lib/taxonomy.mjs:52`; new outside sites need the owner's yes `02-Website/tools/publish.mjs:53` | `02-Website/tests/core.test.mjs:33`, `02-Website/tests/publish.test.mjs:31` | A human can approve a wrong site; an approved host is remembered `02-Website/tools/publish.mjs:75` |
-| **A06 Expired or moved official domain** | Medium | High | Weekly check, started by hand `02-Website/tools/check-links.mjs:86`; list of old addresses `02-Website/src/lib/taxonomy.mjs:64` | `02-Website/tests/links.test.mjs:23`, `02-Website/tests/links.test.mjs:42` | Harm between two checks |
-| **A07 Authentication failures**: guessing, credential stuffing | Low | High | Password and one-time code `02-Website/admin/auth.mjs:66`; growing lock from the fifth failure `02-Website/admin/auth.mjs:63`; code works once `02-Website/admin/totp.mjs:16` | `02-Website/tests/auth.test.mjs:25`, `02-Website/tests/auth.test.mjs:30` | Someone at the PC can reset the login (V-07) |
-| **A07 Session hijacking** | Low | High | 15 minutes idle, 8 hours total `02-Website/admin/auth.mjs:10`; only the hash of the session id is kept `02-Website/admin/auth.mjs:34`; `__Host-`, Secure, HttpOnly `02-Website/admin/server.mjs:215` | `02-Website/tests/auth.test.mjs:37` | Malware in the browser |
-| **A08 Integrity failures**: extra or changed file in what is sent | Low | High | Scan before writing `02-Website/tools/publish.mjs:42`; byte comparison before and after the push `02-Website/tools/publish.mjs:84`, `02-Website/tools/publish.mjs:88`; hooks off `02-Website/tools/git.mjs:11`; planted git settings stop it `02-Website/tools/publish.mjs:79` | `02-Website/tests/publish.test.mjs:61`, `02-Website/tests/publish.test.mjs:81`, `02-Website/tests/safety.test.mjs:46` | One way to plant a git filter is still open (V-02) |
-| **A08 Crafted backup** | Low | High | Fingerprint, name list, shape check `02-Website/admin/store.mjs:119`, `02-Website/admin/store.mjs:123` | `02-Website/tests/harden.test.mjs:51`, `02-Website/tests/harden.test.mjs:80` | The fingerprint finds damage, not forgery: it has no key |
-| **A09 Logging and alerting failures** | Medium | Medium | Chained log `02-Website/admin/store.mjs:77`; its end is kept in the encrypted login file `02-Website/admin/server.mjs:242` | `02-Website/tests/harden.test.mjs:35`, `02-Website/tests/harden.test.mjs:70` | No automatic alert; not everything is logged (V-08) |
-| **A10 Exceptional conditions**: half-finished build, damaged file | Medium | Medium | All pages made in memory first `02-Website/build.mjs:64`; files replaced by rename `02-Website/admin/store.mjs:12`; unknown errors get a general message `02-Website/admin/server.mjs:234` | `02-Website/tests/build.test.mjs:12`, `02-Website/tests/vacancies-admin.test.mjs:68` | A post that breaks a rule stops the whole build; the old site stays |
-| **Clickjacking** | Low | Medium | `frame-ancestors 'none'` `02-Website/src/lib/headers.mjs:12`; panel `02-Website/admin/server.mjs:19` | `02-Website/tests/core.test.mjs:60`, `02-Website/tests/admin.test.mjs:31` | Low |
-| **Account takeover or phishing of the owner** | Medium | High | Written steps: [first security steps](../06-Security/01-shuruaati-suraksha.md) | None possible in code | Owner: whether these are done is not verified |
-| **Hacked host serving other pages** | Low | High | Each page looked at is compared in four ways `02-Website/tools/check-live.mjs:13`, and GitHub is compared with what was sent `02-Website/tools/check-live.mjs:53`; started by hand | `02-Website/tests/publish.test.mjs:42`, `02-Website/tests/publish.test.mjs:53` | Ten random pages per run, besides the home and privacy pages and all other files `02-Website/tools/check-live.mjs:18`; a page added only at the host under a new address is not found |
-| **DDoS, scraping, bots** | Medium | Medium | Static files only. Protection is left to the planned host | None | Not verified. No bot control is built; `robots.txt` is only a request `02-Website/build.mjs:132` |
-| **Malicious upload** | None | - | No upload exists. The photo tool works inside the browser `02-Website/src/assets/photo.js:15` | None | The panel takes a table as pasted text, not as a file; assess it when finished |
-| **Malware on the owner's PC** | Medium | High | Separate user, updates and folder lock are written as owner steps in [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | None possible in code | **Largest remaining risk** (V-09) |
+| **A01 Broken access control**: panel functions without login, path traversal | Low | High | `handler` in `admin/server.mjs` asks for a session before any route and serves only named routes; `isSlug` in `src/lib/util.mjs`; `VERSION_RE` and `TRASH_RE` in `admin/store.mjs` | `admin`: "odd addresses, methods"; `vacancies-admin`: "nothing works without a login" | One user, so no object-level rules. File access goes round the panel |
+| **A01 CSRF and DNS rebinding** from a hostile page | Medium | High | `handler`: exact Host, Sec-Fetch-Site, Origin, JSON only, CSRF token, `SameSite=Strict` cookie | `admin`: "requests from other websites"; `harden`: "the panel answers only under its own secret name" | Low |
+| **A01 SSRF** through the link check | Low | Low | `viaFetch` and `runCurl` in `tools/check-links.mjs` follow redirects only to the same or an official host; `publicUrl` in `src/lib/util.mjs` refuses bare IP addresses and home-network names | `links`: "a link that ends on somebody else's site"; `safety`: "addresses of a home network" | A public name that resolves to a private address is not detected (V-06) |
+| **A02 Misconfiguration**: missing headers, unfinished settings online | Medium | Medium | Headers come from one file, `src/lib/headers.mjs`; `build` refuses placeholders and empty owner details; `strictFiles` in `src/lib/strict.mjs` refuses changed side files | `core`: "security headers are strict"; `build`: "live build refuses"; `safety`: "an empty owner, city or e-mail"; `strict`: "hidden redirects" | Host settings are not verified |
+| **A03 Supply chain**: poisoned package | Low | High | No packages; `build` for live stops if any appear | `publish`: "publishing asks when many pages vanish; outside packages are refused" | Node.js, Git, Windows and the browser are trusted and updated by hand |
+| **A03 Supply chain**: our own program changed | Medium | High | `identity` in `tools/publish.mjs` takes fingerprints of programs, `.bat` files and policy pages; `publish` asks about a change, does not count a yes given while only preparing, and refuses to send a program whose tests have not passed | `publish`: "publishing asks when a setting"; `safety`: "a changed program is asked about", "a yes given while preparing does not count" | The checker and its records, the note that the tests passed included, lie on the same PC as the files it checks |
+| **A04 Cryptographic failures**: stolen `admin.json` | Medium | High | Argon2id, 64 MiB, 3 passes (`ARGON` in `admin/auth.mjs`); AES-256-GCM with a fresh IV (`seal`). A login made earlier keeps scrypt until the password is changed | `auth`: "a new login uses Argon2id", "file on disk holds no readable secret" | Guessing a weak password offline also opens the one-time-code secret, which is sealed with the password key |
+| **A05 Injection**: XSS from content | Medium | High | `html` and `esc` in `src/lib/util.mjs` escape by default; `md` in `src/lib/markdown.mjs` escapes first; `strictCsp`; allow-list `TAGS` in `src/lib/strict.mjs` | `pages`: "hostile text in every field"; `core`: "text from a post can never become HTML"; `publish`: "the scan finds every kind of planted code" | Weaker CSP on ad pages if ads go live (V-04) |
+| **A05 Injection**: commands | Low | High | `run` in `admin/server.mjs`: fixed program, `shell: false`; only a 12-digit hex code is passed on | `admin`: "going live asks the owner" | Low. No database, so no SQL injection |
+| **A05 Injection**: formulas in the Excel file | Low | Medium | `cell` in `src/lib/table.mjs` puts an apostrophe before a cell that starts like a formula | `vacancies-admin`: "table for Excel: every field comes back unchanged" | Low |
+| **A06 Insecure design**: fake or look-alike official link | Medium | High | `MUST_BE_OFFICIAL` and `officialKind` in `src/lib/taxonomy.mjs`, used by `checkPost` and `checkVacancy`; endings that anybody can buy under are refused (`SHARED` in `admin/server.mjs`); `publish` asks about new outside sites | `core`: "official address check cannot be fooled"; `publish`: "publishing: clean site goes" | A human can approve a wrong site, and an approved host is remembered. The panel cannot remove a listed domain |
+| **A06 Insecure design**: a wrong bulk change or import | Medium | Medium | Compare first, right count needed, all or nothing, backup before it, undo: `together` and `compare` in `admin/server.mjs`, `manyVacancies` and `undoMany` in `admin/store.mjs` | `vacancies-admin`: "many rows at once", "Excel to the list" | A wrong value the owner confirms is saved |
+| **A06 Expired or moved official domain** | Medium | High | `checkLinks`, started by hand once a week; `MOVED` in `src/lib/taxonomy.mjs` | `links`: "a link that ends on somebody else's site", "old addresses are refused" | Harm between two checks |
+| **A07 Authentication failures**: guessing, credential stuffing | Low | High | Password and one-time code, lock from the fifth failure, a code works once: `login` in `admin/auth.mjs`, `verify` in `admin/totp.mjs` | `auth`: "login needs both password and code", "repeated guesses lock the login" | Someone at the PC can reset the login (V-07) |
+| **A07 Session hijacking** | Low | High | 15 minutes idle, 8 hours total (`session`); a new login ends the older one (`login`); only the hash of the id is kept (`start`); `__Host-`, Secure, HttpOnly cookie | `auth`: "sessions end by themselves", "login needs both password and code" | Malware in the browser |
+| **A08 Integrity failures**: extra or changed file in what is sent | Low | High | `scanFiles` before writing; `compareTree` before and after the push; hooks off (`SAFE` in `tools/git.mjs`); `plantedIn` stops on foreign git settings, also before the live check starts git | `publish`: "real git: hooks and hidden files", "what git sends is what was checked"; `safety`: "a sending that fails", "a second git settings file" | `plantedIn` is a list of known bad settings; one way round it is open (V-12) |
+| **A08 Crafted backup** | Low | High | `readBackup` and `checkFiles` in `admin/store.mjs`: fingerprint, name list, shape, data version | `harden`: "restore refuses an empty, half or damaged backup", "a network folder in the settings file" | The fingerprint of a daily backup finds damage, not forgery: it has no key. The full copy is authenticated by its password (`unseal` in `tools/full-copy.mjs`) |
+| **A09 Logging and alerting failures** | Medium | Medium | Chained log (`log` in `admin/store.mjs`); its end is kept in the encrypted login file (`anchor` in `admin/server.mjs`); refused requests are logged, at most 20 an hour (`stopped`) | `harden`: "a cut, replaced or deleted activity log"; `admin`: "refused requests are written down" | No automatic alert; some events missing (V-08) |
+| **A10 Exceptional conditions**: half-finished build, damaged file | Medium | Medium | `build` makes all pages in memory first; `writeSafe` replaces panel files by rename; unknown errors show only a number (`handler`) | `build`: "the build stops instead of publishing"; `vacancies-admin`: "a damaged or full file"; `admin`: "the same message goes to Telegram once" | A post that breaks a rule stops the whole build; the old site stays |
+| **Clickjacking** | Low | Medium | `frame-ancestors 'none'` in `strictCsp`, `ADS_CSP` and the panel's `CSP` | `core`: "security headers are strict"; `admin`: "odd addresses, methods" | Low |
+| **Account takeover or phishing of the owner** | Medium | High | Written steps: [first security steps](../06-Security/01-shuruaati-suraksha.md) | None possible in code | Whether these are done is not verified |
+| **Hacked host serving other pages** | Low | High | `checkLive` asks for each page in four ways and compares GitHub with what was sent; started by hand | `publish`: "live check: same site passes", "live check: a page shown only to Google" | Ten random pages per run, besides home, privacy and all files that are not pages; a page added only at the host under a new address is not found |
+| **DDoS, scraping, bots** | Medium | Medium | Static files only. Protection is left to the planned host | None | Not verified. `robots.txt` is only a request |
+| **Malicious upload** | None | - | No upload exists. The photo tool works inside the browser (`src/assets/photo.js`) | None | - |
+| **Malware on the owner's PC** | Medium | High | Separate user, updates and folder lock are owner steps in [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | None possible in code | **Largest remaining risk** (V-09) |
 
 ### OWASP API Security
 
@@ -98,101 +108,108 @@ The only API is the panel's local one.
 
 | Risk | State |
 |---|---|
-| Object, function and property authorization | One owner has every right. Unknown fields are dropped: `02-Website/src/lib/content.mjs:19`, `02-Website/src/lib/vacancies.mjs:19` |
-| Resource consumption | Body limit 600 KB `02-Website/admin/server.mjs:22`, 4 MB for a table and only after login `02-Website/admin/server.mjs:211`; time limits `02-Website/admin/server.mjs:238`; child programs stop after 3 minutes `02-Website/admin/server.mjs:261`. No general rate limit after login |
-| Inventory | All routes are in one object, `02-Website/admin/server.mjs:86`, plus five fixed ones (`hello`, setup in two steps, login, logout) at `02-Website/admin/server.mjs:217-226` |
-| Third-party API | Telegram only: fixed host, no redirects, 15-second limit `02-Website/admin/server.mjs:179` |
+| Object, function and property authorization | One owner has every right. Unknown fields are dropped by `cleanPost` and `cleanVacancy` |
+| Resource consumption | Body limit 600 KB; 4 MB for a table, only after login (`MAX_BODY`, `MAX_TABLE`); 1,000 rows in one step (`MANY`); request time limits in `createAdmin`; child programs stop after 3 minutes (`run`). No general rate limit after login |
+| Inventory | All routes are in the object `api` in `admin/server.mjs`, except `hello`, `setup-start`, `setup-finish`, `login` and `logout`, which are in `handler` |
+| Third-party API | Telegram only: fixed host, no redirects, 15-second limit |
 
-## 3. ASVS 5.0, chapter level
+## 3. ASVS 5.0
 
-Chapter names were checked on 27 December 2026 in the [official OWASP repository](https://github.com/OWASP/ASVS/tree/master/5.0/en). Suggested target: Level 1 for the public site, Level 2 for the panel login. This is a **chapter overview**. Individual requirements were not assessed, so no level is claimed.
+The list is [06-Security/05-asvs.md](../06-Security/05-asvs.md): version 5.0.0, Level 1, for the panel, chapters V1, V2, V3, V6, V7 and V8. Its result is **43 points: 35 yes, 4 partly, 0 no, 4 not applicable**; the table was recounted for this file and matches. Partly met are 6.2.4, 6.2.5, 6.2.8 (the last two on purpose) and 3.4.1. **No level is claimed**, because 15 Level 1 points in other chapters have not been compared.
 
-| Chapter | Applies | Met | Evidence | Gap |
-|---|---|---|---|---|
-| V1 Encoding and Sanitization | Yes | Escaping by default, safe JSON in pages, no shell | `02-Website/src/lib/util.mjs:21`, `02-Website/src/lib/util.mjs:25`, `02-Website/admin/server.mjs:259` | None known at this level |
-| V2 Validation and Business Logic | Yes | Same rules in panel and build; size limits; stale vacancy edits refused | `02-Website/src/lib/content.mjs:91`, `02-Website/src/lib/vacancies.mjs:34`, `02-Website/admin/store.mjs:108` | Posts have no such stale-edit check: the last save wins, the older form is kept in the history `02-Website/admin/store.mjs:33` |
-| V3 Web Frontend Security | Yes | CSP, Trusted Types, cookie flags, framing off | `02-Website/src/lib/headers.mjs:9`, `02-Website/admin/server.mjs:19`, `02-Website/admin/server.mjs:215` | No integrity hash on the outside scripts `02-Website/src/templates/layout.mjs:70`, `02-Website/src/templates/layout.mjs:72` (both off today); V-04; headers as served not verified |
-| V4 API and Web Service | Yes, panel only | Content type, method and Host checked | `02-Website/admin/server.mjs:201`, `02-Website/admin/server.mjs:210` | GraphQL and WebSocket: not used |
-| V5 File Handling | Partly | Fixed names, restore checks, no public upload | `02-Website/admin/store.mjs:123`, `02-Website/admin/store.mjs:138` | Table import not assessed: in progress |
-| V6 Authentication | Yes, panel only | Two factors, lock, strong hash, one-time recovery codes | `02-Website/admin/auth.mjs:15`, `02-Website/admin/auth.mjs:46`, `02-Website/admin/auth.mjs:63` | Password check uses a list of 11 words, not a large list of leaked passwords `02-Website/admin/auth.mjs:13`; changing the password does not ask for the one-time code `02-Website/admin/auth.mjs:85` |
-| V7 Session Management | Yes, panel only | Random ids, time limits, logout, all sessions end on password change | `02-Website/admin/auth.mjs:34`, `02-Website/admin/auth.mjs:80`, `02-Website/admin/auth.mjs:93` | No list of open sessions |
-| V8 Authorization | Limited | Needs a session: everything except the empty panel page, `hello` (says only whether a login exists and is open), setup and login | `02-Website/admin/server.mjs:203`, `02-Website/admin/server.mjs:217`, `02-Website/admin/server.mjs:224` | Single user by design. Add roles before any second user |
-| V9 Self-contained Tokens | No | - | Sessions are held in memory, `02-Website/admin/auth.mjs:28` | - |
-| V10 OAuth and OIDC | No | - | Not used in our code | - |
-| V11 Cryptography | Yes | Standard Node functions, secure random, constant-time compare | `02-Website/admin/auth.mjs:2`, `02-Website/admin/auth.mjs:12` | No written crypto inventory apart from this file. Moving to Argon2id is an [open decision](../00-Yojana/02-jaanch-soochi.md) |
-| V12 Secure Communication | Yes | HTTPS required for the live address; HSTS in steps | `02-Website/build.mjs:40`, `02-Website/src/lib/headers.mjs:21` | TLS not verified: not live. Panel is plain HTTP on loopback |
-| V13 Configuration | Yes | Live build refuses unfinished settings; secrets kept out of git | `02-Website/build.mjs:30`, `.gitignore:2` | Host settings not verified |
-| V14 Data Protection | Yes | No reader records; panel replies not cached; private tools not kept offline | `02-Website/admin/server.mjs:196`, `02-Website/src/assets/sw.js:3` | Data map in progress in another session; backups are not encrypted today |
-| V15 Secure Coding and Architecture | Yes | No packages; builds run one at a time | `02-Website/build.mjs:44`, `02-Website/admin/server.mjs:143` | No CI and no pinned Node version; only `>=22` is stated `02-Website/package.json:7` |
-| V16 Security Logging and Error Handling | Yes | Chained log, general error text | `02-Website/admin/store.mjs:77`, `02-Website/admin/server.mjs:234` | V-08 |
-| V17 WebRTC | No | - | Not used | - |
+One entry there is judged more strictly here: 16.3.1 (Level 2, outside the count) says successful and failed logins are logged. Attempts during a lock and wrong setup codes are not (V-08), so it is partly met.
+
+What is known about the chapters that list leaves out. This is an overview, not a point-by-point comparison:
+
+| Chapter | State | Gap |
+|---|---|---|
+| V4 API and Web Service | Panel only. Host, method and content type checked in `handler`. No GraphQL or WebSocket | None known |
+| V5 File Handling | No upload. Fixed file names, restore checks in `checkFiles`; table import takes text only | None known |
+| V9, V10 Tokens, OAuth | Not used | - |
+| V11 Cryptography | Standard Node functions, secure random, constant-time compare: `admin/auth.mjs`, `tools/full-copy.mjs` | No crypto inventory apart from section 2 |
+| V12 Secure Communication | `build` requires https for the live address; HSTS rises in steps (`HSTS` in `src/lib/headers.mjs`) | TLS not verified. The panel is plain HTTP on loopback |
+| V13 Configuration | `build` for live refuses unfinished settings; secrets kept out of git, checked by `safety`: "no key, password file" | Host settings not verified |
+| V14 Data Protection | [Data map](../05-Legal/04-data-ka-naksha.md) exists; panel replies are not stored (`no-store`); private tools are not kept offline (`NEVER` in `src/assets/sw.js`) | V-10 |
+| V15 Secure Coding and Architecture | No packages; builds and releases run one at a time (`building` in `admin/server.mjs`) | No CI. Node.js is not pinned: `>=24.7` in `package.json`; each release records the version it ran on |
+| V17 WebRTC | Not used | - |
+
+Beyond Level 1: changing the password asks for the old password but not for the one-time code (`changePassword`). Outside scripts for ads and analytics carry no integrity hash (`src/templates/layout.mjs`); both are off.
 
 ## 4. Vulnerability register
 
-Only items found in the code or already written in our guides. No CVE is recorded because no scanner run is recorded in the repository. "Reproduced" means shown with a small script in a temporary folder on 27 December 2026. "Fixed" means the fix was read in the working tree; it was staged, not committed. No dates are set for open items: the owner has not chosen any.
+Only items found in the code or already written in our guides. No CVE is recorded because no scanner run is recorded in the repository. "Reproduced" means shown with a small script in a temporary folder on 27 December 2026.
 
-| ID | Item | Severity | Evidence | Mitigation until fixed | Fix | Status |
-|---|---|---|---|---|---|---|
-| V-01 | Four addresses of our own pages were missing from the reserved list: `asli-site`, `exam-calendar`, `accessibility`, `offline`. A published post with such a slug passed the panel's check, then every build stopped | Low (availability; the old site stays) | Stop at `02-Website/build.mjs:68`. Reproduced before the fix | - | Names added `02-Website/src/lib/content.mjs:88`; a test compares the list with the pages really built `02-Website/tests/safety.test.mjs:30` (run, passed) | Fixed |
-| V-02 | A program planted in the git settings of `live/` runs during `git add`. The new guard reads `.git/config` and `.git/info/attributes`, but not `.git/config.worktree`, which git also obeys once `extensions.worktreeConfig` is set. The guard does not notice a changed `pushurl` either | Low (needs write access to the folder, which already allows changing our tools) | Guard `02-Website/tools/git.mjs:20`, used at `02-Website/tools/publish.mjs:79`, before `git add` at `02-Website/tools/publish.mjs:81`. Reproduced with the guard in place: it reported nothing and the planted filter ran | Folder lock, [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Refuse `config.worktree`, `[extensions] worktreeConfig` and `pushurl`; better, allow only the settings our own setup writes | Partly fixed |
-| V-03 | Restoring a backup while the panel was open broke the log chain, so a false tampering alarm appeared | Low (false alarm) | Chain `02-Website/admin/store.mjs:77`. Log effect reproduced before the fix | - | The restore command now stops if the panel answers on port 4700 `02-Website/tools/restore.mjs:27`. No test covers this check | Fixed |
-| V-04 | If ads go live, post pages get a CSP without a script list, so CSP no longer limits scripts there | Medium when ads are on; none today | `02-Website/src/lib/headers.mjs:17`; ads are off `02-Website/site.config.json:27` | Pages without ads stay strict `02-Website/src/lib/headers.mjs:42` | None with ready-made pages; reasons in [research 06](../01-Research/06-security-research.md) | Accepted in the design; decide again before ads |
-| V-05 | The program fingerprint left out `preview.mjs`, `package.json` and the `.bat` files | Low | Found by reading | - | Added `02-Website/tools/publish.mjs:24` | Fixed |
-| V-06 | The link check opened a private network address placed in a post body | Low (the owner writes the content) | Opens links at `02-Website/tools/check-links.mjs:64` | Read links before publishing | Bare IP addresses and `.local`, `.internal`, `.localhost` names are refused `02-Website/src/lib/util.mjs:60`; test `02-Website/tests/safety.test.mjs:34` (run, passed). Names that resolve to a private address are still opened | Fixed; the rest accepted as low |
-| V-07 | Anyone using the owner's Windows session can reset the panel login without the old password | Medium | `02-Website/admin/reset-login.mjs:15` | Screen lock; reset is logged; sealed secrets are not opened by it | None without losing recovery | Accepted by design |
-| V-08 | Log gaps: attempts during a lock and refused cross-site requests are not logged; no alert is sent; the log is not in the daily backup | Low | `02-Website/admin/server.mjs:222`, `02-Website/admin/server.mjs:206`, `02-Website/admin/store.mjs:87` | Login warns about a changed log `02-Website/admin/server.mjs:221`; monthly full copy | Log these events; include the log in backups | Open |
-| V-09 | Owner's PC: missing Windows updates, and every Windows account can change the project folder | High | Found on 26 December 2026: [06-Security/01](../06-Security/01-shuruaati-suraksha.md), parts 1 and 3. Not rechecked | Steps in that guide | Owner | Open; do before launch |
-| V-10 | Daily backups are plain JSON | Low (they hold content and settings, not the login) | `02-Website/admin/store.mjs:90` | Keep the USB locked away | In progress in another session | Open |
-| V-11 | Links to plain `http://` official pages are allowed with a warning, so the target page can be altered on the way | Low | `02-Website/src/lib/content.mjs:140` | Prefer https; vacancy rows require it `02-Website/src/lib/vacancies.mjs:51` | Owner's decision per link | Accepted, some offices have no https (not verified per link) |
+**Fix by** names a milestone, not a date: the milestones are proposals, and the owner has not set dates.
 
-Rule from the requirement source: an open critical or high item that can be exploited blocks launch. **V-09 therefore blocks launch until the owner confirms it is done.** Record a new item with evidence, severity, mitigation and status; do not delete closed ones.
+| ID | Item | Severity | Evidence | Mitigation until fixed | Fix | Fix by | Status |
+|---|---|---|---|---|---|---|---|
+| V-01 | Four of our own page addresses were not reserved; a post with such a slug stopped every build | Low | Reproduced before the fix | - | `RESERVED` in `src/lib/content.mjs`. Proof: `safety`: "the first part of every page address of our own is reserved" | Done | **Fixed** |
+| V-02 | Git settings planted in `live/` through `config.worktree`, `pushurl` or a `.git` that points elsewhere were not noticed | Low (needs write access to the folder, which already allows changing our tools) | Reproduced before the fix | - | `plantedIn` in `tools/git.mjs`, used by `publish` and `checkLive`. Proof: `safety`: "a second git settings file or another push address" and "a sending that fails" | Done | **Fixed**; what the guard still misses is V-12 |
+| V-03 | Restoring a backup while the panel was open broke the log chain and gave a false tampering alarm | Low | Reproduced before the fix | - | `tools/restore.mjs` stops if `panelOpen` finds the panel. Proof: `safety`: "restoring sees an open panel" covers `panelOpen`; that the command obeys it was only read | Done | **Fixed** |
+| V-04 | If ads go live, post pages get a CSP without a script list, so CSP no longer limits scripts there | Medium when ads are on; none today | `ADS_CSP` in `src/lib/headers.mjs`; `ads.mode` is `off` in `site.config.json` | Pages without ads stay strict: `headersFor` | None with ready-made pages; reasons in [research 06](../01-Research/06-security-research.md) | Decide before ads are switched on | Accepted in the design |
+| V-05 | The program fingerprint left out `preview.mjs`, `package.json` and the `.bat` files | Low | Found by reading | - | `identity` in `tools/publish.mjs`. `publish`: "publishing asks when a setting" proves the question for a file in `src/`; for these files it was only read | Done | **Fixed** |
+| V-06 | The link check opened private network addresses found in content | Low (the owner writes the content) | Found by reading | Read links before publishing | `publicUrl` in `src/lib/util.mjs`. Proof: `safety`: "addresses of a home network". Public names that resolve to a private address are still opened | Done | **Fixed**; the rest accepted |
+| V-07 | Anyone using the owner's Windows session can reset the panel login without the old password | Medium | `admin/reset-login.mjs` | Screen lock; a reset is logged and does not open the sealed secrets | None without losing recovery | - | Accepted by design |
+| V-08 | Log gaps: attempts during a lock, wrong setup codes and requests with a wrong Host are not logged; no alert is sent; the log is not in the daily backup | Low | `handler` in `admin/server.mjs`, `backup` in `admin/store.mjs` | A changed log is reported at login; the full copy holds the log | Refused cross-site and wrong-CSRF requests are now logged. Proof: `admin`: "refused requests are written down". Log the rest | First update after launch | Partly fixed |
+| V-09 | Owner's PC: missing Windows updates, and every Windows account can change the project folder | High | Found on 26 December 2026: [06-Security/01](../06-Security/01-shuruaati-suraksha.md), parts 1 and 3. Not rechecked | Steps in that guide | Owner | **Before the first release** | Open, blocks launch |
+| V-10 | Daily backups are plain JSON, also in the second folder on the USB stick | Low (content and settings, not the login) | `backup` in `admin/store.mjs` | Keep the stick locked away | The weekly full copy is encrypted: Argon2id and AES-256-GCM in `tools/full-copy.mjs`. Proof: `publish`: "the locked full copy". For the daily ones: disk encryption, part 1 of [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Before the first release, with V-09 | Partly fixed |
+| V-11 | Links in posts to plain `http://` official pages are allowed with a warning, so the target page can be altered on the way | Low | `checkPost`. No link, source or vacancy row in `content/` uses `http://` today | Prefer https; vacancy rows require it (`checkVacancy`) | Owner's decision per link | - | Accepted |
+| V-12 | `plantedIn` does not know the `[protocol]` section or a changed `remote.origin.url`. With `[protocol "ext"] allow = always` and an `ext::` address in `live/.git/config`, git starts a program of the attacker's choice. Another https address alone also passes, and the release would go there | Low (same access as V-02) | Reproduced: `plantedIn` returned an empty list and `runGit(['fetch'])` ran the planted program | Folder lock, [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Allow only the settings our own setup writes, and an `https://github.com/` origin, and set `GIT_ALLOW_PROTOCOL=https` in `runGit`, which overrides `[protocol]` settings, with an exception for the local repositories in the tests | Before the first release | Open |
+| V-13 | A new password is compared with a list of 61 common words and simple patterns, not with the 3,000 most common passwords (ASVS 6.2.4) | Low (12 characters, one-time code and lock also apply) | `COMMON` and `passwordProblem` in `admin/auth.mjs` | Four or five unrelated words | Add the list | First update after launch | Open |
+| V-14 | The program that opens the full copy lies unprotected beside it on the USB stick. Someone who had the stick could swap it and learn the password when it is next used | Low | Found by reading: `fullCopy` in `tools/full-copy.mjs` writes `kholne-wala` | Keep the stick locked away. After it was out of your hands, open the copy with the program on the PC, or from another trusted copy | Print the fingerprint of the opener for the paper that holds the password | First update after launch | Open |
+
+Rule from the requirement source: an open critical or high item that can be exploited blocks launch. **V-09 therefore blocks launch until the owner confirms it is done.** Record a new item with evidence, severity, mitigation, milestone and status; do not delete closed ones.
 
 ### Scans not done
 
-Semgrep, Gitleaks, OWASP ZAP, SSL Labs, SecurityHeaders: no run is recorded in the repository. SSL Labs and SecurityHeaders need the live site. Dependency and container scanners have nothing to scan: no packages, no containers. The project's own scan (`02-Website/src/lib/scan.mjs:18`, `02-Website/src/lib/strict.mjs:96`) checks finished pages; it is not a source-code scanner.
+Semgrep, Gitleaks, OWASP ZAP, SSL Labs, SecurityHeaders: no run is recorded in the repository. SSL Labs and SecurityHeaders need the live site. Dependency and container scanners have nothing to scan. The project's own scan (`scanFiles`, `strictFiles`) checks finished pages; it is not a source-code scanner. The test `safety`: "no key, password file or dangerous call" looks for keys and dangerous calls in tracked files and for secret file names in the git history; it does not search the contents of old versions.
 
 ## 5. Privacy and legal
 
-- No reader accounts, comments or uploads. Saved lists stay in the browser: `02-Website/src/assets/app.js:49`, `02-Website/src/assets/app.js:75`. The reader can erase them: `02-Website/src/assets/saved.js:20`.
-- The search box sends its words in the page address (`02-Website/src/assets/search.js:3`), so the host will be able to see them. Filters on the vacancy list stay behind `#` and are not sent: `02-Website/src/assets/list.js:51`.
-- Only the site name is passed on as referrer: `02-Website/src/lib/headers.mjs:30`.
-- Analytics and ads are off. The policy text follows the settings: `02-Website/build.mjs:114`. Publishing stops if the policy changed but its date did not: `02-Website/tools/publish.mjs:44`.
-- Consent, age and payment records: not built, because no such data is collected.
-- Legal steps, complaints and open questions for a lawyer: [before launch](../05-Legal/01-launch-se-pehle.md), [complaints](../05-Legal/02-shikayat-aaye-to.md), [legal research](../01-Research/05-kanoon-copyright-privacy.md). Compliance with Indian privacy law has not been confirmed by a lawyer.
-- Data map: in progress in another session.
+What is stored, by whom, for how long and how it is erased: [data map](../05-Legal/04-data-ka-naksha.md). In short, there are no reader accounts, comments or uploads, and analytics and ads are off. Controls in the code:
+
+- What the site keeps in the browser must be named on the cookie page. Test `pages`: "what the site keeps in the browser".
+- The search box sends its words in the page address, so the host will see them. Filters on the vacancy list stay behind `#` and are not sent (`src/assets/list.js`).
+- Only the site name is passed on as referrer: `securityHeaders` in `src/lib/headers.mjs`.
+- The policy text follows the ad and analytics settings (`build`). Publishing stops if the policy changed but its date did not. Test `publish`: "publishing stops when the privacy policy changed".
+- Consent, age and payment records are not built, because no such data is collected.
+
+Legal steps and complaints: [before launch](../05-Legal/01-launch-se-pehle.md), [complaints](../05-Legal/02-shikayat-aaye-to.md), [legal research](../01-Research/05-kanoon-copyright-privacy.md). Compliance with Indian privacy law has not been confirmed by a lawyer.
 
 ## 6. Backup, recovery and monitoring
 
-- What is copied, where, and how to restore: [06-Security/04](../06-Security/04-backup-aur-wapsi.md). Targets (1 day of data, 2 hours to recover) are in the [21-point list](../00-Yojana/02-jaanch-soochi.md).
-- One backup is made at the first login of each day: `02-Website/admin/server.mjs:243`. Retention: `02-Website/admin/store.mjs:97`. No login that day means no automatic backup; one can also be made by hand in the panel (`02-Website/admin/server.mjs:144`).
-- Restore is covered by tests `02-Website/tests/publish.test.mjs:49` and `02-Website/tests/harden.test.mjs:51`. A timed rehearsal on a second computer is not recorded.
-- The daily backup does not contain the program, the log or the login file: `02-Website/admin/store.mjs:87`. The monthly full copy does.
-- Routine checks: [06-Security/02](../06-Security/02-niyamit-jaanch.md). Uptime alerts are written as an owner step in [03-Hosting/05](../03-Hosting/05-email-dns-aur-nigrani.md); not set up, because the site is not live.
+What is copied, how much can be lost, and how to restore: [06-Security/04](../06-Security/04-backup-aur-wapsi.md). Routine checks and how long records are kept: [06-Security/02](../06-Security/02-niyamit-jaanch.md). For developers:
+
+- A backup is made when the panel starts and at login if none exists for that day (`daily` in `admin/server.mjs`), before an import, a bulk change, clearing old rows and every sending, and by hand. The newest 20 and the first of each of the last 60 days are kept (`backup` in `admin/store.mjs`).
+- Trash and old versions stay on the PC only; they are in neither the daily backup nor the full copy.
+- Restore is tested by `publish`: "restore: looks without touching", `harden`: "restore refuses", and `publish`: "the locked full copy". A timed rehearsal on a second computer is not recorded.
+- Uptime alerts are an owner step in [03-Hosting/05](../03-Hosting/05-email-dns-aur-nigrani.md); not set up, because the site is not live.
 - Failover to a second host: not built.
 
 ## 7. Evidence for this review
 
-- Source read: panel, tools, build, scan, headers, content rules, tests.
-- Run on 27 December 2026 with Node v26.15.1 on the working tree named at the top: test files `auth`, `core`, `strict`, `pages` and `build` (37 tests, 37 passed) and three tests of `safety` (secrets in the history, reserved addresses, home-network addresses; 3 passed). The code was still being changed, so run them again before relying on this.
-- Not run in this review: the rest of `safety` and all other test files, including `admin`, `harden` and `publish`. Run everything with `02-Website/3-sab-test-chalayen.bat`.
-- The admin server and the real publish command were not started.
+- Read: panel, login, store, publishing, git, live check, link check, restore, full copy, headers, scan, build and the cited tests.
+- Run on 27 December 2026 with Node v26.15.1, all passed: test file `auth` (10 tests); in `safety` the four tests that prove V-01, V-02, V-03 and V-06 and the two about changed and untested programs; in `admin` "refused requests are written down".
+- Run: the script for V-12, in a temporary folder.
+- Not run in this review: all other tests. The lead session reported all 166 as passed, before the uncommitted change named at the top. Run them with `02-Website/3-sab-test-chalayen.bat`.
+- The admin server and the real publish command were not started, and `02-Website/data/` was not read.
 
 ## 8. Reporting a weakness
 
 - The [contact page source](../02-Website/content/pages/contact.md) has a security section that asks for private reporting before publication.
-- `security.txt` is generated once the security e-mail is set: `02-Website/build.mjs:134`. It is still a placeholder (`02-Website/site.config.json:10`), so **no working security contact exists yet**. The live build refuses to run until it is filled.
-- No bug bounty and no promised reply time. The owner should decide a reply time before launch.
+- `build` writes `security.txt` once `securityEmail` in `site.config.json` is set. It is still a placeholder, so **no working security contact exists yet**. The live build refuses to run until it is filled.
+- No bug bounty and no promised reply time for security reports. The owner should decide one before launch.
 - Handling a report: record it in section 4, reproduce it on a copy, fix it, add a test that fails without the fix, publish, run the live check, then tell the reporter.
 
 ## 9. Incidents
 
-Follow the printed page, in its order: **[06-Security/03, "if hacked"](../06-Security/03-hack-ho-jaye-to.md)**. It covers the first 15 minutes, rollback, accounts, reporting to CERT-In, clean-up and fake sites. Do not restate it here.
+Follow the printed page, in its order: **[06-Security/03, "if hacked"](../06-Security/03-hack-ho-jaye-to.md)**. It covers the first 15 minutes, evidence, accounts, reporting to CERT-In, clean-up and fake sites.
 
 For the developer helping the owner:
 
-1. Do not delete anything. Copy `02-Website/data/` (log, `published.json`, `posts-seen.json`, `sent.json`, `releases.jsonl`) and `02-Website/live/` to separate media first.
-2. Do not publish from a PC under suspicion. The fingerprints are stored on that PC and may be changed too.
-3. From a clean PC, compare the program with git history and the monthly copy, then run the live check.
+1. Do not delete anything. Copy `02-Website/data/` and `02-Website/live/`, including `live/.git/`, to separate media first.
+2. Do not publish from a PC under suspicion. The fingerprints are stored on that PC and may be changed too. Do not run git inside a suspicious `live/`: its settings can start programs (V-12).
+3. From a clean PC, compare the program with git history and the last full copy, then run the live check. `data/releases.jsonl` says what was sent and when.
 4. "The log chain is broken": first ask whether a backup was restored with the panel open by a version from before the V-03 fix. If not, treat it as an incident.
 5. Afterwards write down the cause, add it to section 4, and add a test.
 
@@ -200,5 +217,5 @@ For the developer helping the owner:
 
 - the site goes live (verify TLS, headers, DNS, `security.txt`);
 - ads or analytics are switched on;
-- the import, trash restore, bulk edit or encrypted backups are finished;
+- login, panel routes, publishing or backups change; update [the ASVS list](../06-Security/05-asvs.md) with it;
 - a second user, a public form or any package is proposed. Each of these changes the threat model.
