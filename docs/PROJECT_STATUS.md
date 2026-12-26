@@ -9,7 +9,7 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Stage | State |
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
-| Tested | 168 tests passed on `df5af2c` (27 December 2026); screens checked by program |
+| Tested | 170 tests passed on `dd129b5` (27 December 2026); screens checked by program |
 | Online | no: no domain, no host account, panel login not set up yet |
 
 Of 490 demands of the [master prompt](MASTER_PROMPT.md): 328 done with evidence, 40 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
@@ -29,7 +29,7 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 328 done with evidence,
 
 | What | Where | Who |
 |---|---|---|
-| Longer list of common passwords, phone code when changing the password, sign when the second backup fails, last sending on the day page, date of the notice, unofficial source refused, change notes for extra dates, warning before deleting a published post, speed tool, checks of the photo tool and the calendar file | branch `khep-2`, `admin/`, `src/lib/content.mjs`, `src/templates/post.mjs` | second AI session |
+| Longer list of common passwords, phone code when changing the password, sign when the second backup fails, last sending on the day page, date of the notice, unofficial source refused, change notes for extra dates, warning before deleting a published post, checks of the photo tool and the calendar file | branch `khep-2`, `admin/`, `src/lib/content.mjs`, `src/templates/post.mjs` | second AI session |
 
 ## Open, nobody on it
 

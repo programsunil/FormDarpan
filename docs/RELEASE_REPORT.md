@@ -1,6 +1,6 @@
 # Release report
 
-Section 23 of the [master prompt](MASTER_PROMPT.md), 27 December 2026, version `df5af2c`.
+Section 23 of the [master prompt](MASTER_PROMPT.md), 27 December 2026, version `dd129b5`.
 
 ## Verdict: not ready to go online
 
@@ -16,7 +16,7 @@ The program is ready for a rehearsal on the trial address of the host. The real 
 | Privacy and law | BLOCKED | [data map](../05-Legal/04-data-ka-naksha.md), 11 policy pages | owner name, city, e-mail; lawyer | owner |
 | Content | PARTIAL | every post names its source; 27 posts matched by program and AI | no person has recorded comparing them; an unofficial source is not refused yet | owner; `khep-2` |
 | Search engines and speed | PASS in the lab | [SEO](SEO.md), `tests/seo` | Search Console, measurements from real readers | after launch |
-| Tests | PASS | 168 of 168 | - | - |
+| Tests | PASS | 170 of 170 | - | - |
 | Trial address | BLOCKED | steps in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) | host account | owner |
 | Backup and going back | PARTIAL | [BACKUP_RECOVERY](BACKUP_RECOVERY.md) | first USB copy, new computer, going back at the host never tried | owner |
 | Watching | BLOCKED | [bell when the site is down](../03-Hosting/03-live-hone-ke-baad.md), [when to do what](../03-Hosting/05-email-dns-aur-nigrani.md) | account and a trial alarm | owner |
