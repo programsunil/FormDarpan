@@ -9,6 +9,12 @@ Newest first. Posts have their own history on their pages; this file is about th
 - New page `/accessibility/`: what works, what is not checked yet, where to report.
 - Breadcrumb on the list of vacancies, also as structured data.
 - Fixed: the arrow after outside links was written with a backslash in the CSS, which the publishing scan refuses. Publishing would have stopped.
+- Sending: compared is what was really sent, so a sending that failed no longer looks like a hacked site; every release is written into `data/releases.jsonl`; a changed program is asked about until its tests have run (`3-sab-test-chalayen.bat`); planted git settings, an empty owner name or city stop it.
+- Restoring refuses to run while the panel is open.
+- Posts say which facts were not confirmed. English line "not a government website" on every page.
+- Search engines: own description per page, shortened at a word, true dates in the site map, thin lists kept out, links to every page, old addresses can lead on (`content/pages/redirects.json`), trial addresses of the host kept out.
+- Accessibility: twice as big letters, 320px, keyboard under the bottom bar, dark main button, offline page, one-letter mistakes in the search. New check `tools/check-access.mjs`.
+- From the parallel session, merged: trash restore, Excel, bulk edit, draft preview, Argon2id, locked full copy, data version, practice questions, new incident guide.
 - Documents: master prompt, requirement ledger, architecture, data and panel routes, security, design, SEO, deployment, growth and money, licences.
 
 ## 2026-12-26
