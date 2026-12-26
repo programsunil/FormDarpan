@@ -15,9 +15,9 @@
   };
   run();
   // For a shared phone: everything this site keeps here is removed, nothing else.
-  document.getElementById('wipe').addEventListener('click', async (e) => {
+  const wipe = document.getElementById('wipe'); wipe.hidden = false; wipe.addEventListener('click', async (e) => {
     if (!confirm('इस फोन से "मेरी सूची" और बिना इंटरनेट पढ़ने के लिए रखे पेज मिट जाएँगे। मिटाएँ?')) return;
-    try { localStorage.removeItem('saved'); localStorage.removeItem('fd-list'); if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k); e.target.textContent = 'मिटा दिया'; } catch { e.target.textContent = 'नहीं मिटा। ब्राउज़र की सेटिंग से साइट का डेटा मिटाएँ'; }
-    rows.replaceChildren(); run();
+    try { localStorage.removeItem('saved'); localStorage.removeItem('fd-list'); if ('caches' in window) for (const k of await caches.keys()) if (k !== 'help-v1') await caches.delete(k); /* that one holds only our page "no internet" */ e.target.textContent = 'मिटा दिया'; } catch { e.target.textContent = 'नहीं मिटा। ब्राउज़र की सेटिंग से साइट का डेटा मिटाएँ'; }
+    document.getElementById('said').textContent = e.target.textContent; rows.replaceChildren(); run();
   });
 })();

@@ -9,7 +9,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, writeChanged } from '../build.mjs';
 import { scanFiles, sha256 } from '../src/lib/scan.mjs';
-import { runGit, compareTree, treeOk, plantedIn, blob } from './git.mjs';
+import { runGit, compareTree, treeOk, plantedIn, originOf, blob } from './git.mjs';
 import { createStore } from '../admin/store.mjs';
 import { dateHi, todayIST, plain } from '../src/lib/util.mjs';
 
@@ -38,7 +38,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   const out = join(root, 'live'), seenFile = join(root, 'data', 'published.json'), say = [], json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d), stop = (...m) => ({ code: 1, text: [...say, ...m].join('\n') });
   const r = build({ root, out, production: true, write: false, ...(today ? { today } : {}) });
   r.warnings.forEach((w) => say.push('ध्यान दें: ' + w));
-  const site = json(join(root, 'site.config.json')), listed = json(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain), last = json(seenFile, { hosts: [], pages: 0 }), seen = send ? last.sent ?? { hosts: [], pages: 0, policy: last.policy } : last, now = identity(root), policy = { text: policyOf(r.files, site.policyDate), date: site.policyDate };
+  const site = json(join(root, 'site.config.json')), listed = json(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain), last = json(seenFile, { hosts: [], pages: 0 }), seen = send ? last.release ?? { hosts: [], pages: 0, policy: last.policy } : last, now = identity(root), policy = { text: policyOf(r.files, site.policyDate), date: site.policyDate };
   // Two memories: what was prepared last, and what was really sent last. A yes given while preparing does not count for sending.
   const day = dateHi(today ?? todayIST()), wrote = json(join(root, 'data', 'posts-seen.json'), {}), first = !seen.settings || !seen.listed || !seen.code || !seen.posts;
   const s = scanFiles(r.files, { site, base: new URL(site.url).origin, listed });
@@ -53,7 +53,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
 
   const untested = (first || differs(seen.code, now.code).some((k) => !k.startsWith('content/'))) && json(join(root, 'data', 'tests.json'), {}).code !== codeMark(now.code), testWord = 'इस प्रोग्राम पर सारे टेस्ट अभी नहीं चले हैं। पहले 3-sab-test-chalayen.bat चलाएँ और "सब ठीक है" आने पर भेजें।';
   if (untested && send) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', testWord);
-  const ask = [], fresh = s.hosts.filter((h) => !seen.hosts.includes(h));
+  const origin = originOf(out), ask = [], fresh = s.hosts.filter((h) => !seen.hosts.includes(h));
   if (fresh.length) ask.push(`ये साइटें पहली बार हमारे पेजों में आई हैं। हर एक खोलकर पक्का करें कि सही है: ${fresh.join(', ')}`);
   if (seen.open > 20 && r.open < seen.open * 0.6) ask.push(`खुली भर्तियाँ अचानक घट गईं: ${seen.open} से ${r.open}। तारीख निकलने से इतनी एक साथ कम हुई हों तो ठीक है; वरना पैनल में भर्ती सूची देखें`);
   if (seen.pages && r.pages < seen.pages * 0.8 && seen.pages - r.pages > 5) ask.push(`पेज अचानक घट गए: ${seen.pages} से ${r.pages}`);
@@ -70,13 +70,15 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (seen.listed) { const more = listed.filter((d) => !seen.listed.includes(d)); if (more.length) ask.push(`"जाँची हुई साइट" की सूची में ये नई जुड़ी हैं। क्या आपने जोड़ी हैं? ${more.join(', ')}`); }
   if (seen.settings) { const d = differs(seen.settings, now.settings); if (d.length) ask.push(`ये सेटिंग पिछली बार से बदली हैं। क्या आपने बदली हैं?\n${d.map((k) => `   ${k}: ${JSON.stringify(now.settings[k] ?? '') || '(खाली)'}`).join('\n')}`); }
   if (seen.code) { const d = differs(seen.code, now.code); if (d.length) ask.push(`वेबसाइट का प्रोग्राम या नीति वाले पेज बदले हैं: ${few(d)}\nआपने खुद या किसी जानकार से नहीं बदलवाया तो "रुकें" दबाएँ और 06-Security की गाइड देखें।`); }
+  if (send && seen.origin && origin !== seen.origin) ask.push(`भेजने का पता बदला है। पहले: ${plain(seen.origin)}\nअब: ${plain(origin)}\nआपने खुद नहीं बदला तो आगे न बढ़ें।`);
+  if (send && first) ask.push('पहली बार ऑनलाइन जाने से पहले ये तीन काम हो चुके हों: नाम की ट्रेडमार्क खोज (03-Hosting/01), वकील से बात (05-Legal/01), Windows के अपडेट और फोल्डर पर ताला (06-Security/01)। एक भी बाकी हो तो रुकें।');
   if (untested) ask.push(testWord);
   const key = sha256(JSON.stringify([ask, now, listed])).slice(0, 12);
   if (ask.length && accept !== key) return { code: 2, key, text: [...(accept ? ['सवाल पूछने के बाद कुछ और बदला है, इसलिए दोबारा पूछ रहा हूँ।'] : []), ...ask, ...say].join('\n\n') };
 
   const w = writeChanged(out, r.files); say.push(`लाइव फोल्डर तैयार: ${r.pages} पेज, ${r.posts} पोस्ट; ${w.written} फाइलें बदलीं, ${w.removed} हटीं। स्कैन में कोई गड़बड़ी नहीं मिली।`);
   if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d, 20)}`); }
-  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); const state = { hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, sent: sent ? now.posts : seen.sent, policy: sent ? policy : last.policy, at: new Date().toISOString() }; writeFileSync(seenFile, JSON.stringify({ ...state, sent: sent ? state : last.sent })); };
+  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); const state = { hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, origin, settings: now.settings, code: now.code, posts: now.posts, policy: sent ? policy : last.policy, at: new Date().toISOString() }; writeFileSync(seenFile, JSON.stringify({ ...state, sent: sent ? now.posts : last.sent, release: sent ? state : last.release })); };
   if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
 
   if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');
