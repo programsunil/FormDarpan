@@ -52,6 +52,17 @@ test('the day printed on the notice: optional, a real day, not in the future; la
   const late = see('2027-01-04'); assert.deepEqual(late.errors, []); assert.match(about(late.warnings).join(), /4 जनवरी 2027.*2 जनवरी 2027.*के बाद/);
   assert.match(check({ sources: [src, { date: '2026-12-30' }] }).errors.join(), /सिर्फ तारीख/, 'a day alone is not dropped in silence'); assert.match(lost({ sources: [{ ...src, date: '2026-12-301' }] }).join(), /तारीख/);
 });
+test('a private site alone is no source; beside an official or a listed one it is only a warning', () => {
+  const bad = { name: 'खबर', url: 'https://sarkariresult.com/x' }, none = /एक भी सरकारी या जाँची हुई/, src = (...urls) => check({ sources: urls.map((url) => ({ name: 'स', url })) });
+  for (const r of [check({ sources: [bad] }), src(bad.url, 'https://bpsc-gov.in/a'), src('https://gov.in.evil.com/a')]) assert.match(r.errors.join(), none);
+  for (const good of ['https://bpsc.bihar.gov.in/n.pdf', 'https://www.ibps.in/n.pdf']) for (const r of [src(bad.url, good), src(good, bad.url)]) { assert.deepEqual(r.errors, []); assert.match(r.warnings.join(), /sarkariresult\.com सरकारी पता या जाँची हुई सूची में नहीं/); }
+});
+test('the day of the notice: before 2000 is a mistake, more than three years before the comparison a warning', () => {
+  const see = (date) => check({ sources: [{ name: 'नोटिस', url: 'https://bpsc.bihar.gov.in/n.pdf', date }] }), old = /3 साल से ज़्यादा पुरानी/; // compared on 2027-01-02
+  for (const d of ['1999-12-31', '0026-12-30']) assert.match(see(d).errors.join(), /साल 2000 से पहले/, d);
+  for (const d of ['2000-01-01', '2024-01-01']) { assert.deepEqual(see(d).errors, [], d); assert.match(see(d).warnings.join(), old, d); }
+  assert.deepEqual(see('2024-01-02'), see(''), 'three years to the day');
+});
 test('signs of a hacked post and reserved addresses are refused', () => {
   for (const body of ['Best online CASINO bonus', 'satta matka result', 'ブランド激安', 'सट्टा मटका']) assert.match(check({ body }).errors.join(), /हैक/, body);
   assert.deepEqual(check({ body: 'Assistant and Settlement Officer, BCCI, Rummya' }).errors, []);

@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { argon2Sync, createCipheriv, createDecipheriv, randomBytes, createHash } from 'node:crypto';
+import * as crypto from 'node:crypto';
+import { createCipheriv, createDecipheriv, randomBytes, createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { runGit } from './git.mjs';
@@ -15,8 +16,10 @@ import { passwordProblem } from '../admin/auth.mjs';
 import { todayIST } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), MAGIC = Buffer.from('FDCOPY1\n'), COST = { m: 65536, t: 3, p: 1 };
-const lock = (password, salt, c) => argon2Sync('argon2id', { message: password.normalize('NFKC'), nonce: salt, parallelism: c.p, tagLength: 32, memory: c.m, passes: c.t });
-const sha = (b) => createHash('sha256').update(b).digest('hex'), NAME = /^(code\.bundle|audit\.jsonl|backup-[\dTZ-]+\.json|PADHEN\.txt)$/;
+/** Argon2id came with Node.js 24.7. No second, older method: a copy must open the same way everywhere, and on a new computer the newest Node.js is there anyway. */
+const needArgon = () => { if (typeof crypto.argon2Sync !== 'function') throw new Error(`इस कंप्यूटर का Node.js पुराना है (${process.version}), इससे कॉपी न बन सकती है न खुल सकती है। nodejs.org से नया LTS रूप लगाएँ, फिर दोबारा चलाएँ। आपकी पोस्ट और पुरानी कॉपियाँ सुरक्षित हैं।`); };
+const lock = (password, salt, c) => crypto.argon2Sync('argon2id', { message: password.normalize('NFKC'), nonce: salt, parallelism: c.p, tagLength: 32, memory: c.m, passes: c.t });
+const sha = (b) => createHash('sha256').update(b).digest('hex'), NAME = /^(code\.bundle|(?:audit|releases)\.jsonl|backup-[\dTZ-]+\.json|PADHEN\.txt)$/;
 
 /** AES-256-GCM: a changed or cut file does not open at all. */
 export function seal(files, password, cost = COST) {
@@ -59,14 +62,17 @@ export function collect(root = ROOT, git = runGit) {
   return { files, say };
 }
 export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST, day = todayIST() }) {
+  needArgon();
   if (/^\s*[\\/]{2}/.test(to)) throw new Error('नेटवर्क वाला फोल्डर नहीं चलता'); if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('यह फोल्डर नहीं मिला: ' + to); const bad = passwordProblem(password); if (bad) throw new Error(bad);
-  const { files, say } = collect(root, git), b = seal(files, password, cost), f = join(to, `formdarpan-${day}.copy`); writeFileSync(f + '.tmp', b, { flush: true }); renameSync(f + '.tmp', f);
-  const back = unseal(readFileSync(f), password); if (back.files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); // read back from the stick before saying that it is there
+  const { files, say } = collect(root, git), b = seal(files, password, cost), f = join(to, `formdarpan-${day}.copy`); writeFileSync(f + '.tmp', b, { flush: true });
+  // Read back from the stick before it gets its name: a copy that cannot be opened must never lie there looking finished.
+  try { if (unseal(readFileSync(f + '.tmp'), password).files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); } catch (e) { rmSync(f + '.tmp', { force: true }); throw e; } renameSync(f + '.tmp', f);
   // The program that opens the lock goes along: on a new computer nothing else would be there to do it. Only code, nothing secret.
   const tool = join(to, OPENER); for (const d of ['admin', 'src', 'tools']) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
   const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).sort().slice(0, -8); for (const x of old) rmSync(join(to, x)); return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length, opener: tool };
 }
 export function openCopy({ file, to, password }) {
+  needArgon();
   const { made, files } = unseal(readFileSync(file), password), dir = resolve(to); if (existsSync(dir) && readdirSync(dir).length) throw new Error('यह फोल्डर खाली नहीं है: ' + dir); mkdirSync(dir, { recursive: true });
   for (const [n, b] of files) writeFileSync(join(dir, n), b); return { made, dir, names: [...files.keys()] };
 }
@@ -77,6 +83,7 @@ function ask(q) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), clean = (s) => String(s ?? '').replace(/["\r\n]/g, '').trim();
   try {
+    needArgon(); // before the password is asked
     if (a[0] === '--open') { const r = openCopy({ file: clean(a[1]), to: clean(a[2]), password: await ask('कॉपी का पासवर्ड (लिखते समय दिखेगा नहीं): ') }); console.log(`खुल गई (${r.made.slice(0, 10)} की)। यहाँ रखी है: ${r.dir}\nपहले PADHEN.txt पढ़ें।`); }
     else {
       const prefs = join(ROOT, 'data', 'prefs.json'), to = clean(a[0]) || (existsSync(prefs) ? JSON.parse(readFileSync(prefs, 'utf8')).backupDir : ''); if (!to) throw new Error('पेन ड्राइव का फोल्डर नहीं बताया, जैसे E:\\backup');

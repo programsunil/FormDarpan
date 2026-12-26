@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as totp from '../admin/totp.mjs';
@@ -35,6 +35,34 @@ test('weak passwords are refused by kind, not only by name', () => {
 test('real passphrases pass, in Latin and Hindi letters, also with a common word among them', () => {
   for (const p of ['neela hathi udta patang', 'correct horse battery staple', 'tamatar-jhola-badal-kursi', 'chaand4taare-nadi-pahaad', 'purana lota meetha aangan', 'winter copper lantern pigeon', 'cricket jhola badal tamatar', 'patna wali laal cycle hawa', 'google nahin kabutar chitthi', 'master of seven quiet rivers', 'monkey umbrella violin glacier', 'student defines first property', 'Barish2027 kaagaz naav mendhak', 'jhoom barabar chirag samosa',
     'नीला हाथी उड़ती पतंग', 'आम नीम जल रेत', 'बिहार वाली लाल साइकिल हवा', 'पुराना लोटा मीठा आँगन', 'टमाटर झोला बादल कुर्सी', 'चिट्ठी-कबूतर-लालटेन-नदी', '7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(p), '', p);
+});
+test('names, gods, slogans, counting and exam words are no password; four or five unrelated words still are, in both scripts', () => {
+  for (const p of ['रविकुमारसिंह', 'सुनीता देवी 1990', 'वन्दे मातरम्', 'वंदे मातरम 1947', 'हर हर महादेव', 'हनुमान चालीसा', 'एक दो तीन चार', 'मेरा भारत महान', 'बिहार पुलिस सिपाही 2027', 'santoshkumar', 'ravikumarsingh', 'omnamahshivaya', 'onetwothreefour', 'ek do teen char paanch', 'r@v1kum@rs1ngh', 'Sunita.Devi.Siwan', 'raajeshkumaar', 'vande.mataram.1947', 'SSC Constable 2027', 'jai mata di jai mata di']) assert.ok(passwordProblem(p), p);
+  for (const p of ['ravi neela patang kursi', 'sunita hathi jhola badal', 'राम नीला पतंग कुर्सी']) assert.equal(passwordProblem(p), '', 'a name among other words: ' + p);
+  const pools = { latin: 'hathi patang kursi tamatar jhola badal nadi pahaad kabutar chitthi lota aangan mendhak naav kaagaz samosa chirag cycle hawa baarish purana meetha namkeen garam lamba dheema khidki darwaza deewar almari takiya chadar rumaal chappal chashma ghadi kitab botal gilas belan angoor santra jamun palak gilahri kachhua titli jugnu correct horse battery staple winter copper lantern pigeon quiet river umbrella violin glacier property program orange ladder candle marble thunder pillow basket garden mirror rocket turtle camera format mango ramp', hindi: 'हाथी पतंग कुर्सी टमाटर झोला बादल नदी पहाड़ कबूतर चिट्ठी लोटा आँगन मेंढक नाव कागज़ समोसा चिराग साइकिल हवा बारिश पुराना मीठा नमकीन गरम लंबा धीमा खिड़की दरवाज़ा दीवार अलमारी तकिया चादर रूमाल चप्पल चश्मा घड़ी किताब बोतल गिलास बेलन अंगूर संतरा जामुन पालक गिलहरी कछुआ तितली जुगनू लाल रेत नीम आम' };
+  let seed = 20271227; const next = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+  for (const [script, l] of Object.entries(pools)) { const w = l.split(' '), refused = []; for (let i = 0; i < 400; i++) { const s = new Set(); while (s.size < 4 + (i % 2)) s.add(w[next(w.length)]); const p = [...s].join([' ', '-', ''][i % 3]); if (passwordProblem(p)) refused.push(p); } assert.ok(refused.length <= 4, `${script}: ${refused.length} of 400 refused: ${refused.slice(0, 5).join(' | ')}`); }
+});
+test('when the login file cannot be written, the old password, the old codes and the old secrets go on counting, and the owner is told so', async (t) => {
+  const { a, clock, file, opt, s, code, codes } = await ready(t), NEW = 'naya-lamba-shabd-patti', block = () => mkdirSync(file + '.tmp'), free = () => rmSync(file + '.tmp', { recursive: true, force: true }), fails = () => JSON.parse(readFileSync(file, 'utf8')).fails, tick = async (n) => { while (fails() !== n) await new Promise((r) => setImmediate(r)); };
+  a.putSecret(a.session(s.id), 'telegram', 'old-token'); block(); assert.throws(() => a.putSecret(a.session(s.id), 'telegram', 'new-token'), /सेव नहीं हुआ/); assert.equal(a.getSecret(a.session(s.id), 'telegram'), 'old-token'); free();
+  // The try is written, the password compared, the code used up; only then the disk is full.
+  clock.t += 60e3; const p = a.changePassword(a.session(s.id), PW, NEW, code()).then(() => 'changed', (e) => e.message); await tick(1); await tick(0); block(); assert.match(await p, /पुराना पासवर्ड ही चलेगा/); free(); assert.ok(a.session(s.id), 'still logged in');
+  clock.t += 60e3; await assert.rejects(a.login(NEW, code()), /गलत/); assert.ok((await a.login(PW, code())).id); assert.ok((await createAuth(file, opt).login(PW, codes[0])).id, 'the same after a restart');
+  // A full disk is no wrong try, and a recovery code is not lost by it.
+  for (let i = 0; i < 7; i++) { block(); await assert.rejects(a.login(PW, codes[1]), (e) => e.fault && /अभी जाँच नहीं हुई/.test(e.message)); free(); } assert.equal(a.recoveryLeft(), 10); assert.equal((await a.login(PW, codes[1])).used, 'recovery');
+});
+test('a first login that could not be written is not there; the same code finishes it afterwards', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(dir, { recursive: true, force: true })); const f = join(dir, 'x.json'), a = createAuth(f, { cost }), { secret } = await a.setupStart(a.setupCode, PW), c = totp.codeAt(secret, Math.floor(Date.now() / 30000));
+  mkdirSync(f + '.tmp'); assert.throws(() => a.setupFinish(c), /अभी नहीं बना/); assert.equal(a.ready, false); rmSync(f + '.tmp', { recursive: true, force: true }); assert.ok(a.setupFinish(c).id); assert.equal(a.ready, true);
+});
+test('a password or code that is no text counts as empty and does not tell that the password was right', async (t) => {
+  const { a, clock } = await ready(t); clock.t += 60e3; const said = (p, c) => a.login(p, c).then(() => 'in', (e) => e.message), wrong = await said('galat-password-yahan', '000000');
+  assert.equal(await said(PW, { toString: 1 }), wrong); clock.t += 36e5; assert.equal(await said({ toString: 1 }, { toString: 1 }), wrong); clock.t += 36e5; assert.equal(await said(PW, 123456), wrong);
+});
+test('a Node.js without Argon2id says so and counts no wrong try', async (t) => {
+  const d = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(d, { recursive: true, force: true })); const f = join(d, 'a.json'), a = createAuth(f, { cost: { ...ARGON, m: 64, t: 1 } }), s = await a.setupStart(a.setupCode, PW); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000)));
+  const old = createAuth(f, { argon2: null }), was = readFileSync(f, 'utf8'); for (let i = 0; i < 7; i++) await assert.rejects(old.login(PW, s.codes[0]), (e) => e.fault && /Node\.js पुराना/.test(e.message)); assert.equal(readFileSync(f, 'utf8'), was); assert.equal((await createAuth(f).login(PW, s.codes[0])).used, 'recovery');
 });
 test('login needs both password and code, and a code works only once', async (t) => {
   const { a, clock, code } = await ready(t); clock.t += 60e3;

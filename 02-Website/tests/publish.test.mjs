@@ -14,8 +14,9 @@ import { headersFor } from '../src/lib/headers.mjs';
 import { spawnSync } from 'node:child_process';
 import { fullCopy, openCopy, unseal } from '../tools/full-copy.mjs';
 import { tmpdir } from 'node:os';
+import * as crypto from 'node:crypto';
 import { createHash } from 'node:crypto';
-import { sandbox, post, TODAY, firstYes, sendYes, tested } from './helpers.mjs';
+import { ROOT, sandbox, post, TODAY, firstYes, sendYes, tested } from './helpers.mjs';
 
 /** A change made the normal way, through the panel's own store. */
 const edit = (dir, o) => createStore(dir).save(post(o), 'test-board-clerk');
@@ -113,11 +114,23 @@ test('a backup that could not be put back says so at once; an old one without th
   const r = restore({ root: dir, file: join(dir, 'data', 'backups', old.name), apply: true }); assert.equal(r.kept, true); assert.ok(existsSync(list));
 });
 
+test('the full copy on a Node.js older than 24.7 says in plain words what to do, before it asks for a password', (t) => {
+  const d = mkdtempSync(join(tmpdir(), 'old-')); t.after(() => rmSync(d, { recursive: true, force: true })); // a stand-in: node:crypto as it was before Argon2, without that export
+  writeFileSync(join(d, 'crypto.mjs'), "const c = process.getBuiltinModule('node:crypto');\n" + Object.keys(crypto).filter((k) => !/^argon2|^default$/.test(k)).map((k) => 'export const ' + k + ' = c.' + k + ';').join('\n'));
+  writeFileSync(join(d, 'old.mjs'), "import { registerHooks } from 'node:module'; registerHooks({ resolve: (s, c, next) => (s === 'node:crypto' ? { url: new URL('./crypto.mjs', import.meta.url).href, shortCircuit: true } : next(s, c)) });");
+  for (const a of [[d], ['--open', join(d, 'x.copy'), join(d, 'to')]]) for (const [win, say] of [['', /^नहीं हुआ: इस कंप्यूटर का Node\.js पुराना है .*nodejs\.org से नया LTS/], ['1', /^nahin huaa: is computer ka Node\.js purana hai .*nodejs\.org se naya LTS/]]) {
+    const r = spawnSync(process.execPath, ['--import', './src/lib/black-window.mjs', '--import', pathToFileURL(join(d, 'old.mjs')).href, 'tools/full-copy.mjs', ...a], { cwd: ROOT, env: { ...process.env, BLACK_WINDOW: win }, encoding: 'utf8', input: '' });
+    assert.match(r.stderr, say); assert.doesNotMatch(r.stderr, /SyntaxError|\n\s+at /); assert.equal(r.stdout, '', 'no password is asked'); assert.equal(r.status, 1);
+  }
+  assert.deepEqual(readdirSync(d).sort(), ['crypto.mjs', 'old.mjs']);
+});
+
 test('the locked full copy: opens only with the password, shows every change, holds no login, and can be started from', async (t) => {
   const home = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(home, { recursive: true, force: true })); const root = join(home, '02-Website'), usb = join(home, 'usb'), g = (...a) => spawnSync('git', a, { cwd: home, encoding: 'utf8' }); mkdirSync(join(root, 'content/posts'), { recursive: true }); mkdirSync(usb); writeFileSync(join(root, 'content/posts/a.json'), JSON.stringify(post({ slug: 'a' }))); mkdirSync(join(root, 'data')); writeFileSync(join(root, 'data/admin.json'), '{"secret":"LOGIN"}'); writeFileSync(join(home, '.gitignore'), '02-Website/data/\nusb/\n'); writeFileSync(join(home, 'guide.md'), 'गाइड');
   g('init', '-q', '-b', 'main'); g('config', 'user.name', 'x'); g('config', 'user.email', 'x@x.invalid'); g('add', '-A'); g('commit', '-q', '-m', 'one'); const password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 };
   assert.throws(() => fullCopy({ root, to: usb, password: 'chhota', cost }), /12 अक्षर/); assert.throws(() => fullCopy({ root, to: join(home, 'nahi'), password, cost }), /नहीं मिला/); assert.throws(() => fullCopy({ root, to: '\\\\server\\x', password, cost }), /नेटवर्क/);
-  const r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }), b = readFileSync(r.file); const there = await import(pathToFileURL(join(r.opener, 'tools/full-copy.mjs'))); assert.ok(there.openCopy({ file: r.file, to: join(home, 'naye-computer-par'), password }).names.includes('code.bundle'), 'the program on the stick opens the copy by itself'); assert.ok(!readdirSync(r.opener, { recursive: true }).some((x) => /admin\.json|data|\.git/.test(String(x)))); rmSync(join(usb, 'kholne-wala'), { recursive: true }); assert.deepEqual(r.names.sort(), ['PADHEN.txt', r.names.find((x) => x.startsWith('backup-')), 'code.bundle'].sort()); assert.ok(!b.includes('गाइड') && !b.includes('LOGIN')); assert.throws(() => unseal(b, 'galat wala password'), /पासवर्ड गलत/); for (const at of [b.length - 5, 60, b.indexOf(10, 9) + 5]) { const x = Buffer.from(b); x[at] ^= 1; assert.throws(() => unseal(x, password)); } assert.throws(() => unseal(Buffer.from('hello world'), password), /फॉर्म दर्पण/);
+  mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(join(root, 'data/releases.jsonl'), '{"what":"भेजा"}\n'); // as after the first sending
+  const r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }), b = readFileSync(r.file); const there = await import(pathToFileURL(join(r.opener, 'tools/full-copy.mjs'))); assert.ok(there.openCopy({ file: r.file, to: join(home, 'naye-computer-par'), password }).names.includes('code.bundle'), 'the program on the stick opens the copy by itself'); assert.ok(readdirSync(join(home, 'naye-computer-par'), { recursive: true }).some((x) => /releases\.jsonl$/.test(x)), 'the diary of sendings is in the copy'); assert.ok(!readdirSync(r.opener, { recursive: true }).some((x) => /admin\.json|data|\.git/.test(String(x)))); rmSync(join(usb, 'kholne-wala'), { recursive: true }); assert.deepEqual(r.names.sort(), ['PADHEN.txt', r.names.find((x) => x.startsWith('backup-')), 'code.bundle', 'releases.jsonl'].sort()); assert.ok(!b.includes('गाइड') && !b.includes('LOGIN')); assert.throws(() => unseal(b, 'galat wala password'), /पासवर्ड गलत/); for (const at of [b.length - 5, 60, b.indexOf(10, 9) + 5]) { const x = Buffer.from(b); x[at] ^= 1; assert.throws(() => unseal(x, password)); } assert.throws(() => unseal(Buffer.from('hello world'), password), /फॉर्म दर्पण/);
   const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.ok(!readdirSync(o.dir).some((x) => /admin/.test(x))); assert.equal(spawnSync('git', ['clone', '-q', join(o.dir, 'code.bundle'), join(home, 'naya')], { encoding: 'utf8' }).status, 0); assert.equal(readFileSync(join(home, 'naya/guide.md'), 'utf8'), 'गाइड'); assert.ok(!existsSync(join(home, 'naya/02-Website/data'))); assert.throws(() => openCopy({ file: r.file, to: join(home, 'khuli'), password }), /खाली नहीं/);
   for (let i = 10; i < 20; i++) writeFileSync(join(usb, `formdarpan-2026-12-${i}.copy`), 'x'); writeFileSync(join(usb, 'meri-photo.jpg'), 'x'); fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); const left = readdirSync(usb); assert.equal(left.filter((x) => x.endsWith('.copy')).length, 8); assert.ok(left.includes('meri-photo.jpg'), 'only our own files are tidied');
 });

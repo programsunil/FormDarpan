@@ -10,7 +10,7 @@ button,.b{display:inline-block;padding:.45rem .95rem;border:2px solid var(--k);b
 button:hover,.b:hover{background:#e9ecef}button.main{background:var(--go);border-color:var(--go);color:#fff}button.main:hover{filter:brightness(1.12)}button.red{border-color:var(--stop);color:var(--stop)}button.sm{padding:.15rem .6rem;border-width:1px;font-weight:600}button:disabled{opacity:.55;cursor:wait}
 .bar{background:var(--y);border-bottom:4px solid var(--k);padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
 .tabs{display:flex;flex-wrap:wrap;gap:.35rem;flex:1}.tabs button{border-color:transparent;background:none}.tabs button[aria-current]{background:var(--k);color:var(--y)}
-.body{max-width:1320px;margin:0 auto;padding:1rem;overflow-wrap:anywhere}.box{background:#fff;border:1px solid var(--line);padding:1rem 1.1rem;margin-bottom:1rem}
+.body{max-width:1320px;margin:0 auto;padding:1rem}p,li,dt,dd,pre,h1,h2,h3,legend,.hint,.err,.wrn,.fine,#toast{overflow-wrap:anywhere}td{overflow-wrap:break-word}.box{background:#fff;border:1px solid var(--line);padding:1rem 1.1rem;margin-bottom:1rem}
 .gate{max-width:470px;margin:6vh auto;padding:0 1rem}.gate .box{border:2px solid var(--k)}.wait{text-align:center;margin-top:20vh}
 .f{margin-bottom:.85rem}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1rem}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:start}.side{position:sticky;top:.6rem;max-height:calc(100vh - 1.2rem);overflow:auto}

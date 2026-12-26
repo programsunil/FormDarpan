@@ -1,14 +1,18 @@
 // Files behind the admin panel: posts, the vacancy list, their older versions, trash, activity log and backups.
-import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
-import { isSlug, isDate, todayIST } from '../src/lib/util.mjs';
+import { isSlug, isDate, todayIST, dateHi } from '../src/lib/util.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
+/** The second folder is mostly a USB stick that lies in a drawer, as the guide asks. Only after this many days without a new copy there is something to say. */
+const COPY_DAYS = 8;
+/** An address in the network. It is never opened, not even to look: Windows would send the login of this computer there. */
+const NET = /^\s*[\\/]{2}/;
 const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/, TRASH_RE = /^[a-z0-9][a-z0-9-]{0,90}\.\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$/;
 export function writeSafe(file, text) { writeFileSync(file + '.tmp', text, { flush: true }); renameSync(file + '.tmp', file); }
 
@@ -22,6 +26,17 @@ export function createStore(root) {
   // What went wrong with the last backup: here (`own`) and in the second folder (`second`). A backup made without the second folder says nothing about it.
   let copyKept = null; const copyRead = () => { if (copyKept) return copyKept; try { const c = JSON.parse(readFileSync(copyFile, 'utf8')); return c && typeof c === 'object' ? c : {}; } catch { return {}; } };
   const copyNote = (part) => { const c = { ...copyRead(), ...part }; try { writeSafe(copyFile, JSON.stringify(c)); copyKept = null; } catch { copyKept = c; } };
+  /** The day of the newest copy that lies in the second folder: a finished full copy or a backup. '' when there is none or the folder is away. */
+  const newestIn = (dir) => {
+    if (NET.test(dir)) return ''; const today = todayIST(); let best = ''; try {
+      for (const x of readdirSync(dir)) { const m = /^formdarpan-(\d{4}-\d\d-\d\d)\.copy$/.exec(x) ?? /^backup-(\d{4}-\d\d-\d\d)T[\d-]+Z\.json$/.exec(x); if (m && isDate(m[1]) && m[1] <= today && m[1] > best && statSync(join(dir, x)).size > 0) best = m[1]; }
+    } catch { /* not there now */ } return best;
+  };
+  /** What is known about the second folder in the settings. The stick is not always there, so the day of its newest copy is written down when it is seen. */
+  const secondNow = (dir) => {
+    const c = copyRead(), day = (v) => (isDate(v) ? v : ''), was = c.dir === dir ? c : {}, seen = newestIn(dir), reached = [day(was.reached), seen].sort().at(-1), failed = typeof was.second === 'string' ? was.second : '', failedOn = day(was.failedOn);
+    const now = { dir, since: day(was.since) || todayIST(), reached, second: failed && seen && failedOn && seen > failedOn ? '' : failed, failedOn }; if (Object.keys(now).some((k) => now[k] !== c[k])) copyNote(now); return now;
+  };
   const whyNot = (e) => ({ ENOSPC: 'डिस्क में जगह नहीं बची', EACCES: 'लिखने की इजाज़त नहीं मिली', EPERM: 'लिखने की इजाज़त नहीं मिली', EROFS: 'वहाँ लिखने पर ताला लगा है' }[e.code] ?? e.message);
   let lastHash = 'start', count = 0;
   if (existsSync(auditFile)) { const all = readFileSync(auditFile, 'utf8').trim().split('\n'), l = all.at(-1); count = all.length; if (!readFileSync(auditFile, 'utf8').endsWith('\n')) appendFileSync(auditFile, '\n'); try { lastHash = JSON.parse(l).h; } catch { lastHash = 'broken'; } }
@@ -94,10 +109,14 @@ export function createStore(root) {
       for (const r of rows) { try { const { h, ...e } = JSON.parse(r); if (e.p !== prev || sha(JSON.stringify(e)) !== h) ok = false; prev = h; out.push({ at: e.at, action: e.action, detail: e.detail }); } catch { ok = false; } }
       return { ok, rows: out.slice(-n).reverse() };
     },
-    /** `second` is said to the owner after pressing the button; `problem` is '' only when everything that was asked for was saved. */
+    /** `second` is said to the owner after pressing the button. `problem` is '' when nothing went wrong; a second folder that is not there (`away`) is no fault. */
     backup(extra = '') { try { return makeBackup(extra); } catch (e) { const why = whyNot(e); copyNote({ own: 'बैकअप नहीं बना: ' + why }); throw new Error('बैकअप नहीं बना: ' + why, { cause: e }); } },
-    /** What the owner has to know about the last backup. The second folder counts only while it is the one in the settings. */
-    backupTrouble(extra = '') { const c = copyRead(), text = (v) => (typeof v === 'string' ? v : ''); return { own: text(c.own), second: extra && c.dir === extra ? text(c.second) : '' }; },
+    /** What the owner has to know about the last backup. The second folder counts only while it is the one in the settings. `late` is no fault: no new copy was seen there for some days. */
+    backupTrouble(extra = '') {
+      const { own } = copyRead(), out = { own: typeof own === 'string' ? own : '', second: '', late: '' }; if (!extra) return out;
+      const { second, reached, since } = secondNow(extra), days = (Date.parse(todayIST()) - Date.parse(reached || since)) / 864e5; if (second) return { ...out, second };
+      return days > COPY_DAYS ? { ...out, late: reached ? `दूसरी जगह की आखिरी कॉपी ${dateHi(reached)} की दिखी थी, यानी ${days} दिन पुरानी।` : `दूसरी जगह पर ${days} दिन में एक भी कॉपी नहीं दिखी।` } : out;
+    },
     backups: () => readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort().reverse(),
   };
   function makeBackup(extra) {
@@ -108,13 +127,13 @@ export function createStore(root) {
     const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
     let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
     if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
-    const say = second; second = ''; let miss = '';
-    if (/^\s*[\\/]{2}/.test(extra)) second = miss = 'नेटवर्क वाला फोल्डर नहीं चलता, दूसरी जगह सेव नहीं हुआ';
-    else if (extra) { if (!existsSync(extra)) second = miss = 'दूसरी जगह नहीं मिली, वहाँ सेव नहीं हुआ। पेन ड्राइव लगी है और उसमें वह फोल्डर बना है?'; else try { writeSafe(join(extra, name), body); second = 'दूसरी जगह भी सेव'; } catch (e) { second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e); } }
+    const say = second; second = ''; let miss = '', away = false;
+    if (NET.test(extra)) second = miss = 'नेटवर्क वाला फोल्डर नहीं चलता, दूसरी जगह सेव नहीं हुआ';
+    else if (extra) { if (!existsSync(extra)) { away = true; second = 'दूसरी जगह अभी नहीं मिली, इसलिए कॉपी सिर्फ इसी कंप्यूटर में बनी। पेन ड्राइव पर भी चाहिए तो उसे लगाकर दोबारा दबाएँ'; } else try { writeSafe(join(extra, name), body); second = 'दूसरी जगह भी सेव'; } catch (e) { second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e); } }
     second = [say, second].filter(Boolean).join('। ');
     const mine = readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort(); const day = new Map(); for (const x of mine) if (!day.has(x.slice(7, 17))) day.set(x.slice(7, 17), x); const keepIt = new Set([...mine.slice(-20), ...[...day.values()].slice(-60)]); for (const x of mine) if (!keepIt.has(x)) rmSync(join(backups, x));
-    copyNote({ at: new Date().toISOString(), own: say, ...(extra ? { dir: extra, second: miss } : {}) });
-    return { name, files: Object.keys(files).length, second, problem: [say, miss].filter(Boolean).join('। ') };
+    copyNote({ at: new Date().toISOString(), own: say }); if (extra) { secondNow(extra); if (!away) copyNote({ second: miss, failedOn: miss ? todayIST() : '' }); } // a folder that is away says nothing about an earlier failure
+    return { name, files: Object.keys(files).length, second, away, problem: [say, miss].filter(Boolean).join('। ') };
   }
   function keepMove(slug) { const file = `${slug}.${stamp()}.json`; renameSync(fileOf(slug), join(trash, file)); return file; }
 

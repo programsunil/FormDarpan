@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import vm from 'node:vm';
 import { build } from '../build.mjs';
 import { sandbox, post, TODAY, ROOT } from './helpers.mjs';
 import { cleanPost, checkPost } from '../src/lib/content.mjs';
@@ -62,8 +63,14 @@ test('what the site keeps in the browser stands by name on the cookie page; noth
   const src = join(ROOT, 'src/assets'), all = readdirSync(src).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(src, f), 'utf8')).join('\n'), page = readFileSync(join(ROOT, 'content/pages/cookies-and-ads.md'), 'utf8');
   const keys = new Set([...all.matchAll(/(?:localStorage\.(?:setItem|getItem|removeItem)\(|KEY = |read\(|CACHE = |HELP = )'([\w-]+)'/g)].map((m) => m[1])); assert.deepEqual([...keys].sort(), ['fd-list', 'help-v1', 'pages-v5', 'saved']); for (const k of keys) assert.ok(page.includes(`| ${k} |`), k); assert.ok(!/document\.cookie|sessionStorage|indexedDB/.test(all));
 });
+test('the share button is hidden until app.js runs, which shows it and makes it work', async (t) => {
+  const dir = sandbox(t, { posts: [post()] }), { files } = build({ root: dir, write: false, today: TODAY }), tag = /<button[^>]*id="share"[^>]*>/.exec(files.get('test-board-clerk/index.html').toString())[0]; assert.match(tag, /\shidden[\s>]/);
+  const clicks = [], sent = [], go = { hidden: true, addEventListener: (n, f) => { if (n === 'click') clicks.push(f); } }, main = { dataset: { slug: 'test-board-clerk', title: 'जाँच' }, addEventListener() {} };
+  const box = { addEventListener() {}, setTimeout: () => 0, navigator: { share: async (x) => { sent.push(x.url); } }, localStorage: { getItem: () => null }, location: { hostname: 'test-portal.in', origin: 'https://test-portal.in', pathname: '/test-board-clerk/', protocol: 'https:' }, document: { addEventListener() {}, querySelectorAll: () => [], getElementById: () => null, querySelector: (q) => ({ '#share': go, '.post[data-slug]': main })[q] ?? null } };
+  box.window = box; vm.runInNewContext(readFileSync(join(ROOT, 'src/assets/app.js'), 'utf8'), box); assert.equal(go.hidden, false); assert.equal(clicks.length, 1); await clicks[0](); assert.deepEqual(sent, ['https://test-portal.in/test-board-clerk/']);
+});
 test('practice questions: checked, shown with the answer closed, marked as our own', (t) => {
   const q = { q: 'बिहार की राजधानी?', options: ['गया', 'पटना', 'आरा'], answer: 1, why: 'पटना राजधानी है।' }, err = (x) => checkPost(cleanPost(post({ practice: [{ ...q, ...x }] })), { today: TODAY }).errors; assert.deepEqual(err({}), []);
   for (const x of [{ answer: 3 }, { answer: '' }, { options: ['एक'] }, { options: ['क', 'क'] }, { q: '' }]) assert.ok(err(x).length, JSON.stringify(x)); const dir = sandbox(t, { posts: [post({ practice: [q, { ...q, q: EVIL, why: EVIL }] })] }); build({ root: dir, out: join(dir, 'dist'), today: TODAY }); const s = read(dir, 'test-board-clerk/index.html');
-  assert.match(s, /<details><summary>उत्तर देखें<\/summary><p><b>B: पटना<\/b>/); assert.match(s, /हमने खुद बनाए हैं/); assert.ok(!s.includes('<script>alert') && !/<details open/.test(s));
+  assert.match(s, /<details><summary>उत्तर देखें<\/summary><p><b>B: पटना<\/b>/); assert.ok(s.includes('ये 2 सवाल हमने अपने शब्दों में लिखे हैं। ये किसी आयोग के जारी किए हुए सवाल नहीं हैं।')); assert.doesNotMatch(s, /आने वाले पेपर/); assert.ok(!s.includes('<script>alert') && !/<details open/.test(s));
 });

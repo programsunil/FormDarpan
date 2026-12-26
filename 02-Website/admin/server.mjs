@@ -15,19 +15,26 @@ import { identity } from '../tools/publish.mjs';
 import { cleanPost, checkPost, lost } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
-import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify } from '../src/lib/util.mjs';
+import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks } from '../src/lib/util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
 const STATIC = { '/': ['index.html', 'text/html; charset=utf-8'], '/admin.css': ['admin.css', 'text/css; charset=utf-8'], '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'] };
-/** Endings under which anybody can buy a name: whoever adds "co.in" would trust every shop in India. */
-const SHARED = /^((co|com|org|net|ac|edu|res|firm|gen|ind|bank|info|biz|me|io|web|nom|sch)\.[a-z]{2,3}|(github|gitlab|pages|web|netlify|vercel|firebaseapp|blogspot|wordpress|wixsite|weebly|business)\.(io|dev|app|com|site))$/;
+/** Endings under which anybody can buy a name: whoever adds "co.in" would trust every shop in India. The middle group are the endings the .in registry sells besides those. */
+const SHARED = /^((co|com|org|net|ac|edu|res|firm|gen|ind|bank|info|biz|me|io|web|nom|sch)\.[a-z]{2,3}|(5g|6g|ai|am|bihar|business|ca|cn|coop|cs|delhi|dr|er|gujarat|int|internet|pg|post|pro|travel|tv|uk|up|us)\.in|(github|gitlab|pages|web|workers|netlify|vercel|onrender|herokuapp|firebaseapp|blogspot|wordpress|wixsite|weebly|business)\.(io|dev|app|com|site)|(azurewebsites|cloudfront)\.net|amazonaws\.com)$/;
 const HOST_RE = /^(?=.{4,120}$)([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 const MAX_BODY = 600 * 1024, MAX_TABLE = 4e6, MANY = 1000;
 
 /** What readers act on. Changed on a published page only together with a line that says so. */
-const FACTS = { dates: 'तारीखें', fees: 'फीस', feeNote: 'फीस की बात', age: 'उम्र', totalPosts: 'कुल पद', quals: 'योग्यता', links: 'लिंक', cancelled: 'रद्द होना' };
+const FACTS = { dates: 'तारीखें', fees: 'फीस', feeNote: 'फीस की बात', age: 'उम्र', totalPosts: 'कुल पद', quals: 'योग्यता', links: 'लिंक', cancelled: 'रद्द होना', otherDates: 'दूसरी तारीखें', tentative: '"संभावित" का निशान', tables: 'टेबल' };
+/** A value without its form: a missing key, null and an empty text are the same, and so is another order of ticks. Empty cells keep their place. */
+const bare = (v, k = '') => {
+  if (Array.isArray(v)) { let l = v.map((x) => bare(x)); while (l.length && l.at(-1) === null) l.pop(); if (['quals', 'tentative'].includes(k)) l = l.sort(); return l.length ? l : null; }
+  if (v && typeof v === 'object') { const l = Object.keys(v).sort().map((x) => [x, bare(v[x])]).filter(([, x]) => x !== null); return l.length ? l : null; }
+  return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() || null : v === false || v === undefined ? null : v;
+};
+const filled = (v) => /[\p{L}\p{N}]/u.test(String(v ?? '')) && !/CHANGE-ME/.test(String(v));
 const VAC_TEXT = { id: 'पहचान (id)', org: 'विभाग (अंग्रेज़ी)', orgHi: 'विभाग (हिंदी)', title: 'भर्ती का नाम (अंग्रेज़ी)', titleHi: 'भर्ती का नाम (हिंदी)', advt: 'विज्ञापन संख्या', applyStart: 'शुरू होने की तारीख', applyEnd: 'आखिरी तारीख', notice: 'नोटिस का पता', apply: 'आवेदन का पता', note: 'ध्यान दें', post: 'पूरी पोस्ट', checkedOn: 'मिलान की तारीख', proof: 'कहाँ लिखा है' };
 /** What may be set for many rows at once. The names and addresses belong to one vacancy each. */
 const BULK = { applyEnd: 1, applyStart: 1, state: 1, level: 1, place: 1, kind: 1, mode: 1, note: 1 };
@@ -106,17 +113,33 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** When the site was last really sent, and what the last live check said. The newest lines stand at the end; a broken line is passed over. */
   const online = () => {
     let l = []; try { l = readFileSync(join(root, 'data', 'releases.jsonl'), 'utf8').split('\n'); } catch { /* nothing sent from here yet */ }
-    let sent = null, check = null, real = null; const num = (v) => (Number.isFinite(v) ? v : 0);
+    let sent = null, check = null, real = null; const num = (v) => (Number.isSafeInteger(v) && v >= 0 && v < 1e7 ? v : 0);
     for (let i = l.length - 1; i >= 0 && !(sent && check); i--) {
       let e; try { e = JSON.parse(l[i]); } catch { continue; } if (!e || typeof e.at !== 'string' || !Number.isFinite(Date.parse(e.at))) continue;
       if (e.what === 'भेजा') sent ??= { at: e.at, pages: num(e.pages), posts: num(e.posts) };
-      else if (e.what === 'जाँचा') { const c = { at: e.at, ok: e.ok === true, bad: num(e.bad), looked: num(e.looked), before: !!sent, trial: e.url === 'site' ? '' : String(e.url ?? '').slice(0, 80) }; check ??= c; if (!sent && !c.trial) real ??= c; }
+      else if (e.what === 'जाँचा' && typeof e.url === 'string') { const c = { at: e.at, ok: e.ok === true, bad: num(e.bad), looked: num(e.looked), before: !!sent, trial: e.url === 'site' ? '' : e.url.slice(0, 80) }; check ??= c; if (!sent && !c.trial) real ??= c; }
     }
-    return { sent, check, due: !!sent && !real?.ok }; // a check of the trial address says nothing about the real one
+    return { sent, check, due: !!sent && !real?.ok, trialOk: !!sent && !real && !!check?.trial && check.ok && !check.before }; // a check of the trial address says nothing about the real one, but until the domain is connected there is nothing else to check
+  };
+
+  /** Who counts on this entry of the list: published posts and open vacancies with a link that would no longer be on a checked site. */
+  const needs = (d) => {
+    const all = listed(), rest = all.filter((x) => x !== d), lean = (urls) => urls.some((u) => { const h = hostOf(u); return officialKind(h, all) === 'listed' && !officialKind(h, rest); }), today = todayIST();
+    return [...store.list().filter((p) => p.status === 'published' && lean([...p.links, ...p.sources].map((x) => x.url).concat(bodyLinks(p.body)))).map((p) => `पोस्ट "${p.shortTitle || p.title}"`),
+      ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`)];
+  };
+  /** Tries while the lock is on: the first is written down at once, the number when the lock is over. Nobody can fill the log with them. */
+  const held = { until: 0, n: 0, timer: null }, note = (...x) => { try { store.log(...x); } catch { /* a full disk stops the log too; the answer matters more */ } };
+  const heldEnd = () => { clearTimeout(held.timer); if (held.n > 1) note('ताले के दौरान कोशिशें', `कुल ${held.n}`); held.n = held.until = 0; };
+  const failed = (e, what) => {
+    if (!e.locked) { heldEnd(); if (auth.ready) note(e.fault ? what + ' रुका' : what + ' नाकाम', e.fault ? e.message : ''); return; }
+    if (held.until !== e.until) { heldEnd(); held.until = e.until; held.timer = setTimeout(heldEnd, Math.min(Math.max(e.until - (now ?? Date.now)(), 0) + 1000, 2 ** 31 - 1)); held.timer.unref(); }
+    if (++held.n === 1) note('ताला लगा है, फिर भी कोशिश', what);
   };
 
   const api = {
-    'GET state': () => ({ today: todayIST(), site: json(cfgFile, {}), prefs: prefs(), telegram: auth.hasSecret('telegram'), recoveryLeft: auth.recoveryLeft(), git: existsSync(join(root, 'live', '.git')), domains: domains(), backups: store.backups().slice(0, 5),
+    // Asked at every tab, so it also looks at the second folder while the stick is still in.
+    'GET state': () => (store.backupTrouble(prefs().backupDir), { today: todayIST(), site: json(cfgFile, {}), prefs: prefs(), telegram: auth.hasSecret('telegram'), recoveryLeft: auth.recoveryLeft(), git: existsSync(join(root, 'live', '.git')), domains: domains(), backups: store.backups().slice(0, 5),
       lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS },
       broken: store.broken(), posts: store.list().map((p) => ({ slug: p.slug, title: p.shortTitle || p.title, find: [p.org, p.titleHi, p.title, p.advtNo].join(' '), type: p.type, state: p.state, status: p.status, sample: p.sample, end: p.dates.applyEnd, updated: p.updatedOn || p.createdOn, checked: p.checkedOn, bad: checkPost(p, { today: todayIST(), listed: listed() }).errors.length })) }),
     'POST get': ({ slug }) => { const p = store.get(slug); if (!p) throw new Bad('पोस्ट नहीं मिली', 404); return { post: p, versions: store.versions(slug), rev: store.rev(slug) }; },
@@ -137,7 +160,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if ((old?.status === 'published' || old?.publishedOn) && was !== p.slug) throw new Bad('छपी हुई पोस्ट का पता नहीं बदलता, वरना Google और लोगों के पुराने लिंक टूट जाएँगे');
       const r = checkPost(p, { today, listed: listed() });
       if (p.status === 'published' && r.errors.length) throw new Bad('पहले ये गलतियाँ ठीक करें:\n' + r.errors.join('\n'));
-      const note = String(change).trim(), facts = old?.status === 'published' && p.status === 'published' ? Object.keys(FACTS).filter((k) => JSON.stringify(old[k]) !== JSON.stringify(p[k])) : [];
+      const note = String(change).trim(), facts = old?.status === 'published' && p.status === 'published' ? Object.keys(FACTS).filter((k) => JSON.stringify(bare(old[k], k)) !== JSON.stringify(bare(p[k], k))) : [];
       if (facts.length && !note) throw new Bad(`आपने यह बदला है: ${facts.map((k) => FACTS[k]).join(', ')}। "क्या बदला" में एक लाइन लिखें, पाठकों को यही दिखेगी`);
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
@@ -192,11 +215,18 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const list = domains(); if (!list.some((x) => x.domain === d)) list.push({ domain: d, note: n, addedOn: todayIST() });
       writeSafe(domFile, JSON.stringify({ domains: list.sort((a, b) => a.domain.localeCompare(b.domain)) }, null, 2) + '\n'); store.log('जाँची हुई साइट जोड़ी', d); return { domains: list };
     },
+    'POST domain-remove': ({ domain }) => {
+      const list = domains(), gone = typeof domain === 'string' ? list.find((x) => x.domain === domain) : null; if (!gone) throw new Bad('यह साइट सूची में नहीं है। "सेटिंग" दोबारा खोलें', 404);
+      const by = needs(domain); if (by.length) throw new Bad(`${domain} अभी नहीं हटी, क्योंकि ${by.length} जगह इसी साइट का लिंक लगा है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}\nपहले उनका लिंक बदलें, या उन्हें छिपाएँ या हटाएँ।`, 409);
+      store.backup(); const rest = list.filter((x) => x !== gone); writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n'); store.log('जाँची हुई साइट हटाई', domain); return { domains: rest, gone };
+    },
     'POST settings': ({ site, prefs: pr }) => {
-      if (pr && /^\s*[\\/]{2}/.test(String(pr.backupDir ?? ''))) throw new Bad('नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलेगा; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें');
-      const cur = json(cfgFile, {}); const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+      const cur = json(cfgFile, {}), old = { ...cur }; const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+      if (pr && /^[\\/]{2}/.test(text(pr.backupDir, 260))) throw new Bad('नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलेगा; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें');
       if (site) {
         for (const k of ['name', 'nameEn', 'tagline', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail', 'hostName', 'policyDate', 'googleVerification', 'bingVerification', 'cloudflareAnalyticsToken']) if (k in site) cur[k] = text(site[k], 160);
+        // The build cannot do without these. A place that was never filled stays marked as such, so that the others can be saved before it.
+        for (const [k, n] of [['name', 'वेबसाइट का नाम'], ['nameEn', 'अंग्रेज़ी नाम'], ['ownerName', 'संचालक का नाम'], ['city', 'शहर, राज्य']]) if (k in site && !filled(cur[k])) { if (filled(old[k])) throw new Bad(`"${n}" खाली नहीं छोड़ सकते, यह वेबसाइट पर दिखता है। कुछ सेव नहीं हुआ; इसे भरकर दोबारा सेव करें`); cur[k] = old[k] ?? 'CHANGE-ME'; }
         for (const k of ['name', 'nameEn']) if (nameProblem(cur[k])) throw new Bad(nameProblem(cur[k]) + '। दूसरा नाम रखें');
         for (const k of ['email', 'grievanceEmail', 'securityEmail']) if (cur[k] !== 'CHANGE-ME' && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(cur[k])) throw new Bad('ईमेल सही नहीं है: ' + cur[k]);
         if ('url' in site) { const u = text(site.url, 120).replace(/\/+$/, ''); if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u)) throw new Bad('वेबसाइट का पता ऐसे लिखें: https://example.com'); if (nameProblem(new URL(u).hostname)) throw new Bad(nameProblem(new URL(u).hostname) + '। दूसरा पता लें'); cur.url = u; }
@@ -212,7 +242,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
         writeSafe(cfgFile, JSON.stringify(cur, null, 2) + '\n');
       }
       if (pr) writeSafe(prefFile, JSON.stringify({ backupDir: text(pr.backupDir, 260), telegramChat: text(pr.telegramChat, 80) }, null, 2));
-      store.log('सेटिंग बदली'); return {};
+      store.log('सेटिंग बदली'); return { away: !!pr && !!text(pr.backupDir, 260) && !existsSync(text(pr.backupDir, 260)) };
     },
     'POST telegram-token': ({ token }, s) => { const t = String(token || '').trim(); if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('Telegram bot token सही नहीं लग रहा'); auth.putSecret(s, 'telegram', t); store.log(t ? 'Telegram token रखा' : 'Telegram token हटाया'); return {}; },
     'POST telegram': async ({ slug, text, again = false }, s) => {
@@ -231,7 +261,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     })),
     'POST check-live': async () => { const r = await runTool('check-live'); store.log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी'); return { ok: r.code === 0, out: r.out }; },
     'POST check-links': async () => { const r = await runTool('check-links'); store.log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें'); return { ok: r.code === 0, out: r.out }; },
-    'POST password': async ({ old, fresh, code }, s) => ({ session: await auth.changePassword(s, old, fresh, code).then((n) => { store.log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : ''); return n; }, (e) => { if (!e.locked) store.log('पासवर्ड बदलना नाकाम'); throw e; }) }),
+    'POST password': async ({ old, fresh, code }, s) => ({ session: await auth.changePassword(s, old, fresh, code).then((n) => { store.log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : ''); return n; }, (e) => { failed(e, 'पासवर्ड बदलना'); throw e; }) }),
     'GET audit': (_, s) => store.audit(150, auth.getSecret(s, 'audit')),
   };
 
@@ -259,11 +289,12 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const setCookie = (id) => ({ 'Set-Cookie': `__Host-sid=${id}; Secure; HttpOnly; SameSite=Strict; Path=/${id ? '' : '; Max-Age=0'}` });
       const s = auth.session(sid);
       if (key === 'GET hello') return reply(200, { ready: auth.ready, in: !!s, csrf: s?.csrf });
-      if (key === 'POST setup-start') { const r = await auth.setupStart(body.code, body.password); return reply(200, { secret: r.secret, codes: r.codes, qr: qrSvg(otpauth(r.secret, 'Portal Admin', 'admin')) }); }
-      if (key === 'POST setup-finish') { const r = auth.setupFinish(body.code); store.log('लॉगिन बनाया'); anchor(auth.session(r.id)); return reply(200, { csrf: r.csrf }, undefined, setCookie(r.id)); }
+      const guess = (e) => { if (e.wrong) note('सेटअप का कोड गलत', e.wrong); throw e; }; // at most ten from the window and five from the phone, so the log stays short
+      if (key === 'POST setup-start') { const r = await auth.setupStart(body.code, body.password).catch(guess); return reply(200, { secret: r.secret, codes: r.codes, qr: qrSvg(otpauth(r.secret, 'Portal Admin', 'admin')) }); }
+      if (key === 'POST setup-finish') { let r; try { r = auth.setupFinish(body.code); } catch (e) { guess(e); } store.log('लॉगिन बनाया'); anchor(auth.session(r.id)); return reply(200, { csrf: r.csrf }, undefined, setCookie(r.id)); }
       if (key === 'POST login') {
-        try { const r = await auth.login(body.password, body.code); let mark = ''; try { mark = auth.getSecret(auth.session(r.id), 'audit'); } catch { /* unreadable counts as missing */ } if (!mark || !store.audit(1, mark).ok) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); store.log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); daily(); return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft }, undefined, setCookie(r.id)); }
-        catch (e) { if (!e.locked) store.log('लॉगिन नाकाम'); throw new Bad(e.message, e.locked ? 429 : 401); }
+        try { const r = await auth.login(body.password, body.code); heldEnd(); let mark = ''; try { mark = auth.getSecret(auth.session(r.id), 'audit'); } catch { /* unreadable counts as missing */ } if (!mark || !store.audit(1, mark).ok) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); store.log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); daily(); return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft }, undefined, setCookie(r.id)); }
+        catch (e) { failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
       if (req.method === 'POST' && !auth.csrfOk(s, req.headers['x-csrf'])) { stopped('निशान (CSRF) गलत', path); throw new Bad('पेज दोबारा खोलें', 403); }

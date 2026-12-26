@@ -45,7 +45,7 @@ test('sixty quick backups do not push out the older days', (t) => {
 });
 test('backup folder on a network address is refused', async (t) => {
   const dir = sandbox(t), x = await start(t, dir), s1 = JSON.parse((await x.post('setup-start', { code: x.a.auth.setupCode, password: PW })).text), s2 = await x.post('setup-finish', { code: codeAt(s1.secret, step()) }), auth = { Cookie: s2.headers['set-cookie'][0].split(';')[0], 'X-CSRF': JSON.parse(s2.text).csrf };
-  for (const backupDir of ['\\\\1.2.3.4\\x', '//1.2.3.4/x', ' \\\\a\\b']) assert.equal((await x.post('settings', { prefs: { backupDir } }, auth)).code, 400, backupDir); assert.equal((await x.post('settings', { prefs: { backupDir: 'E:\\backup' } }, auth)).code, 200);
+  for (const backupDir of ['\\\\1.2.3.4\\x', '//1.2.3.4/x', ' \\\\a\\b', '\u0001\\\\a\\b', '<\\\\a\\b', '\\<\\a\\b']) assert.equal((await x.post('settings', { prefs: { backupDir } }, auth)).code, 400, backupDir); assert.equal((await x.post('settings', { prefs: { backupDir: 'E:\\backup' } }, auth)).code, 200);
   writeFileSync(join(dir, 'content/posts/tooti.json'), 'not json'); const st = await ask(x.p, { path: '/api/state', headers: { Host: x.Host, ...auth } }); assert.equal(st.code, 200); assert.match(JSON.parse(st.text).broken[0], /tooti\.json/);
 });
 test('restore refuses an empty, half or damaged backup and writes it into the activity log when it works', (t) => {
@@ -78,7 +78,7 @@ test('nothing typed is thrown away silently: too long, half filled or too wide i
   assert.equal(cleanPost(post({ changes: Array.from({ length: 41 }, (_, i) => ({ on: '2027-01-01', text: 'c' + i })) })).changes.at(-1).text, 'c40');
 });
 test('a network folder in the settings file is not touched; crafted backups with the wrong shape are refused', (t) => {
-  const dir = sandbox(t, { posts: [post()] }); assert.match(createStore(dir).backup('\\\\1.2.3.4\\x').second, /नहीं चलता/); assert.match(createStore(dir).backup(join(dir, 'nahin-hai')).second, /नहीं मिली/);
+  const dir = sandbox(t, { posts: [post()] }); assert.match(createStore(dir).backup('\\\\1.2.3.4\\x').second, /नहीं चलता/); const at = Date.now(); createStore(dir).backupTrouble('\\\\1.2.3.4\\x'); assert.ok(Date.now() - at < 1500, 'nobody asks the network'); assert.match(createStore(dir).backup(join(dir, 'nahin-hai')).second, /नहीं मिली/);
   const cfg = readFileSync(join(dir, 'site.config.json'), 'utf8'), pack = (files, made = '2026-12-26T00:00:00Z') => { const f = join(dir, 'b.json'); writeFileSync(f, JSON.stringify({ made, sha256: createHash('sha256').update(JSON.stringify(files)).digest('hex'), files })); return f; }, full = { 'site.config.json': cfg, 'content/pages/about.md': '# a\n> b\nc', 'content/posts/test-board-clerk.json': JSON.stringify(post()) };
   for (const bad of [{ ...full, 'official-domains.json': '{}' }, { ...full, 'official-domains.json': '{"domains":[1]}' }, { ...full, 'site.config.json': '{"name":"x"}' }]) assert.throws(() => restore({ root: dir, file: pack(bad), apply: true }), /अधूरी/); assert.throws(() => restore({ root: dir, file: pack(full, null), apply: true }), /खराब/); assert.equal(readdirSync(join(dir, 'data')).filter((x) => x.startsWith('before-restore')).length, 0); restore({ root: dir, file: pack(full), apply: true });
 });

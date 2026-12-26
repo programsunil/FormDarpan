@@ -145,6 +145,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   }
   if (!p.links.some((l) => l.url)) warnings.push('कोई चालू लिंक नहीं है');
   if (!p.sources.length) errors.push('कम से कम एक आधिकारिक स्रोत लिखें (जानकारी कहाँ से ली)');
+  else if (!p.sources.some((s) => officialKind(hostOf(publicUrl(s.url) ?? ''), listed))) errors.push('स्रोतों में एक भी सरकारी या जाँची हुई साइट नहीं है। आधिकारिक नोटिस का पता डालें; संस्था की अपनी साइट हो तो यहीं नीचे "जाँचकर सूची में जोड़ें" दबाएँ');
   for (const s of p.sources) {
     const h = hostOf(publicUrl(s.url) ?? '');
     if (!h) errors.push(s.name || s.url ? `स्रोत "${s.name || s.url}" का पता सही नहीं है` : 'एक स्रोत में सिर्फ तारीख है; नोटिस का नाम और पता भी लिखें');
@@ -154,8 +155,10 @@ export function checkPost(p, { today, listed = [] } = {}) {
     if (!s.date) continue;
     const what = `स्रोत "${s.name || h}": नोटिस पर छपी तारीख`;
     if (!isDate(s.date)) errors.push(`${what} सही नहीं है: ${s.date}`);
+    else if (s.date < '2000-01-01') errors.push(`${what} (${dateHi(s.date)}) साल 2000 से पहले की है; साल जाँचें`);
     else if (today && s.date > today) errors.push(`${what} (${dateHi(s.date)}) आगे की नहीं हो सकती`);
     else if (isDate(p.checkedOn) && s.date > p.checkedOn) warnings.push(`${what} (${dateHi(s.date)}) मिलान की तारीख (${dateHi(p.checkedOn)}) के बाद की है; नोटिस से दोबारा मिलाएँ`);
+    else if (isDate(p.checkedOn) && s.date < `${p.checkedOn.slice(0, 4) - 3}${p.checkedOn.slice(4)}`) warnings.push(`${what} (${dateHi(s.date)}) मिलान की तारीख (${dateHi(p.checkedOn)}) से 3 साल से ज़्यादा पुरानी है; साल जाँचें`);
   }
   if (bodyLinks(p.body).some((u) => /^mailto:/i.test(u) || hostOf(u) === 'wa.me')) errors.push('पोस्ट के अंदर ईमेल या WhatsApp का लिंक नहीं चलता; पता सादे शब्दों में लिखें');
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) old(hostOf(u), 'पोस्ट के अंदर का लिंक');

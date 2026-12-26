@@ -14,6 +14,11 @@ test('the build stops instead of publishing a wrong post, and leaves the old sit
   writeFileSync(join(dir, 'content/posts/test-board-clerk.json'), JSON.stringify(post({ dates: { applyStart: '2027-02-01', applyEnd: '2027-01-01' } })));
   assert.throws(() => build({ root: dir, out: join(dir, 'dist'), today: TODAY }), /पहले की है/); assert.equal(read(dir, 'index.html'), before);
 });
+test('a post whose only source is a private site is never published; a draft with it waits outside, a sample is checked where it is shown', (t) => {
+  const sources = [{ name: 'खबर', url: 'https://sarkariresult.com/x' }], go = (o, production) => { const dir = sandbox(t, { posts: [post({ sources, ...o })] }); return build({ root: dir, write: false, production, today: TODAY }).posts; };
+  for (const production of [true, false]) { assert.throws(() => go({}, production), /एक भी सरकारी या जाँची हुई/); assert.equal(go({ status: 'draft' }, production), 0); }
+  assert.equal(go({ sample: true }, true), 0); assert.throws(() => go({ sample: true }, false), /एक भी सरकारी/);
+});
 test('removed posts disappear; unknown files in the folder are kept; unchanged files are not rewritten', (t) => {
   const dir = sandbox(t, { posts: [post(), post({ slug: 'second-post' })] }); const go = () => build({ root: dir, out: join(dir, 'dist'), today: TODAY });
   go(); assert.equal(go().written, 0); writeFileSync(join(dir, 'dist', 'mine.txt'), 'x'); rmSync(join(dir, 'content/posts/second-post.json')); go();

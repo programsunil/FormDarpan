@@ -32,6 +32,8 @@ const deep = async () => {
     if (r < (big ? 3 : 4.5) && !seen.has(k)) { seen.add(k); bad.push(`रंग का अंतर ${r.toFixed(2)}:1, "${walk.currentNode.data.trim().slice(0, 25)}" (${fg.map(Math.round)} / ${bg.map(Math.round)})`); } }
   return bad;
 };
+/** The browser's own error page and the page for "not found" can be measured too, and would pass: so first ask what is open. */
+const opened = () => ({ at: location.href, status: performance.getEntriesByType('navigation')[0]?.responseStatus });
 const reached = () => {
   const e = document.activeElement; if (!e || e === document.body) return { end: true }; const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
   const id = (e.textContent || e.id || e.name || e.tagName).trim().slice(0, 30), x = Math.min(innerWidth - 2, Math.max(1, r.x + Math.min(r.width / 2, 60))), y = r.y + r.height / 2;
@@ -53,6 +55,8 @@ export async function checkAccess({ dir = join(ROOT, 'dist'), pages = PAGES, sho
       await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 }); await go('Page.setFontSizes', { fontSizes: { standard: v.font || 16, fixed: 13 } }); await go('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: v.dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       for (const p of pages) {
         const ready = new Promise((r) => { loaded = r; setTimeout(r, 8000); }); await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` }); await ready; await new Promise((r) => { setTimeout(r, p.includes('?') ? 500 : 80); });
+        const want = new URL(p, `http://127.0.0.1:${port}`), is = await run(opened), at = is && new URL(is.at), slash = (u) => u.origin + u.pathname.replace(/\/$/, '');
+        if (!at || slash(at) !== slash(want) || is.status !== 200) { out.push({ page: p, view: v.name, bad: ['पेज नहीं खुला' + (is?.status ? ` (${is.status})` : '')] }); continue; }
         const bad = await run(wide) ?? ['जाँच नहीं चली']; if (v.deep) bad.push(...((await run(deep)) ?? ['जाँच नहीं चली'])); looked++;
         if (shots) { const s = await go('Page.captureScreenshot', { format: 'jpeg', quality: 60 }); writeFileSync(join(shots, `${p.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home'}.${v.name}.jpg`), Buffer.from(s.result.data, 'base64')); }
         if (v.deep && !v.dark) for (let i = 0; i < keys; i++) { for (const type of ['keyDown', 'keyUp']) await go('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 }); await run(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); })); let r = await run(reached); if (r?.hidden) { await new Promise((x) => { setTimeout(x, 400); }); r = await run(reached); } if (!r || r.end) break; if (r.hidden) bad.push(`कीबोर्ड यहाँ पहुँचा पर दिखा नहीं: ${r.id}`); if (r.plain) bad.push(`कीबोर्ड का घेरा नहीं दिखता: ${r.id}`); }
