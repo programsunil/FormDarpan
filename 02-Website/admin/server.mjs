@@ -11,16 +11,19 @@ import { qrSvg } from './qr.mjs';
 import { otpauth } from './totp.mjs';
 import { cleanPost, checkPost, lost } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS } from '../src/lib/vacancies.mjs';
-import { todayIST, isSlug, safeUrl, slugify } from '../src/lib/util.mjs';
+import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
+import { todayIST, isSlug, isDate, safeUrl, slugify } from '../src/lib/util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
 const STATIC = { '/': ['index.html', 'text/html; charset=utf-8'], '/admin.css': ['admin.css', 'text/css; charset=utf-8'], '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'] };
 const HOST_RE = /^(?=.{4,120}$)([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
-const MAX_BODY = 600 * 1024;
+const MAX_BODY = 600 * 1024, MAX_TABLE = 4e6, MANY = 1000;
 
 const VAC_TEXT = { id: 'पहचान (id)', org: 'विभाग (अंग्रेज़ी)', orgHi: 'विभाग (हिंदी)', title: 'भर्ती का नाम (अंग्रेज़ी)', titleHi: 'भर्ती का नाम (हिंदी)', advt: 'विज्ञापन संख्या', applyStart: 'शुरू होने की तारीख', applyEnd: 'आखिरी तारीख', notice: 'नोटिस का पता', apply: 'आवेदन का पता', note: 'ध्यान दें', post: 'पूरी पोस्ट', checkedOn: 'मिलान की तारीख', proof: 'कहाँ लिखा है' };
+/** What may be set for many rows at once. The names and addresses belong to one vacancy each. */
+const BULK = { applyEnd: 1, applyStart: 1, state: 1, level: 1, place: 1, kind: 1, mode: 1, note: 1 };
 const VAC_MARK = { hide: ['छिपाई', () => ({ hidden: true })], show: ['दिखाई', () => ({ hidden: false })], checked: ['आज मिलाई', () => ({ checkedOn: todayIST() })] };
 
 class Bad extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
@@ -43,15 +46,39 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const hostKinds = (urls) => Object.fromEntries(urls.map((u) => { try { const h = new URL(u).hostname.replace(/^www\./, ''); return [h, officialKind(h, listed())]; } catch { return ['', null]; } }).filter(([h]) => h));
 
   /** One row of the vacancy list as it would be saved, with every mistake: those of the build, a taken id, and whatever cleaning would have cut off silently. */
-  const vet = (raw, was = '', rev = '') => {
-    const v = cleanVacancy(raw), { rows } = store.vacancies(todayIST()), used = (id) => rows.filter((x) => x.row.id === id).length, same = (s) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ''), bare = (s) => String(s ?? '').replace(/[\p{C}\s]+/gu, '');
+  const same = (s) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
+  /** The list as it lies there now, prepared for looking up; read once for a whole table. */
+  const snapshot = () => { const { rows } = store.vacancies(todayIST()), ids = new Map(), names = new Map(), known = listed(); for (const x of rows) { ids.set(x.row.id, (ids.get(x.row.id) ?? 0) + 1); const n = same(x.row.org) + '|' + same(x.row.title); names.set(n, [...(names.get(n) ?? []), x]); } return { rows, ids, names, known, today: todayIST(), mark: store.vacMark(rows) }; };
+  const vet = (raw, was = '', rev = '', snap = snapshot()) => {
+    const v = cleanVacancy(raw), used = (id) => snap.ids.get(id) ?? 0, bare = (s) => String(s ?? '').replace(/[\p{C}\s]+/gu, '');
     if (!v.id && !rev) { const base = slugify(`${v.org} ${v.title}`).slice(0, 74).replace(/-+$/, '') || 'bharti'; for (let n = 1; !isSlug(v.id) || used(v.id); n++) v.id = n === 1 ? base : `${base}-${n}`; }
-    const r = checkVacancy(v, { today: todayIST(), listed: listed() });
+    const r = checkVacancy(v, { today: snap.today, listed: snap.known });
     if (used(v.id) > (rev && was === v.id ? 1 : 0)) r.errors.push(`पहचान (id) "${v.id}" वाली भर्ती सूची में पहले से है`);
     for (const [k, n] of Object.entries(VAC_TEXT)) if (bare(raw?.[k]) && bare(raw[k]) !== bare(v[k])) r.errors.push(`${n}: बहुत लंबा है या इसमें न चलने वाले अक्षर हैं, सेव करने पर कुछ हिस्सा मिट जाता`);
     if (bare(raw?.posts) && v.posts === null) r.errors.push('कुल पद: पूरा अंक लिखें, या खाली छोड़ें');
-    const twin = rows.find((x) => x.rev !== rev && x.row.id !== v.id && v.org && v.title && same(x.row.org) === same(v.org) && same(x.row.title) === same(v.title)); if (twin) r.warnings.push(`इसी विभाग और नाम की भर्ती पहले से है (${twin.row.id})। वही हो तो दूसरी न बनाएँ, उसी को बदलें।`);
-    return { v, ...r };
+    const twin = v.org && v.title && (snap.names.get(same(v.org) + '|' + same(v.title)) ?? []).find((x) => x.rev !== rev && x.row.id !== v.id); if (twin) r.warnings.push(`इसी विभाग और नाम की भर्ती पहले से है (${twin.row.id})। वही हो तो दूसरी न बनाएँ, उसी को बदलें।`);
+    return { v, ...r, twin: twin ? twin.row.id : '' };
+  };
+  /** What differs, in the words of the screen. */
+  const differs = (a, b) => COLUMNS.filter(([k]) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(([k]) => [LABEL[k], show(k, a[k]) || 'खाली', show(k, b[k]) || 'खाली']);
+  /** A table from Excel against the list: every line is new, a change, the same as now, or refused with its mistakes. Nothing is written here. */
+  const compare = (text) => {
+    const t = readTable(text), snap = snapshot(), byId = new Map(snap.rows.map((x) => [x.row.id, x])), taken = new Set(), notices = new Map(snap.rows.map((x) => [x.row.notice, x.row.id]));
+    if (t.rows.length > MANY) throw new Bad(`एक बार में ${MANY} लाइनें तक चलती हैं; इसमें ${t.rows.length} हैं। तालिका को हिस्सों में बाँटें`);
+    const out = t.rows.map(({ line, row, errors, warnings }) => {
+      const old = row.id ? byId.get(row.id) : undefined, r = vet(old ? { ...old.row, ...row } : { checkedOn: '', ...row }, old ? row.id : '', old?.rev ?? '', snap), all = [...errors, ...r.errors], id = r.v.id, name = r.v.titleHi || r.v.title || `लाइन ${line}`;
+      if (id && taken.has(id)) all.push(`यही भर्ती (${id}) इसी तालिका में ऊपर भी है`); taken.add(id); if (!old) snap.ids.set(id, (snap.ids.get(id) ?? 0) + 1); // an id given to one new line is taken for the next
+      const changes = old ? differs(old.row, r.v) : [], like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
+      return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, errors: all, warnings: [...warnings, ...r.warnings], row: r.v, rev: old?.rev ?? '' };
+    });
+    return { mark: snap.mark, unknown: t.unknown, columns: t.columns, out };
+  };
+  /** The same step for many marked rows. A row with a mistake stops the whole step, except when rows are hidden or removed. */
+  const together = ({ keys, set }) => {
+    if (!Array.isArray(keys) || !keys.length || keys.length > MANY || keys.some((k) => typeof k?.id !== 'string' || typeof k?.rev !== 'string')) throw new Bad('पहले भर्तियाँ चुनें');
+    const what = set?.what, snap = snapshot(), at = new Map(snap.rows.map((x) => [x.row.id + ' ' + x.rev, x.row])), part = what === 'field' ? (Object.hasOwn(BULK, set.field) ? { [set.field]: String(set.value ?? '') } : null) : what === 'delete' ? {} : ['hide', 'show'].includes(what) ? VAC_MARK[what][1]() : null; // "compared today" is not offered: every notice has to be opened for that
+    if (!part) throw new Bad('यह काम नहीं पता');
+    return keys.map(({ id, rev }) => { const row = at.get(id + ' ' + rev); if (!row) throw new Bad('सूची इस बीच बदल गई है। दोबारा चुनें', 409); const r = what === 'delete' ? { v: row, errors: [] } : vet({ ...row, ...part }, id, rev, snap); return { id, rev, name: row.titleHi || row.title || id, org: row.orgHi || row.org, row: r.v, changes: differs(row, r.v), errors: what === 'hide' ? [] : r.errors }; });
   };
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
   let building = Promise.resolve();
@@ -77,7 +104,18 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       store.save(p, was); store.log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : 'पोस्ट सेव (ड्राफ्ट)', p.slug);
       return { post: p, ...r, versions: store.versions(p.slug) };
     },
-    'POST trash': ({ slug }) => { store.trash(slug); store.log('पोस्ट कचरे में', slug); return {}; },
+    'POST trash': ({ slug }) => { const file = store.trash(slug); store.log('पोस्ट कचरे में', slug); return { file }; },
+    'GET trash': () => store.trashed(),
+    'POST trash-restore': ({ kind, file }) => { const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? '')); store.log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n); return r; },
+    /** The first page of the day: what is new, what closes, what is broken. */
+    'GET today': () => {
+      const today = todayIST(), { rows, known } = snapshot(), far = (d) => (Date.parse(d) - Date.parse(today)) / 864e5, live = rows.filter((x) => !x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)), ends = (n) => live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) === n).length, ok = (x) => !checkVacancy(x.row, { today, listed: known }).errors.length;
+      const all = store.list(), pub = all.filter((p) => p.status === 'published' && !p.sample), brief = (p) => ({ slug: p.slug, title: p.shortTitle || p.title, end: p.dates.applyEnd, checked: p.checkedOn });
+      const links = json(join(root, 'data', 'links-last.json'), null), old = (d) => !isDate(d) || far(d) < -14;
+      return { today, open: live.length, ends: [ends(0), ends(1), live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) <= 7).length], stale: live.filter((x) => old(x.row.checkedOn)).length, wrong: live.filter((x) => !ok(x)).length, hidden: rows.filter((x) => x.row.hidden).length, over: rows.length - live.length - rows.filter((x) => x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)).length,
+        added: { posts: all.filter((p) => p.createdOn === today).length, checked: rows.filter((x) => x.row.checkedOn === today).length }, drafts: all.filter((p) => p.status !== 'published' && !p.sample).map(brief), closing: pub.filter((p) => !p.cancelled && isDate(p.dates.applyEnd) && far(p.dates.applyEnd) >= 0 && far(p.dates.applyEnd) <= 3).map(brief), recheck: pub.filter((p) => !p.cancelled && (!p.dates.applyEnd || p.dates.applyEnd >= today) && old(p.checkedOn)).map(brief),
+        links: links && { on: String(links.on).slice(0, 10), total: links.total, skipped: links.skipped, bad: links.bad.slice(0, 40), note: links.note.length }, backup: store.backups()[0]?.slice(7, 17) ?? '', broken: store.broken() };
+    },
     'GET vacancies': () => {
       const today = todayIST(), known = listed(), list = store.vacancies(today), ids = new Map(); for (const { row } of list.rows) ids.set(row.id, (ids.get(row.id) ?? 0) + 1);
       return { today, ...list, rows: list.rows.map((x) => { const r = checkVacancy(x.row, { today, listed: known }); if (ids.get(x.row.id) > 1) r.errors.push('यही पहचान (id) दो बार है'); return { ...x, ...r }; }) };
@@ -86,7 +124,20 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     'POST vacancy-save': ({ row, id = '', rev = '' }) => { if (id || rev) store.vacancy(id, rev); const { v, errors, warnings } = vet(row, id, rev); refuse(errors); const r = store.saveVacancy(v, id, rev); store.log(rev ? 'भर्ती सूची: बदली' : 'भर्ती सूची: जोड़ी', v.id); return { ...r, warnings }; },
     // Hiding always works: a row with a mistake is the one that has to go.
     'POST vacancy-mark': ({ id, rev, what }) => { if (typeof what !== 'string' || !Object.hasOwn(VAC_MARK, what)) throw new Bad('यह काम नहीं पता'); const [word, part] = VAC_MARK[what], { v, errors, warnings } = vet({ ...store.vacancy(id, rev), ...part() }, id, rev); if (what !== 'hide') refuse(errors); const r = store.saveVacancy(v, id, rev); store.log('भर्ती सूची: ' + word, v.id); return { ...r, warnings }; },
-    'POST vacancy-delete': ({ id, rev }) => { store.dropVacancy(id, rev); store.log('भर्ती सूची: हटाई', id); return {}; },
+    'POST vacancy-delete': ({ id, rev }) => { const file = store.dropVacancy(id, rev); store.log('भर्ती सूची: हटाई', id); return { file }; },
+    'POST vacancy-export': ({ ids }) => { const want = Array.isArray(ids) ? new Set(ids) : null, l = store.vacancies(todayIST()).rows.map((x) => x.row).filter((r) => !want || want.has(r.id)); store.log('भर्ती सूची: Excel के लिए निकाली', l.length); return { n: l.length, csv: toCsv(l) }; },
+    'POST vacancy-import-check': ({ text }) => { const { out, ...r } = compare(text); return { ...r, out: out.map(({ row, rev, ...x }) => x) }; },
+    // Checked once more from the same text: what the browser says about a line does not count.
+    'POST vacancy-import': ({ text, mark, change = false, twins = [] }) => {
+      const { out, mark: now } = compare(text); if (mark !== now) throw new Bad('सूची इस बीच बदल गई है, इसलिए कुछ नहीं जोड़ा। "जाँचें" दोबारा दबाएँ', 409);
+      const also = new Set(Array.isArray(twins) ? twins : []), add = out.filter((x) => x.kind === 'new' || (x.kind === 'twin' && also.has(x.line))), replace = change === true ? out.filter((x) => x.kind === 'change') : []; if (!add.length && !replace.length) throw new Bad('जोड़ने या बदलने लायक कोई लाइन नहीं है');
+      const { name } = store.backup(); store.manyVacancies({ add: add.map((x) => x.row), replace: replace.map(({ id, rev, row }) => ({ id, rev, row })) }); store.log('भर्ती सूची: Excel से', `जोड़ीं ${add.length}, बदलीं ${replace.length}, बैकअप ${name}`); return { added: add.length, changed: replace.length, left: out.length - add.length - replace.length };
+    },
+    'POST vacancy-bulk-check': (b) => { const l = together(b); return { n: l.length, bad: l.filter((x) => x.errors.length).length, out: l.slice(0, 200).map(({ row, rev, ...x }) => x) }; },
+    'POST vacancy-bulk': (b) => {
+      const l = together(b), del = b.set.what === 'delete', bad = l.filter((x) => x.errors.length); if (b.sure !== l.length) throw new Bad(`पक्का करने के लिए गिनती ${l.length} लिखें`); if (bad.length) throw new Bad(`कुछ नहीं बदला। ${bad.length} भर्तियों में गलती है, जैसे "${bad[0].name}": ${bad[0].errors[0]}`);
+      const { name } = store.backup(), r = store.manyVacancies(del ? { drop: l } : { replace: l.filter((x) => x.changes.length) }); store.log('भर्ती सूची: एक साथ', `${del ? 'हटाईं' : 'बदलीं'} ${l.length}, बैकअप ${name}`); return { n: l.length, file: r.file };
+    },
     'POST vacancy-clear': ({ rev }) => { const { over } = store.vacancies(todayIST()); if (over && over === rev) store.backup(); const n = store.dropOver(todayIST(), rev); store.log('भर्ती सूची: बीती हुई हटाईं', n); return { n }; },
     // One after another: of two builds at once the older one could finish last and leave old pages behind.
     'POST build': () => (building = building.catch(() => {}).then(async () => { const r = await runBuild(); store.log('साइट बनाई', r.code === 0 ? 'ठीक' : 'गलती'); return { ok: r.code === 0, out: r.out }; })),
@@ -157,7 +208,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (req.method === 'POST') {
         if (req.headers.origin !== origin) throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
         if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Bad('JSON चाहिए', 415);
-        body = await readBody(req);
+        body = await readBody(req, path.startsWith('/api/vacancy-import') && auth.session(cookie(req, '__Host-sid')) ? MAX_TABLE : MAX_BODY); // a whole table only from somebody who is logged in
       } else if (req.method !== 'GET') throw new Bad('method not allowed', 405);
 
       const name = path.slice(5), key = `${req.method} ${name}`, sid = cookie(req, '__Host-sid');
@@ -194,10 +245,10 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
 }
 
 function cookie(req, name) { for (const c of (req.headers.cookie || '').split(';')) { const i = c.indexOf('='); if (c.slice(0, i).trim() === name) return c.slice(i + 1).trim(); } return ''; }
-function readBody(req) {
+function readBody(req, most) {
   return new Promise((ok, no) => {
     let n = 0; const parts = [];
-    req.on('data', (c) => { n += c.length; if (n > MAX_BODY) { no(new Bad('बहुत बड़ा डेटा', 413)); req.destroy(); } else parts.push(c); });
+    req.on('data', (c) => { n += c.length; if (n > most) { no(new Bad('बहुत बड़ा डेटा', 413)); req.destroy(); } else parts.push(c); });
     req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8') || '{}'); if (!b || typeof b !== 'object' || Array.isArray(b)) throw 0; ok(b); } catch { no(new Bad('JSON सही नहीं है')); } });
     req.on('error', no);
   });

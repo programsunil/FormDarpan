@@ -33,7 +33,7 @@ export function slugify(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 }
 
-const MONTHS = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+export const HI_MONTHS = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
 /** True only for a real calendar date written YYYY-MM-DD. */
 export function isDate(s) {
@@ -44,7 +44,7 @@ export function isDate(s) {
 export function dateHi(s) {
   if (!isDate(s)) return String(s ?? '');
   const [y, m, d] = s.split('-').map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
+  return `${d} ${HI_MONTHS[m - 1]} ${y}`;
 }
 /** Today's date in India, whatever the clock zone of the computer that builds the site. */
 export const todayIST = (now = new Date()) => new Date(now.getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
