@@ -7,7 +7,7 @@
 
   // Addresses we send nobody to at the moment (UNSAFE in taxonomy.mjs). The words stay careful: a warning can be a false alarm.
   const WAIT = 'zposmanabad.gov.in mspcl.in sbsstu.ac.in igmcri.edu.in alagappauniversity.ac.in aiimsrishikesh.edu.in'.split(' ');
-  const GONE = 'rrcer.com cghealthuniv.com sainikschoolbhubaneswar.org sainikschoolsambalpur.in kimshubballi.org gmcbettiah.org keralacobank.com icdspsbdn.in'.split(' ');
+  const GONE = 'rrcer.com cghealthuniv.com sainikschoolbhubaneswar.org sainikschoolsambalpur.in kimshubballi.org gmcbettiah.org keralacobank.com icdspsbdn.in upjn.org ukhfws.org'.split(' ');
 
   /** The part somebody has to register: example.com, or example.co.in. */
   const owner = (h) => h.split('.').slice(/\.(co|com|org|net|ac|edu|res|firm|gen|ind)\.[a-z]{2}$/.test(h) ? -3 : -2).join('.');
