@@ -9,6 +9,7 @@ Run in `02-Website`. Needs Node.js 24.7 or newer; the screen tools also need Edg
 | One file | `node --test tests/<name>.test.mjs` | seconds; `load` and `publish` up to a minute |
 | Every link and button at 360, 768 and 1280 px | `node tools/check-screen.mjs <built folder> [page/ ...]` | half a minute for ten pages |
 | 320 to 1920 px, letters twice as big, keyboard, contrast, dark | `node tools/check-access.mjs <built folder> [--shots <folder>]` | a minute |
+| Screens, reading aids, speed on a slow phone, crowd; writes a report | `9-poori-jaanch.bat` | a few minutes |
 | Links to government sites | `7-link-janchen.bat` | 2 minutes, needs the internet |
 | The site as people see it | `4-live-site-janchen.bat` | after launch |
 
@@ -26,7 +27,7 @@ Do not run two full test runs at once: they compete for ports and time.
 | `auth`, `admin`, `editor` | login, panel routes, editor without loss |
 | `strict`, `harden`, `safety` | scan before publishing, headers, planted code and git settings, secrets, reserved addresses |
 | `publish`, `links` | sending, live check, restore, weekly link check |
-| `load` | 5000 posts |
+| `load`, `speed` | 5000 posts; 1,500 requests at once to a server on this computer |
 | `agent-setup` | rules for AI helpers |
 
 ## Last results

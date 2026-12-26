@@ -213,14 +213,14 @@ Reproducible setup: install Node.js, open `02-Website`, run the files listed in 
 
 Open on 27 December 2026. Defects of the release step are in [DEPLOYMENT, section 9](DEPLOYMENT.md), security findings in [SECURITY, section 4](SECURITY.md).
 
-1. **A notice compared by the owner stops publishing.** `packed()` in `src/templates/parts.mjs` writes the key `h` for an open vacancy with `checkedBy: "owner"`, but `ROW` in `src/lib/strict.mjs` does not know it, so the scan calls the row unknown or wrong. The panel sets this value whenever the owner saves a row or post with a new `checkedOn`, or marks a row as compared today. Reproduced in memory: the present list gives 0 problems, the same list with one such row gives 1. No test covers it.
-2. **No way to remove an official site in the panel.** `POST domain` only adds. A wrong entry has to be taken out of `official-domains.json` by hand.
-3. **The panel saves an empty site name, owner name or city.** `POST settings` does not refuse them. The mistake shows only when the production build stops.
+1. **No way to remove an official site in the panel.** `POST domain` only adds. A wrong entry has to be taken out of `official-domains.json` by hand.
+2. **The panel saves an empty site name, owner name or city.** `POST settings` does not refuse them. The mistake shows only when the production build stops.
 
 Fixed since the first version of this page:
 
 | Defect | Now | Proof |
 |---|---|---|
+| A row compared by the owner (`h` in the data file) stopped publishing | `ROW` in `src/lib/strict.mjs` knows it | `safety`: "... a row the owner compared passes the scan" |
 | Four page addresses were not reserved | All are in `RESERVED` | Test `safety`: "the first part of every page address of our own is reserved..." |
 | A live build passed with empty owner details | `build()` stops and names the field | Test `safety`: "an empty owner, city or e-mail stops the live build..." |
 | A post without `createdOn` gave a broken date | `build()` uses `updatedOn` or `checkedOn` | Same test |
