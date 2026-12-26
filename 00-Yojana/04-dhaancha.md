@@ -25,12 +25,11 @@
 | खोज | `/search/` | `pages.mjs` |
 | मेरे लिए भर्ती | `/mere-liye/` | `pages.mjs` |
 | मेरी सूची और टूल | `/tools/` `/tools/umar-calculator/` `/tools/photo-resize/` | `pages.mjs` |
-| नीति वाले 10 पेज | `/about/` `/contact/` `/privacy-policy/` `/cookies-and-ads/` `/disclaimer/` `/terms/` `/copyright/` `/correction-policy/` `/editorial-policy/` `/advertise/` | `content/pages/*.md` |
 | असली सरकारी साइट पहचानें | `/asli-site/` | `pages.mjs`, `assets/check.js` |
 | परीक्षा कैलेंडर | `/exam-calendar/` | `pages.mjs`, पोस्ट की परीक्षा वाली तारीख से |
-| सबके लिए आसान साइट | `/accessibility/` | `content/pages/accessibility.md` |
-| इंटरनेट नहीं है | `/offline/` | `pages.mjs`, फोन में `sw.js` रखता है |
+| नीति और जानकारी वाले 11 पेज | `/about/` `/contact/` `/privacy-policy/` `/cookies-and-ads/` `/disclaimer/` `/terms/` `/copyright/` `/correction-policy/` `/editorial-policy/` `/advertise/` `/accessibility/` | `content/pages/*.md` |
 | पेज नहीं मिला | `/404.html` | `pages.mjs` |
+| इंटरनेट नहीं है | `/offline/` | `pages.mjs`, फोन में `sw.js` रखता है |
 | मशीनों के लिए | `/sitemap.xml` `/feed.xml` `/robots.txt` `/ads.txt` (विज्ञापन पर) `/.well-known/security.txt` | `build.mjs` |
 
 **पता एक बार ऑनलाइन गया तो नहीं बदलता**, वरना Google और लोगों के पुराने लिंक टूट जाते हैं।
@@ -103,8 +102,9 @@
 | `safety` | छिपी चाबी या खतरनाक कोड, अधूरी सेटिंग, अधूरा भेजना, छिपी git सेटिंग |
 | `agent-setup` | मदद करने वाले AI के नियम |
 | `window` | काली खिड़की में हिंदी |
+| `speed` | एक साथ बहुत सी माँगों पर हर पेज पूरा पहुँचे |
 
-सब एक साथ: `3-sab-test-chalayen.bat`, या `02-Website` में `node --test tests/`।
+सब एक साथ: `3-sab-test-chalayen.bat`। कुल कितने पास हुए, यह आखिर में लिखा आता है। `node --test tests/` भी वही टेस्ट चलाता है, पर उसका नतीजा दर्ज नहीं होता। भेजने वाला प्रोग्राम `.bat` वाला नतीजा ही देखता है।
 
 ## 6. सरकारी साइटों के नियम GIGW 3.0 से तुलना
 
@@ -121,7 +121,7 @@ GIGW सरकारी वेबसाइटों के लिए बनी �
 | अलग-अलग ब्राउज़र में जाँच (5.1.13) | थोड़ा | Firefox और Safari पर बाकी |
 | "मदद" वाला पेज (5.1.14) | नहीं | सवाल-जवाब पोस्टों में हैं। पाठक एक ही बात बार-बार पूछें तब बनाएँ |
 | छोटी स्क्रीन, सही शीर्षक, प्रिंट (5.1.15, 5.1.17, 5.1.20) | है | |
-| सबके पढ़ने लायक (5.2, WCAG 2.1 से) | थोड़ा | हमारा लक्ष्य WCAG 2.2 AA है। पाठक के लिए अलग पेज है: `/accessibility/`। स्क्रीन रीडर पर जाँच बाकी |
+| सबके पढ़ने लायक (5.2, WCAG 2.1 से) | थोड़ा | हमारा लक्ष्य WCAG 2.2 AA है। पाठक के लिए `/accessibility/` पेज बना है। स्क्रीन रीडर (पेज बोलकर सुनाने वाला प्रोग्राम) पर जाँच बाकी है |
 | साइट खुलने से पहले मान्य लैब से सुरक्षा जाँच (5.3.1) | नहीं | सरकारी साइट के लिए है। हमारे यहाँ अपना स्कैन, टेस्ट और [बाहर की दो मुफ्त जाँच](../03-Hosting/03-live-hone-ke-baad.md) |
 | गड़बड़ी के दिन की योजना (5.3.3) | है | [हैक](../06-Security/03-hack-ho-jaye-to.md) और [बैकअप](../06-Security/04-backup-aur-wapsi.md) |
 | लिखी हुई नीतियाँ (5.4.3) | है | कॉपीराइट, शर्तें, संपादकीय, सुधार, निगरानी। संग्रह की नीति नहीं |

@@ -56,7 +56,7 @@ git -C "D:\Research Website\02-Website\live" config user.email "AAPKA-NAAM@users
 
 "empty repository" वाली चेतावनी आए तो ठीक है, पहली बार ऐसा ही होता है।
 
-6. एडमिन का पेज दोबारा खोलें। **साइट बनाएँ और भेजें** में अब **लाइव भेजें** बटन दिखेगा। उसे दबाएँ।
+6. पहले `3-sab-test-chalayen.bat` चलाएँ और आखिर में **सब ठीक है** लिखा आने दें। इसके बिना भेजते समय प्रोग्राम टोकेगा। फिर एडमिन का पेज दोबारा खोलें। **साइट बनाएँ और भेजें** में अब **लाइव भेजें** बटन दिखेगा। उसे दबाएँ।
 7. पहली बार नीचे "नतीजा" वाले डिब्बे में आपका पता, ईमेल और सारी पोस्ट के नाम दिखेंगे। हर लाइन पढ़ें। सब सही हो तभी **सब पढ़ लिया, आगे बढ़ें** दबाएँ; एक भी चीज़ अनजान लगे तो **रुकें**। `.gov.in` के बाहर की जाँची हुई साइटों (IBPS, LIC, बिहार बोर्ड…) की गिनती भी दिखेगी; पूरी सूची पैनल में है और हर एक के आगे लिखा है कि उसे कहाँ से पक्का किया।
 
 GitHub पर `site-live` खोलकर देखें: वहाँ `index.html` और बाकी फाइलें दिखनी चाहिए।
@@ -83,8 +83,8 @@ Cloudflare नई साइटों के लिए अब "Workers" की �
 
 अभी साइट सिर्फ `कुछ-नाम.pages.dev` पर है और किसी को पता नहीं है। गलती पकड़ने का यही सबसे सस्ता समय है।
 
-1. **project → Settings → General → Enable access policy** चालू करें, ताकि जाँच वाले पते सिर्फ आपको खुलें।
-2. PowerShell में `02-Website` फोल्डर से यह चलाएँ, अपना पता डालकर:
+1. **project → Settings → General → Enable access policy** चालू करें। Pages हर भेजी गई साइट का एक अलग जाँच वाला पता भी बनाता है, जैसे `373f31e2.कुछ-नाम.pages.dev`। अब वे सिर्फ आपको खुलेंगे। मुख्य पता `कुछ-नाम.pages.dev` सबके लिए खुला ही रहता है ([Cloudflare की गाइड](https://developers.cloudflare.com/pages/configuration/preview-deployments/))।
+2. `02-Website` फोल्डर खोलें, ऊपर पते वाली पट्टी में `powershell` लिखकर Enter दबाएँ। खुली खिड़की में यह चलाएँ, `कुछ-नाम` की जगह अपना नाम डालकर:
 
 ```powershell
 node --import ./src/lib/black-window.mjs tools/check-live.mjs --base https://कुछ-नाम.pages.dev
@@ -101,13 +101,13 @@ node --import ./src/lib/black-window.mjs tools/check-live.mjs --base https://क
 2. **Workers & Pages → आपका project → Custom domains → Set up a custom domain** में `formdarpan.com` लिखें। `www` वाला पता यहाँ **न जोड़ें**, वह नीचे कदम 8 में अपने-आप मुख्य पते पर भेजा जाएगा। नहीं तो पूरी साइट दो पतों पर खुलेगी।
 3. **SSL/TLS → Edge Certificates → Always Use HTTPS** चालू करें।
 4. **Security → Settings** में **Email Address Obfuscation** को **Off** करें। Cloudflare इसे अपने-आप चालू रखता है। यह पेज में अपना कोड डालता है, जिससे हमारे ईमेल पते गायब दिख सकते हैं।
-5. **Web Analytics → Manage Site** में **Disable** चुनें। गिनती चाहिए तो **Enable with JS Snippet installation** चुनें, दिखे हुए कोड में `token` के आगे वाला लंबा नंबर कॉपी करें और एडमिन की सेटिंग में डालें। अपने-आप (automatic) वाला विकल्प न रखें: तब हमारी प्राइवेसी पॉलिसी झूठी हो जाएगी।
+5. **Web Analytics → Manage Site** में **Disable** चुनें। वहाँ आपकी साइट दिखे ही नहीं तो गिनती बंद है, कुछ न करें। गिनती चाहिए तो **Enable with JS Snippet installation** चुनें, दिखे हुए कोड में `token` के आगे वाला लंबा नंबर कॉपी करें और एडमिन की सेटिंग में डालें। अपने-आप (automatic) वाला विकल्प न रखें: तब हमारी प्राइवेसी पॉलिसी झूठी हो जाएगी।
 6. Rocket Loader या पेज का कोड बदलने वाली कोई और चीज़ चालू न करें। **Security → Settings** में **Bot fight mode** भी **Off** रखें: वह पाठक के फोन में कुकी रखता है, और हमारा कुकी वाला पेज कहता है कि हम कोई कुकी नहीं रखते।
 
 **दूसरे दो पते अपने `.com` पर भेजें, ताकि Google को दो-तीन साइटें न दिखें:**
 
 7. `.in` वाला नाम: **Domains → Onboard a domain** से उसे भी Cloudflare में जोड़ें और उसकी कंपनी में nameserver बदलें। फिर उसके **DNS** में दो लाइनें डालें: Type `A`, Name `@`, Address `192.0.2.1`, **Proxied**; और वही Name `www` के साथ। `formdarpan.com` के DNS में भी सिर्फ `www` वाली लाइन ऐसे ही डालें (`A`, `www`, `192.0.2.1`, **Proxied**)।
-8. **Bulk Redirects** में एक सूची बनाएँ और उसमें तीन लाइनें डालें:
+8. खाते के पहले पन्ने पर (डोमेन के अंदर नहीं) **Bulk Redirects → Create Bulk Redirect List** दबाएँ। **Or, manually add URL redirects** चुनकर तीन लाइनें डालें:
 
 | कहाँ से | कहाँ |
 |---|---|
@@ -115,11 +115,11 @@ node --import ./src/lib/black-window.mjs tools/check-live.mjs --base https://क
 | `formdarpan.in` | `https://formdarpan.com` |
 | `कुछ-नाम.pages.dev` | `https://formdarpan.com` |
 
-तीनों में **301** चुनें और चारों निशान लगाएँ: Preserve query string, Include subdomains, Subpath matching, Preserve path suffix। इनके बिना सिर्फ होम पेज आगे जाता है। आखिर में उस सूची के लिए **redirect rule** बनाकर चालू करें।
+तीनों में **301** चुनें, **Edit parameters** खोलें और चारों निशान लगाएँ: Preserve query string, Include subdomains, Subpath matching, Preserve path suffix। इनके बिना सिर्फ होम पेज आगे जाता है। आखिर में **Continue to Redirect Rules** दबाएँ, वही सूची चुनें और **Save and Deploy** करें। यह न करने पर सूची काम नहीं करती।
 
 4, 5 और 6 वाली चीज़ें बंद न हों तो "लाइव साइट जाँचें" बताएगा कि पेज हमारी फाइल से अलग है।
 
-**जाँच वाले पते:** Pages हर भेजी गई साइट का एक अलग `….pages.dev` पता भी बनाता है और वह सबके लिए खुला रहता है। हमारी साइट में कुछ छिपा नहीं है, इसलिए खतरा नहीं है। बंद करना हो तो **project → Settings → General → Enable access policy**।
+**जाँच वाले पते** पूर्वाभ्यास के कदम 1 में बंद हो चुके हैं। वह कदम छूट गया हो तो भी उनमें वही दिखता है जो साइट पर है, कोई छिपी बात नहीं।
 
 ## भाग ङ: जाँच
 
