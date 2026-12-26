@@ -97,7 +97,9 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) => (v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' });
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
-  let building = Promise.resolve(), look = null;
+  let building = Promise.resolve(), look = null, hour = 0, count = 0;
+  /** Refused requests are written down too, at most 20 in an hour, so that nobody can fill the log. */
+  const stopped = (why, path) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; count = 0; } if (++count <= 20) store.log('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}${count === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); };
   /** What readers do not see yet: posts and lists that changed since the last time something was sent. */
   const waiting = () => { const sent = json(join(root, 'data', 'published.json'), null); if (!sent?.sent) return { never: true, n: 0, gone: 0 }; const now = identity(root).posts, k = new Set([...Object.keys(now), ...Object.keys(sent.sent)]), d = [...k].filter((x) => now[x] !== sent.sent[x]); return { never: false, n: d.length, gone: d.filter((x) => !now[x]).length }; };
 
@@ -233,10 +235,10 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (req.method === 'GET' && Object.hasOwn(STATIC, path)) { const [f, type] = STATIC[path]; return reply(200, readFileSync(join(HERE, 'ui', f)), type); }
       if (!path.startsWith('/api/')) throw new Bad('not found', 404);
       const site = req.headers['sec-fetch-site'];
-      if (site && site !== 'same-origin') throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
+      if (site && site !== 'same-origin') { stopped('दूसरी साइट से', path); throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403); }
       let body = {};
       if (req.method === 'POST') {
-        if (req.headers.origin !== origin) throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
+        if (req.headers.origin !== origin) { stopped('दूसरे पते से', path); throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403); }
         if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Bad('JSON चाहिए', 415);
         body = await readBody(req, path.startsWith('/api/vacancy-import') && auth.session(cookie(req, '__Host-sid')) ? MAX_TABLE : MAX_BODY); // a whole table only from somebody who is logged in
       } else if (req.method !== 'GET') throw new Bad('method not allowed', 405);
@@ -252,7 +254,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
         catch (e) { if (!e.locked) store.log('लॉगिन नाकाम'); throw new Bad(e.message, e.locked ? 429 : 401); }
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
-      if (req.method === 'POST' && !auth.csrfOk(s, req.headers['x-csrf'])) throw new Bad('पेज दोबारा खोलें', 403);
+      if (req.method === 'POST' && !auth.csrfOk(s, req.headers['x-csrf'])) { stopped('निशान (CSRF) गलत', path); throw new Bad('पेज दोबारा खोलें', 403); }
       if (key === 'POST logout') { auth.logout(sid); store.log('लॉगआउट'); return reply(200, {}, undefined, setCookie('')); }
       if (!Object.hasOwn(api, key)) throw new Bad('not found', 404);
       const out = await api[key](body, s); if (!out.session) anchor(s);

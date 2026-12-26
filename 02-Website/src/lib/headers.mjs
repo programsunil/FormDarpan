@@ -70,8 +70,12 @@ ${moves.map(([from, to]) => `RewriteRule ^${from}/?$ ${to} [R=301,L]\n`).join(''
 <IfModule mod_headers.c>
 ${Object.entries(securityHeaders(site)).map(([k, v]) => `Header always set ${k} "${v.replace(/"/g, '\\"')}"`).join('\n')}
 Header always unset X-Powered-By
+Header set Cache-Control "${SHORT}"
 <If "%{REQUEST_URI} =~ m#^/assets/#">
 Header set Cache-Control "${LONG}"
 </If>
 ${adsLive(site) ? `<If "%{REQUEST_URI} =~ m#^/(index\\.html)?$|^(${NO_AD_PATHS.join('|')})#">\nHeader always set Content-Security-Policy "${strictCsp(site)}"\nHeader always set Cross-Origin-Opener-Policy "same-origin"\n</If>\n` : ''}</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/xml application/rss+xml application/manifest+json image/svg+xml
+</IfModule>
 `;

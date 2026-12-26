@@ -13,7 +13,7 @@ function skyline(ctx) {
   const per = countBy(ctx.rows, (r) => r.applyEnd), days = Array.from({ length: 28 }, (_, i) => new Date(Date.parse(ctx.today + 'T00:00:00Z') + i * 864e5).toISOString().slice(0, 10)), most = Math.max(1, ...days.map((d) => per.get(d) || 0));
   return html`<nav class="sky" aria-label="तारीख के हिसाब से भर्तियाँ"><ol>${days.map((d, i) => {
     const n = per.get(d) || 0, bar = html`<b class="h${n ? Math.max(1, Math.round(Math.sqrt(n / most) * 12)) : 0}"><i>${n || ''}</i></b><span>${i === 0 ? 'आज' : i === 1 ? 'कल' : weekday(d)}</span><em>${i === 0 || d.endsWith('-01') ? shortDay(d) : +d.slice(8)}</em>`;
-    return html`<li data-d="${d}">${n ? html`<a href="${LIST}#on=${d}" aria-label="${longDay(ctx, d)}: ${n} फॉर्म बंद होंगे">${bar}</a>` : html`<span class="z">${bar}</span>`}</li>`;
+    return html`<li data-d="${d}">${n ? html`<a href="${LIST}#on=${d}">${bar}<span class="vh"> फॉर्म, ${longDay(ctx, d)} को बंद होंगे</span></a>` : html`<span class="z">${bar}</span>`}</li>`;
   })}</ol></nav>`;
 }
 

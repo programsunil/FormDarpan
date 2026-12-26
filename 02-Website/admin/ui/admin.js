@@ -16,7 +16,7 @@ async function call(name, body) {
 }
 /** Half-written work also lies in this browser, in case the power goes. It is content for a public site, never a password. */
 const DESK = 'adhura-kaam', keepDesk = () => { try { if (dirty && current) localStorage.setItem(DESK, JSON.stringify({ at: Date.now(), ...current() })); } catch { /* full or forbidden */ } }, clearDesk = () => { try { localStorage.removeItem(DESK); } catch { /* nothing there */ } }, readDesk = () => { try { const x = JSON.parse(localStorage.getItem(DESK)); return x && (x.vac || x.post) ? x : null; } catch { return null; } };
-const act = (fn) => async (e) => { e?.preventDefault?.(); const b = e?.submitter || e?.currentTarget; if (b?.tagName === 'BUTTON') b.disabled = true; try { await fn(e); } catch (x) { toast(x.message, true); } finally { if (b?.tagName === 'BUTTON') b.disabled = false; } };
+const act = (fn) => async (e) => { e?.preventDefault?.(); const b = e?.submitter || e?.currentTarget; if (b?.tagName === 'BUTTON') b.disabled = true; try { await fn(e); } catch (x) { toast(x.message, true); } finally { if (b?.tagName === 'BUTTON') { b.disabled = false; if (b.isConnected && document.activeElement === document.body) b.focus(); } } };
 const field = (label, input, hint) => h('div', { className: 'f' }, h('label', {}, label, hint && h('span', { className: 'hint' }, hint), input));
 const copy = async (t) => { await navigator.clipboard.writeText(t); toast('कॉपी हो गया'); };
 addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });

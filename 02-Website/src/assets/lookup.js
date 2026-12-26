@@ -50,9 +50,14 @@ const Lookup = (() => {
     const b = make('button', 'mini', 'फिर कोशिश करें'); b.type = 'button'; b.addEventListener('click', () => { el.textContent = 'फिर से मँगा रहे हैं…'; again(); });
     el.classList.add('bad'); el.replaceChildren(navigator.onLine ? 'सूची नहीं आई, इंटरनेट धीमा या रुका हुआ है। ' : 'इंटरनेट बंद है, इसलिए सूची नहीं आई। ', b);
   };
+  /** The words of a row are worked out when they are first asked for: choosing a state needs none of them. */
+  const ready = (v) => {
+    const later = (k, f) => Object.defineProperty(v, k, { configurable: true, get() { const x = plain(f()); Object.defineProperty(v, k, { value: x }); return x; } });
+    later('text', () => [v.t, v.o, STATE[v.s], v.s, ALSO[v.s], KIND[v.k], v.q.map((q) => QUAL[q]).join(' '), v.x, v.d, v.w, v.l === 'city' ? 'नगर निगम' : ''].join(' ')); later('head', () => v.t + ' ' + v.x); later('names', () => [v.t, v.o, v.x, STATE[v.s]].join(' ')); return v;
+  };
   let all;
   /** Every open vacancy, without those whose last date is over by now. */
-  const vacancies = (src) => (all ||= read(src).then((l) => l.map((v) => ({ ...v, text: plain([v.t, v.o, STATE[v.s], v.s, ALSO[v.s], KIND[v.k], v.q.map((q) => QUAL[q]).join(' '), v.x, v.d, v.w, v.l === 'city' ? 'नगर निगम' : ''].join(' ')), head: plain(v.t + ' ' + v.x), names: plain([v.t, v.o, v.x, STATE[v.s]].join(' ')) }))).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
+  const vacancies = (src) => (all ||= read(src).then((l) => l.map(ready)).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
   const load = () => read('/search-index.json');
 
   const link = (href, text, out = true) => { const a = make('a', '', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener'; } return a; };

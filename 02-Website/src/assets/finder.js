@@ -9,8 +9,9 @@
     e.preventDefault();
     const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = boxes.filter((c) => c.checked).map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
     const first = boxes[0], set = first.closest('fieldset'); found.className = 'lead';
-    if (!quals.length) { found.classList.add('bad'); found.textContent = 'पहले अपनी पढ़ाई चुनें।'; first.setAttribute('aria-invalid', 'true'); set.setAttribute('aria-describedby', 'found'); set.scrollIntoView({ block: 'center' }); first.focus({ preventScroll: true }); hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
-    first.removeAttribute('aria-invalid'); set.removeAttribute('aria-describedby');
+    const err = document.getElementById('qual-err'); err.hidden = quals.length > 0; err.textContent = quals.length ? '' : 'पहले अपनी पढ़ाई चुनें: कम से कम एक गोला भरिए।';
+    if (!quals.length) { found.textContent = ''; first.setAttribute('aria-invalid', 'true'); set.scrollIntoView({ block: 'center' }); first.focus({ preventScroll: true }); hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
+    first.removeAttribute('aria-invalid');
     const keep = new URLSearchParams(quals.map((q) => ['qual', q])); if (st) keep.set('state', st); if (relax) keep.set('relax', '1'); history.replaceState(null, '', '#' + keep);
     found.textContent = 'देख रहे हैं…';
     try {

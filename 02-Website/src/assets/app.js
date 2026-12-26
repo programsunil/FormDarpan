@@ -26,7 +26,7 @@
     const head = $('h1[data-built]');
     if (head && head.dataset.built < today) { const day = new Date(head.dataset.built).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }), all = $('.soon a.more'); $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), day + ' को'); if (all && /\d/.test(all.textContent)) all.textContent = 'सभी भर्तियाँ देखें'; const soon = $('.soon'); if (soon) { $('.sub', soon).hidden = true; if (!$('.rows li', soon)) $('h2', soon).hidden = true; } }
     const big = $('.big[data-big]');
-    if (big) { const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); }
+    if (big) { const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); if (n < 0) { big.classList.add('done'); for (const a of $$('.act [data-kind=apply]')) a.remove(); } }
     for (const ol of $$('.route ol')) {
       let next = false;
       for (const li of $$('li[data-on]', ol)) { const past = li.dataset.on < today; li.className = past ? 'done' : next ? 'wait' : 'now'; if (!past) next = true; }

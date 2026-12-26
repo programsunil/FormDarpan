@@ -2,7 +2,7 @@
 // the newest backup of posts, vacancies and settings, and the activity log. Not in it: the login of the panel, its phone code and tokens.
 //   node tools/full-copy.mjs <folder>             asks for a password (twice) and writes formdarpan-YYYY-MM-DD.copy
 //   node tools/full-copy.mjs --open <file> <to>   asks for the password and unpacks into a new folder
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, renameSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, renameSync, mkdtempSync, cpSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -32,6 +32,8 @@ export function unseal(b, password) {
   const cut = x.indexOf(10) + 1, files = new Map(); let at = cut; for (const f of JSON.parse(x.subarray(0, cut))) { const part = x.subarray(at, at += f.size); if (!NAME.test(f.name) || sha(part) !== f.sha) throw new Error('फाइल के अंदर कुछ गड़बड़ है: ' + String(f.name).slice(0, 60)); files.set(f.name, part); } return { made: h.made, files };
 }
 
+/** Folder beside the copies with the program that can open them. */
+const OPENER = 'kholne-wala';
 const README = `यह फॉर्म दर्पण की पूरी कॉपी है।
 
 code.bundle        पूरा कोड, पोस्ट, गाइड और उनके पुराने रूप (git)
@@ -58,7 +60,9 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
   if (/^\s*[\\/]{2}/.test(to)) throw new Error('नेटवर्क वाला फोल्डर नहीं चलता'); if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('यह फोल्डर नहीं मिला: ' + to); const bad = passwordProblem(password); if (bad) throw new Error(bad);
   const { files, say } = collect(root, git), b = seal(files, password, cost), f = join(to, `formdarpan-${day}.copy`); writeFileSync(f + '.tmp', b, { flush: true }); renameSync(f + '.tmp', f);
   const back = unseal(readFileSync(f), password); if (back.files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); // read back from the stick before saying that it is there
-  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).sort().slice(0, -8); for (const x of old) rmSync(join(to, x)); return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length };
+  // The program that opens the lock goes along: on a new computer nothing else would be there to do it. Only code, nothing secret.
+  const tool = join(to, OPENER); for (const d of ['admin', 'src', 'tools']) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
+  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).sort().slice(0, -8); for (const x of old) rmSync(join(to, x)); return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length, opener: tool };
 }
 export function openCopy({ file, to, password }) {
   const { made, files } = unseal(readFileSync(file), password), dir = resolve(to); if (existsSync(dir) && readdirSync(dir).length) throw new Error('यह फोल्डर खाली नहीं है: ' + dir); mkdirSync(dir, { recursive: true });
@@ -75,7 +79,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else {
       const prefs = join(ROOT, 'data', 'prefs.json'), to = clean(a[0]) || (existsSync(prefs) ? JSON.parse(readFileSync(prefs, 'utf8')).backupDir : ''); if (!to) throw new Error('पेन ड्राइव का फोल्डर नहीं बताया, जैसे E:\\backup');
       console.log('इस कॉपी के लिए एक पासवर्ड बनाएँ: चार-पाँच बेमेल शब्द। इसे कागज़ पर लिखकर घर में रखें।\nपासवर्ड भूल गए तो यह कॉपी कोई नहीं खोल सकता, मैं भी नहीं।'); const p = await ask('पासवर्ड (लिखते समय दिखेगा नहीं): '); if (p !== (await ask('वही पासवर्ड दोबारा: '))) throw new Error('दोनों पासवर्ड अलग हैं');
-      const r = fullCopy({ to, password: p }); r.say.forEach((x) => console.log('ध्यान दें: ' + x)); console.log(`बन गई और दोबारा पढ़कर देख ली: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nजगह: ${r.file}${r.gone ? `\nसबसे पुरानी ${r.gone} कॉपी हटा दी; आखिरी 8 रहती हैं।` : ''}`);
+      const r = fullCopy({ to, password: p }); r.say.forEach((x) => console.log('ध्यान दें: ' + x)); console.log(`बन गई और दोबारा पढ़कर देख ली: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nजगह: ${r.file}\nइसे खोलने वाला प्रोग्राम भी साथ रख दिया: ${r.opener}${r.gone ? `\nसबसे पुरानी ${r.gone} कॉपी हटा दी; आखिरी 8 रहती हैं।` : ''}`);
     }
   } catch (e) { console.error('नहीं हुआ: ' + e.message); process.exitCode = 1; }
 }
