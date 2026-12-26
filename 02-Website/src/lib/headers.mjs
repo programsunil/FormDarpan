@@ -3,7 +3,7 @@ import { TYPES } from './taxonomy.mjs';
 export const adsLive = (site) => site.ads.mode === 'live' && !!site.ads.client;
 
 /** Ads appear only inside posts. Every other page keeps the strict rule even after ads are switched on; the home page ("/") too. */
-export const NO_AD_PATHS = ['/about/', '/editorial-policy/', '/correction-policy/', '/contact/', '/privacy-policy/', '/cookies-and-ads/', '/disclaimer/', '/terms/', '/copyright/', '/advertise/', '/search/', '/mere-liye/', '/tools/', '/last-date/', '/sabhi-bharti/', '/state/', '/yogyata/', '/pariksha/', ...Object.values(TYPES).map((t) => `/${t.path}/`)];
+export const NO_AD_PATHS = ['/about/', '/editorial-policy/', '/correction-policy/', '/contact/', '/privacy-policy/', '/cookies-and-ads/', '/disclaimer/', '/terms/', '/copyright/', '/advertise/', '/accessibility/', '/asli-site/', '/exam-calendar/', '/search/', '/mere-liye/', '/tools/', '/last-date/', '/sabhi-bharti/', '/state/', '/yogyata/', '/pariksha/', ...Object.values(TYPES).map((t) => `/${t.path}/`)];
 
 /** Strict rule: only our own files may run. */
 export function strictCsp(site) {

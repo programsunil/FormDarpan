@@ -1,7 +1,7 @@
 import { html, raw, inr, dateHi } from '../lib/util.mjs';
 import { STATES, QUALS, QUAL_SHORT, canApply } from '../lib/taxonomy.mjs';
 import { KINDS, LEVELS } from '../lib/vacancies.mjs';
-import { layout } from './layout.mjs';
+import { layout, crumbNav } from './layout.mjs';
 import { icon, row, weekday, longDay } from './parts.mjs';
 
 export const PAGE = 100;
@@ -40,7 +40,7 @@ export function vacancyPages(ctx) {
   const all = ctx.rows, n = Math.max(1, Math.ceil(all.length / PAGE)), url = (i) => (i === 1 ? LIST : `${LIST}page/${i}/`), posts = all.reduce((s, r) => s + (r.posts || 0), 0), levels = countBy(all, (r) => r.level);
   return Array.from({ length: n }, (_, k) => {
     const i = k + 1, part = all.slice(k * PAGE, i * PAGE);
-    const body = html`<div class="ph lh"><div class="w"><h1>सभी सरकारी भर्तियाँ</h1><p>कुल <b id="posts">${inr(posts)}</b> पद। जो पहले बंद होगी, वह ऊपर।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
+    const body = html`<div class="ph lh"><div class="w">${crumbNav([[LIST, 'सभी भर्तियाँ']])}<h1>सभी सरकारी भर्तियाँ</h1><p>कुल <b id="posts">${inr(posts)}</b> पद। जो पहले बंद होगी, वह ऊपर।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
 <div class="w lp">
 <form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>होम</span></a><div class="ask"><label class="vh" for="q">पद, विभाग, जिला या राज्य खोजें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="पद, विभाग या जिला" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>छाँटें</span></button></form>
 ${dayStrip(ctx, all)}
@@ -55,7 +55,7 @@ ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.ma
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="पेज">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला पेज</a>` : ''}<span>पेज ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला पेज</a>` : ''}</nav>` : ''}
 <p class="note">हर भर्ती उसके सरकारी नोटिस से मिलाई गई है। सूची ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>।</p>
 </div>`;
-    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `सभी सरकारी भर्तियाँ (पेज ${i})` : `सभी सरकारी भर्तियाँ ${ctx.year}: ${inr(all.length)} भर्तियाँ, आखिरी तारीख के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली सरकारी भर्तियाँ, आखिरी तारीख के क्रम में, सीधे सरकारी नोटिस के लिंक के साथ।`, path: url(i), body, scripts: ['lookup.js', 'list.js'], ads: false, noindex: !all.length || i > 1 }) };
+    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `सभी सरकारी भर्तियाँ (पेज ${i})` : `सभी सरकारी भर्तियाँ ${ctx.year}: ${inr(all.length)} भर्तियाँ, आखिरी तारीख के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली सरकारी भर्तियाँ, आखिरी तारीख के क्रम में, सीधे सरकारी नोटिस के लिंक के साथ।`, path: url(i), body, scripts: ['lookup.js', 'list.js'], ads: false, crumbs: [[LIST, 'सभी भर्तियाँ']], noindex: !all.length || i > 1 }) };
   });
 }
 

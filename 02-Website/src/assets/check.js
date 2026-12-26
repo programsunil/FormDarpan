@@ -1,0 +1,28 @@
+// Is this the address of a government site? Same rules as officialKind() and movedTo() in taxonomy.mjs; nothing leaves the phone.
+(() => {
+  'use strict';
+  const form = document.getElementById('check'), box = form.addr, out = document.getElementById('out');
+  const list = (id) => [...document.querySelectorAll(`#${id} li[data-h]`)];
+  const ends = ['gov.in', 'nic.in', 'mil.in', 'xn--11b7cb3a6a.xn--h2brj9c'], under = (h, d) => h === d || h.endsWith('.' + d);
+
+  /** The part somebody has to register: example.com, or example.co.in. */
+  const owner = (h) => h.split('.').slice(/\.(co|com|org|net|ac|edu|res|firm|gen|ind)\.[a-z]{2}$/.test(h) ? -3 : -2).join('.');
+
+  function verdict(text) {
+    const t = text.trim(); let u;
+    try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(t) && !/^[a-z0-9.-]+:\d+(\/|$)/i.test(t) ? t : 'https://' + t.replace(/^\/+/, '')); } catch { return 'यह वेबसाइट का पता नहीं लगता। पूरा पता दोबारा डालें।'; }
+    const h = u.hostname.toLowerCase().replace(/\.$/, ''), bare = h.replace(/^www\./, '');
+    if (!/^https?:$/.test(u.protocol) || !h.includes('.')) return 'यह वेबसाइट का पता नहीं लगता। पूरा पता दोबारा डालें।';
+    if (u.username || u.password) return `सावधान: यह पता धोखा देने के लिए लिखा गया लगता है। @ के पहले का हिस्सा दिखावा है, असल में यह ${h} पर ले जाता है।`;
+    const old = list('moved').find((li) => li.dataset.h === bare);
+    if (old) return old.dataset.dead ? `यह पुराना पता है, इसे इस्तेमाल न करें। नया पता: ${old.dataset.now}` : `यह पुराना पता है। अब साइट यहाँ है: ${old.dataset.now}`;
+    if (/^rrb(?!apply\.)[a-z]+\.gov\.in$/.test(bare)) return 'यह रेलवे भर्ती बोर्ड का पुराना पता है। अब सभी बोर्ड यहाँ हैं: rrb.indianrailways.gov.in';
+    if (ends.some((d) => under(h, d))) return `सरकारी पता है: ${h}। ऐसा नाम सिर्फ सरकारी संस्था को मिलता है।`;
+    const known = list('hosts').find((li) => under(h, li.dataset.h));
+    if (known) return `जाँचा हुआ पता है: ${known.firstElementChild.textContent}।`;
+    if (/(^|[.-])(gov|nic)([.-]|$)/.test(h)) return `सावधान: इसमें gov या nic लिखा है, पर यह सरकारी पता नहीं है। इसका असली नाम ${owner(h)} है।`;
+    if (/(^|\.)xn--/.test(h)) return 'सावधान: इस पते में ऐसे अक्षर हैं जो दूसरे अक्षरों जैसे दिखते हैं। हम इसे सरकारी नहीं मान सकते।';
+    return `${h} हमारी जाँची हुई सूची में नहीं है। इससे यह साबित नहीं होता कि साइट नकली है। उस विभाग की .gov.in साइट खोलें और देखें कि वहाँ इसका लिंक है या नहीं।`;
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); out.textContent = verdict(box.value); });
+})();

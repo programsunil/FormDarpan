@@ -138,7 +138,7 @@ button{cursor:pointer}
 .l span{color:var(--mute);font-weight:600}
 .l a:active{background:var(--press)}
 /* leads to somebody else's site, in a new window; the words after the slash are for screen readers */
-.l a[target]::after,.go b::after,.trust a[target]::after,.sf a[target]::after{content:"\2197";content:"\2197" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
+.l a[target]::after,.go b::after,.trust a[target]::after,.sf a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
 
 /* the list page */
 .lh p b{color:var(--onjam);font-family:var(--num)}
@@ -266,6 +266,7 @@ article h3{margin:20px 0 4px;font-size:1.125rem}
 article section>ul:not([class])>li{position:relative;padding:5px 0 5px 20px}
 article section>ul:not([class])>li::before{content:"";position:absolute;left:2px;top:.95em;width:8px;height:2px;background:var(--jam3)}
 .line li{display:grid;grid-template-columns:minmax(8.6em,2fr) 3fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#moved li>*,#hosts li>*{min-width:0;overflow-wrap:anywhere}
 .line .past{color:var(--mute)}
 .line strong{background:var(--yel);color:var(--yink);padding:2px 7px;white-space:nowrap}
 .pay div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}

@@ -1,8 +1,8 @@
-import { html } from '../lib/util.mjs';
+import { html, raw, dateHi } from '../lib/util.mjs';
 import { md } from '../lib/markdown.mjs';
-import { STATES, QUALS } from '../lib/taxonomy.mjs';
+import { STATES, QUALS, MOVED_LIST } from '../lib/taxonomy.mjs';
 import { layout, band } from './layout.mjs';
-import { icon } from './parts.mjs';
+import { icon, comingExams, longDay, weekday } from './parts.mjs';
 import { EDU } from './vacancies.mjs';
 
 /** An inner page: the band with its name, then the text. */
@@ -53,6 +53,29 @@ export function photoPage(ctx) {
 <p class="row"><span><label for="w">चौड़ाई (पिक्सेल)</label><input id="w" type="number" min="20" max="4000" value="200"></span><span><label for="h">ऊँचाई (पिक्सेल)</label><input id="h" type="number" min="20" max="4000" value="230"></span><span><label for="kb">ज़्यादा से ज़्यादा KB</label><input id="kb" type="number" min="3" max="5000" value="50"></span></p>
 <p class="note">ऊपर के नंबर सिर्फ शुरुआत के लिए हैं। अपने फॉर्म के नोटिस में लिखा साइज़ डालें।</p><p><button class="btn">छोटा करें</button></p></form>
 <p id="out" class="lead" role="status"></p><p><img id="prev" alt="बदली हुई फोटो" hidden></p><p><a id="dl" class="btn" download="photo.jpg" hidden>डाउनलोड करें</a></p>`) });
+}
+
+/** Is this address really the government's? The check runs in the browser against the two lists printed on this page. */
+export function realSitePage(ctx) {
+  const crumbs = [['/asli-site/', 'असली सरकारी साइट पहचानें']];
+  return layout(ctx, { title: 'असली सरकारी वेबसाइट कैसे पहचानें', desc: 'सरकारी साइट का पता जाँचें: .gov.in और .nic.in का मतलब, नकली पते की चालें, बदले हुए पुराने पते और जाँची हुई दूसरी साइटें।', path: '/asli-site/', ads: false, scripts: ['check.js'], crumbs,
+    body: inner('असली सरकारी साइट पहचानें', 'फॉर्म या फीस भरने से पहले पता जाँच लें। जो आप यहाँ लिखते हैं, वह आपके फोन में ही रहता है।', crumbs, html`${noscript}
+<form id="check" class="panel" autocomplete="off"><p><label for="addr">वेबसाइट का पता यहाँ डालें</label><input id="addr" type="text" inputmode="url" spellcheck="false" autocomplete="off" maxlength="600" placeholder="जैसे ssc.gov.in" required></p><p><button class="btn">पता जाँचें</button></p></form><p id="out" class="answer" role="status"></p>
+<article class="prose page"><h2>तीन बातें देखें</h2><ol>
+<li><strong>पते का आखिरी हिस्सा पढ़ें।</strong> पहले / से ठीक पहले .gov.in या .nic.in हो, तो पता सरकारी है। यह नाम सिर्फ सरकारी संस्थाओं को मिलता है।</li>
+<li><strong>बीच में लिखा gov.in कुछ साबित नहीं करता।</strong> ssc.gov.in.example.com सरकारी नहीं है, क्योंकि उसका मालिक example.com है।</li>
+<li><strong>ताले का निशान काफी नहीं है।</strong> वह सिर्फ बताता है कि रास्ता सुरक्षित है। नकली साइट पर भी ताला होता है।</li></ol>
+<p>OTP, UPI PIN या फॉर्म का पासवर्ड फोन पर किसी को न बताएँ। पैसे कट जाएँ तो तुरंत 1930 पर फोन करें।</p></article>
+<section class="lvl"><h2>जिनके पते बदल गए <i>${MOVED_LIST.length}</i></h2><p class="sub">पुराने नोटिस और मैसेज में ये पते अब भी मिलते हैं।</p><ul class="line" id="moved">${MOVED_LIST.map(([h, to, dead]) => html`<li data-h="${h}" data-now="${to}"${dead ? raw(' data-dead="true"') : ''}><span>${h}${dead ? ' (अब इस्तेमाल न करें)' : ''}</span><b>${to}</b></li>`)}</ul></section>
+<section class="lvl"><h2>.gov.in के बाहर की जाँची हुई साइटें <i>${ctx.sites.length}</i></h2><p class="sub">कई बैंक, बोर्ड और विश्वविद्यालय दूसरे नाम से चलते हैं। इनका पता हमने किसी सरकारी पेज या छपे नोटिस से मिलाया है।</p><details><summary>पूरी सूची देखें</summary><ul class="line" id="hosts">${ctx.sites.map((s) => html`<li data-h="${s.domain}"><span>${s.name}</span><b>${s.domain}</b></li>`)}</ul></details></section>`) });
+}
+
+/** Exams still to come, month by month. Fills itself from the posts; the reader always lands on the post with the notice. */
+export function examPage(ctx) {
+  const list = comingExams(ctx), months = Object.groupBy(list, (p) => p.dates.examDate.slice(0, 7)), crumbs = [['/exam-calendar/', 'परीक्षा कैलेंडर']];
+  return layout(ctx, { title: `परीक्षा कैलेंडर ${ctx.year}: आने वाली सरकारी परीक्षाओं की तारीख`, desc: 'आने वाली सरकारी परीक्षाएँ तारीख के क्रम में, सरकारी नोटिस के लिंक वाली पूरी सूचना के साथ।', path: '/exam-calendar/', ads: false, crumbs, noindex: list.length < 3,
+    body: inner('परीक्षा कैलेंडर', 'जिन परीक्षाओं की तारीख सरकारी नोटिस में आ चुकी है, सिर्फ वही यहाँ हैं।', crumbs, html`${list.length ? Object.entries(months).map(([m, l]) => html`<section class="lvl"><h2>${dateHi(m + '-01').slice(2)}</h2><ul class="line">${l.map((p) => html`<li><b>${longDay(ctx, p.dates.examDate)}, ${weekday(p.dates.examDate)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}</b><span><a href="/${p.slug}/">${p.shortTitle || p.title}</a></span></li>`)}</ul></section>`) : html`<p class="empty">अभी किसी आने वाली परीक्षा की पक्की तारीख हमारे पास नहीं है। नोटिस आते ही यहीं दिखेगी।</p>`}
+<p class="note">परीक्षा कई दिन चले तो यहाँ पहला दिन लिखा है। अपना दिन और समय एडमिट कार्ड पर देखें। सूची ${dateHi(ctx.today)} को बनी।</p>`) });
 }
 
 export function notFoundPage(ctx) {

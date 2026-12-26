@@ -23,7 +23,7 @@ const hasPlaceholder = (v) => JSON.stringify(v).includes('CHANGE-ME');
 /** @returns {{pages:number, posts:number, drafts:number, warnings:string[], out:string}} */
 export function build({ root = ROOT, out = join(root, 'dist'), production = false, adsPreview = false, today = todayIST(), source = null, vacancies = null, write = true } = {}) {
   const site = readJson(join(root, 'site.config.json'));
-  const listed = existsSync(join(root, 'official-domains.json')) ? readJson(join(root, 'official-domains.json')).domains.map((d) => d.domain) : [];
+  const sites = existsSync(join(root, 'official-domains.json')) ? readJson(join(root, 'official-domains.json')).domains.map((d) => ({ domain: d.domain, name: String(d.note || d.domain).split(';')[0].trim() })) : [], listed = sites.map((d) => d.domain);
   const warnings = [];
   if (hasPlaceholder(site)) {
     const missing = Object.entries(site).filter(([, v]) => hasPlaceholder(v)).map(([k]) => k).join(', ');
@@ -89,7 +89,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   for (const p of posts) { const k = examKey(p.exam); if (isSlug(k)) (groups.exam[k] ??= []).push(p); }
   for (const k of Object.keys(groups.exam)) if (groups.exam[k].length < 2) delete groups.exam[k];
   const biggest = Object.fromEntries(Object.entries(near.state).map(([s, l]) => [s, [...l].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, 12)]));
-  const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
+  const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, sites, year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
 
   const newest = posts[0]?.updatedOn || posts[0]?.createdOn || today;
   page('/', homePage(ctx), { mod: newest });
@@ -105,7 +105,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: today });
   page('/last-date/', lastDatePage(ctx), { mod: newest });
   page('/search/', pages.searchPage(ctx)); page('/mere-liye/', pages.finderPage(ctx)); page('/tools/', pages.toolsPage(ctx));
-  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false });
+  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/asli-site/', pages.realSitePage(ctx)); page('/exam-calendar/', pages.examPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false });
 
   // Text pages: first line "# title", second line "> description", {{name}} is filled from site.config.json.
   const dir = join(root, 'content', 'pages');

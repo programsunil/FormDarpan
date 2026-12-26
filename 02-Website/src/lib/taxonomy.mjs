@@ -68,6 +68,8 @@ const MOVED = {
   'recruitmentfci.in': ['fci.gov.in', true], 'ippbonline.com': ['ippbonline.bank.in', true], 'csbc.bih.nic.in': ['csbc.bihar.gov.in', true], 'bpssc.bih.nic.in': ['bpssc.bihar.gov.in', true], 'btsc.bih.nic.in': ['btsc.bihar.gov.in', true],
   'onlinebssc.com': ['bssc.bihar.gov.in', true], 'jssc.nic.in': ['jssc.jharkhand.gov.in', true], 'mpbse.nic.in': ['mpbse.mp.gov.in', true], 'vyapam.cgstate.gov.in': ['vyapamcg.cgstate.gov.in', true], 'wbpsc.gov.in': ['psc.wb.gov.in', true], 'rrcer.com': ['er.indianrailways.gov.in', true],
 };
+/** The same list for readers: [old address, new address, true when the old one is dead or belongs to somebody else]. */
+export const MOVED_LIST = Object.entries(MOVED).map(([h, [to, dead]]) => [h, to, !!dead]);
 /** @returns {{to:string, dead:boolean}|null} where a known old address lives today */
 export function movedTo(host) {
   const h = String(host || '').toLowerCase().replace(/^www\./, '').replace(/\.$/, '');

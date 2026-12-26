@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { build } from '../build.mjs';
+import { officialKind, movedTo, MOVED_LIST } from '../src/lib/taxonomy.mjs';
+import { strictFiles } from '../src/lib/strict.mjs';
+import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
+
+const listed = JSON.parse(readFileSync(join(ROOT, 'official-domains.json'), 'utf8')).domains;
+/** Runs the real check.js with only as much of a page as it touches. */
+function checker() {
+  let go; const out = { textContent: '' }, addr = { value: '' };
+  const li = (dataset, name) => ({ dataset, firstElementChild: { textContent: name } });
+  const lists = { moved: MOVED_LIST.map(([h, now, dead]) => li({ h, now, ...(dead ? { dead: 'true' } : {}) }, h)), hosts: listed.map((d) => li({ h: d.domain }, d.note)) };
+  const document = { getElementById: (id) => (id === 'check' ? { addr, addEventListener: (_, f) => { go = f; } } : out), querySelectorAll: (q) => lists[/^#(\w+)/.exec(q)[1]] };
+  vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'check.js'), 'utf8'), { document, URL });
+  return (v) => { addr.value = v; go({ preventDefault() {} }); return out.textContent; };
+}
+
+test('real-site check: government, listed, moved, and every common trick', () => {
+  const say = checker();
+  for (const ok of ['ssc.gov.in', 'https://bpsc.bihar.gov.in/notice.pdf?x=1', 'HTTPS://WWW.SSC.GOV.IN', 'ssc.gov.in.', 'ssc.gov.in:443/a']) assert.match(say(ok), /^सरकारी पता है/, ok);
+  for (const fake of ['ssc.gov.in.example.com', 'ssc-gov.in', 'gov.in-form.co', 'ssc.gov.co.in', 'nic.in.apply.xyz']) assert.match(say(fake), /^सावधान/, fake);
+  assert.match(say('ssc-gov.co.in'), /असली नाम ssc-gov\.co\.in/);
+  assert.match(say('https://ssc.gov.in@evil.example/'), /^सावधान.*evil\.example/);
+  assert.match(say('https://ѕsc.example/'), /^सावधान|सूची में नहीं/);
+  assert.match(say('ssc.nic.in'), /पुराना पता.*ssc\.gov\.in/); assert.match(say('rrbpatna.gov.in'), /rrb\.indianrailways\.gov\.in/);
+  assert.match(say('ibps.in'), /^जाँचा हुआ/); assert.match(say('notibps.in'), /सूची में नहीं/);
+  for (const junk of ['', 'hello', 'javascript:alert(1)', 'ftp://ssc.gov.in', '<b>']) assert.match(say(junk), /पता नहीं लगता/, junk);
+});
+test('real-site check in the browser agrees with the rule used for publishing', () => {
+  const say = checker(), hosts = listed.map((d) => d.domain);
+  for (const h of [...hosts, ...hosts.map((d) => 'www.' + d), ...hosts.map((d) => 'x' + d), 'psc.wb.gov.in', 'joinindianarmy.nic.in', 'example.com']) {
+    if (movedTo(h)) { assert.match(say(h), /पुराना पता/, h); continue; }
+    const want = officialKind(h, hosts); assert.equal(/^सरकारी पता है/.test(say(h)), want === 'gov', h); assert.equal(/^जाँचा हुआ/.test(say(h)), want === 'listed', h);
+  }
+});
+test('exam calendar: only coming exams, each once, tentative named; thin calendar stays out of search', (t) => {
+  const mk = (slug, examDate, o = {}) => post({ slug, title: `Board ${slug} Exam`, dates: { applyStart: '', applyEnd: '', examDate }, exam: slug, ...o });
+  const posts = [mk('over', '2027-01-04'), mk('today', '2027-01-05'), mk('soon', '2027-02-10', { tentative: ['examDate'] }), mk('soon-card', '2027-02-10', { exam: 'soon', type: 'admit-card', createdOn: '2027-01-01', updatedOn: '2027-01-01' }), mk('gone', '2027-03-01', { cancelled: true })];
+  const make = (list) => build({ root: sandbox(t, { posts: list }), write: false, production: true, today: TODAY }).files;
+  const few = make(posts).get('exam-calendar/index.html').toString(), main = few.slice(few.indexOf('<main'), few.indexOf('</main>'));
+  assert.deepEqual([...main.matchAll(/<a href="\/([a-z-]+)\/">Board/g)].map((m) => m[1]), ['today', 'soon']);
+  assert.match(main, /10 फरवरी[^<]*\(संभावित\)/); assert.match(few, /noindex, follow/);
+  const more = make([...posts, mk('third', '2027-04-01')]); assert.match(more.get('exam-calendar/index.html').toString(), /index, follow, max/); assert.match(more.get('sitemap.xml').toString(), /exam-calendar/);
+  assert.match(make([mk('over', '2027-01-04')]).get('exam-calendar/index.html').toString(), /class="empty"/);
+  assert.ok(!make([mk('over', '2027-01-04')]).get('index.html').toString().includes('/exam-calendar/'), 'no menu entry for an empty calendar');
+});
+test('the new pages pass the publishing scan with the real list of sites, and a changed one does not', () => {
+  const site = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')), files = build({ root: ROOT, write: false, today: TODAY }).files, base = 'http://127.0.0.1:4701';
+  const run = () => strictFiles(files, { site, base, listed: listed.map((d) => d.domain) }).filter((x) => /asli-site|exam-calendar|accessibility|check\.|style\./.test(x));
+  assert.deepEqual(run(), []); const f = 'asli-site/index.html', s = files.get(f).toString();
+  files.set(f, Buffer.from(s.replace('data-now="ssc.gov.in"', 'data-now="evil.example/x"'))); assert.equal(run().length > 0, true);
+});
