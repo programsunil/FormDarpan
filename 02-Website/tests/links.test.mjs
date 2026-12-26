@@ -35,7 +35,7 @@ test('missing pages, moved sites, refused programs and expired certificates are 
   r = await run(one(t, url), () => { throw new Error('x'); }, { curl: async () => ({ exit: 0, code: 200, final: url }) }); assert.deepEqual([r.ok, r.note], [true, []]);
 });
 test('a site that is down is called broken only the second time; a changed page title is pointed out', async (t) => {
-  const dir = one(t, 'https://ssc.gov.in/a'), down = () => { throw new Error('ECONNRESET'); }; let r = await run(dir, down); assert.ok(r.ok); assert.match(r.note[0].m, /अभी नहीं खुला/); r = await run(dir, down); assert.ok(!r.ok); assert.match(r.bad[0].m, /पिछली बार भी/);
+  const dir = one(t, 'https://ssc.gov.in/a'), down = () => { throw new Error('ECONNREFUSED'); }; let r = await run(dir, down); assert.ok(r.ok); assert.match(r.note[0].m, /अभी नहीं खुला/); r = await run(dir, down); assert.ok(!r.ok); assert.match(r.bad[0].m, /पिछली बार भी/);
   assert.ok((await run(dir, () => page('पहला'))).ok); assert.equal(JSON.parse(readFileSync(join(dir, 'data/links.json'), 'utf8'))['https://ssc.gov.in/a'].fails, 0); r = await run(dir, () => page('दूसरा')); assert.match(r.note[0].m, /पहला.*दूसरा/);
   mkdirSync(join(dir, 'data'), { recursive: true }); writeFileSync(join(dir, 'data', 'links.json'), '{broken'); assert.ok((await run(dir, () => page('ठीक'))).ok);
 });
@@ -102,4 +102,9 @@ test('sites that want to be asked first: their vacancies stay off the live site 
   const list = (o, hosts) => { writeFileSync(join(dir, 'ask-first.json'), JSON.stringify({ hosts })); const f = join(dir, 'site.config.json'); writeFileSync(f, JSON.stringify({ ...JSON.parse(readFileSync(f, 'utf8')), askFirst: '', ...o })); const r = build({ root: dir, today: TODAY, production: true, write: false }); return [r.open, r.warnings.filter((w) => /पूछने को कहती/.test(w)).length]; };
   const esic = { host: 'esic.gov.in', kind: 'ask', allowedOn: '' }, two = { host: 'igrua.gov.in', kind: 'unclear', allowedOn: '' };
   assert.deepEqual(list({}, [esic, two]), [2, 1]); assert.deepEqual(list({ askFirst: 'show' }, [esic, two]), [3, 1]); assert.deepEqual(list({}, [{ ...esic, allowedOn: '2027-01-03' }, two]), [3, 0]); assert.equal(build({ root: dir, today: TODAY, write: false }).open, 3, 'on this computer everything is seen');
+});
+
+test('a site that hangs up on programs is one to look at, not a broken link, however often it happens', async (t) => {
+  const dir = sandbox(t, { posts: [post({ links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }] })] }), cut = (u) => { if (u.endsWith('/apply')) throw Object.assign(new Error('fetch failed'), { cause: { code: 'ECONNRESET' } }); return new Response(''); };
+  for (const d of ['2027-01-05', '2027-01-06', '2027-01-07']) { const r = await checkLinks({ root: dir, today: d + 'T05:00:00.000Z', fetchFn: async (u) => cut(u), curl: async () => ({ exit: 56, code: 0 }) }); assert.equal(r.bad.length, 0); assert.match(r.note.find((x) => x.url.endsWith('/apply')).m, /ब्राउज़र में खुद/); }
 });
