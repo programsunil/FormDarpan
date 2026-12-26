@@ -1,11 +1,12 @@
 {
+  "v": 2,
   "slug": "jharkhand-paramedical-2026-result-counselling",
   "type": "result",
-  "status": "draft",
+  "status": "published",
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "Jharkhand Paramedical Result 2026: काउंसलिंग फॉर्म 27 दिसंबर शाम 5 बजे तक",
+  "title": "Jharkhand Paramedical Result 2026: काउंसलिंग की तारीखें",
   "titleHi": "पारा-मेडिकल प्रवेश प्रतियोगिता परीक्षा 2026 (मैट्रिक और इंटर स्तर)",
   "shortTitle": "Jharkhand Paramedical Result 2026",
   "org": "झारखंड संयुक्त प्रवेश प्रतियोगिता परीक्षा पर्षद (JCECEB)",
@@ -17,7 +18,7 @@
   ],
   "exam": "jceceb-paramedical-2026",
   "totalPosts": null,
-  "summary": "झारखंड पारा-मेडिकल प्रवेश परीक्षा 2026 (13 दिसंबर) का रिजल्ट आ गया है। पहले राउंड की काउंसलिंग में रजिस्ट्रेशन और कॉलेज की पसंद 27 दिसंबर 2026 को शाम 5 बजे तक भरनी है। दूसरा राउंड 4 जनवरी और तीसरा 18 जनवरी 2027 से है।",
+  "summary": "झारखंड पारा-मेडिकल प्रवेश परीक्षा 2026 (13 दिसंबर) का रिजल्ट आ गया है। काउंसलिंग के पहले राउंड का रजिस्ट्रेशन 27 दिसंबर 2026 को शाम 5 बजे तक है। दूसरे राउंड का 4 से 7 जनवरी और तीसरे का 18 से 21 जनवरी 2027 तक।",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -140,6 +141,7 @@
       "a": "नहीं। आपत्ति का समय 16 दिसंबर 2026 को खत्म हो गया और पर्षद को कोई आपत्ति नहीं मिली।"
     }
   ],
+  "practice": [],
   "sources": [
     {
       "name": "JCECEB की सूचना 05/26-135, 21-12-2026",
@@ -150,8 +152,10 @@
       "url": "https://jceceb.jharkhand.gov.in/"
     }
   ],
-  "checkedOn": "2026-12-26",
+  "checkedOn": "2026-12-27",
+  "checkedBy": "",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-26",
+  "publishedOn": "2026-12-27",
+  "updatedOn": "2026-12-27",
   "changes": []
 }
