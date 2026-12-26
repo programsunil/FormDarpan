@@ -73,6 +73,7 @@ export function postPage(ctx, p) {
   const report = ctx.site.email.includes('CHANGE-ME') ? '/contact/' : `mailto:${ctx.site.email}?subject=${encodeURIComponent('गलती: ' + p.slug)}`;
   const ageShown = age.min !== null || age.max !== null || age.note, dated = dates.length || p.otherDates.length;
   const toc = [[dated, 'h-dates', 'तारीखें'], [p.fees.length || p.feeNote, 'h-fee', 'फीस'], [ageShown, 'h-age', 'उम्र'], [p.tables.length, 'h-t0', p.type === 'job' ? 'पद' : 'तालिका'], [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'], [p.selection.length, 'h-sel', 'चयन'], [links.length, 'h-links', 'लिंक'], [p.faq.length, 'h-faq', 'सवाल']].filter((x) => x[0]);
+  const channels = [[ctx.site.social.whatsapp, 'WhatsApp चैनल'], [ctx.site.social.telegram, 'Telegram चैनल']].filter(([u]) => u);
   const crumbs = [[`/${T.path}/`, T.hi], [`/${p.slug}/`, p.shortTitle || p.title]];
   const body = html`${band(p.title, html`${p.titleHi && p.titleHi !== p.title ? html`${p.titleHi}<br>` : ''}${p.org}${p.advtNo ? `, विज्ञापन ${p.advtNo}` : ''}`, crumbs)}
 <div class="w pg">
@@ -104,6 +105,7 @@ ${ad('postEnd')}
 <p>आखिरी मिलान: ${dateHi(p.checkedOn)}. नोटिस और इस पेज में फर्क दिखे तो आधिकारिक नोटिस ही सही मानें और <a href="${report}">हमें गलती बताएँ</a>.</p>
 ${p.changes.length ? html`<h3>इस पेज में क्या बदला</h3><ul>${[...p.changes].reverse().map((c) => html`<li><time datetime="${c.on}">${dateHi(c.on)}</time>: ${c.text}</li>`)}</ul>` : ''}</section>
 <p class="acts"><a class="mini" href="${share}" target="_blank" rel="noopener">WhatsApp पर भेजें</a></p>
+${channels.length ? html`<p class="note">नई सूचना सीधे चाहिए तो हमारे चैनल से जुड़ें: ${channels.map(([u, n], i) => html`${i ? ' या ' : ''}<a href="${u}" target="_blank" rel="noopener">${n}</a>`)}। वहाँ आपका नंबर दूसरों को नहीं दिखता।</p>` : ''}
 </article>
 </div>
 <div class="w after">

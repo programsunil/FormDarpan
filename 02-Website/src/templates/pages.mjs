@@ -73,7 +73,7 @@ export function realSitePage(ctx) {
 /** Exams still to come, month by month. Fills itself from the posts; the reader always lands on the post with the notice. */
 export function examPage(ctx) {
   const list = comingExams(ctx), months = Object.groupBy(list, (p) => p.dates.examDate.slice(0, 7)), crumbs = [['/exam-calendar/', 'परीक्षा कैलेंडर']];
-  return layout(ctx, { title: `परीक्षा कैलेंडर ${ctx.year}: आने वाली सरकारी परीक्षाओं की तारीख`, desc: 'आने वाली सरकारी परीक्षाएँ तारीख के क्रम में, सरकारी नोटिस के लिंक वाली पूरी सूचना के साथ।', path: '/exam-calendar/', ads: false, crumbs, noindex: list.length < 3,
+  return layout(ctx, { title: `परीक्षा कैलेंडर: आने वाली सरकारी परीक्षाओं की तारीख`, desc: 'आने वाली सरकारी परीक्षाएँ तारीख के क्रम में, सरकारी नोटिस के लिंक वाली पूरी सूचना के साथ।', path: '/exam-calendar/', ads: false, crumbs, noindex: list.length < 3,
     body: inner('परीक्षा कैलेंडर', 'जिन परीक्षाओं की तारीख सरकारी नोटिस में आ चुकी है, सिर्फ वही यहाँ हैं।', crumbs, html`${list.length ? Object.entries(months).map(([m, l]) => html`<section class="lvl"><h2>${dateHi(m + '-01').slice(2)}</h2><ul class="line">${l.map((p) => html`<li><b>${longDay(ctx, p.dates.examDate)}, ${weekday(p.dates.examDate)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}</b><span><a href="/${p.slug}/">${p.shortTitle || p.title}</a></span></li>`)}</ul></section>`) : html`<p class="empty">अभी किसी आने वाली परीक्षा की पक्की तारीख हमारे पास नहीं है। नोटिस आते ही यहीं दिखेगी।</p>`}
 <p class="note">परीक्षा कई दिन चले तो यहाँ पहला दिन लिखा है। अपना दिन और समय एडमिट कार्ड पर देखें। सूची ${dateHi(ctx.today)} को बनी।</p>`) });
 }

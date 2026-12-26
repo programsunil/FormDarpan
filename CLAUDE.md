@@ -1,0 +1,39 @@
+# FormDarpan: rules for every session
+
+Hindi static site that lists open government vacancies. Plain Node.js (22 or newer), **zero packages**. Admin panel runs only on the owner's PC. Not online yet.
+
+## Read first, in this order
+
+1. [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md): where things stand, what waits for the owner
+2. [00-Yojana/01-kya-bana-rahe-hain.md](00-Yojana/01-kya-bana-rahe-hain.md): what is built, what is deliberately not
+3. [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md): every demand of the [master prompt](docs/MASTER_PROMPT.md) with evidence
+4. For the part you touch: [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_AND_API](docs/DATA_AND_API.md), [SECURITY](docs/SECURITY.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SEO](docs/SEO.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [GROWTH_AND_MONEY](docs/GROWTH_AND_MONEY.md)
+
+## Commands (run in `02-Website`)
+
+| What | Command |
+|---|---|
+| Build to a folder of your own | `node build.mjs --out <scratch folder>` |
+| One test file | `node --test tests/<name>.test.mjs` |
+| All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three) |
+| Every link and button on phone and computer | `node tools/check-screen.mjs <folder> [page/ ...]` |
+| Links in the posts | `node tools/check-links.mjs` |
+
+## Never
+
+- Add an npm package, a CDN file, a tracker or a login for readers.
+- Run `publish:send`, push, buy, or send a message without the owner's clear yes.
+- Publish a fact that was not matched with the official notice. News sites only tell that something came out.
+- Commit or print anything from `02-Website/data` (login, keys, backups).
+- Weaken a test, a scan rule or a header to get past it. A new tag, attribute or file type in a template must be allowed on purpose in `src/lib/strict.mjs`.
+- Put a backslash escape in CSS: the scan refuses it and publishing stops. Write the character itself.
+- Send what a reader chooses to a server: it stays behind `#` or in the browser.
+- Do work per page that goes through all posts (menu, footer): `tests/load.test.mjs` builds 5000 posts and shows it.
+
+## Always
+
+- One writer per file. Check `git status`, `git worktree list` and other running sessions first; for parallel work use a worktree under `.claude/worktrees/`.
+- A changed behaviour changes its document, the privacy policy and the policy date with it.
+- A new text page or tool page goes into `NO_AD_PATHS` in `src/lib/headers.mjs`.
+- PASS only with evidence (a command that ran, a file and line). Say what was not verified.
+- Small local commits. Talk to the owner in simple Hindi.

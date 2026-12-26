@@ -82,7 +82,7 @@ Cloudflare नई साइटों के लिए अब "Workers" की �
 ## भाग घ: अपना पता जोड़ें
 
 1. डोमेन Cloudflare में दिख रहा हो (भाग क का कदम 2)।
-2. **Workers & Pages → आपका project → Custom domains → Set up a custom domain** में `formdarpan.com` लिखें। फिर यही `www.formdarpan.com` के लिए करें।
+2. **Workers & Pages → आपका project → Custom domains → Set up a custom domain** में `formdarpan.com` लिखें। `www` वाला पता यहाँ **न जोड़ें**, वह नीचे कदम 8 में अपने-आप मुख्य पते पर भेजा जाएगा। नहीं तो पूरी साइट दो पतों पर खुलेगी।
 3. **SSL/TLS → Edge Certificates → Always Use HTTPS** चालू करें।
 4. **Security → Settings** में **Email Address Obfuscation** को **Off** करें। Cloudflare इसे अपने-आप चालू रखता है। यह पेज में अपना कोड डालता है, जिससे हमारे ईमेल पते गायब दिख सकते हैं।
 5. **Web Analytics → Manage Site** में **Disable** चुनें। गिनती चाहिए तो **Enable with JS Snippet installation** चुनें, दिखे हुए कोड में `token` के आगे वाला लंबा नंबर कॉपी करें और एडमिन की सेटिंग में डालें। अपने-आप (automatic) वाला विकल्प न रखें: तब हमारी प्राइवेसी पॉलिसी झूठी हो जाएगी।
@@ -90,15 +90,16 @@ Cloudflare नई साइटों के लिए अब "Workers" की �
 
 **दूसरे दो पते अपने `.com` पर भेजें, ताकि Google को दो-तीन साइटें न दिखें:**
 
-7. `.in` वाला नाम: **Domains → Onboard a domain** से उसे भी Cloudflare में जोड़ें और उसकी कंपनी में nameserver बदलें। फिर उसके **DNS** में दो लाइनें डालें: Type `A`, Name `@`, Address `192.0.2.1`, **Proxied**; और वही Name `www` के साथ।
-8. **Bulk Redirects** में एक सूची बनाएँ और उसमें दो लाइनें डालें:
+7. `.in` वाला नाम: **Domains → Onboard a domain** से उसे भी Cloudflare में जोड़ें और उसकी कंपनी में nameserver बदलें। फिर उसके **DNS** में दो लाइनें डालें: Type `A`, Name `@`, Address `192.0.2.1`, **Proxied**; और वही Name `www` के साथ। `formdarpan.com` के DNS में भी सिर्फ `www` वाली लाइन ऐसे ही डालें (`A`, `www`, `192.0.2.1`, **Proxied**)।
+8. **Bulk Redirects** में एक सूची बनाएँ और उसमें तीन लाइनें डालें:
 
 | कहाँ से | कहाँ |
 |---|---|
+| `www.formdarpan.com` | `https://formdarpan.com` |
 | `formdarpan.in` | `https://formdarpan.com` |
 | `कुछ-नाम.pages.dev` | `https://formdarpan.com` |
 
-दोनों में **301** चुनें और चारों निशान लगाएँ: Preserve query string, Include subdomains, Subpath matching, Preserve path suffix। इनके बिना सिर्फ होम पेज आगे जाता है। आखिर में उस सूची के लिए **redirect rule** बनाकर चालू करें।
+तीनों में **301** चुनें और चारों निशान लगाएँ: Preserve query string, Include subdomains, Subpath matching, Preserve path suffix। इनके बिना सिर्फ होम पेज आगे जाता है। आखिर में उस सूची के लिए **redirect rule** बनाकर चालू करें।
 
 4, 5 और 6 वाली चीज़ें बंद न हों तो "लाइव साइट जाँचें" बताएगा कि पेज हमारी फाइल से अलग है।
 
@@ -109,6 +110,10 @@ Cloudflare नई साइटों के लिए अब "Workers" की �
 1. एडमिन में **लाइव साइट जाँचें** दबाएँ (या `4-live-site-janchen.bat` चलाएँ)। "ठीक हैं" आना चाहिए। यह जाँच चार तरह से देखती है (कंप्यूटर, मोबाइल, Google से आया पाठक, खुद Google), क्योंकि हैकर अक्सर गड़बड़ी सिर्फ किसी एक को दिखाते हैं।
 2. मोबाइल पर Jio या Airtel के डेटा से साइट खोलें।
 3. `https://formdarpan.com/cdn-cgi/trace` खोलें। `colo=` के आगे BOM, DEL, MAA, HYD जैसा भारतीय शहर दिखना अच्छा है।
+
+4. `https://www.formdarpan.com/result/` खोलें। पता बदलकर `https://formdarpan.com/result/` हो जाना चाहिए। न हो तो कदम 8 दोबारा देखें।
+
+इसके बाद [ईमेल की सुरक्षा और निगरानी](05-email-dns-aur-nigrani.md) पूरी करें।
 
 ## गलती हो जाए तो पुराना रूप वापस
 

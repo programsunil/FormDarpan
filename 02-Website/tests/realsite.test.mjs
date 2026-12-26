@@ -54,3 +54,9 @@ test('the new pages pass the publishing scan with the real list of sites, and a 
   assert.deepEqual(run(), []); const f = 'asli-site/index.html', s = files.get(f).toString();
   files.set(f, Buffer.from(s.replace('data-now="ssc.gov.in"', 'data-now="evil.example/x"'))); assert.equal(run().length > 0, true);
 });
+test('channels: the invitation appears only when a channel is set; the share picture belongs to one name', (t) => {
+  const files = (config) => build({ root: sandbox(t, { posts: [post()], config }), write: false, today: TODAY }).files, page = (c) => files(c).get('test-board-clerk/index.html').toString();
+  assert.ok(!page({}).includes('चैनल से जुड़ें')); const s = page({ social: { telegram: 'https://t.me/formdarpan', whatsapp: '' } });
+  assert.match(s, /चैनल से जुड़ें: <a href="https:\/\/t\.me\/formdarpan" target="_blank" rel="noopener">Telegram चैनल<\/a>।/);
+  const own = readFileSync(join(ROOT, 'src', 'og-FormDarpan.png')); assert.ok(files({ nameEn: 'FormDarpan' }).get('og.png').equals(own)); assert.ok(!files({}).get('og.png').equals(own));
+});

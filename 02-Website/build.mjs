@@ -135,7 +135,9 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   put('_headers', cloudflareHeaders(site)); put('.htaccess', htaccess(site));
   put('site.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, start_url: '/', scope: '/', display: 'minimal-ui', lang: 'hi', background_color: '#47102f', theme_color: '#47102f', icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })) }));
   for (const s of [192, 512]) put(`icon-${s}.png`, png(s, s, '#47102f', emblem(s * 0.2, s * 0.2, s * 0.6)));
-  put('og.png', existsSync(join(root, 'src', 'og.png')) ? readFileSync(join(root, 'src', 'og.png')) : png(1200, 630, '#47102f', [['#ffd21f', 0, 606, 1200, 24], ...emblem(430, 135, 340)]));
+  // The picture for shared links carries the name, so it belongs to that name only: after a new name the drawn mark is used until a new picture is made.
+  const shared = join(root, 'src', `og-${site.nameEn.replace(/[^\w-]/g, '')}.png`);
+  put('og.png', existsSync(shared) ? readFileSync(shared) : png(1200, 630, '#47102f', [['#ffd21f', 0, 606, 1200, 24], ...emblem(430, 135, 340)]));
   put('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#47102f"/><path fill="#fff" d="M9 6h15l7 7v21H9z"/><path stroke="#47102f" stroke-width="2.6" d="M13 17h11M13 23h7"/><path fill="#ffd21f" d="M20 23h15v12H20z"/><path stroke="#47102f" stroke-width="2.6" fill="none" d="m23.5 29 3 3 5.5-6"/></svg>');
 
   for (const p of posts) for (const u of bodyLinks(p.body)) { const f = /^\/([^?#]*)/.exec(u)?.[1]; if (f !== undefined && !files.has(f) && !files.has(f.replace(/\/?$/, '/index.html').replace(/^\//, ''))) warnings.push(`${p.slug}: इसमें हमारे ऐसे पेज का लिंक है जो अब नहीं है: ${u}`); }
