@@ -30,6 +30,10 @@ test('requests from other websites and other names are refused', async (t) => {
   assert.equal(await code({ Origin: 'https://evil.com' }), 403); assert.equal(await code({ Origin: 'null' }), 403); assert.equal(await code({ 'Sec-Fetch-Site': 'cross-site' }), 403); assert.equal(await code({ 'X-CSRF': 'x' }), 403); assert.equal(await code({ 'Content-Type': 'text/plain' }), 415); assert.equal(await code({ Cookie: '' }), 401); assert.equal(await code({ Cookie: '__Host-sid=' + 'a'.repeat(43) }), 401);
   assert.equal((await send('GET', '/api/state')).code, 401); assert.equal((await send('GET', '/api/state', { headers: auth })).code, 200); assert.equal((await send('GET', '/api/state', { headers: { ...auth, 'Sec-Fetch-Site': 'cross-site' } })).code, 403); assert.equal(await code({}), 200);
 });
+test('refused requests are written down, but nobody can fill the log with them', async (t) => {
+  const { send, root, auth } = await panel(t); for (let i = 0; i < 30; i++) await send('POST', '/api/save', { body: {}, headers: { ...auth, Origin: 'https://evil.com' } });
+  const l = readFileSync(join(root, 'data/audit.jsonl'), 'utf8').split('\n').filter((x) => x.includes('अनुरोध रोका')); assert.ok(l.length >= 20 && l.length <= 40, String(l.length)); assert.match(l[0], /दूसरे पते से: \/api\/save/); assert.ok(!l.join().includes('evil.com')); assert.equal((await send('GET', '/api/audit', { headers: auth })).json.ok, true, 'the chain of the log holds');
+});
 test('odd addresses, methods and oversized data', async (t) => {
   const { send, auth, call } = await panel(t); const page = await send('GET', '/'); assert.match(page.headers['content-security-policy'], /default-src 'none'.*trusted-types 'none'/); assert.equal(page.headers['x-frame-options'], 'DENY'); assert.equal(page.headers['access-control-allow-origin'], undefined);
   for (const path of ['/../server.mjs', '/..%2f..%2fdata%2fadmin.json', '/data/admin.json', '/api/__proto__', '/api/constructor']) assert.ok([404, 401].includes((await send('GET', path)).code), path); assert.equal((await send('DELETE', '/api/save', { headers: auth })).code, 405);

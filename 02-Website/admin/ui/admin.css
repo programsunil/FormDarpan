@@ -4,7 +4,7 @@
 h1{font-size:1.4rem;margin:0}h2{font-size:1.15rem;margin:0 0 .6rem}p{margin:0 0 .7rem}
 input,select,textarea,button{font:inherit;color:inherit}
 input:not([type=checkbox]),select,textarea{width:100%;padding:.45rem .55rem;border:1px solid #6b7078;background:#fff}
-textarea{resize:vertical;min-height:4.6rem}input[type=checkbox]{width:1.15rem;height:1.15rem;margin:.25rem .45rem 0 0;flex:none}
+textarea{resize:vertical;min-height:4.6rem}input[type=checkbox]{width:1.5rem;height:1.5rem;margin:.05rem .5rem 0 0;flex:none}
 label{display:block;font-weight:700}label.ck{display:flex;font-weight:400}button+.hint{margin-top:.6rem}.hint{display:block;font-weight:400;font-size:.9rem;color:var(--soft)}
 button,.b{display:inline-block;padding:.45rem .95rem;border:2px solid var(--k);background:#fff;font-weight:700;cursor:pointer;text-decoration:none;color:var(--k)}
 button:hover,.b:hover{background:#e9ecef}button.main{background:var(--go);border-color:var(--go);color:#fff}button.main:hover{filter:brightness(1.12)}button.red{border-color:var(--stop);color:var(--stop)}button.sm{padding:.15rem .6rem;border-width:1px;font-weight:600}button:disabled{opacity:.55;cursor:wait}

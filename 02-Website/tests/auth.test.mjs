@@ -21,11 +21,12 @@ test('one-time codes match the official RFC 6238 examples', () => {
   for (const [time, want] of [[59, '94287082'], [1111111109, '07081804'], [1234567890, '89005924'], [20000000000, '65353130']]) assert.equal(totp.codeAt(secret, Math.floor(time / 30), 8), want);
   assert.deepEqual(totp.unbase32(totp.base32(Buffer.from('hello'))), Buffer.from('hello'));
 });
-test('password rules', () => { assert.deepEqual([SCRYPT.N, SCRYPT.r, SCRYPT.p], [131072, 8, 1]); for (const p of ['short', 'aaaaaaaaaaaaaaaa', 'password123456', 'admin1234567890', '']) assert.ok(passwordProblem(p), p); assert.equal(passwordProblem(PW), ''); });
+test('password rules', () => { assert.deepEqual([SCRYPT.N, SCRYPT.r, SCRYPT.p], [131072, 8, 1]); for (const p of ['short', 'aaaaaaaaaaaaaaaa', 'password123456', 'admin1234567890', 'P@ssw0rd@Patna', 'Cr1cket@India2026', 'jaimatadi@786786', '']) assert.ok(passwordProblem(p), p); assert.equal(passwordProblem(PW), ''); });
 test('login needs both password and code, and a code works only once', async (t) => {
   const { a, clock, code } = await ready(t); clock.t += 60e3;
   await assert.rejects(a.login('wrong-password-here', code()), /गलत/); await assert.rejects(a.login(PW, '000000'), /गलत/); await assert.rejects(a.login(PW, ''), /गलत/);
-  const c = code(); const r = await a.login(PW, c); assert.ok(a.session(r.id)); await assert.rejects(a.login(PW, c), /गलत/, 'used code accepted again');
+  const c = code(); const r = await a.login(PW, c); assert.ok(a.session(r.id)); await assert.rejects(a.login(PW, c), /गलत/, 'used code accepted again'); assert.ok(a.session(r.id), 'a wrong try throws nobody out');
+  clock.t += 60e3; const n = await a.login(PW, code()); assert.ok(a.session(n.id)); assert.equal(a.session(r.id), null, 'a new login ends the older one');
 });
 test('repeated guesses lock the login, also after a restart and when sent together', async (t) => {
   const { a, clock, file, opt, code } = await ready(t); clock.t += 60e3;
