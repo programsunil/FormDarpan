@@ -4,7 +4,9 @@ import http from 'node:http';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createAdmin } from '../admin/server.mjs';
-import { restoreBackup, readBackup } from '../admin/store.mjs';
+import { restoreBackup, readBackup, createStore } from '../admin/store.mjs';
+import { raise, SHAPE } from '../src/lib/shape.mjs';
+import { cleanPost } from '../src/lib/content.mjs';
 import { codeAt } from '../admin/totp.mjs';
 import { build } from '../build.mjs';
 import { todayIST } from '../src/lib/util.mjs';
@@ -66,4 +68,30 @@ test('the update date moves only when the change is written down; a second page 
   const { a, call } = await panel(t), today = todayIST(); assert.equal((await call('save', { post: { ...good(), advtNo: '16/2026', status: 'published' } })).code, 200); const old = { ...a.store.get('test-board-clerk'), createdOn: '2026-01-05', updatedOn: '2026-01-05' }; a.store.save(old, 'test-board-clerk');
   const save = async (change) => (await call('save', { post: { ...old, summary: old.summary + ' और।' }, was: 'test-board-clerk', change })).json.post; assert.equal((await save('')).updatedOn, '2026-01-05'); const b = await save('आखिरी तारीख बढ़ी'); assert.equal(b.updatedOn, today); assert.equal(b.changes.at(-1).text, 'आखिरी तारीख बढ़ी');
   const twin = async (o, was) => (await call('check', { post: { ...good(), slug: 'doosra', title: 'Bilkul Alag Naam Yahan', ...o }, was })).json.warnings.filter((w) => w.includes('पहले से है')).length; assert.equal(await twin({ advtNo: '16 / 2026' }), 1); assert.equal(await twin({ advtNo: '17/2026' }), 0); assert.equal(await twin({ advtNo: '16/2026', type: 'result' }), 0); assert.equal(await twin({ slug: 'test-board-clerk', advtNo: '16/2026' }, 'test-board-clerk'), 0);
+});
+
+test('a published post: facts change only with a line for the readers, two windows do not undo each other, the day of publishing is kept', async (t) => {
+  const { call, root } = await panel(t), draft = (await call('save', { post: { ...good(), status: 'draft' } })).json; assert.equal(draft.post.publishedOn, ''); const a = (await call('save', { post: { ...draft.post, status: 'published' }, was: draft.post.slug, rev: draft.rev })).json; assert.equal(a.post.publishedOn, todayIST()); assert.equal(a.post.checkedBy, 'owner');
+  for (const o of [{ dates: { ...a.post.dates, applyEnd: add(30) } }, { totalPosts: 5 }, { cancelled: true }, { fees: [{ label: 'सब', amount: '₹1' }] }]) { const no = await call('save', { post: { ...a.post, ...o }, was: a.post.slug, rev: a.rev }); assert.equal(no.code, 400); assert.match(no.json.error, /क्या बदला/); }
+  const spelling = (await call('save', { post: { ...a.post, summary: a.post.summary + ' ठीक।' }, was: a.post.slug, rev: a.rev })).json; assert.ok(spelling.rev && spelling.rev !== a.rev); const late = await call('save', { post: a.post, was: a.post.slug, rev: a.rev }); assert.equal(late.code, 409); assert.match(late.json.error, /दूसरी खिड़की/);
+  const ok = await call('save', { post: { ...spelling.post, totalPosts: 5 }, was: a.post.slug, rev: spelling.rev, change: 'पद घटे' }); assert.equal(ok.json.post.changes.at(-1).text, 'पद घटे'); assert.equal((await call('save', { post: ok.json.post, was: a.post.slug, change: 'क'.repeat(301) })).code, 400); assert.equal((await call('version', { slug: a.post.slug, name: '2020-01-01T00-00-00-000Z.json' })).code, 404);
+  assert.equal(JSON.parse(readFileSync(join(root, 'content/posts/test-board-clerk.json'), 'utf8')).v, SHAPE);
+});
+test('the same message goes to Telegram once; a failure inside gets a number that also stands in the log; too much data gets an answer', async (t) => {
+  let n = 0, late = false; const { call, send, auth, root, a } = await panel(t, { fetchFn: async () => { n++; if (late) throw Object.assign(new Error('x'), { name: 'TimeoutError' }); return { json: async () => ({ ok: true }) }; } }); await call('settings', { prefs: { telegramChat: '@c', backupDir: '' } }); await call('telegram-token', { token: '123456789:' + 'A'.repeat(35) }); await call('save', { post: good() });
+  const m = { slug: 'test-board-clerk', text: 'नमस्ते' }; assert.equal((await call('telegram', m)).code, 200); const two = await call('telegram', m); assert.equal(two.code, 409); assert.match(two.json.error, /भेजा जा चुका/); assert.equal(n, 1); assert.equal((await call('telegram', { ...m, again: true })).code, 200); late = true; assert.match((await call('telegram', { ...m, text: 'और' })).json.error, /शायद चला गया/);
+  const was = console.error; console.error = () => {}; a.store.audit = () => { throw new TypeError('boom'); }; const r = await send('GET', '/api/audit', { headers: auth }); console.error = was; assert.equal(r.code, 500); const no = /नंबर ([0-9a-f]{6})/.exec(r.json.error)[1]; assert.ok(readFileSync(join(root, 'data/audit.jsonl'), 'utf8').includes(no)); assert.ok(!r.text.includes('boom'));
+  assert.equal((await send('POST', '/api/save', { raw: '"' + 'x'.repeat(700 * 1024) + '"', headers: auth })).code, 413);
+});
+test('data has a number for its shape: old files are brought up, files of a newer program are refused, nothing is lost silently', (t) => {
+  const old = { ...good(), createdOn: '2026-12-01' }; delete old.v; assert.equal(cleanPost(old).publishedOn, '2026-12-01'); assert.equal(cleanPost({ ...old, status: 'draft' }).publishedOn, ''); assert.equal(cleanPost(old).v, SHAPE); assert.throws(() => cleanPost({ ...old, v: SHAPE + 1 }), /नए प्रोग्राम/); for (const v of [0, '1', 1.5, null]) assert.throws(() => raise('post', { v }), /रूप-नंबर/);
+  const root = sandbox(t), store = createStore(root), f = join(root, 'content/vacancies.json'); writeFileSync(f, JSON.stringify({ v: SHAPE + 1, items: [] })); assert.throws(() => store.vacancies('2026-12-27'), /नए प्रोग्राम/); writeFileSync(f, '{"items":[]}'); const b = JSON.parse(readFileSync(join(root, 'data/backups', store.backup().name), 'utf8')); assert.equal(b.v, SHAPE); assert.throws(() => readBackup(JSON.stringify({ ...b, v: SHAPE + 1 })), /नए प्रोग्राम/);
+});
+
+test('the whole way of a notice: draft unseen, looked at, published and seen, withdrawn and gone everywhere', async (t) => {
+  const { call, root, a } = await panel(t, { lookPort: ++port + 700 }); t.after(() => a.stopLook()); const out = join(root, 'dist'), slug = 'test-board-clerk', files = () => { build({ root, out }); const l = []; (function walk(d) { for (const e of readdirSync(d, { withFileTypes: true })) e.isDirectory() ? walk(join(d, e.name)) : l.push(join(d, e.name)); })(out); return l.filter((f) => /\.(html|xml|json)$/.test(f) && readFileSync(f, 'utf8').includes(slug)).map((f) => f.slice(out.length + 1).replaceAll('\\', '/')); };
+  const d = (await call('save', { post: { ...good(), status: 'draft' } })).json; assert.deepEqual(files(), [], 'a draft is nowhere'); const bad = await call('preview', { post: { ...d.post, sources: [] }, was: slug }); assert.equal(bad.code, 400); assert.match(bad.json.error, /स्रोत|नोटिस/);
+  const look = await call('preview', { post: { ...d.post, title: 'Test Board Clerk Dekho Form' }, was: slug }); assert.equal(look.code, 200); const page = await fetch(look.json.url); assert.equal(page.status, 200); assert.match(await page.text(), /Dekho Form/); assert.deepEqual(files(), [], 'looking publishes nothing'); assert.equal(JSON.parse(readFileSync(join(root, `content/posts/${slug}.json`), 'utf8')).status, 'draft');
+  const p = (await call('save', { post: { ...d.post, status: 'published' }, was: slug, rev: d.rev })).json, seen = files(); for (const f of [`${slug}/index.html`, 'index.html', 'sitemap.xml', 'search-index.json', 'latest-jobs/index.html']) assert.ok(seen.includes(f), f); assert.match(readFileSync(join(out, slug, 'index.html'), 'utf8'), /Test Board Clerk Online Form/);
+  assert.equal((await call('save', { post: { ...p.post, status: 'draft' }, was: slug, rev: p.rev })).code, 200); assert.deepEqual(files(), [], 'gone from every page'); assert.match(readFileSync(join(root, 'data/audit.jsonl'), 'utf8'), /साइट से हटाकर ड्राफ्ट/);
 });

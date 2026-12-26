@@ -13,7 +13,7 @@ const PHONE = 'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML
 const WAYS = { 'कंप्यूटर': { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' }, 'मोबाइल': { 'User-Agent': PHONE }, 'Google से आया': { 'User-Agent': PHONE, Referer: 'https://www.google.com/' }, 'Google खुद': { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' } };
 const PRIVATE = ['/.git/config', '/data/admin.json', '/site.config.json', '/admin/', '/wp-login.php', '/_worker.js'];
 /** Read by the host itself and never served, or served only under another name. */
-const NOT_SERVED = new Set(['_headers', '.htaccess', '404.html']);
+const NOT_SERVED = new Set(['_headers', '_redirects', '.htaccess', '404.html']);
 
 export async function checkLive({ root = ROOT, dir = join(root, 'live'), base, sample = 10, fetchFn = fetch, pick = Math.random, git = runGit } = {}) {
   const site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8')); base ??= new URL(site.url).origin; const bad = [], note = [];

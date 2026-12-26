@@ -33,6 +33,8 @@ export function slugify(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 }
 
+/** What hacked sites get filled with: betting pages and Japanese / Chinese shop text. Neither belongs in a post or a vacancy here. */
+export const SPAM = /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
 export const HI_MONTHS = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
 /** True only for a real calendar date written YYYY-MM-DD. */
@@ -75,6 +77,8 @@ export const bodyLinks = (t) => [...String(t ?? '').matchAll(BODY_LINK)].map((m)
 export const examKey = (exam) => String(exam || '').replace(/-(19|20)\d\d(-(19|20)?\d\d)?$/, '');
 export const examName = (key) => key.split('-').map((w) => (w.length <= 4 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ');
 
+/** Shortened at the end of a word. */
+export const brief = (t, n = 155) => { const s = String(t).replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s,;:।.-]+$/, '') + '…'; };
 export const inr = (n) => Number(n).toLocaleString('en-IN');
 
 /** ' lang="en"' for a text without a single Hindi letter, so that a screen reader does not read English with a Hindi voice. */

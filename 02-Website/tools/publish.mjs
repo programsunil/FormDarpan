@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { build, writeChanged } from '../build.mjs';
 import { scanFiles, sha256 } from '../src/lib/scan.mjs';
 import { runGit, compareTree, treeOk, plantedIn, blob } from './git.mjs';
+import { createStore } from '../admin/store.mjs';
 import { dateHi, todayIST, plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,7 +32,7 @@ export function identity(root) {
 export const codeMark = (code) => sha256(JSON.stringify(Object.entries(code).filter(([k]) => !k.startsWith('content/')).sort()));
 const differs = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).sort();
 /** The policy text as readers see it, without its date. */
-const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
+const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads', 'terms', 'disclaimer', 'copyright'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
 
 export function publish({ root = ROOT, send = false, accept = '', today, git = runGit, message = 'content update' } = {}) {
   const out = join(root, 'live'), seenFile = join(root, 'data', 'published.json'), say = [], json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d), stop = (...m) => ({ code: 1, text: [...say, ...m].join('\n') });
@@ -72,11 +73,12 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
 
   const w = writeChanged(out, r.files); say.push(`लाइव फोल्डर तैयार: ${r.pages} पेज, ${r.posts} पोस्ट; ${w.written} फाइलें बदलीं, ${w.removed} हटीं। स्कैन में कोई गड़बड़ी नहीं मिली।`);
   if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d, 20)}`); }
-  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(seenFile, JSON.stringify({ hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, policy: sent ? policy : seen.policy, at: new Date().toISOString() })); };
+  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(seenFile, JSON.stringify({ hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, sent: sent ? now.posts : seen.sent, policy: sent ? policy : seen.policy, at: new Date().toISOString() })); };
   if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
 
   if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');
   const planted = plantedIn(out); if (planted.length) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया: live फोल्डर की git सेटिंग में ऐसी चीज़ है जो हमने नहीं डाली:', ...planted, '06-Security की "हैक हो जाए तो" गाइड देखें।');
+  createStore(root).backup(json(join(root, 'data', 'prefs.json'), {}).backupDir); // what is about to go out can be brought back, also when it was changed outside the panel
   if (git(['rev-parse', '-q', '--verify', 'HEAD'], out).code) git(['symbolic-ref', 'HEAD', 'refs/heads/main'], out); // a fresh clone may start on another name, but the host listens to main
   const add = git(['add', '-A'], out); if (add.code) return stop(show(add.out));
   if (git(['diff', '--cached', '--quiet'], out).code) { const c = git(['commit', '-q', '-m', String(message).replace(/[\r\n]+/g, ' ').slice(0, 120)], out); if (c.code) return stop(show(c.out)); } else say.push('पिछली बार से कुछ नहीं बदला।');

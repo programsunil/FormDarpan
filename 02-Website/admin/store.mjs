@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
+import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
 import { isSlug, isDate, todayIST } from '../src/lib/util.mjs';
@@ -26,6 +27,8 @@ export function createStore(root) {
     list: () => loadPosts(posts, []),
     broken() { const b = []; loadPosts(posts, b); return b; },
     get(slug) { const f = fileOf(slug); return existsSync(f) ? cleanPost(JSON.parse(readFileSync(f, 'utf8'))) : null; },
+    /** Fingerprint of the file as it lies there, so that one window does not undo what another one saved. */
+    rev(slug) { const f = fileOf(slug); return existsSync(f) ? sha(readFileSync(f)).slice(0, 16) : ''; },
     /** `was` is the slug the editor opened ('' for a new post); it stops one post from silently replacing another. */
     save(p, was) {
       const f = fileOf(p.slug);
@@ -58,16 +61,21 @@ export function createStore(root) {
     saveVacancy(row, id = '', rev = '') {
       const j = vacRead();
       if (id || rev) { const i = vacAt(j, id, rev); vacAside(join(hist, '_vacancies'), row.id, [j.items[i]]); j.items[i] = row; }
-      else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`); else j.items.push(row);
+      else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`); else j.items.push(row = { ...row, addedOn: todayIST() });
       vacWrite({ ...j, updatedOn: todayIST() }); return { row, rev: revOf(row) };
     },
     dropVacancy(id, rev) { const j = vacRead(), i = vacAt(j, id, rev); return vacDrop({ ...j, updatedOn: todayIST() }, id, [i]); },
     /** Many rows in one step: all of it is written, or nothing. `replace` names every row as it was shown. */
     manyVacancies({ replace = [], add = [], drop = [] }) {
       const j = vacRead(), at = new Map(vacRows(j).map((x, i) => [x.row.id + ' ' + x.rev, i])), where = (x) => { const i = at.get(x.id + ' ' + x.rev); if (i === undefined) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं बदला। दोबारा देखकर करें'); return i; };
-      const r = replace.map((x) => [where(x), x.row]), d = new Set(drop.map(where)); if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
-      if (r.length) vacAside(join(hist, '_vacancies'), 'many', r.map(([i]) => j.items[i])); let file = ''; if (d.size) file = vacAside(join(trash, '_vacancies'), 'many', [...d].map((i) => j.items[i]));
-      for (const [i, row] of r) j.items[i] = row; vacWrite({ ...j, items: [...j.items.filter((_, i) => !d.has(i)), ...add], updatedOn: todayIST() }); return { file };
+      add = add.map((x) => ({ ...x, addedOn: todayIST() })); const r = replace.map((x) => [where(x), x.row]), d = new Set(drop.map(where)); if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
+      let was = '', file = ''; if (r.length) was = vacAside(join(hist, '_vacancies'), 'many', r.map(([i]) => j.items[i]), r.map(([, row]) => revOf(row))); if (d.size) file = vacAside(join(trash, '_vacancies'), 'many', [...d].map((i) => j.items[i]));
+      for (const [i, row] of r) j.items[i] = row; vacWrite({ ...j, items: [...j.items.filter((_, i) => !d.has(i)), ...add], updatedOn: todayIST() }); return { file, was };
+    },
+    /** Takes one step for many rows back. A row that was changed again since stays as it is. */
+    undoMany(file) {
+      if (!TRASH_RE.test(file)) throw new Error('गलत नाम'); const f = join(hist, '_vacancies', file); if (!existsSync(f)) throw moved('यह बदलाव अब नहीं मिला'); const { items, after } = JSON.parse(readFileSync(f, 'utf8')); if (!Array.isArray(after)) throw new Error('यह एक साथ किया बदलाव नहीं है');
+      const j = vacRead(), rows = vacRows(j); let n = 0; items.forEach((old, i) => { const at = rows.findIndex((x) => x.rev === after[i]); if (at >= 0) { j.items[at] = old; n++; } }); if (!n) throw moved('ये भर्तियाँ इस बीच फिर बदल चुकी हैं, इसलिए कुछ नहीं लौटाया'); vacWrite({ ...j, updatedOn: todayIST() }); return { n, left: items.length - n };
     },
     /** One fingerprint for the whole list: a preview is only carried out on the list it was made from. */
     vacMark(rows) { return sha(rows.map((x) => x.row.id + x.rev).join()).slice(0, 16); },
@@ -86,7 +94,7 @@ export function createStore(root) {
       const files = {}, skipped = []; const walk = (d, rel) => { for (const x of readdirSync(d, { withFileTypes: true })) { if (x.isDirectory()) walk(join(d, x.name), rel + x.name + '/'); else if (NAME.test(rel + x.name)) files[rel + x.name] = readFileSync(join(d, x.name), 'utf8'); else skipped.push(rel + x.name); } };
       walk(join(root, 'content'), 'content/');
       for (const f of ['site.config.json', 'official-domains.json']) if (existsSync(join(root, f))) files[f] = readFileSync(join(root, f), 'utf8');
-      const body = JSON.stringify({ made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
+      const body = JSON.stringify({ v: SHAPE, made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
       const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
       let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
       if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
@@ -103,11 +111,11 @@ export function createStore(root) {
 
   // The vacancy list is one file, also written by others. A change replaces its own row and leaves every other one exactly as it lies there; a damaged file is never written over.
   const moved = (m) => Object.assign(new Error(m), { code: 409 }), revOf = (row) => sha(JSON.stringify(row)).slice(0, 16);
-  function vacRead() { loadVacancies(vacFile); return existsSync(vacFile) ? JSON.parse(readFileSync(vacFile, 'utf8')) : { updatedOn: '', items: [] }; }
+  function vacRead() { loadVacancies(vacFile); return raise('list', existsSync(vacFile) ? JSON.parse(readFileSync(vacFile, 'utf8')) : { updatedOn: '', items: [] }); }
   function vacRows(j) { return j.items.map((x) => { const row = cleanVacancy(x); return { row, rev: revOf(row) }; }); }
   function vacAt(j, id, rev) { const rows = vacRows(j), i = rows.findIndex((x) => x.row.id === id && x.rev === rev); if (i < 0) throw moved(rows.some((x) => x.row.id === id) ? 'यह भर्ती इस बीच कहीं और से बदल गई है, इसलिए कुछ नहीं किया। "भर्ती सूची" दोबारा खोलकर नया रूप देखें, फिर बदलें' : 'यह भर्ती अब सूची में नहीं है। "भर्ती सूची" दोबारा खोलें'); return i; }
   function vacOver(rows, today) { const at = rows.flatMap(({ row }, i) => (isDate(row.applyEnd) && row.applyEnd < today ? [i] : [])); return { at, rev: at.length ? sha(at.map((i) => rows[i].row.id + rows[i].rev).join()).slice(0, 16) : '' }; }
-  function vacAside(dir, id, items) { mkdirSync(dir, { recursive: true }); const file = `${isSlug(id) ? id : 'row'}.${stamp()}.json`; writeFileSync(join(dir, file), JSON.stringify({ items }, null, 2) + '\n', { flush: true }); return file; }
+  function vacAside(dir, id, items, after) { mkdirSync(dir, { recursive: true }); const file = `${isSlug(id) ? id : 'row'}.${stamp()}.json`; writeFileSync(join(dir, file), JSON.stringify({ items, after }, null, 2) + '\n', { flush: true }); return file; }
   function vacDrop(j, id, at) { const file = vacAside(join(trash, '_vacancies'), id, at.map((i) => j.items[i])), gone = new Set(at); vacWrite({ ...j, items: j.items.filter((_, i) => !gone.has(i)) }); return file; }
   function vacWrite(j) { const text = JSON.stringify(j, null, 2) + '\n'; writeSafe(vacFile, text); mark('_vacancies', text); }
   return store;
@@ -115,7 +123,7 @@ export function createStore(root) {
 
 /** Checks a backup file and returns its contents. */
 export function readBackup(text) {
-  const b = JSON.parse(text);
+  const b = JSON.parse(text); if (b && typeof b === 'object') raise('backup', b);
   if (!b?.files || typeof b.made !== 'string' || sha(JSON.stringify(b.files)) !== b.sha256) throw new Error('बैकअप फाइल खराब है (fingerprint नहीं मिला)');
   return b;
 }

@@ -31,7 +31,8 @@ export function finderPage(ctx) {
 <p><label class="inline"><input type="checkbox" id="relax"> मुझे आरक्षण या दूसरी छूट मिलती है (ज़्यादा उम्र वाली भर्ती भी दिखाएँ)</label></p>
 <p><button class="btn" type="submit">मेरी भर्तियाँ दिखाएँ</button></p></form>
 <p id="found" class="lead" role="status"></p><section class="news"><ul id="hits"></ul></section><h2 class="vh">भर्तियाँ</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी नतीजे देखें</a></p>
-<p class="note">यह सिर्फ मदद के लिए है। अंतिम योग्यता आधिकारिक नोटिस से ही तय होगी।</p>`) });
+<p class="note">यह सिर्फ मदद के लिए है। अंतिम योग्यता आधिकारिक नोटिस से ही तय होगी।</p>
+<section class="links2"><h2>पढ़ाई के हिसाब से सूची</h2><ul>${EDU.filter((q) => ctx.groups.qual[q]).map((q) => html`<li><a href="/yogyata/${q}/">${QUALS[q].hi}</a></li>`)}</ul></section>`) });
 }
 
 export function toolsPage(ctx) {

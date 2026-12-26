@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from '../build.mjs';
-import { sandbox, post, TODAY } from './helpers.mjs';
+import { sandbox, post, TODAY, ROOT } from './helpers.mjs';
+import { cleanPost, checkPost } from '../src/lib/content.mjs';
 
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const read = (d, f) => readFileSync(join(d, 'dist', f), 'utf8');
@@ -47,4 +48,14 @@ test('progress line: no "date still to come" for a stage that is already over', 
   assert.deepEqual(steps('r-ahead'), ['एडमिट कार्ड', 'परीक्षा', 'रिजल्ट?']);
   assert.deepEqual(steps('r-form'), ['आवेदन शुरू', 'आखिरी तारीख', 'एडमिट कार्ड?', 'परीक्षा?', 'रिजल्ट?']);
   assert.deepEqual(steps('r-exam'), ['आखिरी तारीख', 'एडमिट कार्ड?', 'परीक्षा', 'रिजल्ट?']);
+});
+
+test('what the site keeps in the browser stands by name on the cookie page; nothing else is kept', () => {
+  const src = join(ROOT, 'src/assets'), all = readdirSync(src).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(src, f), 'utf8')).join('\n'), page = readFileSync(join(ROOT, 'content/pages/cookies-and-ads.md'), 'utf8');
+  const keys = new Set([...all.matchAll(/(?:localStorage\.(?:setItem|getItem|removeItem)\(|KEY = |read\(|CACHE = |HELP = )'([\w-]+)'/g)].map((m) => m[1])); assert.deepEqual([...keys].sort(), ['fd-list', 'help-v1', 'pages-v5', 'saved']); for (const k of keys) assert.ok(page.includes(`| ${k} |`), k); assert.ok(!/document\.cookie|sessionStorage|indexedDB/.test(all));
+});
+test('practice questions: checked, shown with the answer closed, marked as our own', (t) => {
+  const q = { q: 'बिहार की राजधानी?', options: ['गया', 'पटना', 'आरा'], answer: 1, why: 'पटना राजधानी है।' }, err = (x) => checkPost(cleanPost(post({ practice: [{ ...q, ...x }] })), { today: TODAY }).errors; assert.deepEqual(err({}), []);
+  for (const x of [{ answer: 3 }, { answer: '' }, { options: ['एक'] }, { options: ['क', 'क'] }, { q: '' }]) assert.ok(err(x).length, JSON.stringify(x)); const dir = sandbox(t, { posts: [post({ practice: [q, { ...q, q: EVIL, why: EVIL }] })] }); build({ root: dir, out: join(dir, 'dist'), today: TODAY }); const s = read(dir, 'test-board-clerk/index.html');
+  assert.match(s, /<details><summary>उत्तर देखें<\/summary><p><b>B: पटना<\/b>/); assert.match(s, /हमने खुद बनाए हैं/); assert.ok(!s.includes('<script>alert') && !/<details open/.test(s));
 });

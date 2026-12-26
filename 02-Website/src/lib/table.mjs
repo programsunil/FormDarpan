@@ -6,15 +6,15 @@ import { isDate, dateHi, HI_MONTHS } from './util.mjs';
 
 /** [field, heading in the table]. A heading may also be written as the field's own name. */
 export const COLUMNS = [['id', 'पहचान (id)'], ['titleHi', 'भर्ती का नाम (हिंदी)'], ['title', 'भर्ती का नाम (अंग्रेज़ी)'], ['orgHi', 'विभाग (हिंदी)'], ['org', 'विभाग (अंग्रेज़ी)'], ['posts', 'कुल पद'], ['state', 'राज्य'], ['level', 'स्तर'], ['place', 'जगह'], ['quals', 'योग्यता'], ['kind', 'प्रकार'], ['mode', 'आवेदन का तरीका'],
-  ['applyStart', 'आवेदन शुरू'], ['applyEnd', 'आखिरी तारीख'], ['notice', 'नोटिस का पता'], ['apply', 'आवेदन का पता'], ['advt', 'विज्ञापन संख्या'], ['note', 'ध्यान दें'], ['proof', 'नोटिस में कहाँ लिखा है'], ['checkedOn', 'मिलान की तारीख'], ['post', 'हमारी पोस्ट'], ['hidden', 'छिपी हुई']];
+  ['applyStart', 'आवेदन शुरू'], ['applyEnd', 'आखिरी तारीख'], ['notice', 'नोटिस का पता'], ['apply', 'आवेदन का पता'], ['advt', 'विज्ञापन संख्या'], ['note', 'ध्यान दें'], ['proof', 'नोटिस में कहाँ लिखा है'], ['checkedOn', 'मिलान की तारीख'], ['checkedBy', 'किसने मिलाया'], ['addedOn', 'सूची में कब आई'], ['post', 'हमारी पोस्ट'], ['hidden', 'छिपी हुई']];
 export const LABEL = Object.fromEntries(COLUMNS);
-const MAPS = { state: STATES, level: LEVELS, kind: KINDS, mode: MODES }, DATES = new Set(['applyStart', 'applyEnd', 'checkedOn']);
+const MAPS = { state: STATES, level: LEVELS, kind: KINDS, mode: MODES }, DATES = new Set(['applyStart', 'applyEnd', 'checkedOn', 'addedOn']);
 const same = (s) => String(s).normalize('NFC').toLowerCase().replace(/\u093c/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
 
 /** What a cell shows: words instead of codes, and dates with the month in Hindi, which Excel leaves alone. */
 export function show(k, v) {
   if (MAPS[k]) return MAPS[k][v] ?? v ?? ''; if (k === 'quals') return (v ?? []).map((q) => QUAL_SHORT[q] ?? q).join(', ');
-  if (DATES.has(k)) return isDate(v) ? dateHi(v) : v ?? ''; if (k === 'hidden') return v ? 'हाँ' : ''; return v === null || v === undefined ? '' : String(v);
+  if (DATES.has(k)) return isDate(v) ? dateHi(v) : v ?? ''; if (k === 'hidden') return v ? 'हाँ' : ''; if (k === 'checkedBy') return v === 'owner' ? 'मैंने' : ''; return v === null || v === undefined ? '' : String(v);
 }
 // A cell that starts like a formula gets an apostrophe in front, otherwise Excel would run it.
 const cell = (s) => { const t = /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return /[",\r\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t; };
@@ -52,7 +52,7 @@ export function readTable(text) {
       if (MAPS[k]) { row[k] = s ? find(MAPS[k], s) ?? '' : ''; if (s && !row[k]) errors.push(`${LABEL[k]}: "${s.slice(0, 40)}" समझ नहीं आया`); }
       else if (k === 'quals') { const w = s.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean); row.quals = [...new Set(w.map((x) => QUAL_WORDS[same(x)]).filter(Boolean))]; for (const x of w) if (!QUAL_WORDS[same(x)]) errors.push(`योग्यता: "${x.slice(0, 40)}" समझ नहीं आई`); }
       else if (DATES.has(k)) { const [d, look] = s ? readDate(s) : ['', '']; row[k] = d; if (s && !d) errors.push(`${LABEL[k]}: "${s.slice(0, 40)}" तारीख नहीं है। ऐसे लिखें: 5 जनवरी 2027`); if (look) warnings.push(`${LABEL[k]}: ${look}`); }
-      else if (k === 'hidden') row.hidden = /^(हाँ|हां|ha|haan|yes|true|1)$/i.test(s.normalize('NFC')); else if (k === 'posts') row.posts = s.replace(/,/g, ''); else row[k] = s; });
+      else if (k === 'hidden') row.hidden = /^(हाँ|हां|ha|haan|yes|true|1)$/i.test(s.normalize('NFC')); else if (k === 'checkedBy') row.checkedBy = ['मैंने', 'owner', 'maine'].some((x) => same(x) === same(s)) ? 'owner' : ''; else if (k === 'posts') row.posts = s.replace(/,/g, ''); else row[k] = s; });
     rows.push({ line: i + 1, row, errors, warnings }); }
   return { columns, unknown, rows };
 }

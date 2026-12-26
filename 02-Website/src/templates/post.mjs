@@ -1,4 +1,4 @@
-import { html, raw, dateHi, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween } from '../lib/util.mjs';
+import { html, raw, dateHi, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween, brief } from '../lib/util.mjs';
 import { TYPES, STATES, QUAL_SHORT, LINK_KINDS, DATE_FIELDS, officialKind } from '../lib/taxonomy.mjs';
 import { md } from '../lib/markdown.mjs';
 import { layout, band, adSlot } from './layout.mjs';
@@ -75,7 +75,7 @@ export function postPage(ctx, p) {
   const share = 'https://wa.me/?text=' + encodeURIComponent(`${name}\n${url}`);
   const report = ctx.site.email.includes('CHANGE-ME') ? '/contact/' : `mailto:${ctx.site.email}?subject=${encodeURIComponent('गलती: ' + p.slug)}`;
   const ageShown = age.min !== null || age.max !== null || age.note, dated = dates.length || p.otherDates.length;
-  const toc = [[dated, 'h-dates', 'तारीखें'], [p.fees.length || p.feeNote, 'h-fee', 'फीस'], [ageShown, 'h-age', 'उम्र'], [p.tables.length, 'h-t0', p.type === 'job' ? 'पद' : 'तालिका'], [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'], [p.selection.length, 'h-sel', 'चयन'], [links.length, 'h-links', 'लिंक'], [p.faq.length, 'h-faq', 'सवाल']].filter((x) => x[0]);
+  const toc = [[dated, 'h-dates', 'तारीखें'], [p.fees.length || p.feeNote, 'h-fee', 'फीस'], [ageShown, 'h-age', 'उम्र'], [p.tables.length, 'h-t0', p.type === 'job' ? 'पद' : 'तालिका'], [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'], [p.selection.length, 'h-sel', 'चयन'], [links.length, 'h-links', 'लिंक'], [p.practice.length, 'h-prac', 'अभ्यास'], [p.faq.length, 'h-faq', 'सवाल']].filter((x) => x[0]);
   // An empty field must not look like "free" or "no limit".
   const unsure = ['job', 'admission'].includes(p.type) && !p.cancelled ? [[p.fees.length || p.feeNote, 'फीस'], [age.min !== null || age.max !== null || age.note, 'उम्र'], [p.quals.length, 'पढ़ाई'], [p.type !== 'job' || p.totalPosts !== null || p.tables.length, 'पदों की संख्या'], [isDate(p.dates.applyEnd), 'आखिरी तारीख']].filter(([has]) => !has).map(([, n]) => n) : [];
   const channels = [[ctx.site.social.whatsapp, 'WhatsApp चैनल'], [ctx.site.social.telegram, 'Telegram चैनल']].filter(([u]) => u);
@@ -90,7 +90,7 @@ ${p.cancelled ? html`<p class="warn"><b>यह भर्ती रद्द ह�
 <dl class="nums">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 ${unsure.length ? html`<p class="note">इन बातों की पुष्टि नहीं हो पाई: ${unsure.join(', ')}। आधिकारिक नोटिस में देखें।</p>` : ''}
 <p class="lead">${p.summary}</p>
-<p class="stamp">${chip(ctx, p)} <span>अपडेट: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>नोटिस से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time></span></p>
+<p class="stamp">${chip(ctx, p)} <span>अपडेट: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>नोटिस से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time>${p.checkedBy === 'owner' ? '' : ', कंप्यूटर से'}</span></p>
 <p class="pair"><button class="mini" type="button" data-save hidden>मेरी सूची में रखें</button>${!p.cancelled && isDate(p.dates.applyEnd) && p.dates.applyEnd >= ctx.today ? html` <button class="mini" type="button" data-ics="${p.dates.applyEnd}" hidden>कैलेंडर में याद दिलाएँ</button>` : ''}</p>
 ${toc.length > 2 ? html`<nav class="toc" aria-label="इस पेज में"><ol>${toc.map(([, id, t]) => html`<li><a href="#${id}">${t}</a></li>`)}</ol></nav>` : ''}
 ${route(ctx, p, siblings)}
@@ -105,6 +105,7 @@ ${p.selection.length ? html`<section aria-labelledby="h-sel"><h2 id="h-sel">च�
 ${p.howTo.length ? html`<section aria-labelledby="h-how"><h2 id="h-how">${p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'}</h2><ol class="steps">${p.howTo.map((s) => html`<li>${s}</li>`)}</ol></section>` : ''}
 ${p.documents.length ? html`<section aria-labelledby="h-doc"><h2 id="h-doc">ये कागज़ पास रखें</h2><ul class="ticks">${p.documents.map((s) => html`<li>${s}</li>`)}</ul><p><a href="/tools/photo-resize/">फोटो और हस्ताक्षर का साइज़ छोटा करें</a></p></section>` : ''}
 ${links.length ? html`<section aria-labelledby="h-links"><h2 id="h-links">ज़रूरी लिंक</h2><ul class="golist">${links.map((l) => linkRow(ctx, l))}</ul></section>` : ''}
+${p.practice.length ? html`<section aria-labelledby="h-prac"><h2 id="h-prac">अभ्यास प्रश्न</h2><p class="note">ये ${p.practice.length} सवाल हमने खुद बनाए हैं। ये किसी पुराने या आने वाले पेपर के नहीं हैं।</p><ol class="quiz">${p.practice.map((x) => html`<li><p>${x.q}</p><ul>${x.options.map((o, k) => html`<li><b>${'ABCDE'[k]}</b> ${o}</li>`)}</ul><details><summary>उत्तर देखें</summary><p><b>${'ABCDE'[x.answer]}: ${x.options[x.answer]}</b>${x.why ? html`<br>${x.why}` : ''}</p></details></li>`)}</ol></section>` : ''}
 ${p.faq.length ? html`<section aria-labelledby="h-faq"><h2 id="h-faq">लोग यह पूछते हैं</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
 ${ad('postEnd')}
 <section class="trust" aria-labelledby="h-src"><h2 id="h-src">यह जानकारी कहाँ से ली</h2><ul>${p.sources.map((s) => html`<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${s.name || hostOf(s.url)}</a> <small>${hostOf(s.url)}</small></li>`)}</ul>
@@ -119,5 +120,5 @@ ${siblings.length ? html`<section class="news"><h2>इसी भर्ती क
 ${ctx.groups.exam[examKey(p.exam)] ? html`<p class="all"><a href="/pariksha/${examKey(p.exam)}/">${examName(examKey(p.exam))} की सभी सूचनाएँ, हर साल की</a></p>` : ''}
 ${more.length ? html`<section class="lvl"><h2>${STATES[p.state]} की और भर्तियाँ</h2>${rows(ctx, more)}</section>` : ''}
 ${related.length ? html`<section class="news"><h2>ये भी देखें</h2><ul>${related.map((x) => newsItem(ctx, x))}</ul></section>` : ''}</div>`;
-  return layout(ctx, { cls: buttons.length ? 'one bar' : 'one', title: name, desc: `${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : ''}${p.summary}`.slice(0, 158), path: `/${p.slug}/`, body, ogType: 'article', noindex: p.sample, modified: p.updatedOn || p.createdOn, crumbs, ld: p.sample ? [] : postLd(ctx, { ...p, title: name }) });
+  return layout(ctx, { cls: buttons.length ? 'one bar' : 'one', title: name, desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : ''}${p.summary}`), path: `/${p.slug}/`, body, ogType: 'article', noindex: p.sample, modified: p.updatedOn || p.createdOn, crumbs, ld: p.sample ? [] : postLd(ctx, { ...p, title: name }) });
 }

@@ -47,7 +47,7 @@ export const wayText = (ctx, r) => (r.applyStart > ctx.today ? `फॉर्म 
 /** A vacancy. The same line is drawn in the browser by lookup.js: change both. */
 export function row(ctx, r) {
   const to = r.page || r.notice || r.apply;
-  return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}">
+  return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
 ${daysCell(ctx, r)}
 <div class="t"><h3><a href="${to}"${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${shortName(r.titleHi)}</a></h3><p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>पद</i>` : html`<i>पद नोटिस में</i>`}</b><span>${qualText(r.quals)}</span></p>
@@ -56,7 +56,7 @@ ${daysCell(ctx, r)}
 }
 export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
 /** The same facts for the browser, with short names because there are many of them. */
-export const packed = (r) => { const o = { i: r.id, t: shortName(r.titleHi), o: whoText(r), s: r.state, l: r.level, k: r.kind, q: r.quals, n: r.posts || 0, b: r.applyStart, e: r.applyEnd, u: r.notice, a: r.apply, m: r.mode, w: r.note, d: r.advt, g: r.page || '', p: r.was || '', c: r.checkedOn || '', x: `${r.org} ${r.title}` }; for (const k of Object.keys(o)) if (o[k] === '') delete o[k]; return o; };
+export const packed = (r) => { const o = { i: r.id, t: shortName(r.titleHi), o: whoText(r), s: r.state, l: r.level, k: r.kind, q: r.quals, n: r.posts || 0, b: r.applyStart, e: r.applyEnd, u: r.notice, a: r.apply, m: r.mode, w: r.note, d: r.advt, g: r.page || '', p: r.was || '', c: r.checkedOn || '', h: r.checkedBy === 'owner' ? 1 : '', x: `${r.org} ${r.title}` }; for (const k of Object.keys(o)) if (o[k] === '') delete o[k]; return o; };
 const examsOf = new WeakMap();
 /** Exams that are still to come, by date. Two posts about the same exam on the same day are one line; the newer post wins.
     Every page asks for this list (the menu needs it), so it is made once per build. */

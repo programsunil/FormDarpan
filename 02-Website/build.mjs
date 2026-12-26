@@ -4,11 +4,11 @@ import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
-import { todayIST, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
+import { todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
 import { TYPES, STATES, QUALS, nameProblem } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts } from './src/lib/vacancies.mjs';
-import { cloudflareHeaders, htaccess, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
+import { cloudflareHeaders, htaccess, redirectText, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
 import { homePage, lastDatePage } from './src/templates/home.mjs';
 import { postPage } from './src/templates/post.mjs';
 import { listPages } from './src/templates/list.mjs';
@@ -92,18 +92,22 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   const biggest = Object.fromEntries(Object.entries(near.state).map(([s, l]) => [s, [...l].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, 12)]));
   const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, sites, year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
 
-  const newest = posts[0]?.updatedOn || posts[0]?.createdOn || today;
+  // When a page last changed, as far as we know it: the newest date among the things it shows. Unknown stays empty, never "today".
+  const fresh = (ps, rs = []) => [...ps.map((p) => p.updatedOn || p.createdOn), ...rs.map((r) => r.checkedOn)].filter((d) => isDate(d) && d <= today).reduce((a, b) => (a > b ? a : b), '');
+  /** Different things on a list; an open form of our own stands in both lists and counts once. */
+  const entries = (ps, rs = []) => ps.length + rs.filter((r) => !ps.some((p) => r.page === `/${p.slug}/`)).length;
+  const newest = fresh(posts, rows);
   page('/', homePage(ctx), { mod: newest });
   for (const p of posts) { let body; try { body = postPage(ctx, p); } catch (e) { throw new Error(`${p.slug}: ${e.message}`); } page(`/${p.slug}/`, body, { mod: p.updatedOn || p.createdOn }); }
   const lists = [
     ...Object.entries(TYPES).map(([k, T]) => ({ base: `/${T.path}/`, title: `${T.hi} (${T.en}) ${ctx.year}`, desc: `${T.hi} की ताज़ा सूची, आखिरी तारीख और आधिकारिक लिंक के साथ।`, intro: k === 'job' ? 'आखिरी तारीख के क्रम में। पंचायत से केंद्र तक सभी भर्तियाँ "भर्तियाँ" पेज पर हैं।' : 'सबसे नई सूचना सबसे ऊपर है। हर पेज पर आधिकारिक स्रोत और मिलान की तारीख लिखी है।', posts: ['result', 'answer-key'].includes(k) ? posts.filter((p) => p.type === k).sort((a, b) => (b.dates.resultDate || b.updatedOn || b.createdOn).localeCompare(a.dates.resultDate || a.updatedOn || a.createdOn)) : posts.filter((p) => p.type === k), rows: k === 'job' ? rows.filter((r) => r.page && r.kind !== 'admission') : [] })),
-    ...Object.keys(groups.state).map((s) => ({ base: `/state/${s}/`, title: `${STATES[s]}: सरकारी भर्ती और रिजल्ट`, desc: `${STATES[s]} की खुली सरकारी भर्तियाँ, पंचायत और जिले से लेकर राज्य तक, आखिरी तारीख के साथ। एडमिट कार्ड और रिजल्ट भी।`, intro: near.state[s] ? `${near.state[s].length} खुली भर्तियाँ, सबसे छोटे स्तर से ऊपर की ओर।` : `${STATES[s]} से जुड़ी सभी सूचनाएँ, नई सबसे ऊपर।`, posts: groups.state[s], rows: near.state[s] || [], grouped: true, query: `#state=${s}`, thin: groups.state[s].length + (near.state[s]?.length || 0) < 5 })),
-    ...Object.keys(groups.qual).map((q) => ({ base: `/yogyata/${q}/`, title: `${QUALS[q].hi} के लिए सरकारी भर्ती`, desc: `${QUALS[q].hi} उम्मीदवारों के लिए सरकारी भर्ती की सूची।`, intro: `जो भर्तियाँ ${QUALS[q].hi} वाले भर सकते हैं, आखिरी तारीख के क्रम में।`, posts: groups.qual[q], rows: near.qual[q], query: `#edu=${q}`, thin: groups.qual[q].length + near.qual[q].length < 5 })),
+    ...Object.keys(groups.state).map((s) => ({ base: `/state/${s}/`, title: `${STATES[s]}: सरकारी भर्ती और रिजल्ट`, desc: `${STATES[s]} की खुली सरकारी भर्तियाँ, पंचायत और जिले से लेकर राज्य तक, आखिरी तारीख के साथ। एडमिट कार्ड और रिजल्ट भी।`, intro: near.state[s] ? `${near.state[s].length} खुली भर्तियाँ, सबसे छोटे स्तर से ऊपर की ओर।` : `${STATES[s]} से जुड़ी सभी सूचनाएँ, नई सबसे ऊपर।`, posts: groups.state[s], rows: near.state[s] || [], grouped: true, query: `#state=${s}`, thin: entries(groups.state[s], near.state[s]) < 5 })),
+    ...Object.keys(groups.qual).map((q) => ({ base: `/yogyata/${q}/`, title: `${QUALS[q].hi} के लिए सरकारी भर्ती`, desc: `${QUALS[q].hi} उम्मीदवारों के लिए सरकारी भर्ती की सूची।`, intro: `जो भर्तियाँ ${QUALS[q].hi} वाले भर सकते हैं, आखिरी तारीख के क्रम में।`, posts: groups.qual[q], rows: near.qual[q], query: `#edu=${q}`, thin: entries(groups.qual[q], near.qual[q]) < 5 })),
     // One lasting address per exam, whatever the year: links and trust collect here instead of starting again each time.
     ...Object.keys(groups.exam).map((k) => ({ base: `/pariksha/${k}/`, title: `${examName(k)}: भर्ती, एडमिट कार्ड, रिजल्ट और सिलेबस`, desc: `${examName(k)} की सभी सूचनाएँ एक जगह: आवेदन, परीक्षा की तारीख, एडमिट कार्ड, आंसर की और रिजल्ट।`, intro: `${examName(k)} से जुड़ी हर सूचना यहीं जुड़ती रहेगी, नई सबसे ऊपर। पुराने साल की सूचनाएँ भी यहीं मिलेंगी।`, posts: groups.exam[k], thin: groups.exam[k].length < 3 })),
   ];
-  for (const l of lists) for (const x of listPages(ctx, l)) page(x.path, x.html, { mod: l.posts[0]?.updatedOn || '' });
-  for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: today });
+  for (const l of lists) for (const x of listPages(ctx, l)) page(x.path, x.html, { mod: fresh(l.posts, l.rows) });
+  for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: fresh([], rows) });
   page('/last-date/', lastDatePage(ctx), { mod: newest });
   page('/search/', pages.searchPage(ctx)); page('/mere-liye/', pages.finderPage(ctx)); page('/tools/', pages.toolsPage(ctx));
   page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/asli-site/', pages.realSitePage(ctx)); page('/exam-calendar/', pages.examPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false }); page('/offline/', pages.offlinePage(ctx), { sitemap: false });
@@ -132,8 +136,12 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   put('robots.txt', `User-agent: *\nAllow: /\n${site.blockAiTraining ? `\n# These collect text to train AI models. Search engines are not affected.\n${training.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /\n` : ''}\nSitemap: ${base}/sitemap.xml\n`);
   if (site.ads.mode === 'live') put('ads.txt', [`google.com, ${site.ads.client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`, ...site.ads.extraAdsTxt].join('\n') + '\n');
   if (!hasPlaceholder(site.securityEmail)) put('.well-known/security.txt', `Contact: mailto:${site.securityEmail}\nExpires: ${new Date(Date.parse(today) + 330 * 864e5).toISOString()}\nPreferred-Languages: hi, en\nCanonical: ${base}/.well-known/security.txt\n`);
+  // Old addresses of posts that were renamed, merged or removed: content/pages/redirects.json, { "old-slug": "/new-page/" }.
+  const moveFile = join(root, 'content', 'pages', 'redirects.json'), moves = existsSync(moveFile) ? Object.entries(readJson(moveFile)) : [];
+  for (const [from, to] of moves) if (!isSlug(from) || files.has(`${from}/index.html`) || !/^\/(?:[a-z0-9-]+\/)*$/.test(to) || !files.has(`${to.slice(1)}index.html`)) throw new Error(`redirects.json: "${from}" से "${to}" नहीं भेज सकते। पुराना पता किसी चालू पेज का न हो, और नया पता हमारा ही चालू पेज हो`);
+  if (moves.length) put('_redirects', redirectText(moves));
   put('speculation.json', JSON.stringify(SPECULATION));
-  put('_headers', cloudflareHeaders(site)); put('.htaccess', htaccess(site));
+  put('_headers', cloudflareHeaders(site)); put('.htaccess', htaccess(site, moves));
   put('site.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, start_url: '/', scope: '/', display: 'minimal-ui', lang: 'hi', background_color: '#47102f', theme_color: '#47102f', icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })) }));
   for (const s of [192, 512]) put(`icon-${s}.png`, png(s, s, '#47102f', emblem(s * 0.2, s * 0.2, s * 0.6)));
   // The picture for shared links carries the name, so it belongs to that name only: after a new name the drawn mark is used until a new picture is made.

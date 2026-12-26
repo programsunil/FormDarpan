@@ -17,7 +17,7 @@
 4. Category में **Registrar** या **Domain registration** जैसा विकल्प चुनें। न मिले तो **Billing** रहने दें।
 5. डोमेन पूछे तो `formdarpan.com` चुनें।
 6. नीचे वाला विषय और संदेश डालें और तीन खाली जगह भरें।
-7. **Submit Case** दबाएँ। मिला हुआ case number लिख लें।
+7. **Submit Case** दबाएँ। मिला हुआ case number और तारीख [खातों की सूची](../00-Yojana/03-khaton-ki-suchi.md) में डोमेन वाली लाइन में लिख लें।
 
 ## तीन जगह भरें
 

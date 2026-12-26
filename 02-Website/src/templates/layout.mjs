@@ -35,7 +35,7 @@ export function layout(ctx, { title, desc, path, body, ld = [], crumbs = [], noi
   const abs = (p) => ctx.base + p;
   const crumbLd = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'होम'], ...crumbs].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) }] : [];
   const adsLive = ads && site.ads.mode === 'live' && site.ads.client && String(body).includes('class="adsbygoogle"'); // no ad on the page, no ad company on the page
-  const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
+  const fullTitle = path === '/' || [...title].length > 55 ? title : `${title} | ${site.name}`; // a long title needs its room for itself
   return '<!doctype html>\n' + html`<html lang="hi">
 <head>
 <meta charset="utf-8">

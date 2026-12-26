@@ -58,7 +58,7 @@ const Lookup = (() => {
   const link = (href, text, out = true) => { const a = make('a', '', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
   /** One vacancy, the same line as row() in parts.mjs. */
   function row(v) {
-    const li = make('li'), n = v.e ? left(v.e) : 0, soon = v.b && v.b > now(); li.id = 'v-' + v.i; Object.assign(li.dataset, { n: v.n, b: v.b || '', a: v.d || '', s: STATE[v.s], c: v.c || '' });
+    const li = make('li'), n = v.e ? left(v.e) : 0, soon = v.b && v.b > now(); li.id = 'v-' + v.i; Object.assign(li.dataset, { n: v.n, b: v.b || '', a: v.d || '', s: STATE[v.s], c: v.c || '' }); if (v.h) li.dataset.h = 1;
     const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'जल्द' : 'खुली') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'तारीख नोटिस में' : n < 2 ? 'तक ही' : 'दिन'));
     if (v.e) { cell.dataset.end = v.e; const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
     const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); who.append(' ', make('span', '', v.o));

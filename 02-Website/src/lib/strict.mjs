@@ -2,7 +2,7 @@
 // it knows exactly what our own generator writes, and refuses everything else.
 // A new tag or attribute in a template must therefore be added here too, otherwise publishing stops.
 import { createHash } from 'node:crypto';
-import { cloudflareHeaders, htaccess, SPECULATION } from './headers.mjs';
+import { cloudflareHeaders, htaccess, redirectText, SPECULATION } from './headers.mjs';
 import { officialKind, STATES, QUALS } from './taxonomy.mjs';
 import { KINDS, LEVELS, MODES } from './vacancies.mjs';
 import { hostOf, safeUrl, isDate } from './util.mjs';
@@ -24,7 +24,7 @@ const TAGS = {
   select: { id: /^st$/, name: /^state$/, 'aria-label': any }, option: { value: any }, label: { class: any, for: word },
   svg: { class: /^(mark|i)$/, viewbox: any, 'aria-hidden': /^true$/, focusable: /^false$/ }, path: { d: any, stroke: any, 'stroke-width': num, fill: any }, rect: { x: num, y: num, width: num, height: num, rx: num, fill: any }, circle: { cx: num, cy: num, r: num, fill: any },
   aside: { class: /^(ad|side)$/, 'aria-label': any }, ins: { class: /^adsbygoogle$/, 'data-ad-client': any, 'data-ad-slot': num, 'data-tag-for-age-treatment': /^2$/ },
-  header: { class: any }, footer: { class: any }, main: { id: /^main$/, class: any }, div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day }, dl: { class: any }, ul: { class: any, id: /^(hits|saved|hosts|moved)$/ }, li: { class: any, 'data-h': /^[a-z0-9.-]{4,80}$/, 'data-now': /^[a-z0-9.-]{4,80}$/, 'data-dead': yes, id: /^v-[a-z0-9-]{1,90}$/, 'data-on': date, 'data-d': date, 'data-m': any, 'data-n': num, 'data-b': day, 'data-a': any, 'data-s': any, 'data-c': day }, small: { class: any },
+  header: { class: any }, footer: { class: any }, main: { id: /^main$/, class: any }, div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day }, dl: { class: any }, ul: { class: any, id: /^(hits|saved|hosts|moved)$/ }, li: { class: any, 'data-h': /^(1|[a-z0-9.-]{4,80})$/, 'data-now': /^[a-z0-9.-]{4,80}$/, 'data-dead': yes, id: /^v-[a-z0-9-]{1,90}$/, 'data-on': date, 'data-d': date, 'data-m': any, 'data-n': num, 'data-b': day, 'data-a': any, 'data-s': any, 'data-c': day }, small: { class: any },
   article: { class: any, 'data-slug': word, 'data-title': any }, section: { class: any, id: /^(top|admit|result|help)$/, 'aria-label': any, 'aria-labelledby': word }, nav: { class: any, id: /^pages$/, 'aria-label': any },
   span: { class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day }, time: { datetime: date }, i: { lang: /^en$/ },
   p: { class: any, lang: /^en$/, id: /^(said|found|saved-none|out|on|none|more)$/, role: /^status$/, hidden: empty, 'data-end': date }, h1: heading, h2: heading, h4: {},
@@ -33,7 +33,7 @@ const TAGS = {
 const ROBOTS = ['noindex, follow', 'index, follow, max-image-preview:large'];
 const E = '&(?:amp|lt|gt|quot|#39);';
 const TOKEN = new RegExp(`[^<&]+|${E}|<!doctype html>|</([a-z][a-z0-9]*)>|<([a-z][a-z0-9]*)((?: [a-zA-Z][a-zA-Z0-9:-]*(?:="(?:[^"<>&]|${E})*")?)*)/?>`, 'y');
-const FILE = /^(?:(?:[a-z0-9-]+\/)*index\.html|404\.html|assets\/[a-z-]+\.[0-9a-f]{10}\.(?:js|css)|sw\.js|assets\/bharti\.[0-9a-f]{10}\.json|search-index\.json|speculation\.json|feed\.xml|sitemap(?:-\d+)?\.xml|robots\.txt|ads\.txt|\.well-known\/security\.txt|_headers|\.htaccess|site\.webmanifest|icon-(?:192|512)\.png|og\.png|favicon\.svg)$/;
+const FILE = /^(?:(?:[a-z0-9-]+\/)*index\.html|404\.html|assets\/[a-z-]+\.[0-9a-f]{10}\.(?:js|css)|sw\.js|assets\/bharti\.[0-9a-f]{10}\.json|search-index\.json|speculation\.json|feed\.xml|sitemap(?:-\d+)?\.xml|robots\.txt|ads\.txt|\.well-known\/security\.txt|_headers|_redirects|\.htaccess|site\.webmanifest|icon-(?:192|512)\.png|og\.png|favicon\.svg)$/;
 const plain = (v) => v.replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
 /** One of our own pages, a full web address without a user name, an e-mail link, or a jump inside the page. */
 function address(v) {
@@ -118,7 +118,10 @@ export function strictFiles(files, { site, base, listed = [] }) {
   const live = site.ads.mode === 'live', ads = text('ads.txt'), want = live ? [`google.com, ${site.ads.client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`, ...site.ads.extraAdsTxt].join('\n') + '\n' : undefined; if (ads !== want) bad('ads.txt', 'विज्ञापन बेचने वालों की सूची सेटिंग से नहीं मिलती');
   if (text('speculation.json') !== JSON.stringify(SPECULATION)) bad('speculation.json', 'अगला पेज पहले मँगाने का नियम बदला हुआ है');
   if (text('_headers') !== cloudflareHeaders(site)) bad('_headers', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
-  if (text('.htaccess') !== htaccess(site)) bad('.htaccess', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
+  // Sending people on is allowed only from an address without a page to a page of our own.
+  const moves = [...(text('_redirects') ?? '').matchAll(/^\/([a-z0-9-]+) (\/(?:[a-z0-9-]+\/)*) 301$/gm)].map((m) => [m[1], m[2]]);
+  if (files.has('_redirects') && (!moves.length || text('_redirects') !== redirectText(moves) || moves.some(([from, to]) => files.has(`${from}/index.html`) || !files.has(`${to.slice(1)}index.html`)))) bad('_redirects', 'पुराने पते कहीं और भेजे जा रहे हैं');
+  if (text('.htaccess') !== htaccess(site, moves)) bad('.htaccess', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
   try { for (const p of JSON.parse(text('search-index.json'))) if (!files.has(`${p.s}/index.html`)) { bad('search-index.json', `ऐसा पेज नहीं है: ${String(p.s).slice(0, 60)}`); break; } } catch { bad('search-index.json', 'खोज की सूची टूटी है'); }
   try { const m = JSON.parse(text('site.webmanifest')); if (m.start_url !== '/' || m.scope !== '/' || m.icons.some((x) => !/^\/icon-\d+\.png$/.test(x.src))) bad('site.webmanifest', 'ऐप वाली फाइल बदली हुई है'); } catch { bad('site.webmanifest', 'ऐप वाली फाइल टूटी है'); }
   return out;

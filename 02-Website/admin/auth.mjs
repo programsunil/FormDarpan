@@ -1,12 +1,15 @@
 // Login for the local admin panel: password + one-time code, lockout, short sessions.
+import * as crypto from 'node:crypto';
 import { scrypt, randomBytes, createHash, createCipheriv, createDecipheriv, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import * as totp from './totp.mjs';
 
-const kdf = promisify(scrypt);
+const kdf = promisify(scrypt), argon = typeof crypto.argon2 === 'function' ? promisify(crypto.argon2) : null; // Argon2id came with Node.js 24.7
 export const SCRYPT = { N: 2 ** 17, r: 8, p: 1 };               // OWASP Password Storage Cheat Sheet setting for scrypt
+/** The first choice of the OWASP Password Storage Cheat Sheet, well above its lowest setting (19 MiB, 2 passes). */
+export const ARGON = { alg: 'argon2id', m: 65536, t: 3, p: 1 };
 const IDLE = 15 * 60e3, HARD = 8 * 3600e3, FREE_TRIES = 5;
 const sha = (x) => createHash('sha256').update(x).digest();
 const same = (a, b) => a.length === b.length && timingSafeEqual(a, b);
@@ -23,12 +26,12 @@ export function passwordProblem(p) {
   return '';
 }
 
-export function createAuth(file, { now = Date.now, cost = SCRYPT } = {}) {
+export function createAuth(file, { now = Date.now, cost = argon ? ARGON : SCRYPT } = {}) {
   let rec = null; if (existsSync(file)) { try { rec = JSON.parse(readFileSync(file, 'utf8')); if (!rec.salt || !rec.check) throw 0; } catch { throw new Error('लॉगिन वाली फाइल (data/admin.json) टूट गई है। 6-password-bhool-gaye.bat चलाकर नया लॉगिन बनाएँ; पोस्ट सुरक्षित हैं।'); } }
   const sessions = new Map(); let pending = null, setupTries = 0, queue = Promise.resolve();
   const setupCode = rec ? null : totp.base32(randomBytes(10)).slice(0, 12);
   const save = () => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file + '.tmp', JSON.stringify(rec, null, 1), { mode: 0o600, flush: true }); renameSync(file + '.tmp', file); };
-  const derive = async (password, salt, c = cost) => { const k = await kdf(password.normalize('NFKC'), salt, 64, { ...c, maxmem: 256 * c.N * c.r }); return { check: sha(k.subarray(0, 32)), key: k.subarray(32) }; };
+  const derive = async (password, salt, c = cost) => { if (c.alg === 'argon2id' && !argon) throw new Error('इस कंप्यूटर का Node.js पुराना है। nodejs.org से नया LTS रूप लगाएँ, फिर लॉगिन करें'); const text = password.normalize('NFKC'), k = c.alg === 'argon2id' ? Buffer.from(await argon('argon2id', { message: text, nonce: salt, parallelism: c.p, tagLength: 64, memory: c.m, passes: c.t })) : await kdf(text, salt, 64, { ...c, maxmem: 256 * c.N * c.r }); return { check: sha(k.subarray(0, 32)), key: k.subarray(32) }; };
   const seal = (key, text) => { const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv); const d = Buffer.concat([c.update(text, 'utf8'), c.final()]); return [iv, c.getAuthTag(), d].map((b) => b.toString('base64')).join('.'); };
   const open = (key, box) => { const [iv, tag, d] = box.split('.').map((x) => Buffer.from(x, 'base64')); const c = createDecipheriv('aes-256-gcm', key, iv, { authTagLength: 16 }); c.setAuthTag(tag); return Buffer.concat([c.update(d), c.final()]).toString('utf8'); };
   const start = (key) => { const id = randomBytes(32).toString('base64url'); const s = { csrf: randomBytes(32).toString('base64url'), key, born: now(), seen: now() }; sessions.set(sha(id).toString('hex'), s); return { id, csrf: s.csrf }; };

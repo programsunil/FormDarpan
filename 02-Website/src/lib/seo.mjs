@@ -11,7 +11,7 @@ export const siteLd = (ctx) => [
 
 export const postLd = (ctx, p) => [{
   '@context': 'https://schema.org', '@type': 'Article', headline: p.title.slice(0, 110), description: p.summary,
-  inLanguage: 'hi', datePublished: ist(p.createdOn), dateModified: ist(p.updatedOn || p.createdOn),
+  inLanguage: 'hi', datePublished: ist(p.publishedOn || p.createdOn), dateModified: ist(p.updatedOn || p.createdOn),
   mainEntityOfPage: `${ctx.base}/${p.slug}/`, image: [ctx.base + '/og.png'],
   author: org(ctx), publisher: org(ctx), isBasedOn: p.sources.map((s) => s.url),
 }];
