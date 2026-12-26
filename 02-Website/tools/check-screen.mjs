@@ -30,7 +30,7 @@ const look = async () => {
 };
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name === 'index.html' ? [join(d, e.name)] : []));
 
-export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port = 4711, sizes = [[375, 812], [1280, 900]], browser = EDGE } = {}) {
+export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port = 5700 + (process.pid % 900), sizes = [[375, 812], [1280, 900]], browser = EDGE } = {}) {
   if (!browser) throw new Error('Edge या Chrome नहीं मिला');
   const all = pages ?? walk(resolve(dir)).map((f) => '/' + relative(resolve(dir), dirname(f)).replaceAll('\\', '/')).map((p) => (p === '/' ? p : p + '/')).sort(), site = previewServer({ dir, port }), prof = mkdtempSync(join(tmpdir(), 'screen-'));
   const edge = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--remote-debugging-port=0', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', `--user-data-dir=${prof}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });

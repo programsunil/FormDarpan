@@ -50,7 +50,7 @@ export async function checkAccess({ dir = join(ROOT, 'dist'), pages = PAGES, sho
     const go = (method, params = {}) => new Promise((r) => { const k = ++id; wait.set(k, r); c.send(JSON.stringify({ id: k, method, params })); }), run = async (f) => (await go('Runtime.evaluate', { expression: `(${f})()`, awaitPromise: true, returnByValue: true })).result?.result?.value;
     await go('Page.enable'); const out = []; let looked = 0;
     for (const v of VIEWS) {
-      await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 }); await go('Page.setFontSizes', { fontSizes: { standard: v.font || 16, fixed: 13 } }); await go('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: v.dark ? 'dark' : 'light' }] });
+      await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 }); await go('Page.setFontSizes', { fontSizes: { standard: v.font || 16, fixed: 13 } }); await go('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: v.dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       for (const p of pages) {
         const ready = new Promise((r) => { loaded = r; setTimeout(r, 8000); }); await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` }); await ready; await new Promise((r) => { setTimeout(r, p.includes('?') ? 500 : 80); });
         const bad = await run(wide) ?? ['जाँच नहीं चली']; if (v.deep) bad.push(...((await run(deep)) ?? ['जाँच नहीं चली'])); looked++;
