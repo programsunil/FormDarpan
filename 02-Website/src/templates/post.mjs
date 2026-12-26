@@ -75,7 +75,7 @@ export function postPage(ctx, p) {
   const share = 'https://wa.me/?text=' + encodeURIComponent(`${name}\n${url}`);
   const report = ctx.site.email.includes('CHANGE-ME') ? '/contact/' : `mailto:${ctx.site.email}?subject=${encodeURIComponent('गलती: ' + p.slug)}`;
   const ageShown = age.min !== null || age.max !== null || age.note, dated = dates.length || p.otherDates.length;
-  const toc = [[dated, 'h-dates', 'तारीखें'], [p.fees.length || p.feeNote, 'h-fee', 'फीस'], [ageShown, 'h-age', 'उम्र'], [p.tables.length, 'h-t0', p.type === 'job' ? 'पद' : 'तालिका'], [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'], [p.selection.length, 'h-sel', 'चयन'], [links.length, 'h-links', 'लिंक'], [p.faq.length, 'h-faq', 'सवाल']].filter((x) => x[0]);
+  const toc = [[dated, 'h-dates', 'तारीखें'], [p.fees.length || p.feeNote, 'h-fee', 'फीस'], [ageShown, 'h-age', 'उम्र'], [p.tables.length, 'h-t0', p.type === 'job' ? 'पद' : 'तालिका'], [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'], [p.selection.length, 'h-sel', 'चयन'], [links.length, 'h-links', 'लिंक'], [p.practice.length, 'h-prac', 'अभ्यास'], [p.faq.length, 'h-faq', 'सवाल']].filter((x) => x[0]);
   const crumbs = [[`/${T.path}/`, T.hi], [`/${p.slug}/`, p.shortTitle || p.title]];
   const body = html`${band(p.title, html`${p.titleHi && p.titleHi !== p.title ? html`${p.titleHi}<br>` : ''}${p.org}${p.advtNo ? `, विज्ञापन ${p.advtNo}` : ''}`, crumbs)}
 <div class="w pg">
@@ -101,6 +101,7 @@ ${p.selection.length ? html`<section aria-labelledby="h-sel"><h2 id="h-sel">च�
 ${p.howTo.length ? html`<section aria-labelledby="h-how"><h2 id="h-how">${p.type === 'job' || p.type === 'admission' ? 'फॉर्म कैसे भरें' : 'कैसे करें'}</h2><ol class="steps">${p.howTo.map((s) => html`<li>${s}</li>`)}</ol></section>` : ''}
 ${p.documents.length ? html`<section aria-labelledby="h-doc"><h2 id="h-doc">ये कागज़ पास रखें</h2><ul class="ticks">${p.documents.map((s) => html`<li>${s}</li>`)}</ul><p><a href="/tools/photo-resize/">फोटो और हस्ताक्षर का साइज़ छोटा करें</a></p></section>` : ''}
 ${links.length ? html`<section aria-labelledby="h-links"><h2 id="h-links">ज़रूरी लिंक</h2><ul class="golist">${links.map((l) => linkRow(ctx, l))}</ul></section>` : ''}
+${p.practice.length ? html`<section aria-labelledby="h-prac"><h2 id="h-prac">अभ्यास प्रश्न</h2><p class="note">ये ${p.practice.length} सवाल हमने खुद बनाए हैं। ये किसी पुराने या आने वाले पेपर के नहीं हैं।</p><ol class="quiz">${p.practice.map((x) => html`<li><p>${x.q}</p><ul>${x.options.map((o, k) => html`<li><b>${'ABCDE'[k]}</b> ${o}</li>`)}</ul><details><summary>उत्तर देखें</summary><p><b>${'ABCDE'[x.answer]}: ${x.options[x.answer]}</b>${x.why ? html`<br>${x.why}` : ''}</p></details></li>`)}</ol></section>` : ''}
 ${p.faq.length ? html`<section aria-labelledby="h-faq"><h2 id="h-faq">लोग यह पूछते हैं</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
 ${ad('postEnd')}
 <section class="trust" aria-labelledby="h-src"><h2 id="h-src">यह जानकारी कहाँ से ली</h2><ul>${p.sources.map((s) => html`<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${s.name || hostOf(s.url)}</a> <small>${hostOf(s.url)}</small></li>`)}</ul>

@@ -7,7 +7,7 @@ import { SPAM, isSlug, isDate, safeUrl, hostOf, dateHi, daysBetween, bodyLinks }
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, body: 12000, cell: 400 };
-const MAX = { otherDates: 12, fees: 12, tables: 8, cols: 12, rows: 300, selection: 15, howTo: 20, documents: 25, links: 25, faq: 12, sources: 10 };
+const MAX = { otherDates: 12, fees: 12, tables: 8, cols: 12, rows: 300, practice: 20, selection: 15, howTo: 20, documents: 25, links: 25, faq: 12, sources: 10 };
 // Control and direction characters go away; a cut never leaves half an emoji behind (it would stop the whole build).
 const many = (v, max) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069\ufffe\uffff]/g, '').trim().slice(0, max).replace(/[\ud800-\udbff]$/, '').toWellFormed() : '');
 /** One-line fields. Only `body` may have line breaks. */
@@ -50,6 +50,8 @@ export function cleanPost(p) {
     body: many(p.body, LIM.body),
     links: arr(p.links, MAX.links).map((l) => ({ kind: pick(LINK_KINDS, l?.kind, 'other'), label: str(l?.label, 140), url: str(l?.url, 900), from: str(l?.from, 10) })).filter((l) => l.url || l.label || l.from),
     faq: arr(p.faq, MAX.faq).map((f) => ({ q: str(f?.q, 240), a: str(f?.a, 900) })).filter((f) => f.q && f.a),
+    // Questions we wrote ourselves; `answer` counts from 0.
+    practice: arr(p.practice, MAX.practice).map((x) => ({ q: str(x?.q, 400), options: arr(x?.options, 5).map((o) => str(o, 200)).filter(Boolean), answer: intOrNull(x?.answer), why: str(x?.why, 600) })).filter((x) => x.q || x.options.length),
     sources: arr(p.sources, MAX.sources).map((s) => ({ name: str(s?.name, 160), url: str(s?.url, 900) })).filter((s) => s.name || s.url),
     checkedOn: str(p.checkedOn, 10), checkedBy: p.checkedBy === 'owner' ? 'owner' : '',
     createdOn: str(p.createdOn, 10), publishedOn: str(p.publishedOn, 10), updatedOn: str(p.updatedOn, 10),
@@ -72,6 +74,7 @@ export function lost(p) {
   list(p?.fees).forEach((f) => { both(f?.label, f?.amount, 'फीस की इस लाइन में "नाम | रकम" पूरा नहीं है'); long(f?.label, 160, 'फीस का नाम'); long(f?.amount, 80, 'फीस की रकम'); });
   list(p?.otherDates).forEach((d) => { both(d?.label, d?.text, 'दूसरी तारीखें की इस लाइन में "नाम | तारीख" पूरा नहीं है'); long(d?.label, 120, 'तारीख का नाम'); long(d?.text, 160, 'तारीख की बात'); });
   list(p?.faq).forEach((f) => { both(f?.q, f?.a, 'इस सवाल या जवाब का दूसरा हिस्सा खाली है'); long(f?.q, 240, 'सवाल'); long(f?.a, 900, 'जवाब'); });
+  many(p?.practice, MAX.practice, 'अभ्यास प्रश्न'); list(p?.practice).forEach((x) => { long(x?.q, 400, 'अभ्यास प्रश्न'); long(x?.why, 600, 'अभ्यास प्रश्न की वजह'); many(x?.options, 5, 'अभ्यास प्रश्न के विकल्प'); list(x?.options).forEach((o) => long(o, 200, 'अभ्यास प्रश्न का विकल्प')); });
   list(p?.tables).forEach((x, i) => {
     const what = `टेबल "${few(x?.title) || i + 1}"`, head = list(x?.head), rows = list(x?.rows).filter((r) => list(r).some((c) => t(c))); long(x?.title, 160, `${what} का नाम`);
     if ((t(x?.title) || head.some((c) => t(c))) && !rows.length) out.push(`${what}: खानों के नाम के नीचे कम से कम एक लाइन लिखें`);
@@ -101,6 +104,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (!p.state) errors.push('राज्य चुनें');
   if (p.summary.length < 40) errors.push('छोटी जानकारी कम से कम 40 अक्षर की लिखें');
 
+  p.practice.forEach((x, i) => { const n = `अभ्यास प्रश्न ${i + 1}`; if (!x.q) errors.push(`${n}: सवाल खाली है`); if (x.options.length < 2) errors.push(`${n}: कम से कम दो विकल्प लिखें`); else if (new Set(x.options).size !== x.options.length) errors.push(`${n}: दो विकल्प एक जैसे हैं`); if (!(x.answer < x.options.length) || x.answer === null) errors.push(`${n}: सही विकल्प का नंबर चुनें`); if (!x.why) warnings.push(`${n}: सही उत्तर की वजह नहीं लिखी`); });
   const D = p.dates;
   for (const [k, label] of Object.entries(DATE_FIELDS)) if (D[k] && !isDate(D[k])) errors.push(`"${label}" की तारीख सही नहीं है: ${D[k]}`);
   const ok = (k) => isDate(D[k]);
