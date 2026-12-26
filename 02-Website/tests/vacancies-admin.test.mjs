@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 
 import { join } from 'node:path';
 import { createAdmin } from '../admin/server.mjs';
 import { codeAt } from '../admin/totp.mjs';
-import { todayIST } from '../src/lib/util.mjs';
+import { todayIST, dateHi } from '../src/lib/util.mjs';
 import { STATES, QUALS } from '../src/lib/taxonomy.mjs';
 import { KINDS, MODES, LEVELS, MAX_ROWS, cleanVacancy } from '../src/lib/vacancies.mjs';
 import { toCsv, readTable, readDate, COLUMNS, LABEL } from '../src/lib/table.mjs';
@@ -34,7 +34,7 @@ test('nothing works without a login, the CSRF mark and our own page', async (t) 
 test('add: the file is made, the id comes from body and post and stays unique, foreign fields are dropped', async (t) => {
   const { call, disk, list, log } = await panel(t); assert.deepEqual((await list()).rows, []);
   const a = await call('vacancy-save', { row: { ...row({ id: '' }), evil: '<script>', __proto__: { x: 1 } } }); assert.equal(a.code, 200); assert.equal(a.json.row.id, 'test-body-clerk'); assert.ok(!('evil' in disk().items[0])); assert.equal(disk().updatedOn, today);
-  assert.equal((await call('vacancy-save', { row: row({ id: '', advt: '2/2026' }) })).json.row.id, 'test-body-clerk-2'); const long = (await call('vacancy-save', { row: row({ id: '', org: 'Aa bb '.repeat(19), title: 'Cc dd '.repeat(20) }) })).json.row.id; assert.ok(long.length <= 74 && /[a-z]$/.test(long)); assert.equal((await call('vacancy-save', { row: row({ id: '', org: 'विभाग', title: 'क्लर्क' }) })).json.row.id, 'bharti');
+  assert.match((await call('vacancy-save', { row: row({ id: '', advt: '2/2026' }) })).json.error, /यही भर्ती सूची में पहले से है/, 'pressed twice'); assert.equal((await call('vacancy-save', { row: row({ id: '', notice: 'https://test.bihar.gov.in/doosra.pdf' }) })).json.row.id, 'test-body-clerk-2'); const long = (await call('vacancy-save', { row: row({ id: '', org: 'Aa bb '.repeat(19), title: 'Cc dd '.repeat(20) }) })).json.row.id; assert.ok(long.length <= 74 && /[a-z]$/.test(long)); assert.equal((await call('vacancy-save', { row: row({ id: '', org: 'विभाग', title: 'क्लर्क' }) })).json.row.id, 'bharti');
   assert.ok((await call('vacancy-check', { row: row({ id: '' }) })).json.warnings.some((w) => w.includes('पहले से है'))); assert.equal(disk().items.length, 4); assert.match(log(), /भर्ती सूची: जोड़ी/); assert.deepEqual((await list()).rows.map((x) => x.errors.length), [0, 0, 0, 0]);
 });
 test('a refused row names every mistake in Hindi and writes nothing; a taken id is refused', async (t) => {
@@ -52,7 +52,7 @@ test('change: only its own row, the old form is kept, a save over a newer row is
 test('hide, show and "matched today"; a row with a mistake can be hidden but not shown', async (t) => {
   const { call, disk, list, log } = await panel(t, [row(), row({ id: 'galat', state: '' })]); let { rows } = await list(); const mark = (i, what) => call('vacancy-mark', { id: rows[i].row.id, rev: rows[i].rev, what });
   assert.equal((await mark(0, 'hide')).code, 200); assert.equal((await mark(1, 'hide')).code, 200); assert.deepEqual(disk().items.map((x) => x.hidden), [true, true]); ({ rows } = await list());
-  assert.equal((await mark(0, 'show')).code, 200); const no = await mark(1, 'show'); assert.equal(no.code, 400); assert.match(no.json.error, /राज्य चुनें/); ({ rows } = await list()); assert.equal((await mark(0, 'checked')).json.row.checkedOn, today); assert.equal(disk().items[0].checkedOn, today); assert.deepEqual(disk().items.map((x) => x.hidden), [false, true]);
+  assert.equal((await mark(0, 'show')).code, 200); const no = await mark(1, 'show'); assert.equal(no.code, 400); assert.match(no.json.error, /राज्य चुनें/); ({ rows } = await list()); assert.equal((await mark(0, 'checked')).json.row.checkedOn, today); assert.equal(disk().items[0].checkedOn, today); assert.deepEqual(disk().items.map((x) => x.checkedBy ?? ''), ['owner', '']); assert.deepEqual(disk().items.map((x) => x.hidden), [false, true]);
   for (const what of ['__proto__', 'constructor', '', null, {}, ['hide']]) assert.equal((await mark(1, what)).code, 400, String(what)); for (const w of ['छिपाई', 'दिखाई', 'आज मिलाई']) assert.ok(log().includes(w), w);
 });
 test('delete takes one row away and keeps a copy; of two equal rows one stays', async (t) => {
@@ -67,7 +67,7 @@ test('"remove all that are over" removes exactly what was shown, after a full ba
 });
 test('a damaged or full file is never written over', async (t) => {
   const { call, send, auth, file } = await panel(t); for (const bad of ['{"items":[', '{"items":3}', '[]']) { writeFileSync(file, bad); const r = await send('GET', 'vacancies', undefined, auth); assert.equal(r.code, 400); assert.match(r.json.error, /vacancies\.json/); assert.equal((await call('vacancy-save', { row: row({ id: '' }) })).code, 400); assert.equal(readFileSync(file, 'utf8'), bad); }
-  writeFileSync(file, JSON.stringify({ items: Array.from({ length: MAX_ROWS }, (_, i) => row({ id: 'r-' + i })) })); assert.match((await call('vacancy-save', { row: row({ id: 'ek-aur' }) })).json.error, /पहले पुरानी हटाएँ/);
+  writeFileSync(file, JSON.stringify({ items: Array.from({ length: MAX_ROWS }, (_, i) => row({ id: 'r-' + i })) })); assert.match((await call('vacancy-save', { row: row({ id: 'ek-aur', title: 'Aur' }) })).json.error, /पहले पुरानी हटाएँ/);
 });
 test('600 rows: opened and changed quickly', async (t) => {
   const { call, list } = await panel(t, Array.from({ length: 600 }, (_, i) => row({ id: 'r-' + i, title: 'Post ' + i }))); const t0 = performance.now(), { rows } = await list(); assert.equal(rows.length, 600); assert.equal((await call('vacancy-save', { row: row({ id: 'r-300', title: 'Post 300', applyEnd: add(50) }), id: 'r-300', rev: rows[300].rev })).code, 200); assert.ok(performance.now() - t0 < 4000);
@@ -128,7 +128,7 @@ test('Excel to the list: compared first, wrong and double lines stay out, a shor
   const c = (await p.call('vacancy-import-check', { text })).json; assert.deepEqual(c.out.map((x) => x.kind), ['new', 'new', 'twin', 'bad']); assert.notEqual(c.out[0].id, c.out[1].id); assert.equal(p.disk().items.length, 2, 'looking writes nothing');
   assert.equal((await p.call('vacancy-import', { text, mark: 'x' })).code, 409); const r = await p.call('vacancy-import', { text, mark: c.mark }); assert.deepEqual([r.json.added, r.json.changed, r.json.left], [2, 0, 2]); assert.equal(p.disk().items.length, 4); assert.equal(readdirSync(join(p.root, 'data/backups')).length, 1); assert.match(p.log(), /Excel से/);
   const short = `id\tapplyEnd\ndo\t${add(40)}\ntest-body-clerk\t${add(20)}`, s = (await p.call('vacancy-import-check', { text: short })).json; assert.deepEqual(s.out.map((x) => [x.kind, x.changes.length]), [['change', 1], ['same', 0]]); assert.equal((await p.call('vacancy-import', { text: short, mark: s.mark })).code, 400, 'changes need the tick');
-  await p.call('vacancy-import', { text: short, mark: s.mark, change: true }); assert.deepEqual(p.disk().items[1], row({ id: 'do', org: 'Two', title: 'Peon', notice: 'https://two.bihar.gov.in/a.pdf', applyEnd: add(40) })); assert.equal(p.files('data/history/_vacancies').at(-1)[1][0].applyEnd, add(20), 'the old form is kept');
+  await p.call('vacancy-import', { text: short, mark: s.mark, change: true }); assert.deepEqual(p.disk().items[1], { ...row({ id: 'do', org: 'Two', title: 'Peon', notice: 'https://two.bihar.gov.in/a.pdf', applyEnd: add(40) }), checkedBy: '', note: `आखिरी तारीख ${dateHi(add(20))} से बदलकर ${dateHi(add(40))} हुई।` }); assert.equal(p.files('data/history/_vacancies').at(-1)[1][0].applyEnd, add(20), 'the old form is kept');
   const cut = await p.send('POST', 'vacancy-import-check', { text: 'x'.repeat(700e3) }).then((x) => x.code, (e) => e.code); assert.ok(cut === 413 || cut === 'ECONNRESET', 'a big table only after the login: ' + cut); assert.equal((await p.call('vacancy-import-check', { text: 'id\n' + 'a\n'.repeat(1001) })).code, 400); const e = (await p.call('vacancy-export', {})).json; assert.equal(readTable(e.csv).rows.length, 4);
 });
 test('many rows at once: all or nothing, the number has to be right, and what was removed can come back', async (t) => {

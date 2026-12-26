@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as totp from '../admin/totp.mjs';
 import { qr } from '../admin/qr.mjs';
-import { createAuth, passwordProblem, SCRYPT } from '../admin/auth.mjs';
+import { createAuth, passwordProblem, SCRYPT, ARGON } from '../admin/auth.mjs';
 
 const PW = 'neela-hathi-udta-patang', cost = { N: 1024, r: 8, p: 1 }; // light setting: only the tests use it
 async function ready(t) {
@@ -64,3 +64,9 @@ function readQr(m) {
   const S = data.map((x) => x.toString(2).padStart(8, '0')).join(''), cl = v < 10 ? 8 : 16, n = parseInt(S.slice(4, 4 + cl), 2); assert.equal(S.slice(0, 4), '0100'); return Buffer.from(Array.from({ length: n }, (_, i) => parseInt(S.slice(4 + cl + i * 8, 12 + cl + i * 8), 2))).toString('utf8');
 }
 test('QR picture can be read back by an independent reader', () => { for (const n of [70, 90, 110, 130, 160, 200]) { const text = 'otpauth://totp/Portal%20Admin:admin?secret='.padEnd(n, 'JBSWY3DPEHPK3PXP'); assert.equal(readQr(qr(text)), text); } });
+
+test('a new login uses Argon2id; one made with scrypt goes on working; an old Node.js says what to do', async (t) => {
+  const d = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(d, { recursive: true, force: true })); assert.deepEqual(ARGON, { alg: 'argon2id', m: 65536, t: 3, p: 1 });
+  for (const [name, cost] of [['new', { ...ARGON, m: 64, t: 1 }], ['old', { N: 1024, r: 8, p: 1 }]]) { const f = join(d, name + '.json'), a = createAuth(f, { cost }), s = await a.setupStart(a.setupCode, 'neela-hathi-udta-patang'); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000))); const rec = JSON.parse(readFileSync(f, 'utf8')); assert.equal(rec.cost.alg, cost.alg); const again = createAuth(f, { now: () => Date.now() + 90e3 }); assert.ok((await again.login('neela-hathi-udta-patang', totp.codeAt(s.secret, Math.floor((Date.now() + 90e3) / 30000)))).id, name); await assert.rejects(createAuth(f, { now: () => Date.now() + 200e3 }).login('galat-password-yahan', totp.codeAt(s.secret, Math.floor((Date.now() + 200e3) / 30000))), /गलत/); }
+  const f = join(d, 'real.json'), a = createAuth(f), t0 = performance.now(), s = await a.setupStart(a.setupCode, 'neela-hathi-udta-patang'); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000))); assert.equal(JSON.parse(readFileSync(f, 'utf8')).cost.alg, 'argon2id'); assert.ok(performance.now() - t0 > 20, 'a guess has to cost time');
+});

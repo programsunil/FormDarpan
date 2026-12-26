@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { build, writeChanged } from '../build.mjs';
 import { scanFiles, sha256 } from '../src/lib/scan.mjs';
 import { runGit, compareTree, treeOk } from './git.mjs';
+import { createStore } from '../admin/store.mjs';
 import { dateHi, todayIST, plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +29,7 @@ export function identity(root) {
 }
 const differs = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).sort();
 /** The policy text as readers see it, without its date. */
-const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
+const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads', 'terms', 'disclaimer', 'copyright'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
 
 export function publish({ root = ROOT, send = false, accept = '', today, git = runGit, message = 'content update' } = {}) {
   const out = join(root, 'live'), seenFile = join(root, 'data', 'published.json'), say = [], json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d), stop = (...m) => ({ code: 1, text: [...say, ...m].join('\n') });
@@ -69,6 +70,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
 
   if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');
+  createStore(root).backup(json(join(root, 'data', 'prefs.json'), {}).backupDir); // what is about to go out can be brought back, also when it was changed outside the panel
   if (git(['rev-parse', '-q', '--verify', 'HEAD'], out).code) git(['symbolic-ref', 'HEAD', 'refs/heads/main'], out); // a fresh clone may start on another name, but the host listens to main
   const add = git(['add', '-A'], out); if (add.code) return stop(show(add.out));
   if (git(['diff', '--cached', '--quiet'], out).code) { const c = git(['commit', '-q', '-m', String(message).replace(/[\r\n]+/g, ' ').slice(0, 120)], out); if (c.code) return stop(show(c.out)); } else say.push('पिछली बार से कुछ नहीं बदला।');

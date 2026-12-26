@@ -1,0 +1,81 @@
+// One locked file with everything that is needed to start again on another computer: the history of the code and guides (git),
+// the newest backup of posts, vacancies and settings, and the activity log. Not in it: the login of the panel, its phone code and tokens.
+//   node tools/full-copy.mjs <folder>             asks for a password (twice) and writes formdarpan-YYYY-MM-DD.copy
+//   node tools/full-copy.mjs --open <file> <to>   asks for the password and unpacks into a new folder
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, renameSync, mkdtempSync } from 'node:fs';
+import { join, resolve, dirname, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+import { argon2Sync, createCipheriv, createDecipheriv, randomBytes, createHash } from 'node:crypto';
+import { createInterface } from 'node:readline';
+import { gzipSync, gunzipSync } from 'node:zlib';
+import { runGit } from './git.mjs';
+import { createStore } from '../admin/store.mjs';
+import { passwordProblem } from '../admin/auth.mjs';
+import { todayIST } from '../src/lib/util.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), MAGIC = Buffer.from('FDCOPY1\n'), COST = { m: 65536, t: 3, p: 1 };
+const lock = (password, salt, c) => argon2Sync('argon2id', { message: password.normalize('NFKC'), nonce: salt, parallelism: c.p, tagLength: 32, memory: c.m, passes: c.t });
+const sha = (b) => createHash('sha256').update(b).digest('hex'), NAME = /^(code\.bundle|audit\.jsonl|backup-[\dTZ-]+\.json|PADHEN\.txt)$/;
+
+/** AES-256-GCM: a changed or cut file does not open at all. */
+export function seal(files, password, cost = COST) {
+  const salt = randomBytes(16), iv = randomBytes(12), head = Buffer.from(JSON.stringify({ made: new Date().toISOString(), cost, salt: salt.toString('base64'), iv: iv.toString('base64') }) + '\n');
+  const list = Buffer.from(JSON.stringify([...files].map(([name, b]) => ({ name, size: b.length, sha: sha(b) }))) + '\n'), c = createCipheriv('aes-256-gcm', lock(password, salt, cost), iv); c.setAAD(head);
+  const body = Buffer.concat([c.update(gzipSync(Buffer.concat([list, ...files.values()]))), c.final()]); return Buffer.concat([MAGIC, head, c.getAuthTag(), body]);
+}
+export function unseal(b, password) {
+  if (!b.subarray(0, MAGIC.length).equals(MAGIC)) throw new Error('यह फॉर्म दर्पण की पूरी कॉपी वाली फाइल नहीं है');
+  const end = b.indexOf(10, MAGIC.length) + 1, head = b.subarray(MAGIC.length, end), h = JSON.parse(head); const { m, t, p } = h.cost ?? {}; if (!(m <= 1 << 20 && t <= 20 && p <= 8)) throw new Error('फाइल का ऊपर वाला हिस्सा सही नहीं है');
+  const d = createDecipheriv('aes-256-gcm', lock(password, Buffer.from(h.salt, 'base64'), h.cost), Buffer.from(h.iv, 'base64'), { authTagLength: 16 }); d.setAAD(head); d.setAuthTag(b.subarray(end, end + 16)); let x;
+  try { x = gunzipSync(Buffer.concat([d.update(b.subarray(end + 16)), d.final()]), { maxOutputLength: 2e9 }); } catch { throw new Error('पासवर्ड गलत है, या फाइल खराब है'); }
+  const cut = x.indexOf(10) + 1, files = new Map(); let at = cut; for (const f of JSON.parse(x.subarray(0, cut))) { const part = x.subarray(at, at += f.size); if (!NAME.test(f.name) || sha(part) !== f.sha) throw new Error('फाइल के अंदर कुछ गड़बड़ है: ' + String(f.name).slice(0, 60)); files.set(f.name, part); } return { made: h.made, files };
+}
+
+const README = `यह फॉर्म दर्पण की पूरी कॉपी है।
+
+code.bundle        पूरा कोड, पोस्ट, गाइड और उनके पुराने रूप (git)
+backup-....json    सबसे नया बैकअप: पोस्ट, भर्ती सूची, नीति पेज, सेटिंग
+audit.jsonl        किसने कब क्या किया
+
+नए कंप्यूटर पर वापस लाना:
+1. nodejs.org से Node.js LTS और git-scm.com से Git for Windows लगाएँ।
+2. यहीं PowerShell खोलकर चलाएँ:   git clone code.bundle "D:\\Research Website"
+3. backup-....json को "D:\\Research Website\\02-Website\\data\\backups" में रखें (फोल्डर न हो तो बनाएँ)।
+4. 02-Website में 5-backup-wapas-layen.bat चलाकर वही बैकअप लगाएँ।
+5. 1-admin-kholen.bat चलाकर नया लॉगिन बनाएँ। पुराना लॉगिन इस कॉपी में नहीं है, जानबूझकर।
+`;
+export function collect(root = ROOT, git = runGit) {
+  const files = new Map([['PADHEN.txt', Buffer.from(README)]]), say = [], home = resolve(root, '..'), name = createStore(root).backup().name; files.set(name, readFileSync(join(root, 'data', 'backups', name)));
+  const log = join(root, 'data', 'audit.jsonl'); if (existsSync(log)) files.set('audit.jsonl', readFileSync(log));
+  if (existsSync(join(home, '.git'))) {
+    const s = git(['status', '--porcelain'], home).text.split('\n').filter(Boolean).length; if (s) say.push(`${s} फाइलों के नए बदलाव अभी इतिहास में दर्ज नहीं हैं; बैकअप में पोस्ट और भर्तियों का नया रूप है, कोड का नहीं।`);
+    const tmp = mkdtempSync(join(tmpdir(), 'copy-')), f = join(tmp, 'code.bundle'); try { const r = git(['bundle', 'create', f, '--all'], home); if (r.code) throw new Error('कोड की कॉपी नहीं बनी: ' + r.out.slice(-300)); files.set('code.bundle', readFileSync(f)); } finally { rmSync(tmp, { recursive: true, force: true }); }
+  } else say.push('कोड का इतिहास (git) नहीं मिला, इसलिए कॉपी में कोड नहीं है।');
+  return { files, say };
+}
+export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST, day = todayIST() }) {
+  if (/^\s*[\\/]{2}/.test(to)) throw new Error('नेटवर्क वाला फोल्डर नहीं चलता'); if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('यह फोल्डर नहीं मिला: ' + to); const bad = passwordProblem(password); if (bad) throw new Error(bad);
+  const { files, say } = collect(root, git), b = seal(files, password, cost), f = join(to, `formdarpan-${day}.copy`); writeFileSync(f + '.tmp', b, { flush: true }); renameSync(f + '.tmp', f);
+  const back = unseal(readFileSync(f), password); if (back.files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); // read back from the stick before saying that it is there
+  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).sort().slice(0, -8); for (const x of old) rmSync(join(to, x)); return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length };
+}
+export function openCopy({ file, to, password }) {
+  const { made, files } = unseal(readFileSync(file), password), dir = resolve(to); if (existsSync(dir) && readdirSync(dir).length) throw new Error('यह फोल्डर खाली नहीं है: ' + dir); mkdirSync(dir, { recursive: true });
+  for (const [n, b] of files) writeFileSync(join(dir, n), b); return { made, dir, names: [...files.keys()] };
+}
+/** The password is typed unseen. */
+function ask(q) {
+  return new Promise((ok) => { process.stdout.write(q); const r = createInterface({ input: process.stdin, output: process.stdout, terminal: true }); r._writeToOutput = () => {}; r.question('', (a) => { r.close(); process.stdout.write('\n'); ok(a); }); });
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = process.argv.slice(2), clean = (s) => String(s ?? '').replace(/["\r\n]/g, '').trim();
+  try {
+    if (a[0] === '--open') { const r = openCopy({ file: clean(a[1]), to: clean(a[2]), password: await ask('कॉपी का पासवर्ड (लिखते समय दिखेगा नहीं): ') }); console.log(`खुल गई (${r.made.slice(0, 10)} की)। यहाँ रखी है: ${r.dir}\nपहले PADHEN.txt पढ़ें।`); }
+    else {
+      const prefs = join(ROOT, 'data', 'prefs.json'), to = clean(a[0]) || (existsSync(prefs) ? JSON.parse(readFileSync(prefs, 'utf8')).backupDir : ''); if (!to) throw new Error('पेन ड्राइव का फोल्डर नहीं बताया, जैसे E:\\backup');
+      console.log('इस कॉपी के लिए एक पासवर्ड बनाएँ: चार-पाँच बेमेल शब्द। इसे कागज़ पर लिखकर घर में रखें।\nपासवर्ड भूल गए तो यह कॉपी कोई नहीं खोल सकता, मैं भी नहीं।'); const p = await ask('पासवर्ड (लिखते समय दिखेगा नहीं): '); if (p !== (await ask('वही पासवर्ड दोबारा: '))) throw new Error('दोनों पासवर्ड अलग हैं');
+      const r = fullCopy({ to, password: p }); r.say.forEach((x) => console.log('ध्यान दें: ' + x)); console.log(`बन गई और दोबारा पढ़कर देख ली: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nजगह: ${r.file}${r.gone ? `\nसबसे पुरानी ${r.gone} कॉपी हटा दी; आखिरी 8 रहती हैं।` : ''}`);
+    }
+  } catch (e) { console.error('नहीं हुआ: ' + e.message); process.exitCode = 1; }
+}

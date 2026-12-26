@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, appendFileSync, rmSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
+import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
 import { isSlug, isDate, todayIST } from '../src/lib/util.mjs';
@@ -26,6 +27,8 @@ export function createStore(root) {
     list: () => loadPosts(posts, []),
     broken() { const b = []; loadPosts(posts, b); return b; },
     get(slug) { const f = fileOf(slug); return existsSync(f) ? cleanPost(JSON.parse(readFileSync(f, 'utf8'))) : null; },
+    /** Fingerprint of the file as it lies there, so that one window does not undo what another one saved. */
+    rev(slug) { const f = fileOf(slug); return existsSync(f) ? sha(readFileSync(f)).slice(0, 16) : ''; },
     /** `was` is the slug the editor opened ('' for a new post); it stops one post from silently replacing another. */
     save(p, was) {
       const f = fileOf(p.slug);
@@ -86,7 +89,7 @@ export function createStore(root) {
       const files = {}, skipped = []; const walk = (d, rel) => { for (const x of readdirSync(d, { withFileTypes: true })) { if (x.isDirectory()) walk(join(d, x.name), rel + x.name + '/'); else if (NAME.test(rel + x.name)) files[rel + x.name] = readFileSync(join(d, x.name), 'utf8'); else skipped.push(rel + x.name); } };
       walk(join(root, 'content'), 'content/');
       for (const f of ['site.config.json', 'official-domains.json']) if (existsSync(join(root, f))) files[f] = readFileSync(join(root, f), 'utf8');
-      const body = JSON.stringify({ made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
+      const body = JSON.stringify({ v: SHAPE, made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
       const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
       let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
       if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
@@ -103,7 +106,7 @@ export function createStore(root) {
 
   // The vacancy list is one file, also written by others. A change replaces its own row and leaves every other one exactly as it lies there; a damaged file is never written over.
   const moved = (m) => Object.assign(new Error(m), { code: 409 }), revOf = (row) => sha(JSON.stringify(row)).slice(0, 16);
-  function vacRead() { loadVacancies(vacFile); return existsSync(vacFile) ? JSON.parse(readFileSync(vacFile, 'utf8')) : { updatedOn: '', items: [] }; }
+  function vacRead() { loadVacancies(vacFile); return raise('list', existsSync(vacFile) ? JSON.parse(readFileSync(vacFile, 'utf8')) : { updatedOn: '', items: [] }); }
   function vacRows(j) { return j.items.map((x) => { const row = cleanVacancy(x); return { row, rev: revOf(row) }; }); }
   function vacAt(j, id, rev) { const rows = vacRows(j), i = rows.findIndex((x) => x.row.id === id && x.rev === rev); if (i < 0) throw moved(rows.some((x) => x.row.id === id) ? 'यह भर्ती इस बीच कहीं और से बदल गई है, इसलिए कुछ नहीं किया। "भर्ती सूची" दोबारा खोलकर नया रूप देखें, फिर बदलें' : 'यह भर्ती अब सूची में नहीं है। "भर्ती सूची" दोबारा खोलें'); return i; }
   function vacOver(rows, today) { const at = rows.flatMap(({ row }, i) => (isDate(row.applyEnd) && row.applyEnd < today ? [i] : [])); return { at, rev: at.length ? sha(at.map((i) => rows[i].row.id + rows[i].rev).join()).slice(0, 16) : '' }; }
@@ -115,7 +118,7 @@ export function createStore(root) {
 
 /** Checks a backup file and returns its contents. */
 export function readBackup(text) {
-  const b = JSON.parse(text);
+  const b = JSON.parse(text); if (b && typeof b === 'object') raise('backup', b);
   if (!b?.files || typeof b.made !== 'string' || sha(JSON.stringify(b.files)) !== b.sha256) throw new Error('बैकअप फाइल खराब है (fingerprint नहीं मिला)');
   return b;
 }

@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Government-notification portal: static site generator and local admin panel. No third-party packages.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=24.7"
+  },
   "scripts": {
     "build": "node build.mjs",
     "publish:prepare": "node tools/publish.mjs",

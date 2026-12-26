@@ -29,7 +29,7 @@ button{cursor:pointer}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 .sub{color:var(--mute);font-size:1rem}
 /* something went wrong / something is done: said with a sign and a line, never by the colour alone */
-.bad,.good{border-left:4px solid var(--no);padding:4px 0 4px 12px;color:var(--ink)}.good{border-color:var(--yes)}.bad::before{content:"! ";color:var(--no);font-weight:800}.good::before{content:"\2713  ";color:var(--yes);font-weight:800}
+.bad,.good{border-left:4px solid var(--no);padding:4px 0 4px 12px;color:var(--ink)}.good{border-color:var(--yes)}.bad::before{content:"! ";color:var(--no);font-weight:800}.good::before{content:"✓ ";color:var(--yes);font-weight:800}
 
 /* top */
 .top{background:var(--jam);color:var(--onjam)}
@@ -140,7 +140,7 @@ button{cursor:pointer}
 .l span{color:var(--mute);font-weight:600}
 .l a:active{background:var(--press)}
 /* leads to somebody else's site, in a new window; the words after the slash are for screen readers */
-.l a[target]::after,.go b::after,.trust a[target]::after,.sf a[target]::after,.prose a[target]::after,.acts a[target]::after{content:"\2197";content:"\2197" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
+.l a[target]::after,.go b::after,.trust a[target]::after,.sf a[target]::after,.prose a[target]::after,.acts a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
 
 /* the list page */
 .lh p b{color:var(--onjam);font-family:var(--num)}

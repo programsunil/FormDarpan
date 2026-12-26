@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from '../build.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
@@ -11,6 +11,8 @@ import { restore } from '../tools/restore.mjs';
 import { createStore, restoreBackup } from '../admin/store.mjs';
 import { headersFor } from '../src/lib/headers.mjs';
 import { spawnSync } from 'node:child_process';
+import { fullCopy, openCopy, unseal } from '../tools/full-copy.mjs';
+import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { sandbox, post, TODAY, firstYes } from './helpers.mjs';
 
@@ -108,4 +110,13 @@ test('a backup that could not be put back says so at once; an old one without th
   const text = readFileSync(join(dir, 'data', 'backups', b.name), 'utf8'); assert.ok(!text.includes('Copy.json')); restoreBackup(text, join(dir, 'data', 'try'));
   writeFileSync(list, '{"items":['); assert.match(store.backup().second, /वापस नहीं लग पाएगा/); writeFileSync(list, '{"items":[]}'); rmSync(odd);
   const r = restore({ root: dir, file: join(dir, 'data', 'backups', old.name), apply: true }); assert.equal(r.kept, true); assert.ok(existsSync(list));
+});
+
+test('the locked full copy: opens only with the password, shows every change, holds no login, and can be started from', (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(home, { recursive: true, force: true })); const root = join(home, '02-Website'), usb = join(home, 'usb'), g = (...a) => spawnSync('git', a, { cwd: home, encoding: 'utf8' }); mkdirSync(join(root, 'content/posts'), { recursive: true }); mkdirSync(usb); writeFileSync(join(root, 'content/posts/a.json'), JSON.stringify(post({ slug: 'a' }))); mkdirSync(join(root, 'data')); writeFileSync(join(root, 'data/admin.json'), '{"secret":"LOGIN"}'); writeFileSync(join(home, '.gitignore'), '02-Website/data/\nusb/\n'); writeFileSync(join(home, 'guide.md'), 'गाइड');
+  g('init', '-q', '-b', 'main'); g('config', 'user.name', 'x'); g('config', 'user.email', 'x@x.invalid'); g('add', '-A'); g('commit', '-q', '-m', 'one'); const password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 };
+  assert.throws(() => fullCopy({ root, to: usb, password: 'chhota', cost }), /12 अक्षर/); assert.throws(() => fullCopy({ root, to: join(home, 'nahi'), password, cost }), /नहीं मिला/); assert.throws(() => fullCopy({ root, to: '\\\\server\\x', password, cost }), /नेटवर्क/);
+  const r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }), b = readFileSync(r.file); assert.deepEqual(r.names.sort(), ['PADHEN.txt', r.names.find((x) => x.startsWith('backup-')), 'code.bundle'].sort()); assert.ok(!b.includes('गाइड') && !b.includes('LOGIN')); assert.throws(() => unseal(b, 'galat wala password'), /पासवर्ड गलत/); for (const at of [b.length - 5, 60, b.indexOf(10, 9) + 5]) { const x = Buffer.from(b); x[at] ^= 1; assert.throws(() => unseal(x, password)); } assert.throws(() => unseal(Buffer.from('hello world'), password), /फॉर्म दर्पण/);
+  const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.ok(!readdirSync(o.dir).some((x) => /admin/.test(x))); assert.equal(spawnSync('git', ['clone', '-q', join(o.dir, 'code.bundle'), join(home, 'naya')], { encoding: 'utf8' }).status, 0); assert.equal(readFileSync(join(home, 'naya/guide.md'), 'utf8'), 'गाइड'); assert.ok(!existsSync(join(home, 'naya/02-Website/data'))); assert.throws(() => openCopy({ file: r.file, to: join(home, 'khuli'), password }), /खाली नहीं/);
+  for (let i = 10; i < 20; i++) writeFileSync(join(usb, `formdarpan-2026-12-${i}.copy`), 'x'); writeFileSync(join(usb, 'meri-photo.jpg'), 'x'); fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); const left = readdirSync(usb); assert.equal(left.filter((x) => x.endsWith('.copy')).length, 8); assert.ok(left.includes('meri-photo.jpg'), 'only our own files are tidied');
 });

@@ -2,7 +2,8 @@
 // so a post with a serious mistake can never reach the live site.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { isSlug, isDate, safeUrl, hostOf, dateHi, daysBetween, bodyLinks } from './util.mjs';
+import { raise, SHAPE } from './shape.mjs';
+import { SPAM, isSlug, isDate, safeUrl, hostOf, dateHi, daysBetween, bodyLinks } from './util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, body: 12000, cell: 400 };
@@ -17,11 +18,11 @@ const intOrNull = (v) => (v === '' || v === null || v === undefined ? null : Num
 
 /** Rebuild a post from known fields only. Unknown fields are dropped, sizes are capped. */
 export function cleanPost(p) {
-  p = p && typeof p === 'object' ? p : {};
+  p = raise('post', p && typeof p === 'object' ? p : {});
   const dates = {};
   for (const k of Object.keys(DATE_FIELDS)) dates[k] = str(p.dates?.[k], 10);
   return {
-    slug: str(p.slug, 80),
+    v: SHAPE, slug: str(p.slug, 80),
     type: pick(TYPES, p.type),
     status: p.status === 'published' ? 'published' : 'draft',
     sample: p.sample === true,
@@ -50,8 +51,8 @@ export function cleanPost(p) {
     links: arr(p.links, MAX.links).map((l) => ({ kind: pick(LINK_KINDS, l?.kind, 'other'), label: str(l?.label, 140), url: str(l?.url, 900), from: str(l?.from, 10) })).filter((l) => l.url || l.label || l.from),
     faq: arr(p.faq, MAX.faq).map((f) => ({ q: str(f?.q, 240), a: str(f?.a, 900) })).filter((f) => f.q && f.a),
     sources: arr(p.sources, MAX.sources).map((s) => ({ name: str(s?.name, 160), url: str(s?.url, 900) })).filter((s) => s.name || s.url),
-    checkedOn: str(p.checkedOn, 10),
-    createdOn: str(p.createdOn, 10), updatedOn: str(p.updatedOn, 10),
+    checkedOn: str(p.checkedOn, 10), checkedBy: p.checkedBy === 'owner' ? 'owner' : '',
+    createdOn: str(p.createdOn, 10), publishedOn: str(p.publishedOn, 10), updatedOn: str(p.updatedOn, 10),
     changes: (Array.isArray(p.changes) ? p.changes.slice(-40) : []).map((c) => ({ on: str(c?.on, 10), text: str(c?.text, 300) })).filter((c) => c.on && c.text),
   };
 }
@@ -83,8 +84,6 @@ export function lost(p) {
   return out;
 }
 
-// What hacked sites get filled with: betting pages and Japanese / Chinese shop text. Neither belongs in a post here.
-const SPAM = /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
 const RESERVED = new Set([...Object.values(TYPES).map((t) => t.path), 'state', 'yogyata', 'pariksha', 'last-date', 'sabhi-bharti', 'search', 'mere-liye', 'tools', 'assets', 'about', 'contact', 'terms', 'copyright', 'disclaimer', 'advertise', 'privacy-policy', 'cookies-and-ads', 'editorial-policy', 'correction-policy']);
 
 /** @returns {{errors: string[], warnings: string[]}} errors block publishing, warnings are shown to the editor */
@@ -153,7 +152,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) if (SHORTENERS.has(hostOf(u))) errors.push(`पोस्ट के अंदर छोटा किया हुआ लिंक (${hostOf(u)}) है, असली पता डालें`);
   if (!isDate(p.checkedOn)) errors.push('आधिकारिक साइट से मिलान की तारीख भरें');
   else if (today && p.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
-  for (const [k, n] of [['createdOn', 'पोस्ट की तारीख'], ['updatedOn', 'अपडेट की तारीख']]) if (p[k] && !isDate(p[k])) errors.push(`${n} सही नहीं है`);
+  for (const [k, n] of [['createdOn', 'पोस्ट की तारीख'], ['publishedOn', 'छपने की तारीख'], ['updatedOn', 'अपडेट की तारीख']]) if (p[k] && !isDate(p[k])) errors.push(`${n} सही नहीं है`);
   return { errors, warnings };
 }
 

@@ -86,7 +86,7 @@ ${p.sample ? html`<p class="warn"><b>यह सिर्फ नमूना प�
 ${p.cancelled ? html`<p class="warn"><b>यह भर्ती रद्द हो चुकी है।</b> अब इसका फॉर्म या फीस न भरें। रद्द होने का नोटिस नीचे "यह जानकारी कहाँ से ली" में है।</p>` : ''}
 <dl class="nums">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 <p class="lead">${p.summary}</p>
-<p class="stamp">${chip(ctx, p)} <span>अपडेट: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>नोटिस से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time></span></p>
+<p class="stamp">${chip(ctx, p)} <span>अपडेट: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>नोटिस से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time>${p.checkedBy === 'owner' ? '' : ', कंप्यूटर से'}</span></p>
 <p class="pair"><button class="mini" type="button" data-save hidden>मेरी सूची में रखें</button>${!p.cancelled && isDate(p.dates.applyEnd) && p.dates.applyEnd >= ctx.today ? html` <button class="mini" type="button" data-ics="${p.dates.applyEnd}" hidden>कैलेंडर में याद दिलाएँ</button>` : ''}</p>
 ${toc.length > 2 ? html`<nav class="toc" aria-label="इस पेज में"><ol>${toc.map(([, id, t]) => html`<li><a href="#${id}">${t}</a></li>`)}</ol></nav>` : ''}
 ${route(ctx, p, siblings)}

@@ -24,7 +24,7 @@ function open(p, was = p?.slug ?? '', ask = () => true, answer = null) {
   const main = new El('main'), lists = { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS }; ctx.T.start({ today: '2027-01-05', lists, site: { name: 'x', url: 'https://x.in' }, prefs: {}, domains: [], posts: [] }, main); ctx.T.editor(p, ['2027-01-01T00-00-00-000Z.json'], was);
   return { T: ctx.T, main, calls, opened, app: byId.app, toast: byId.toast, press: async (word) => { const b = [...main.all()].find((e) => e.tagName === 'BUTTON' && e.words.includes(word)); assert.ok(b, word); await b.on.click({ currentTarget: b, preventDefault() {} }); await new Promise((r) => setImmediate(r)); } };
 }
-const same = (p) => { const { checkedOn, createdOn, updatedOn, changes, status, ...rest } = cleanPost(p); return rest; };
+const same = (p) => { const { checkedOn, checkedBy, publishedOn, createdOn, updatedOn, changes, status, ...rest } = cleanPost(p); return rest; };
 
 test('opening and saving a post in the editor changes nothing, for every real post and for the difficult cases', () => {
   const odd = cleanPost(post({ tentative: ['examDate'], cancelled: true, otherDates: [{ label: 'स्किल टेस्ट', text: 'जल्द' }], fees: [{ label: 'SC / ST', amount: '₹25' }], links: [{ kind: 'admit', from: '2027-02-01' }], tables: [{ title: '', head: ['', 'UR', 'EWS'], rows: [['बिहार', '1', ''], ['', '2', '3'], ['', '4', ''], ['', '', '5']] }, { title: 'क', head: ['पद', ''], rows: [['x', 'y']] }] }));
@@ -37,7 +37,7 @@ test('tables pasted from Excel or typed with outer bars are read correctly', () 
 });
 test('unsaved work is not thrown away by "share" or an old version; a follow-up post needs the exam code first', async () => {
   const p = cleanPost(post({ exam: 'x-2027' })); let e = open(p); e.T.dirty(true); await e.press('शेयर का संदेश'); assert.match(e.toast.textContent, /पहले सेव करें/); assert.ok(e.main.words.includes('बुनियादी बातें'));
-  let asked = 0; e = open(p, p.slug, () => { asked++; return false; }); e.T.dirty(true); await e.press('2027-01-01'); assert.equal(asked, 1); assert.ok(!e.calls.some(([u]) => u.endsWith('/version')));
+  let asked = 0; e = open(p, p.slug, () => { asked++; return false; }); e.T.dirty(true); await e.press('5:30'); assert.equal(asked, 1); assert.ok(!e.calls.some(([u]) => u.endsWith('/version')));
   e = open(cleanPost(post({ exam: '' }))); await e.press('इसी का रिजल्ट'); assert.match(e.toast.textContent, /भर्ती का कोड/); e = open(p); await e.press('इसी का रिजल्ट'); const n = e.T.now(); assert.equal(n.exam, 'x-2027'); assert.equal(n.type, 'result'); assert.equal(n.cancelled, false);
 });
 test('the questions before sending stand on the page in full; only the button "go on" sends the code back', async () => {
