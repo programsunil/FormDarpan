@@ -1,10 +1,10 @@
 # लिंक लगाने से पहले पूछने वाली सरकारी साइटें
 
-ज़्यादातर सरकारी साइटें लिखती हैं कि उनका लिंक कोई भी लगा सकता है। पर **39 साइटों की नीति में लिखा है: पहले हमसे पूछें।** 27 दिसंबर 2026 को इनके नीति वाले पन्ने पढ़कर यह सूची बनी।
+ज़्यादातर सरकारी साइटें लिखती हैं कि उनका लिंक कोई भी लगा सकता है। पर **45 साइटों की नीति में लिखा है: पहले हमसे पूछें।** 27 दिसंबर 2026 को इनके नीति वाले पन्ने पढ़कर यह सूची बनी।
 
 ## अभी क्या होता है
 
-- इन साइटों की **115 भर्तियाँ** पैनल में और इस कंप्यूटर वाली साइट में दिखती हैं, पर **लाइव साइट पर नहीं जाएँगी**, जब तक इजाज़त न मिले।
+- इन साइटों की **128 भर्तियाँ** पैनल में और इस कंप्यूटर वाली साइट में दिखती हैं, पर **लाइव साइट पर नहीं जाएँगी**, जब तक इजाज़त न मिले।
 - रेलवे (RRB) की पोस्ट भी इसी वजह से ड्राफ्ट हैं ([उनका ईमेल](03-rrb-anumati-email.md))।
 - यह सावधानी मैंने रखी है। दूसरी सूचना साइटें ऐसे लिंक बिना पूछे लगाती हैं, और सिर्फ लिंक लगाना कानूनन कितना मना है, यह **वकील से पूछने की बात है**।
 
@@ -46,12 +46,13 @@ contact@formdarpan.com
 | साइट | हमारी भर्तियाँ | उनका नियम | ईमेल कब भेजा | जवाब |
 |---|---:|---|---|---|
 | keralapsc.gov.in | 30 | [नीति](https://keralapsc.gov.in/hyperlinking-policy) | | |
-| aiims.edu | 18 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
-| esic.gov.in | 8 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
+| aiims.edu | 22 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
+| esic.gov.in | 9 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
 | rites.com | 6 | [नीति](https://rites.com/HyperlinkingPolicy) | | |
 | aiimsnagpur.edu.in | 5 | [नीति](https://aiimsnagpur.edu.in/hyperlinkingpolicy) | | |
 | lkouniv.ac.in | 5 | [नीति](https://lkouniv.ac.in/en/page/hyperlinking-policy) | | |
 | aiimsbhopal.edu.in | 3 | [नीति](https://www.aiimsbhopal.edu.in/index_controller/footerDetail?id=30) | | |
+| icar-crri.in | 3 | [नीति](https://icar-crri.in/linking-policies/) | | |
 | iiml.ac.in | 3 | [नीति](https://iiml.ac.in/hyperlinking-policy) | | |
 | uppbpb.gov.in | 3 | [नीति](https://uppbpb.gov.in/Home/Hyperlink_Policy) | | |
 | upsrtc.up.gov.in | 3 | [नीति](https://upsrtc.up.gov.in/en/page/hyperlinking-policy) | | |
@@ -61,6 +62,7 @@ contact@formdarpan.com
 | ignca.gov.in | 2 | [नीति](https://ignca.gov.in/hyper-linking-policy/) | | |
 | iimkashipur.ac.in | 2 | [नीति](https://iimkashipur.ac.in/terms-and-conditions) | | |
 | kamdhenuuni.edu.in | 2 | [नीति](https://kamdhenuuni.edu.in/Hyperlinking-Policy) | | |
+| acsm.kerala.gov.in | 1 | [नीति](https://acsm.kerala.gov.in/index.php/hyperlink-policy) | | |
 | aiimsmangalagiri.edu.in | 1 | [नीति](https://www.aiimsmangalagiri.edu.in/website-policy/) | | |
 | amdaindia.org | 1 | [नीति](https://amdaindia.org/hyper-linking-policy/) | | |
 | bujhansi.ac.in | 1 | [नीति](https://bujhansi.ac.in/policies/hyperlinking-policy/) | | |
@@ -69,15 +71,19 @@ contact@formdarpan.com
 | dfccil.com | 1 | [नीति](https://dfccil.com/Home/DynemicPages?MenuId=155) | | |
 | dor.gov.in | 1 | [नीति](https://dor.gov.in/website-policies) | | |
 | edc-goa.com | 1 | [नीति](https://edc-goa.com/hyperlinking-policy/) | | |
+| ediindia.org | 1 | [नीति](https://ediindia.org/disclaimer/) | | |
 | enforcementdirectorate.gov.in | 1 | [नीति](https://enforcementdirectorate.gov.in/site-footer-links/hyperlink-policy/) | | |
+| gmdcltd.com | 1 | [नीति](https://www.gmdcltd.com/hyperlinking-policy) | | |
 | iimv.ac.in | 1 | [नीति](https://iimv.ac.in/qlinks/toe) | | |
 | indiannavy.gov.in | 1 | [नीति](https://indiannavy.gov.in/content/hyperlinking-policy) | | |
 | kmclu.ac.in | 1 | [नीति](https://kmclu.ac.in/pages/hyperlinking-policy) | | |
+| mahapreit.in | 1 | [नीति](https://mahapreit.in/page/terms-and-conditions) | | |
 | nabi.res.in | 1 | [नीति](https://nabi.res.in/site/cms-page?slug=website-policies) | | |
 | ncpcr.gov.in | 1 | [नीति](https://ncpcr.gov.in/public/website-policies) | | |
 | niper.gov.in | 1 | [नीति](https://www.niper.gov.in/website-policy) | | |
 | niperahm.ac.in | 1 | [नीति](https://niperahm.ac.in/hyperlinking-policy/) | | |
 | nsic.co.in | 1 | [नीति](https://www.nsic.co.in/Info/HyperlinkPolicies) | | |
+| optcl.co.in | 1 | [नीति](https://optcl.co.in/hyper_policy.aspx) | | |
 | orissahighcourt.nic.in | 1 | [नीति](https://orissahighcourt.nic.in/website-policy/) | | |
 | rgniyd.gov.in | 1 | [नीति](https://www.rgniyd.gov.in/content/website-policy/) | | |
 | chanda.nic.in | 0 | [नीति](https://chanda.nic.in/en/website-policies/) | | |
@@ -91,17 +97,21 @@ contact@formdarpan.com
 
 | साइट | हमारी भर्तियाँ | उनका नियम | ईमेल कब भेजा | जवाब |
 |---|---:|---|---|---|
-| cmfri.org.in | 1 | [नीति](https://cmfri.org.in/hyper-linking-policy) | | |
-| crpf.mha.gov.in | 0 | [नीति](https://crpf.mha.gov.in/hi/Hyperlinking-Policy) | | |
+| ilbs.in | 4 | [नीति](https://www.ilbs.in/?page=internal&itemid=176) | | |
+| cmfri.org.in | 2 | [नीति](https://cmfri.org.in/hyper-linking-policy) | | |
+| wii.gov.in | 2 | [नीति](https://wii.gov.in/hyperlinking-policy) | | |
+| colart.delhi.gov.in | 1 | [नीति](https://colart.delhi.gov.in/colart/hyperlink-policy) | | |
 | goashipyard.in | 1 | [नीति](https://goashipyard.in/website-policies) | | |
 | health.tripura.gov.in | 1 | [नीति](https://health.tripura.gov.in/hyperlink-policy) | | |
 | igrua.gov.in | 1 | [नीति](https://igrua.gov.in/hyperlink-policy) | | |
-| ilbs.in | 4 | [नीति](https://www.ilbs.in/?page=internal&itemid=176) | | |
+| iiita.ac.in | 1 | [नीति](https://iiita.ac.in/hyperlink-policy) | | |
+| maids.delhi.gov.in | 1 | [नीति](https://maids.delhi.gov.in/maids/hyperlink-policy) | | |
 | py.gov.in | 1 | [नीति](https://py.gov.in/hyperlink-policy) | | |
 | rect.crpf.gov.in | 1 | [नीति](https://crpf.mha.gov.in/Hyperlinking-Policy) | | |
+| vmmc-sjh.mohfw.gov.in | 1 | [नीति](https://vmmc-sjh.mohfw.gov.in/hyperlink-policy) | | |
 | wcd.delhi.gov.in | 1 | [नीति](https://wcd.delhi.gov.in/wcd/hyperlink-policy) | | |
-| wii.gov.in | 2 | [नीति](https://wii.gov.in/hyperlinking-policy) | | |
+| crpf.mha.gov.in | 0 | [नीति](https://crpf.mha.gov.in/hi/Hyperlinking-Policy) | | |
 
 ## इस सूची की सीमा
 
-636 में से 307 साइटों का नीति वाला पन्ना मिला और पढ़ा गया; 57 साइटें उस दिन नहीं खुलीं। यानी ऐसी कुछ और साइटें हो सकती हैं। कोई साइट लिंक हटाने को कहे तो [उसी दिन हटाएँ](02-shikayat-aaye-to.md)।
+27 दिसंबर 2026 की सुबह भर्ती सूची की सभी 850 साइटें देखी गईं: 436 का नीति वाला पन्ना या पहला पन्ना पढ़ा गया, 365 पर ऐसा कोई पन्ना नहीं दिखा, 49 उस समय नहीं खुलीं। यानी ऐसी कुछ और साइटें हो सकती हैं। कोई साइट लिंक हटाने को कहे तो [उसी दिन हटाएँ](02-shikayat-aaye-to.md)।

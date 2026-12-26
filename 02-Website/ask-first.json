@@ -2,6 +2,14 @@
  "about": "Sites that want to be asked before somebody links to them. allowedOn = the day their permission arrived.",
  "hosts": [
   {
+   "host": "acsm.kerala.gov.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
+   "policy": "https://acsm.kerala.gov.in/index.php/hyperlink-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "aiims.edu",
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website to this site (www.aiims.edu).",
@@ -90,6 +98,14 @@
    "allowedOn": ""
   },
   {
+   "host": "colart.delhi.gov.in",
+   "kind": "unclear",
+   "words": "We do not object to you linking directly [...] no prior permission is required. / Prior permission is required before hyperlinks are directed from any website to this site.",
+   "policy": "https://colart.delhi.gov.in/colart/hyperlink-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "crpf.mha.gov.in",
    "kind": "unclear",
    "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
@@ -138,6 +154,14 @@
    "allowedOn": ""
   },
   {
+   "host": "ediindia.org",
+   "kind": "ask",
+   "words": "Prior permission is to be obtained by external parties desiring to provide a hyperlink on their sites to the EDII website.",
+   "policy": "https://ediindia.org/disclaimer/",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "enforcementdirectorate.gov.in",
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website/web site to this site.",
@@ -162,6 +186,14 @@
    "allowedOn": ""
   },
   {
+   "host": "gmdcltd.com",
+   "kind": "ask",
+   "words": "Prior permission is required before placing a hyperlink to the GMDC Ltd. website from any other website/portal.",
+   "policy": "https://www.gmdcltd.com/hyperlinking-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "goashipyard.in",
    "kind": "unclear",
    "words": "Corporate Entities desiring to link our web site information onto their website, shall obtain prior permission from GSL",
@@ -178,6 +210,14 @@
    "allowedOn": ""
   },
   {
+   "host": "icar-crri.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website/portal to this website.",
+   "policy": "https://icar-crri.in/linking-policies/",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "ignca.gov.in",
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
@@ -190,6 +230,14 @@
    "kind": "unclear",
    "words": "Prior permission is required before hyperlinks are directed from any website to this site.",
    "policy": "https://igrua.gov.in/hyperlink-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
+   "host": "iiita.ac.in",
+   "kind": "unclear",
+   "words": "We do not object to you linking directly [...] no prior permission is required. / Prior permission is required before hyperlinks are directed from any website to this site.",
+   "policy": "https://iiita.ac.in/hyperlink-policy",
    "readOn": "2026-12-27",
    "allowedOn": ""
   },
@@ -274,6 +322,22 @@
    "allowedOn": ""
   },
   {
+   "host": "mahapreit.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
+   "policy": "https://mahapreit.in/page/terms-and-conditions",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
+   "host": "maids.delhi.gov.in",
+   "kind": "unclear",
+   "words": "We do not object to you linking directly [...] no prior permission is required. / Prior permission is required before hyperlinks are directed from any website to this site.",
+   "policy": "https://maids.delhi.gov.in/maids/hyperlink-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "nabi.res.in",
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website/portal to this website.",
@@ -310,6 +374,14 @@
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
    "policy": "https://www.nsic.co.in/Info/HyperlinkPolicies",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
+   "host": "optcl.co.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
+   "policy": "https://optcl.co.in/hyper_policy.aspx",
    "readOn": "2026-12-27",
    "allowedOn": ""
   },
@@ -374,6 +446,14 @@
    "kind": "ask",
    "words": "Prior permission is required before Hyperlinks are directed from any website to this site.",
    "policy": "https://upsrtc.up.gov.in/en/page/hyperlinking-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
+   "host": "vmmc-sjh.mohfw.gov.in",
+   "kind": "unclear",
+   "words": "We do not object to you linking directly [...] no prior permission is required. / Prior permission is required before hyperlinks are directed from any website to this site.",
+   "policy": "https://vmmc-sjh.mohfw.gov.in/hyperlink-policy",
    "readOn": "2026-12-27",
    "allowedOn": ""
   },
