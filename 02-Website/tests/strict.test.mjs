@@ -64,3 +64,14 @@ test('a foreign code of a search engine, a second one, and content that does not
   assert.deepEqual(put(tag('OWNER')), []); assert.ok(put(tag('ATTACKER')).length); assert.ok(put(tag('OWNER') + tag('OWNER')).length); assert.ok(put('<meta name="msvalidate.01" content="X">').length);
   for (const f of [...m.files.keys()].filter((x) => /^assets\/(app|style)\./.test(x))) assert.ok(scan(m, [[f, m.files.get(f).toString() + '\n']]).length, f);
 });
+
+test('sites with a virus warning or in other hands: never official, never in the list, and any link to them stops publishing', async (t) => {
+  const { officialKind, unsafe } = await import('../src/lib/taxonomy.mjs'), { checkVacancy } = await import('../src/lib/vacancies.mjs');
+  for (const h of ['zposmanabad.gov.in', 'www.zposmanabad.gov.in', 'da.alagappauniversity.ac.in', 'mspcl.in', 'cghealthuniv.com']) { assert.equal(officialKind(h, ['mspcl.in', 'alagappauniversity.ac.in', 'cghealthuniv.com']), null, h); assert.match(unsafe(h), /लिंक न लगाएँ/); }
+  for (const h of ['patna.nic.in', 'notmspcl.in', 'mspcl.in.example.com', '']) assert.equal(unsafe(h), '', h); assert.equal(officialKind('patna.nic.in'), 'gov');
+  const row = { id: 'x', org: 'Test', orgHi: 'जाँच', title: 'Clerk', titleHi: 'क्लर्क', posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', applyEnd: '2027-02-01', notice: 'https://zposmanabad.gov.in/n.pdf', mode: 'offline', checkedOn: '2027-01-01' };
+  assert.match(checkVacancy(cleanVacancy(row), { today: TODAY }).errors.join(), /वायरस की चेतावनी/);
+  // a source is only a remark in the panel; here the scan has to stop it
+  const dir = sandbox(t, { posts: [post({ sources: [{ name: 'नोटिस', url: 'https://bpsc.bihar.gov.in/n.pdf' }, { name: 'दूसरा', url: 'https://zposmanabad.gov.in/x' }] })] }), r = build({ root: dir, today: TODAY, production: true, write: false }), site = JSON.parse(readFileSync(join(dir, 'site.config.json'), 'utf8'));
+  assert.ok(scanFiles(r.files, { site, base: new URL(site.url).origin, listed: ['zposmanabad.gov.in'] }).problems.some((p) => /zposmanabad\.gov\.in पर वायरस/.test(p)));
+});

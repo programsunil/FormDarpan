@@ -48,6 +48,20 @@ export const DATE_FIELDS = {
   correctionEnd: 'फॉर्म सुधार की आखिरी तारीख', admitDate: 'एडमिट कार्ड', examDate: 'परीक्षा', resultDate: 'रिजल्ट',
 };
 
+/**
+ * Official sites nobody is to be sent to: 'virus' = Windows Defender flagged a page or file of it while notices were collected (the site
+ * may have been broken into; a government ending is no protection), 'taken' = the address is parked or belongs to somebody else by now.
+ * A name is taken off this list only by a person who has looked at the site again.
+ */
+const UNSAFE = {
+  'zposmanabad.gov.in': 'virus', 'mspcl.in': 'virus', 'sbsstu.ac.in': 'virus', 'igmcri.edu.in': 'virus', 'alagappauniversity.ac.in': 'virus', 'aiimsrishikesh.edu.in': 'virus', // 26 and 27 December 2026
+  'rrcer.com': 'taken', 'cghealthuniv.com': 'taken', 'sainikschoolbhubaneswar.org': 'taken', 'sainikschoolsambalpur.in': 'taken', 'kimshubballi.org': 'taken', 'gmcbettiah.org': 'taken', 'keralacobank.com': 'taken', 'icdspsbdn.in': 'taken',
+};
+/** @returns {string} why nobody may be sent to this host, in words for the owner, or '' */
+export function unsafe(host) {
+  const h = String(host || '').toLowerCase().replace(/\.$/, ''), d = Object.keys(UNSAFE).find((x) => h === x || h.endsWith('.' + x));
+  return !d ? '' : UNSAFE[d] === 'virus' ? `${d} पर वायरस की चेतावनी आई थी। साइट साफ होने तक इसका लिंक न लगाएँ` : `${d} अब सरकारी संस्था के पास नहीं है। इसका लिंक न लगाएँ`;
+}
 // The last one is .सरकार.भारत, the Hindi government ending (DRDO uses it).
 const RESERVED_ENDINGS = ['.gov.in', '.nic.in', '.mil.in', '.xn--11b7cb3a6a.xn--h2brj9c'];
 /**
@@ -56,7 +70,7 @@ const RESERVED_ENDINGS = ['.gov.in', '.nic.in', '.mil.in', '.xn--11b7cb3a6a.xn--
  * null     -> neither; the editor must check it by hand
  */
 export function officialKind(host, listed = []) {
-  const h = String(host || '').toLowerCase().replace(/\.$/, '');
+  const h = String(host || '').toLowerCase().replace(/\.$/, ''); if (unsafe(h)) return null;
   if (RESERVED_ENDINGS.some((e) => h.endsWith(e)) || h === 'gov.in' || h === 'nic.in') return 'gov';
   return listed.some((d) => h === d || h.endsWith('.' + d)) ? 'listed' : null;
 }
