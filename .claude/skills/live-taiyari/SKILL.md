@@ -1,15 +1,16 @@
 ---
 name: live-taiyari
-description: FormDarpan को ऑनलाइन भेजने की पूरी तैयारी, भेजने से ठीक पहले तक। Use when the owner says "लाइव की तैयारी करो", "साइट ऑनलाइन करनी है", "prepare the release". It never sends.
+description: FormDarpan को ऑनलाइन भेजने की पूरी तैयारी, भेजने से ठीक पहले तक। Use when the owner says "लाइव की तैयारी करो", "साइट ऑनलाइन करनी है", "साइट भेज दो", "prepare the release". It never sends.
 ---
 
 This skill ends before anything leaves the computer.
 
 1. Is there a final audit for this commit or one shortly before it? If not, run `antim-jaanch` first.
-2. Go through the owner's points in `README.md` and `00-Yojana/04-charan-jokhim-hisab.md`: domain really registered (look in the registry, do not take a receipt for it), panel login set up, name, city and e-mail filled in, lawyer asked, two-step login on the accounts. An open one means: not ready, and what the next step is.
-   Also: is `02-Website/live` linked to GitHub (`git -C 02-Website/live remote -v`), and does the host project exist? If the site was never online, this is the **first launch**: the order is the table in section 5 of `docs/DEPLOYMENT.md`, and the owner's steps are in `03-Hosting/02-site-live-karne-ke-kadam.md`. "Site live" and "Google" in the README come after sending, so they do not count as open here. Say in the report that it is a first launch.
+2. Go through the owner's points in `README.md` and `00-Yojana/04-charan-jokhim-hisab.md`: domain really registered (look in the registry, do not take a receipt for it), panel login set up, name, city and e-mail filled in, lawyer asked, two-step login on the accounts, and the point in `docs/SECURITY.md` about the owner's PC that blocks a launch. For the first launch also: private GitHub repository and Cloudflare account exist, `live/` is linked (`git -C 02-Website/live remote -v`). The order of a first launch is the table in section 5 of `docs/DEPLOYMENT.md`; "site live" and "Google" in the README come after sending and do not count as open here. Say in the report that it is a first launch. An open one means: not ready, and what the next step is.
 3. All tests pass on a clean commit.
-4. Make a backup and try restoring it on a throwaway copy. Compare the number of posts and vacancies.
-5. Try the publishing scan on a throwaway copy, never in the real project: a run there writes `live/` and remembers the state.
-6. Write down: commit, number of pages, what changed for readers, how to go back, what will be looked at in the first hour.
-7. Report to the owner in Hindi with one clear answer: ready, or not ready and why. The owner then sends with the buttons in the panel, or types `/live-bhejo`.
+4. Make a throwaway copy with `git archive <commit>`, unpacked in the scratch folder. Never copy `data/`: it holds the login and the keys. In its `02-Website`:
+   - Backup and restore: `node -e "import('./admin/store.mjs').then((m) => console.log(m.createStore('.').backup()))"`, then `node tools/restore.mjs <printed file>`. Compare the number of posts and vacancies.
+   - Publishing scan: `node tools/publish.mjs`. While `CHANGE-ME` values are open it stops with exit code 1; put test values into the copy to see the rest. Exit code 2 is right here: the scan passed and the program asks its questions for a new computer.
+5. Ask the owner to press "अभी बैकअप बनाएँ" in the panel for the real backup.
+6. Write a release entry into `docs/PROJECT_STATUS.md`: checked commit, number of pages, what changed for readers, how to go back, what is looked at in the first hour, the answer. Commit it; a later commit that only touches `docs/` or `00-Yojana/` does not make the release a different one.
+7. Report to the owner in Hindi with one clear answer: ready, or not ready and why. The owner then sends with the buttons in the panel, or types exactly `/live-bhejo`.

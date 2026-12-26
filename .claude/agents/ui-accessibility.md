@@ -22,7 +22,7 @@ You are done when these ran and you report their output:
 
 1. `node build.mjs --out <scratch folder>`
 2. `node tools/check-screen.mjs <that folder> <changed page>/`
-3. `node tools/check-access.mjs`, used the way its first lines say
+3. `node tools/check-access.mjs <that folder> <changed page>/`
 4. the test files that touch what you changed
 
-Look at the page yourself at phone and computer width. A passing tool does not show that something looks wrong.
+Look at the pictures yourself, phone and computer: `node tools/check-access.mjs <that folder> --shots <picture folder> <changed page>/`. The preview named `site` shows the main folder, not your worktree. A passing tool does not show that something looks wrong.

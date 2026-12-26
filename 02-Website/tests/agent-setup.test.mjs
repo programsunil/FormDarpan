@@ -18,7 +18,7 @@ test('every worker role has a matching name, a description and no helpers of its
   for (const a of agents) { const h = head(a.text); assert.equal(h.name, a.id); assert.ok(h.description.length > 60, a.id); assert.match(h.disallowedTools, /\bAgent\b/, a.id); }
 });
 
-test('the two judges cannot edit files', () => {
+test('the two judges have no editing tools', () => {
   for (const id of ['security-reviewer', 'independent-reviewer']) assert.match(head(agents.find((a) => a.id === id).text).disallowedTools, /Edit, Write/, id);
 });
 
@@ -32,11 +32,12 @@ test('roles and commands are the same in the files, the rules and the owner guid
 
 test('only the owner can start sending', () => {
   for (const s of skills) assert.equal(head(s.text)['disable-model-invocation'] === 'true', s.id === 'live-bhejo', s.id);
-  for (const s of skills) if (s.id !== 'live-bhejo') assert.doesNotMatch(s.text, /publish\.mjs --send/, s.id);
+  // Everybody else may name sending only to forbid it.
+  for (const s of [...skills, ...agents]) if (s.id !== 'live-bhejo') for (const line of s.text.split('\n')) if (/--send|publish:send|git push/.test(line)) assert.match(line, /\bnever\b/i, `${s.id}: ${line}`);
 });
 
 // These come with the branch master-prompt. As soon as docs/DEPLOYMENT.md is there, all of them must be there and nothing is let through any more.
-const WAITING = existsSync(join(TOP, 'docs/DEPLOYMENT.md')) ? [] : ['CHANGELOG.md', 'tools/check-access.mjs', '00-Yojana/04-charan-jokhim-hisab.md', ...['ARCHITECTURE', 'DATA_AND_API', 'DEPLOYMENT', 'DESIGN_SYSTEM', 'GROWTH_AND_MONEY', 'PRODUCT', 'SECURITY', 'SEO'].map((d) => `docs/${d}.md`)];
+const WAITING = existsSync(join(TOP, 'docs/DEPLOYMENT.md')) ? [] : ['CHANGELOG.md', 'tools/check-access.mjs', '00-Yojana/04-charan-jokhim-hisab.md', ...['ARCHITECTURE', 'ASSET_LICENSES', 'DATA_AND_API', 'DEPLOYMENT', 'DESIGN_SYSTEM', 'GROWTH_AND_MONEY', 'PRODUCT', 'SECURITY', 'SEO'].map((d) => `docs/${d}.md`)];
 
 test('every file named in the instructions exists', () => {
   const missing = [];
@@ -45,6 +46,7 @@ test('every file named in the instructions exists', () => {
     const at = text.slice(m.index, m.index + m[0].length + 40); if (/if it exists|either may be missing/.test(at) || /PROJECT_STATUS|REQUIREMENTS_TRACEABILITY/.test(word)) continue;
     if (!['', '02-Website', '02-Website/admin', '02-Website/src/lib', '02-Website/tools'].some((d) => existsSync(join(TOP, d, word)))) missing.push(`${id}: ${word}`);
   }
+  for (const [dir, text] of [['docs', flow], ['00-Yojana', guide]]) for (const m of text.matchAll(/\]\(([^)#:]+)\)/g)) if (!WAITING.some((w) => m[1].endsWith(w)) && !existsSync(join(TOP, dir, m[1]))) missing.push(`${dir}: ${m[1]}`);
   assert.deepEqual(missing, []);
 });
 
@@ -54,11 +56,16 @@ test('a helper knows it is not the lead, and private Claude files stay out of gi
   assert.deepEqual(ignored.filter((l) => l.startsWith('!')), ['!08-Khoj/README.md']);
 });
 
-test('project settings ask before sending or installing and keep the login file closed', () => {
-  const s = JSON.parse(read('.claude/settings.json')); assert.equal(s.permissions.allow, undefined); assert.equal(s.permissions.defaultMode, undefined);
-  const lists = (kind, cmds) => { for (const shell of ['Bash', 'PowerShell']) for (const c of cmds) assert.ok(s.permissions[kind].includes(`${shell}(${c})`), `${kind}: ${shell} ${c}`); };
-  lists('ask', ['git push *', 'git -C * push*', 'npm run publish:send *', 'node *publish.mjs* --send*', 'npm install *', 'npm i *', 'npx *', 'gh repo create *', 'gh pr create *', 'gh pr merge *', 'vercel *', 'wrangler *',
-    'git reset *--hard*', 'git -C * reset *--hard*', 'git clean *', 'git -C * clean*', 'git worktree remove *', 'git -C * worktree remove*', 'git branch -D *', 'git branch * -f*', 'git -C * branch *-D*']);
-  lists('deny', ['git push --force *', 'git push -f *']);
-  assert.ok(s.permissions.deny.includes('Read(/02-Website/data/admin.json)'));
+/** The documented matching, in small: * is any text, and a last " *" also fits the command without anything after it. Claude Code itself is not run here. */
+const fits = (rule, cmd) => new RegExp('^' + rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/ \*$/, '( *)?').replace(/\*/g, '.*') + '$').test(cmd);
+test('project settings ask before sending or installing, refuse a forced push, and leave daily commands alone', () => {
+  const { ask, deny, ...rest } = JSON.parse(read('.claude/settings.json')).permissions; assert.deepEqual(rest, {});
+  for (const shell of ['Bash', 'PowerShell']) {
+    const of = (l) => l.filter((r) => r.startsWith(shell + '(')).map((r) => r.slice(shell.length + 1, -1)), hit = (l, c) => of(l).some((r) => fits(r, c));
+    for (const c of ['git push', 'git push origin main', 'git -C 02-Website/live push', 'git -c a=b push origin main', 'npm run publish:send', 'npm --prefix 02-Website run publish:send', 'npm run --prefix 02-Website publish:send', 'node tools/publish.mjs --send', 'node 02-Website/tools/publish.mjs --accept ab12 --send', 'node tools/publish.mjs --send --accept ab12', 'npm install left-pad', 'npm i x', 'npx serve', 'gh repo create x', 'gh pr create', 'gh pr merge 1', 'vercel deploy', 'wrangler pages deploy x', 'git reset --hard HEAD~1', 'git -C x reset --hard', 'git clean -fd', 'git -C x clean -fd', 'git worktree remove x', 'git -C x worktree remove y', 'git branch -D x', 'git branch x -f', 'git -C x branch -D y']) assert.ok(hit(ask, c), `${shell} does not ask: ${c}`);
+    for (const c of ['git push --force', 'git push origin main --force', 'git push -u origin main -f', 'git push --force-with-lease origin main', 'git push origin +main', 'git -C live push --force', 'git -C live push origin main --force', 'git push -f', 'git -C x push -f origin']) assert.ok(hit(deny, c), `${shell} does not refuse: ${c}`);
+    for (const c of ['npm test', 'npm run build', 'node build.mjs --out x', 'node tools/publish.mjs', 'git status', 'git commit -m x', 'node --test tests/publish.test.mjs', 'node tools/check-screen.mjs x result/']) assert.ok(!hit([...ask, ...deny], c), `${shell} stops a daily command: ${c}`);
+  }
+  assert.ok(!deny.some((r) => /^(Bash|PowerShell)/.test(r) && fits(r.replace(/^\w+\(|\)$/g, ''), 'git push origin main')), 'a normal push is asked about, not refused');
+  for (const f of ['Read(//**/02-Website/data/admin.json)', 'Read(//**/02-Website/data/backups/**)', 'Edit(//**/02-Website/data/**)', 'Edit(//**/02-Website/live/**)', 'Edit(//**/02-Website/dist/**)']) assert.ok(deny.includes(f), f); // from the root of the drive, so that a session in a worktree is covered too
 });

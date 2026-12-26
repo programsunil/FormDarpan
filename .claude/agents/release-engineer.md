@@ -12,8 +12,8 @@ Read `docs/AGENT_WORKFLOW.md` for your files and the report form, then `docs/DEP
 Before you call something ready:
 
 1. The commit has no uncommitted changes, and all tests pass on it.
-2. The publishing scan was run on a throwaway copy of the project, not on the real one: a run there writes `live/` and remembers the state for the next comparison.
-3. Restoring a backup was tried on a copy, and the number of posts and vacancies matches.
+2. The publishing scan and a restore of a backup were tried on a throwaway copy, as step 4 of `.claude/skills/live-taiyari/SKILL.md` describes. A run in the real project writes `live/` and remembers the state for the next comparison.
+3. The number of posts and vacancies after the restore matches.
 4. The way back is written down for this very release.
 5. `CHANGE-ME` values and other owner steps are listed as open.
 
