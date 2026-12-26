@@ -89,3 +89,9 @@ test('the weekly check opens the links of the open vacancies too, not those that
   const seen = [], r = await checkLinks({ root: dir, today: TODAY + 'T05:00:00.000Z', fetchFn: async (u) => { seen.push(u); return new Response('', { status: u.endsWith('/a') ? 404 : 200 }); }, curl: async () => ({ exit: 1, code: 0 }) });
   assert.deepEqual(seen.sort(), ['https://khuli.gov.in/a', 'https://khuli.gov.in/n']); assert.match(r.bad[0].at, /भर्ती सूची: क्लर्क khuli › आवेदन/);
 });
+
+test('a broken link stays on the list until it was opened again, also when a run did not reach it', async (t) => {
+  const dir = sandbox(t, { posts: [post({ links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }] })] }), last = () => JSON.parse(readFileSync(join(dir, 'data/links-last.json'), 'utf8')), at = (d) => ({ today: d + 'T05:00:00.000Z' });
+  await run(dir, (u) => new Response('', { status: u.endsWith('/apply') ? 404 : 200 }), at('2027-01-05')); assert.equal(last().bad.length, 1); await run(dir, () => new Response(''), { ...at('2027-01-06'), limit: -1 }); assert.equal(last().bad.length, 1, 'not reached'); assert.ok(last().skipped > 0);
+  await run(dir, () => new Response('ok'), at('2027-01-07')); assert.equal(last().bad.length, 0); assert.equal(last().never, 0);
+});

@@ -66,7 +66,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
 
   const w = writeChanged(out, r.files); say.push(`लाइव फोल्डर तैयार: ${r.pages} पेज, ${r.posts} पोस्ट; ${w.written} फाइलें बदलीं, ${w.removed} हटीं। स्कैन में कोई गड़बड़ी नहीं मिली।`);
   if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d, 20)}`); }
-  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(seenFile, JSON.stringify({ hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, policy: sent ? policy : seen.policy, at: new Date().toISOString() })); };
+  const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(seenFile, JSON.stringify({ hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, settings: now.settings, code: now.code, posts: now.posts, sent: sent ? now.posts : seen.sent, policy: sent ? policy : seen.policy, at: new Date().toISOString() })); };
   if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
 
   if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');

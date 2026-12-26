@@ -80,7 +80,9 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
   const hosts = Map.groupBy([...where.keys()].sort((a, b) => (old[a]?.on ?? '').localeCompare(old[b]?.on ?? '')), (u) => new URL(u).host), lanes = [...hosts.values()].flatMap((l) => [l.filter((_, i) => i % 2 === 0), l.filter((_, i) => i % 2)]).filter((l) => l.length);
   await Promise.all(Array.from({ length: 8 }, async () => { while (lanes.length) for (const u of lanes.shift()) await look(u); }));
   mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(stateFile, JSON.stringify(state, null, 1));
-  const left = [...skipped.values()].reduce((a, b) => a + b, 0); writeFileSync(join(root, 'data', 'links-last.json'), JSON.stringify({ on: today, total: where.size - left, skipped: left, bad, note }, null, 1)); return { ok: !bad.length, total: where.size - left, skipped: left, sites: [...skipped.keys()], bad, note };
+  const left = [...skipped.values()].reduce((a, b) => a + b, 0); // A broken link stays on the list until it was opened again or is not used any more: this run may not have reached it.
+  let last = {}; try { last = JSON.parse(readFileSync(join(root, 'data', 'links-last.json'), 'utf8')); } catch { /* first time */ } const seen = new Set(Object.keys(state).filter((u) => state[u].on === today)), still = (last.bad ?? []).filter((x) => where.has(x.url) && !seen.has(x.url)).map((x) => ({ ...x, at: where.get(x.url)[0] }));
+  const never = [...where.keys()].filter((u) => !state[u]?.on).length; writeFileSync(join(root, 'data', 'links-last.json'), JSON.stringify({ on: today, total: where.size - left, skipped: left, never, all: where.size, bad: [...bad, ...still], note }, null, 1)); return { ok: !bad.length, total: where.size - left, skipped: left, sites: [...skipped.keys()], bad, note };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

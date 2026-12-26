@@ -9,6 +9,9 @@ import { createAuth } from './auth.mjs';
 import { createStore, writeSafe } from './store.mjs';
 import { qrSvg } from './qr.mjs';
 import { otpauth } from './totp.mjs';
+import { build } from '../build.mjs';
+import { previewServer } from '../preview.mjs';
+import { identity } from '../tools/publish.mjs';
 import { cleanPost, checkPost, lost } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
@@ -28,9 +31,11 @@ const VAC_TEXT = { id: 'पहचान (id)', org: 'विभाग (अंग�
 const BULK = { applyEnd: 1, applyStart: 1, state: 1, level: 1, place: 1, kind: 1, mode: 1, note: 1 };
 const VAC_MARK = { hide: ['छिपाई', () => ({ hidden: true })], show: ['दिखाई', () => ({ hidden: false })], checked: ['आज मिलाई', () => ({ checkedOn: todayIST(), checkedBy: 'owner' })] };
 
+/** A moment as the day it was in India. */
+const istDay = (t) => (t ? new Date(Date.parse(t) + 5.5 * 36e5).toISOString().slice(0, 10) : '');
 class Bad extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
 
-export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, name } = {}) {
+export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, name, lookPort = 4702 } = {}) {
   const store = createStore(root), auth = createAuth(join(root, 'data', 'admin.json'), { now, cost });
   const cfgFile = join(root, 'site.config.json'), domFile = join(root, 'official-domains.json'), prefFile = join(root, 'data', 'prefs.json');
   const json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d);
@@ -67,12 +72,13 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const differs = (a, b) => COLUMNS.filter(([k]) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(([k]) => [LABEL[k], show(k, a[k]) || 'खाली', show(k, b[k]) || 'खाली']);
   /** A table from Excel against the list: every line is new, a change, the same as now, or refused with its mistakes. Nothing is written here. */
   const compare = (text) => {
-    const t = readTable(text), snap = snapshot(), byId = new Map(snap.rows.map((x) => [x.row.id, x])), taken = new Set(), notices = new Map(snap.rows.map((x) => [x.row.notice, x.row.id]));
+    const t = readTable(text), snap = snapshot(), byId = new Map(snap.rows.map((x) => [x.row.id, x])), taken = new Set(), lines = new Map(), notices = new Map(snap.rows.map((x) => [x.row.notice, x.row.id]));
     if (t.rows.length > MANY) throw new Bad(`एक बार में ${MANY} लाइनें तक चलती हैं; इसमें ${t.rows.length} हैं। तालिका को हिस्सों में बाँटें`);
     const out = t.rows.map(({ line, row, errors, warnings }) => {
       const old = row.id ? byId.get(row.id) : undefined, r = vet(old ? { ...old.row, ...row } : { checkedOn: '', ...row }, old ? row.id : '', old?.rev ?? '', snap), all = [...errors, ...r.errors], id = r.v.id, name = r.v.titleHi || r.v.title || `लाइन ${line}`;
       if (id && taken.has(id)) all.push(`यही भर्ती (${id}) इसी तालिका में ऊपर भी है`); taken.add(id); if (!old) snap.ids.set(id, (snap.ids.get(id) ?? 0) + 1); // an id given to one new line is taken for the next
       const changes = old ? differs(old.row, r.v) : [], like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
+      const twinKey = [same(r.v.org), same(r.v.title), r.v.notice, r.v.state, same(r.v.place), r.v.applyEnd].join('|'); if (!old && r.v.org && r.v.title) { if (lines.has(twinKey)) all.push(`यही भर्ती इसी तालिका की लाइन ${lines.get(twinKey)} में भी है`); else lines.set(twinKey, line); }
       const v = old ? moved(old.row, r.v) : r.v; return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, errors: all, warnings: [...warnings, ...r.warnings], row: v, rev: old?.rev ?? '' };
     });
     return { mark: snap.mark, unknown: t.unknown, columns: t.columns, out };
@@ -89,15 +95,22 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) => (v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' });
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
-  let building = Promise.resolve();
+  let building = Promise.resolve(), look = null;
+  /** What readers do not see yet: posts and lists that changed since the last time something was sent. */
+  const waiting = () => { const sent = json(join(root, 'data', 'published.json'), null); if (!sent?.sent) return { never: true, n: 0, gone: 0 }; const now = identity(root).posts, k = new Set([...Object.keys(now), ...Object.keys(sent.sent)]), d = [...k].filter((x) => now[x] !== sent.sent[x]); return { never: false, n: d.length, gone: d.filter((x) => !now[x]).length }; };
 
   const api = {
     'GET state': () => ({ today: todayIST(), site: json(cfgFile, {}), prefs: prefs(), telegram: auth.hasSecret('telegram'), recoveryLeft: auth.recoveryLeft(), git: existsSync(join(root, 'live', '.git')), domains: domains(), backups: store.backups().slice(0, 5),
       lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS },
-      broken: store.broken(), posts: store.list().map((p) => ({ slug: p.slug, title: p.shortTitle || p.title, type: p.type, state: p.state, status: p.status, sample: p.sample, end: p.dates.applyEnd, updated: p.updatedOn || p.createdOn, checked: p.checkedOn, bad: checkPost(p, { today: todayIST(), listed: listed() }).errors.length })) }),
+      broken: store.broken(), posts: store.list().map((p) => ({ slug: p.slug, title: p.shortTitle || p.title, find: [p.org, p.titleHi, p.title, p.advtNo].join(' '), type: p.type, state: p.state, status: p.status, sample: p.sample, end: p.dates.applyEnd, updated: p.updatedOn || p.createdOn, checked: p.checkedOn, bad: checkPost(p, { today: todayIST(), listed: listed() }).errors.length })) }),
     'POST get': ({ slug }) => { const p = store.get(slug); if (!p) throw new Bad('पोस्ट नहीं मिली', 404); return { post: p, versions: store.versions(slug), rev: store.rev(slug) }; },
     'POST version': ({ slug, name }) => { if (!store.versions(slug).includes(name)) throw new Bad('यह पुराना रूप नहीं मिला', 404); return { post: store.version(slug, name) }; },
     'POST check': ({ post, was = '' }) => { const p = cleanPost(post), r = checkPost(p, { today: todayIST(), listed: listed() }); r.errors.push(...lost(post)); r.warnings.push(...twins(p, was)); return { ...r, hosts: hostKinds(p.links.concat(p.sources).map((l) => l.url)) }; },
+    /** The page as readers would get it, made in a folder of its own; nothing is published. */
+    'POST preview': ({ post, was = '' }) => {
+      const p = { ...cleanPost(post), status: 'published' }; p.createdOn ||= todayIST(); p.updatedOn = todayIST(); if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें'); const { errors } = checkPost(p, { today: todayIST(), listed: listed() }); if (errors.length) throw new Bad('अभी नहीं दिखा सकते। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n'));
+      build({ root, out: join(root, 'data', 'preview'), source: [...store.list().filter((x) => x.slug !== was && x.slug !== p.slug), p] }); look ??= previewServer({ dir: join(root, 'data', 'preview'), port: lookPort }).on('error', () => { look = null; }); return { url: `http://127.0.0.1:${lookPort}/${p.slug}/` };
+    },
     'POST save': ({ post, was = '', change = '', rev = '' }) => {
       if (String(change).trim().length > 300) throw new Bad('"क्या बदला" 300 अक्षर से छोटा लिखें');
       if (was && rev && rev !== store.rev(was)) throw new Bad('यह पोस्ट इस बीच दूसरी खिड़की से बदल गई है, इसलिए सेव नहीं किया। अपना लिखा कॉपी करें, पोस्ट दोबारा खोलें और फिर बदलें', 409);
@@ -113,7 +126,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
       p.createdOn ||= today; p.publishedOn = old?.publishedOn || (p.status === 'published' ? today : ''); p.checkedBy = mine(old, p).checkedBy; p.updatedOn = old?.status === 'published' && p.status === 'published' && !note ? old.updatedOn || old.createdOn : today;
-      store.save(p, was); store.log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : 'पोस्ट सेव (ड्राफ्ट)', p.slug);
+      store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; store.log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : ''));
       return { post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
     },
     'POST trash': ({ slug }) => { const file = store.trash(slug); store.log('पोस्ट कचरे में', slug); return { file }; },
@@ -125,8 +138,8 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const all = store.list(), pub = all.filter((p) => p.status === 'published' && !p.sample), brief = (p) => ({ slug: p.slug, title: p.shortTitle || p.title, end: p.dates.applyEnd, checked: p.checkedOn });
       const links = json(join(root, 'data', 'links-last.json'), null), old = (d) => !isDate(d) || far(d) < -14;
       return { today, open: live.length, ends: [ends(0), ends(1), live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) <= 7).length], stale: live.filter((x) => old(x.row.checkedOn)).length, wrong: live.filter((x) => !ok(x)).length, hidden: rows.filter((x) => x.row.hidden).length, over: rows.length - live.length - rows.filter((x) => x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)).length,
-        added: { posts: all.filter((p) => p.createdOn === today).length, checked: rows.filter((x) => x.row.checkedOn === today).length }, drafts: all.filter((p) => p.status !== 'published' && !p.sample).map(brief), closing: pub.filter((p) => !p.cancelled && isDate(p.dates.applyEnd) && far(p.dates.applyEnd) >= 0 && far(p.dates.applyEnd) <= 3).map(brief), recheck: pub.filter((p) => !p.cancelled && (!p.dates.applyEnd || p.dates.applyEnd >= today) && old(p.checkedOn)).map(brief),
-        links: links && { on: String(links.on).slice(0, 10), total: links.total, skipped: links.skipped, bad: links.bad.slice(0, 40), note: links.note.length }, backup: store.backups()[0]?.slice(7, 17) ?? '', broken: store.broken() };
+        added: { posts: all.filter((p) => p.createdOn === today).length, checked: rows.filter((x) => x.row.checkedOn === today).length, rows: rows.filter((x) => x.row.addedOn === today).length }, fresh: pub.filter((p) => (p.publishedOn || p.createdOn) === today).map(brief), drafts: all.filter((p) => p.status !== 'published' && !p.sample).map(brief), closing: pub.filter((p) => !p.cancelled && isDate(p.dates.applyEnd) && far(p.dates.applyEnd) >= 0 && far(p.dates.applyEnd) <= 3).map(brief), recheck: pub.filter((p) => !p.cancelled && (!p.dates.applyEnd || p.dates.applyEnd >= today) && old(p.checkedOn)).map(brief),
+        links: links && { on: istDay(links.on), total: links.total, skipped: links.skipped, never: links.never ?? links.skipped, bad: links.bad.slice(0, 40), note: links.note.length }, backup: istDay(store.backups()[0]?.slice(7, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')), waiting: waiting(), broken: store.broken() };
     },
     'GET vacancies': () => {
       const today = todayIST(), known = listed(), list = store.vacancies(today), ids = new Map(); for (const { row } of list.rows) ids.set(row.id, (ids.get(row.id) ?? 0) + 1);
@@ -143,13 +156,14 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     'POST vacancy-import': ({ text, mark, change = false, twins = [] }) => {
       const { out, mark: now } = compare(text); if (mark !== now) throw new Bad('सूची इस बीच बदल गई है, इसलिए कुछ नहीं जोड़ा। "जाँचें" दोबारा दबाएँ', 409);
       const also = new Set(Array.isArray(twins) ? twins : []), add = out.filter((x) => x.kind === 'new' || (x.kind === 'twin' && also.has(x.line))), replace = change === true ? out.filter((x) => x.kind === 'change') : []; if (!add.length && !replace.length) throw new Bad('जोड़ने या बदलने लायक कोई लाइन नहीं है');
-      const { name } = store.backup(); store.manyVacancies({ add: add.map((x) => x.row), replace: replace.map(({ id, rev, row }) => ({ id, rev, row })) }); store.log('भर्ती सूची: Excel से', `जोड़ीं ${add.length}, बदलीं ${replace.length}, बैकअप ${name}`); return { added: add.length, changed: replace.length, left: out.length - add.length - replace.length };
+      const { name } = store.backup(); store.manyVacancies({ add: add.map((x) => x.row), replace: replace.map(({ id, rev, row }) => ({ id, rev, row })) }); store.log('भर्ती सूची: Excel से', `जोड़ीं ${add.length}, बदलीं ${replace.length}: ${[...add, ...replace].slice(0, 8).map((x) => x.id).join(', ')}`); return { added: add.length, changed: replace.length, left: out.length - add.length - replace.length };
     },
     'POST vacancy-bulk-check': (b) => { const l = together(b); return { n: l.length, bad: l.filter((x) => x.errors.length).length, out: l.slice(0, 200).map(({ row, rev, ...x }) => x) }; },
     'POST vacancy-bulk': (b) => {
       const l = together(b), del = b.set.what === 'delete', bad = l.filter((x) => x.errors.length); if (b.sure !== l.length) throw new Bad(`पक्का करने के लिए गिनती ${l.length} लिखें`); if (bad.length) throw new Bad(`कुछ नहीं बदला। ${bad.length} भर्तियों में गलती है, जैसे "${bad[0].name}": ${bad[0].errors[0]}`);
-      const { name } = store.backup(), r = store.manyVacancies(del ? { drop: l } : { replace: l.filter((x) => x.changes.length) }); store.log('भर्ती सूची: एक साथ', `${del ? 'हटाईं' : 'बदलीं'} ${l.length}, बैकअप ${name}`); return { n: l.length, file: r.file };
+      const { name } = store.backup(), r = store.manyVacancies(del ? { drop: l } : { replace: l.filter((x) => x.changes.length) }); store.log('भर्ती सूची: एक साथ', `${del ? 'हटाईं' : 'बदलीं'} ${l.length}${b.set.field ? ' (' + LABEL[b.set.field] + ')' : ''}: ${l.slice(0, 8).map((x) => x.id).join(', ')}`); return { n: l.length, file: r.file, was: r.was, backup: name };
     },
+    'POST vacancy-undo': ({ file }) => { const r = store.undoMany(String(file ?? '')); store.log('भर्ती सूची: एक साथ किया बदलाव वापस', r.n); return r; },
     'POST vacancy-clear': ({ rev }) => { const { over } = store.vacancies(todayIST()); if (over && over === rev) store.backup(); const n = store.dropOver(todayIST(), rev); store.log('भर्ती सूची: बीती हुई हटाईं', n); return { n }; },
     // One after another: of two builds at once the older one could finish last and leave old pages behind.
     'POST build': () => (building = building.catch(() => {}).then(async () => { const r = await runBuild(); store.log('साइट बनाई', r.code === 0 ? 'ठीक' : 'गलती'); return { ok: r.code === 0, out: r.out }; })),
@@ -254,7 +268,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
   function anchor(s) { const h = store.head(); if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; }
   function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { store.backup(prefs().backupDir); } catch (e) { console.error('बैकअप नहीं बना:', e.message); } } }
-  return { server, auth, store, server6, daily, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
+  return { server, auth, store, server6, daily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
 }
 
 function cookie(req, name) { for (const c of (req.headers.cookie || '').split(';')) { const i = c.indexOf('='); if (c.slice(0, i).trim() === name) return c.slice(i + 1).trim(); } return ''; }

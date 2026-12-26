@@ -61,16 +61,21 @@ export function createStore(root) {
     saveVacancy(row, id = '', rev = '') {
       const j = vacRead();
       if (id || rev) { const i = vacAt(j, id, rev); vacAside(join(hist, '_vacancies'), row.id, [j.items[i]]); j.items[i] = row; }
-      else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`); else j.items.push(row);
+      else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`); else j.items.push(row = { ...row, addedOn: todayIST() });
       vacWrite({ ...j, updatedOn: todayIST() }); return { row, rev: revOf(row) };
     },
     dropVacancy(id, rev) { const j = vacRead(), i = vacAt(j, id, rev); return vacDrop({ ...j, updatedOn: todayIST() }, id, [i]); },
     /** Many rows in one step: all of it is written, or nothing. `replace` names every row as it was shown. */
     manyVacancies({ replace = [], add = [], drop = [] }) {
       const j = vacRead(), at = new Map(vacRows(j).map((x, i) => [x.row.id + ' ' + x.rev, i])), where = (x) => { const i = at.get(x.id + ' ' + x.rev); if (i === undefined) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं बदला। दोबारा देखकर करें'); return i; };
-      const r = replace.map((x) => [where(x), x.row]), d = new Set(drop.map(where)); if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
-      if (r.length) vacAside(join(hist, '_vacancies'), 'many', r.map(([i]) => j.items[i])); let file = ''; if (d.size) file = vacAside(join(trash, '_vacancies'), 'many', [...d].map((i) => j.items[i]));
-      for (const [i, row] of r) j.items[i] = row; vacWrite({ ...j, items: [...j.items.filter((_, i) => !d.has(i)), ...add], updatedOn: todayIST() }); return { file };
+      add = add.map((x) => ({ ...x, addedOn: todayIST() })); const r = replace.map((x) => [where(x), x.row]), d = new Set(drop.map(where)); if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
+      let was = '', file = ''; if (r.length) was = vacAside(join(hist, '_vacancies'), 'many', r.map(([i]) => j.items[i]), r.map(([, row]) => revOf(row))); if (d.size) file = vacAside(join(trash, '_vacancies'), 'many', [...d].map((i) => j.items[i]));
+      for (const [i, row] of r) j.items[i] = row; vacWrite({ ...j, items: [...j.items.filter((_, i) => !d.has(i)), ...add], updatedOn: todayIST() }); return { file, was };
+    },
+    /** Takes one step for many rows back. A row that was changed again since stays as it is. */
+    undoMany(file) {
+      if (!TRASH_RE.test(file)) throw new Error('गलत नाम'); const f = join(hist, '_vacancies', file); if (!existsSync(f)) throw moved('यह बदलाव अब नहीं मिला'); const { items, after } = JSON.parse(readFileSync(f, 'utf8')); if (!Array.isArray(after)) throw new Error('यह एक साथ किया बदलाव नहीं है');
+      const j = vacRead(), rows = vacRows(j); let n = 0; items.forEach((old, i) => { const at = rows.findIndex((x) => x.rev === after[i]); if (at >= 0) { j.items[at] = old; n++; } }); if (!n) throw moved('ये भर्तियाँ इस बीच फिर बदल चुकी हैं, इसलिए कुछ नहीं लौटाया'); vacWrite({ ...j, updatedOn: todayIST() }); return { n, left: items.length - n };
     },
     /** One fingerprint for the whole list: a preview is only carried out on the list it was made from. */
     vacMark(rows) { return sha(rows.map((x) => x.row.id + x.rev).join()).slice(0, 16); },
@@ -110,7 +115,7 @@ export function createStore(root) {
   function vacRows(j) { return j.items.map((x) => { const row = cleanVacancy(x); return { row, rev: revOf(row) }; }); }
   function vacAt(j, id, rev) { const rows = vacRows(j), i = rows.findIndex((x) => x.row.id === id && x.rev === rev); if (i < 0) throw moved(rows.some((x) => x.row.id === id) ? 'यह भर्ती इस बीच कहीं और से बदल गई है, इसलिए कुछ नहीं किया। "भर्ती सूची" दोबारा खोलकर नया रूप देखें, फिर बदलें' : 'यह भर्ती अब सूची में नहीं है। "भर्ती सूची" दोबारा खोलें'); return i; }
   function vacOver(rows, today) { const at = rows.flatMap(({ row }, i) => (isDate(row.applyEnd) && row.applyEnd < today ? [i] : [])); return { at, rev: at.length ? sha(at.map((i) => rows[i].row.id + rows[i].rev).join()).slice(0, 16) : '' }; }
-  function vacAside(dir, id, items) { mkdirSync(dir, { recursive: true }); const file = `${isSlug(id) ? id : 'row'}.${stamp()}.json`; writeFileSync(join(dir, file), JSON.stringify({ items }, null, 2) + '\n', { flush: true }); return file; }
+  function vacAside(dir, id, items, after) { mkdirSync(dir, { recursive: true }); const file = `${isSlug(id) ? id : 'row'}.${stamp()}.json`; writeFileSync(join(dir, file), JSON.stringify({ items, after }, null, 2) + '\n', { flush: true }); return file; }
   function vacDrop(j, id, at) { const file = vacAside(join(trash, '_vacancies'), id, at.map((i) => j.items[i])), gone = new Set(at); vacWrite({ ...j, items: j.items.filter((_, i) => !gone.has(i)) }); return file; }
   function vacWrite(j) { const text = JSON.stringify(j, null, 2) + '\n'; writeSafe(vacFile, text); mark('_vacancies', text); }
   return store;

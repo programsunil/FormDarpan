@@ -6,9 +6,9 @@ import { isDate, dateHi, HI_MONTHS } from './util.mjs';
 
 /** [field, heading in the table]. A heading may also be written as the field's own name. */
 export const COLUMNS = [['id', 'पहचान (id)'], ['titleHi', 'भर्ती का नाम (हिंदी)'], ['title', 'भर्ती का नाम (अंग्रेज़ी)'], ['orgHi', 'विभाग (हिंदी)'], ['org', 'विभाग (अंग्रेज़ी)'], ['posts', 'कुल पद'], ['state', 'राज्य'], ['level', 'स्तर'], ['place', 'जगह'], ['quals', 'योग्यता'], ['kind', 'प्रकार'], ['mode', 'आवेदन का तरीका'],
-  ['applyStart', 'आवेदन शुरू'], ['applyEnd', 'आखिरी तारीख'], ['notice', 'नोटिस का पता'], ['apply', 'आवेदन का पता'], ['advt', 'विज्ञापन संख्या'], ['note', 'ध्यान दें'], ['proof', 'नोटिस में कहाँ लिखा है'], ['checkedOn', 'मिलान की तारीख'], ['checkedBy', 'किसने मिलाया'], ['post', 'हमारी पोस्ट'], ['hidden', 'छिपी हुई']];
+  ['applyStart', 'आवेदन शुरू'], ['applyEnd', 'आखिरी तारीख'], ['notice', 'नोटिस का पता'], ['apply', 'आवेदन का पता'], ['advt', 'विज्ञापन संख्या'], ['note', 'ध्यान दें'], ['proof', 'नोटिस में कहाँ लिखा है'], ['checkedOn', 'मिलान की तारीख'], ['checkedBy', 'किसने मिलाया'], ['addedOn', 'सूची में कब आई'], ['post', 'हमारी पोस्ट'], ['hidden', 'छिपी हुई']];
 export const LABEL = Object.fromEntries(COLUMNS);
-const MAPS = { state: STATES, level: LEVELS, kind: KINDS, mode: MODES }, DATES = new Set(['applyStart', 'applyEnd', 'checkedOn']);
+const MAPS = { state: STATES, level: LEVELS, kind: KINDS, mode: MODES }, DATES = new Set(['applyStart', 'applyEnd', 'checkedOn', 'addedOn']);
 const same = (s) => String(s).normalize('NFC').toLowerCase().replace(/\u093c/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
 
 /** What a cell shows: words instead of codes, and dates with the month in Hindi, which Excel leaves alone. */
