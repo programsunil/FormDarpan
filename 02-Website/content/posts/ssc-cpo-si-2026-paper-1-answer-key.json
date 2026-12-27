@@ -82,11 +82,13 @@
   "sources": [
     {
       "name": "SSC की सूचना, 15-12-2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/SICPO_2026_P1_Tentative_asnwer_key_15122026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/SICPO_2026_P1_Tentative_asnwer_key_15122026.pdf",
+      "date": "2026-12-15"
     },
     {
       "name": "दोबारा परीक्षा का नोटिस, 27-11-2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+      "date": "2026-11-27"
     }
   ],
   "checkedOn": "2026-12-27",

@@ -81,11 +81,13 @@
   "sources": [
     {
       "name": "SSC की सूचना, 23-11-2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
+      "date": "2026-11-23"
     },
     {
       "name": "परीक्षाओं की तारीख का नोटिस, 01-10-2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_01102026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_01102026.pdf",
+      "date": "2026-10-01"
     }
   ],
   "checkedOn": "2026-12-27",

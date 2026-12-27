@@ -172,11 +172,13 @@
   "sources": [
     {
       "name": "BPSC का पूरा विज्ञापन",
-      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf"
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
+      "date": "2026-11-26"
     },
     {
       "name": "BPSC की आवश्यक सूचना",
-      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf"
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf",
+      "date": "2026-11-26"
     }
   ],
   "checkedOn": "2026-12-27",

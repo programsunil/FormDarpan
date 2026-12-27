@@ -283,15 +283,18 @@
   "sources": [
     {
       "name": "BSSC का शुद्धि पत्र, ज्ञापांक 5604, 18-12-2026",
-      "url": "https://bssc.bihar.gov.in/Advertisement/5604_BSO_Cor.pdf"
+      "url": "https://bssc.bihar.gov.in/Advertisement/5604_BSO_Cor.pdf",
+      "date": "2026-12-18"
     },
     {
       "name": "BSSC का पूरा विज्ञापन 01/25, 11-03-2025",
-      "url": "https://bssc.bihar.gov.in/Advertisement/Advt_0125.pdf"
+      "url": "https://bssc.bihar.gov.in/Advertisement/Advt_0125.pdf",
+      "date": "2025-03-11"
     },
     {
       "name": "BSSC की आवश्यक सूचना, ज्ञापांक 2187, 14-05-2026",
-      "url": "https://bssc.bihar.gov.in/Advertisement/2187_01_25_notice.pdf"
+      "url": "https://bssc.bihar.gov.in/Advertisement/2187_01_25_notice.pdf",
+      "date": "2026-05-14"
     }
   ],
   "checkedOn": "2026-12-27",
