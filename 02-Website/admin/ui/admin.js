@@ -25,6 +25,17 @@ const copy = async (t) => { await navigator.clipboard.writeText(t); toast('क�
 addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
 /* ---------- login ---------- */
+/** A password nobody has to invent: five groups of four signs, none of which looks like another one (about 88 bits). Made here in the browser; it goes nowhere but into the two fields. */
+function makePassword() {
+  const signs = 'abcdefghjkmnpqrstwxyz', out = []; // small letters only, easy to type; 21 of them: bytes from 252 on are thrown away, so that every one is equally likely
+  while (out.length < 20) for (const b of crypto.getRandomValues(new Uint8Array(32))) if (b < 252 && out.length < 20) out.push(signs[b % 21]);
+  return out.join('').match(/.{4}/g).join('-');
+}
+/** The button for it, with the result in readable letters. `forget()` takes it off the screen. */
+function maker(...inputs) {
+  const show = h('p', { className: 'made' }), hint = h('p', { className: 'hint' }), box = h('div', { className: 'f' }, h('button', { type: 'button', onclick: () => { const p = makePassword(); for (const i of inputs) i.value = p; show.textContent = p; show.setAttribute('role', 'status'); hint.textContent = 'दोनों खानों में भर दिया है। इसे अभी कागज़ पर लिख लें, लकीरों (-) के साथ; आगे बढ़ने पर यह दोबारा नहीं दिखेगा। फोटो न खींचें, किसी चैट में न लिखें।'; } }, 'मज़बूत पासवर्ड बना दो'), show, hint);
+  box.forget = () => { show.textContent = hint.textContent = ''; }; return box;
+}
 function gate(msg) {
   const pw = h('input', { type: 'password', autocomplete: 'current-password', required: true, autofocus: true }), code = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 20 });
   app.replaceChildren(h('div', { className: 'gate' }, h('form', { className: 'box', onsubmit: act(async () => { const r = await call('login', { password: pw.value, code: code.value }); csrf = r.csrf; if (r.recoveryLeft < 3) toast(`सिर्फ ${r.recoveryLeft} रिकवरी कोड बचे हैं`, true); await home(); }) },
@@ -35,7 +46,7 @@ function setup(msg) {
   app.replaceChildren(h('div', { className: 'gate' }, h('form', { className: 'box', onsubmit: act(async () => {
     if (pw.value !== pw2.value) throw new Error('दोनों पासवर्ड अलग हैं');
     const r = await call('setup-start', { code: sc.value, password: pw.value }); setup2(r);
-  }) }, h('h1', {}, 'पहली बार का सेटअप'), h('p', msg ? { className: 'wrn' } : {}, msg || 'पहला कदम: अपना पासवर्ड बनाएँ।'), field('सेटअप कोड', sc, 'काली विंडो में SETUP CODE के आगे लिखा है'), field('नया पासवर्ड', pw, 'कम से कम 12 अक्षर। चार-पाँच बेमेल शब्द जोड़ें; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही पासवर्ड दोबारा', pw2), h('button', { className: 'main' }, 'आगे बढ़ें'))));
+  }) }, h('h1', {}, 'पहली बार का सेटअप'), h('p', msg ? { className: 'wrn' } : {}, msg || 'पहला कदम: अपना पासवर्ड बनाएँ।'), field('सेटअप कोड', sc, 'काली विंडो में SETUP CODE के आगे लिखा है'), maker(pw, pw2), field('नया पासवर्ड', pw, 'ऊपर वाला बटन दबाएँ, या अपना लिखें: कम से कम 12 अक्षर, चार-पाँच बेमेल शब्द; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही पासवर्ड दोबारा', pw2), h('button', { className: 'main' }, 'आगे बढ़ें'))));
 }
 function setup2(r) {
   const code = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 6 }), ok = h('input', { type: 'checkbox', required: true });
@@ -354,9 +365,9 @@ function settings() {
 /* ---------- safety ---------- */
 async function safety() {
   const codesLeft = () => `बचे हुए रिकवरी कोड: ${S.recoveryLeft}`, left = h('p', { className: 'hint' }, codesLeft());
-  const a = await call('audit'), warned = a.rows.some((r) => r.action.startsWith('चेतावनी')); const o = h('input', { type: 'password', autocomplete: 'current-password', required: true }), n = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }), n2 = h('input', { type: 'password', autocomplete: 'new-password', required: true }), c = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 20 }), list = h('ul', {}, S.backups.map((b) => h('li', {}, b)));
+  const a = await call('audit'), warned = a.rows.some((r) => r.action.startsWith('चेतावनी')); const o = h('input', { type: 'password', autocomplete: 'current-password', required: true }), n = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }), n2 = h('input', { type: 'password', autocomplete: 'new-password', required: true }), c = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 20 }), list = h('ul', {}, S.backups.map((b) => h('li', {}, b))), made = maker(n, n2);
   main.append(h('div', { className: 'box' }, h('h2', {}, 'बैकअप'), h('p', {}, 'हर दिन पहले लॉगिन पर अपने-आप बनता है। वापस लाने का तरीका 06-Security फोल्डर की गाइड में है।'), h('button', { type: 'button', className: 'main', onclick: act(async () => { await saveBackup(); list.replaceChildren(...S.backups.map((b) => h('li', {}, b))); }) }, 'अभी बैकअप बनाएँ'), list),
-    h('form', { className: 'box', onsubmit: act(async () => { if (n.value !== n2.value) throw new Error('नया पासवर्ड दोनों जगह एक जैसा नहीं है। कुछ नहीं बदला; दोनों खाने फिर से भरें।'); const r = await call('password', { old: o.value, fresh: n.value, code: c.value }); csrf = r.csrf; o.value = n.value = n2.value = c.value = ''; S = await call('state'); left.textContent = codesLeft(); toast('पासवर्ड बदल गया'); }) }, h('h2', {}, 'पासवर्ड बदलें'), h('div', { className: 'g' }, field('पुराना पासवर्ड', o), field('नया पासवर्ड', n, 'कम से कम 12 अक्षर। चार-पाँच बेमेल शब्द जोड़ें; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही नया पासवर्ड दोबारा', n2), field('फोन वाला 6 अंकों का कोड', c, 'जिस कोड से अभी लॉगिन किया वह दोबारा नहीं चलता, नया आने तक रुकें। फोन खो गया हो तो रिकवरी कोड डालें।')), h('button', {}, 'पासवर्ड बदलें'), left),
+    h('form', { className: 'box', onsubmit: act(async () => { if (n.value !== n2.value) throw new Error('नया पासवर्ड दोनों जगह एक जैसा नहीं है। कुछ नहीं बदला; दोनों खाने फिर से भरें।'); const r = await call('password', { old: o.value, fresh: n.value, code: c.value }); csrf = r.csrf; o.value = n.value = n2.value = c.value = ''; made.forget(); S = await call('state'); left.textContent = codesLeft(); toast('पासवर्ड बदल गया'); }) }, h('h2', {}, 'पासवर्ड बदलें'), made, h('div', { className: 'g' }, field('पुराना पासवर्ड', o), field('नया पासवर्ड', n, 'कम से कम 12 अक्षर। चार-पाँच बेमेल शब्द जोड़ें; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही नया पासवर्ड दोबारा', n2), field('फोन वाला 6 अंकों का कोड', c, 'जिस कोड से अभी लॉगिन किया वह दोबारा नहीं चलता, नया आने तक रुकें। फोन खो गया हो तो रिकवरी कोड डालें।')), h('button', {}, 'पासवर्ड बदलें'), left),
     h('div', { className: 'box' }, h('h2', {}, 'किसने कब क्या किया'), h('p', { className: a.ok && !warned ? 'fine' : 'err' }, !a.ok ? 'रिकॉर्ड की कड़ी टूटी है: किसी ने फाइल बदली हो सकती है।' : warned ? 'नीचे "चेतावनी" वाली लाइन देखें: पुराना रिकॉर्ड काटा या बदला गया था।' : 'रिकॉर्ड में कोई छेड़छाड़ नहीं मिली।'), h('div', { className: 'tw' }, h('table', {}, h('tbody', {}, a.rows.map((r) => h('tr', {}, h('td', {}, new Date(r.at).toLocaleString('hi-IN')), h('td', {}, r.action), h('td', {}, r.detail))))))));
 }
 
