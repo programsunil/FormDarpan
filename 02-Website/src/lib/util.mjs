@@ -6,13 +6,22 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 
 /** Marks a string as finished HTML so `html` does not escape it again. */
-class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
+class Raw {
+  constructor(s) {
+    this.s = s;
+  }
+  toString() {
+    return this.s;
+  }
+}
 export const raw = (s) => new Raw(String(s ?? ''));
 
 /** Tagged template: escapes every value unless it was produced by `html` or `raw`. */
 export function html(strings, ...values) {
   let out = strings[0];
-  values.forEach((v, i) => { out += render(v) + strings[i + 1]; });
+  values.forEach((v, i) => {
+    out += render(v) + strings[i + 1];
+  });
   return new Raw(out);
 }
 function render(v) {
@@ -22,19 +31,30 @@ function render(v) {
 }
 
 /** JSON for a <script type="application/ld+json"> block; cannot close the tag early. */
-export const jsonForScript = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+export const jsonForScript = (o) =>
+  JSON.stringify(o)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const WINDOWS_NAMES = /^(con|prn|aux|nul|com\d|lpt\d)$/;
 export const isSlug = (s) => typeof s === 'string' && s.length <= 80 && SLUG_RE.test(s) && !WINDOWS_NAMES.test(s);
 
 export function slugify(s) {
-  return String(s ?? '').normalize('NFKD').toLowerCase().replace(/&/g, ' and ')
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+  return String(s ?? '')
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/, '');
 }
 
 /** What hacked sites get filled with: betting pages and Japanese / Chinese shop text. Neither belongs in a post or a vacancy here. */
-export const SPAM = /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
+export const SPAM =
+  /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
 export const HI_MONTHS = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
 /** True only for a real calendar date written YYYY-MM-DD. */
@@ -61,11 +81,22 @@ export function safeUrl(u) {
     const x = new URL(t);
     if (!/^https?:$/.test(x.protocol) || x.username || x.password || !x.hostname.includes('.')) return null;
     return x.href;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 /** A link that may stand on a page: no bare numbers and no names of a home network, because a notice never lives there. */
-export const publicUrl = (u) => { const t = safeUrl(u); return t && !/^[\d.]+$|^\[|\.(localhost|local|internal)\.?$/i.test(new URL(t).hostname) ? t : null; };
-export const hostOf = (u) => { try { return new URL(u).hostname.replace(/\.$/, '').replace(/^www\./, ''); } catch { return ''; } };
+export const publicUrl = (u) => {
+  const t = safeUrl(u);
+  return t && !/^[\d.]+$|^\[|\.(localhost|local|internal)\.?$/i.test(new URL(t).hostname) ? t : null;
+};
+export const hostOf = (u) => {
+  try {
+    return new URL(u).hostname.replace(/\.$/, '').replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+};
 
 /** Text from other websites, shown as harmless characters: it could otherwise clear the black window or fake a line in it. */
 export const plain = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, '?');
@@ -75,13 +106,31 @@ export const bodyLinks = (t) => [...String(t ?? '').matchAll(BODY_LINK)].map((m)
 
 /** "ssc-gd-2026" and "ssc-gd-2027" share one lasting page, /pariksha/ssc-gd/. */
 export const examKey = (exam) => String(exam || '').replace(/-(19|20)\d\d(-(19|20)?\d\d)?$/, '');
-export const examName = (key) => key.split('-').map((w) => (w.length <= 4 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ');
+export const examName = (key) =>
+  key
+    .split('-')
+    .map((w) => (w.length <= 4 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+    .join(' ');
 
 /** Shortened at the end of a word. */
-export const brief = (t, n = 155) => { const s = String(t).replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s,;:।.-]+$/, '') + '…'; };
+export const brief = (t, n = 155) => {
+  const s = String(t).replace(/\s+/g, ' ').trim();
+  return s.length <= n
+    ? s
+    : s
+        .slice(0, n)
+        .replace(/\s+\S*$/, '')
+        .replace(/[\s,;:।.-]+$/, '') + '…';
+};
 export const inr = (n) => Number(n).toLocaleString('en-IN');
 
 /** ' lang="en"' for a text without a single Hindi letter, so that a screen reader does not read English with a Hindi voice. */
 export const langOf = (t) => raw(/[a-z]{3}/i.test(t) && !/[\u0900-\u097f]/.test(t) ? ' lang="en"' : '');
 /** Every site name written anywhere in a text, linked or not. */
-export const plainHosts = (text) => [...new Set((String(text).toLowerCase().match(/[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/g) ?? []))];
+export const plainHosts = (text) => [
+  ...new Set(
+    String(text)
+      .toLowerCase()
+      .match(/[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/g) ?? [],
+  ),
+];

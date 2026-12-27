@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { hostOf } from './util.mjs';
 
 export function askFirst(root) {
-  const f = join(root, 'ask-first.json'), wait = new Set((existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).hosts : []).filter((h) => h.kind === 'ask' && !h.allowedOn).map((h) => h.host));
+  const f = join(root, 'ask-first.json'),
+    wait = new Set(
+      (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).hosts : []).filter((h) => h.kind === 'ask' && !h.allowedOn).map((h) => h.host),
+    );
   return (...urls) => urls.map((u) => hostOf(u).replace(/^www\./, '')).find((h) => wait.has(h)) ?? '';
 }

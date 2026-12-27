@@ -3,14 +3,51 @@ import { TYPES } from './taxonomy.mjs';
 export const adsLive = (site) => site.ads.mode === 'live' && !!site.ads.client;
 
 /** Ads appear only inside posts. Every other page keeps the strict rule even after ads are switched on; the home page ("/") too. */
-export const NO_AD_PATHS = ['/about/', '/editorial-policy/', '/correction-policy/', '/contact/', '/privacy-policy/', '/cookies-and-ads/', '/disclaimer/', '/terms/', '/copyright/', '/advertise/', '/accessibility/', '/asli-site/', '/exam-calendar/', '/offline/', '/search/', '/mere-liye/', '/tools/', '/last-date/', '/sabhi-bharti/', '/state/', '/yogyata/', '/pariksha/', ...Object.values(TYPES).map((t) => `/${t.path}/`)];
+export const NO_AD_PATHS = [
+  '/about/',
+  '/editorial-policy/',
+  '/correction-policy/',
+  '/contact/',
+  '/privacy-policy/',
+  '/cookies-and-ads/',
+  '/disclaimer/',
+  '/terms/',
+  '/copyright/',
+  '/advertise/',
+  '/accessibility/',
+  '/asli-site/',
+  '/exam-calendar/',
+  '/offline/',
+  '/search/',
+  '/mere-liye/',
+  '/tools/',
+  '/last-date/',
+  '/sabhi-bharti/',
+  '/state/',
+  '/yogyata/',
+  '/pariksha/',
+  ...Object.values(TYPES).map((t) => `/${t.path}/`),
+];
 
 /** Strict rule: only our own files may run. */
 export function strictCsp(site) {
   const cf = !!site.cloudflareAnalyticsToken;
-  return ["default-src 'none'", `script-src 'self'${cf ? ' https://static.cloudflareinsights.com' : ''}`, "style-src 'self'", "img-src 'self' data: blob:", "font-src 'self'", `connect-src 'self'${cf ? ' https://cloudflareinsights.com' : ''}`,
-    "manifest-src 'self'", "worker-src 'self'", "form-action 'self'", "base-uri 'none'", "frame-ancestors 'none'", "object-src 'none'",
-    ...(cf ? [] : ["require-trusted-types-for 'script'", 'trusted-types sw']), 'upgrade-insecure-requests'].join('; ');
+  return [
+    "default-src 'none'",
+    `script-src 'self'${cf ? ' https://static.cloudflareinsights.com' : ''}`,
+    "style-src 'self'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    `connect-src 'self'${cf ? ' https://cloudflareinsights.com' : ''}`,
+    "manifest-src 'self'",
+    "worker-src 'self'",
+    "form-action 'self'",
+    "base-uri 'none'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    ...(cf ? [] : ["require-trusted-types-for 'script'", 'trusted-types sw']),
+    'upgrade-insecure-requests',
+  ].join('; ');
 }
 // Google's ad code loads from addresses that change without notice, and Google supports only a rule with a fresh random
 // value on every view, which ready-made pages cannot have. So pages with ads get no script list; the other locks stay on.
@@ -34,17 +71,32 @@ export function securityHeaders(site) {
   };
 }
 /** Lets the browser fetch the next page a moment before it is touched. Only our own pages, and never the ones that ask for something personal. */
-export const SPECULATION = { prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/tools/*', '/mere-liye/*', '/search/*', '/*.xml'] } }] }, eagerness: 'moderate' }] };
+export const SPECULATION = {
+  prefetch: [
+    {
+      where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/tools/*', '/mere-liye/*', '/search/*', '/*.xml'] } }] },
+      eagerness: 'moderate',
+    },
+  ],
+};
 export const SPECULATION_TYPE = 'application/speculationrules+json';
 /** The headers one address should send. Pages without ads stay strict and stay cut off from ad windows. */
 export function headersFor(site, path) {
   const h = securityHeaders(site);
-  return path === '/' || NO_AD_PATHS.some((p) => path.startsWith(p)) ? { ...h, 'Content-Security-Policy': strictCsp(site), 'Cross-Origin-Opener-Policy': 'same-origin' } : h;
+  return path === '/' || NO_AD_PATHS.some((p) => path.startsWith(p))
+    ? { ...h, 'Content-Security-Policy': strictCsp(site), 'Cross-Origin-Opener-Policy': 'same-origin' }
+    : h;
 }
-const LONG = 'public, max-age=31536000, immutable', SHORT = 'public, max-age=0, must-revalidate';
+const LONG = 'public, max-age=31536000, immutable',
+  SHORT = 'public, max-age=0, must-revalidate';
 
 /** `_headers` file: Cloudflare and Netlify read this. The two pages.dev lines keep the trial addresses of the host out of search engines (developers.cloudflare.com/pages/configuration/headers/). "! Name" removes the general value before the strict one is set. */
-export const cloudflareHeaders = (site) => `/*\n${Object.entries(securityHeaders(site)).map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n  ! Access-Control-Allow-Origin\n\n/assets/*\n  Cache-Control: ${LONG}\n\n/sw.js\n  Cache-Control: ${SHORT}\n\n/speculation.json\n  Content-Type: ${SPECULATION_TYPE}\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n${adsLive(site) ? ['/', ...NO_AD_PATHS.map((p) => p + '*')].map((p) => `\n${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${strictCsp(site)}\n  ! Cross-Origin-Opener-Policy\n  Cross-Origin-Opener-Policy: same-origin\n`).join('') : ''}`;
+export const cloudflareHeaders = (site) =>
+  `/*\n${Object.entries(securityHeaders(site))
+    .map(([k, v]) => `  ${k}: ${v}`)
+    .join(
+      '\n',
+    )}\n  ! Access-Control-Allow-Origin\n\n/assets/*\n  Cache-Control: ${LONG}\n\n/sw.js\n  Cache-Control: ${SHORT}\n\n/speculation.json\n  Content-Type: ${SPECULATION_TYPE}\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n${adsLive(site) ? ['/', ...NO_AD_PATHS.map((p) => p + '*')].map((p) => `\n${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${strictCsp(site)}\n  ! Cross-Origin-Opener-Policy\n  Cross-Origin-Opener-Policy: same-origin\n`).join('') : ''}`;
 
 /** `_redirects` file: only from an old address of ours to a page of ours. 302 and not 301: the panel can take a way back, and a browser never asks again about a 301 it has once followed. */
 export const redirectText = (moves) => moves.map(([from, to]) => `/${from} ${to} 302\n/${from}/ ${to} 302\n`).join('');
@@ -68,7 +120,9 @@ RewriteRule \\.(php[0-9]?|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,L,NC]
 RewriteRule (^|/)\\.(?!well-known/) - [F,L]
 ${moves.map(([from, to]) => `RewriteRule ^${from}/?$ ${to} [R=302,L]\n`).join('')}</IfModule>
 <IfModule mod_headers.c>
-${Object.entries(securityHeaders(site)).map(([k, v]) => `Header always set ${k} "${v.replace(/"/g, '\\"')}"`).join('\n')}
+${Object.entries(securityHeaders(site))
+  .map(([k, v]) => `Header always set ${k} "${v.replace(/"/g, '\\"')}"`)
+  .join('\n')}
 Header always unset X-Powered-By
 Header set Cache-Control "${SHORT}"
 <If "%{REQUEST_URI} =~ m#^/assets/#">

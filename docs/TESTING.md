@@ -38,6 +38,10 @@ Do not run two full test runs at once: they compete for ports and time.
 | `load`, `speed` | 5000 posts; 1,500 requests at once to a server on this computer |
 | `agent-setup` | rules for AI helpers |
 
+## How the programs are laid out
+
+`02-Website/.prettierrc.json` holds the form of our programs: lines of 140 signs, single quotes. On 27 December 2026 `build.mjs`, `preview.mjs`, `src/lib`, `src/templates`, `admin` and `tools` were laid out with Prettier 3.6.2, which lay on the owner's computer inside another program; it is no package of this project and nothing needs it. The finished site was the same byte for byte. `src/assets` is left as it is, because readers load it, and the tests as well. What is still longer than 200 signs is one text or one template. `tests/tidy.test.mjs` finds idle imports and leftovers.
+
 ## The guard before a commit
 
 `git config core.hooksPath 02-Website/tools/git-hooks`, once per computer (done on the owner's computer on 27 December 2026; a restored copy needs it again). From then on git asks `tools/commit-check.mjs` before every commit: on `main` a change under `src`, `admin`, `tools`, `tests` or in `build.mjs` is kept only when `node tools/run-tests.mjs` has passed for this very program. Also stopped: a commit that leaves out a part of what was tested, a test deleted or changed since, and an automatic merge (run the tests, then `git commit`). Texts, posts, vacancies and other branches are free. Not covered, because git asks nobody: a fast-forward, a cherry-pick, a revert. Reason: on 27 December 2026 a commit went through although one test had failed.

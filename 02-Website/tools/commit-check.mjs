@@ -17,15 +17,31 @@ export function commitProblem({ note, code, tests, left = [] }) {
   if (!note?.code) return 'इस प्रोग्राम पर सारे टेस्ट पास होने का सबूत नहीं है।';
   if (note.code !== code) return 'टेस्ट पास होने के बाद प्रोग्राम फिर बदला है।';
   if (note.tests !== tests) return 'टेस्ट पास होने के बाद किसी टेस्ट की फाइल बदली है।';
-  return left.length ? `टेस्ट इन फाइलों के साथ पास हुए थे, पर ये इस commit में नहीं हैं: ${left.slice(0, 5).join(', ')}${left.length > 5 ? ` और ${left.length - 5} और` : ''}। इन्हें भी जोड़ें (git add)।` : '';
+  return left.length
+    ? `टेस्ट इन फाइलों के साथ पास हुए थे, पर ये इस commit में नहीं हैं: ${left.slice(0, 5).join(', ')}${left.length > 5 ? ` और ${left.length - 5} और` : ''}। इन्हें भी जोड़ें (git add)।`
+    : '';
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const git = (...a) => spawnSync('git', ['-c', 'core.quotePath=false', ...a], { cwd: join(ROOT, '..'), encoding: 'utf8', windowsHide: true, maxBuffer: 64e6 }).stdout.split('\n').filter(Boolean);
+  const git = (...a) =>
+    spawnSync('git', ['-c', 'core.quotePath=false', ...a], { cwd: join(ROOT, '..'), encoding: 'utf8', windowsHide: true, maxBuffer: 64e6 })
+      .stdout.split('\n')
+      .filter(Boolean);
   if (guarded(git('symbolic-ref', '--short', 'HEAD')[0], git('diff', '--cached', '--name-only', '--no-renames'))) {
-    let note = null; try { note = JSON.parse(readFileSync(join(ROOT, 'data', 'tests.json'), 'utf8')); } catch { /* never run, or a test failed: the note is taken away at the start */ }
-    const left = [...git('diff', '--name-only', '--no-renames', '--', ...PATHS), ...git('ls-files', '--others', '--exclude-standard', '--', ...PATHS)];
+    let note = null;
+    try {
+      note = JSON.parse(readFileSync(join(ROOT, 'data', 'tests.json'), 'utf8'));
+    } catch {
+      /* never run, or a test failed: the note is taken away at the start */
+    }
+    const left = [
+      ...git('diff', '--name-only', '--no-renames', '--', ...PATHS),
+      ...git('ls-files', '--others', '--exclude-standard', '--', ...PATHS),
+    ];
     const why = commitProblem({ note, code: codeMark(identity(ROOT).code), tests: testMark(ROOT), left });
-    if (why) { console.error(`${why}\nपहले 02-Website में यह चलाएँ:  node tools/run-tests.mjs\nफिर:  git commit`); process.exitCode = 1; }
+    if (why) {
+      console.error(`${why}\nपहले 02-Website में यह चलाएँ:  node tools/run-tests.mjs\nफिर:  git commit`);
+      process.exitCode = 1;
+    }
   }
 }

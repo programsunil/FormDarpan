@@ -6,41 +6,94 @@ import { icon, chip, newsItem, rows, shortDay, weekday, longDay, duo, stateText,
 import { postLd } from '../lib/seo.mjs';
 
 /** On the two big buttons there is room for a short name only. */
-const BUTTON = { apply: 'Apply Online करें', login: 'Login करें', admit: 'Admit Card Download', result: 'Result देखें', key: 'Answer Key देखें', syllabus: 'Syllabus देखें', notification: 'Notice पढ़ें', official: 'Official Website' };
+const BUTTON = {
+  apply: 'Apply Online करें',
+  login: 'Login करें',
+  admit: 'Admit Card Download',
+  result: 'Result देखें',
+  key: 'Answer Key देखें',
+  syllabus: 'Syllabus देखें',
+  notification: 'Notice पढ़ें',
+  official: 'Official Website',
+};
 /** Shorter still when two buttons stand side by side. */
-const BESIDE = { ...BUTTON, apply: 'Apply Online', admit: 'Admit Card', key: 'Answer Key', syllabus: 'Syllabus', official: 'Official Site' };
+const BESIDE = {
+  ...BUTTON,
+  apply: 'Apply Online',
+  admit: 'Admit Card',
+  key: 'Answer Key',
+  syllabus: 'Syllabus',
+  official: 'Official Site',
+};
 /** The one button of a phone when both links are of the same kind. */
-const TWINS = { result: 'Result के Links देखें', key: 'Answer Key के Links देखें', admit: 'Admit Card के Links देखें', notification: 'Notice के Links देखें' };
+const TWINS = {
+  result: 'Result के Links देखें',
+  key: 'Answer Key के Links देखें',
+  admit: 'Admit Card के Links देखें',
+  notification: 'Notice के Links देखें',
+};
 const BUTTON_ORDER = ['apply', 'login', 'admit', 'result', 'key', 'syllabus', 'notification', 'official'];
 
 function route(ctx, p, siblings) {
-  const stations = [['applyStart', 'Form शुरू', 'job'], ['applyEnd', 'Last Date', 'job'], ['admitDate', 'Admit Card', 'admit-card'], ['examDate', 'Exam', null], ['resultDate', 'Result', 'result']];
+  const stations = [
+    ['applyStart', 'Form शुरू', 'job'],
+    ['applyEnd', 'Last Date', 'job'],
+    ['admitDate', 'Admit Card', 'admit-card'],
+    ['examDate', 'Exam', null],
+    ['resultDate', 'Result', 'result'],
+  ];
   const known = stations.filter(([k]) => isDate(p.dates[k]));
   if (known.length < 2 || p.cancelled) return '';
   const next = known.find(([k]) => p.dates[k] >= ctx.today)?.[0];
   // "Date still to come" is only true for what lies ahead: a stage we have no date for is left out once a later one is over,
   // and so are the form dates as soon as the exam or the result has a date.
-  const shown = stations.filter(([k, , type], i) => isDate(p.dates[k]) || !stations.slice(i + 1).some(([n]) => isDate(p.dates[n]) && (type === 'job' ? !n.startsWith('apply') : p.dates[n] <= ctx.today)));
-  return html`<section class="route" aria-labelledby="h-route"><h2 id="h-route">${duo('Status', 'भर्ती अभी कहाँ तक पहुँची')}</h2><ol>${shown.map(([k, label, type]) => {
-    const d = p.dates[k]; const sib = type && type !== p.type ? siblings.find((s) => s.type === type) : null;
-    const cls = !isDate(d) ? 'wait' : d < ctx.today ? 'done' : k === next ? 'now' : 'wait';
-    return html`<li class="${cls}"${isDate(d) ? html` data-on="${d}"` : ''}><b>${sib ? html`<a href="/${sib.slug}/">${label}</a>` : label}</b><span>${isDate(d) ? dateHi(d) + (p.tentative.includes(k) ? ' (संभावित)' : '') : 'तारीख आनी बाकी'}</span></li>`;
-  })}</ol></section>`;
+  const shown = stations.filter(
+    ([k, , type], i) =>
+      isDate(p.dates[k]) ||
+      !stations.slice(i + 1).some(([n]) => isDate(p.dates[n]) && (type === 'job' ? !n.startsWith('apply') : p.dates[n] <= ctx.today)),
+  );
+  return html`<section class="route" aria-labelledby="h-route"><h2 id="h-route">${duo('Status', 'भर्ती अभी कहाँ तक पहुँची')}</h2><ol>${shown.map(
+    ([k, label, type]) => {
+      const d = p.dates[k];
+      const sib = type && type !== p.type ? siblings.find((s) => s.type === type) : null;
+      const cls = !isDate(d) ? 'wait' : d < ctx.today ? 'done' : k === next ? 'now' : 'wait';
+      return html`<li class="${cls}"${isDate(d) ? html` data-on="${d}"` : ''}><b>${sib ? html`<a href="/${sib.slug}/">${label}</a>` : label}</b><span>${isDate(d) ? dateHi(d) + (p.tentative.includes(k) ? ' (संभावित)' : '') : 'तारीख आनी बाकी'}</span></li>`;
+    },
+  )}</ol></section>`;
 }
 
 function linkRow(ctx, l, shut = false) {
-  const u = safeUrl(l.url); const label = l.label || LINK_KINDS[l.kind];
+  const u = safeUrl(l.url);
+  const label = l.label || LINK_KINDS[l.kind];
   const waiting = !u || (l.from && l.from > ctx.today);
   if (!u) return html`<li><b>${label}</b><small>${dateHi(l.from)} को चालू होगा</small></li>`;
-  const host = hostOf(u); const k = officialKind(host, ctx.listed);
+  const host = hostOf(u);
+  const k = officialKind(host, ctx.listed);
   return html`<li><a class="go" href="${u}" target="_blank" rel="noopener"><b>${label}</b><small>${host}${k === 'gov' ? ', सरकारी पता' : k === 'listed' ? ', जाँचा हुआ पता' : ''}${waiting ? `, ${dateHi(l.from)} से चालू` : ''}${shut && l.kind === 'apply' ? ', Form बंद हो चुका' : ''}</small></a></li>`;
 }
 
 /** Which ad positions this post may use. Our own rule: short posts carry fewer, and no ad ever touches a button or the list of links. */
 export function adSpots(p) {
-  const text = [p.summary, p.feeNote, p.age.note, p.body, ...p.selection, ...p.howTo, ...p.documents, ...p.faq.flatMap((f) => [f.q, f.a]), ...p.fees.flatMap((f) => [f.label, f.amount]), ...p.otherDates.flatMap((d) => [d.label, d.text]), ...p.tables.flatMap((t) => [t.title, ...t.head, ...t.rows.flat()])];
-  const words = text.join(' ').split(/\s+/).filter(Boolean).length, after = !!(p.body || p.selection.length || p.howTo.length || p.documents.length);
-  const spots = [(p.fees.length || p.feeNote) && (p.tables.length || p.age.note || p.age.min !== null || p.age.max !== null || after) && 'postTop', p.tables.length && after && 'postMid', p.faq.length && 'postEnd'].filter(Boolean);
+  const text = [
+    p.summary,
+    p.feeNote,
+    p.age.note,
+    p.body,
+    ...p.selection,
+    ...p.howTo,
+    ...p.documents,
+    ...p.faq.flatMap((f) => [f.q, f.a]),
+    ...p.fees.flatMap((f) => [f.label, f.amount]),
+    ...p.otherDates.flatMap((d) => [d.label, d.text]),
+    ...p.tables.flatMap((t) => [t.title, ...t.head, ...t.rows.flat()]),
+  ];
+  const words = text.join(' ').split(/\s+/).filter(Boolean).length,
+    after = !!(p.body || p.selection.length || p.howTo.length || p.documents.length);
+  const spots = [
+    (p.fees.length || p.feeNote) && (p.tables.length || p.age.note || p.age.min !== null || p.age.max !== null || after) && 'postTop',
+    p.tables.length && after && 'postMid',
+    p.faq.length && 'postEnd',
+  ].filter(Boolean);
   return new Set(spots.slice(0, words < 300 ? 1 : words < 600 ? 2 : 3));
 }
 
@@ -49,28 +102,61 @@ export function adSpots(p) {
 const over = (ctx, p) => ['job', 'admission'].includes(p.type) && isDate(p.dates.applyEnd) && p.dates.applyEnd < ctx.today;
 function clock(ctx, p) {
   const { applyStart: a, applyEnd: e } = p.dates;
-  if (!p.cancelled && over(ctx, p)) return html`<div class="big done"><p><b>बंद</b><span>हो चुका</span></p><p class="til">Last Date थी<br><strong>${dateHi(e)}</strong></p></div>`;
+  if (!p.cancelled && over(ctx, p))
+    return html`<div class="big done"><p><b>बंद</b><span>हो चुका</span></p><p class="til">Last Date थी<br><strong>${dateHi(e)}</strong></p></div>`;
   if (p.cancelled || !['job', 'admission'].includes(p.type) || !isDate(e) || e < ctx.today) return '';
-  if (a > ctx.today) return html`<div class="big soon"><p><b>${+a.slice(8)}</b><span>${dateHi(a).split(' ')[1]} से शुरू${p.tentative.includes('applyStart') ? ' (संभावित)' : ''}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${longDay(ctx, e)}</strong></p></div>`;
-  const n = daysBetween(ctx.today, e), all = isDate(a) ? daysBetween(a, e) : 0;
+  if (a > ctx.today)
+    return html`<div class="big soon"><p><b>${+a.slice(8)}</b><span>${dateHi(a).split(' ')[1]} से शुरू${p.tentative.includes('applyStart') ? ' (संभावित)' : ''}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${longDay(ctx, e)}</strong></p></div>`;
+  const n = daysBetween(ctx.today, e),
+    all = isDate(a) ? daysBetween(a, e) : 0;
   return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${weekday(e)}वार, ${longDay(ctx, e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="Form भरने का कितना समय निकल गया"></progress><p class="ends"><span>Form शुरू ${shortDay(a)}</span><span>${shortDay(e)} को बंद</span></p>` : ''}</div>`;
 }
-const table = (t, i) => html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details', 'पदों का विवरण')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details, पदों का विवरण'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(कुल|योग|total)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
+const table = (t, i) =>
+  html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details', 'पदों का विवरण')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details, पदों का विवरण'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(कुल|योग|total)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
 
 export function postPage(ctx, p) {
-  const spots = adSpots(p), ad = (id) => (spots.has(id) ? adSlot(ctx, id) : ''), maybe = (k) => (p.tentative.includes(k) ? ' (संभावित)' : '');
+  const spots = adSpots(p),
+    ad = (id) => (spots.has(id) ? adSlot(ctx, id) : ''),
+    maybe = (k) => (p.tentative.includes(k) ? ' (संभावित)' : '');
   const T = TYPES[p.type];
   const siblings = p.exam ? ctx.posts.filter((x) => x.exam === p.exam && x.slug !== p.slug) : [];
-  const links = p.cancelled ? p.links.filter((l) => !['apply', 'login'].includes(l.kind)) : p.links, live = links.filter((l) => safeUrl(l.url));
+  const links = p.cancelled ? p.links.filter((l) => !['apply', 'login'].includes(l.kind)) : p.links,
+    live = links.filter((l) => safeUrl(l.url));
   const first = { result: 'result', 'answer-key': 'key', syllabus: 'syllabus' }[p.type];
-  const buttons = [...new Set([first, ...BUTTON_ORDER])].flatMap((k) => live.filter((l) => l.kind === k && !(k === 'apply' && over(ctx, p)))).slice(0, 2);
+  const buttons = [...new Set([first, ...BUTTON_ORDER])]
+    .flatMap((k) => live.filter((l) => l.kind === k && !(k === 'apply' && over(ctx, p))))
+    .slice(0, 2);
   // Two links of one kind can only be told apart by their long names, and those fill a third of a small phone. There one button
   // leads to the list of links instead, where every name stands in full (.twins in style.css).
-  const twins = buttons.length === 2 && buttons[0].kind === buttons[1].kind, names = buttons.length === 2 ? BESIDE : BUTTON;
-  const dates = Object.entries(DATE_FIELDS).filter(([k]) => isDate(p.dates[k])).sort((a, b) => p.dates[a[0]].localeCompare(p.dates[b[0]]));
-  const { age } = p, years = age.min !== null && age.max !== null ? html`${age.min} से ${age.max} <i>साल</i>` : age.max !== null ? html`${age.max} <i>साल तक</i>` : html`${age.min} <i>साल से</i>`;
+  const twins = buttons.length === 2 && buttons[0].kind === buttons[1].kind,
+    names = buttons.length === 2 ? BESIDE : BUTTON;
+  const dates = Object.entries(DATE_FIELDS)
+    .filter(([k]) => isDate(p.dates[k]))
+    .sort((a, b) => p.dates[a[0]].localeCompare(p.dates[b[0]]));
+  const { age } = p,
+    years =
+      age.min !== null && age.max !== null
+        ? html`${age.min} से ${age.max} <i>साल</i>`
+        : age.max !== null
+          ? html`${age.max} <i>साल तक</i>`
+          : html`${age.min} <i>साल से</i>`;
   // For a result or an admit card the first question is since when it is out. A day we do not know is left out: it does not mean "not yet".
-  const day = (k) => html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>`, out = { result: [['Result', 'resultDate'], ['Exam', 'examDate']], 'answer-key': [['Answer Key', 'resultDate'], ['Exam', 'examDate']], 'admit-card': [['Admit Card', 'admitDate'], ['Exam', 'examDate']] }[p.type] ?? [];
+  const day = (k) => html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>`,
+    out =
+      {
+        result: [
+          ['Result', 'resultDate'],
+          ['Exam', 'examDate'],
+        ],
+        'answer-key': [
+          ['Answer Key', 'resultDate'],
+          ['Exam', 'examDate'],
+        ],
+        'admit-card': [
+          ['Admit Card', 'admitDate'],
+          ['Exam', 'examDate'],
+        ],
+      }[p.type] ?? [];
   const facts = [
     ...out.filter(([, k]) => isDate(p.dates[k])).map(([n, k]) => [n, day(k)]),
     p.totalPosts !== null && ['Total Posts', inr(p.totalPosts)],
@@ -78,18 +164,59 @@ export function postPage(ctx, p) {
     (age.min !== null || age.max !== null) && ['Age Limit (बिना छूट)', years],
     ['State', ctx.groups.state[p.state] ? html`<a href="/state/${p.state}/">${stateText(p.state)}</a>` : stateText(p.state)],
   ].filter(Boolean);
-  const related = ctx.posts.filter((x) => x.slug !== p.slug && !x.cancelled && !siblings.includes(x) && (x.state === p.state || x.type === p.type) && !(x.dates.applyEnd && x.dates.applyEnd < ctx.today)).slice(0, 6);
-  const more = ['job', 'admission'].includes(p.type) ? (ctx.biggest[p.state] || []).filter((r) => r.id !== p.slug && !related.some((x) => x.slug === r.id)).slice(0, 5) : [];
+  const related = ctx.posts
+    .filter(
+      (x) =>
+        x.slug !== p.slug &&
+        !x.cancelled &&
+        !siblings.includes(x) &&
+        (x.state === p.state || x.type === p.type) &&
+        !(x.dates.applyEnd && x.dates.applyEnd < ctx.today),
+    )
+    .slice(0, 6);
+  const more = ['job', 'admission'].includes(p.type)
+    ? (ctx.biggest[p.state] || []).filter((r) => r.id !== p.slug && !related.some((x) => x.slug === r.id)).slice(0, 5)
+    : [];
   const url = ctx.base + `/${p.slug}/`;
   const name = p.cancelled ? `भर्ती रद्द: ${p.title}` : p.title; // wherever the page is named without its warning beside it
   const share = 'https://wa.me/?text=' + encodeURIComponent(`${name}\n${url}`);
-  const report = ctx.site.email.includes('CHANGE-ME') ? '/contact/' : `mailto:${ctx.site.email}?subject=${encodeURIComponent('गलती: ' + p.slug)}`;
-  const ageShown = age.min !== null || age.max !== null || age.note, dated = dates.length || p.otherDates.length;
-  const toc = [[dated, 'h-dates', 'तारीखें'], [p.fees.length || p.feeNote, 'h-fee', 'Fee'], [ageShown, 'h-age', 'Age Limit'], [p.tables.length, 'h-t0', p.type === 'job' ? 'Posts' : 'Table'], [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'Form कैसे भरें' : 'कैसे करें'], [p.selection.length, 'h-sel', 'Selection'], [links.length, 'h-links', 'Links'], [p.practice.length, 'h-prac', 'Practice'], [p.faq.length, 'h-faq', 'FAQ']].filter((x) => x[0]);
+  const report = ctx.site.email.includes('CHANGE-ME')
+    ? '/contact/'
+    : `mailto:${ctx.site.email}?subject=${encodeURIComponent('गलती: ' + p.slug)}`;
+  const ageShown = age.min !== null || age.max !== null || age.note,
+    dated = dates.length || p.otherDates.length;
+  const toc = [
+    [dated, 'h-dates', 'तारीखें'],
+    [p.fees.length || p.feeNote, 'h-fee', 'Fee'],
+    [ageShown, 'h-age', 'Age Limit'],
+    [p.tables.length, 'h-t0', p.type === 'job' ? 'Posts' : 'Table'],
+    [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'Form कैसे भरें' : 'कैसे करें'],
+    [p.selection.length, 'h-sel', 'Selection'],
+    [links.length, 'h-links', 'Links'],
+    [p.practice.length, 'h-prac', 'Practice'],
+    [p.faq.length, 'h-faq', 'FAQ'],
+  ].filter((x) => x[0]);
   // An empty field must not look like "free" or "no limit".
-  const unsure = ['job', 'admission'].includes(p.type) && !p.cancelled ? [[p.fees.length || p.feeNote, 'Fee'], [age.min !== null || age.max !== null || age.note, 'Age Limit'], [p.quals.length, 'Qualification'], [p.type !== 'job' || p.totalPosts !== null || p.tables.length, 'Total Posts'], [isDate(p.dates.applyEnd), 'Last Date']].filter(([has]) => !has).map(([, n]) => n) : [];
-  const channels = [[ctx.site.social.whatsapp, 'WhatsApp Channel'], [ctx.site.social.telegram, 'Telegram Channel']].filter(([u]) => u);
-  const crumbs = [[`/${T.path}/`, T.name], [`/${p.slug}/`, p.shortTitle || p.title]];
+  const unsure =
+    ['job', 'admission'].includes(p.type) && !p.cancelled
+      ? [
+          [p.fees.length || p.feeNote, 'Fee'],
+          [age.min !== null || age.max !== null || age.note, 'Age Limit'],
+          [p.quals.length, 'Qualification'],
+          [p.type !== 'job' || p.totalPosts !== null || p.tables.length, 'Total Posts'],
+          [isDate(p.dates.applyEnd), 'Last Date'],
+        ]
+          .filter(([has]) => !has)
+          .map(([, n]) => n)
+      : [];
+  const channels = [
+    [ctx.site.social.whatsapp, 'WhatsApp Channel'],
+    [ctx.site.social.telegram, 'Telegram Channel'],
+  ].filter(([u]) => u);
+  const crumbs = [
+    [`/${T.path}/`, T.name],
+    [`/${p.slug}/`, p.shortTitle || p.title],
+  ];
   const body = html`${band(p.title, html`${p.titleHi && p.titleHi !== p.title ? html`${p.titleHi}<br>` : ''}${p.org}${p.advtNo ? `, Advt No ${p.advtNo}` : ''}`, crumbs)}
 <div class="w pg">
 <aside class="side" aria-label="Form और Notice">${clock(ctx, p)}
@@ -130,5 +257,16 @@ ${siblings.length ? html`<section class="news"><h2>${duo('More Updates', 'इस
 ${ctx.groups.exam[examKey(p.exam)] ? html`<p class="all"><a href="/pariksha/${examKey(p.exam)}/">${examName(examKey(p.exam))} की सभी Updates, हर साल की</a></p>` : ''}
 ${more.length ? html`<section class="lvl${ctx.biggest[p.state].length > more.length ? ' cut' : ''}"><h2>${duo(`${STATES_EN[p.state]} Jobs`, `${stateOf(p.state)} की और भर्तियाँ`)}</h2>${rows(ctx, more)}${ctx.groups.state[p.state] ? html`<a class="more" href="/state/${p.state}/">${stateOf(p.state)} की सभी Jobs देखें</a>` : ''}</section>` : ''}
 ${related.length ? html`<section class="news"><h2>${duo('Latest Updates', 'ये भी देखें')}</h2><ul>${related.map((x) => newsItem(ctx, x))}</ul></section>` : ''}</div>`;
-  return layout(ctx, { cls: buttons.length ? 'one bar' : 'one', title: name, desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : ''}${p.summary}`), path: `/${p.slug}/`, body, ogType: 'article', noindex: p.sample, modified: p.updatedOn || p.createdOn, crumbs, ld: p.sample ? [] : postLd(ctx, { ...p, title: name }) });
+  return layout(ctx, {
+    cls: buttons.length ? 'one bar' : 'one',
+    title: name,
+    desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : ''}${p.summary}`),
+    path: `/${p.slug}/`,
+    body,
+    ogType: 'article',
+    noindex: p.sample,
+    modified: p.updatedOn || p.createdOn,
+    crumbs,
+    ld: p.sample ? [] : postLd(ctx, { ...p, title: name }),
+  });
 }
