@@ -137,7 +137,7 @@ How rows are collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-
 
 **`content/pages/*.md`.** First line `# title`, then `> description`, then text. `{{name}}` and other settings are filled in; `{{host}}` is the site's host name. `{{#ads}}` and `{{^ads}}` blocks, and the same for `analytics`, follow what is switched on (`build()`). A new page must also be listed in `NO_AD_PATHS` (`src/lib/headers.mjs`), or the build stops. The panel cannot edit these pages.
 
-**`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, for posts that were renamed, merged or removed. The old address must be a slug without a live page, the new one a live page of ours, or the build stops. It becomes `_redirects` and rules in `.htaccess` (301), and `strictFiles()` checks both again. Written by hand; the panel cannot edit it. Test `seo`: "an old address leads to a page of our own and nowhere else". Not tried on a real host.
+**`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, for posts that were renamed, merged or removed. The old address must be a slug without a live page, the new one a live page of ours, or the build stops. It becomes `_redirects` and rules in `.htaccess` (301), and `strictFiles()` checks both again. The panel writes it when a published post is set back to draft or removed and the owner chooses where its old address shall lead (`wayFor`, `reroute` in `admin/server.mjs`): to one of the lists that are always there (`goals` in `GET state`) or to another published post that is no sample. Anything else is refused before the post is touched. The entry goes when the post is published again. When a page goes to which old addresses lead, they follow it to its new address or end, and the answer names them. While an entry stands, a look at the draft uses the address `<slug>-dekhen`, because the build allows only a page or a way, not both. A damaged file is never written over. By hand other pages of ours are possible too. Tests `admin`: "an old address leads only to a list of ours or a published post", "the build takes every page the panel offers", "a page to which old addresses lead can go too"; `seo`: "an old address leads to a page of our own and nowhere else". Not tried on a real host.
 
 **`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` says where the proof came from: 5 to 160 characters in the panel. The part before the first `;` is shown to readers as the name (`build()`). Shared endings such as `co.in` or `bihar.in`, and hosts where anybody can publish, with every name below them (`docs.google.com`, `t.me`, `x.github.io`, `*.amazonaws.com`), are refused in the panel. If one stands in the file, every post has an error, so the build stops at the first published one (`sharedHost()` in `src/lib/content.mjs`). An entry can be taken out again (`POST domain-remove`).
 
@@ -186,9 +186,9 @@ Checked in this order (`handler`):
 
 Success is 200 with JSON. An error is `{ "error": "message" }`, in Hindi except a few such as `not found`. Messages the code wrote itself are shown with 400 unless another code is named; anything unexpected, and every report of the computer itself, is 500 with a number (`ours`); the same number stands in the activity log and, with the detail, in the console. If the log cannot be written, the message names the console only.
 
-Any successful answer may also hold `notice`: the work is done, but its log line or the mark of the log could not be written. The screen shows it above the page until it is read (`beside` in `admin/ui/admin.js`).
+Any successful answer may also hold `notice`: the work is done, but its log line or the mark of the log could not be written. After a login it also holds the warning about a new break in the log (`settle`). The screen shows it above the page until it is read (`beside` in `admin/ui/admin.js`).
 
-Requests refused for a foreign origin or a wrong CSRF mark are logged, at most 20 an hour (`stopped`); tries that failed because the login file could not be written likewise (`halted`). Tries during a lock give one line at the first and one with their number afterwards (`failed`, `heldEnd`), wrong codes of the first set-up are logged too (`guess`), those from the window at most 11 lines per start.
+Requests refused for a wrong `Host`, a foreign origin or a wrong CSRF mark are logged, all together at most 20 an hour, with the path but without the foreign name or anything behind "?" (`stopped`); tries that failed because the login file could not be written likewise (`halted`). Tries during a lock give a line at the first, one with their number so far at 10, 100, 1000 and so on, and one with the whole number afterwards (`failed`, `heldEnd`). The steps are there because a closed window or a power cut leaves no time for a last line; wrong codes of the first set-up are logged too (`guess`), those from the window at most 11 lines per start.
 
 Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`createAdmin()`). Build and tools: 180 s, last 20000 characters of output (`run()`). There is no general rate limit and no pagination: `state` and `vacancies` return everything.
 
@@ -212,16 +212,16 @@ A POST also needs `x-csrf`. All are in `api` in `admin/server.mjs`, except `logo
 | Method and path | Body | What it does | Own errors |
 |---|---|---|---|
 | POST `/api/logout` | | Ends the session | |
-| GET `/api/state` | | Settings, fixed lists, domains, post list, damaged files, last 5 backups. Also looks into the second folder and notes the day of its newest copy (`backupTrouble()`) | |
+| GET `/api/state` | | Settings, fixed lists, domains, post list, pages an old address may lead to (`goals`) and where some lead now (`moves`), damaged files, last 5 backups. Also looks into the second folder and notes the day of its newest copy (`backupTrouble()`) | |
 | GET `/api/today` | | Page of the day: open vacancies, closing soon, not compared for 14 days, drafts, broken links, last backup, changes not sent yet; `trouble` and `online`, see below | |
 | POST `/api/get` | `slug` | One post, its versions and `rev` | 404; 400 bad slug |
 | POST `/api/version` | `slug`, `name` | One older version | 404; 400 bad slug |
 | POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | |
 | POST `/api/preview` | `post`, `was` | Builds the site with this post into `data/preview/`; answers its address on port 4702. Publishes nothing. Before that it asks the port a fresh question which only this panel's own server can answer (`X-Look`, `lookOpen()`) | 400 bad slug or mistakes; 409 another program sits on port 4702: no address is given and nothing is built |
-| POST `/api/save` | `post`, `was`, `rev`, `change` | Saves; keeps the old file in history. Answers the new `rev` | 409 changed elsewhere; 400: text would be cut, bad slug, slug taken, slug of a once published post changed, errors in a published post, a fact changed on a published post without `change`, `change` over 300 characters |
-| POST `/api/trash` | `slug` | Moves the post to the trash | 400 not found |
+| POST `/api/save` | `post`, `was`, `rev`, `change`, `to` | Saves; keeps the old file in history. Answers the new `rev`. `to` counts when a post that was published becomes or stays a draft: the page its old address leads to, `""` for none, left out: as it is (section 4, `redirects.json`) | 409 changed elsewhere; 400: text would be cut, bad slug, slug taken, slug of a once published post changed, errors in a published post, a fact changed on a published post without `change`, `change` over 300 characters, `to` is no page an old address may lead to, or the post is published or never was |
+| POST `/api/trash` | `slug`, `to` | Moves the post to the trash; `to` as in `save` | 400 not found, or `to` as in `save` |
 | GET `/api/trash` | | Newest 60 removed posts and 60 removed groups of vacancies | |
-| POST `/api/trash-restore` | `kind` (`posts` or `vacancies`), `file` | Puts it back. A post published before comes back as a draft if it lay there for more than a day. Of a group, rows whose `id` is in the list again stay in the trash | 409 gone, or address taken; 400 bad name or list full |
+| POST `/api/trash-restore` | `kind` (`posts` or `vacancies`), `file` | Puts it back. A post published before comes back as a draft if it lay there for more than a day; one that comes back published takes its address back. Of a group, rows whose `id` is in the list again stay in the trash | 409 gone, or address taken; 400 bad name or list full |
 
 Facts on a published post are dates, other dates, the `tentative` marks, fees and fee note, age, number of posts, qualifications, links, tables and `cancelled` (`FACTS`). A missing field against an empty one, empty cells at the end of a row and another order of ticks are no change (`bare`).
 
@@ -270,7 +270,7 @@ Two parts of the answer of `GET /api/today`:
 | POST `/api/check-live` | | Compares the online site with what was sent | `ok: false` with output |
 | POST `/api/check-links` | | Opens outside links | `ok: false` with output |
 | POST `/api/password` | `old`, `fresh`, `code` (one-time or recovery) | New password; ends all sessions, returns a new one. A weak new password, or one equal to `old`, is refused before the code is used up. Failures count as failed logins; at the fifth all sessions end (`changePassword`, `prove`) | 400, also while locked |
-| GET `/api/audit` | | Last 150 log lines and `ok` (log is unbroken) | |
+| GET `/api/audit` | | Last 150 log lines, `ok` (log is unbroken), `cut` (the end does not fit the mark), `fresh` (breaks the owner was not told yet), `old` (breaks he was told at a login) | |
 
 A failed build, publish or check still answers 200: read `ok`, not the status.
 
@@ -355,11 +355,13 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `panel-name.txt` | Random name of the panel address |
 | `prefs.json` | `backupDir`, `telegramChat` (`POST settings`) |
 | `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`versions`); older ones stay on disk |
+| `history/_redirects/<time>.json` | `redirects.json` as it was before each change by the panel (`saveMoves`) |
 | `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows. After a bulk change, `many.<time>.json` also holds the new fingerprints in `after`, which undo needs (`vacAside()`) |
 | `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically; restoring one takes it out |
-| `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`) |
+| `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`). In the second folder nothing is removed |
+| `backups/audit-<time>.jsonl` | The activity log as it was at that backup, also in the second folder; removed together with its backup (`logOf`). A restore never puts it back: an older log in the place of today's would itself be a cut. It names posts, sites and files, never a password, code or token. Test `admin`: "the activity log lies beside every backup" |
 | `backup-last.json` | Last backup: `at`, `own` (what went wrong here), and for the second folder `dir`, `since` (day it was first asked about), `reached` (day of the newest copy seen there), `second`, `failedOn` (last failure and its day). Days in the future are not believed. The full copy writes `reached` too. `secondNow`, `copyNote` in `admin/store.mjs` |
-| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`) |
+| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`). See "Breaks in the log" below |
 | `posts-seen.json` | Fingerprint of each file as the panel wrote it (`mark`) |
 | `published.json` | What was last prepared or sent: outside sites, page count, settings, fingerprints of programs and posts, for the questions before the next one; `sent` holds the same for the last real sending (`remember` in `tools/publish.mjs`) |
 | `sent.json` | The last real sending: `at`, `commit`, and for each file its SHA-256 and git fingerprint. The live check compares with this (`publish()`, `checkLive()`) |
@@ -374,7 +376,9 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `notices.lock` | While a round runs: process number, start, progress |
 | `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`restore()`) |
 
-Backups do not hold `data/` itself, so the login, history, trash and log are not in them, and they are not encrypted. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log, `releases.jsonl` and the programs and text files of `08-Khoj/` (which is not in git), also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
+**Breaks in the log.** A break is a place where a line does not follow the one before it, or a last line that no longer fits the mark in the login file. It is named by the two lines it lies between, so any further change beside it gives it another name. A login that finds a name it does not know warns: a line "चेतावनी" in the log with the place, and a `notice` on the screen. The name goes into the encrypted login file, behind the mark, with the next request of that browser; an answer that never arrived is given again. From then on a login only notes "पहले बताई हुई टूट … वैसी ही है". Who can write into the log alone cannot make a break known, nor hide one behind another. At most 200 names are kept; a log with more breaks warns at every login (`settle`, `anchor` in `admin/server.mjs`). Tests `admin`: "a break in the log is warned about once", "nobody can hide a break". Not covered: login file and log both put back to an older state together.
+
+Backups do not hold `data/` itself, so the login, history and trash are not in them; a copy of the log lies beside them. They are not encrypted, also not in the second folder. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log, `releases.jsonl` and the programs and text files of `08-Khoj/` (which is not in git), also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
 
 Not in this folder: half-written work of a post or a vacancy lies in the owner's browser (`localStorage`, key `adhura-kaam`, only under the panel's address) in case the power goes. It is removed after a successful save, when the owner answers "yes" to throwing the changes away, when the post goes to the trash, and at logout. Closing the page keeps it; the page "आज" then offers it. Test `vacancies-admin`: "screen: thrown away means gone".
 
@@ -389,7 +393,7 @@ No automatic deletion exists for history, trash or the log.
 | Media library and uploads | Posts link to the original notice; the panel has no upload route. A table for Excel is sent as text and not kept |
 | Background queue | Builds and checks are started by the owner |
 | Notifications to readers | Only a Telegram channel message, sent by hand |
-| Redirects in the panel | They are written by hand in `content/pages/redirects.json` (section 4). Without an entry a trashed post's address gives 404 after publishing |
+| A page for all old addresses in the panel | The panel asks only when a published post goes (section 4). Without an answer its address gives 404 after publishing. Other entries of `content/pages/redirects.json` are written by hand |
 | Database alerts | No database |
 | OpenAPI file | This page is the inventory; the only client is the panel's own script |
 
