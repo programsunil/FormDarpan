@@ -10,6 +10,7 @@
 | Facebook पेज | फॉर्म दर्पण | facebook.com/formdarpan |
 | Instagram | फॉर्म दर्पण \| सरकारी भर्ती | instagram.com/formdarpan |
 | X | फॉर्म दर्पण | x.com/formdarpan |
+| LinkedIn पेज | फॉर्म दर्पण (FormDarpan) | linkedin.com/company/formdarpan |
 
 ## YouTube परिचय
 
@@ -56,6 +57,21 @@ WhatsApp: https://whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V
 ```text
 सरकारी भर्ती, एडमिट कार्ड और रिजल्ट की सूचना, असली नोटिस से मिलाकर, सरल हिंदी में। निजी खाता, सरकारी नहीं। Telegram: t.me/formdarpan
 ```
+
+## LinkedIn पेज परिचय
+
+टैगलाइन (120 अक्षर तक): `सरकारी भर्ती, एडमिट कार्ड और रिजल्ट, असली नोटिस से मिलाकर, सरल हिंदी में`
+
+```text
+फॉर्म दर्पण एक निजी हिंदी सेवा है, जो सरकारी भर्ती, एडमिट कार्ड, आंसर की और रिजल्ट की सूचना सरल भाषा में देती है। हर सूचना आधिकारिक नोटिस से मिलाई जाती है और फॉर्म हमेशा सरकारी वेबसाइट पर ही भरा जाता है।
+
+हम किसी सरकार, आयोग या बोर्ड से जुड़े नहीं हैं, नौकरी दिलाने का दावा नहीं करते और किसी से पैसे या OTP नहीं माँगते।
+
+Telegram: https://t.me/formdarpan
+YouTube: https://www.youtube.com/@formdarpan
+```
+
+उद्योग: Online Audio and Video Media न लें; **E-Learning Providers** या **Internet Publishing** लें। आकार: 0-1 या 2-10। प्रकार: Self-employed। संगठन का कोई सरकारी रंग-रूप न दें।
 
 ## हर वीडियो या पोस्ट में
 
