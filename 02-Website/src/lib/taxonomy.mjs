@@ -50,14 +50,15 @@ export const DATE_FIELDS = {
 
 /**
  * Official sites nobody is to be sent to: 'virus' = Windows Defender flagged a page or file of it while notices were collected (the site
- * may have been broken into; a government ending is no protection), 'taken' = the address is parked or belongs to somebody else by now.
+ * may have been broken into; a government ending is no protection), 'taken' = the address is parked or belongs to somebody else by now,
+ * 'spoilt' = the official pages carry betting links. WAIT and GONE in assets/check.js tell readers the same.
  * A name is taken off this list only by a person who has looked at the site again.
  */
 const UNSAFE = {
   'zposmanabad.gov.in': 'virus', 'mspcl.in': 'virus', 'sbsstu.ac.in': 'virus', 'igmcri.edu.in': 'virus', 'alagappauniversity.ac.in': 'virus', 'aiimsrishikesh.edu.in': 'virus', 'nagarnigambhilaicharoda.com': 'virus', 'jscljabalpur.org': 'virus', 'bhilainagarnigam.com': 'virus', 'jnac.in': 'virus', 'cleankeralacompany.com': 'virus', 'tidco.com': 'virus', // 26 and 27 December 2026; bhilainagarnigam.com and jnac.in were marked by Cloudflare
   'rrcer.com': 'taken', 'cghealthuniv.com': 'taken', 'sainikschoolbhubaneswar.org': 'taken', 'sainikschoolsambalpur.in': 'taken', 'kimshubballi.org': 'taken', 'gmcbettiah.org': 'taken', 'keralacobank.com': 'taken', 'icdspsbdn.in': 'taken', 'upjn.org': 'taken', 'ukhfws.org': 'taken', 'ajmermc.org': 'taken', 'jodhpurmc.org': 'taken', 'amtcorp.org': 'taken', 'vapimunicipality.com': 'taken',
   'bdabareilly.org': 'taken', 'bmcbilaspur.com': 'taken', 'mcbatala.com': 'taken', 'mcchamba.in': 'taken', 'mcnahan.in': 'taken', 'mcuna.in': 'taken', 'mcnalagarh.in': 'taken', 'mckarnal.com': 'taken', 'meerutnagarnigam.in': 'taken', 'patnanagarnigam.in': 'taken', 'sdasaharanpur.in': 'taken', 'smartcitybhopal.org': 'taken', 'ulbjammu.org': 'taken', 'gwaliormunicipalcorporation.com': 'taken', 'nagarnigamambikapur.co.in': 'taken', 'nagarpalikaalmora.in': 'taken', 'npbewar.in': 'taken', 'npbanjar.in': 'taken', 'npplakhimpur.in': 'taken', 'nppmubarakpur.in': 'taken', 'npprudauli.in': 'taken', 'huda.org.in': 'taken', 'sdasrinagar.com': 'taken', 'asansolmunicipalcorporation.com': 'taken', 'gmcsikkim.in': 'taken',
-  'zppune.org': 'taken', 'zpwashim.in': 'taken', 'mlnmc.in': 'taken', 'mlbmcj.in': 'taken', 'jorhatmedicalcollege.in': 'taken', 'nagarnigamghaziabad.com': 'taken', 'nagarnigamchirmiri.com': 'taken', 'nagarnigamjagdalpur.in': 'taken', 'nagarparishadaurangabad.in': 'taken', 'mcfbd.com': 'taken', 'patnametrorail.com': 'taken', 'punjabsacs.punjab.gov.in': 'spoilt', // old addresses of towns and development authorities, now betting, sale or foreign pages (27 December 2026)
+  'zppune.org': 'taken', 'zpwashim.in': 'taken', 'mlnmc.in': 'taken', 'mlbmcj.in': 'taken', 'jorhatmedicalcollege.in': 'taken', 'nagarnigamghaziabad.com': 'taken', 'nagarnigamchirmiri.com': 'taken', 'nagarnigamjagdalpur.in': 'taken', 'nagarparishadaurangabad.in': 'taken', 'mcfbd.com': 'taken', 'punjabsacs.punjab.gov.in': 'spoilt', // old addresses of towns and development authorities, now betting, sale or foreign pages (27 December 2026)
 };
 /** The same names by reason; check.js repeats them and tests/realsite.test.mjs compares. */
 export const unsafeHosts = (why) => Object.keys(UNSAFE).filter((h) => UNSAFE[h] === why);

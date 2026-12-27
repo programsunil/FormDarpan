@@ -40,8 +40,8 @@ test('real-site check in the browser agrees with the rule used for publishing', 
   }
 });
 test('real-site check: an address we send nobody to is never called good, whatever its ending; it is not in the printed list either', () => {
-  const src = readFileSync(join(ROOT, 'src', 'assets', 'check.js'), 'utf8'), names = (k) => new RegExp(`const ${k} = '([^']+)'`).exec(src)[1].split(' ').sort(); assert.deepEqual(names('WAIT'), unsafeHosts('virus').sort()); assert.deepEqual(names('GONE'), unsafeHosts('taken').sort());
-  const say = checker(); for (const h of unsafeHosts('virus')) for (const x of [h, 'www.' + h, 'https://a.' + h + '/x.pdf']) assert.match(say(x), /^रुकिए/, x);
+  const src = readFileSync(join(ROOT, 'src', 'assets', 'check.js'), 'utf8'), names = (k) => new RegExp(`const ${k} = '([^']+)'`).exec(src)[1].split(' ').sort(); assert.deepEqual(names('WAIT'), [...unsafeHosts('virus'), ...unsafeHosts('spoilt')].sort()); assert.ok(unsafeHosts('spoilt').length); assert.deepEqual(names('GONE'), unsafeHosts('taken').sort());
+  const say = checker(); for (const h of [...unsafeHosts('virus'), ...unsafeHosts('spoilt')]) for (const x of [h, 'www.' + h, 'https://a.' + h + '/x.pdf']) assert.match(say(x), /^रुकिए/, x);
   for (const h of unsafeHosts('taken')) assert.match(say(h), /^सावधान|पुराना पता/, h); assert.match(say('patna.gov.in'), /^सरकारी पता है/); assert.match(say('notmspcl.in'), /सूची में नहीं/);
   const page = build({ root: ROOT, write: false }).files.get('asli-site/index.html').toString(); for (const [, h] of page.slice(page.indexOf('id="hosts"')).matchAll(/data-h="([^"]+)"/g)) assert.equal(unsafe(h), '', h);
 });

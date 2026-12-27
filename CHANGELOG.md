@@ -8,7 +8,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 - Passwords of the panel: about 390 well-known phrases in two scripts are refused, among them "correct horse battery staple", also with digits between the words.
 - State pages show the true number of each level, also when only the first 100 forms stand on the page; a line says where the rest is. Below a post a button leads to all open forms of the state.
 - All 29 published posts were compared with their notices again; 13 were corrected. The largest: BPSC TRE 4.0 has 33,320 posts since the corrigendum of 29 September, not 32,388.
-- 95 vacancies from sites that were shut at night and from 52 new district notices; 27 sites proved by a government page or by the body itself. Twelve more addresses that now belong to strangers, or carry betting links, can no longer be linked. Accounts on YouTube, Instagram, X and LinkedIn; the Facebook address is empty until a page exists.
+- 95 vacancies from sites that were shut at night and from 52 new district notices; 27 sites proved by a government page or by the body itself. Eleven more addresses that now belong to strangers, or carry betting links, can no longer be linked, and the page "asli-site" warns of them. Accounts on YouTube, Instagram, X and LinkedIn; the Facebook address is empty until a page exists.
 
 ## 2026-12-27, new notices of the district sites
 
