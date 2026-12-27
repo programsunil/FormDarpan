@@ -17,7 +17,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 08 | [Backend, API, database](#08-backend-api-database) | डेटा और अंदर का काम | 15 | 0 | 0 | 0 | 0 | 4 |
 | 09 | [Admin panel and editorial trust](#09-admin-panel-and-editorial-trust) | पैनल और भरोसा | 24 | 2 | 0 | 1 | 0 | 4 |
 | 10 | [Hosting and scalability](#10-hosting-and-scalability) | होस्टिंग | 12 | 0 | 0 | 3 | 1 | 2 |
-| 11 | [Cybersecurity](#11-cybersecurity) | सुरक्षा | 27 | 3 | 1 | 7 | 1 | 7 |
+| 11 | [Cybersecurity](#11-cybersecurity) | सुरक्षा | 29 | 3 | 1 | 5 | 1 | 7 |
 | 12 | [Privacy, copyright, legal](#12-privacy-copyright-legal) | प्राइवेसी और कानून | 10 | 2 | 0 | 3 | 1 | 1 |
 | 13 | [Backup, monitoring, incidents](#13-backup-monitoring-incidents) | बैकअप और निगरानी | 6 | 2 | 0 | 5 | 0 | 2 |
 | 14 | [Performance](#14-performance) | स्पीड | 9 | 3 | 0 | 2 | 1 | 2 |
@@ -29,9 +29,9 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 20 | [CI/CD and deployment](#20-cicd-and-deployment) | ऑनलाइन भेजना | 10 | 1 | 0 | 6 | 0 | 2 |
 | 21 | [Maintenance and handover](#21-maintenance-and-handover) | रख-रखाव | 7 | 2 | 0 | 2 | 0 | 0 |
 | 22 | [Documentation and resume](#22-documentation-and-resume) | दस्तावेज़ | 17 | 1 | 0 | 0 | 0 | 1 |
-| 23 | [Final launch audit](#23-final-launch-audit) | आखिरी ऑडिट | 5 | 2 | 0 | 7 | 2 | 1 |
+| 23 | [Final launch audit](#23-final-launch-audit) | आखिरी ऑडिट | 6 | 1 | 0 | 7 | 2 | 1 |
 | 24 | [Schedule and final delivery](#24-schedule-and-final-delivery) | समय और सौंपना | 10 | 0 | 0 | 2 | 0 | 0 |
-| | **All 490** | | **331** | **37** | **1** | **60** | **17** | **44** |
+| | **All 490** | | **334** | **36** | **1** | **58** | **17** | **44** |
 
 ## Open launch blockers (P0, not PASS and not N/A)
 
@@ -48,8 +48,6 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 10-05 | पता, ताला (https) और तेज़ नेटवर्क चालू | BLOCKED | No domain and no account, so the site cannot go online. | Get the domain, create the accounts, follow the steps. | मालिक |
 | 10-09 | हमले और नकली भीड़ से बचाव | BLOCKED | Can be switched on and checked only when the site is online. Risk low until then. | Do 03-Hosting/02 part D and 03-Hosting/03. | मालिक |
 | 11-A1 | https और अपने-आप नया होने वाला प्रमाणपत्र | BLOCKED | Cannot be verified before the site exists | After launch: turn on Always Use HTTPS, run the live check and SSL Labs | मालिक |
-| 11-A4 | कंप्यूटर के सारे सुरक्षा अपडेट लगे हों | BLOCKED | Launch blocker V-09 | Owner: Windows Update, then ESU or Windows 11, as in 06-Security/01 part 1 | मालिक |
-| 11-A5 | फोल्डर सिर्फ मालिक का खाता बदल सके | BLOCKED | Every Windows account can change program, posts and login file | Owner: run the icacls command in 06-Security/01 part 3 (it stops the Codex sandbox there) | मालिक |
 | 12-02 | वकील और CA से पाँच सवाल | BLOCKED | No answers yet | Owner asks a lawyer before launch and a CA before the first income | मालिक |
 | 13-01 | तीन कॉपी, दो जगह, एक घर से बाहर | BLOCKED | Today every copy lies on one disk in one house; no second medium, nothing off-site | Owner makes the USB copy weekly and keeps one locked copy in another place | मालिक |
 | 13-06 | बैकअप वापस लाकर देखा, समय लिखा | BLOCKED | Restore is tested on this computer only (docs/BACKUP_RECOVERY.md); the new-computer path was never walked | Do the ten steps of 06-Security/04 once before launch | मालिक |
@@ -59,7 +57,6 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 20-12 | लाइव होने के बाद असली जाँच | BLOCKED | No live address yet. | Run it right after the first release. | मालिक |
 | 23-02 | नाम और खाते आपके | BLOCKED | Domain and trademark search open | docs/DEPLOYMENT.md section 5 steps 2-4 | मालिक |
 | 23-03 | दिखावट और चलाना ठीक | BLOCKED | Screen reader, Firefox, Safari and a real phone not verified | Owner: 10 minutes with TalkBack, an iPhone and Firefox | मालिक |
-| 23-05 | सुरक्षा की जाँच | PARTIAL | V-09 in docs/SECURITY.md section 4 (Windows updates, folder rights) is High and open; it blocks launch by the project rule | 06-Security/01, then the register is updated | मालिक |
 | 23-06 | लाइव साइट पर ताला और सुरक्षा दीवार | BLOCKED | Not online | 03-Hosting/02, then the live check | मालिक |
 | 23-07 | प्राइवेसी और कानून | BLOCKED | Owner name, city, e-mail and lawyer answers missing | 05-Legal/01-launch-se-pehle.md | मालिक |
 | 23-13 | खोलने से पहले टेस्ट वाली जगह पर देखना | BLOCKED | Trial address needs the owner accounts | First deploy: live check with --base before connecting the domain | मालिक |
@@ -347,8 +344,8 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 11-A1 | P0 | BLOCKED | HTTPS with current TLS, automatic certificates | https और अपने-आप नया होने वाला प्रमाणपत्र | Not online. Prepared: build.mjs refuses a non-https address in production; tools/check-live.mjs:48 tests http to https; steps in 03-Hosting/02 part D | Cannot be verified before the site exists → After launch: turn on Always Use HTTPS, run the live check and SSL Labs | मालिक |
 | 11-A2 | P1 | PASS | HSTS raised only after HTTPS is ready | सिर्फ https वाला नियम धीरे-धीरे बढ़े | src/lib/headers.mjs HSTS steps 1 to 4 starting at max-age=300; site.config.json httpsStep 1; built _headers shows max-age=300 |  |  |
 | 11-A3 | P1 | BLOCKED | Secure DNS, DNSSEC, CDN/WAF/DDoS protection | DNS की सुरक्षा और हमले से बचाव | No domain or host account in use yet. Steps written: 03-Hosting/03 (DNSSEC, six alerts) and 03-Hosting/05 (DNS export) | Needs the owner account and domain → Owner follows 03-Hosting/02, 03 and 05 after the domain is active | मालिक |
-| 11-A4 | P0 | BLOCKED | Supported and patched OS on the only machine that holds the keys | कंप्यूटर के सारे सुरक्षा अपडेट लगे हों | Windows 10 Home 19045.7291 (registry UBR 0x1c7b, read again 27 Dec 2026), unchanged; 06-Security/01 part 1 says no updates since May 2026. ESU enrolment not verified | Launch blocker V-09 → Owner: Windows Update, then ESU or Windows 11, as in 06-Security/01 part 1 | मालिक |
-| 11-A5 | P0 | BLOCKED | Least privilege on the project folder | फोल्डर सिर्फ मालिक का खाता बदल सके | icacls on the project folder run again 27 Dec 2026: Authenticated Users still have Modify; account CodexSandboxOffline is active | Every Windows account can change program, posts and login file → Owner: run the icacls command in 06-Security/01 part 3 (it stops the Codex sandbox there) | मालिक |
+| 11-A4 | P0 | PASS | Supported and patched OS on the only machine that holds the keys | कंप्यूटर के सारे सुरक्षा अपडेट लगे हों | Read on 27 December 2026, 06:53, after the restart: build 19045.7943 with KB5143583 (December 2026, comes only through ESU), no restart pending, Defender with tamper protection and blocking of unwanted apps on, firewall on. ESU ends on 12 October 2027; monthly check in 06-Security/02 |  |  |
+| 11-A5 | P0 | PASS | Least privilege on the project folder | फोल्डर सिर्फ मालिक का खाता बदल सके | icacls set on 27 December 2026 with the owner's yes: only the owner's account, SYSTEM and Administrators. 2,729 files and folders outside .git/objects read afterwards, none open to another account; git, build and 57 tests worked |  |  |
 | 11-A6 | P1 | NA | Firewall, SSH, private database, egress rules | सर्वर की फायरवॉल, SSH, निजी डेटाबेस | No server, SSH or database. Panel listens on 127.0.0.1 and ::1 only, admin/server.mjs start(); preview on 127.0.0.1 only, preview.mjs |  |  |
 | 11-B1 | P1 | PASS | No plaintext passwords; Argon2id or bcrypt | पासवर्ड कभी सादे रूप में न रहे | Argon2id, 64 MiB, 3 passes, ARGON in admin/auth.mjs; an old scrypt login goes on working and is renewed when the password is changed; tests/auth.test.mjs "a new login uses Argon2id", 10 of 10 pass run 27 Dec 2026 on 126c038 |  |  |
 | 11-B2 | P1 | PARTIAL | Strong password policy with breached-password protection | कमज़ोर और लीक हुए पासवर्ड न चलें | passwordProblem() in admin/auth.mjs, minimum 12. Known words, names and slogans in both scripts, rows of keys, counting, years, repeated pieces and look-alike signs count as nothing; ten letters or 14 mixed signs must be left. Own probe 27 Dec 2026: "letmeinletmein12", "qwertyuiopasdfgh", "P@ssw0rdP@ssw0rd" and "asdfghjklzxcvbnm" are refused now; four unrelated words pass. Three auth tests on weak kinds, names and real passphrases pass | Rules and own word lists, no list of leaked passwords: the well-known "correcthorsebatterystaple" is still accepted → Compare with the 3,000 most common passwords of 12 or more characters (SECURITY V-13) | Claude |
@@ -652,7 +649,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 23-02 | P0 | BLOCKED | Ownership gate: domain, trademark, accounts | नाम और खाते आपके | site.config.json url https://CHANGE-ME.com; 00-Yojana/03 empty | Domain and trademark search open → docs/DEPLOYMENT.md section 5 steps 2-4 | मालिक |
 | 23-03 | P0 | BLOCKED | UI gate: theme, responsive, navigation, states, keyboard | दिखावट और चलाना ठीक | Dark button fixed (style.css .btn uses --btn, 10.9:1), ring of the home search field yellow again (126c038). Own runs at commit f73bb57: check-access 4 pages x 7 views clean, check-screen 3 pages 1194 links and buttons clean | Screen reader, Firefox, Safari and a real phone not verified → Owner: 10 minutes with TalkBack, an iPhone and Firefox | मालिक |
 | 23-04 | P0 | PASS | Backend gate: panel, permissions, validated input, errors | पैनल सही और सुरक्षित | tests/admin, auth, harden, vacancies-admin and editor pass in the run of 206 on 9641282. Uploads by readers and database: not applicable |  |  |
-| 23-05 | P0 | PARTIAL | Security gate: headers, injection, CSRF, secrets, logs | सुरक्षा की जाँच | Headers, CSP, CSRF and injection tests passed at commit f73bb57; no secret or private folder in git ls-files | V-09 in docs/SECURITY.md section 4 (Windows updates, folder rights) is High and open; it blocks launch by the project rule → 06-Security/01, then the register is updated | मालिक |
+| 23-05 | P0 | PASS | Security gate: headers, injection, CSRF, secrets, logs | सुरक्षा की जाँच | Final audit on 7baa202 and its repairs; V-09 closed on 27 December 2026 (rows 11-A4, 11-A5); no critical or high item open in docs/SECURITY.md section 4. Read by AI reviewers with tests, not by an outside auditor; outside scanners are row 11-K1 |  |  |
 | 23-06 | P0 | BLOCKED | HTTPS, WAF, limits on the live host | लाइव साइट पर ताला और सुरक्षा दीवार | .htaccess and _headers ready, host not set up | Not online → 03-Hosting/02, then the live check | मालिक |
 | 23-07 | P0 | BLOCKED | Privacy and legal gate: data, policies, disclaimer, contact | प्राइवेसी और कानून | Policy pages and "not government" line built; live build refuses CHANGE-ME or empty owner details (build.mjs:28-33, tests/safety passed) | Owner name, city, e-mail and lawyer answers missing → 05-Legal/01-launch-se-pehle.md | मालिक |
 | 23-08 | P0 | NA | Payment, refund, child safeguards | पैसे और बच्चों से जुड़ी सुरक्षा | No payment, no accounts, no reader data |  |  |

@@ -9,15 +9,15 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Stage | State |
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
-| Tested | 233 tests passed in the final audit, also with a real-looking address filled in (27 December 2026); screens checked by program |
+| Tested | 234 of 234 tests on `a64d655`, 11 pages in 9 views (27 December 2026, 07:10); before it the final audit |
 | Online | no: no domain, no host account, panel login not set up yet |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 331 done with evidence, 37 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 334 done with evidence, 36 partly, 1 not, 58 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
-1. Windows updates and the lock on the project folder: [06-Security/01](../06-Security/01-shuruaati-suraksha.md)
-2. Domain: the registry did not show the name on 27 December 2026; ticket text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
+1. ~~Windows updates and the lock on the project folder~~ done on 27 December 2026 (rows 11-A4, 11-A5)
+2. Domain: the registry did not show the name on 27 December 2026, 01:28 UTC; the owner says the ticket was sent that morning, case number not noted yet. Text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. Panel login, then owner name, city and e-mail in the settings
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)

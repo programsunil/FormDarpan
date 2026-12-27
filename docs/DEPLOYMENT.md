@@ -77,7 +77,7 @@ A pass is a sample, not every page. Then open the changed post on a phone with m
 
 **Asks first, does not stop for good:** first release from a PC, with a reminder of the trademark search, the lawyer and the folder lock; another address in `live/.git/config` than at the last sending (`originOf()`); new outside sites; settings, programs, official-site list or posts changed outside the panel; open vacancies down by more than 40 percent; page count down by more than 20 percent or up by more than 50 percent. Small counts are exempt (`ask` in `publish()`).
 
-**Only people hold these:** the content matches the notice, the page was read on a phone, no open critical or high security item ([SECURITY, section 4](SECURITY.md)). V-09 there blocks the first launch.
+**Only people hold these:** the content matches the notice, the page was read on a phone, no open critical or high security item ([SECURITY, section 4](SECURITY.md)). None is open since V-09 was closed on 27 December 2026.
 
 ## 4. Rollback and forward recovery
 
@@ -106,7 +106,7 @@ Rehearsal of rollback: **not done**, the site is not online. Do it on the trial 
 
 | # | Step | Who | Guide | State |
 |---|---|---|---|---|
-| 1 | PC updates and folder lock (V-09) | Owner | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Open |
+| 1 | PC updates and folder lock (V-09) | Owner | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Done, 27 December 2026 |
 | 2 | Trademark look-up, buy domain, two-step login, auto-renew, transfer lock | Owner | [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md) | Waiting for the owner |
 | 3 | Lawyer's answers | Owner | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
 | 4 | Site mail address | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), part A | Open |
