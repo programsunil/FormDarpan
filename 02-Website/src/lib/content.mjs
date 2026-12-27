@@ -271,7 +271,7 @@ const twoInOne = (u) => /https?:\/\//i.test(String(u).trim().slice(8)),
     return /^\/((index|default|home)\.[a-z]{3,5})?$/i.test(x.pathname) && !x.search && !x.hash;
   };
 
-const RESERVED = new Set([
+export const RESERVED = new Set([
   ...Object.values(TYPES).map((t) => t.path),
   'state',
   'yogyata',

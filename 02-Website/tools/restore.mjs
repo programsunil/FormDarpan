@@ -36,6 +36,9 @@ export function restore({ root = ROOT, file, apply = false }) {
   mkdirSync(old, { recursive: true });
   for (const f of LISTS) if (existsSync(join(root, f))) cpSync(join(root, f), join(old, f));
   if (existsSync(join(root, 'content'))) renameSync(join(root, 'content'), join(old, 'content'));
+  // What the panel remembers of old addresses belongs to the state that was replaced: it would turn them again at the next save.
+  const led = join('data', 'moves-led.json');
+  if (existsSync(join(root, led))) renameSync(join(root, led), join(old, 'moves-led.json'));
   cpSync(trial, root, { recursive: true });
   mkdirSync(join(root, 'content', 'posts'), { recursive: true });
   // A backup from before the list of vacancies or the exam calendar existed must not take them away.

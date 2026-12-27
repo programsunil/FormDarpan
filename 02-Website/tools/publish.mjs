@@ -22,10 +22,10 @@ const few = (l, n = 12) => l.slice(0, n).join(', ') + (l.length > n ? ` और $
 
 /** "old-post → /result/", for the first sending. */
 const oldWays = (root) =>
-  Object.entries(existsSync(join(root, MOVES)) ? JSON.parse(readFileSync(join(root, MOVES), 'utf8')) : {})
-    .map(([a, b]) => `${a} → ${b}`)
-    .slice(0, 20)
-    .join(', ') || 'कोई नहीं';
+  few(
+    Object.entries(existsSync(join(root, MOVES)) ? JSON.parse(readFileSync(join(root, MOVES), 'utf8')) : {}).map(([a, b]) => `${a} → ${b}`),
+    20,
+  ) || 'कोई नहीं';
 const plainName = (k) =>
   ({ _vacancies: 'भर्ती सूची', _exams: 'Exam Calendar', _redirects: 'पुराने पतों की सूची (redirects.json)' })[k] ?? k;
 const differs = (a, b) =>
@@ -89,6 +89,10 @@ export function publish({
     );
   if (seen.posts?._exams && !now.posts._exams)
     s.problems.push('Exam Calendar की फाइल (content/exams.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ');
+  if (seen.posts?._redirects && !existsSync(join(root, MOVES)))
+    s.problems.push(
+      'पुराने पतों की फाइल (content/pages/redirects.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ',
+    );
   if (s.problems.length) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', ...s.problems);
   if (r.files.size > 18000)
     say.push(
@@ -150,6 +154,8 @@ export function publish({
    नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "संपर्क और शिकायत" और "हमारे बारे में" खोलकर पढ़ लें`);
   } else {
     const odd = Object.keys(now.posts).filter((k) => now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k]);
+    // Emptied by somebody else: it is no piece of content any more, so its name is not in `now`.
+    if (seen.posts._redirects && !now.posts._redirects && sha256(readFileSync(join(root, MOVES))) !== wrote._redirects) odd.push('_redirects');
     if (odd.length)
       ask.push(
         `ये पोस्ट एडमिन पैनल के बाहर से बदली या जोड़ी गई हैं (बैकअप वापस लाने पर भी ऐसा दिखता है): ${few(odd.map((k) => plainName(k)))}\nहर एक खोलकर देखें। बदलाव आपका न हो तो आगे न बढ़ें।`,

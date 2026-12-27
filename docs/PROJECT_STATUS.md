@@ -38,7 +38,7 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 | No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
 | Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |
 | Data file per state: due when the packed file passes 450 KB (about 2,750 vacancies). Storing it in columns brought 477 KB down to 357 KB with 2,180 vacancies | 14-13 |
-| Repairs after the four reviewers of 27 December (commits after `ad79010`) were not read again by an independent reader | 01-B9 |
+| The very commit that goes online needs its own independent reading before the first sending. The repairs of 27 December were read on 28 December: 18 findings, all repaired | 01-B9 |
 | Exam Calendar: AFCAT, Gujarat board (no government page names their sites), Bihar Board 2027 (not out yet) | 02-C2 |
 | A list of leaked passwords, only with the owner's yes to a download; DAST when the site is online | 11-B2, 11-K1 |
 

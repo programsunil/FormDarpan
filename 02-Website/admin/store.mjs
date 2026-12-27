@@ -84,7 +84,8 @@ export function createStore(root) {
     auditFile = join(data, 'audit.jsonl'),
     vacFile = join(root, 'content', 'vacancies.json'),
     copyFile = join(data, 'backup-last.json'),
-    moveFile = join(root, 'content', 'pages', 'redirects.json');
+    moveFile = join(root, 'content', 'pages', 'redirects.json'),
+    ledFile = join(data, 'moves-led.json');
   for (const d of [posts, hist, trash, backups]) mkdirSync(d, { recursive: true });
   const fileOf = (slug) => {
     if (!isSlug(slug)) throw new Error('गलत slug');
@@ -302,22 +303,25 @@ export function createStore(root) {
       writeSafe(moveFile, text);
       mark('_redirects', text);
     },
-    /** Which old addresses led to a post when it went, so that they lead there again when it comes back. With a list: remember it. Without: tell it and forget it. */
-    led(slug, list) {
-      const f = join(data, 'moves-led.json');
-      let j = {};
+    /** Which old addresses led to a page when it went: page -> addresses, in the order in which the pages went. A damaged file counts as nothing remembered. */
+    led() {
+      let j = null;
       try {
-        j = JSON.parse(readFileSync(f, 'utf8')) ?? {};
+        j = JSON.parse(readFileSync(ledFile, 'utf8'));
       } catch {
         /* nothing remembered */
       }
-      const was = Array.isArray(j[slug]) ? j[slug] : [];
-      if (list ? list.length : was.length) {
-        if (list) j[slug] = list;
-        else delete j[slug];
-        writeSafe(f, JSON.stringify(j));
-      }
-      return was;
+      if (!j || typeof j !== 'object') return new Map();
+      return new Map(
+        Object.entries(j)
+          .filter(([, l]) => Array.isArray(l))
+          .map(([s, l]) => [s, l.filter((k) => typeof k === 'string')]),
+      );
+    },
+    /** Written only when something changed; pages with nothing left go. */
+    saveLed(m) {
+      const text = (x) => JSON.stringify(Object.fromEntries([...x].filter(([, l]) => l.length)));
+      if (text(m) !== text(this.led())) writeSafe(ledFile, text(m));
     },
     versions(slug) {
       fileOf(slug);

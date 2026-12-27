@@ -130,7 +130,7 @@ node tools/run-tests.mjs          (in 02-Website)
 git commit
 ```
 
-On `main` git itself stops an automatic merge until the tests have passed for the joined program (`tools/git-hooks/pre-merge-commit`). It asks nobody at a fast-forward, a cherry-pick or a revert.
+On `main` git itself stops an automatic merge until the tests have passed for the joined program (`tools/git-hooks/pre-merge-commit`). It asks nobody at a fast-forward, a cherry-pick, a revert, a rebase or `git am`: run the tests after them.
 
 1. `git status` must be empty in the checkout of the target branch. If it is not, the changes may belong to a running session: ask, do not tidy up.
 2. Read the whole diff before merging. Look for files outside the worker's row and for anything private.

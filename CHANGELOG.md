@@ -2,6 +2,15 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-28, second independent reading, words in posts
+
+- **Words:** posts and the remarks of 1,641 vacancies use the everyday job words in English letters too (Form, Fee, Notice, Last Date). No number, date or address changed. Search takes both spellings of 13 more words (fee and फीस, interview and इंटरव्यू, last date and आखिरी तारीख).
+- **Exam Calendar:** the page says the day of the oldest comparison with the notices instead of the day it was built. An exam whose last day is not known says "से शुरू" and stays until its month is over; before, it was gone after the first day. The same for an exam of several months whose post knows the first day. New rows: UP Board practical (11 to 28 January), second possible day of the GPSC General Studies paper. A remark without Hindi letters stops the build.
+- **Old addresses:** a later decision of the owner counts more than what the panel remembers; a damaged draft or a wrong name in that memory stops nothing; a restored backup sets the memory aside. A published post without its day can be taken down properly. Publishing stops when the list of old addresses has disappeared and asks when somebody else emptied it.
+- **Guards:** a file hidden by `.gitignore` and a changed `.bat` can no longer be left out of a commit unnoticed. The documents name what the guard does not see (rebase, `git am`).
+- The list of the next 90 days is made from the finished calendar, so exams that are running and exams known only from a post stand in it.
+- Two independent readers found 18 things in the repairs of 27 December, a second pair tried to refute each: all 18 were real, all are repaired with tests.
+
 ## 2026-12-27, Hindi and English together, Exam Calendar, the last gaps
 
 - **Words:** all pages of the site mix Hindi and English now, as the owner asked: job words in English letters (Last Date, Apply Online, Admit Card), sentences in Hindi, headings in both. A vacancy shows its English name first and the Hindi one below. Rules and glossary: docs/WORDS.md. Search finds both.

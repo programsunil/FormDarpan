@@ -38,7 +38,8 @@ export function identity(root) {
     ['_exams', 'content/exams.json'],
     ['_redirects', MOVES],
   ])
-    if (existsSync(join(root, f))) posts[k] = print(f);
+    // An empty list of old addresses is no list: the panel leaves {} behind when the last one has gone.
+    if (existsSync(join(root, f)) && !(f === MOVES && /^\s*\{\s*\}\s*$/.test(readFileSync(join(root, f), 'utf8')))) posts[k] = print(f);
   return { code, settings, posts };
 }
 /** One fingerprint for all programs together; run-tests.mjs writes it down when every test has passed. */

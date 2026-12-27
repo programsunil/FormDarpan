@@ -179,6 +179,20 @@ test('what led to a post leads there again when it comes back, by undo or by pub
   writeFileSync(f, '{half'); await quietly(async () => { const x = await call('trash', { slug: 'doosri-post' }); assert.equal(x.code, 200); assert.ok(!x.json.leads); assert.match(x.json.notice, /नहीं बदली/); }); assert.equal(now('doosri-post'), null); assert.ok(existsSync(join(root, 'data')));
 });
 
+test('what the owner decided later about an old address counts more than what is remembered of it, whatever the order in which the posts come back', async (t) => {
+  const [a, b, c] = ['test-board-clerk', 'doosri-post', 'teesri-post']; let x = await three(t);
+  await x.set(a, 'draft', `/${b}/`); let gone = (await x.call('trash', { slug: b, to: `/${c}/` })).json; await x.set(a, 'draft', '/result/'); await x.call('trash-restore', { kind: 'posts', file: gone.file }); assert.deepEqual(x.ways(), { [a]: '/result/' }, 'sent elsewhere since'); x.site();
+  x = await three(t); await x.set(a, 'draft', `/${b}/`); await x.set(b, 'draft', `/${c}/`); await x.call('trash', { slug: a, to: '' }); await x.set(b, 'published'); assert.deepEqual(x.ways(), {}, 'nowhere was chosen since'); x.site();
+  for (const order of [[b, c], [c, b]]) { x = await three(t); await x.set(a, 'draft', `/${b}/`); await x.set(b, 'draft', `/${c}/`); await x.set(c, 'draft', '/result/'); assert.deepEqual(x.ways(), { [a]: '/result/', [b]: '/result/', [c]: '/result/' }); for (const s of order) { await x.set(s, 'published'); x.site(); } assert.deepEqual(x.ways(), { [a]: `/${b}/` }, order.join()); assert.equal(readFileSync(join(x.root, 'data/moves-led.json'), 'utf8'), '{}'); }
+});
+test('a published post without its day was online all the same; a damaged draft or a planted name in the memory stops nothing; a restored backup takes no newer memory along', async (t) => {
+  const [a, b] = ['test-board-clerk', 'doosri-post'], x = await three(t), led = join(x.root, 'data/moves-led.json'), file = (s) => join(x.root, 'content/posts', s + '.json'); await x.set(a, 'draft', '/result/'); const kept = x.a.store.backup().name; await x.set(a, 'draft', `/${b}/`);
+  const { publishedOn, ...raw } = JSON.parse(readFileSync(file(b), 'utf8')); assert.ok(publishedOn); writeFileSync(file(b), JSON.stringify(raw)); let r = await x.set(b, 'draft', '/result/'); assert.equal(r.json.leads, '/result/'); assert.equal(x.now(b).publishedOn, raw.createdOn); assert.deepEqual(x.ways(), { [a]: '/result/', [b]: '/result/' }); x.site();
+  const good = readFileSync(file(a), 'utf8'); writeFileSync(file(a), '{half'); writeFileSync(led, JSON.stringify({ [b]: ['../../x', null, 'privacy-policy', 'result', 5, a], x: 'y' })); r = await x.set(b, 'published'); assert.equal(r.code, 200); assert.equal(r.json.notice, undefined); assert.deepEqual(x.ways(), { [a]: '/result/' }); assert.deepEqual(JSON.parse(readFileSync(led, 'utf8')), { [b]: [a] }, 'asked again when the file can be read');
+  writeFileSync(file(a), good); x.site(); await x.set(b, 'published'); assert.deepEqual(x.ways(), { [a]: `/${b}/` }); for (const bad of ['null', '[]', '{half', '5']) { writeFileSync(led, bad); assert.equal((await x.set(b, 'published')).code, 200, bad); assert.deepEqual(x.ways(), { [a]: `/${b}/` }); }
+  await x.set(b, 'draft', '/result/'); assert.deepEqual(JSON.parse(readFileSync(led, 'utf8')), { [b]: [a] }); const { old } = restore({ root: x.root, file: join(x.root, 'data/backups', kept), apply: true }); assert.ok(!existsSync(led)); assert.ok(existsSync(join(old, 'moves-led.json'))); assert.deepEqual(x.ways(), { [a]: '/result/' }); await x.set(b, 'published'); assert.deepEqual(x.ways(), { [a]: '/result/' }, 'a plain save turns nothing');
+});
+
 /** Logs in; with `back` the browser comes back with a next request, as the page does. Says what the owner sees and what stands in the log. */
 const enter = async ({ send, root, codes }, back = true) => {
   const l = await send('POST', '/api/login', { body: { password: PW, code: codes.shift() } }); assert.equal(l.code, 200, l.text); const headers = { Cookie: l.headers['set-cookie'][0].split(';')[0] }; if (back) await send('GET', '/api/state', { headers });

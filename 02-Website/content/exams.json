@@ -104,7 +104,7 @@
    "noticeDate": "2026-12-18",
    "checkedOn": "2026-12-27",
    "post": "",
-   "note": "bseh.org.in"
+   "note": ""
   },
   {
    "id": "ibps-clerk-csa-xvi-mains",
@@ -707,6 +707,21 @@
    "note": ""
   },
   {
+   "id": "up-board-practical-2027",
+   "exam": "UP Board Practical Exam 2027",
+   "examHi": "यूपी बोर्ड इंटरमीडिएट प्रायोगिक परीक्षा 2027",
+   "org": "माध्यमिक शिक्षा परिषद, उत्तर प्रदेश (UPMSP)",
+   "state": "uttar-pradesh",
+   "from": "2027-01-11",
+   "to": "2027-01-28",
+   "tentative": false,
+   "notice": "https://upmsp.edu.in/Downloads/Vigyapti_Practical_Exams_2027.pdf",
+   "noticeDate": "2026-11-23",
+   "checkedOn": "2026-12-28",
+   "post": "up-board-practical-exam-2027-date",
+   "note": "पहला चरण 11 से 19 और दूसरा 20 से 28 जनवरी; अपने मंडल की तारीख पोस्ट में देखें।"
+  },
+  {
    "id": "hprca-pharmacist-cbt-2027",
    "exam": "HPRCA Pharmacist / Pharmacy Officer CBT 2027 (Post Code 26010, 26043)",
    "examHi": "हिमाचल फार्मासिस्ट/फार्मेसी ऑफिसर कंप्यूटर परीक्षा",
@@ -919,8 +934,8 @@
   {
    "id": "mizoram-psc-mhs-specialist-2027",
    "exam": "Mizoram PSC Health Service Specialist (Senior Grade) Exam 2027",
-   "examHi": "मिज़ोरम पीएससी स्वास्थ्य सेवा विशेषज्ञ डॉक्टर परीक्षा 2027",
-   "org": "मिज़ोरम लोक सेवा आयोग (MPSC)",
+   "examHi": "मिजोरम पीएससी स्वास्थ्य सेवा विशेषज्ञ डॉक्टर परीक्षा 2027",
+   "org": "मिजोरम लोक सेवा आयोग (MPSC)",
    "state": "mizoram",
    "from": "2027-01-19",
    "to": "2027-01-20",
@@ -1129,8 +1144,8 @@
   {
    "id": "mizoram-psc-junior-scientific-officer-2027",
    "exam": "Mizoram PSC Junior Scientific Officer JSO Exam 2027",
-   "examHi": "मिज़ोरम पीएससी कनिष्ठ वैज्ञानिक अधिकारी परीक्षा 2027",
-   "org": "मिज़ोरम लोक सेवा आयोग (MPSC)",
+   "examHi": "मिजोरम पीएससी कनिष्ठ वैज्ञानिक अधिकारी परीक्षा 2027",
+   "org": "मिजोरम लोक सेवा आयोग (MPSC)",
    "state": "mizoram",
    "from": "2027-01-28",
    "to": "2027-02-05",
@@ -1609,8 +1624,8 @@
   {
    "id": "mizoram-hsslc-2027",
    "exam": "Mizoram HSSLC Exam 2027 (MBSE Class 12)",
-   "examHi": "मिज़ोरम एचएसएसएलसी परीक्षा 2027 (कक्षा 12)",
-   "org": "मिज़ोरम विद्यालय शिक्षा बोर्ड (MBSE)",
+   "examHi": "मिजोरम एचएसएसएलसी परीक्षा 2027 (कक्षा 12)",
+   "org": "मिजोरम विद्यालय शिक्षा बोर्ड (MBSE)",
    "state": "mizoram",
    "from": "2027-02-08",
    "to": "2027-03-15",
@@ -1669,8 +1684,8 @@
   {
    "id": "mizoram-hslc-2027",
    "exam": "Mizoram HSLC Exam 2027 (MBSE Class 10)",
-   "examHi": "मिज़ोरम एचएसएलसी परीक्षा 2027 (कक्षा 10)",
-   "org": "मिज़ोरम विद्यालय शिक्षा बोर्ड (MBSE)",
+   "examHi": "मिजोरम एचएसएलसी परीक्षा 2027 (कक्षा 10)",
+   "org": "मिजोरम विद्यालय शिक्षा बोर्ड (MBSE)",
    "state": "mizoram",
    "from": "2027-02-10",
    "to": "2027-03-04",
@@ -1699,8 +1714,8 @@
   {
    "id": "mizoram-psc-junior-accounts-officer-warden-2027",
    "exam": "Mizoram PSC Junior Accounts Officer and Warden Exam 2027",
-   "examHi": "मिज़ोरम पीएससी कनिष्ठ लेखा अधिकारी और वार्डन परीक्षा 2027",
-   "org": "मिज़ोरम लोक सेवा आयोग (MPSC)",
+   "examHi": "मिजोरम पीएससी कनिष्ठ लेखा अधिकारी और वार्डन परीक्षा 2027",
+   "org": "मिजोरम लोक सेवा आयोग (MPSC)",
    "state": "mizoram",
    "from": "2027-02-11",
    "to": "",
@@ -2072,6 +2087,21 @@
    "note": ""
   },
   {
+   "id": "gpsc-general-studies-prelim-2026-27-2",
+   "exam": "GPSC Prelims General Studies Paper 2026-27 (Advt 48, 50-52, 55, 56, 60-66)",
+   "examHi": "जीपीएससी प्रारंभिक परीक्षा, सामान्य अध्ययन का पेपर 2026-27",
+   "org": "गुजरात लोक सेवा आयोग (GPSC)",
+   "state": "gujarat",
+   "from": "2027-02-28",
+   "to": "",
+   "tentative": true,
+   "notice": "https://gpsc.gujarat.gov.in/Documents/ES-23-12-20261.pdf",
+   "noticeDate": "2026-12-23",
+   "checkedOn": "2026-12-28",
+   "post": "",
+   "note": "परीक्षा 24 जनवरी या 28 फरवरी 2027 में से किसी एक दिन होगी, आयोग बाद में बताएगा।"
+  },
+  {
    "id": "hssc-fitter-technical-assistant-2027",
    "exam": "HSSC Fitter, Technical Assistant Exam 2027 (Advt 02/2026)",
    "examHi": "हरियाणा फिटर, टेक्निकल असिस्टेंट परीक्षा",
@@ -2153,7 +2183,7 @@
    "org": "राष्ट्रीय परीक्षा एजेंसी (NTA)",
    "state": "all-india",
    "from": "2027-03-02",
-   "to": "",
+   "to": "2027-03",
    "tentative": true,
    "notice": "https://nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf",
    "noticeDate": "2026-12-21",
@@ -2189,7 +2219,7 @@
    "noticeDate": "2026-12-08",
    "checkedOn": "2026-12-27",
    "post": "",
-   "note": "hpbose.org"
+   "note": ""
   },
   {
    "id": "tripura-madhyamik-2027",
@@ -2234,7 +2264,7 @@
    "noticeDate": "2026-12-08",
    "checkedOn": "2026-12-27",
    "post": "",
-   "note": "hpbose.org"
+   "note": ""
   },
   {
    "id": "mppsc-set-2027",
@@ -3983,7 +4013,7 @@
    "org": "तमिलनाडु लोक सेवा आयोग (TNPSC)",
    "state": "tamil-nadu",
    "from": "2027-06-20",
-   "to": "",
+   "to": "2027-07",
    "tentative": true,
    "notice": "https://tnpsc.gov.in/DynamicPortals/AnnualPlanner/AnnualPlanner.aspx",
    "noticeDate": "2026-12-08",
@@ -4388,7 +4418,7 @@
    "org": "संघ लोक सेवा आयोग (UPSC)",
    "state": "all-india",
    "from": "2027-08-20",
-   "to": "",
+   "to": "2027-08",
    "tentative": true,
    "notice": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
    "noticeDate": "2026-05-20",
@@ -4448,7 +4478,7 @@
    "org": "तमिलनाडु लोक सेवा आयोग (TNPSC)",
    "state": "tamil-nadu",
    "from": "2027-09-05",
-   "to": "",
+   "to": "2027-09",
    "tentative": true,
    "notice": "https://tnpsc.gov.in/DynamicPortals/AnnualPlanner/AnnualPlanner.aspx",
    "noticeDate": "2026-12-08",
@@ -4733,7 +4763,7 @@
    "org": "तमिलनाडु लोक सेवा आयोग (TNPSC)",
    "state": "tamil-nadu",
    "from": "2027-11-06",
-   "to": "",
+   "to": "2027-11",
    "tentative": true,
    "notice": "https://tnpsc.gov.in/DynamicPortals/AnnualPlanner/AnnualPlanner.aspx",
    "noticeDate": "2026-12-08",
@@ -4793,7 +4823,7 @@
    "org": "संघ लोक सेवा आयोग (UPSC)",
    "state": "all-india",
    "from": "2027-11-21",
-   "to": "",
+   "to": "2027-11",
    "tentative": true,
    "notice": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
    "noticeDate": "2026-05-20",
