@@ -109,10 +109,10 @@ export function notices(html, url, jobs) {
   // Sites without such a table: every link that speaks of a vacancy. There is no day beside it, so only what is new since the last reading counts.
   // On a page of vacancies the name often stands beside a link that only says "View".
   if (!table.length && !isList(url)) for (const l of links(page, url)) if (jobs && FILE.test(pathOf(l.url)) && !JOB.test(l.text)) { const title = BARE.test(l.text) ? l.before : l.text; if (!NEVER.test(title)) take({ title, more: '', start: '', down: '', urls: [l.url] }); } else if (l.text.length >= 12 && JOB.test(l.text) && !NEVER.test(l.text) && (FILE.test(pathOf(l.url)) || pathOf(l.url).split('/').filter(Boolean).length > 1 || pathOf(l.url).split('-').length > 3) && !isList(l.url)) take({ title: l.text, more: '', start: '', down: '', urls: [l.url] });
-  const all = links(page, url); return { list: out, rows: table.length, table, bad, asks: turns(all, url), files: all.filter((l) => FILE.test(pathOf(l.url))).length, last: all.reduce((n, l) => Math.max(n, Number(/\/page\/(\d{1,4})\/?$/.exec(pathOf(l.url))?.[1] ?? 1)), 1) };
+  const all = links(page, url); return { list: out, rows: table.length, table, bad, turn: turns(all, url), files: all.filter((l) => FILE.test(pathOf(l.url))).length, last: all.reduce((n, l) => Math.max(n, Number(/\/page\/(\d{1,4})\/?$/.exec(pathOf(l.url))?.[1] ?? 1)), 1) };
 }
-/** Pages turned with a question mark are not opened; that there are some has to be said. */
-const turns = (list, url) => list.some((l) => { try { const u = new URL(l.url); return u.pathname === new URL(url).pathname && /[?&](?:page|paged|pg|pageno)=[1-9]\d*/i.test(u.search); } catch { return false; } });
+/** The highest page behind this list where pages are turned with "?page=1" (that is the second one), as the sites of Assam and Odisha do. Nothing else may stand behind the question mark. */
+const turns = (list, url) => { const here = new URL(url).pathname; return list.reduce((n, l) => { const u = new URL(l.url), m = /^\?page=(\d{1,4})$/.exec(u.search); return m && u.pathname === here ? Math.max(n, Number(m[1]) + 1) : n; }, 1); };
 /** Does a page without a single row say so itself, or did the reader not understand it? The sentence of the district sites, in their languages; a site with another one is named as "not understood". */
 export const saysEmpty = (html) => /no notice matched|जुळली नाही|મેળ ખાતી નથી|ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ|సరిపోలలేదు|പൊരുത്തപ്പെടുന്നില്ല|ਮੇਲ ਨਹੀਂ ਖਾਂਦ|மன்னிக்கவும்|মেলেনি|no content available|no (?:posts|notices?) matched|no information is available|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
 

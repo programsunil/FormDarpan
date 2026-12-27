@@ -92,11 +92,12 @@ async function readSite(site, was, ctx) {
       if (done.has(p.url)) continue; done.add(p.url); const first = p.url, name = nameOf(first), known = !!s.pages[name]; if (saysGone(p.html)) throw new Stop('gone'); okPaths.add(bare(l.url)); read++; let n = take(p, l.jobs, first, known);
       if (!n.rows && !n.list.length && !saysEmpty(p.html) && (isList(l.url) || (l.jobs && !n.files))) { odd++; whole = false; fault ||= 'odd'; }
       // On to the end, or until a whole page holds only rows that are long past.
-      for (at = 2; n.rows && n.last >= at && n.table.some((x) => x.down >= today || x.start >= back(today, 60)); at++) {
-        if (at > PAGES) { fault ||= 'more'; whole = false; break; } const u = first.replace(/\/(page\/\d+\/)?$/, `/page/${at}/`); if (!may(u)) { fault ||= 'refused'; whole = false; break; }
+      // A list without days is read on its first page only: new links stand on top, and without a day nothing tells an old one from a new one.
+      for (at = 2; n.rows && Math.max(n.last, n.turn) >= at && n.table.some((x) => x.down >= today || x.start >= back(today, 60)); at++) {
+        if (at > PAGES) { fault ||= 'more'; whole = false; break; } const u = n.last >= at ? first.replace(/\/(page\/\d+\/)?$/, `/page/${at}/`) : `${first.split('?')[0]}?page=${at - 1}`; if (!may(u)) { fault ||= 'refused'; whole = false; break; }
         p = await get(u); n = take(p, l.jobs, first, known); if (!n.rows && !saysEmpty(p.html)) { fault ||= 'more'; whole = false; }
       }
-      if (n.asks) fault ||= 'more'; if (whole) s.pages[name] ||= today;
+      if (whole) s.pages[name] ||= today;
     } catch (e) { if (e.why === 'refused' || !e.why) throw e; if (at === 1 && e.why === 'gone') dead.add(l); else fault ||= e.why === 'gone' ? 'more' : e.why; if (signal.aborted) { s.from = l.url; break; } }
   }
   // A list that is gone is named and not asked again; the start page is searched anew next time. One that lives on in the main language is no loss.
