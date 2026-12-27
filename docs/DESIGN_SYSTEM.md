@@ -177,6 +177,8 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 
 **A choice: text in a list row cannot be selected.** The link of a vacancy row and of a news line covers the whole row (`.t h3 a::after`, `.news li a::after`), so a thumb may land anywhere. The text lies under it and cannot be marked with the mouse. Lifting the second lines above the link was considered and refused: those lines would then be dead places in the middle of the row, where a click opens nothing, with or without JavaScript, and a row is opened far more often than copied from. Whoever wants to copy opens the row: the sheet (`#one`) and the page of a post show the full text and it can be selected. The lines of the exam calendar take no click as a whole, so their text can be selected in place.
 
+**Both languages.** Every section heading has one form, `duo()` in `parts.mjs`: the English half bold (`b[lang=en]`), the Hindi half smaller behind it (`small`), a number last (`i`). A vacancy row shows the English name as heading (two lines at most), the Hindi name below it (`.hi`; two lines when the English one is short), then state, kind and body in Hindi. A qualification that would be squeezed goes to a line of its own (`.f` wraps). Which word is written how: [WORDS.md](WORDS.md).
+
 ## 7. States
 
 | State | How |

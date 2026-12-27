@@ -145,3 +145,11 @@ test('the calendar button goes when the last date is over: on a new build, and o
   assert.equal((await there(files, TODAY)).hidden, false); assert.ok(await there(files, '2027-01-20'), 'the last day itself is still a day'); assert.ok(!(await there(files, '2027-01-21'))); assert.ok((await visit(files, page, '2027-01-21')).querySelector('[data-save]'), 'keeping the post still works');
   assert.match(make('2027-01-20').get(page).toString(), /data-ics/); assert.doesNotMatch(make('2027-01-21').get(page).toString(), /data-ics/);
 });
+test('a post about an answer key, a result or an admit card names the day only when it is known, and never calls it missing', (t) => {
+  const page = (type, dates) => { const p = post({ type, dates: { applyStart: '', applyEnd: '', examDate: '2027-01-02', ...dates } }); return build({ root: sandbox(t, { posts: [p] }), write: false, today: TODAY }).files.get(`${p.slug}/index.html`).toString(); };
+  for (const [type, key, word] of [['answer-key', 'resultDate', 'Answer Key'], ['result', 'resultDate', 'Result'], ['admit-card', 'admitDate', 'Admit Card']]) {
+    const box = (s) => /<dl class="nums"[\s\S]*?<\/dl>/.exec(s)?.[0] ?? s.slice(s.indexOf('class="nums"'), s.indexOf('class="nums"') + 900);
+    assert.doesNotMatch(page(type, {}), /आना बाकी/, type); assert.ok(!box(page(type, {})).includes(`>${word}<`), type);
+    const known = box(page(type, { [key]: type === 'admit-card' ? '2026-12-30' : '2027-01-04' })); assert.ok(known.includes(`>${word}<`), type); assert.match(known, type === 'admit-card' ? /30 दिसंबर 2026/ : /4 जनवरी 2027/);
+  }
+});

@@ -302,7 +302,7 @@ The open vacancies, one column per field: `{"i": [ids], "t": [titles], ...}`, ev
 | `k` | kind, or `admission` | `g` | our own page, if any |
 | `q` | qualifications, list | `p` | id of the row that a post replaced |
 | `n` | posts, 0 if unknown | `c` | checked on |
-| `b`, `e` | first and last date | `x` | English name and title, for search |
+| `b`, `e` | first and last date | `x` | the body in English, empty when the name says it already, then a bar and the Hindi name (second line of the row); `t` is the English name |
 | `h` | 1 if the owner compared it | | |
 
 A new key must also go into `COLUMNS` in `src/lib/vacancies.mjs` and `ROW` in `src/lib/strict.mjs`, or it does not reach the reader and publishing stops.

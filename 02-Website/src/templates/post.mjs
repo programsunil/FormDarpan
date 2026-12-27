@@ -69,10 +69,10 @@ export function postPage(ctx, p) {
   const twins = buttons.length === 2 && buttons[0].kind === buttons[1].kind, names = buttons.length === 2 ? BESIDE : BUTTON;
   const dates = Object.entries(DATE_FIELDS).filter(([k]) => isDate(p.dates[k])).sort((a, b) => p.dates[a[0]].localeCompare(p.dates[b[0]]));
   const { age } = p, years = age.min !== null && age.max !== null ? html`${age.min} से ${age.max} <i>साल</i>` : age.max !== null ? html`${age.max} <i>साल तक</i>` : html`${age.min} <i>साल से</i>`;
-  // For a result or an admit card the first question is whether it is out, and since when.
-  const day = (k) => (isDate(p.dates[k]) ? html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>` : html`<i>आना बाकी</i>`), out = { result: [['Result', 'resultDate'], ['Exam', 'examDate']], 'answer-key': [['Answer Key', 'resultDate'], ['Exam', 'examDate']], 'admit-card': [['Admit Card', 'admitDate'], ['Exam', 'examDate']] }[p.type] ?? [];
+  // For a result or an admit card the first question is since when it is out. A day we do not know is left out: it does not mean "not yet".
+  const day = (k) => html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>`, out = { result: [['Result', 'resultDate'], ['Exam', 'examDate']], 'answer-key': [['Answer Key', 'resultDate'], ['Exam', 'examDate']], 'admit-card': [['Admit Card', 'admitDate'], ['Exam', 'examDate']] }[p.type] ?? [];
   const facts = [
-    ...out.filter(([, k], i) => !i || isDate(p.dates[k])).map(([n, k]) => [n, day(k)]),
+    ...out.filter(([, k]) => isDate(p.dates[k])).map(([n, k]) => [n, day(k)]),
     p.totalPosts !== null && ['Total Posts', inr(p.totalPosts)],
     p.quals.length && ['Qualification', p.quals.map((q) => QUAL_NAME[q]).join(', ')],
     (age.min !== null || age.max !== null) && ['Age Limit (बिना छूट)', years],
