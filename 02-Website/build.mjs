@@ -9,6 +9,7 @@ import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks 
 import { TYPES, STATES, QUALS, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
+import { loadExams, openExams, examLines } from './src/lib/exams.mjs';
 import { cloudflareHeaders, htaccess, redirectText, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
 import { homePage, lastDatePage } from './src/templates/home.mjs';
 import { postPage } from './src/templates/post.mjs';
@@ -22,7 +23,7 @@ const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const hasPlaceholder = (v) => JSON.stringify(v).includes('CHANGE-ME');
 
 /** @returns {{pages:number, posts:number, drafts:number, warnings:string[], out:string}} */
-export function build({ root = ROOT, out = join(root, 'dist'), production = false, adsPreview = false, today = todayIST(), source = null, vacancies = null, write = true } = {}) {
+export function build({ root = ROOT, out = join(root, 'dist'), production = false, adsPreview = false, today = todayIST(), source = null, vacancies = null, exams = null, write = true } = {}) {
   const site = readJson(join(root, 'site.config.json'));
   const sites = existsSync(join(root, 'official-domains.json')) ? readJson(join(root, 'official-domains.json')).domains.map((d) => ({ domain: d.domain, name: String(d.note || d.domain).split(';')[0].trim() })) : [], listed = sites.map((d) => d.domain);
   const warnings = [];
@@ -63,6 +64,10 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   if (waiting.length) warnings.push(`${waiting.length} भर्तियाँ ऐसी सरकारी साइटों की हैं जो लिंक लगाने से पहले पूछने को कहती हैं। ${strict ? 'इजाज़त आने तक वे लाइव साइट पर नहीं जातीं' : 'सेटिंग के हिसाब से वे लाइव साइट पर भी दिखेंगी'} (05-Legal/05-link-ki-anumati.md)`);
   for (const p of posts) { const h = ask(...[...p.links, ...p.sources].map((l) => l.url)); if (h) warnings.push(`${p.slug}: ${h} लिंक लगाने से पहले पूछने को कहती है`); }
   const rows = withPosts(production && strict ? open.filter((r) => !waiting.includes(r)) : open, posts.filter((p) => !p.sample || !production), today, (m) => warnings.push(m));
+  // Dates of coming exams: rows of the file and exams of our own posts, each once. Made here once, because the menu of every page asks for it.
+  const dates = openExams(exams ?? loadExams(join(root, 'content', 'exams.json')), { today, listed, warn: (m) => warnings.push(m) }), held = dates.filter((e) => ask(e.notice));
+  if (held.length) warnings.push(`Exam Calendar की ${held.length} लाइनों का नोटिस ऐसी सरकारी साइटों पर है जो लिंक लगाने से पहले पूछने को कहती हैं (${held.map((e) => e.id).slice(0, 5).join(', ')}${held.length > 5 ? ' ...' : ''})। ${strict ? 'इजाज़त आने तक वे लाइव साइट पर नहीं जातीं' : 'सेटिंग के हिसाब से वे लाइव साइट पर भी दिखेंगी'}`);
+  const calendar = examLines(production && strict ? dates.filter((e) => !held.includes(e)) : dates, posts, today, (m) => warnings.push(m));
 
   // Everything is prepared in memory first. If any page fails, the finished site on disk stays untouched.
   const files = new Map(); const urls = []; let count = 0;
@@ -94,7 +99,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   for (const p of posts) { const k = examKey(p.exam); if (isSlug(k)) (groups.exam[k] ??= []).push(p); }
   for (const k of Object.keys(groups.exam)) if (groups.exam[k].length < 2) delete groups.exam[k];
   const biggest = Object.fromEntries(Object.entries(near.state).map(([s, l]) => [s, [...l].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, 12)]));
-  const ctx = { site, base, posts, rows, data, biggest, groups, today, listed, sites: sites.filter((x) => !unsafe(x.domain)), year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
+  const ctx = { site, base, posts, rows, exams: calendar, data, biggest, groups, today, listed, sites: sites.filter((x) => !unsafe(x.domain)), year: Number(today.slice(0, 4)), asset: (f) => { if (!names[f]) throw new Error('asset ' + f); return names[f]; } };
 
   // When a page last changed, as far as we know it: the newest date among the things it shows. Unknown stays empty, never "today".
   const fresh = (ps, rs = []) => [...ps.map((p) => p.updatedOn || p.createdOn), ...rs.map((r) => r.checkedOn)].filter((d) => isDate(d) && d <= today).reduce((a, b) => (a > b ? a : b), '');
@@ -114,7 +119,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: fresh([], rows) });
   page('/last-date/', lastDatePage(ctx), { mod: newest });
   page('/search/', pages.searchPage(ctx)); page('/mere-liye/', pages.finderPage(ctx)); page('/tools/', pages.toolsPage(ctx));
-  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/asli-site/', pages.realSitePage(ctx)); page('/exam-calendar/', pages.examPage(ctx)); page('/404.html', pages.notFoundPage(ctx), { sitemap: false }); page('/offline/', pages.offlinePage(ctx), { sitemap: false });
+  page('/tools/umar-calculator/', pages.agePage(ctx)); page('/tools/photo-resize/', pages.photoPage(ctx)); page('/asli-site/', pages.realSitePage(ctx)); page('/exam-calendar/', pages.examPage(ctx), { mod: fresh([], calendar) }); page('/404.html', pages.notFoundPage(ctx), { sitemap: false }); page('/offline/', pages.offlinePage(ctx), { sitemap: false });
 
   // Text pages: first line "# title", second line "> description", {{name}} is filled from site.config.json.
   const dir = join(root, 'content', 'pages');

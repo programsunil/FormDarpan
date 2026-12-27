@@ -1,0 +1,105 @@
+// The exam calendar: content/exams.json from the file to the finished page.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from '../build.mjs';
+import { cleanExam, checkExam, loadExams, openExams, MAX_EXAMS, LIM } from '../src/lib/exams.mjs';
+import { scanFiles } from '../src/lib/scan.mjs';
+import { NO_AD_PATHS } from '../src/lib/headers.mjs';
+import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
+
+const row = (o = {}) => ({ id: 'ssc-cgl-tier-2', exam: 'SSC CGL Tier 2', examHi: 'संयुक्त स्नातक स्तरीय परीक्षा, टियर 2', org: 'कर्मचारी चयन आयोग (SSC)', state: 'all-india', from: '2027-02-10', to: '', tentative: false, notice: 'https://ssc.gov.in/n.pdf', noticeDate: '2026-12-20', checkedOn: '2027-01-02', post: '', note: '', ...o });
+const exam = (slug, examDate, o = {}) => post({ slug, title: `Board ${slug} Exam`, dates: { applyStart: '', applyEnd: '', examDate }, exam: slug, ...o });
+/** Builds a throwaway site. `items` go through the real file. */
+function make(t, items, { posts = [], today = TODAY, production = true, config = {}, ask = null } = {}) {
+  const root = sandbox(t, { posts, config }); if (items) writeFileSync(join(root, 'content/exams.json'), JSON.stringify({ v: 1, items })); if (ask) writeFileSync(join(root, 'ask-first.json'), JSON.stringify({ hosts: ask }));
+  const { files, warnings } = build({ root, write: false, production, today }), s = files.get('exam-calendar/index.html').toString(), main = s.slice(s.indexOf('<main'), s.indexOf('</main>')), said = warnings.filter((w) => /Exam Calendar/.test(w));
+  const lines = [...main.matchAll(/<li id="v-([a-z0-9-]+)"><b>([^<]*)<\/b>([\s\S]*?)<\/li>/g)].map(([, id, when, rest]) => ({ id, when, rest }));
+  return { files, s, main, said, lines, ids: lines.map((l) => l.id), when: Object.fromEntries(lines.map((l) => [l.id, l.when])), heads: [...main.matchAll(/<h2>([^<]*) <i>([^<]*)<\/i><\/h2>/g)].map((m) => `${m[1]} ${m[2]}`), root };
+}
+
+test('exams.json: no file is an empty list, a damaged one is named, unknown fields go', (t) => {
+  const d = mkdtempSync(join(tmpdir(), 'exam-')), f = join(d, 'exams.json'), load = (x) => { writeFileSync(f, typeof x === 'string' ? x : JSON.stringify(x)); return loadExams(f); }; t.after(() => rmSync(d, { recursive: true, force: true }));
+  assert.deepEqual(loadExams(f), []); assert.deepEqual(load({ v: 1, items: [] }), []); assert.equal(load({ items: [row()] }).length, 1, 'a file without a number counts as 1');
+  assert.throws(() => load('{"items":['), /^Error: exams\.json: फाइल पढ़ी नहीं जा सकी/); assert.throws(() => load({ v: 1 }), /exams\.json: सूची/); assert.throws(() => load([]), /exams\.json: सूची/); assert.throws(() => load({ v: 2, items: [] }), /exams\.json: रूप 2/);
+  assert.throws(() => load({ v: 1, items: Array(MAX_EXAMS + 1).fill(row()) }), /exams\.json: 501/);
+  const [e] = load({ v: 1, items: [row({ secret: 'x', proof: 'y', exam: '  SSC\u202e CGL\n Tier  2 ' })] }); assert.deepEqual(Object.keys(e), Object.keys(row())); assert.equal(e.exam, 'SSC CGL Tier 2');
+  assert.deepEqual(load({ v: 1, items: [null, 5] }).map((x) => x.id), ['', '']);
+});
+test('the exams.json of the project can be read and holds no wrong row', () => {
+  const listed = JSON.parse(readFileSync(join(ROOT, 'official-domains.json'), 'utf8')).domains.map((d) => d.domain), all = loadExams(join(ROOT, 'content/exams.json'));
+  assert.ok(Array.isArray(openExams(all, { today: new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), listed })));
+});
+test('every mistake stops the build, says what is wrong and names the row', (t) => {
+  const opt = { today: TODAY, listed: ['ibps.in'] }, wrong = [
+    [{ id: 'SSC CGL' }, /पहचान \(id\)/], [{ id: '' }, /पहचान \(id\)/], [{ exam: '' }, /परीक्षा का नाम \(exam\) लिखें/], [{ exam: 'एसएससी सीजीएल' }, /अंग्रेज़ी अक्षरों में/], [{ exam: 'x'.repeat(LIM.exam + 1) }, /90 अक्षर से लंबा/], [{ examHi: 'SSC CGL' }, /examHi\) हिंदी में/], [{ examHi: '' }, /examHi\) लिखें/], [{ org: 'SSC' }, /org\) हिंदी में/], [{ note: 'क'.repeat(LIM.note + 1) }, /note 160 अक्षर/], [{ note: '<b>नया</b>' }, /</], [{ note: 'casino' }, /casino/],
+    [{ state: 'mars' }, /राज्य \(state\).*mars/], [{ state: '' }, /राज्य \(state\)/], [{ tentative: 'false' }, /tentative में true या false/], [{ tentative: undefined }, /tentative/], [{ post: '/x/' }, /पोस्ट का पता/],
+    [{ from: '' }, /पहला दिन \(from\)/], [{ from: '2027-02-30' }, /पहला दिन \(from\).*2027-02-30/], [{ from: '2027-13' }, /पहला दिन/], [{ from: '10-02-2027' }, /पहला दिन/], [{ from: 20270210 }, /पहला दिन/], [{ to: '2027-02' }, /आखिरी दिन \(to\).*2027-02/], [{ from: '2027-02', to: '2027-02-12' }, /आखिरी दिन/], [{ to: 'baad me' }, /आखिरी दिन/], [{ to: '2027-02-09' }, /पहले दिन से पहले/], [{ from: '2027-05', to: '2027-04' }, /पहले दिन से पहले/], [{ to: '2028-02-12' }, /200 दिन/], [{ from: '2030-02-10' }, /दो साल से ज़्यादा दूर है \(10 फरवरी 2030\)/], [{ from: '2026-02-10' }, /हो चुकी थी \(10 फरवरी 2026\)/],
+    [{ checkedOn: '' }, /मिलान की तारीख/], [{ checkedOn: 'kal' }, /मिलान की तारीख.*kal/], [{ checkedOn: '2027-01-06' }, /आगे की नहीं/], [{ noticeDate: '2026-02-31' }, /नोटिस की तारीख/], [{ noticeDate: '1999-01-01' }, /नोटिस की तारीख/], [{ noticeDate: '2027-01-06' }, /नोटिस की तारीख/],
+    [{ notice: '' }, /नोटिस का पता \(notice\) डालें/], [{ notice: 'http://ssc.gov.in/n.pdf' }, /https:\/\//], [{ notice: 'javascript:alert(1)' }, /https:\/\//], [{ notice: 'https://user@ssc.gov.in/' }, /https:\/\//], [{ notice: 'https://bit.ly/x' }, /छोटा किया हुआ/], [{ notice: 'https://ssc.gov.in.evil.example/n.pdf' }, /evil\.example सरकारी पता/], [{ notice: 'https://notibps.in/n.pdf' }, /notibps\.in/], [{ notice: 'https://mspcl.in/n.pdf' }, /वायरस/], [{ notice: 'https://rrcer.com/n.pdf' }, /सरकारी संस्था के पास नहीं/], [{ notice: 'https://ssc.nic.in/n.pdf' }, /नया ssc\.gov\.in/],
+  ];
+  assert.deepEqual(checkExam(cleanExam(row()), opt), { errors: [], warnings: [] });
+  for (const [o, want] of wrong) { const e = cleanExam(row(o)); assert.match(checkExam(e, opt).errors.join('; '), want, JSON.stringify(o)); assert.throws(() => openExams([e], opt), (x) => x.message.startsWith('exams.json में गलत लाइनें (1):\n' + (e.id || e.exam)), JSON.stringify(o)); }
+  assert.throws(() => openExams([row(), row()].map(cleanExam), opt), /ssc-cgl-tier-2: यही पहचान \(id\) दो बार है/);
+  assert.throws(() => make(t, [row(), row({ id: 'do', state: '' }), row({ id: 'teen', notice: 'https://evil.example/' })]), (x) => /exams\.json में गलत लाइनें \(2\)/.test(x.message) && /^do: /m.test(x.message) && /^teen: /m.test(x.message), 'all of them at once');
+  for (const o of [{ notice: 'https://www.ibps.in/n.pdf' }, { from: '2027-05' }, { from: '2027-05', to: '2027-06', tentative: true }, { noticeDate: '' }, { to: '2027-02-10' }]) assert.deepEqual(checkExam(cleanExam(row(o)), opt).errors, [], JSON.stringify(o));
+  assert.match(checkExam(cleanExam(row({ notice: 'https://nta.ac.in/n.pdf' })), { ...opt, listed: ['nta.ac.in'] }).warnings.join(), /नया nta\.gov\.in/); assert.match(checkExam(cleanExam(row({ noticeDate: '2027-01-04' })), opt).warnings.join(), /मिलान के बाद/);
+});
+test('months in order; inside a month the days first, then the exams with only a month', (t) => {
+  const r = make(t, [row({ id: 'may', from: '2027-05', to: '2027-06', tentative: true }), row({ id: 'feb-month', from: '2027-02' }), row({ id: 'feb-20', from: '2027-02-20' }), row(), row({ id: 'next-year', from: '2028-01-09' }), row({ id: 'jan', from: '2027-01-09' })]);
+  assert.deepEqual(r.ids, ['jan', 'ssc-cgl-tier-2', 'feb-20', 'feb-month', 'may', 'next-year']); assert.deepEqual(r.heads, ['January 2027 जनवरी', 'February 2027 फरवरी', 'May 2027 मई', 'January 2028 जनवरी']);
+  assert.equal(r.when['feb-month'], 'महीना तय, तारीख बाकी'); assert.equal(r.when.may, 'मई से जून, महीना तय, तारीख बाकी (संभावित)'); assert.equal(r.when['ssc-cgl-tier-2'], '10 फरवरी, बुध'); assert.equal(r.when['next-year'], '9 जनवरी, रवि');
+  assert.match(r.s, /<h1>Exam Calendar\u00a02027 <span>\(परीक्षा कैलेंडर\)<\/span><\/h1>/); assert.match(r.main, /<h3 lang="en">SSC CGL Tier 2<\/h3><p class="n">संयुक्त स्नातक/); assert.match(r.main, /Admit Card पर देखें/);
+});
+test('several days: one month, two months, two years, weeks; tentative is said', (t) => {
+  const r = make(t, [row({ id: 'a', from: '2027-02-02', to: '2027-02-06' }), row({ id: 'b', from: '2027-02-27', to: '2027-03-02', tentative: true }), row({ id: 'c', from: '2027-02-02', to: '2027-02-27' }), row({ id: 'd', from: '2027-12-30', to: '2028-01-02' }), row({ id: 'e', from: '2027-02-03', to: '2027-02-03' }), row({ id: 'f', from: '2027-11', to: '2028-01' })]);
+  assert.deepEqual(r.when, { a: '2 से 6 फरवरी, मंगल से शनि', b: '27 फरवरी से 2 मार्च, शनि से मंगल (संभावित)', c: '2 से 27 फरवरी', d: '30 दिसंबर से 2 जनवरी 2028, गुरु से रवि', e: '3 फरवरी, बुध', f: 'नवंबर से जनवरी 2028, महीना तय, तारीख बाकी' });
+});
+test('an exam goes when its last day is over; one that is running stays, under the present month', (t) => {
+  const items = [row({ id: 'one-day', from: '2027-01-20', checkedOn: '2027-01-01' }), row({ id: 'long', from: '2027-01-20', to: '2027-02-05', checkedOn: '2027-01-01' }), row({ id: 'month', from: '2027-01', checkedOn: '2027-01-01' }), row({ id: 'months', from: '2027-01', to: '2027-02', checkedOn: '2027-01-01' }), row({ id: 'later', from: '2027-02-03' })], at = (today) => make(t, items, { today });
+  assert.deepEqual(at('2027-01-20').ids, ['one-day', 'long', 'month', 'months', 'later']); assert.deepEqual(at('2027-01-21').ids, ['long', 'month', 'months', 'later']); assert.deepEqual(at('2027-01-31').ids, ['long', 'month', 'months', 'later']);
+  const feb = at('2027-02-01'); assert.deepEqual(feb.ids, ['long', 'later', 'months']); assert.deepEqual(feb.heads, ['February 2027 फरवरी']); assert.equal(feb.when.long, '20 जनवरी से 5 फरवरी'); assert.equal(feb.when.months, 'जनवरी से फरवरी, महीना तय, तारीख बाकी');
+  assert.deepEqual(at('2027-02-05').ids, ['long', 'months']); assert.deepEqual(at('2027-02-06').ids, ['months']); assert.deepEqual(at('2027-03-01').ids, []);
+  assert.deepEqual(openExams([row({ notice: 'https://mspcl.in/n.pdf', from: '2027-01-04' })].map(cleanExam), { today: TODAY }), [], 'a site lost after the exam stops nothing'); assert.throws(() => openExams([row({ from: '2026-01-10' })].map(cleanExam), { today: TODAY }), /साल जाँचें/, 'a wrong year does not make a row vanish in silence');
+});
+test('an exam in a post and in the file is one line: the link leads to the post, the days come from the file', (t) => {
+  const posts = [exam('soon', '2027-02-10', { shortTitle: 'Soon Date', updatedOn: '2027-01-03' }), exam('soon-card', '2027-02-10', { exam: 'soon', createdOn: '2027-01-01', updatedOn: '2027-01-01' }), exam('alone', '2027-03-01')], link = (l) => /<a href="([^"]+)"/.exec(l.rest)[1];
+  for (const [o, why] of [[{ post: 'soon' }, 'by slug'], [{ post: 'soon-card' }, 'by an older post about the same exam'], [{ id: 'soon' }, 'by the exam of the post']]) {
+    const r = make(t, [row({ to: '2027-02-12', ...o })], { posts }); assert.deepEqual(r.ids, [o.id ?? 'ssc-cgl-tier-2', 'alone'], why); assert.equal(link(r.lines[0]), '/soon/', why); assert.equal(r.lines[0].when, '10 से 12 फरवरी, बुध से शुक्र'); assert.match(r.lines[0].rest, /SSC CGL Tier 2/); assert.doesNotMatch(r.main, /सरकारी Notice<|Soon Date/); assert.deepEqual(r.said, [], why);
+  }
+  const month = make(t, [row({ post: 'soon', from: '2027-02' })], { posts }); assert.equal(month.when['ssc-cgl-tier-2'], '10 फरवरी, बुध'); assert.deepEqual(month.said, [], 'the post knows the day, the file only its month');
+});
+test('different days in a post and in the file: one line with the day of the post, and the build says so', (t) => {
+  const posts = [exam('soon', '2027-02-10')], r = make(t, [row({ post: 'soon', from: '2027-02-17', to: '2027-02-19', tentative: true })], { posts });
+  assert.deepEqual(r.when, { 'ssc-cgl-tier-2': '10 फरवरी, बुध' }); assert.equal(r.said.length, 1); assert.match(r.said[0], /ssc-cgl-tier-2.*17 फरवरी 2027.*"soon".*10 फरवरी 2027/);
+  assert.match(make(t, [row({ post: 'soon', from: '2027-04' })], { posts }).said.join(), /अप्रैल 2027/); const sure = make(t, [row({ post: 'soon', tentative: true })], { posts }); assert.match(sure.when['ssc-cgl-tier-2'], /\(संभावित\)$/); assert.match(sure.said.join(), /दूसरी जगह पक्की/);
+  const two = make(t, [row({ id: 'tier-2', post: 'soon', from: '2027-04-17' }), row({ id: 'tier-1', post: 'soon' })], { posts }); assert.deepEqual(two.when, { 'tier-1': '10 फरवरी, बुध', 'tier-2': '17 अप्रैल, शनि' }, 'one post may stand for two stages'); assert.deepEqual(two.said, []); assert.equal(two.main.match(/<h3[^>]*><a href="\/soon\/">/g).length, 2);
+});
+test('a post without a coming day still gets the link; a missing post is named; a cancelled exam is not shown', (t) => {
+  const posts = [exam('old', '2027-01-04'), exam('gone', '2027-03-01', { cancelled: true })], r = make(t, [row({ post: 'old' }), row({ id: 'no-post', post: 'nahi-hai' }), row({ id: 'off', post: 'gone' }), row({ id: 'gone' })], { posts });
+  assert.deepEqual(r.ids, ['ssc-cgl-tier-2', 'no-post'], 'on the same day the order of the file'); assert.match(r.lines.find((l) => l.id === 'ssc-cgl-tier-2').rest, /<a href="\/old\/">/); assert.match(r.lines.find((l) => l.id === 'no-post').rest, /<a href="https:\/\/ssc\.gov\.in\/n\.pdf" rel="noopener" target="_blank">सरकारी Notice/);
+  assert.equal(r.said.length, 3); assert.match(r.said.join('\n'), /no-post: पोस्ट "nahi-hai" छपी हुई नहीं/); assert.match(r.said.join('\n'), /off: पोस्ट "gone" में यह भर्ती रद्द/);
+});
+test('rows of sites that want to be asked first stay off the live site until the permission is there', (t) => {
+  const items = [row(), row({ id: 'poochho', notice: 'https://www.esic.gov.in/n.pdf' })], ask = [{ host: 'esic.gov.in', kind: 'ask', allowedOn: '' }], live = make(t, items, { ask });
+  assert.deepEqual(live.ids, ['ssc-cgl-tier-2']); assert.ok(![...live.files.values()].some((b) => b.includes('esic.gov.in'))); assert.match(live.said.join(), /1 लाइनों.*poochho.*लाइव साइट पर नहीं जातीं/);
+  assert.equal(make(t, items, { ask, production: false }).ids.length, 2, 'on this computer they are seen'); assert.equal(make(t, items, { ask, config: { askFirst: 'show' } }).ids.length, 2); assert.equal(make(t, items, { ask: [{ ...ask[0], allowedOn: '2027-01-01' }] }).ids.length, 2);
+});
+test('an empty calendar shows a way on and stands in no menu; rows bring the menu entry, three of them the search engines', (t) => {
+  const none = make(t, null, { posts: [post({ dates: { applyStart: '2027-01-01', applyEnd: '2027-01-20' } })] }), home = (r) => r.files.get('index.html').toString().includes('/exam-calendar/'), map = (r) => /exam-calendar\/<\/loc>(?:<lastmod>([^<]*))?/.exec(r.files.get('sitemap.xml').toString());
+  assert.match(none.main, /class="empty".*href="\/sabhi-bharti\/"/); assert.ok(!none.main.includes('<details>')); assert.equal(home(none), false); assert.match(none.s, /noindex, follow/); assert.match(none.s, /<title>Exam Calendar 2027/);
+  const two = make(t, [row(), row({ id: 'b' })]); assert.equal(home(two), true); assert.match(two.s, /noindex, follow/); assert.equal(map(two), null);
+  const three = make(t, [row(), row({ id: 'b', checkedOn: '2027-01-04' }), row({ id: 'c' })]); assert.match(three.s, /index, follow, max/); assert.equal(map(three)[1], '2027-01-04', 'the newest day of comparing'); assert.ok(NO_AD_PATHS.includes('/exam-calendar/'));
+});
+test('by state: a plain list that opens without a script and jumps to the line', (t) => {
+  const r = make(t, [row(), row({ id: 'bpsc', exam: 'BPSC CCE', org: 'बिहार लोक सेवा आयोग (BPSC)', state: 'bihar', from: '2027-03' }), row({ id: 'esb', org: 'कर्मचारी चयन मंडल', state: 'madhya-pradesh' })]);
+  assert.deepEqual([...r.main.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ['बिहार', 'मध्य प्रदेश', 'पूरा भारत']); assert.match(r.main, /<dd><a href="#v-bpsc"><i lang="en">BPSC CCE<\/i><b>मार्च<\/b><\/a><\/dd>/); for (const [, id] of r.main.matchAll(/href="#v-([^"]+)"/g)) assert.ok(r.ids.includes(id), id);
+  assert.match(r.main, /<p>मध्य प्रदेश, कर्मचारी चयन मंडल<\/p>/); assert.match(r.main, /<p>बिहार लोक सेवा आयोग \(BPSC\)<\/p>/); assert.ok(!make(t, [row()]).main.includes('<details>'), 'one state needs no list');
+});
+test('a full calendar passes the scan before publishing, and hostile text stays text', (t) => {
+  const items = Array.from({ length: 40 }, (_, i) => row({ id: `exam-${i}`, exam: `Exam "${i}" & Test`, examHi: `परीक्षा 'क' & ख ${i}`, note: 'तारीख "बदली" है & नई है', from: i % 4 ? `2027-${String(1 + (i % 10)).padStart(2, '0')}-20` : `2027-${String(1 + (i % 10)).padStart(2, '0')}`, tentative: i % 3 === 0, state: ['all-india', 'bihar', 'delhi'][i % 3], notice: `https://ssc.gov.in/n.pdf?id=${i}&x="`.replace('"', '%22') }));
+  const r = make(t, items, { posts: [exam('soon', '2027-02-10')] }), site = JSON.parse(readFileSync(join(r.root, 'site.config.json'), 'utf8')), s = scanFiles(r.files, { site, base: site.url, listed: ['ibps.in'] });
+  assert.equal(r.lines.length, 41); assert.deepEqual(s.problems, []); assert.deepEqual(s.hosts, []); assert.ok(r.main.includes('Exam &quot;1&quot; &amp; Test')); assert.equal(new Set(r.ids).size, 41);
+});

@@ -141,7 +141,7 @@ button{cursor:pointer}
 .l span{color:var(--mute);font-weight:600}
 .l a:active{background:var(--press)}
 /* leads to somebody else's site, in a new window; the words after the slash are for screen readers */
-.l a[target]::after,.go b::after,.prose a[target]::after,.trust a[target]::after,.sf a[target]::after,.acts a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
+.l a[target]::after,.cal a[target]::after,.go b::after,.prose a[target]::after,.trust a[target]::after,.sf a[target]::after,.acts a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
 
 /* the list page */
 .lh p b{color:var(--onjam);font-family:var(--num)}
@@ -232,7 +232,7 @@ select{width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border
 /* one post */
 .ph{background:var(--jam);color:var(--onjam);padding-bottom:18px}
 .crumbs{margin-left:-10px;padding:10px 0 4px 10px;font-size:.9375rem;color:var(--onjam2);white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}.crumbs a{display:inline-block;padding:12px 0;margin:-12px 0;min-width:24px;color:var(--onjam2)}.crumbs a:first-child{padding-inline:10px;margin-inline:-10px}
-.ph h1{font-size:1.5rem;line-height:1.45;font-weight:700;max-width:26em}
+.ph h1{font-size:1.5rem;line-height:1.45;font-weight:700;max-width:26em}.ph h1 span{display:inline-block}
 .ph p{color:var(--onjam2)}.lh .w{padding-top:6px}
 .big{margin-inline:-16px;padding:12px 16px 14px;background:var(--yel);color:var(--yink);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px}
 .big>p:first-child{display:flex;align-items:center;gap:8px}
@@ -321,6 +321,16 @@ details p{padding:0 0 14px}
 .note{margin-top:14px;color:var(--mute);font-size:.9375rem}.empty{padding:28px 0;color:var(--mute)}.all{padding-top:4px;font-weight:700}.all a{display:inline-flex;align-items:center;min-height:44px}
 .news .rows{margin-top:0}
 
+/* exam calendar: the day, the name, the notice. A row takes no click as a whole, so its text can be selected. */
+.cal{margin:10px -16px 0}
+.cal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.cal div{grid-column:1/-1}
+.cal li:target{background:var(--press)}
+.cal h3 a{display:block;margin:-10px 0;padding:10px 0}
+.cal p{color:var(--mute);font-size:.9375rem;line-height:1.5}.cal .n{color:var(--ink)}
+.cal li>a{grid-area:1/2;display:flex;align-items:center;min-height:44px;margin:-9px 0;font-size:.9375rem;font-weight:700}
+.by{columns:20em;column-gap:40px}.by dt{padding-top:14px;font-weight:700;break-after:avoid}.by dd{break-inside:avoid}.by b{white-space:nowrap}
+
 /* text pages, forms and tools */
 article .prose ul{list-style:none;padding:0}article .prose ol{padding-left:22px}
 .prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}
@@ -353,7 +363,7 @@ html{scroll-padding-bottom:calc(var(--bar) + 12px)}
 @media (max-width:16em){.top>.w,.hero h1,.big,.stamp,.pair{flex-wrap:wrap}.hero h1 span,.brand,.o,.rows .n,.f span,.crumbs{white-space:normal}.hero h1 b{font-size:min(5.25rem,24vw)}
 .tabs a,.hm{font-size:min(.8125rem,3.5vw)}.sky li{width:3.2em}.sky b i{white-space:nowrap;inset-inline:-1em}.strip a{height:auto;min-height:64px}.ask input{height:auto;min-height:58px;min-width:0;padding-left:44px}.ask button{padding:0 10px;height:auto;min-height:46px}
 .d{grid-row:1/4;min-width:0}.d b,.d.now b{font-size:1.25rem}.d i,.d time{font-size:.7rem;white-space:normal}.f,.l{grid-column:2/4;flex-wrap:wrap;margin-top:0}.rows>li{grid-template-columns:70px minmax(0,1fr) auto}.t h3{-webkit-line-clamp:none;display:block}
-.omr,.omrs{grid-template-columns:repeat(3,minmax(0,1fr))}.states ul,.links2 ul,.foot ul,.nums,.line li,.big,.keys,.keys.two{grid-template-columns:minmax(0,1fr)}.news li{grid-template-columns:minmax(0,1fr)}.news li>p{max-width:none;text-align:left}.big progress,.ends{grid-column:1}.act{position:static}.pay div{flex-wrap:wrap}.pay dd{flex:0 1 auto;text-align:left}.states a,.steps5 a,.links2 a{flex-wrap:wrap}}
+.omr,.omrs{grid-template-columns:repeat(3,minmax(0,1fr))}.states ul,.links2 ul,.foot ul,.nums,.line li,.big,.keys,.keys.two,.cal li{grid-template-columns:minmax(0,1fr)}.cal li>a{grid-area:auto;margin:0}.news li{grid-template-columns:minmax(0,1fr)}.news li>p{max-width:none;text-align:left}.big progress,.ends{grid-column:1}.act{position:static}.pay div{flex-wrap:wrap}.pay dd{flex:0 1 auto;text-align:left}.states a,.steps5 a,.links2 a{flex-wrap:wrap}}
 /* far zoomed in, or a phone held sideways: the bars leave the room to the text */
 @media (max-height:480px) and (max-width:59.99em){.tabs,.dock,.act,.strip,.toc{position:static;box-shadow:none}body{padding-bottom:0}}
 @media (max-width:319px){.tabs a{font-size:.6875rem}.hero h1{gap:8px}.hero h1 b{font-size:3.5rem}}
@@ -393,6 +403,7 @@ body{padding-bottom:0}
 .soon{grid-area:2/1}.fresh{grid-area:3/1}.side2{display:block;grid-area:2/2}.side3{display:block;grid-area:3/2/5/3}.links2 ul{grid-template-columns:repeat(3,1fr)}
 .rows{margin-inline:0}
 .more{max-width:360px}
+.cal li{grid-template-columns:17em minmax(0,1fr) auto}.cal div{grid-column:2}.cal li>a{grid-column:3;margin:0}
 .rows>li:hover{background:var(--ground)}
 .states a:hover,.steps5 a:hover,.links2 a:hover,.news li a:hover,.strip a:hover{background:var(--press)}
 .l a:hover{text-decoration-thickness:2px}
