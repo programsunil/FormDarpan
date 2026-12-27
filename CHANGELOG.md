@@ -2,6 +2,16 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, Hindi and English together, Exam Calendar, the last gaps
+
+- **Words:** all pages of the site mix Hindi and English now, as the owner asked: job words in English letters (Last Date, Apply Online, Admit Card), sentences in Hindi, headings in both. A vacancy shows its English name first and the Hindi one below. Rules and glossary: docs/WORDS.md. Search finds both.
+- **Exam Calendar 2027:** `content/exams.json` holds dates of coming exams, each read from an official notice by two readers; exams of our own posts join them. Months in order, a list by state, "संभावित" where the notice says so. A wrong row stops the build and is named; a past exam goes by itself.
+- **Panel:** deleting a published post or setting it back to draft offers a page where old links shall lead. The log notes requests under a wrong name and tries during a lock at 1, 10, 100; it lies beside every daily backup. A break in the log is told once, a new one as new. The hint about Google Drive is gone. New check of the panel itself: `tools/check-panel.mjs`; buttons on a phone, focus of date fields and a too wide editor were repaired.
+- **Copies:** every full copy prints a fingerprint of the program that opens it, and the next copy says whether that program was changed on the stick. The calendar is in backup, restore, publishing questions and the link check.
+- **Guards:** git keeps a changed program on `main` only after all tests have passed for it. A test searches the contents of all old versions for keys. Another finds idle imports. The checking tools remove their browser folders (some 800 had been left behind).
+- **Outside scanners:** Gitleaks and Semgrep ran once; 11 hints, none real (docs/SECURITY.md).
+- Posts: the day printed on 45 notices stands beside its source. A day we do not know is left out; before, four answer key posts said "आना बाकी" though the key was out.
+
 ## 2026-12-27, small repairs
 
 - Short list: a changed number of posts, schooling, last date, form address or notice is said in the row itself, unless the owner wrote something else there. The owner's note is never cut: before, a moved date trimmed the end of 294 long notes. The Excel check shows the note as it will be.

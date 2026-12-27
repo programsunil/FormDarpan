@@ -26,7 +26,7 @@
 | मेरे लिए भर्ती | `/mere-liye/` | `pages.mjs` |
 | मेरी सूची और टूल | `/tools/` `/tools/umar-calculator/` `/tools/photo-resize/` | `pages.mjs` |
 | असली सरकारी साइट पहचानें | `/asli-site/` | `pages.mjs`, `assets/check.js` |
-| परीक्षा कैलेंडर | `/exam-calendar/` | `pages.mjs`, पोस्ट की परीक्षा वाली तारीख से |
+| Exam Calendar | `/exam-calendar/` | `pages.mjs`; तारीखें `content/exams.json` और पोस्ट की परीक्षा वाली तारीख से |
 | नीति और जानकारी वाले 11 पेज | `/about/` `/contact/` `/privacy-policy/` `/cookies-and-ads/` `/disclaimer/` `/terms/` `/copyright/` `/correction-policy/` `/editorial-policy/` `/advertise/` `/accessibility/` | `content/pages/*.md` |
 | पेज नहीं मिला | `/404.html` | `pages.mjs` |
 | इंटरनेट नहीं है | `/offline/` | `pages.mjs`, फोन में `sw.js` रखता है |
@@ -96,6 +96,8 @@
 | `strict`, `publish` | भेजने से पहले का स्कैन, भेजना, लाइव जाँच, पूरी कॉपी |
 | `access` | रंगों का फर्क, हर खाने और बटन का नाम, बंद फॉर्म पर बटन न दिखे |
 | `links` | सरकारी लिंक की हफ्ते वाली जाँच |
+| `exams` | Exam Calendar की फाइल: गलत तारीख या पता साइट को रोकता है, बीती परीक्षा हट जाती है |
+| `tidy` | प्रोग्राम में कुछ बेकार छूटा न हो |
 | `load` | 5,000 पोस्ट पर भी साइट समय से बने |
 | `realsite` | असली साइट वाला पेज, परीक्षा कैलेंडर, गलत लिखे शब्द की खोज, बिना इंटरनेट वाला पेज |
 | `seo` | हर पेज तक लिंक, शीर्षक, विवरण, वज़न, सच्ची तारीख, पुराने पते |

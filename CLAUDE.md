@@ -7,7 +7,7 @@ Hindi static site that lists open government vacancies. Plain Node.js (24.7 or n
 1. [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md): where things stand, what waits for the owner
 2. [00-Yojana/01-kya-bana-rahe-hain.md](00-Yojana/01-kya-bana-rahe-hain.md): what is built, what is deliberately not
 3. [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md): every demand of the [master prompt](docs/MASTER_PROMPT.md) with evidence
-4. For the part you touch: [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_AND_API](docs/DATA_AND_API.md), [SECURITY](docs/SECURITY.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SEO](docs/SEO.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [GROWTH_AND_MONEY](docs/GROWTH_AND_MONEY.md), [TESTING](docs/TESTING.md), [BACKUP_RECOVERY](docs/BACKUP_RECOVERY.md)
+4. For the part you touch: [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_AND_API](docs/DATA_AND_API.md), [SECURITY](docs/SECURITY.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SEO](docs/SEO.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [GROWTH_AND_MONEY](docs/GROWTH_AND_MONEY.md), [TESTING](docs/TESTING.md), [WORDS](docs/WORDS.md), [BACKUP_RECOVERY](docs/BACKUP_RECOVERY.md)
 
 ## Who you are here
 
@@ -22,6 +22,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 | All tests | `npm test` (`load` and `publish` are the slow ones; files can run side by side, at most three). Before a release `node tools/run-tests.mjs`: the same tests, and publishing asks for its pass |
 | Every link and button on phone and computer | `node tools/check-screen.mjs <folder> [page/ ...]` |
 | Small screens, big letters, keyboard, contrast | `node tools/check-access.mjs <folder> [--shots <folder>]` |
+| The panel itself, on a throwaway copy: phone, big letters, keyboard, contrast | `node tools/check-panel.mjs` |
 | Links in the posts | `node tools/check-links.mjs` |
 
 ## Never
@@ -38,6 +39,8 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 
 ## Always
 
+- Texts of the site mix Hindi and English: Hindi sentences, everyday job words in English letters, headings in both ([WORDS](docs/WORDS.md)). The owner asked for it.
+- `main` takes a changed program only after `node tools/run-tests.mjs` has passed for it (a git hook asks; [TESTING](docs/TESTING.md)).
 - Work with several agents follows [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md): one lead, at most three or four workers, and who writes which file. Roles are in `.claude/agents/`, starting commands in `.claude/skills/`. Start sessions in the project root, never in `02-Website`.
 - One writer per file. Check `git status`, `git worktree list` and other running sessions first; for parallel work use a worktree under `.claude/worktrees/`.
 - A changed behaviour changes its document, the privacy policy and the policy date with it.
