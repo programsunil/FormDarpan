@@ -51,9 +51,9 @@ export function rows(html, base) {
 }
 
 /** Words for a vacancy in the languages of the district sites. */
-export const JOB = /recruit|vacanc|walk.?in|engagement|appointment|empanel|\bposts?\b|\bhiring\b|\bcareers?\b|bharti|kotwal|anganwadi|apprentice|भर्ती|भरती|रिक्त|संविदा|साक्षात्कार|मुलाखत|नियुक्ति|नेमणूक|कोतवाल|सेवक|सेविका|सहायिका|पदों|पदांची|पदासाठी|नियोजन|जाहिरात|कंत्राटी|ભરતી|કરાર આધારિત|જગ્યા|নিয়োগ|নিযুক্তি|চাকৰি|চাকরি|শূন্যপদ|নেমকাতি|ನೇಮಕ|ಹುದ್ದೆ|నియామక|ఉద్యోగ|పోస్టు|നിയമന|ഒഴിവ്|ഇന്റർവ്യൂ|അഭിമുഖ|ஆட்சேர்ப்பு|பணியிட|வேலைவாய்ப்பு|ਭਰਤੀ|ਅਸਾਮੀ|ନିଯୁକ୍ତି|ପଦବୀ/i;
+export const JOB = /recruit|vacanc|walk.?in|engagement|appointment|empanel|\bposts?\b|\bhiring\b|\bcareers?\b|bharti|kotwal|anganwadi|apprentice|भर्ती|भरती|रिक्त|संविदा|साक्षात्कार|मुलाखत|नियुक्ति|नेमणूक|कोतवाल|सेवक|सेविका|सहायिका|पदों|पदांची|पदासाठी|शिक्षक नियोजन|नियोजन इकाई|जाहिरात|कंत्राटी|ભરતી|કરાર આધારિત|જગ્યા|নিয়োগ|নিযুক্তি|চাকৰি|চাকরি|শূন্যপদ|নেমকাতি|ನೇಮಕ|ಹುದ್ದೆ|నియామక|ఉద్యోగ|పోస్టు|നിയമന|ഒഴിവ്|ഇന്റർവ്യൂ|അഭിമുഖ|ஆட்சேர்ப்பு|பணியிட|வேலைவாய்ப்பு|ਭਰਤੀ|ਅਸਾਮੀ|ନିଯୁକ୍ତି|ପଦବୀ/i;
 /** A list that holds nothing but vacancies by its name. */
-export const LIST = /recruit|vacanc|career|employment|(?:^|[\s/_-])jobs?(?:$|[\s/_-])|भर्ती|भरती|नियोजन|ભરતી|নিয়োগ|নিযুক্তি|ನೇಮಕ|నియామక|ఉద్యోగ|നിയമന|നിയമിക്ക|റിക്രൂട്ട്|ஆட்சேர்ப்பு|வேலைவாய்ப்பு|ਭਰਤੀ|ନିଯୁକ୍ତି/i;
+export const LIST = /recruit|vacanc|career|employment[-_ ]?(?:news|notice)|teacher[-_ ]?appointment|(?:^|[\s/_-])jobs?(?:$|[\s/_-])|भर्ती|भरती|शिक्षक[\s-]*नियोजन|ભરતી|নিয়োগ|নিযুক্তি|ನೇಮಕ|నియామక|ఉద్యోగ|നിയമന|നിയമിക്ക|റിക്രൂട്ട്|ஆட்சேர்ப்பு|வேலைவாய்ப்பு|ਭਰਤੀ|ନିଯୁକ୍ତି/i;
 /** Lists where a vacancy may stand between other notices. */
 const MIXED = /announce|notice[-_ ]?board|public[-_ ]?notice|general[-_ ]?notice|notifications?|advertis|whats?-?new|updates|(?:^|[/_-])notices?(?:$|[/_-])|घोषणा|सूचना|अधिसूचना|विज्ञप्ति|नोटिस|जाहीर|ಪ್ರಕಟಣೆ|പ്രഖ്യാപന|அறிவிப்பு|ਐਲਾਨ|ਨੋਟਿਸ|જાહેરાત|বিজ্ঞপ্তি|বিজ্ঞাপন|জাননী|ବିଜ୍ଞାପନ|ବିଜ୍ଞପ୍ତି|ప్రకటన/i;
 const NEVER = /wp-admin|wp-login|\/login|seniority|holiday|guarantee|employment[-_ ]exchange|right[-_ ]to|अधिकार|अवकाश|tender|निविदा|auction|नीलामी|लिलाव|election|निर्वाचन|निवडणूक|land-?acqu|भूसंपादन|भू-अर्जन|census|quotation|court|tour|feed|archive|gallery|transfer|gazette|events?(?:$|[/_-])|results?(?:$|[/_-])|ଟେଣ୍ଡର|ਟੈਂਡਰ|ટેન્ડર|ಟೆಂಡರ್|ദര്/i;
@@ -108,8 +108,8 @@ export function notices(html, url, jobs) {
   if (!table.length) for (const l of links(page, url)) if (jobs && FILE.test(pathOf(l.url)) && !JOB.test(l.text)) { const title = BARE.test(l.text) ? l.before : l.text; if (!NEVER.test(title)) take({ title, more: '', start: '', down: '', urls: [l.url] }); } else if (l.text.length >= 12 && JOB.test(l.text) && !NEVER.test(l.text) && (FILE.test(pathOf(l.url)) || pathOf(l.url).split('/').filter(Boolean).length > 1) && !isList(l.url)) take({ title: l.text, more: '', start: '', down: '', urls: [l.url] });
   return { list: out, rows: table.length, bad, more: /\/page\/2\//.test(page) };
 }
-/** Does a page without a single row say so itself, or did the reader not understand it? */
-export const saysEmpty = (html) => /no notice matched|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
+/** Does a page without a single row say so itself, or did the reader not understand it? The sentence of the district sites, in their languages; a site with another one is named as "not understood". */
+export const saysEmpty = (html) => /no notice matched|जुळली नाही|મેળ ખાતી નથી|ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
 
 /** robots.txt: the paths that programs are asked to leave alone. Our own name or, without one, the lines for everybody. */
 export function robots(text) {

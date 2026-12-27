@@ -87,24 +87,25 @@ export async function findNotices({ root = ROOT, data = join(root, 'data'), only
   mkdirSync(data, { recursive: true }); if (running(data)) return { code: 3, text: 'नोटिस ढूँढने का काम पहले से चल रहा है।' };
   const conf = readSites(root), dom = join(root, 'official-domains.json'), listed = existsSync(dom) ? JSON.parse(readFileSync(dom, 'utf8')).domains.map((d) => d.domain) : [], started = now(), at = started.toISOString(), today = todayIST(started), lockFile = join(data, LOCK), file = join(data, FILE);
   let mem; try { mem = readMemory(data); } catch { renameSync(file, file + '.kharab'); mem = readMemory(data); say('पिछली याददाश्त की फाइल खराब थी, इसलिए नई शुरू की।'); }
-  const due = (s) => { const m = mem.sites[s.host]; return !m?.tried || Date.parse(at) - Date.parse(m.tried) > every || Date.parse(m.tried) > Date.parse(at); }, open = conf.sites.filter((s) => !s.skip && !unsafe(s.host) && officialKind(s.host, listed));
+  const due = (s) => { const m = mem.sites[s.host]; return !m?.tried || m.why === 'time' || Date.parse(at) - Date.parse(m.tried) > every || Date.parse(m.tried) > Date.parse(at); }, open = conf.sites.filter((s) => !s.skip && !unsafe(s.host) && officialKind(s.host, listed));
   const list = open.filter((s) => (only ? only.includes(s.host) : due(s))).sort((a, b) => (mem.sites[a.host]?.tried ?? '').localeCompare(mem.sites[b.host]?.tried ?? '')); if (!list.length) return { code: 0, text: only ? 'इनमें से कोई साइट हमारी सूची में नहीं है।' : 'सारी साइटें पिछले तीन घंटे में देखी जा चुकी हैं।', done: 0, found: 0 };
-  let i = 0, done = 0, found = 0, answered = 0, cut = false, saved = Date.now(); const ids = new Set(mem.items.map((x) => x.id)), failed = [];
-  const lock = () => write(lockFile, { pid: process.pid, at, done, all: list.length, found }), save = () => {
+  const total = list.length; let i = 0, done = 0, found = 0, answered = 0, cut = false, saved = Date.now(); const ids = new Set(mem.items.map((x) => x.id)), failed = [];
+  const lock = () => write(lockFile, { pid: process.pid, at, done, all: total, found }), save = () => {
     const dead = back(today, 60); let items = mem.items.filter((x) => x.found >= dead && !(x.down && x.down < back(today, 30))).sort((a, b) => b.found.localeCompare(a.found)); if (items.length > MAX_ITEMS) { say(`${items.length - MAX_ITEMS} सबसे पुराने नोटिस सूची से हटे, क्योंकि ${MAX_ITEMS} से ज़्यादा नहीं रखे जाते।`); items = items.slice(0, MAX_ITEMS); } mem.items = items; write(file, mem); saved = Date.now(); };
-  lock();
+  const again = [], went = new Set(), dark = () => { if (!answered && total > 3 && done + went.size >= Math.min(12, total)) cut = true; }; lock(); // nobody answers at all: the fault is here, not there
   try {
-    await Promise.all(Array.from({ length: Math.min(lanes, list.length) }, async () => {
+    const work = () => Promise.all(Array.from({ length: Math.min(lanes, list.length) }, async () => {
       while (i < list.length && !cut) {
-        const site = list[i++], was = mem.sites[site.host] ?? {}, since = [site.since ?? conf.since, back(today, 30)].filter(isDate).sort().at(-1);
+        const site = list[i++], second = went.has(site.host), was = mem.sites[site.host] ?? {}, since = [site.since ?? conf.since, back(today, 30)].filter(isDate).sort().at(-1);
         try {
           const { s, fresh } = await readSite(site, was, { fetchFn, listed, today, at, since, pause, siteTime }); answered++; s.tried = at; mem.sites[site.host] = s;
           for (const x of fresh) if (!ids.has(x.id)) { ids.add(x.id); mem.items.push(x); found++; }
-        } catch (e) { if (!e.why) console.error(site.host, e); const why = e.why || 'odd'; failed.push(why); if (['refused', 'certificate', 'moved', 'server', 'odd'].includes(why)) answered++; mem.sites[site.host] = { ...was, tried: at, why, fails: (was.fails || 0) + 1 }; }
-        done++; lock(); if (!answered && done >= Math.min(12, list.length) && list.length > 3) cut = true; if (Date.now() - saved > 15e3) save();
+        } catch (e) { if (!e.why) console.error(site.host, e); const why = e.why || 'odd'; if (why === 'time' && !second && !only) { went.add(site.host); again.push(site); dark(); continue; } failed.push(why); if (['refused', 'certificate', 'moved', 'server', 'odd'].includes(why)) answered++; mem.sites[site.host] = { ...mem.sites[site.host], tried: at, why, fails: (was.fails || 0) + 1 }; }
+        done++; lock(); dark(); if (answered && Date.now() - saved > 15e3) save();
       }
     }));
-    if (cut) return { code: 1, text: `पहली ${done} साइटों में से एक भी नहीं खुली। शायद इंटरनेट बंद है। जोड़कर दोबारा चलाएँ।`, done, found: 0 }; // nothing of this is written down as a fault of the sites
+    await work(); if (!cut && again.length) { i = 0; list.splice(0, list.length, ...again); await work(); } // those that gave no answer are asked once more at the end
+    if (cut) return { code: 1, text: `${done + went.size} साइटें खोलीं, एक भी नहीं खुली। शायद इंटरनेट बंद है। जोड़कर दोबारा चलाएँ।`, done, found: 0 }; // nothing of this is written down as a fault of the sites
     mem.on = now().toISOString(); mem.last = { done, all: open.length, found, failed: failed.length }; save(); return { code: 0, text: `${done} साइटें देखीं, ${failed.length} पढ़ी नहीं जा सकीं। नए नोटिस: ${found}।`, done, found, failed: failed.length };
   } finally { rmSync(lockFile, { force: true }); }
 }
