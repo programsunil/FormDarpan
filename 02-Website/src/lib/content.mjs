@@ -62,7 +62,7 @@ export function cleanPost(p) {
     org: str(p.org, LIM.org),
     advtNo: str(p.advtNo, LIM.advtNo),
     state: pick(STATES, p.state),
-    quals: arr(p.quals, 20).filter((q) => pick(QUALS, q)),
+    quals: Object.keys(QUALS).filter((q) => arr(p.quals, 20).includes(q)), // always in the same order, whoever wrote the file
     exam: str(p.exam, 60),
     totalPosts: intOrNull(p.totalPosts),
     summary: str(p.summary, LIM.summary),
