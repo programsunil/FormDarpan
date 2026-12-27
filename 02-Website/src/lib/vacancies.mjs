@@ -227,7 +227,7 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
     const fee = guess
       ? `फॉर्म की ${guess} तारीख संभावित है`
       : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd
-        ? `फीस ${dateHi(p.dates.feeEnd)} तक ही जमा होगी`
+        ? `Fee ${dateHi(p.dates.feeEnd)} तक ही जमा होगी`
         : '';
     own.push({
       id: p.slug,
@@ -248,7 +248,7 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       mode: twin?.mode || 'online',
       level: twin?.level || (p.state === 'all-india' ? 'central' : CITY.test(p.org) ? 'city' : 'state'),
       place: twin?.place || '',
-      note: fee || twin?.note || (p.dates.applyEnd ? '' : 'आखिरी तारीख अभी नहीं आई, नोटिस देखते रहें'),
+      note: fee || twin?.note || (p.dates.applyEnd ? '' : 'Last Date अभी नहीं आई, Notice देखते रहें'),
       was: twin?.id || '',
       checkedOn: p.checkedOn,
       checkedBy: p.checkedBy,

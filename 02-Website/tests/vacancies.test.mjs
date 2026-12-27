@@ -46,7 +46,7 @@ test('a cancelled recruitment takes its short row along; an address shared by se
   assert.deepEqual(ids(withPosts([row({ id: 'a' }), row({ id: 'b' })], [p()], today)).sort(), ['a', 'b', 'test-post']);
   assert.deepEqual(ids(withPosts([row({ id: 'a', notice: 'https://test.bihar.gov.in/' })], [p({ links: [{ kind: 'official', url: 'https://test.bihar.gov.in/' }] })], today)).sort(), ['a', 'test-post'], 'the home page of a body is no proof either');
   assert.equal(withPosts([row()], [p()], today)[0].was, 'test-body-clerk-2026', 'a saved row is found again under its post'); assert.deepEqual(ids(withPosts([row({ id: 'test-post', notice: 'https://test.bihar.gov.in/x.pdf' })], [p()], today)).sort(), ['test-post', 'test-post-suchi']);
-  const open = p({ dates: { applyStart: today, applyEnd: '', feeEnd: '' } }); assert.match(withPosts([], [open], today)[0].note, /आखिरी तारीख अभी नहीं आई/); assert.equal(withPosts([], [{ ...open, checkedOn: '2026-11-01' }], today).length, 0, 'not for ever');
+  const open = p({ dates: { applyStart: today, applyEnd: '', feeEnd: '' } }); assert.match(withPosts([], [open], today)[0].note, /Last Date अभी नहीं आई/); assert.equal(withPosts([], [{ ...open, checkedOn: '2026-11-01' }], today).length, 0, 'not for ever');
 });
 test('the script and the ready-made page agree: same lists, same order, same rule who may apply', () => {
   const src = readFileSync(new URL('../src/assets/lookup.js', import.meta.url), 'utf8'), L = vm.runInNewContext(src + ';Lookup', { document: {}, URL, Intl });

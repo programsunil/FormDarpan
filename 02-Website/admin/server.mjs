@@ -323,7 +323,7 @@ export function createAdmin({
       .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
       .join('|');
   const TOLD = new RegExp(
-    `^(?:आखिरी तारीख \\d+ \\S+ \\d{4} से बदलकर \\d+ \\S+ \\d{4} हुई।|पद [\\d,]+ से बदलकर [\\d,]+ हुए।|योग्यता बदली है, पहले (?:${SHORT})(?:, (?:${SHORT}))* थी।|फॉर्म का पता बदला है।|नोटिस का पता बदला है।) ?`,
+    `^(?:(?:Last Date|आखिरी तारीख) \\d+ \\S+ \\d{4} से बदलकर \\d+ \\S+ \\d{4} हुई।|पद [\\d,]+ से बदलकर [\\d,]+ हुए।|(?:Qualification|योग्यता) बदली है, पहले (?:${SHORT})(?:, (?:${SHORT}))* थी।|(?:Form|फॉर्म) का पता बदला है।|(?:Notice|नोटिस) का पता बदला है।) ?`,
   );
   const moved = (old, v) => {
     if (old.note !== v.note || !FACTS_OF_ROW.some((k) => JSON.stringify(old[k]) !== JSON.stringify(v[k]))) return v;
@@ -336,17 +336,17 @@ export function createAdmin({
             isDate(old.applyEnd) &&
               isDate(v.applyEnd) &&
               old.applyEnd !== v.applyEnd &&
-              `आखिरी तारीख ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई।`,
+              `Last Date ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई।`,
             old.posts && v.posts && old.posts !== v.posts && `पद ${inr(old.posts)} से बदलकर ${inr(v.posts)} हुए।`,
             old.quals.length &&
               !old.quals.includes('any') &&
               old.quals.join() !== v.quals.join() &&
-              `योग्यता बदली है, पहले ${show('quals', old.quals)} थी।`,
-            old.apply && v.apply && old.apply !== v.apply && 'फॉर्म का पता बदला है।',
-            old.notice !== v.notice && 'नोटिस का पता बदला है।',
+              `Qualification बदली है, पहले ${show('quals', old.quals)} थी।`,
+            old.apply && v.apply && old.apply !== v.apply && 'Form का पता बदला है।',
+            old.notice !== v.notice && 'Notice का पता बदला है।',
           ].filter(Boolean);
     while (now.length && [...now, own].join(' ').trim().length > LIM.note) now.pop();
-    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'आखिरी तारीख अभी नहीं आई, नोटिस देखते रहें') };
+    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'Last Date अभी नहीं आई, Notice देखते रहें') };
   };
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) =>
