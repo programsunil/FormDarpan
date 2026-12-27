@@ -152,7 +152,7 @@ How rows are collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-
 | `email`, `grievanceEmail`, `securityEmail` | E-mail form |
 | `hostPolicy` | `https://` link, 300 |
 | `startedYear` | Number. Not editable in the panel |
-| `social` | `telegram`, `whatsapp`, `youtube`, `instagram`, `facebook`, `x`; `https://` or empty; no `wa.me` |
+| `social` | `telegram`, `whatsapp`, `youtube`, `instagram`, `facebook`, `x`, `linkedin`; `https://` or empty; no `wa.me` |
 | `googleVerification`, `bingVerification`, `cloudflareAnalyticsToken` | 160, or empty |
 | `ads.mode` | `off`, `preview`, `live`. `live` needs `ads.client` as `ca-pub-` and 16 digits |
 | `ads.slots` | `postTop`, `postMid`, `postEnd`; 6 to 14 digits or empty |

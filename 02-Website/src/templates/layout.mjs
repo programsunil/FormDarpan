@@ -54,6 +54,7 @@ const SOCIAL = {
   instagram: 'Instagram',
   facebook: 'Facebook',
   x: 'X',
+  linkedin: 'LinkedIn',
 };
 
 const AD_NAMES = { postTop: 'तारीख और फीस के बाद', postMid: 'टेबल के बाद', postEnd: 'सवाल-जवाब के बाद' };
