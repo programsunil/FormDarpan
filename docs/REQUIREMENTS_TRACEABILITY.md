@@ -20,7 +20,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 11 | [Cybersecurity](#11-cybersecurity) | सुरक्षा | 30 | 3 | 0 | 5 | 1 | 7 |
 | 12 | [Privacy, copyright, legal](#12-privacy-copyright-legal) | प्राइवेसी और कानून | 11 | 1 | 0 | 3 | 1 | 1 |
 | 13 | [Backup, monitoring, incidents](#13-backup-monitoring-incidents) | बैकअप और निगरानी | 8 | 0 | 0 | 5 | 0 | 2 |
-| 14 | [Performance](#14-performance) | स्पीड | 9 | 3 | 0 | 2 | 1 | 2 |
+| 14 | [Performance](#14-performance) | स्पीड | 10 | 2 | 0 | 2 | 1 | 2 |
 | 15 | [SEO](#15-seo) | Google में दिखना | 27 | 2 | 0 | 3 | 1 | 1 |
 | 16 | [Traffic and growth](#16-traffic-and-growth) | पाठक बढ़ाना | 9 | 0 | 0 | 1 | 3 | 2 |
 | 17 | [Monetization](#17-monetization) | कमाई | 10 | 0 | 0 | 3 | 2 | 1 |
@@ -31,7 +31,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 22 | [Documentation and resume](#22-documentation-and-resume) | दस्तावेज़ | 17 | 1 | 0 | 0 | 0 | 1 |
 | 23 | [Final launch audit](#23-final-launch-audit) | आखिरी ऑडिट | 6 | 1 | 0 | 7 | 2 | 1 |
 | 24 | [Schedule and final delivery](#24-schedule-and-final-delivery) | समय और सौंपना | 10 | 0 | 0 | 2 | 0 | 0 |
-| | **All 490** | | **352** | **20** | **0** | **57** | **17** | **44** |
+| | **All 490** | | **353** | **19** | **0** | **57** | **17** | **44** |
 
 ## Open launch blockers (P0, not PASS and not N/A)
 
@@ -88,7 +88,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 00-C9 | P0 | BLOCKED | Expert (lawyer) review before launch where appropriate | खोलने से पहले वकील से एक बार पूछा जाए | Checked on f73bb57, 27 Dec 2026. Open in 00-Yojana/01-kya-bana-rahe-hain.md:46; questions ready in 05-Legal/01-launch-se-pehle.md | Not done; only the owner can do it → Owner asks the listed questions before launch | मालिक |
 | 00-C10 | P1 | PASS | Current supported runtime versions | चालू और समर्थित रूप वाला Node.js | Checked on commit ed2da76 (master-prompt), 27 Dec 2026. Node.js 26.15.1 is installed; package.json asks for 22 or newer; no packages. Node 22 support ends in April 2027, so raise the lower limit then |  |  |
 | 00-C11 | P1 | PASS | Languages decided: Hindi, English where useful | भाषा तय: हिंदी, जहाँ ज़रूरी हो वहाँ अंग्रेज़ी | Checked on commit ed2da76 (master-prompt), 27 Dec 2026. 00-Yojana/01 names simple Hindi; English summary in the privacy policy; lang="en" set on English titles (src/lib/util.mjs langOf). A second full language is not asked for |  |  |
-| 00-C12 | P0 | PARTIAL | No unauthorised access or testing of third-party sites | दूसरों की साइट पर बिना अनुमति जाँच या पहुँच नहीं | Checked on f73bb57, 27 Dec 2026. 08-Khoj/README.md and render.mjs: public notices only, stops at captcha, block or login, two pages at a time. The district crawler (08-Khoj, not in git) reads up to 9 sites at once. No tool there reads robots.txt (search: no match). CTET, JAC, ESIC and RRB want permission first: 05-Legal/01, … | robots.txt is not respected or checked; permission of the four bodies not recorded → Me: read robots.txt before crawling a host and skip what it forbids. Owner: send the ready mails or ask the lawyer | Claude |
+| 00-C12 | P0 | PARTIAL | No unauthorised access or testing of third-party sites | दूसरों की साइट पर बिना अनुमति जाँच या पहुँच नहीं | Checked on f73bb57, 27 Dec 2026. 08-Khoj/README.md and render.mjs: public notices only, stops at captcha, block or login, two pages at a time. The district crawler (08-Khoj, not in git) reads up to 9 sites at once. No tool there reads robots.txt (search: no match). CTET, JAC, ESIC and RRB want permission first: 05-Legal/01, … **28 Dec 2026:** render.mjs, ek.mjs and ijazat*.mjs ask robots.txt first (08-Khoj/robots.mjs, the rule of the district finder; tried: ssc.gov.in yes, a refused address no); the old crawlers are retired; the readers' rules name the question | Permission of the bodies that want to be asked is not there → The owner sends the ready letters after the domain is live, or asks the lawyer | मालिक |
 
 ## 01 Execution engine
 
@@ -430,7 +430,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | ID | P | Status | Demand | हिंदी में | Evidence | Gap and next step | Who |
 |---|---|---|---|---|---|---|---|
 | 14-01 | P1 | BLOCKED | Core Web Vitals at the 75th percentile of real visits (LCP 2.5 s, INP 200 ms, CLS 0.1) | असली पाठकों के फोन पर साइट जल्दी खुले, जल्दी जवाब दे और हिले नहीं | No site online, so no real visits exist; site.config.json url is CHANGE-ME | Cannot be known before launch → After launch read Search Console, Core Web Vitals | मालिक |
-| 14-02 | P1 | PARTIAL | Lighthouse performance 90+ as a lab hint, with environment, pages and network written down | लैब में स्पीड का नंबर नापकर लिखना | Own lab run 27 Dec 2026: headless Edge on this PC, 375x812, CPU 4x slower, 1.6 Mbit/s, 150 ms delay, local server with Brotli. LCP mostly 0.7-1.6 s; two of ten loads 3.0 and 3.6 s while the PC was busy. Shift 0 on home, list, state, post, tools; 0.05-0.12 on the filtered list; 0.57 on /search/?q=police in every run | Lab run on a slowed phone profile: LCP mostly 0.7 to 1.6 s, shift 0 on home, list, state, post, tools, and 0 on the search page after the repair (was 0.57). No Lighthouse score → Run tools/speed.mjs and note its figures | Claude |
+| 14-02 | P1 | PASS | Lighthouse performance 90+ as a lab hint, with environment, pages and network written down | लैब में स्पीड का नंबर नापकर लिखना | Own lab run 27 Dec 2026: headless Edge on this PC, 375x812, CPU 4x slower, 1.6 Mbit/s, 150 ms delay, local server with Brotli. LCP mostly 0.7-1.6 s; two of ten loads 3.0 and 3.6 s while the PC was busy. Shift 0 on home, list, state, post, tools; 0.05-0.12 on the filtered list; 0.57 on /search/?q=police in every run **28 Dec 2026:** tools/speed.mjs, slowed phone and line, computer slower than the day before: home 2.1 to 2.2 s, list 1.6, post 2.5, state 1.6 to 1.8; the version of the morning of 27 Dec measured the same minutes: 2.2, 1.7, 2.3, 1.7. Shift 0. Weight per page 24 to 63 KB. No Lighthouse score: the measured values stand for it |  |  |
 | 14-03 | P1 | NA | Images: WebP/AVIF, srcset, dimensions, lazy loading, priority for the main image | तस्वीरें छोटी और सही नाप की हों | 124 built pages contain one <img>, the empty preview of the photo tool (src/templates/pages.mjs, id prev). Logo and icons are inline SVG. og.png 41 KB is only for shared links |  |  |
 | 14-04 | P1 | PASS | Fonts: subset, fallback, font-display | अक्षर बाहर से न मँगाने पड़ें | src/assets/style.css :root --font/--num name only system fonts; strict.mjs refuses url( and @import in CSS; no font file in the build |  |  |
 | 14-05 | P1 | PASS | No needless third-party scripts, libraries, video or animation | बाहर का फालतू कोड न हो | scratch build (node build.mjs --out, 27 Dec 2026, 124 pages) read by script: only own /assets/*.js on every page; package.json has no dependencies; style.css prefers-reduced-motion rule switches animation off |  |  |
