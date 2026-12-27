@@ -2,11 +2,12 @@
 // is anything lying on top of it, is it big enough for a thumb, does the page move sideways, does a script complain?
 //   node tools/check-screen.mjs [folder] [page ...]      for example: node tools/check-screen.mjs dist result/ state/bihar/
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { previewServer } from '../preview.mjs';
+import { closeBrowser } from './browser.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
@@ -47,7 +48,7 @@ export async function checkScreen({ dir = join(ROOT, 'dist'), pages = null, port
         const r = await Promise.race([go('Runtime.evaluate', { expression: `(${look})()`, awaitPromise: true, returnByValue: true }), new Promise((x) => { setTimeout(() => x({ late: true }), 9000); })]), v = r.result?.result?.value; n += v?.n || 0; if (v && !v.at.startsWith(`http://127.0.0.1:${port}/`)) v.bad.push('पेज नहीं खुला');
         const bad = [...(v?.bad ?? ['जाँच नहीं चली: ' + JSON.stringify(r).slice(0, 200)]), ...said.map((x) => 'गलती-संदेश: ' + x)]; if (bad.length) out.push({ page: p, width: w, bad }); } }
     c.close(); return { pages: all.length, touched: n, out };
-  } finally { edge.kill(); site.close(); site.closeAllConnections?.(); setTimeout(() => { try { rmSync(prof, { recursive: true, force: true }); } catch { /* still in use; Windows clears it later */ } }, 1500); }
+  } finally { site.close(); site.closeAllConnections?.(); await closeBrowser(edge, prof); }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [dir, ...pages] = process.argv.slice(2), r = await checkScreen({ ...(dir ? { dir } : {}), pages: pages.length ? pages.map((p) => '/' + p.replace(/^\/+/, '')) : null });

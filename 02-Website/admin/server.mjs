@@ -185,7 +185,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** At most 20 lines in an hour of what somebody can cause without a login, so that nobody can fill the log. */
   const sparing = () => { let hour = 0, n = 0; return (action, detail) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; n = 0; } if (++n <= 20) log(action, `${detail}${n === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); }; };
   /** Refused requests are written down too. */
-  const refused = sparing(), stopped = (why, path) => refused('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}`), halted = sparing();
+  const refused = sparing(), stopped = (why, path) => refused('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}`), halted = sparing(), strayed = sparing();
   /** What readers do not see yet: posts and lists that changed since the last time something was sent. */
   const waiting = () => { const sent = json(join(root, 'data', 'published.json'), null); if (!sent?.sent) return { never: true, n: 0, gone: 0 }; const now = identity(root).posts, k = new Set([...Object.keys(now), ...Object.keys(sent.sent)]), d = [...k].filter((x) => now[x] !== sent.sent[x]); return { never: false, n: d.length, gone: d.filter((x) => !now[x]).length }; };
 
@@ -366,7 +366,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     };
     try {
       // Only this exact address is served. Stops "DNS rebinding", where a hostile website points its own name at this computer.
-      if (req.headers.host !== host) { stopped('गलत नाम (Host) से', String(req.url).split('?')[0]); throw new Bad('wrong host', 421); }
+      if (req.headers.host !== host) { strayed('अनुरोध रोका', `गलत नाम (Host) से: ${String(req.url).split('?')[0].slice(0, 60)}`); throw new Bad('wrong host', 421); }
       const path = new URL(req.url, origin).pathname;
       if (req.method === 'GET' && Object.hasOwn(STATIC, path)) { const [f, type] = STATIC[path]; return reply(200, readFileSync(join(HERE, 'ui', f)), type); }
       if (!path.startsWith('/api/')) throw new Bad('not found', 404);

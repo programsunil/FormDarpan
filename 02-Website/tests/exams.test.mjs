@@ -114,6 +114,7 @@ test('the calendar file is no stranger: publishing asks about it by name, a lost
   const r = await checkLinks({ root: d, today: TODAY + 'T05:00:00.000Z', fetchFn: answer, curl: async () => ({ exit: 1, code: 0 }) });
   assert.ok(seen.includes(row().notice)); assert.ok(!seen.some((u) => /purana/.test(u)), 'an exam that is over is not asked');
   assert.ok(JSON.stringify(r).includes('Exam Calendar: SSC CGL Tier 2'));
-  const before = createStore(d).backup().name, file = join(d, 'data/backups', before), j = JSON.parse(readFileSync(file, 'utf8')); delete j.files['content/exams.json']; writeFileSync(file, JSON.stringify(j));
+  const b = createStore(d).backup(); assert.equal(b.second, '', 'no stranger for the backup'); assert.ok(JSON.parse(readFileSync(join(d, 'data/backups', b.name), 'utf8')).files['content/exams.json']);
+  const now = readFileSync(f, 'utf8'); rmSync(f); const old = createStore(d).backup().name, file = join(d, 'data/backups', old); writeFileSync(f, now); // as a backup from before the calendar existed
   const back = restore({ root: d, file, apply: true }); assert.equal(back.keptExams, true); assert.equal(loadExams(f)[0].to, '2027-02-11');
 });

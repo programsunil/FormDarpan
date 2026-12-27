@@ -3,11 +3,12 @@
 //   node tools/check-access.mjs [folder] [--shots folder] [page/ ...]
 // It finds what a program can find. Listening with a real screen reader stays a job for a person.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { previewServer } from '../preview.mjs';
+import { closeBrowser } from './browser.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
@@ -66,7 +67,7 @@ export async function checkAccess({ dir = join(ROOT, 'dist'), pages = PAGES, sho
       }
     }
     c.close(); return { looked, out };
-  } finally { edge.kill(); site.close(); site.closeAllConnections?.(); setTimeout(() => { try { rmSync(prof, { recursive: true, force: true }); } catch { /* still in use; Windows clears it later */ } }, 1500); }
+  } finally { site.close(); site.closeAllConnections?.(); await closeBrowser(edge, prof); }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), i = a.indexOf('--shots'), shots = i >= 0 ? a.splice(i, 2)[1] : '', [dir, ...pages] = a;
