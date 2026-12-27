@@ -67,6 +67,8 @@ export function passwordProblem(p) {
 
 /** What a request sends as password or code; anything but text counts as empty. */
 const typed = (v) => (typeof v === 'string' ? v : '');
+/** A set-up code copied by eye: our codes have no 0, 1 and 8, so these can only be O, I and B. */
+const readCode = (v) => typed(v).toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I').replace(/8/g, 'B').replace(/[^A-Z2-7]/g, '');
 
 export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2 ? ARGON : SCRYPT } = {}) {
   let rec = null; if (existsSync(file)) { try { rec = JSON.parse(readFileSync(file, 'utf8')); if (!rec.salt || !rec.check) throw 0; } catch { throw new Error('लॉगिन वाली फाइल (data/admin.json) टूट गई है। 6-password-bhool-gaye.bat चलाकर नया लॉगिन बनाएँ; पोस्ट सुरक्षित हैं।'); } }
@@ -106,7 +108,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
     async setupStart(code, password) {
       if (rec) throw new Error('पैनल पहले से सेट है');
       if (++setupTries > 10) throw Object.assign(new Error('बहुत बार गलत कोड। पैनल बंद करके दोबारा खोलें।'), { wrong: setupTries === 11 ? 'और नहीं लिखे जाएँगे' : '' });
-      if (!same(sha(typed(code).toUpperCase().replace(/[^A-Z2-7]/g, '')), sha(setupCode))) throw Object.assign(new Error('सेटअप कोड गलत है। काली विंडो में लिखा कोड डालें।'), { wrong: 'काली विंडो वाला' });
+      if (!same(sha(readCode(code)), sha(setupCode))) throw Object.assign(new Error('सेटअप कोड गलत है। काली विंडो में लिखा कोड डालें।'), { wrong: 'काली विंडो वाला' });
       const bad = passwordProblem(password); if (bad) throw new Error(bad);
       const salt = randomBytes(16), { check, key } = await derive(password, salt), secret = totp.newSecret();
       const codes = Array.from({ length: 10 }, () => totp.base32(randomBytes(10)).slice(0, 12).replace(/(.{4})(?=.)/g, '$1-'));

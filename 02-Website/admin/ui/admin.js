@@ -41,12 +41,14 @@ function gate(msg) {
   app.replaceChildren(h('div', { className: 'gate' }, h('form', { className: 'box', onsubmit: act(async () => { const r = await call('login', { password: pw.value, code: code.value }); csrf = r.csrf; if (r.recoveryLeft < 3) toast(`सिर्फ ${r.recoveryLeft} रिकवरी कोड बचे हैं`, true); await home(); }) },
     h('h1', {}, 'एडमिन लॉगिन'), h('p', {}, msg || 'यह पैनल सिर्फ इसी कंप्यूटर पर चलता है।'), field('पासवर्ड', pw), field('फोन वाला 6 अंकों का कोड', code, 'फोन खो गया हो तो यहाँ रिकवरी कोड डालें'), h('button', { className: 'main' }, 'लॉगिन करें'))));
 }
+/** The black window hands the set-up code over behind "#". It is read once and taken out of the address, so that it does not stay in the history of the browser. */
+let handed = ''; try { handed = /^#([A-Z2-7]{12})$/.exec(location.hash)?.[1] ?? ''; if (location.hash) history.replaceState(null, '', location.pathname); } catch { /* the page is only pretended */ }
 function setup(msg) {
-  const sc = h('input', { required: true, autocomplete: 'off' }), pw = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }), pw2 = h('input', { type: 'password', autocomplete: 'new-password', required: true });
+  const sc = h('input', { required: true, autocomplete: 'off', value: handed, readOnly: !!handed }), pw = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }), pw2 = h('input', { type: 'password', autocomplete: 'new-password', required: true });
   app.replaceChildren(h('div', { className: 'gate' }, h('form', { className: 'box', onsubmit: act(async () => {
     if (pw.value !== pw2.value) throw new Error('दोनों पासवर्ड अलग हैं');
     const r = await call('setup-start', { code: sc.value, password: pw.value }); setup2(r);
-  }) }, h('h1', {}, 'पहली बार का सेटअप'), h('p', msg ? { className: 'wrn' } : {}, msg || 'पहला कदम: अपना पासवर्ड बनाएँ।'), field('सेटअप कोड', sc, 'काली विंडो में SETUP CODE के आगे लिखा है'), maker(pw, pw2), field('नया पासवर्ड', pw, 'ऊपर वाला बटन दबाएँ, या अपना लिखें: कम से कम 12 अक्षर, चार-पाँच बेमेल शब्द; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही पासवर्ड दोबारा', pw2), h('button', { className: 'main' }, 'आगे बढ़ें'))));
+  }) }, h('h1', {}, 'पहली बार का सेटअप'), h('p', msg ? { className: 'wrn' } : {}, msg || 'पहला कदम: अपना पासवर्ड बनाएँ।'), field('सेटअप कोड', sc, handed ? 'अपने आप भर गया है, इसे छेड़ना नहीं है।' : 'काली विंडो में SETUP CODE के आगे लिखा है'), maker(pw, pw2), field('नया पासवर्ड', pw, 'ऊपर वाला बटन दबाएँ, या अपना लिखें: कम से कम 12 अक्षर, चार-पाँच बेमेल शब्द; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही पासवर्ड दोबारा', pw2), h('button', { className: 'main' }, 'आगे बढ़ें'))));
 }
 function setup2(r) {
   const code = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 6 }), ok = h('input', { type: 'checkbox', required: true });
@@ -55,7 +57,7 @@ function setup2(r) {
     // After 30 minutes or too many wrong codes this page is dead; going back to the start is the only way on.
     const x = await call('setup-finish', { code: code.value }).catch((e) => { if (/फिर से शुरू/.test(e.message)) { setup('समय निकल गया या बहुत बार गलत कोड डला। फिर से शुरू करें: कागज़ पर लिखे रिकवरी कोड काट दें और मोबाइल ऐप से "Portal Admin" हटा दें। अब सब नए बनेंगे।'); return null; } throw e; });
     if (!x) return; csrf = x.csrf; loginMade(); }) },
-    h('h1', {}, 'दूसरा कदम: फोन जोड़ें'), h('p', {}, 'फोन में Google Authenticator (या ऐसा कोई ऐप) खोलें, + दबाएँ और यह QR स्कैन करें।'), img, h('p', { className: 'hint' }, 'स्कैन न हो तो यह लिखें: ', h('b', {}, r.secret.replace(/(.{4})/g, '$1 '))),
+    h('h1', {}, 'दूसरा कदम: फोन जोड़ें'), h('p', { className: 'wrn' }, 'लॉगिन अभी नहीं बना है। सबसे नीचे का हरा बटन "सेटअप पूरा करें" दबाने पर ही बनेगा।'), h('p', {}, 'फोन में Google Authenticator (या ऐसा कोई ऐप) खोलें, + दबाएँ और यह QR स्कैन करें।'), img, h('p', { className: 'hint' }, 'स्कैन न हो तो यह लिखें: ', h('b', {}, r.secret.replace(/(.{4})/g, '$1 '))),
     h('p', {}, h('b', {}, 'रिकवरी कोड: '), 'फोन खो जाए तो इनसे लॉगिन होगा। हर कोड एक बार चलता है। कागज़ पर लिख लें।'), h('ul', { className: 'codes' }, r.codes.map((c) => h('li', {}, c))), h('p', {}, h('label', { className: 'ck' }, ok, 'मैंने रिकवरी कोड कागज़ पर लिख लिए')), field('ऐप में "Portal Admin" के नीचे दिख रहा 6 अंकों का कोड', code), h('button', { className: 'main' }, 'सेटअप पूरा करें'))));
 }
 /** The end of the setup says so in words: without this page people thought they were through one step too early. */

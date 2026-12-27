@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import * as totp from '../admin/totp.mjs';
 import { qr } from '../admin/qr.mjs';
 import { createAuth, passwordProblem, SCRYPT, ARGON } from '../admin/auth.mjs';
+import { openAt } from '../admin/server.mjs';
 import { ROOT } from './helpers.mjs';
 
 const PW = 'neela-hathi-udta-patang', cost = { N: 1024, r: 8, p: 1 }; // light setting: only the tests use it
@@ -132,9 +133,9 @@ test('a new login uses Argon2id; one made with scrypt goes on working; an old No
 });
 class El { constructor(tag) { this.tagName = tag.toUpperCase(); this.kids = []; this.on = {}; this.attrs = {}; this.value = ''; this.className = ''; this.t = ''; } set textContent(v) { this.t = v; this.kids = []; } get textContent() { return this.t; } append(...k) { this.kids.push(...k); } replaceChildren(...k) { this.kids = k; } addEventListener(n, f) { this.on[n] = f; } setAttribute(k, v) { this.attrs[k] = v; } *all() { yield this; for (const k of this.kids) if (k instanceof El) yield* k.all(); } }
 /** admin.js on a page that is only pretended: what is on it, what it sends, what it keeps. */
-async function panelPage(answers = {}) {
-  const app = new El('div'), sent = [], kept = [], ctx = vm.createContext({ document: { createElement: (t) => new El(t), getElementById: () => app }, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, crypto: globalThis.crypto, Uint8Array, localStorage: { getItem: () => null, setItem: (...x) => kept.push(x), removeItem() {} }, navigator: {}, URL, Intl, console, fetch: async (u, o) => { sent.push(u + (o?.body ?? '')); return { ok: true, status: 200, json: async () => answers[u.slice(5)] ?? { csrf: 'x', ready: false } }; } }), idle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r)); };
-  vm.runInContext(readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8') + '\n;globalThis.T = { makePassword, maker };', ctx); await idle(); return { ctx, sent, kept, idle, all: () => [...app.all()], words: () => [...app.all()].flatMap((e) => [e.textContent, ...e.kids.filter((k) => typeof k === 'string')]).join(' ') };
+async function panelPage(answers = {}, hash = '') {
+  const app = new El('div'), sent = [], kept = [], moved = [], ctx = vm.createContext({ location: { hash, pathname: '/' }, history: { replaceState: (...x) => moved.push(x[2]) }, document: { createElement: (t) => new El(t), getElementById: () => app }, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, crypto: globalThis.crypto, Uint8Array, localStorage: { getItem: () => null, setItem: (...x) => kept.push(x), removeItem() {} }, navigator: {}, URL, Intl, console, fetch: async (u, o) => { sent.push(u + (o?.body ?? '')); return { ok: true, status: 200, json: async () => answers[u.slice(5)] ?? { csrf: 'x', ready: false } }; } }), idle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r)); };
+  vm.runInContext(readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8') + '\n;globalThis.T = { makePassword, maker };', ctx); await idle(); return { ctx, sent, kept, moved, idle, all: () => [...app.all()], words: () => [...app.all()].flatMap((e) => [e.textContent, ...e.kids.filter((k) => typeof k === 'string')]).join(' ') };
 }
 test('the button that makes a password: strong every time, into both fields, nowhere else, and gone from the screen when told', async () => {
   const { ctx, all, sent, kept } = await panelPage();
@@ -148,4 +149,11 @@ test('the setup ends with a page that says so: the login is made, and what comes
   const p = await panelPage({ 'setup-start': { qr: '<svg/>', secret: 'ABCD', codes: ['eins', 'zwei'] }, 'setup-finish': { csrf: 'neu' } }), submit = async () => { await p.all().find((e) => e.tagName === 'FORM').on.submit({ preventDefault() {} }); await p.idle(); };
   p.all().find((e) => e.kids[0] === 'मज़बूत पासवर्ड बना दो').on.click(); await submit(); assert.match(p.words(), /दूसरा कदम/); assert.doesNotMatch(p.words(), /लॉगिन बन गया|[a-z]{4}-[a-z]{4}-/, 'not through yet, and the password is off the screen');
   await submit(); assert.match(p.words(), /लॉगिन बन गया/); assert.match(p.words(), /नाम और शहर भरें/); assert.equal(p.kept.length, 0); assert.deepEqual(p.sent.map((x) => x.split('{')[0]), ['/api/hello', '/api/setup-start', '/api/setup-finish']);
+});
+test('the set-up code need not be copied by eye: the window hands it over, it leaves the address at once, and look-alikes are understood', async (t) => {
+  const { a: done } = await ready(t), dir = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(dir, { recursive: true, force: true })); const a = createAuth(join(dir, 'x.json'), { cost });
+  assert.equal(openAt('http://panel.localhost:4700', a), 'http://panel.localhost:4700/#' + a.setupCode); assert.equal(openAt('http://panel.localhost:4700', done), 'http://panel.localhost:4700', 'nothing to hand over once there is a login'); assert.doesNotMatch(openAt('http://panel.localhost:4700', a), /[=,]/, 'explorer.exe opens nothing for an address with these signs');
+  const page = await panelPage({ 'setup-start': { qr: '<svg/>', secret: 'ABCD', codes: ['eins'] } }, '#' + a.setupCode); assert.deepEqual(page.moved, ['/']); assert.ok(page.sent.every((x) => !x.includes(a.setupCode))); page.all().find((e) => e.kids[0] === 'मज़बूत पासवर्ड बना दो').on.click(); await page.all().find((e) => e.tagName === 'FORM').on.submit({ preventDefault() {} }); await page.idle(); assert.equal(JSON.parse(page.sent.at(-1).slice(16)).code, a.setupCode); assert.match(page.words(), /लॉगिन अभी नहीं बना है/);
+  for (const bad of ['#<img src=x>', '#ABC', '#kod=ABCDEFGH2345']) { const p = await panelPage({}, bad); assert.ok(p.all().filter((e) => e.tagName === 'INPUT').every((e) => !e.value), bad); assert.deepEqual(p.moved, ['/']); }
+  let looks; for (let i = 0; !looks; i++) { const b = createAuth(join(dir, `y${i}.json`), { cost }); if (/[OIB]/.test(b.setupCode)) looks = b; } await assert.rejects(looks.setupStart('0101-0101-0101', PW), /कोड गलत/); assert.ok((await looks.setupStart(looks.setupCode.replaceAll('O', '0').replaceAll('I', '1').replaceAll('B', '8').toLowerCase().replace(/(.{4})(?=.)/g, '$1-'), PW)).secret);
 });

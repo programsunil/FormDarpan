@@ -362,6 +362,9 @@ function run(cmd, args, cwd) {
   });
 }
 
+/** Where the browser is opened. Before the first login the set-up code goes along behind "#": that part never leaves the browser, and the page takes it out of the address at once. No "=" in it: explorer.exe opens nothing then. */
+export const openAt = (url, auth) => (auth.ready ? url : `${url}/#${auth.setupCode}`);
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { previewServer } = await import('../preview.mjs');
   try {
@@ -369,7 +372,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const url = await a.start(); a.daily(); // also on days without a login: posts are changed outside the panel too
     previewServer().on('error', () => console.log('प्रीव्यू पहले से चल रहा है।'));
     console.log(`\n  PANEL: ${url}\n  SITE (सिर्फ देखने के लिए): http://127.0.0.1:4701\n\n  इस विंडो को खुला रखें। काम खत्म हो तब इसे बंद करें।\n`);
-    if (process.argv.includes('--open') && process.platform === 'win32') spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
-    if (!a.auth.ready) console.log(`  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  यह कोड ब्राउज़र में डालें। इसे किसी को न बताएँ।\n`);
+    if (process.argv.includes('--open') && process.platform === 'win32') spawn('explorer.exe', [openAt(url, a.auth)], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
+    if (!a.auth.ready) console.log(`  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  ब्राउज़र में यह अपने आप भर जाता है। न भरे तभी लिखें। इसे किसी को न बताएँ।\n`);
   } catch (e) { console.error(e.code === 'EADDRINUSE' ? 'पैनल नहीं खुला: 4700 पर कोई प्रोग्राम पहले से है। अगर पैनल की दूसरी काली विंडो खुली है तो उसी का पता इस्तेमाल करें। नहीं खुली है तो ब्राउज़र में पासवर्ड न डालें; कंप्यूटर दोबारा चालू करें।' : /[\u0900-\u097f]/.test(e.message) ? e.message : e); process.exitCode = 1; }
 }
