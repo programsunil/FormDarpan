@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, appendFileSync, existsSync, readdirSync, m
 import { gzipSync } from 'node:zlib';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { build, writeChanged } from '../build.mjs';
 import { scanFiles, sha256 } from '../src/lib/scan.mjs';
 import { runGit, compareTree, treeOk, plantedIn, originOf, blob } from './git.mjs';
@@ -35,7 +36,13 @@ const differs = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].f
 /** The policy text as readers see it, without its date. */
 const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads', 'terms', 'disclaimer', 'copyright'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
 
-export function publish({ root = ROOT, send = false, accept = '', today, git = runGit, message = 'content update' } = {}) {
+/** Does the name server system know the domain of the site? 'yes', 'no' (never registered, or lapsed), or 'unsure' (no internet). Asked in a program of its own, because publish() goes step by step. */
+export function domainState(url, run = spawnSync) {
+  const code = "require('dns').promises.resolve(process.argv[1], 'SOA').then(() => 'yes', (e) => (e.code === 'ENODATA' ? 'yes' : e.code === 'ENOTFOUND' ? 'no' : 'unsure')).then((x) => process.stdout.write(x))";
+  const r = run(process.execPath, ['-e', code, new URL(url).hostname.replace(/^www\./, '')], { encoding: 'utf8', timeout: 20000, windowsHide: true }); return ['yes', 'no'].includes(r.stdout) ? r.stdout : 'unsure';
+}
+
+export function publish({ root = ROOT, send = false, accept = '', today, git = runGit, message = 'content update', domain = () => 'yes' } = {}) {
   const out = join(root, 'live'), seenFile = join(root, 'data', 'published.json'), say = [], json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d), stop = (...m) => ({ code: 1, text: [...say, ...m].join('\n') });
   const r = build({ root, out, production: true, write: false, ...(today ? { today } : {}) });
   r.warnings.forEach((w) => say.push('ध्यान दें: ' + w));
@@ -54,6 +61,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
 
   const untested = (first || differs(seen.code, now.code).some((k) => !k.startsWith('content/'))) && json(join(root, 'data', 'tests.json'), {}).code !== codeMark(now.code), testWord = 'इस प्रोग्राम पर सारे टेस्ट अभी नहीं चले हैं। पहले 3-sab-test-chalayen.bat चलाएँ और "sab thik hai" (सब ठीक है) आने पर भेजें।';
   if (untested && send) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', testWord);
+  const known = send ? domain(site.url) : 'yes', name = new URL(site.url).hostname; if (known === 'no') return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', `${name} इंटरनेट पर दर्ज नहीं है। सेटिंग में पता सही है या नहीं, देखें; सही हो तो डोमेन चालू होने तक रुकें (03-Hosting/04)। पहले चालू था तो देखें कि उसकी तारीख तो नहीं निकल गई।`);
   const origin = originOf(out), ask = [], fresh = s.hosts.filter((h) => !seen.hosts.includes(h));
   if (fresh.length) ask.push(`ये साइटें पहली बार हमारे पेजों में आई हैं। हर एक खोलकर पक्का करें कि सही है: ${fresh.join(', ')}`);
   if (seen.open > 20 && r.open < seen.open * 0.6) ask.push(`खुली भर्तियाँ अचानक घट गईं: ${seen.open} से ${r.open}। तारीख निकलने से इतनी एक साथ कम हुई हों तो ठीक है; वरना पैनल में भर्ती सूची देखें`);
@@ -74,6 +82,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (send && seen.origin && origin !== seen.origin) ask.push(`भेजने का पता बदला है। पहले: ${plain(seen.origin)}\nअब: ${plain(origin)}\nआपने खुद नहीं बदला तो आगे न बढ़ें।`);
   if (send && first && origin) ask.push(`साइट यहाँ भेजी जाएगी: ${plain(origin)}\nयह आपका अपना GitHub पता होना चाहिए।`);
   if (send && first) ask.push('पहली बार ऑनलाइन जाने से पहले ये तीन काम हो चुके हों: नाम की ट्रेडमार्क खोज (03-Hosting/01), वकील से बात (05-Legal/01), Windows के अपडेट और फोल्डर पर ताला (06-Security/01)। एक भी बाकी हो तो रुकें।');
+  if (known === 'unsure') ask.push(`${name} चालू है या नहीं, यह अभी पता नहीं चला (इंटरनेट धीमा या बंद हो सकता है)। ब्राउज़र में देख लें, तभी आगे बढ़ें।`);
   if (untested) ask.push(testWord);
   const key = sha256(JSON.stringify([ask, now, listed])).slice(0, 12);
   if (ask.length && accept !== key) return { code: 2, key, text: [...(accept ? ['सवाल पूछने के बाद कुछ और बदला है, इसलिए दोबारा पूछ रहा हूँ।'] : []), ...ask, ...say].join('\n\n') };
@@ -107,7 +116,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), after = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
   try {
-    const m = after('--message'), r = publish({ send: a.includes('--send'), accept: after('--accept') ?? '', ...(m ? { message: m } : {}) });
+    const m = after('--message'), r = publish({ domain: domainState, send: a.includes('--send'), accept: after('--accept') ?? '', ...(m ? { message: m } : {}) });
     console.log(r.text); if (r.code === 2) console.log(`पुष्टि कोड: ${r.key}`); process.exitCode = r.code;
   } catch (e) { console.error('साइट तैयार नहीं हुई: ' + e.message); process.exitCode = 1; }
 }

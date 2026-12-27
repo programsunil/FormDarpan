@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import vm from 'node:vm';
 import * as totp from '../admin/totp.mjs';
 import { qr } from '../admin/qr.mjs';
 import { createAuth, passwordProblem, SCRYPT, ARGON } from '../admin/auth.mjs';
+import { openAt } from '../admin/server.mjs';
+import { ROOT } from './helpers.mjs';
 
 const PW = 'neela-hathi-udta-patang', cost = { N: 1024, r: 8, p: 1 }; // light setting: only the tests use it
 async function ready(t) {
@@ -127,4 +130,34 @@ test('a new login uses Argon2id; one made with scrypt goes on working; an old No
   const d = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(d, { recursive: true, force: true })); assert.deepEqual(ARGON, { alg: 'argon2id', m: 65536, t: 3, p: 1 });
   for (const [name, cost] of [['new', { ...ARGON, m: 64, t: 1 }], ['old', { N: 1024, r: 8, p: 1 }]]) { const f = join(d, name + '.json'), a = createAuth(f, { cost }), s = await a.setupStart(a.setupCode, 'neela-hathi-udta-patang'); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000))); const rec = JSON.parse(readFileSync(f, 'utf8')); assert.equal(rec.cost.alg, cost.alg); const again = createAuth(f, { now: () => Date.now() + 90e3 }); assert.ok((await again.login('neela-hathi-udta-patang', totp.codeAt(s.secret, Math.floor((Date.now() + 90e3) / 30000)))).id, name); await assert.rejects(createAuth(f, { now: () => Date.now() + 200e3 }).login('galat-password-yahan', totp.codeAt(s.secret, Math.floor((Date.now() + 200e3) / 30000))), /गलत/); }
   const f = join(d, 'real.json'), a = createAuth(f), t0 = performance.now(), s = await a.setupStart(a.setupCode, 'neela-hathi-udta-patang'); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000))); assert.equal(JSON.parse(readFileSync(f, 'utf8')).cost.alg, 'argon2id'); assert.ok(performance.now() - t0 > 20, 'a guess has to cost time');
+});
+class El { constructor(tag) { this.tagName = tag.toUpperCase(); this.kids = []; this.on = {}; this.attrs = {}; this.value = ''; this.className = ''; this.t = ''; } set textContent(v) { this.t = v; this.kids = []; } get textContent() { return this.t; } append(...k) { this.kids.push(...k); } replaceChildren(...k) { this.kids = k; } addEventListener(n, f) { this.on[n] = f; } setAttribute(k, v) { this.attrs[k] = v; } *all() { yield this; for (const k of this.kids) if (k instanceof El) yield* k.all(); } }
+/** admin.js on a page that is only pretended: what is on it, what it sends, what it keeps. */
+async function panelPage(answers = {}, hash = '') {
+  const app = new El('div'), toast = new El('div'), sent = [], kept = [], moved = [], ctx = vm.createContext({ location: { hash, pathname: '/' }, history: { replaceState: (...x) => moved.push(x[2]) }, document: { createElement: (t) => new El(t), getElementById: (i) => (i === 'app' ? app : toast) }, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, crypto: globalThis.crypto, Uint8Array, localStorage: { getItem: () => null, setItem: (...x) => kept.push(x), removeItem() {} }, navigator: {}, URL, Intl, console, fetch: async (u, o) => { sent.push(u + (o?.body ?? '')); const j = answers[u.slice(5)] ?? { csrf: 'x', ready: false }; return { ok: !j.error, status: j.error ? 400 : 200, json: async () => j }; } }), idle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r)); };
+  vm.runInContext(readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8') + '\n;globalThis.T = { makePassword, maker };', ctx); await idle(); return { ctx, sent, kept, moved, idle, all: () => [...app.all()], words: () => [...app.all()].flatMap((e) => [e.textContent, ...e.kids.filter((k) => typeof k === 'string')]).join(' ') };
+}
+test('the button that makes a password: strong every time, into both fields, nowhere else, and gone from the screen when told', async () => {
+  const { ctx, all, sent, kept } = await panelPage();
+  const made = Array.from({ length: 3000 }, () => ctx.T.makePassword()); assert.equal(new Set(made).size, 3000); for (const p of made) { assert.match(p, /^(?:[a-hjkmnp-tw-z]{4}-){4}[a-hjkmnp-tw-z]{4}$/); assert.equal(passwordProblem(p), '', 'a made password was refused'); }
+  const count = {}; for (const c of made.join('').replaceAll('-', '')) count[c] = (count[c] ?? 0) + 1; const n = Object.values(count), even = 60000 / 21; assert.equal(n.length, 21); assert.ok(n.every((x) => Math.abs(x - even) < even * 0.15), 'every sign equally often');
+  const pw = all().filter((e) => e.tagName === 'INPUT' && e.attrs.type === 'password'), b = all().find((e) => e.tagName === 'BUTTON' && e.kids[0] === 'मज़बूत पासवर्ड बना दो'), show = all().find((e) => e.className === 'made'); assert.equal(pw.length, 2); assert.ok(b, 'the setup page has the button');
+  b.on.click(); assert.equal(pw[0].value, pw[1].value); assert.equal(show.textContent, pw[0].value); assert.equal(passwordProblem(pw[0].value), ''); assert.equal(sent.length, 1, 'only the greeting was sent'); assert.equal(kept.length, 0, 'nothing is kept in the browser');
+  const i1 = new El('input'), i2 = new El('input'), m = ctx.T.maker(i1, i2); m.kids[0].on.click(); assert.ok(i1.value && m.kids[1].textContent === i1.value); m.forget(); assert.equal(m.kids[1].textContent + m.kids[2].textContent, '');
+});
+test('the setup ends with a page that says so: the login is made, and what comes next', async () => {
+  const p = await panelPage({ 'setup-start': { qr: '<svg/>', secret: 'ABCD', codes: ['eins', 'zwei'] }, 'setup-finish': { csrf: 'neu' } }), submit = async () => { await p.all().find((e) => e.tagName === 'FORM').on.submit({ preventDefault() {} }); await p.idle(); };
+  p.all().find((e) => e.kids[0] === 'मज़बूत पासवर्ड बना दो').on.click(); await submit(); assert.match(p.words(), /दूसरा कदम/); assert.doesNotMatch(p.words(), /लॉगिन बन गया|[a-z]{4}-[a-z]{4}-/, 'not through yet, and the password is off the screen');
+  await submit(); assert.match(p.words(), /लॉगिन बन गया/); assert.match(p.words(), /नाम और शहर भरें/); assert.equal(p.kept.length, 0); assert.deepEqual(p.sent.map((x) => x.split('{')[0]), ['/api/hello', '/api/setup-start', '/api/setup-finish']);
+});
+test('the set-up code need not be copied by eye: the window hands it over, it leaves the address at once, and look-alikes are understood', async (t) => {
+  const { a: done } = await ready(t), dir = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(dir, { recursive: true, force: true })); const a = createAuth(join(dir, 'x.json'), { cost });
+  assert.equal(openAt('http://panel.localhost:4700', a), 'http://panel.localhost:4700/#' + a.setupCode); assert.equal(openAt('http://panel.localhost:4700', done), 'http://panel.localhost:4700', 'nothing to hand over once there is a login'); assert.doesNotMatch(openAt('http://panel.localhost:4700', a), /[=,]/, 'explorer.exe opens nothing for an address with these signs');
+  const page = await panelPage({ 'setup-start': { qr: '<svg/>', secret: 'ABCD', codes: ['eins'] } }, '#' + a.setupCode); assert.deepEqual(page.moved, ['/']); assert.ok(page.sent.every((x) => !x.includes(a.setupCode))); page.all().find((e) => e.kids[0] === 'मज़बूत पासवर्ड बना दो').on.click(); await page.all().find((e) => e.tagName === 'FORM').on.submit({ preventDefault() {} }); await page.idle(); assert.equal(JSON.parse(page.sent.at(-1).slice(16)).code, a.setupCode); assert.match(page.words(), /लॉगिन अभी नहीं बना है/);
+  for (const bad of ['#<img src=x>', '#ABC', '#kod=ABCDEFGH2345']) { const p = await panelPage({}, bad); assert.ok(p.all().filter((e) => e.tagName === 'INPUT').every((e) => !e.value), bad); assert.deepEqual(p.moved, ['/']); }
+  let looks; for (let i = 0; !looks; i++) { const b = createAuth(join(dir, `y${i}.json`), { cost }); if (/[OIB]/.test(b.setupCode)) looks = b; } await assert.rejects(looks.setupStart('0101-0101-0101', PW), /कोड गलत/); assert.ok((await looks.setupStart(looks.setupCode.replaceAll('O', '0').replaceAll('I', '1').replaceAll('B', '8').toLowerCase().replace(/(.{4})(?=.)/g, '$1-'), PW)).secret);
+});
+test('the same wrong set-up code is not sent twice, so that quick presses do not use up the tries', async () => {
+  const p = await panelPage({ 'setup-start': { error: 'सेटअप कोड गलत है। काली विंडो में लिखा कोड डालें।' } }), sc = p.all().find((e) => e.tagName === 'INPUT'), press = async () => { await p.all().find((e) => e.tagName === 'FORM').on.submit({ preventDefault() {} }); await p.idle(); }, sent = () => p.sent.filter((x) => x.includes('setup-start')).length;
+  p.all().find((e) => e.kids[0] === 'मज़बूत पासवर्ड बना दो').on.click(); sc.value = 'AAAA'; for (let i = 0; i < 6; i++) await press(); assert.equal(sent(), 1); sc.value = 'BBBB'; await press(); assert.equal(sent(), 2);
 });

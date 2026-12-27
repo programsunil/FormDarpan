@@ -1,5 +1,5 @@
 // Admin panel. Listens on this computer only (127.0.0.1); it is never put on the internet.
-import { createServer } from 'node:http';
+import { createServer, request } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
 import { randomBytes, createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
@@ -87,6 +87,8 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   };
   /** What differs, in the words of the screen. */
   const differs = (a, b) => COLUMNS.filter(([k]) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(([k]) => [LABEL[k], show(k, a[k]) || 'खाली', show(k, b[k]) || 'खाली']);
+  /** On which sites the addresses of a line lie: both for a new line, for an old one only what changes. The owner sees this before anything is added. */
+  const sites = (v, old, known) => ['notice', 'apply'].filter((k) => !old || (v[k] && v[k] !== old[k])).map((k) => { const host = hostOf(v[k]); return { what: k, host, kind: host ? officialKind(host, known) : null, ...(host || !v[k] ? {} : { given: true }) }; }); // given: something stands there, but no address can be read from it
   /** A table from Excel against the list: every line is new, a change, the same as now, or refused with its mistakes. Nothing is written here. */
   const compare = (text) => {
     const t = readTable(text), snap = snapshot(), byId = new Map(snap.rows.map((x) => [x.row.id, x])), taken = new Set(), lines = new Map(), notices = new Map(snap.rows.map((x) => [x.row.notice, x.row.id]));
@@ -96,7 +98,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (id && taken.has(id)) all.push(`यही भर्ती (${id}) इसी तालिका में ऊपर भी है`); taken.add(id); if (!old) snap.ids.set(id, (snap.ids.get(id) ?? 0) + 1); // an id given to one new line is taken for the next
       const changes = old ? differs(old.row, r.v) : [], like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
       const twinKey = [same(r.v.org), same(r.v.title), r.v.notice, r.v.state, same(r.v.place), r.v.applyEnd].join('|'); if (!old && r.v.org && r.v.title) { if (lines.has(twinKey)) all.push(`यही भर्ती इसी तालिका की लाइन ${lines.get(twinKey)} में भी है`); else lines.set(twinKey, line); }
-      const v = old ? moved(old.row, r.v) : r.v; return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, errors: all, warnings: [...warnings, ...(r.v.checkedBy === 'owner' && old?.row.checkedBy !== 'owner' ? ['इस लाइन में लिखा है कि आपने खुद नोटिस से मिलाया। सच में मिलाया हो तभी जोड़ें; वरना वह खाना खाली कर दें'] : []), ...r.warnings], row: v, rev: old?.rev ?? '' };
+      const v = old ? moved(old.row, r.v) : r.v; return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, hosts: sites(r.v, old?.row, snap.known), errors: all, warnings: [...warnings, ...(r.v.checkedBy === 'owner' && old?.row.checkedBy !== 'owner' ? ['इस लाइन में लिखा है कि आपने खुद नोटिस से मिलाया। सच में मिलाया हो तभी जोड़ें; वरना वह खाना खाली कर दें'] : []), ...r.warnings], row: v, rev: old?.rev ?? '' };
     });
     return { mark: snap.mark, unknown: t.unknown, columns: t.columns, out };
   };
@@ -113,6 +115,18 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const mine = (old, v) => (v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' });
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
   let building = Promise.resolve(), look = null;
+  /** The server that shows a draft. Another program may sit on its port, and the browser would open that one's page as if it were ours. So a fresh question is asked there each time, and only our own server, which knows the key, has the answer. */
+  const lookKey = randomBytes(32), lookSign = (q) => createHash('sha256').update(lookKey).update(String(q)).digest('hex');
+  const lookOpen = async () => {
+    const taken = () => new Bad(`पेज नहीं दिखाया: इस कंप्यूटर का दरवाज़ा (पोर्ट) ${lookPort}, जहाँ ड्राफ्ट खुलता है, किसी दूसरे प्रोग्राम के पास है। पैनल की दूसरी काली विंडो खुली हो तो उसे बंद करें; न हो तो कंप्यूटर दोबारा चालू करें। फिर यही बटन दबाएँ। पोस्ट में कुछ नहीं बदला।`, 409);
+    if (!look) {
+      const s = look = previewServer({ dir: join(root, 'data', 'preview'), port: lookPort }); s.on('error', () => { if (look === s) look = null; });
+      s.prependListener('request', (req, res) => { const q = req.headers['x-look']; if (q) res.setHeader('X-Look', lookSign(q)); }); s.up = new Promise((ok, no) => { s.once('listening', ok).once('error', no); });
+    }
+    await look.up.catch(() => { throw taken(); }); const q = randomBytes(16).toString('hex');
+    const said = await new Promise((ok) => { const r = request({ host: '127.0.0.1', port: lookPort, method: 'HEAD', path: '/', agent: false, timeout: 3000, headers: { 'X-Look': q } }, (x) => { x.resume(); ok(x.headers['x-look']); }).on('error', () => ok('')).on('timeout', () => { r.destroy(); ok(''); }); r.end(); });
+    if (said !== lookSign(q)) throw taken();
+  };
   /** What went wrong beside a finished piece of work. It goes with the answer of its own request and never turns the answer into a failure. */
   const asides = new AsyncLocalStorage(), aside = (m, e) => { console.error(e.code ?? e.name, m); asides.getStore()?.add(m); }, extra = () => { const l = [...(asides.getStore() ?? [])]; return l.length ? { notice: l.join('\n') } : {}; };
   const log = (...x) => { try { store.log(...x); } catch (e) { aside(NO_LINE, e); } };
@@ -171,9 +185,9 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     'POST version': ({ slug, name }) => { if (!store.versions(slug).includes(name)) throw new Bad('यह पुराना रूप नहीं मिला', 404); return { post: store.version(slug, name) }; },
     'POST check': ({ post, was = '' }) => { const p = cleanPost(post), r = checkPost(p, { today: todayIST(), listed: listed() }); r.errors.push(...lost(post)); r.warnings.push(...twins(p, was)); return { ...r, hosts: hostKinds(p.links.concat(p.sources).map((l) => l.url)) }; },
     /** The page as readers would get it, made in a folder of its own; nothing is published. */
-    'POST preview': ({ post, was = '' }) => {
+    'POST preview': async ({ post, was = '' }) => {
       const p = { ...cleanPost(post), status: 'published' }; p.createdOn ||= todayIST(); p.updatedOn = todayIST(); if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें'); const { errors } = checkPost(p, { today: todayIST(), listed: listed() }); if (errors.length) throw new Bad('अभी नहीं दिखा सकते। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n'));
-      build({ root, out: join(root, 'data', 'preview'), source: [...store.list().filter((x) => x.slug !== was && x.slug !== p.slug), p] }); look ??= previewServer({ dir: join(root, 'data', 'preview'), port: lookPort }).on('error', () => { look = null; }); return { url: `http://127.0.0.1:${lookPort}/${p.slug}/` };
+      await lookOpen(); build({ root, out: join(root, 'data', 'preview'), source: [...store.list().filter((x) => x.slug !== was && x.slug !== p.slug), p] }); return { url: `http://127.0.0.1:${lookPort}/${p.slug}/` };
     },
     'POST save': ({ post, was = '', change = '', rev = '' }) => {
       if (String(change).trim().length > 300) throw new Bad('"क्या बदला" 300 अक्षर से छोटा लिखें');
@@ -372,6 +386,9 @@ function run(cmd, args, cwd, limit = 180e3) {
   });
 }
 
+/** Where the browser is opened. Before the first login the set-up code goes along behind "#": that part never leaves the browser, and the page takes it out of the address at once. No "=" in it: explorer.exe opens nothing then. */
+export const openAt = (url, auth) => (auth.ready ? url : `${url}/#${auth.setupCode}`);
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { previewServer } = await import('../preview.mjs');
   try {
@@ -379,7 +396,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const url = await a.start(); a.findDaily(); a.daily(); // also on days without a login: posts are changed outside the panel too
     previewServer().on('error', () => console.log('प्रीव्यू पहले से चल रहा है।'));
     console.log(`\n  PANEL: ${url}\n  SITE (सिर्फ देखने के लिए): http://127.0.0.1:4701\n\n  इस विंडो को खुला रखें। काम खत्म हो तब इसे बंद करें।\n`);
-    if (process.argv.includes('--open') && process.platform === 'win32') spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
-    if (!a.auth.ready) console.log(`  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  यह कोड ब्राउज़र में डालें। इसे किसी को न बताएँ।\n`);
+    if (process.argv.includes('--open') && process.platform === 'win32') spawn('explorer.exe', [openAt(url, a.auth)], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
+    if (!a.auth.ready) console.log(`  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  ब्राउज़र में यह अपने आप भर जाता है। न भरे तभी लिखें। इसे किसी को न बताएँ।\n`);
   } catch (e) { console.error(e.code === 'EADDRINUSE' ? 'पैनल नहीं खुला: 4700 पर कोई प्रोग्राम पहले से है। अगर पैनल की दूसरी काली विंडो खुली है तो उसी का पता इस्तेमाल करें। नहीं खुली है तो ब्राउज़र में पासवर्ड न डालें; कंप्यूटर दोबारा चालू करें।' : /[\u0900-\u097f]/.test(e.message) ? e.message : e); process.exitCode = 1; }
 }

@@ -9,17 +9,17 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Stage | State |
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
-| Tested | 233 tests passed in the final audit, also with a real-looking address filled in (27 December 2026); screens checked by program |
+| Tested | All tests, 11 pages in 9 views, and the first login of the panel walked through in a browser on a copy: password button, phone code, settings saved (27 December 2026, 07:15) |
 | Online | no: no domain, no host account, panel login not set up yet |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 331 done with evidence, 37 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 335 done with evidence, 36 partly, 1 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
-1. Windows updates and the lock on the project folder: [06-Security/01](../06-Security/01-shuruaati-suraksha.md)
-2. Domain: the registry did not show the name on 27 December 2026; ticket text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
+1. ~~Windows updates and the lock on the project folder~~ done on 27 December 2026 (rows 11-A4, 11-A5)
+2. Domain: the registry did not show the name on 27 December 2026, 01:28 UTC; the owner says the ticket was sent that morning, case number not noted yet. Text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
-4. Panel login, then owner name, city and e-mail in the settings
+4. ~~Panel login~~ made by the owner on 27 December 2026, 07:26 (line in the panel log). Name, city, site address and contact@formdarpan.com are filled in since 27 December 2026; the mailbox itself needs the domain
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
 6. Compare every published post with its notice once by eye (29 on 27 December 2026; the panel shows which)
 7. First locked copy on a USB stick, and one rehearsal on another computer: [06-Security/04](../06-Security/04-backup-aur-wapsi.md)
@@ -38,7 +38,6 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 | A changed number of posts, qualification or link in the short list leaves no line for readers; the policy page now says so | 12-17 |
 | The locked copy leaves out `08-Khoj` (collecting tools and proofs) | 13-05 |
 | No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
-| Addresses in an imported table are not shown before importing; `ask-first.json` is not in the daily backup; preview opens a foreign program on port 4702; unsaved draft stays in the browser after "discard" | 11 |
 | Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |
 | Date of the notice into the published posts, when the owner compares them; a request with a wrong Host into the log; the 3,000 most common passwords; asking before a published post becomes a draft | 09-16, 11-I2, 11-B2, 09-31 |
 | Matched exam dates into posts, so that the exam calendar holds more than one | 02-C2, 16-C1 |

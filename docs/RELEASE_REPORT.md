@@ -12,7 +12,7 @@ The program is ready for a rehearsal on the trial address of the host. The real 
 | Look and use | PASS by program | `check-access` and `check-screen` in [TESTING](TESTING.md) | a real phone, TalkBack, iPhone, Firefox | owner |
 | Panel and data | PASS, small points open | `tests/admin`, `editor`, `vacancies-admin` | rows 09-16 and 09-31 of the [ledger](REQUIREMENTS_TRACEABILITY.md) | later |
 | Security of the program | PASS, small points open | [SECURITY](SECURITY.md), [ASVS list](../06-Security/05-asvs.md), `tests/strict`, `harden`, `safety`, `auth` | list of the most common passwords (V-13), wrong Host not in the log (V-08); outside scanners not run | later; scanners need the owner's yes |
-| Security of the computer and accounts | BLOCKED | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Windows updates, folder lock, two-step login everywhere | owner |
+| Security of the computer and accounts | BLOCKED | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Windows updates and folder lock are done (27 December 2026); two-step login everywhere | owner |
 | Privacy and law | BLOCKED | [data map](../05-Legal/04-data-ka-naksha.md), 11 policy pages | owner name, city, e-mail; lawyer | owner |
 | Content | PARTIAL | every post names a source on an official or checked site, or it is refused; 29 posts matched by program and AI | no person has recorded comparing them | owner |
 | Search engines and speed | PASS in the lab | [SEO](SEO.md), `tests/seo` | Search Console, measurements from real readers | after launch |

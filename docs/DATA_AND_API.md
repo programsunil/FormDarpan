@@ -18,6 +18,7 @@ In Hindi and shorter, for the owner: [pages and fields](../00-Yojana/04-dhaancha
 | `content/pages/redirects.json` | Old addresses and where they lead now. Optional; does not exist yet | Old slug |
 | `official-domains.json` | Checked official sites outside government endings | `domain` |
 | `district-sites.json` | Sites the finder reads: `state`, `name`, `hi`, `host`, `body` (zila parishad), `skip`, `since`; districts without a known site in `missing`. Public addresses only | `host` |
+| `ask-first.json` | Official sites that want to be asked before somebody links to them, with their own words and the day of a permission (`askFirst()` in `src/lib/ask.mjs`) | `host` |
 | `site.config.json` | Name, address, contact, ads, HTTPS step | One object |
 | `data/` | Login, history, trash, log, backups, records of tests and releases. Never published | See section 7 |
 
@@ -216,7 +217,7 @@ A POST also needs `x-csrf`. All are in `api` in `admin/server.mjs`, except `logo
 | POST `/api/get` | `slug` | One post, its versions and `rev` | 404; 400 bad slug |
 | POST `/api/version` | `slug`, `name` | One older version | 404; 400 bad slug |
 | POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | |
-| POST `/api/preview` | `post`, `was` | Builds the site with this post into `data/preview/`; answers its address on port 4702. Publishes nothing | 400 bad slug or mistakes |
+| POST `/api/preview` | `post`, `was` | Builds the site with this post into `data/preview/`; answers its address on port 4702. Publishes nothing. Before that it asks the port a fresh question which only this panel's own server can answer (`X-Look`, `lookOpen()`) | 400 bad slug or mistakes; 409 another program sits on port 4702: no address is given and nothing is built |
 | POST `/api/save` | `post`, `was`, `rev`, `change` | Saves; keeps the old file in history. Answers the new `rev` | 409 changed elsewhere; 400: text would be cut, bad slug, slug taken, slug of a once published post changed, errors in a published post, a fact changed on a published post without `change`, `change` over 300 characters |
 | POST `/api/trash` | `slug` | Moves the post to the trash | 400 not found |
 | GET `/api/trash` | | Newest 60 removed posts and 60 removed groups of vacancies | |
@@ -242,7 +243,7 @@ Two parts of the answer of `GET /api/today`:
 | POST `/api/vacancy-delete` | `id`, `rev` | Removes a row; a copy goes to the trash | 409 |
 | POST `/api/vacancy-clear` | `rev` (the `over` value) | Backup, then removes all rows past their date | 409 |
 | POST `/api/vacancy-export` | `ids`, or nothing for all | The rows as CSV text | |
-| POST `/api/vacancy-import-check` | `text` | Compares a table with the list: each line is `new`, `change`, `same`, `twin` (looks like one we have) or `bad`. Answers `mark`. Writes nothing | 400 table not readable or over 1000 lines |
+| POST `/api/vacancy-import-check` | `text` | Compares a table with the list: each line is `new`, `change`, `same`, `twin` (looks like one we have) or `bad`. `hosts` names the site of `notice` and of `apply` for every new line, for an old one only of an address that changes: `what`, `host` ('' = no address), `kind` `gov`, `listed` or `null` = neither official nor on the checked list; the screen marks that one red and shows all lines. Answers `mark`. Writes nothing | 400 table not readable or over 1000 lines |
 | POST `/api/vacancy-import` | `text`, `mark`, `change`, `twins` (line numbers) | Compares again, makes a backup, adds the new lines and the named twins; changes rows only with `change: true` | 409 list changed since the check; 400 nothing to do |
 | POST `/api/vacancy-bulk-check` | `keys` (`id`, `rev`; up to 1000), `set` | Shows what the step would do, first 200 rows | 400; 409 |
 | POST `/api/vacancy-bulk` | the same and `sure`, the number of rows | Backup, then all rows or none | 400 wrong number or a row with a mistake; 409 |
@@ -356,7 +357,7 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`versions`); older ones stay on disk |
 | `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows. After a bulk change, `many.<time>.json` also holds the new fingerprints in `after`, which undo needs (`vacAside()`) |
 | `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically; restoring one takes it out |
-| `backups/backup-<time>.json` | All of `content/`, settings and domains, with a SHA-256 value. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`) |
+| `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`) |
 | `backup-last.json` | Last backup: `at`, `own` (what went wrong here), and for the second folder `dir`, `since` (day it was first asked about), `reached` (day of the newest copy seen there), `second`, `failedOn` (last failure and its day). Days in the future are not believed. The full copy writes `reached` too. `secondNow`, `copyNote` in `admin/store.mjs` |
 | `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`) |
 | `posts-seen.json` | Fingerprint of each file as the panel wrote it (`mark`) |
@@ -367,12 +368,15 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `telegram-sent.json` | Fingerprint and day of the last 500 messages sent |
 | `preview/`, `preview.build-files.json` | The last draft that was looked at |
 | `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`checkLinks()`) |
-| `notices.json` | Written only by `tools/find-notices.mjs`. `sites`: per host the last reading, why it failed, its lists (searched anew every 7 days), robots.txt, and fingerprints of the notices seen (kept 200 days). `items`: new notices, kept 60 days or until 30 days after the site takes them down, at most 4000 |
+| `notices.json` | Written only by `tools/find-notices.mjs`. `sites`: per host the last reading, why it failed, its lists (searched anew every 7 days), robots.txt, and fingerprints of the notices seen (kept 200 days, at most 8000). `items`: new notices, kept 60 days or until 30 days after the site takes them down, at most 300 per site and 4000 in all; `last`: the last round and what the owner should know of it; `on`: the last round over all sites |
+| `notices.json.kharab` | A memory that could not be read, put aside by the next round |
 | `notices-seen.json` | Written only by the panel (`admin/notices.mjs`): notices put aside, and whether the daily round is on |
 | `notices.lock` | While a round runs: process number, start, progress |
 | `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`restore()`) |
 
 Backups do not hold `data/` itself, so the login, history, trash and log are not in them, and they are not encrypted. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log and `releases.jsonl`, also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
+
+Not in this folder: half-written work of a post or a vacancy lies in the owner's browser (`localStorage`, key `adhura-kaam`, only under the panel's address) in case the power goes. It is removed after a successful save, when the owner answers "yes" to throwing the changes away, when the post goes to the trash, and at logout. Closing the page keeps it; the page "आज" then offers it. Test `vacancies-admin`: "screen: thrown away means gone".
 
 No automatic deletion exists for history, trash or the log.
 

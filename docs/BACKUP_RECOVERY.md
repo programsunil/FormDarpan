@@ -4,7 +4,7 @@ The steps for the owner are in Hindi: [06-Security/04-backup-aur-wapsi.md](../06
 
 | Copy | Contents | When | Made by |
 |---|---|---|---|
-| `02-Website/data/backups` | posts, vacancy list, policy pages, settings, checked sites | first use of the panel each day, before a release | `createStore().backup` in `admin/store.mjs`, called by the panel and by `tools/publish.mjs` |
+| `02-Website/data/backups` | posts, vacancy list, policy pages, settings, checked sites, sites to ask before a link (`ask-first.json`) | first use of the panel each day, before a release | `createStore().backup` in `admin/store.mjs`, called by the panel and by `tools/publish.mjs` |
 | second folder named in the settings | the same files, readable | together with the first, if the folder is there | the same |
 | full copy on USB, locked with a password | the above, all code with its history, guides, activity log, list of sendings | weekly, by the owner | `tools/full-copy.mjs`, `8-poori-copy-USB.bat` |
 | private GitHub repository | finished pages only | every release | `tools/publish.mjs` |
@@ -27,6 +27,7 @@ Owner of all copies and first contact: the site owner. Next step after a failed 
 | What | Test |
 |---|---|
 | backup, look inside, put back, old state kept | `tests/publish.test.mjs`, "restore: looks without touching ..." |
+| checked sites and sites to ask first come back | `tests/admin.test.mjs`, "checked sites and sites that want to be asked ..." |
 | a damaged backup says so at once | `tests/publish.test.mjs`, "a backup that could not be put back ..." |
 | a failed or late second copy is shown | `tests/admin.test.mjs`, "a backup that did not reach the second folder ...", "second folder: calm words ..." |
 | the full copy opens again, holds the log of sendings, and an old Node.js is told so | `tests/publish.test.mjs`, "the locked full copy ...", "the full copy on a Node.js older than 24.7 ..." |
