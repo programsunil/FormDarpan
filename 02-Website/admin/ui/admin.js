@@ -54,9 +54,14 @@ function setup2(r) {
   app.replaceChildren(h('div', { className: 'gate' }, h('form', { className: 'box', onsubmit: act(async () => {
     // After 30 minutes or too many wrong codes this page is dead; going back to the start is the only way on.
     const x = await call('setup-finish', { code: code.value }).catch((e) => { if (/फिर से शुरू/.test(e.message)) { setup('समय निकल गया या बहुत बार गलत कोड डला। फिर से शुरू करें: कागज़ पर लिखे रिकवरी कोड काट दें और मोबाइल ऐप से "Portal Admin" हटा दें। अब सब नए बनेंगे।'); return null; } throw e; });
-    if (!x) return; csrf = x.csrf; await home(); }) },
+    if (!x) return; csrf = x.csrf; loginMade(); }) },
     h('h1', {}, 'दूसरा कदम: फोन जोड़ें'), h('p', {}, 'फोन में Google Authenticator (या ऐसा कोई ऐप) खोलें, + दबाएँ और यह QR स्कैन करें।'), img, h('p', { className: 'hint' }, 'स्कैन न हो तो यह लिखें: ', h('b', {}, r.secret.replace(/(.{4})/g, '$1 '))),
     h('p', {}, h('b', {}, 'रिकवरी कोड: '), 'फोन खो जाए तो इनसे लॉगिन होगा। हर कोड एक बार चलता है। कागज़ पर लिख लें।'), h('ul', { className: 'codes' }, r.codes.map((c) => h('li', {}, c))), h('p', {}, h('label', { className: 'ck' }, ok, 'मैंने रिकवरी कोड कागज़ पर लिख लिए')), field('ऐप में "Portal Admin" के नीचे दिख रहा 6 अंकों का कोड', code), h('button', { className: 'main' }, 'सेटअप पूरा करें'))));
+}
+/** The end of the setup says so in words: without this page people thought they were through one step too early. */
+function loginMade() {
+  app.replaceChildren(h('div', { className: 'gate' }, h('div', { className: 'box', role: 'status' }, h('h1', {}, 'लॉगिन बन गया'), h('p', { className: 'fine' }, 'सेटअप पूरा हुआ और सहेज लिया गया।'), h('p', {}, 'अब पैनल खोलने पर हर बार दो चीज़ें लगेंगी: कागज़ पर लिखा पासवर्ड और फोन वाला 6 अंकों का कोड।'),
+    h('p', {}, h('b', {}, 'अगला काम: '), 'सेटिंग में अपना नाम, शहर और ईमेल भरें। यही साइट पर छपेगा।'), h('button', { type: 'button', className: 'main', onclick: act(async () => { await home(); go('settings', settings); }) }, 'नाम और शहर भरें'), ' ', h('button', { type: 'button', onclick: act(home) }, 'पैनल खोलें'))));
 }
 
 /* ---------- frame ---------- */
