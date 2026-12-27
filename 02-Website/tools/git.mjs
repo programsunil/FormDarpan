@@ -43,7 +43,7 @@ export function plantedIn(cwd) {
 }
 
 /** The address live/ is sent to; publish.mjs asks when it is another one than last time. */
-export const originOf = (cwd) => { try { return /^\s*url\s*=\s*(.+?)\s*$/im.exec(readFileSync(join(cwd, '.git', 'config'), 'utf8'))?.[1] ?? ''; } catch { return ''; } };
+export const originOf = (cwd) => { try { return /^[ \t]*url[ \t]*=[ \t]*(\S.*?)[ \t]*\r?$/im.exec(readFileSync(join(cwd, '.git', 'config'), 'utf8'))?.[1] ?? ''; } catch { return ''; } };
 
 /** Compares what git really holds at `ref` with our files (Map of path -> Buffer, or -> git's fingerprint of it), byte for byte. Returns null if git cannot tell. */
 export function compareTree(git, cwd, ref, files) {

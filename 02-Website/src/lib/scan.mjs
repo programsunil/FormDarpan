@@ -44,7 +44,7 @@ export function scanFiles(files, { site, base, listed = [] }) {
           if (u.host === own) continue;
           if (tag !== 'a' && f !== 'feed.xml') { bad(f, `<${tag}> बाहर की साइट से चीज़ ला रहा है: ${u.host}`); continue; }
           if (/^https:\/\/wa\.me\/\?text=/.test(v)) continue; // our own share button; a wa.me link to a phone number is reported
-          if (!ownLinks.has(u.href)) hosts.add(sharedHost(u.hostname) ? u.hostname + u.pathname + u.search : u.hostname); // where anybody can open a page, the page counts and not the site
+          if (!ownLinks.has(u.href)) hosts.add(sharedHost(u.hostname) && !KNOWN_HOSTS.includes(u.hostname) ? u.hostname + u.pathname + u.search : u.hostname); // where anybody can open a page, the page counts and not the site
         }
       }
     } else if (/^assets\/bharti\..*\.json$/.test(f)) { try { for (const v of JSON.parse(body.toString('utf8'))) for (const u of [v.u, v.a]) if (u) hosts.add(new URL(u).hostname); } catch { bad(f, 'भर्तियों की सूची टूटी है'); }

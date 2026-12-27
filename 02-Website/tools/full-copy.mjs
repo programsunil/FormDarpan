@@ -72,7 +72,7 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
   try { if (unseal(readFileSync(f + '.tmp'), password).files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); } catch (e) { rmSync(f + '.tmp', { force: true }); throw e; } renameSync(f + '.tmp', f);
   // The program that opens the lock goes along: on a new computer nothing else would be there to do it. Only code, nothing secret.
   for (const d of ['admin', 'src', 'tools']) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
-  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).filter((x) => x.slice(11, 21) < day && statSync(join(to, x)).isFile()).sort().slice(0, -7); // the copy just made always stays; files with a later date in their name are left alone and do not count
+  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).filter((x) => x.slice(11, 21) < day && lstatSync(join(to, x)).isFile()).sort().slice(0, -7); // the copy just made always stays; files with a later date in their name are left alone and do not count
   for (const x of old) rmSync(join(to, x));
   // The first page of the panel asks for a new copy after some days. The day is noted now, while the stick is still in; a note that fails does not spoil the copy.
   try { const { backupDir } = JSON.parse(readFileSync(join(root, 'data', 'prefs.json'), 'utf8')); if (backupDir) createStore(root).backupTrouble(backupDir); } catch { /* no second place set, or nothing can be written: the panel looks by itself when it is open */ }
