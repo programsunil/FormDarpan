@@ -62,10 +62,10 @@ ${n > 1 ? html`<nav class="pages" id="pages" aria-label="पेज">${i > 1 ? ht
   });
 }
 
-/** Rows of one state, from the village up to the centre. A level of which `all` holds more than `list` is marked "cut": app.js says so when its rows are over. */
+/** Rows of one state, from the village up to the centre. A level of which `all` holds more than `list` is marked "cut": the number is that of the whole state, a line says that the rest stands in the full list, and app.js says so when its rows are over. */
 export function byLevel(ctx, list, all = list) {
   const has = countBy(all, (r) => r.level);
-  return Object.keys(LEVELS).reverse().map((k) => [k, list.filter((r) => r.level === k)]).filter(([, l]) => l.length).map(([k, l]) => html`<section class="lvl${has.get(k) > l.length ? ' cut' : ''}"><h2>${LEVELS[k]} <i>${inr(l.length)}</i></h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol></section>`);
+  return Object.keys(LEVELS).reverse().map((k) => [k, list.filter((r) => r.level === k)]).filter(([, l]) => l.length).map(([k, l]) => html`<section class="lvl${has.get(k) > l.length ? ' cut' : ''}"><h2>${LEVELS[k]} <i>${inr(has.get(k))}</i></h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol>${has.get(k) > l.length ? html`<p class="note rest">जो पहले बंद होंगी, वे यहाँ हैं। बाकी पूरी सूची में हैं।</p>` : ''}</section>`);
 }
 export const eligible = (list, q) => list.filter((r) => canApply(q, r.quals));
 export { QUALS, longDay };

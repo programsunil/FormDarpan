@@ -8,7 +8,7 @@
 
   /** Counts every "days left" again: the page may have been built days ago, or the reader comes back to it the next morning. */
   function count() {
-    const phone = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), now = phone < made ? made : phone; if (now === today) return; today = now; let gone = 0; // date in India; a clock that is behind the page is wrong
+    const phone = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), now = phone < made ? made : phone; if (now === today) return; today = now; let gone = 0; const lost = new Map(); // date in India; a clock that is behind the page is wrong
     for (const el of $$('.chip[data-to]')) {
       const from = el.dataset.from, to = el.dataset.to;
       if (from && today < from) continue;
@@ -17,7 +17,7 @@
       el.className = 'chip ' + key; el.textContent = text;
     }
     for (const c of $$('.d[data-end]')) {
-      const n = days(c.dataset.end); if (n < 0) { c.closest('li')?.remove(); gone++; continue; }
+      const n = days(c.dataset.end); if (n < 0) { const s = c.closest('.lvl'); lost.set(s, (lost.get(s) || 0) + 1); c.closest('li')?.remove(); gone++; continue; }
       c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही' : 'दिन';
     }
     for (const s of $$('[data-left]')) { const n = days(s.dataset.left); s.textContent = n < 0 ? 'बंद हो गई' : n < 1 ? 'आज तक ही' : n + ' दिन बाकी'; }
@@ -27,8 +27,9 @@
     // Numbers of an earlier day: the rows in sight are counted again, what cannot be counted here goes, and the big number says of which day it is.
     if (made && made < today) {
       for (const s of $$('.lvl')) {
-        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length; if (!box) continue; if (i) { i.textContent = n.toLocaleString('en-IN'); i.hidden = !n; }
+        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length; if (!box) continue; if (i) { i.textContent = (s.classList.contains('cut') ? Number(i.textContent.replace(/\D/g, '')) - (lost.get(s) || 0) : n).toLocaleString('en-IN'); i.hidden = !n; }
         // "cut": the page carries only the first of them, the others stand in the full list behind a.more.
+        if (!n) $('.rest', s)?.remove();
         if (!n) box.replaceWith(make('p', 'empty', s.classList.contains('cut') ? 'यहाँ दिखाई गई भर्तियों की आखिरी तारीख निकल चुकी है। और खुली भर्तियाँ पूरी सूची में हैं।' : 'यहाँ की सब भर्तियों की आखिरी तारीख निकल चुकी है।'));
       }
       // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.

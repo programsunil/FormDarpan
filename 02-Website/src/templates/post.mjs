@@ -128,7 +128,7 @@ ${channels.length ? html`<p class="note">नई सूचना सीधे च
 <div class="w after">
 ${siblings.length ? html`<section class="news"><h2>इसी भर्ती की दूसरी सूचनाएँ</h2><ul>${siblings.map((x) => newsItem(ctx, x))}</ul></section>` : ''}
 ${ctx.groups.exam[examKey(p.exam)] ? html`<p class="all"><a href="/pariksha/${examKey(p.exam)}/">${examName(examKey(p.exam))} की सभी सूचनाएँ, हर साल की</a></p>` : ''}
-${more.length ? html`<section class="lvl"><h2>${STATES[p.state]} की और भर्तियाँ</h2>${rows(ctx, more)}</section>` : ''}
+${more.length ? html`<section class="lvl${ctx.biggest[p.state].length > more.length ? ' cut' : ''}"><h2>${STATES[p.state]} की और भर्तियाँ</h2>${rows(ctx, more)}${ctx.groups.state[p.state] ? html`<a class="more" href="/state/${p.state}/">${STATES[p.state]} की सभी खुली भर्तियाँ</a>` : ''}</section>` : ''}
 ${related.length ? html`<section class="news"><h2>ये भी देखें</h2><ul>${related.map((x) => newsItem(ctx, x))}</ul></section>` : ''}</div>`;
   return layout(ctx, { cls: buttons.length ? 'one bar' : 'one', title: name, desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'आवेदन बंद हो चुका है। ' : ''}${p.summary}`), path: `/${p.slug}/`, body, ogType: 'article', noindex: p.sample, modified: p.updatedOn || p.createdOn, crumbs, ld: p.sample ? [] : postLd(ctx, { ...p, title: name }) });
 }
