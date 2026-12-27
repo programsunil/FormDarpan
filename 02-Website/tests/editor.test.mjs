@@ -27,7 +27,7 @@ function open(p, was = p?.slug ?? '', ask = () => true, answer = null) {
 const same = (p) => { const { checkedOn, checkedBy, publishedOn, createdOn, updatedOn, changes, status, ...rest } = cleanPost(p); return rest; };
 
 test('opening and saving a post in the editor changes nothing, for every real post and for the difficult cases', () => {
-  const odd = cleanPost(post({ tentative: ['examDate'], cancelled: true, otherDates: [{ label: 'स्किल टेस्ट', text: 'जल्द' }], fees: [{ label: 'SC / ST', amount: '₹25' }], links: [{ kind: 'admit', from: '2027-02-01' }], tables: [{ title: '', head: ['', 'UR', 'EWS'], rows: [['बिहार', '1', ''], ['', '2', '3'], ['', '4', ''], ['', '', '5']] }, { title: 'क', head: ['पद', ''], rows: [['x', 'y']] }] }));
+  const odd = cleanPost(post({ tentative: ['examDate'], cancelled: true, noExam: true, otherDates: [{ label: 'स्किल टेस्ट', text: 'जल्द' }], fees: [{ label: 'SC / ST', amount: '₹25' }], links: [{ kind: 'admit', from: '2027-02-01' }], tables: [{ title: '', head: ['', 'UR', 'EWS'], rows: [['बिहार', '1', ''], ['', '2', '3'], ['', '4', ''], ['', '', '5']] }, { title: 'क', head: ['पद', ''], rows: [['x', 'y']] }] }));
   const all = [odd, ...loadPosts(join(ROOT, 'content/posts'))]; assert.ok(all.length > 10);
   for (const p of all) { const back = JSON.parse(JSON.stringify(open(p).T.now())); assert.deepEqual(same(back), same(p), p.slug); assert.deepEqual(lost(back), [], p.slug); }
 });

@@ -35,8 +35,8 @@ const TWINS = {
 const BUTTON_ORDER = ['apply', 'login', 'admit', 'result', 'key', 'notification', 'syllabus', 'official'];
 
 function route(ctx, p, siblings) {
-  // An apprentice is mostly chosen from the marks of school and ITI. An admit card or an exam is only shown when the notice gives its day.
-  const merit = /apprentice|अप्रेंटिस/i.test(`${p.title} ${p.titleHi}`);
+  // Chosen from marks or an interview: an admit card or an exam is only shown when the notice gives its day.
+  const merit = p.noExam;
   const stations = [
     ['applyStart', 'Form शुरू', 'job'],
     ['applyEnd', 'Last Date', 'job'],

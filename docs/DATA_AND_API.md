@@ -55,6 +55,7 @@ Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
 | `status` | `draft` or `published` | Anything else becomes `draft` |
 | `sample` | boolean | Left out of the live site |
 | `featured` | boolean | |
+| `noExam` | boolean | No written exam: chosen from marks or an interview. The status line then shows no "Admit Card" and "Exam" still to come and calls the last step Merit List |
 | `cancelled` | boolean | Recruitment cancelled; for `job` and `admission` it also hides the matching vacancy row |
 | `title` | text, 140 | At least 10; no `<` or `>`; warning above 75 |
 | `titleHi` | text, 160 | |

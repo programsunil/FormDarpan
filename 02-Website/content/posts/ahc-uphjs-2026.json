@@ -1,0 +1,318 @@
+{
+  "slug": "ahc-uphjs-2026",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "UP HJS Recruitment 2026: 105 पद, Last Date 15 मार्च 2027",
+  "titleHi": "UP उच्चतर न्यायिक सेवा में सीधी भर्ती, वकील और Judicial Officer के लिए",
+  "shortTitle": "UP HJS भर्ती 2026 (105 पद)",
+  "org": "Allahabad High Court (इलाहाबाद उच्च न्यायालय)",
+  "advtNo": "",
+  "state": "uttar-pradesh",
+  "quals": [
+    "law"
+  ],
+  "exam": "ahc-uphjs-2026",
+  "totalPosts": 105,
+  "summary": "यह भर्ती सिर्फ उन वकीलों और Judicial Officer के लिए है जिनके पास कम से कम 7 साल का लगातार अनुभव है; सिर्फ LLB की Degree से Form नहीं भर सकते। UP Higher Judicial Service में 105 पद हैं, जो घट या बढ़ सकते हैं, और SC, ST, OBC, EWS और PwBD का आरक्षण सिर्फ UP वालों को मिलेगा। Online Form 15 फरवरी 2027 से 15 मार्च 2027 की रात 11:59 बजे तक भरे जाएँगे।",
+  "dates": {
+    "applyStart": "2027-02-15",
+    "applyEnd": "2027-03-15",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form बंद होने का समय",
+      "text": "15 मार्च 2027, रात 11:59 बजे। इसके बाद Link बंद हो जाएगा"
+    },
+    {
+      "label": "7 साल का अनुभव किस दिन तक गिना जाएगा",
+      "text": "Form की Last Date, यानी 15 मार्च 2027 तक"
+    },
+    {
+      "label": "Fee की Last Date",
+      "text": "Notice में अलग से नहीं दी गई"
+    },
+    {
+      "label": "Prelims Exam",
+      "text": "तारीख बाद में बताई जाएगी"
+    },
+    {
+      "label": "विस्तृत Notice, Syllabus और Form भरने का तरीका",
+      "text": "बाद में High Court की Website पर आएगा। दिन नहीं दिया गया"
+    },
+    {
+      "label": "Notice की तारीख",
+      "text": "23 दिसंबर 2026 (Signature के साथ), Website पर 24 दिसंबर को आया"
+    }
+  ],
+  "fees": [
+    {
+      "label": "UR (General), OBC और EWS",
+      "amount": "₹2,000"
+    },
+    {
+      "label": "SC और ST, सिर्फ UP के",
+      "amount": "₹1,500"
+    },
+    {
+      "label": "PwBD जो UR, OBC या EWS में हैं, सिर्फ UP के",
+      "amount": "₹750"
+    },
+    {
+      "label": "PwBD जो SC या ST में हैं, सिर्फ UP के",
+      "amount": "₹500"
+    },
+    {
+      "label": "UP से बाहर के सभी उम्मीदवार, किसी भी वर्ग के",
+      "amount": "₹2,000"
+    }
+  ],
+  "feeNote": "Fee किस तरह जमा होगी, यह विस्तृत Notice में आएगा। महिलाओं के लिए Fee में अलग छूट Notice में नहीं है। Fee वापस होगी या नहीं, यह भी इस Notice में नहीं दिया गया; 2023 की भर्ती में जमा Fee वापस नहीं होती थी।",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": 35,
+    "max": 45,
+    "note": "उम्र Form भरने (Application) के दिन गिनी जाएगी। उस दिन 35 साल पूरे हो चुके हों और 45 साल पूरे न हुए हों। UP के SC, ST, OBC और PwBD के लिए ऊपर की सीमा 3 साल ज़्यादा है: 48 साल पूरे न हुए हों। EWS और दूसरे राज्य वालों को यह छूट नहीं है। जन्म की तारीखें Notice में नहीं दी गईं। हमारे हिसाब से बिना छूट वाले का जन्म इनके बीच हो (दोनों दिन शामिल): 15 फरवरी 2027 को Form भरें तो 16 फरवरी 1982 से 15 फरवरी 1992; 15 मार्च 2027 को भरें तो 16 मार्च 1982 से 15 मार्च 1992। UP के छूट वाले वर्गों के लिए 1982 की जगह 1979 होगा। 2023 की भर्ती में उम्र 1 जनवरी 2024 को गिनी गई थी। इसलिए आपकी उम्र सीमा के पास है तो विस्तृत Notice में यह दिन फिर देख लें।"
+  },
+  "tables": [
+    {
+      "title": "किस वर्ग के कितने पद",
+      "head": [
+        "वर्ग",
+        "कुल पद",
+        "इनमें महिलाओं के",
+        "इनमें PwBD के"
+      ],
+      "rows": [
+        [
+          "UR (General)",
+          "43",
+          "8",
+          "1"
+        ],
+        [
+          "OBC",
+          "28",
+          "5",
+          "1"
+        ],
+        [
+          "SC",
+          "22",
+          "4",
+          "0"
+        ],
+        [
+          "EWS",
+          "10",
+          "2",
+          "0"
+        ],
+        [
+          "ST",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "कुल",
+          "105",
+          "19",
+          "2"
+        ]
+      ]
+    },
+    {
+      "title": "2023 की भर्ती का Exam Pattern (2026 का अभी नहीं आया)",
+      "head": [
+        "चरण",
+        "अंक",
+        "समय",
+        "पास होने के लिए"
+      ],
+      "rows": [
+        [
+          "Prelims: 100 सवाल, सही जवाब चुनने वाले (MCQ)",
+          "100",
+          "2 घंटे",
+          "45%"
+        ],
+        [
+          "Mains Paper 1: General Awareness & Legal Language",
+          "100",
+          "3 घंटे",
+          "40%"
+        ],
+        [
+          "Mains Paper 2: Law-I",
+          "200",
+          "3 घंटे",
+          "40%"
+        ],
+        [
+          "Mains Paper 3: Law-II",
+          "200",
+          "3 घंटे",
+          "40%"
+        ],
+        [
+          "Mains Paper 4: Law-III",
+          "200",
+          "3 घंटे",
+          "40%"
+        ],
+        [
+          "Mains के चारों Paper मिलाकर",
+          "700",
+          "-",
+          "45%"
+        ],
+        [
+          "Interview",
+          "100",
+          "-",
+          "45%"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "2026 के Notice में सिर्फ Prelims का नाम है। उसकी तारीख बाद में बताई जाएगी।",
+    "आगे के चरण, अंक और Syllabus विस्तृत Notice के साथ High Court की Website पर आएँगे।",
+    "2023 की भर्ती में क्रम यह था: Prelims, फिर Mains के 4 Paper, फिर Interview।",
+    "2023 में हर वर्ग में पदों के 20 गुना तक लोग Mains के लिए और 3 गुना तक Interview के लिए बुलाने का नियम था।",
+    "2023 में Final Merit List Mains और Interview के अंक जोड़कर बनाने का नियम था। Prelims के अंक उसमें नहीं जुड़ते थे।"
+  ],
+  "howTo": [
+    "पहले अपनी बातें मिला लें: 7 साल का अनुभव और उम्र। वकील पिछले 3 साल के मुकदमों की गिनती भी देख लें।",
+    "High Court की Website पर Recruitment Page देखते रहें। विस्तृत Notice, Syllabus और \"How to Apply\" वहीं आएगा। Form भरने से पहले उसे पढ़ें।",
+    "15 फरवरी 2027 से 15 मार्च 2027, रात 11:59 बजे तक Form सिर्फ Online, www.allahabadhighcourt.in पर भरें। किसी और तरीके से भेजा Form नहीं लिया जाएगा।",
+    "2023 में ऐसा था: Form भरकर \"SUBMIT\" दबाने पर Login Id और Password मिलता था। इसके बाद कोई सुधार नहीं हो सकता था।",
+    "2023 में ऐसा था: Login करके \"Upload Photo & Signature\" से रंगीन Passport Size Photo (20 KB से ज़्यादा, 50 KB से कम) और Signature (10 KB से ज़्यादा, 20 KB से कम) देने थे, सिर्फ JPG या JPEG में।",
+    "2023 में ऐसा था: \"Make Fee Payment\" से SBI के पोर्टल पर Online Fee भरनी थी और रसीद का Print रखना था।",
+    "2023 में ऐसा था: \"Application Printout/Reprint\" से Form का Print लेकर, District & Sessions Judge या High Court के Registrar से आगे बढ़वाकर (Forward), सभी कागज़ों के साथ अलग Last Date तक जमा करना था। UP से बाहर वकालत करने वालों को इसे सीधे Allahabad High Court भेजना था। Print समय पर न पहुँचे तो Form नहीं माना जाता था।",
+    "2023 वाले कदम सिर्फ तैयारी के लिए लिखे हैं। वह भर्ती सिर्फ वकीलों के लिए थी, Judicial Officer के लिए नहीं। 2026 में Photo का Size, Fee का तरीका और Print भेजने का नियम बदल सकता है, इसलिए विस्तृत Notice को ही मानें।"
+  ],
+  "documents": [
+    "मुकदमे खुद लड़ने का Certificate (2026 के Notice में बताया गया है)। यह District & Sessions Judge, High Court के Registrar General या Registrar, या Supreme Court के Secretary General दे सकते हैं",
+    "10th का Certificate या Marksheet, जिसमें जन्म तिथि हो (2023 की सूची से)",
+    "Degree और हर साल की Marksheet (2023 की सूची से)",
+    "Bar Council में Registration की कॉपी (2023 की सूची से)",
+    "वकालत के पूरे अनुभव का Certificate, तय Format में, साल, महीने और दिन के साथ (2023 की सूची से)",
+    "SC, ST, OBC, EWS या PwBD का Certificate और UP का Domicile Certificate, अगर आरक्षण लेना है (2023 की सूची से)",
+    "District & Sessions Judge या High Court के Registrar का चरित्र Certificate, और दो ज़िम्मेदार लोगों के चरित्र Certificate, 6 महीने से पुराने नहीं (2023 की सूची से)",
+    "Photo वाला पहचान पत्र, जिसका नंबर Form में लिखा हो (2023 की सूची से)",
+    "Fee की रसीद का Print (2023 की सूची से)",
+    "Judicial Officer को कौन से कागज़ देने हैं, यह 2026 के Notice में नहीं दिया गया। 2023 की सूची वकीलों के लिए थी"
+  ],
+  "body": "## अभी क्या आया है और क्या बाकी है\n- यह छोटा Notice है, 2 Page का। इसमें पद, Qualification, उम्र, Fee और Form की तारीखें हैं।\n- Syllabus, Form भरने का तरीका, Fee जमा करने का तरीका और Prelims की तारीख बाद में आएगी।\n- इस Page पर जहाँ 2023 लिखा है, वह पिछली भर्ती के Official कागज़ों से है। 2026 में वह बदल सकता है।\n- 2023 की भर्ती सिर्फ वकीलों के लिए थी। इस बार Judicial Officer भी Form भर सकते हैं।\n\n## वकील के लिए शर्तें\n- 15 मार्च 2027 तक कम से कम 7 साल की लगातार वकालत।\n- केंद्र या राज्य सरकार की नौकरी में पहले से न हों।\n- पिछले 3 साल में किसी Court या Tribunal में खुद मुकदमे लड़े हों: UR और EWS के लिए कम से कम 30, SC, ST और OBC के लिए कम से कम 24।\n- ये 3 साल Notice छपने के साल से पीछे गिने जाएँगे। ठीक किस तारीख से किस तारीख तक, यह Notice में नहीं दिया गया।\n\n## मुकदमों की गिनती ऐसे होगी\n- एक साथ जुड़े (bunch या tagged) या एक जैसे मुकदमे मिलाकर एक ही मुकदमा गिना जाएगा।\n- \"खुद लड़े\" का मतलब है कि वकालतनामा देकर वकील के रूप में लगातार काम किया हो। किसी और वकील के साथ मिलकर वकालतनामा दिया हो, तो सिर्फ इस वजह से बाहर नहीं होंगे।\n- APO, APP, PO, PP, ADPO, ADGC, Standing Counsel और Additional Government Advocate जैसे वकील, जो वकालतनामा नहीं देते, उन्हें लड़े हुए मुकदमों के आधार पर Certificate मिल सकता है। जिस अधिकारी के नीचे वे काम करते हैं, वह इसकी पुष्टि करेगा।\n\n## Judicial Officer के लिए शर्तें\nइन दोनों में से कोई एक बात हो, 15 मार्च 2027 तक:\n- PCS (J) में आने से पहले 7 साल या ज़्यादा की लगातार वकालत पूरी की हो। इसमें सरकारी वकील और Public Prosecutor भी गिने जाते हैं।\n- न्यायिक सेवा में हों या रह चुके हों, और वकालत और न्यायिक सेवा मिलाकर 7 साल या ज़्यादा का लगातार अनुभव हो।\n\n## Bihar और दूसरे राज्य वाले ध्यान दें\n- दूसरे राज्य के उम्मीदवार Form भर सकते हैं। Notice में उनके लिए अलग से ₹2,000 Fee लिखी है।\n- SC, ST, OBC, EWS और PwBD का आरक्षण सिर्फ UP वालों को मिलेगा। उम्र की 3 साल की छूट भी सिर्फ UP के SC, ST, OBC और PwBD को है।\n- दूसरे राज्य के SC, ST या OBC वकील के लिए 24 मुकदमे काफी होंगे या 30 चाहिए, यह Notice में साफ नहीं लिखा है। 2023 की भर्ती में दूसरे राज्य वालों को UR माना गया था।\n\n## पदों के बारे में\n- 105 की संख्या पक्की नहीं है। Notice में लिखा है कि पद घट या बढ़ सकते हैं।\n- महिलाओं के 19 और PwBD के 2 पद कुल 105 के अंदर ही हैं।\n- महिलाओं के पदों पर High Court में चल रही Special Appeal 675/2019 का अंतिम फैसला लागू होगा। ये पद सिर्फ UP की महिलाओं के लिए हैं या दूसरे राज्य की महिलाओं के लिए भी, यह Notice में साफ नहीं लिखा है।\n- PwBD के दोनों पद Locomotor Disability (हाथ, पैर या चलने-फिरने से जुड़ी दिव्यांगता) के लिए हैं।\n\n## वेतन\n- Pay Scale ₹1,44,840 से ₹1,94,660। भत्ते और Probation का समय इस Notice में नहीं दिया गया।\n\n## 2023 में Exam कैसा था\n- Prelims में गलत जवाब पर अंक नहीं कटते थे।\n- Question Paper Hindi और English दोनों में थे। Mains में लिखकर जवाब देने थे, Hindi या English में।\n- Law-I: संविधान, CPC, Contract, संपत्ति और दूसरे दीवानी कानून।\n- Law-II: CrPC और BNSS, IPC और BNS, NDPS, POCSO और दूसरे आपराधिक कानून।\n- Law-III: हिंदू और मुस्लिम कानून, UP Revenue Code, किराया, ज़मीन और Arbitration जैसे कानून।\n- PwBD को लिखने वाला सहायक (Scribe) या अलग से समय नहीं दिया गया था।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Online Form, High Court की Website पर",
+      "url": "",
+      "from": "2027-02-15"
+    },
+    {
+      "kind": "notification",
+      "label": "Notice (PDF, 2 Page, English में)",
+      "url": "https://www.allahabadhighcourt.in/event/event_28021_24-12-2026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "High Court का Recruitment Page (आगे के Notice यहीं आएँगे)",
+      "url": "https://www.allahabadhighcourt.in/calendar/itemWiseList.jsp?group=7",
+      "from": ""
+    },
+    {
+      "kind": "syllabus",
+      "label": "2023 का Exam Pattern और Syllabus (PDF)",
+      "url": "https://apps.allahabadhighcourt.in/hjs/syll_event_18032_14-03-2024.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "2023 की भर्ती के Instructions और Certificate का Format (PDF)",
+      "url": "https://apps.allahabadhighcourt.in/hjs/inst_event_18030_14-03-2024.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "2023 में Form भरने का तरीका (PDF)",
+      "url": "https://apps.allahabadhighcourt.in/hjs/howto_event_18031_14-03-2024.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "Allahabad High Court की Website",
+      "url": "https://www.allahabadhighcourt.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "LLB अभी पूरी हुई है, क्या Form भर सकते हैं?",
+      "a": "नहीं। वकील के रूप में कम से कम 7 साल की लगातार वकालत चाहिए, और पिछले 3 साल में खुद लड़े हुए 30 मुकदमे (SC, ST और OBC के लिए 24)। कम से कम उम्र भी 35 साल है।"
+    },
+    {
+      "q": "क्या Bihar के वकील Form भर सकते हैं?",
+      "a": "हाँ। पर SC, ST, OBC, EWS और PwBD का आरक्षण सिर्फ UP वालों को है। उम्र की 3 साल की छूट भी सिर्फ UP के SC, ST, OBC और PwBD को है। UP से बाहर के हर उम्मीदवार की Fee ₹2,000 है।"
+    },
+    {
+      "q": "सरकारी नौकरी वाले Form भर सकते हैं?",
+      "a": "वकील वाले रास्ते से नहीं: उसमें केंद्र या राज्य सरकार की नौकरी में न होना ज़रूरी है। Judicial Officer के लिए Notice में अलग शर्तें हैं और वे Form भर सकते हैं। APO और PP जैसे सरकारी वकीलों के अनुभव Certificate की बात Notice में अलग से लिखी है, इसलिए वे विस्तृत Notice में अपनी शर्त देख लें।"
+    },
+    {
+      "q": "Prelims कब होगा और Syllabus कहाँ है?",
+      "a": "दोनों बाद में High Court की Website पर आएँगे। तब तक 2023 का Syllabus देखा जा सकता है, उसका Link ऊपर है। 2026 में वह बदल सकता है।"
+    },
+    {
+      "q": "क्या Form का Print भी भेजना होगा?",
+      "a": "2026 के Notice में इस पर कुछ नहीं लिखा है। 2023 में Print और कागज़ भेजना ज़रूरी था। इस बार का नियम विस्तृत Notice में देखें।"
+    }
+  ],
+  "practice": [],
+  "sources": [
+    {
+      "name": "Allahabad High Court का Notice: Direct Recruitment to UP Higher Judicial Service 2026",
+      "url": "https://www.allahabadhighcourt.in/event/event_28021_24-12-2026.pdf",
+      "date": "2026-12-23"
+    },
+    {
+      "name": "High Court का Recruitment Page (24 दिसंबर 2026 की सूची)",
+      "url": "https://www.allahabadhighcourt.in/calendar/itemWiseList.jsp?group=7",
+      "date": ""
+    },
+    {
+      "name": "2023 की भर्ती: Exam Pattern और Syllabus",
+      "url": "https://apps.allahabadhighcourt.in/hjs/syll_event_18032_14-03-2024.pdf",
+      "date": ""
+    },
+    {
+      "name": "2023 की भर्ती: Instructions",
+      "url": "https://apps.allahabadhighcourt.in/hjs/inst_event_18030_14-03-2024.pdf",
+      "date": ""
+    },
+    {
+      "name": "2023 की भर्ती: How to Apply",
+      "url": "https://apps.allahabadhighcourt.in/hjs/howto_event_18031_14-03-2024.pdf",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "publishedOn": "",
+  "updatedOn": "2026-12-28",
+  "changes": []
+}
