@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import vm from 'node:vm';
 import * as totp from '../admin/totp.mjs';
 import { qr } from '../admin/qr.mjs';
 import { createAuth, passwordProblem, SCRYPT, ARGON } from '../admin/auth.mjs';
+import { ROOT } from './helpers.mjs';
 
 const PW = 'neela-hathi-udta-patang', cost = { N: 1024, r: 8, p: 1 }; // light setting: only the tests use it
 async function ready(t) {
@@ -127,4 +129,14 @@ test('a new login uses Argon2id; one made with scrypt goes on working; an old No
   const d = mkdtempSync(join(tmpdir(), 'auth-')); t.after(() => rmSync(d, { recursive: true, force: true })); assert.deepEqual(ARGON, { alg: 'argon2id', m: 65536, t: 3, p: 1 });
   for (const [name, cost] of [['new', { ...ARGON, m: 64, t: 1 }], ['old', { N: 1024, r: 8, p: 1 }]]) { const f = join(d, name + '.json'), a = createAuth(f, { cost }), s = await a.setupStart(a.setupCode, 'neela-hathi-udta-patang'); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000))); const rec = JSON.parse(readFileSync(f, 'utf8')); assert.equal(rec.cost.alg, cost.alg); const again = createAuth(f, { now: () => Date.now() + 90e3 }); assert.ok((await again.login('neela-hathi-udta-patang', totp.codeAt(s.secret, Math.floor((Date.now() + 90e3) / 30000)))).id, name); await assert.rejects(createAuth(f, { now: () => Date.now() + 200e3 }).login('galat-password-yahan', totp.codeAt(s.secret, Math.floor((Date.now() + 200e3) / 30000))), /गलत/); }
   const f = join(d, 'real.json'), a = createAuth(f), t0 = performance.now(), s = await a.setupStart(a.setupCode, 'neela-hathi-udta-patang'); a.setupFinish(totp.codeAt(s.secret, Math.floor(Date.now() / 30000))); assert.equal(JSON.parse(readFileSync(f, 'utf8')).cost.alg, 'argon2id'); assert.ok(performance.now() - t0 > 20, 'a guess has to cost time');
+});
+test('the button that makes a password: strong every time, into both fields, nowhere else, and gone from the screen when told', async () => {
+  class El { constructor(tag) { this.tagName = tag.toUpperCase(); this.kids = []; this.on = {}; this.attrs = {}; this.value = ''; this.className = ''; this.t = ''; } set textContent(v) { this.t = v; this.kids = []; } get textContent() { return this.t; } append(...k) { this.kids.push(...k); } replaceChildren(...k) { this.kids = k; } addEventListener(n, f) { this.on[n] = f; } setAttribute(k, v) { this.attrs[k] = v; } *all() { yield this; for (const k of this.kids) if (k instanceof El) yield* k.all(); } }
+  const app = new El('div'), sent = [], kept = [], ctx = vm.createContext({ document: { createElement: (t) => new El(t), getElementById: () => app }, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, crypto: globalThis.crypto, Uint8Array, localStorage: { getItem: () => null, setItem: (...x) => kept.push(x), removeItem() {} }, navigator: {}, URL, Intl, console, fetch: async (u, o) => { sent.push(u + (o?.body ?? '')); return { ok: true, status: 200, json: async () => ({ csrf: 'x', ready: false }) }; } });
+  vm.runInContext(readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8') + '\n;globalThis.T = { makePassword, maker };', ctx); for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+  const made = Array.from({ length: 3000 }, () => ctx.T.makePassword()); assert.equal(new Set(made).size, 3000); for (const p of made) { assert.match(p, /^(?:[a-hjkmnp-tw-z]{4}-){4}[a-hjkmnp-tw-z]{4}$/); assert.equal(passwordProblem(p), '', 'a made password was refused'); }
+  const count = {}; for (const c of made.join('').replaceAll('-', '')) count[c] = (count[c] ?? 0) + 1; const n = Object.values(count), even = 60000 / 21; assert.equal(n.length, 21); assert.ok(n.every((x) => Math.abs(x - even) < even * 0.15), 'every sign equally often');
+  const all = [...app.all()], pw = all.filter((e) => e.tagName === 'INPUT' && e.attrs.type === 'password'), b = all.find((e) => e.tagName === 'BUTTON' && e.kids[0] === 'मज़बूत पासवर्ड बना दो'), show = all.find((e) => e.className === 'made'); assert.equal(pw.length, 2); assert.ok(b, 'the setup page has the button');
+  b.on.click(); assert.equal(pw[0].value, pw[1].value); assert.equal(show.textContent, pw[0].value); assert.equal(passwordProblem(pw[0].value), ''); assert.equal(sent.length, 1, 'only the greeting was sent'); assert.equal(kept.length, 0, 'nothing is kept in the browser');
+  const i1 = new El('input'), i2 = new El('input'), m = ctx.T.maker(i1, i2); m.kids[0].on.click(); assert.ok(i1.value && m.kids[1].textContent === i1.value); m.forget(); assert.equal(m.kids[1].textContent + m.kids[2].textContent, '');
 });
