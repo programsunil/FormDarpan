@@ -368,7 +368,7 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `telegram-sent.json` | Fingerprint and day of the last 500 messages sent |
 | `preview/`, `preview.build-files.json` | The last draft that was looked at |
 | `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`checkLinks()`) |
-| `notices.json` | Written only by `tools/find-notices.mjs`. `sites`: per host the last reading, why it failed, its lists (searched anew every 7 days), robots.txt, and fingerprints of the notices seen (kept 200 days, at most 8000). `items`: new notices, kept 60 days or until 30 days after the site takes them down, at most 300 per site and 4000 in all; `last`: the last round and what the owner should know of it; `on`: the last round over all sites |
+| `notices.json` | Written only by `tools/find-notices.mjs`. `sites`: per host the last reading, why it failed, its lists (searched anew every 7 days), robots.txt, and fingerprints of the notices seen (kept 200 days, at most 8000). `items`: new notices, kept until 30 days after the site takes them down, or 60 days where it names no day, at most 300 per site and 4000 in all; `last`: the last round and what the owner should know of it; `on`: the last round over all sites |
 | `notices.json.kharab` | A memory that could not be read, put aside by the next round |
 | `notices-seen.json` | Written only by the panel (`admin/notices.mjs`): notices put aside, and whether the daily round is on |
 | `notices.lock` | While a round runs: process number, start, progress |
