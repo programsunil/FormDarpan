@@ -123,6 +123,8 @@ Text gets smaller than that in two layouts only: 0.7rem when the reader's letter
 |---|---|
 | default | Phone layout, bar at the bottom |
 | width up to 319px | Smaller menu labels and home number |
+| width up to 47.99em | Two links of one kind (`.act.twins`) have long names: one button leads to the list of links instead |
+| width up to 22em | Bar of a post: 48px buttons, side by side with the same width, without the web address |
 | width up to 374px | Smaller home title; "notice" and "form" links of a row go below |
 | width up to 959px | Room kept above the bottom bar. With ads on, the bar stops floating (`.has-ads`) |
 | width from 480px | Bigger ad space |
@@ -152,7 +154,7 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Filter sheet | `filters()` in `vacancies.mjs` | `#sift`, `.keys` |
 | Vacancy sheet | `open()` in `app.js` | `#one` |
 | Big day counter with bar | `clock()` in `post.mjs` | `.big`, `.til`, `.ends` |
-| Action bar, contents bar of a post | `postPage()` in `post.mjs` | `.act`, `.toc` |
+| Action bar, contents bar of a post. The bar is one line high on a phone (section 5) | `postPage()` in `post.mjs` | `.act`, `.act.twins`, `.toc` |
 | Stages of a recruitment | `route()` in `post.mjs` | `.route` |
 | Practice questions with the answer folded away | `postPage()` in `post.mjs` | `.quiz` |
 | Tables, scroll inside their own box | `table()` in `post.mjs`, `md()` in `../lib/markdown.mjs` | `.tw`, `.num`, `.wide` |
@@ -170,6 +172,8 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Focus | 3px ring, shown for keyboard use (`:focus-visible`) |
 | Chosen | `aria-current`, `aria-pressed` or `:checked`, with an underline, tick, filled circle or icon, or another label besides colour |
 | Disabled | Level button without entries (`run()` in `list.js`) |
+| Page opened on a later day | Rows and days that are over go. Totals of the list are counted down from the day strip (`late()` in `list.js`, `data-n` holds the posts of a day), the number of a level from its rows in sight (`count()` in `app.js`). Numbers that need the whole list (schooling, state, level) go until the list is loaded; the big number of the home page names its day. The calendar button goes with the last date |
+| Clock of the phone behind the page | Days are counted from the day the page was made. Every page that counts days names that day in its foot (`.foot time`, set in `layout()`); `app.js` and `lookup.js` read it there |
 | Loading | "List is coming" after 350ms (`run()` in `list.js`) |
 | Failed or offline | Reason and "try again" button, choices kept (`failed` in `lookup.js`); `/offline/` page (`offlinePage()`) |
 | Nothing found | Message on the list, a button that clears the filters, one-letter spelling help (`guess` in `lookup.js`) |
@@ -187,7 +191,16 @@ Goal: WCAG 2.2 AA. The public text is `02-Website/content/pages/accessibility.md
 
 In the code: skip link (`layout()`); one `h1` and one `main` per page, enforced by the scan (`page()` in `02-Website/src/lib/strict.mjs`); labels on fields; native `<dialog>`, which brings Escape and focus handling; `lang="en"` on titles without Hindi letters (`langOf()` in `02-Website/src/lib/util.mjs`); tables with column headers in a scroll box that the keyboard can reach (`table()` in `post.mjs`); the page moves when a fixed bar would cover the focused item (the `focusin` listener in `app.js`).
 
-Tests in `access`: "colours: every pair of text and ground can be read" and "every page: language, one heading, no level left out".
+Tests in `access`: "colours: every pair of text and ground can be read", "every page: language, one heading, no level left out" and "the bar at the foot of a post is one line high on a phone". Tests in `pages` open finished pages on another day in a small stand-in for a browser: "opened three days after it was made", "a phone whose clock is behind", "the calendar button goes when the last date is over".
+
+The bar of a post, measured in Edge on 27 December 2026 on all 29 posts of the build (highest bar; buttons never under 48px):
+
+| Screen | Before | Now |
+|---|---|---|
+| 320 x 568 | 184px, 32 % | 57px, 10 % |
+| 360 x 640 | 136px, 21 % | 65px, 10 % |
+| 360 x 640, letters 1.25 times | 224px, 35 % | 79px, 12 % |
+| 390 x 844 | 136px, 16 % | 65px, 8 % |
 
 **Not verified:** NVDA, TalkBack or VoiceOver; real phones; axe or Lighthouse; Firefox and Safari. Official PDFs are not ours and many are scans.
 
@@ -207,7 +220,7 @@ Fixed since the first version of this page. None of the three has a test of its 
 |---|---|---|
 | Weak keyboard ring on the home search field in light mode | The field gets the yellow ring, 10.48:1 on plum; only the button keeps `--jam3` (`.hero .ask button:focus-visible`) | Read in `style.css`, ratio from section 3. The colour test in `access` covers yellow on plum, not which ring is used |
 | Long table cells got page padding | Their class is `wide` and no longer matches the container `.w` | Read in `table()` and `style.css`; 6 posts of the build have such cells |
-| Old number on the home button when the page was built earlier | `count()` in `app.js` looks for `.soon a.more`, the class the button has | Read in `app.js` and `home.mjs`; not repeated with a moved clock |
+| Old number on the home button when the page was built earlier | `count()` in `app.js` takes the number off every `a.more` of an older page | Test `pages`: "home and state page, opened three days later" |
 
 ## 10. How to check
 

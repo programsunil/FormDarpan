@@ -17,8 +17,8 @@ const opt = (type, name, v, t, n = null, on = false) => html`<label><input type=
 
 /** The days on which forms close. Without the script each day leads to the plain list. */
 export function dayStrip(ctx, list) {
-  const days = [...countBy(list.filter((r) => r.applyEnd), (r) => r.applyEnd)].slice(0, 60);
-  return html`<nav class="strip" aria-label="आखिरी तारीख चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>भर्तियाँ</span></a><ol>${days.map(([d, n], i) => html`<li${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} फॉर्म</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
+  const days = [...countBy(list.filter((r) => r.applyEnd), (r) => r.applyEnd)].slice(0, 60), posts = new Map(); for (const r of list) posts.set(r.applyEnd, (posts.get(r.applyEnd) || 0) + (r.posts || 0)); // data-n: list.js takes the days that are over off the totals
+  return html`<nav class="strip" aria-label="आखिरी तारीख चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>भर्तियाँ</span></a><ol>${days.map(([d, n], i) => html`<li data-n="${posts.get(d)}"${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} फॉर्म</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
 }
 
 function filters(ctx, list) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync, renameSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from '../build.mjs';
@@ -12,7 +12,7 @@ import { restore } from '../tools/restore.mjs';
 import { createStore, restoreBackup } from '../admin/store.mjs';
 import { headersFor } from '../src/lib/headers.mjs';
 import { spawnSync } from 'node:child_process';
-import { fullCopy, openCopy, unseal } from '../tools/full-copy.mjs';
+import { fullCopy, openCopy, seal, unseal } from '../tools/full-copy.mjs';
 import { tmpdir } from 'node:os';
 import { todayIST } from '../src/lib/util.mjs';
 import * as crypto from 'node:crypto';
@@ -134,6 +134,14 @@ test('the locked full copy: opens only with the password, shows every change, ho
   const r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }), b = readFileSync(r.file); const there = await import(pathToFileURL(join(r.opener, 'tools/full-copy.mjs'))); assert.ok(there.openCopy({ file: r.file, to: join(home, 'naye-computer-par'), password }).names.includes('code.bundle'), 'the program on the stick opens the copy by itself'); assert.ok(readdirSync(join(home, 'naye-computer-par'), { recursive: true }).some((x) => /releases\.jsonl$/.test(x)), 'the diary of sendings is in the copy'); assert.ok(!readdirSync(r.opener, { recursive: true }).some((x) => /admin\.json|data|\.git/.test(String(x)))); rmSync(join(usb, 'kholne-wala'), { recursive: true }); assert.deepEqual(r.names.sort(), ['PADHEN.txt', r.names.find((x) => x.startsWith('backup-')), 'code.bundle', 'releases.jsonl'].sort()); assert.ok(!b.includes('गाइड') && !b.includes('LOGIN')); assert.throws(() => unseal(b, 'galat wala password'), /पासवर्ड गलत/); for (const at of [b.length - 5, 60, b.indexOf(10, 9) + 5]) { const x = Buffer.from(b); x[at] ^= 1; assert.throws(() => unseal(x, password)); } assert.throws(() => unseal(Buffer.from('hello world'), password), /फॉर्म दर्पण/);
   const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.ok(!readdirSync(o.dir).some((x) => /admin/.test(x))); assert.equal(spawnSync('git', ['clone', '-q', join(o.dir, 'code.bundle'), join(home, 'naya')], { encoding: 'utf8' }).status, 0); assert.equal(readFileSync(join(home, 'naya/guide.md'), 'utf8'), 'गाइड'); assert.ok(!existsSync(join(home, 'naya/02-Website/data'))); assert.throws(() => openCopy({ file: r.file, to: join(home, 'khuli'), password }), /खाली नहीं/);
   for (let i = 10; i < 20; i++) writeFileSync(join(usb, `formdarpan-2026-12-${i}.copy`), 'x'); writeFileSync(join(usb, 'meri-photo.jpg'), 'x'); fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); const left = readdirSync(usb); assert.equal(left.filter((x) => x.endsWith('.copy')).length, 8); assert.ok(left.includes('meri-photo.jpg'), 'only our own files are tidied');
+});
+test('the full copy takes the search tools and their proofs along, no saved pictures, and follows no link; a name that leads out of the folder does not open', (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'khoj-')); t.after(() => rmSync(home, { recursive: true, force: true })); const root = join(home, 'ghar/02-Website'), khoj = join(home, 'ghar/08-Khoj'), usb = join(home, 'usb'), other = join(home, 'kisi-aur-ka'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 };
+  for (const d of [join(root, 'content/posts'), join(khoj, 'zila/hosts'), join(khoj, 'node_modules/x'), usb, other]) mkdirSync(d, { recursive: true }); for (const f of ['README.md', 'ek.mjs', 'jodo.sh', 'zila/kaam.py', 'zila/hosts/बिहार सूची.json', 'zila/saboot.txt', 'zila/notice.pdf', 'zila/photo.png', 'node_modules/x/a.js']) writeFileSync(join(khoj, f), 'सबूत ' + f); writeFileSync(join(other, 'niji.txt'), 'NIJI'); symlinkSync(other, join(khoj, 'zila/rasta'), 'junction');
+  const want = ['README.md', 'ek.mjs', 'jodo.sh', 'zila/hosts/बिहार सूची.json', 'zila/kaam.py', 'zila/saboot.txt'].map((f) => '08-Khoj/' + f), r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }), at = (n) => n.filter((x) => x.startsWith('08-Khoj')).sort();
+  assert.deepEqual(at(r.names), want); assert.ok(r.say.some((x) => /08-Khoj में 1 जगह .*link/.test(x)), 'the link that was left out is named'); const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.deepEqual(at(o.names), want); assert.equal(readFileSync(join(o.dir, '08-Khoj/zila/hosts/बिहार सूची.json'), 'utf8'), 'सबूत zila/hosts/बिहार सूची.json'); assert.match(readFileSync(join(o.dir, 'PADHEN.txt'), 'utf8'), /08-Khoj/);
+  for (const n of ['08-Khoj/../../bahar.json', '08-Khoj/a/../b.json', '08-Khoj//a.json', '08-Khoj/C:/a.json', '08-Khoj/a\\..\\b.json', '08-Khoj/con.txt', '08-Khoj/a./b.txt', '08-Khoj/.git/x.txt', '08-Khoj/x.exe', '08-Khojx/a.txt', '/08-Khoj/a.txt', '08-Khoj/a.txt\n']) assert.throws(() => unseal(seal(new Map([[n, Buffer.from('x')]]), password, cost), password), /गड़बड़/, n);
+  rmSync(khoj, { recursive: true }); symlinkSync(other, khoj, 'junction'); const s = fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); assert.deepEqual(at(s.names), [], 'not even when the whole folder is a link'); assert.ok(s.say.some((x) => /link/.test(x)));
 });
 test('a finished full copy is noted at once for the reminder about the second place; a note that cannot be written does not spoil the copy', (t) => {
   const base = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(base, { recursive: true, force: true })); const root = join(base, 'ghar/02-Website'), usb = join(base, 'usb'), memo = join(root, 'data/backup-last.json'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 }, day = todayIST(), old = JSON.stringify({ dir: usb, since: '2020-01-01' });

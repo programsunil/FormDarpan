@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], { num, left, canApply, words, loose, hits, row } = Lookup;
   const list = $('#rows'); if (!list) return;
   const f = $('#f'), sift = $('#sift'), q = $('#q'), opener = $('#open'), show = $('#show'), on = $('#on'), strip = $('.strip ol'), tabs = $$('#lv button'), pages = $('#pages');
-  const STEP = 60; let shown = [], drawn = 0, day = '', one = '', vague = false, mine = false, wide = false, turn = 0;
+  const STEP = 60; let shown = [], drawn = 0, day = '', one = '', vague = false, mine = false, wide = false, ran = false, turn = 0;
   const saved = () => { try { return new Set(JSON.parse(localStorage.getItem('fd-list') || '[]')); } catch { return new Set(); } };
   const picked = (name) => $$(`[name=${name}]:checked`, f).map((x) => x.value).filter(Boolean);
   const label = (x) => x.parentNode.textContent.replace(/\s*[\d,]+$/, '').trim();
@@ -18,6 +18,19 @@
   for (const k of ['edu', 'work', 'within', 'sort', 'kind', 'level']) for (const v of url.getAll(k)) { const box = $$(`[name=${k}]`, f).find((x) => x.value === v); if (box) box.checked = true; }
   const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d; if (real(url.get('on') || '')) day = url.get('on'); // 2026-02-31 is no day
   mine = url.has('saved');
+
+  /** The name of a month stands at its first day in sight. */
+  const months = () => { let month = ''; for (const li of strip.children) if (!li.hidden) { const m = li.firstElementChild.dataset.d.slice(0, 7); li.classList.toggle('m', m !== month); if (m !== month) li.dataset.m = new Date(m + '-01').toLocaleDateString('hi-IN', { month: 'long', timeZone: 'UTC' }); month = m; } };
+  // What the page said on the day it was made: the totals, and how many forms and posts end on each day.
+  const whole = (s) => Number(s.replace(/[^\d]/g, '')), first = { n: whole($('#total').textContent), posts: whole($('#posts').textContent) }, per = $$('a[data-d]', strip).map((a) => ({ li: a.parentNode, d: a.dataset.d, n: whole(a.querySelector('i').textContent), posts: Number(a.parentNode.dataset.n) }));
+  /** On a later day the forms that are over leave the day strip and the totals. Numbers that need the whole list go; run() brings those of the levels back. */
+  function late() {
+    const over = per.filter((x) => x.d < Lookup.today); if (!over.length) return;
+    const n = over.reduce((s, x) => s - x.n, first.n), posts = over.reduce((s, x) => s - x.posts, first.posts);
+    for (const x of over) x.li.hidden = true; months();
+    $('#total').textContent = num(n); $('#posts').textContent = num(posts); show.textContent = num(n) + ' भर्तियाँ देखें'; document.title = document.title.replace(/: [\d,]+ भर्तियाँ/, '');
+    for (const b of tabs) b.querySelector('i').hidden = true; for (const i of $$('label i', f)) i.remove(); for (const o of f.state.options) o.textContent = o.textContent.replace(/ \([\d,]+\)$/, '');
+  }
 
   /** Rows are added as the reader comes near the end, so that a cheap phone never has to build a thousand at once. */
   function draw(more) {
@@ -37,8 +50,8 @@
     const n = shown.length, posts = shown.reduce((s, v) => s + v.n, 0), days = new Map(), levels = new Map(); let sum = 0;
     for (const v of all) { if (v.e && but(v, 'day')) days.set(v.e, (days.get(v.e) || 0) + 1); if (but(v, 'level')) { sum++; levels.set(v.l, (levels.get(v.l) || 0) + 1); } }
     for (const a of $$('a', strip)) { const c = days.get(a.dataset.d) || 0; a.parentNode.hidden = !c; a.querySelector('i').textContent = c + ' फॉर्म'; const is = a.dataset.d === day; a.classList.toggle('on', is); is ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
-    let month = ''; for (const li of strip.children) if (!li.hidden) { const m = li.firstElementChild.dataset.d.slice(0, 7); li.classList.toggle('m', m !== month); if (m !== month) li.dataset.m = new Date(m + '-01').toLocaleDateString('hi-IN', { month: 'long', timeZone: 'UTC' }); month = m; }
-    for (const b of tabs) { const c = b.dataset.l ? levels.get(b.dataset.l) || 0 : sum; b.querySelector('i').textContent = num(c); b.setAttribute('aria-pressed', String(b.dataset.l ? level.length === 1 && level[0] === b.dataset.l : !level.length)); b.disabled = !c; }
+    months(); ran = true;
+    for (const b of tabs) { const c = b.dataset.l ? levels.get(b.dataset.l) || 0 : sum, i = b.querySelector('i'); i.hidden = false; i.textContent = num(c); b.setAttribute('aria-pressed', String(b.dataset.l ? level.length === 1 && level[0] === b.dataset.l : !level.length)); b.disabled = !c; }
     $('#total').textContent = num(n); $('#posts').textContent = num(posts); const none = $('#none'), g = !n && want.length ? Lookup.guess(q.value, all.map((v) => v.text)) : ''; none.hidden = n > 0; none.querySelector('.guess')?.remove(); if (g) { const b = Lookup.make('button', 'mini guess', g + ' खोजें'); b.type = 'button'; b.addEventListener('click', () => { q.value = g; go(true); }); none.append(' ', b); }
     $('#found').textContent = n ? num(n) + (n === 1 ? ' भर्ती मिली' : ' भर्तियाँ मिलीं') : 'कोई भर्ती नहीं मिली'; show.textContent = n ? num(n) + (n === 1 ? ' भर्ती देखें' : ' भर्तियाँ देखें') : 'कोई भर्ती नहीं मिली';
     const open = edu && !vague ? all.filter((v) => { return v.q.join() === 'any' && but(v, 'edu'); }).length : 0, more = $('#more'); more.hidden = !open; more.querySelector('span').textContent = open === 1 ? '1 और भर्ती की योग्यता सिर्फ नोटिस में लिखी है।' : num(open) + ' और भर्तियों की योग्यता सिर्फ नोटिस में लिखी है।';
@@ -77,7 +90,8 @@
     if (drawn < shown.length) { draw(true); near.disconnect(); near.observe($('#none').nextElementSibling || $('#none')); }
   }, { rootMargin: '99999px 0px 900px 0px' });
   const end = document.createElement('p'); end.className = 'end-mark'; $('#none').after(end); near.observe(end);
-  // A page made on an earlier day only hides its past days; the whole list is fetched when somebody searches, filters or reads on.
-  for (const a of $$('a[data-d]', strip)) if (a.dataset.d < Lookup.today) a.parentNode.hidden = true; else break;
+  // A page made on an earlier day needs no download for this; the whole list is fetched when somebody searches, filters or reads on.
+  late(); let asked = Lookup.today;
+  const again = () => { if (document.hidden || Lookup.today === asked) return; asked = Lookup.today; late(); if (ran) go(false); }; document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); // the next morning
   if ([...url.keys()].length) { wide = true; go(false); }
 })();
