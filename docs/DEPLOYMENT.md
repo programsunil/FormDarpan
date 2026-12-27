@@ -153,7 +153,7 @@ Scratch development build of commit `fc7e9d4` on 27 December 2026: 124 pages, 27
 |---|---:|---:|
 | Home page | 41 KB | 9 KB |
 | Vacancy list, largest page | 178 KB | 29 KB |
-| Vacancy data, loaded when the list is searched or filtered | 2,083 KB | 477 KB with 2,180 vacancies on this computer; without the 128 rows held back a little less |
+| Vacancy data, loaded when the list is searched or filtered | 1,969 KB | 357 KB with 2,180 vacancies on this computer; without the 128 rows held back a little less |
 | Style sheet | 36 KB | 9 KB |
 
 gzip was measured on the PC (1 KB = 1,024 bytes). Cloudflare says it serves gzip and Brotli when possible ([official page](https://developers.cloudflare.com/pages/configuration/serving-pages/)); the real transfer size was not measured. Publishing warns when the vacancy data passes 450 KB after gzip (`heavy` in `publish()`).
@@ -169,7 +169,7 @@ What can really go wrong, and the answer:
 | Government site is down | Give a second official way if one exists; never copy a login page |
 | Old page asks for a style file that the new release removed. Names change with content and old files are removed (`names` and `writeChanged()` in `02-Website/build.mjs`) | No design or program change on a peak day. The host may keep old files for up to a week but says they can disappear at any time ([official page](https://developers.cloudflare.com/pages/configuration/serving-pages/)) |
 | Host trouble while sending | The old site stays. Try again later, one release at a time |
-| Vacancy data grows | About 470 KB per reader who searches, over our own limit of 450 KB, is the heaviest part on a slow phone. Watch it when rows are added |
+| Vacancy data grows | About 357 KB per reader who searches (our own limit: 450 KB) is the heaviest part on a slow phone. At this size per row the limit is reached near 2,750 vacancies; then the file must be split by state |
 | Wrong news spreads fast | Page prepared beforehand with "not out yet"; same address; change link and status only |
 
 Never add: Pages Functions, Workers code in front of the files, or custom Cache Rules. Functions bring a daily request limit; [Cloudflare warns](https://developers.cloudflare.com/pages/configuration/serving-pages/) that custom caching can serve old content after a release.

@@ -125,7 +125,7 @@ All sizes in KB. The two "largest" columns may come from different pages. A stat
 | `app.js` | 4.8 | 12.3 |
 | `lookup.js` | 6.5 | 16.0 |
 | `list.js` | 4.6 | 11.7 |
-| Vacancy data (`bharti.*.json`) | **329.6** | 1531.0 |
+| Vacancy data (`bharti.*.json`), 2,180 vacancies, stored in columns | **357** | 1969 |
 | `search-index.json` | 3.2 | 16.5 |
 | `og.png` (only for shared links) | 37.1 | 39.9 |
 

@@ -91,6 +91,6 @@ test('git speaks only https and to our own folders; a row the owner compared pas
   const d = sandbox(t); assert.equal(runGit(['init', '-q'], d).code, 0); const mark = join(d, 'ran'); writeFileSync(join(d, '.git', 'config'), `[protocol "ext"]\n\tallow = always\n[remote "origin"]\n\turl = ext::sh -c "touch ran"\n`);
   assert.ok(planted(d).length); assert.notEqual(runGit(['fetch', '-q', 'origin'], d).code, 0); assert.ok(!existsSync(mark), 'no other program was started');
   const row = { id: 'a-1', org: 'Test', orgHi: 'जाँच', title: 'Clerk', titleHi: 'क्लर्क', posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', level: 'state', mode: 'online', applyEnd: '2027-02-01', notice: 'https://ssc.gov.in/n', checkedOn: '2027-01-02', checkedBy: 'owner' };
-  const dir = sandbox(t, { posts: [post()] }), { files } = build({ root: dir, vacancies: [row], write: false, production: true, today: TODAY }), data = [...files.keys()].find((f) => f.startsWith('assets/bharti.')); assert.match(files.get(data).toString(), /"h":1/);
+  const dir = sandbox(t, { posts: [post()] }), { files } = build({ root: dir, vacancies: [row], write: false, production: true, today: TODAY }), data = [...files.keys()].find((f) => f.startsWith('assets/bharti.')); assert.match(files.get(data).toString(), /"h":\[(?:"",)*1/);
   assert.deepEqual(strictFiles(files, { site: JSON.parse(readFileSync(join(dir, 'site.config.json'), 'utf8')), base: 'https://test-portal.in', listed: ['ibps.in'] }), []);
 });

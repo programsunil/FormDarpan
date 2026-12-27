@@ -2,6 +2,11 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, search data in columns
+
+- The file that search and filters load holds one column per field now: 357 KB instead of 477 KB for 2,180 vacancies, with the same facts. A test on the real list compares the rows the browser gets with the rows the scan checked, and stops above 450 KB.
+- The attack test of this file looked only at the fingerprint in the file name, which refuses every change. It now demands that the content itself is refused, also for columns of unequal length and unknown columns.
+
 ## 2026-12-27, second batch: panel, source rule, checks
 
 - Password: weak ones are refused by kind (names, slogans, counting, rows of keys, in both scripts). Changing it asks for the phone code, and for the new password twice. The full copy on USB follows the same rule.

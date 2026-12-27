@@ -45,7 +45,7 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 | Outside scanners (Gitleaks, Semgrep, ZAP); needs the owner's yes to the downloads | 11-K1 |
 | Very long lines in the program files; one writer, one quiet moment | 06-08 |
 | Pictures for the channels, voice rules | 03-D3 |
-| **Data file per state: due now.** It is 477 KB compressed with 2,180 vacancies, the limit we set is 450 KB | 14-13 |
+| Data file per state: due when the packed file passes 450 KB (about 2,750 vacancies). Storing it in columns brought 477 KB down to 357 KB with 2,180 vacancies | 14-13 |
 | The collecting tools in `08-Khoj` do not read robots.txt | 00-C12 |
 
 ## Decisions that stand

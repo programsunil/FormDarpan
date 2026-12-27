@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { build } from '../build.mjs';
 import { officialKind, movedTo, MOVED_LIST, unsafeHosts, unsafe } from '../src/lib/taxonomy.mjs';
 import { strictFiles } from '../src/lib/strict.mjs';
+import { fromColumns, COLUMNS } from '../src/lib/vacancies.mjs';
 import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
 
 const listed = JSON.parse(readFileSync(join(ROOT, 'official-domains.json'), 'utf8')).domains;
@@ -65,6 +67,13 @@ test('channels: the invitation appears only when a channel is set; the share pic
   assert.ok(!page({}).includes('चैनल से जुड़ें')); const s = page({ social: { telegram: 'https://t.me/formdarpan', whatsapp: '' } });
   assert.match(s, /चैनल से जुड़ें: <a href="https:\/\/t\.me\/formdarpan" target="_blank" rel="noopener">Telegram चैनल<\/a>।/);
   const own = readFileSync(join(ROOT, 'src', 'og-FormDarpan.png')); assert.ok(files({ nameEn: 'FormDarpan' }).get('og.png').equals(own)); assert.ok(!files({}).get('og.png').equals(own));
+});
+test('search data of the real list: the browser gets the same rows as the scan, and the packed file stays under our 450 KB', async () => {
+  const { files } = build({ root: ROOT, write: false, today: TODAY }), f = [...files.keys()].find((x) => x.startsWith('assets/bharti.')), text = files.get(f).toString(), want = fromColumns(JSON.parse(text));
+  const box = { document: {}, navigator: {}, URL, Intl, AbortSignal: { timeout: () => null }, fetch: async () => ({ ok: true, json: async () => JSON.parse(text) }) }; vm.createContext(box); vm.runInContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';this.L = Lookup;', box);
+  const day = box.L.today, got = await box.L.vacancies('/x'), left = want.filter((v) => !v.e || v.e >= day); assert.equal(got.length, left.length); assert.ok(want.length > 100);
+  const facts = (v) => JSON.stringify(COLUMNS.map((k) => (Object.hasOwn(v, k) ? v[k] : null))); assert.deepEqual([...got].map(facts), left.map(facts));
+  const kb = gzipSync(files.get(f)).length / 1024; assert.ok(kb < 450, `${Math.round(kb)} KB`);
 });
 test('search: Hindi words in Roman letters, and a proposal for one wrong letter, never for a word that exists', () => {
   const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), texts = ['पुलिस सिपाही भर्ती बिहार', 'प्राथमिक शिक्षक', 'आंगनवाड़ी सेविका', 'delhi police constable'].map(L.plain);

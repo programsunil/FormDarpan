@@ -57,9 +57,11 @@ const Lookup = (() => {
   };
   /** Works the words out little by little, with a pause for the finger in between, before anybody has finished typing. */
   const warm = async (l) => { for (let i = 0; i < l.length; i += 60) { for (const v of l.slice(i, i + 60)) void v.text; await new Promise((r) => { setTimeout(r); }); } };
+  /** The file holds one column per field, which is lighter to send; here it becomes rows again. An empty place is ''. */
+  const rowsOf = (c) => c.i.map((_, n) => { const v = {}; for (const k in c) if (c[k][n] !== '') v[k] = c[k][n]; return v; });
   let all;
   /** Every open vacancy, without those whose last date is over by now. */
-  const vacancies = (src) => (all ||= read(src).then((l) => l.map(ready)).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
+  const vacancies = (src) => (all ||= read(src).then((c) => rowsOf(c).map(ready)).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !v.e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
   const load = () => read('/search-index.json');
 
   const link = (href, text, out = true) => { const a = make('a', '', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener'; } return a; };

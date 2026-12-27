@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { cloudflareHeaders, htaccess, redirectText, SPECULATION } from './headers.mjs';
 import { officialKind, STATES, QUALS } from './taxonomy.mjs';
-import { KINDS, LEVELS, MODES } from './vacancies.mjs';
+import { KINDS, LEVELS, MODES, fromColumns } from './vacancies.mjs';
 import { hostOf, safeUrl, isDate } from './util.mjs';
 
 const any = /^/, empty = /^$/, num = /^\d+(\.\d+)?$/, date = /^\d{4}-\d\d-\d\d$/, day = /^(\d{4}-\d\d-\d\d)?$/, word = /^[\w-]+$/, yes = /^true$/;
@@ -82,8 +82,8 @@ function page(f, s, base, bad, site, files) {
 const ROW = { i: 'string', t: 'string', o: 'string', s: 'string', l: 'string', k: 'string', q: 'object', n: 'number', b: 'string', e: 'string', u: 'string', a: 'string', m: 'string', w: 'string', d: 'string', g: 'string', p: 'string', c: 'string', h: 'number', x: 'string' };
 /** The list of vacancies for the browser: only known fields with known values, and links that lead to official sites or to our own pages. */
 function vacancyFile(f, s, files, listed, bad) {
-  let l; try { l = JSON.parse(s); } catch { return bad(f, 'भर्तियों की सूची टूटी है'); }
-  if (!Array.isArray(l)) return bad(f, 'भर्तियों की सूची टूटी है');
+  let l; try { l = fromColumns(JSON.parse(s)); } catch { return bad(f, 'भर्तियों की सूची टूटी है'); }
+  if (!l) return bad(f, 'भर्तियों की सूची टूटी है');
   for (const v of l) {
     const id = String(v?.i).slice(0, 60), own = /^\/([a-z0-9-]+)\/$/.exec(v?.g ?? '');
     const wrong = !v || Object.keys(v).some((k) => !Object.hasOwn(ROW, k) || typeof v[k] !== ROW[k]) || !/^[a-z0-9-]+$/.test(v.i) || !Object.hasOwn(STATES, v.s) || !Object.hasOwn(LEVELS, v.l) || !(Object.hasOwn(KINDS, v.k) || v.k === 'admission') || (v.m && !Object.hasOwn(MODES, v.m)) || !Array.isArray(v.q) || !v.q.length || v.q.some((q) => !Object.hasOwn(QUALS, q)) || (v.h !== undefined && v.h !== 1) || [v.b, v.e, v.c].some((d) => d && !isDate(d)) || /[<>]/.test(v.t);

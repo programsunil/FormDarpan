@@ -284,7 +284,7 @@ All are static, read-only and public. No route accepts data from readers. The fu
 
 ### `/assets/bharti.<hash>.json`
 
-The open vacancies, as an array. Made by `packed()` in `src/templates/parts.mjs`, checked by `vacancyFile()` in `src/lib/strict.mjs`. Empty text fields are left out. The name changes with the content; pages give it in `data-src`.
+The open vacancies, one column per field: `{"i": [ids], "t": [titles], ...}`, every column as long as `i`, an empty place is `""`. This packs a quarter smaller than one object per row. Made by `packed()` in `src/templates/parts.mjs` and `toColumns()` in `src/lib/vacancies.mjs`, turned back into rows by `rowsOf` in `src/assets/lookup.js` (reader) and `fromColumns()` (scan, tests), checked by `vacancyFile()` in `src/lib/strict.mjs`. The name changes with the content; pages give it in `data-src`.
 
 | Key | Meaning | Key | Meaning |
 |---|---|---|---|
@@ -299,7 +299,7 @@ The open vacancies, as an array. Made by `packed()` in `src/templates/parts.mjs`
 | `b`, `e` | first and last date | `x` | English name and title, for search |
 | `h` | 1 if the owner compared it | | |
 
-A new key must also go into `ROW` in `src/lib/strict.mjs`, or publishing stops.
+A new key must also go into `COLUMNS` in `src/lib/vacancies.mjs` and `ROW` in `src/lib/strict.mjs`, or it does not reach the reader and publishing stops.
 
 ### `/search-index.json`
 

@@ -1,4 +1,4 @@
-import { cleanVacancy } from '../src/lib/vacancies.mjs';
+import { cleanVacancy, COLUMNS, fromColumns, toColumns } from '../src/lib/vacancies.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -53,10 +53,11 @@ test('ads: only in posts, fewer in short ones, never beside a button, the list o
 test('the list of vacancies: only checked addresses, known values and our own pages get through the scan', (t) => {
   const row = { id: 'x-clerk-2026', org: 'Test Office', orgHi: 'जाँच विभाग', title: 'Clerk', titleHi: 'क्लर्क भर्ती', posts: 3, state: 'bihar', quals: ['12th'], kind: 'contract', level: 'village', place: 'ब्लॉक सरैया', applyStart: '2026-12-01', applyEnd: '2027-01-20', notice: 'https://x.bihar.gov.in/n.pdf', apply: '', mode: 'offline', note: '', checkedOn: TODAY };
   const root = sandbox(t, { posts: [post()] }), { files, warnings } = build({ root, production: true, write: false, today: TODAY, vacancies: [cleanVacancy(row), cleanVacancy({ ...row, id: 'bad-host', notice: 'https://evil.example/n.pdf' })] }), site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8')), base = new URL(site.url).origin;
-  const f = [...files.keys()].find((x) => x.startsWith('assets/bharti.')), all = JSON.parse(files.get(f).toString()), see = (l) => scanFiles(new Map([...files, [f, Buffer.from(typeof l === 'string' ? l : JSON.stringify(l))]]), { site, base }).problems;
+  const f = [...files.keys()].find((x) => x.startsWith('assets/bharti.')), all = fromColumns(JSON.parse(files.get(f).toString())), table = (l) => Object.fromEntries([...new Set(l.flatMap(Object.keys))].map((k) => [k, l.map((r) => r[k] ?? '')])), see = (l) => scanFiles(new Map([...files, [f, Buffer.from(typeof l === 'string' ? l : JSON.stringify(Array.isArray(l) ? table(l) : l))]]), { site, base }).problems.filter((m) => !m.includes('पहचान से नहीं मिलती')); // the fingerprint refuses every changed file; here the content itself has to be refused
   assert.deepEqual(see(all), []); assert.ok(warnings.some((w) => w.includes('bad-host'))); assert.ok(!files.get(f).toString().includes('evil.example')); const v = all.find((x) => x.i === 'x-clerk-2026'); assert.equal(v.l, 'village'); assert.match(files.get('sabhi-bharti/index.html').toString(), /id="v-x-clerk-2026"/); assert.match(files.get('state/bihar/index.html').toString(), /पंचायत, वार्ड, आँगनवाड़ी <i>1<\/i>/);
   for (const x of [{ u: 'https://evil.example/' }, { a: 'https://bihar.gov.in.evil.example/' }, { u: 'javascript:alert(1)' }, { u: 'http://x.bihar.gov.in/' }, { s: 'mars' }, { l: 'moon' }, { k: 'job' }, { q: [] }, { q: ['mba'] }, { e: 'soon' }, { g: '//evil.example/' }, { g: '/no-such-page/' }, { t: '<img src=x>' }, { extra: 'x' }, { n: '3' }, { i: 'A b' }]) assert.ok(see([{ ...v, ...x }]).length, JSON.stringify(x));
-  assert.ok(see('{').length); assert.ok(see('{}').length);
+  assert.ok(see('{').length); assert.ok(see('{}').length); const good = toColumns(all); assert.deepEqual(see(good), []); assert.throws(() => toColumns([{ ...v, y: 1 }]), /COLUMNS/);
+  for (const x of [all, { ...good, u: good.u.slice(1) }, { ...good, u: [...good.u, 'https://evil.example/'] }, { ...good, u: 'https://evil.example/' }, { ...good, z: good.u }, { ...good, i: undefined }]) assert.ok(see(JSON.stringify(x)).length, JSON.stringify(x).slice(0, 80)); assert.ok(see(JSON.stringify(good).replace('{', '{"__proto__":["x"],')).length);
 });
 
 test('a foreign code of a search engine, a second one, and content that does not fit its file name are refused', (t) => {

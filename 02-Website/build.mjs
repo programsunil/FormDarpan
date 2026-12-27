@@ -8,7 +8,7 @@ import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
 import { TYPES, STATES, QUALS, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
-import { loadVacancies, openVacancies, withPosts } from './src/lib/vacancies.mjs';
+import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
 import { cloudflareHeaders, htaccess, redirectText, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
 import { homePage, lastDatePage } from './src/templates/home.mjs';
 import { postPage } from './src/templates/post.mjs';
@@ -86,7 +86,7 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
     const h = createHash('sha256').update(body).digest('hex').slice(0, 10);
     names[f] = `/assets/${f.replace(/(\.\w+)$/, `.${h}$1`)}`; put(names[f].slice(1), body);
   }
-  const pack = Buffer.from(JSON.stringify(rows.map(packed)), 'utf8'), data = `/assets/bharti.${createHash('sha256').update(pack).digest('hex').slice(0, 10)}.json`; put(data.slice(1), pack);
+  const pack = Buffer.from(JSON.stringify(toColumns(rows.map(packed))), 'utf8'), data = `/assets/bharti.${createHash('sha256').update(pack).digest('hex').slice(0, 10)}.json`; put(data.slice(1), pack);
   const groups = { state: {}, qual: {}, exam: {} };
   for (const p of posts) { (groups.state[p.state] ??= []).push(p); if (['job', 'admission'].includes(p.type)) for (const q of p.quals) if (EDU.includes(q)) (groups.qual[q] ??= []).push(p); }
   const near = { state: Object.groupBy(rows, (r) => r.state), qual: Object.fromEntries(EDU.map((q) => [q, eligible(rows, q)])) };

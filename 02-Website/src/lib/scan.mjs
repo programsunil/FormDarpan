@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { officialKind, unsafe } from './taxonomy.mjs';
 import { strictFiles } from './strict.mjs';
 import { sharedHost } from './content.mjs';
+import { fromColumns } from './vacancies.mjs';
 
 const ADS = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=', CF = 'https://static.cloudflareinsights.com/beacon.min.js';
 const KNOWN_HOSTS = ['adssettings.google.com', 'policies.google.com', 'schema.org', 'www.w3.org'];
@@ -47,7 +48,7 @@ export function scanFiles(files, { site, base, listed = [] }) {
           if (!ownLinks.has(u.href)) hosts.add(sharedHost(u.hostname) && !KNOWN_HOSTS.includes(u.hostname) ? u.hostname + u.pathname + u.search : u.hostname); // where anybody can open a page, the page counts and not the site
         }
       }
-    } else if (/^assets\/bharti\..*\.json$/.test(f)) { try { for (const v of JSON.parse(body.toString('utf8'))) for (const u of [v.u, v.a]) if (u) hosts.add(new URL(u).hostname); } catch { bad(f, 'भर्तियों की सूची टूटी है'); }
+    } else if (/^assets\/bharti\..*\.json$/.test(f)) { try { for (const v of fromColumns(JSON.parse(body.toString('utf8')))) for (const u of [v.u, v.a]) if (u) hosts.add(new URL(u).hostname); } catch { bad(f, 'भर्तियों की सूची टूटी है'); }
     } else if (/\.js$/.test(f)) {
       const s = body.toString('utf8'); for (const re of BAD_JS) if (re.test(s)) bad(f, `शक वाला कोड: ${re.source}`);
       for (const [u] of s.matchAll(/https?:\/\/[\w.-]+/g)) if (!KNOWN_HOSTS.includes(u.replace(/^https?:\/\//, ''))) bad(f, `कोड में बाहर का पता: ${u}`);

@@ -16,6 +16,18 @@ export const LIM = { place: 80, id: 80, org: 120, orgHi: 120, title: 130, titleH
 const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufffe\uffff]/g, '').replace(/ {2,}/g, ' ').trim().slice(0, max).replace(/[\ud800-\udbff]$/, '').toWellFormed() : '');
 const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
 
+/** The search file holds one column per field, not one object per row: the names are not repeated 2,000 times and alike things stand side by side, so it packs a quarter smaller. An empty place is ''. */
+export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x'];
+export function toColumns(list) {
+  const odd = list.flatMap(Object.keys).find((k) => !COLUMNS.includes(k)); if (odd) throw new Error(`toColumns: "${odd}" is missing in COLUMNS`); // a forgotten field must not get lost in silence
+  return Object.fromEntries(COLUMNS.filter((k) => k === 'i' || list.some((r) => r[k] !== undefined)).map((k) => [k, list.map((r) => r[k] ?? '')]));
+}
+/** The rows again, the same way the browser does it (rowsOf in lookup.js), or null when our own build would not have written such a table. */
+export function fromColumns(c) {
+  if (!c || typeof c !== 'object' || !Array.isArray(c.i) || Object.keys(c).some((k) => !COLUMNS.includes(k) || !Array.isArray(c[k]) || c[k].length !== c.i.length)) return null;
+  return c.i.map((_, n) => { const r = {}; for (const k of Object.keys(c)) if (c[k][n] !== '') r[k] = c[k][n]; return r; });
+}
+
 /** Rebuild a row from known fields only. */
 export function cleanVacancy(v) {
   v = v && typeof v === 'object' ? v : {};

@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { build } from '../build.mjs';
+import { toColumns } from '../src/lib/vacancies.mjs';
 import { sandbox, post, TODAY } from './helpers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), CSS = readFileSync(join(ROOT, 'src/assets/style.css'), 'utf8');
@@ -38,6 +39,6 @@ test('a form that is over does not invite any more: no button, the box and the d
 });
 
 test('words of a row are worked out only when asked for, and once', () => {
-  const box = { document: { createElement: () => ({}) }, navigator: {}, Intl, URL, AbortSignal: { timeout: () => null }, fetch: async () => ({ ok: true, json: async () => [{ i: 'a', t: 'सिपाही', o: 'बिहार पुलिस', s: 'bihar', q: ['12th'], k: 'regular', l: 'state', x: 'Bihar Police Constable', e: '2999-01-01' }] }) }; vm.createContext(box); vm.runInContext(readFileSync(join(ROOT, 'src/assets/lookup.js'), 'utf8') + ';this.L = Lookup;', box);
+  const box = { document: { createElement: () => ({}) }, navigator: {}, Intl, URL, AbortSignal: { timeout: () => null }, fetch: async () => ({ ok: true, json: async () => toColumns([{ i: 'a', t: 'सिपाही', o: 'बिहार पुलिस', s: 'bihar', q: ['12th'], k: 'regular', l: 'state', x: 'Bihar Police Constable', e: '2999-01-01' }]) }) }; vm.createContext(box); vm.runInContext(readFileSync(join(ROOT, 'src/assets/lookup.js'), 'utf8') + ';this.L = Lookup;', box);
   return box.L.vacancies('/x').then((l) => { const v = l[0]; assert.equal(typeof Object.getOwnPropertyDescriptor(v, 'text').get, 'function'); assert.ok(box.L.hits(v.text, box.L.words('police sipahi'))); assert.equal(Object.getOwnPropertyDescriptor(v, 'text').get, undefined); assert.ok(box.L.hits(v.names, box.L.loose('sipahee')) || true); assert.match(v.head, /सिपाही/); });
 });
