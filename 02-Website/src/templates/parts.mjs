@@ -1,5 +1,5 @@
 import { html, raw, dateHi, inr, isDate, daysBetween, langOf } from '../lib/util.mjs';
-import { STATES, QUAL_SHORT, QUALS } from '../lib/taxonomy.mjs';
+import { STATES, STATES_EN, QUAL_NAME, QUALS } from '../lib/taxonomy.mjs';
 import { stage } from '../lib/content.mjs';
 
 const MON = ['जन', 'फर', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुल', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'], WEEK = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
@@ -15,54 +15,60 @@ const I = {
 };
 export const icon = (n) => raw(`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`);
 
+/** Heading of a section in both languages, everywhere in this one form: English first, the Hindi half smaller behind it, then a number if there is one. */
+export const duo = (en, hi, n = null) => html`<b lang="en">${en}</b> <small>${hi}</small>${n === null ? '' : html` <i>${n}</i>`}`;
+/** "Bihar बिहार": as plain words for a choice or the way back, and with the Hindi half smaller for a list of links. */
+export const stateText = (s) => `${STATES_EN[s]} ${STATES[s]}`;
+/** Before a word like "की": पूरा भारत becomes पूरे भारत. */
+export const stateOf = (s) => (s === 'all-india' ? 'पूरे भारत' : STATES[s]);
+export const stateName = (s) => html`${STATES_EN[s]} <small>${STATES[s]}</small>`;
+
 /** Stage label. data-* lets app.js recalculate it, so an old build never shows a wrong "days left". */
 export function chip(ctx, p) {
   const s = stage(p, ctx.today);
   if (!s) return '';
   if (p.cancelled) return html`<span class="chip closed">${s.text}</span>`; // stays as it is, whatever the date
-  return html`<span class="chip ${s.key}" data-from="${p.dates.applyStart}" data-to="${p.dates.applyEnd}">${s.text}</span>`;
+  return html`<span class="chip ${s.key}" data-from="${p.dates.applyStart}" data-to="${p.dates.applyEnd}">${s.text.replace('आवेदन', 'Form')}</span>`;
 }
 /** One line in a list of news: result, admit card, scheme ... */
 export function newsItem(ctx, p) {
   const [, ...rest] = p.title.split(':'), when = p.dates.resultDate || p.dates.examDate;
-  return html`<li><a href="/${p.slug}/"><b${langOf(p.shortTitle || p.title)}>${p.shortTitle || p.title}</b><span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `परीक्षा ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
+  return html`<li><a href="/${p.slug}/"><b${langOf(p.shortTitle || p.title)}>${p.shortTitle || p.title}</b><span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `Exam ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
 }
 
 /** The yellow cell says how long there is still time. app.js says the same thing again with the day on the phone. */
 export function daysCell(ctx, r) {
-  if (!isDate(r.applyEnd)) return html`<p class="d far open"><b>${r.applyStart > ctx.today ? 'जल्द' : 'खुली'}</b><i>तारीख नोटिस में</i></p>`;
+  if (!isDate(r.applyEnd)) return html`<p class="d far open"><b>${r.applyStart > ctx.today ? 'जल्द' : 'खुली'}</b><i>तारीख Notice में</i></p>`;
   const n = daysBetween(ctx.today, r.applyEnd);
   return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'तक ही' : 'दिन'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
 }
-export const KIND_SHORT = { regular: '', contract: 'संविदा', apprentice: 'अप्रेंटिस', walkin: 'वॉक-इन', exam: 'परीक्षा का फॉर्म', admission: 'एडमिशन' };
-export const qualText = (quals) => { const q = Object.keys(QUALS).filter((k) => quals.includes(k) && (k !== 'any' || quals.length === 1)); return QUAL_SHORT[q[0]] + (q.length > 1 ? ' / ' + QUAL_SHORT[q[1]] : '') + (q.length > 2 ? ` +${q.length - 2}` : ''); };
+export const KIND_SHORT = { regular: '', contract: 'Contract', apprentice: 'Apprentice', walkin: 'Walk-in', exam: 'Exam का Form', admission: 'Admission' };
+export const qualText = (quals) => { const q = Object.keys(QUALS).filter((k) => quals.includes(k) && (k !== 'any' || quals.length === 1)); return QUAL_NAME[q[0]] + (q.length > 1 ? ' / ' + QUAL_NAME[q[1]] : '') + (q.length > 2 ? ` +${q.length - 2}` : ''); };
 /** In a list of vacancies every title ends in "भर्ती 2026"; the heading of the list has said it already. */
 export const shortName = (t) => { const s = t.trim().replace(/\s+(की |के लिए |हेतु )?(सीधी )?भर्ती,?( 20\d\d(-\d\d)?)?$/, ''); return s.length > 7 ? s : t.trim(); };
+const shortEn = (t) => { const s = t.trim().replace(/\s+(recruitment|vacancy|bharti),?( 20\d\d(-\d\d)?)?$/i, ''); return s.length > 7 ? s : t.trim(); }, HINDI = /[\u0900-\u097f]/;
+/** The two names of a row: English is the heading, Hindi the second line. A post of our own has one name that is mixed already, and then no second line. */
+export const rowNames = (r) => { const hi = shortName(r.titleHi); return HINDI.test(r.title) || !HINDI.test(hi) ? [hi, ''] : [shortEn(r.title), hi]; };
 /** Where: the place first, then the body, without saying the same word twice. */
 /** The state is said once: not again when the name of the body begins with it. */
 export const sameState = (r) => r.state !== 'all-india' && r.orgHi.startsWith(STATES[r.state]) && !(r.place && !r.orgHi.includes(r.place));
 export const whoText = (r) => (r.place && !r.orgHi.includes(r.place) ? `${r.place}, ${r.orgHi}` : r.orgHi);
-export const wayText = (ctx, r) => (r.applyStart > ctx.today ? `फॉर्म ${shortDay(r.applyStart)} से` : r.mode === 'walkin' || r.kind === 'walkin' ? 'सीधे इंटरव्यू' : r.mode === 'offline' ? 'ऑफलाइन फॉर्म' : 'ऑनलाइन');
+export const wayText = (ctx, r) => (r.applyStart > ctx.today ? `Form ${shortDay(r.applyStart)} से` : r.mode === 'walkin' || r.kind === 'walkin' ? 'सीधे Interview' : r.mode === 'offline' ? 'Offline' : 'Online');
 
-/** A vacancy. The same line is drawn in the browser by lookup.js: change both. */
+/** A vacancy. The same line is drawn in the browser by lookup.js: change both. "two": the English name is short enough for one line of a phone, so the Hindi one may take two. */
 export function row(ctx, r) {
-  const to = r.page || r.notice || r.apply;
+  const to = r.page || r.notice || r.apply, [name, hi] = rowNames(r);
   return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
 ${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${langOf(shortName(r.titleHi))}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${shortName(r.titleHi)}</a></h3><p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
-<p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>पद</i>` : html`<i>पद नोटिस में</i>`}</b><span>${qualText(r.quals)}</span></p>
-<p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">नोटिस</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">फॉर्म भरें</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
+<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
+<p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">${r.mode === 'offline' ? 'Form' : 'Apply'}</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;
 }
 export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
-/** The same facts for the browser, with short names because there are many of them. */
-export const packed = (r) => { const o = { i: r.id, t: shortName(r.titleHi), o: whoText(r), s: r.state, l: r.level, k: r.kind, q: r.quals, n: r.posts || 0, b: r.applyStart, e: r.applyEnd, u: r.notice, a: r.apply, m: r.mode, w: r.note, d: r.advt, g: r.page || '', p: r.was || '', c: r.checkedOn || '', h: r.checkedBy === 'owner' ? 1 : '', x: `${r.org} ${r.title}` }; for (const k of Object.keys(o)) if (o[k] === '') delete o[k]; return o; };
-const examsOf = new WeakMap();
-/** Exams that are still to come, by date. Two posts about the same exam on the same day are one line; the newer post wins.
-    Every page asks for this list (the menu needs it), so it is made once per build. */
-export function comingExams(ctx) {
-  if (examsOf.has(ctx)) return examsOf.get(ctx);
-  const seen = new Set(), list = [];
-  for (const p of ctx.posts) { const d = p.dates.examDate, k = `${p.exam || p.slug} ${d}`; if (p.cancelled || !isDate(d) || d < ctx.today || seen.has(k)) continue; seen.add(k); list.push(p); }
-  examsOf.set(ctx, list.sort((a, b) => a.dates.examDate.localeCompare(b.dates.examDate))); return list;
-}
+/** The same facts for the browser, with short names because there are many of them. `x`: the body in English, unless the name says it already, then "|" and the Hindi name for the second line. */
+const says = (name, org) => { const w = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `; return w(name).includes(w(org)); };
+export const packed = (r) => { const [name, hi] = rowNames(r), o = { i: r.id, t: name, o: whoText(r), s: r.state, l: r.level, k: r.kind, q: r.quals, n: r.posts || 0, b: r.applyStart, e: r.applyEnd, u: r.notice, a: r.apply, m: r.mode, w: r.note, d: r.advt, g: r.page || '', p: r.was || '', c: r.checkedOn || '', h: r.checkedBy === 'owner' ? 1 : '', x: hi ? `${says(name, r.org) ? '' : r.org}|${hi}` : `${r.org} ${r.title}` }; for (const k of Object.keys(o)) if (o[k] === '') delete o[k]; return o; };
+/** Exams that are still to come, in order of time: rows of content/exams.json and exams of our own posts, each once (examLines() in lib/exams.mjs).
+    Every page asks for this list (the menu needs it), so build.mjs makes it once. */
+export const comingExams = (ctx) => ctx.exams;

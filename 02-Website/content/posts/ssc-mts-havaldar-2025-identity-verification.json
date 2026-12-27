@@ -143,15 +143,18 @@
   "sources": [
     {
       "name": "SSC की सूचना, 24 दिसंबर 2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/MTS2025_IV_24122026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/MTS2025_IV_24122026.pdf",
+      "date": "2026-12-24"
     },
     {
       "name": "SSC का परिणाम पत्र, 18 दिसंबर 2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/result_writeup_18122026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/result_writeup_18122026.pdf",
+      "date": "2026-12-18"
     },
     {
       "name": "SSC की सूचना, 8 अप्रैल 2026 (FIX और FLOAT)",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_about_sliding_framework_08042026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_about_sliding_framework_08042026.pdf",
+      "date": "2026-04-08"
     }
   ],
   "checkedOn": "2026-12-27",

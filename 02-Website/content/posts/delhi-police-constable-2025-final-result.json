@@ -172,11 +172,13 @@
   "sources": [
     {
       "name": "SSC का परिणाम पत्र, 21 दिसंबर 2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CEDP2025_writeup_21122026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CEDP2025_writeup_21122026.pdf",
+      "date": "2026-12-21"
     },
     {
       "name": "SSC का स्पष्टीकरण",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/SSC_DPCE_2025_Detailed_Clarification_Notice.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/SSC_DPCE_2025_Detailed_Clarification_Notice.pdf",
+      "date": "2026-12-23"
     }
   ],
   "checkedOn": "2026-12-27",

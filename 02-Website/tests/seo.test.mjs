@@ -30,8 +30,8 @@ test('dates in the site map are those of the content, never simply today; a form
 });
 test('an old address leads to a page of our own and nowhere else', (t) => {
   const dir = sandbox(t, { posts: [post()] }), f = join(dir, 'content', 'pages', 'redirects.json'), site = { ads: { mode: 'off' } }, go = (o) => { writeFileSync(f, JSON.stringify(o)); return build({ root: dir, write: false, production: true, today: TODAY }).files; };
-  const files = go({ 'old-post': '/test-board-clerk/', gone: '/result/' }); assert.match(files.get('_redirects').toString(), /^\/old-post \/test-board-clerk\/ 301\n\/old-post\/ \/test-board-clerk\/ 301\n/); assert.match(files.get('.htaccess').toString(), /RewriteRule \^old-post\/\?\$ \/test-board-clerk\/ \[R=301,L\]/);
+  const files = go({ 'old-post': '/test-board-clerk/', gone: '/result/' }); assert.match(files.get('_redirects').toString(), /^\/old-post \/test-board-clerk\/ 302\n\/old-post\/ \/test-board-clerk\/ 302\n/); assert.match(files.get('.htaccess').toString(), /RewriteRule \^old-post\/\?\$ \/test-board-clerk\/ \[R=302,L\]/);
   for (const o of [{ 'test-board-clerk': '/result/' }, { old: 'https://evil.example/' }, { old: '//evil.example/' }, { old: '/nahi-hai/' }, { '../x': '/result/' }]) assert.throws(() => go(o), /redirects\.json/, JSON.stringify(o));
   const see = (s) => strictFiles(new Map([...files, ['_redirects', Buffer.from(s)]]), { site, base: 'https://test-portal.in' }).filter((x) => x.startsWith('_redirects')).length; assert.equal(see(files.get('_redirects').toString()), 0);
-  for (const s of ['/ https://evil.example 301', '/old-post https://evil.example 301', '/old-post /test-board-clerk/ 200', '']) assert.ok(see(s), s);
+  for (const s of ['/ https://evil.example 302', '/old-post https://evil.example 302', '/old-post /test-board-clerk/ 200', '']) assert.ok(see(s), s);
 });

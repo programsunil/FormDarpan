@@ -150,11 +150,13 @@
   "sources": [
     {
       "name": "BPSC का पूरा विज्ञापन",
-      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-8o94lb.pdf"
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-8o94lb.pdf",
+      "date": "2026-11-27"
     },
     {
       "name": "BPSC की आवश्यक सूचना",
-      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-km30y5.pdf"
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-km30y5.pdf",
+      "date": "2026-11-27"
     }
   ],
   "checkedOn": "2026-12-27",

@@ -13,7 +13,7 @@ Running the tests, from `02-Website`:
 
 - one file: `node --test tests/<name>.test.mjs`
 - everything: `npm test`. `load` and `publish` are the slow ones. Up to three files may run side by side.
-- pages: build to a scratch folder, then `node tools/check-screen.mjs <folder>`, and `node tools/check-access.mjs <folder>` for small screens, doubled letters, keyboard and contrast
+- pages: build to a scratch folder, then `node tools/check-screen.mjs <folder>`, and `node tools/check-access.mjs <folder>` for small screens, doubled letters, keyboard and contrast; the panel: `node tools/check-panel.mjs`
 
 What to try beyond the happy path: back button, reload in the middle, double click, no connection, empty list, very long Hindi and very long English words, wrong letters in the search, a last date that is today, a list where every form is over, a computer clock that is wrong.
 

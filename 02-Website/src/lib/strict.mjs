@@ -120,7 +120,7 @@ export function strictFiles(files, { site, base, listed = [] }) {
   if (text('speculation.json') !== JSON.stringify(SPECULATION)) bad('speculation.json', 'अगला पेज पहले मँगाने का नियम बदला हुआ है');
   if (text('_headers') !== cloudflareHeaders(site)) bad('_headers', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
   // Sending people on is allowed only from an address without a page to a page of our own.
-  const moves = [...(text('_redirects') ?? '').matchAll(/^\/([a-z0-9-]+) (\/(?:[a-z0-9-]+\/)*) 301$/gm)].map((m) => [m[1], m[2]]);
+  const moves = [...(text('_redirects') ?? '').matchAll(/^\/([a-z0-9-]+) (\/(?:[a-z0-9-]+\/)*) 302$/gm)].map((m) => [m[1], m[2]]);
   if (files.has('_redirects') && (!moves.length || text('_redirects') !== redirectText(moves) || moves.some(([from, to]) => files.has(`${from}/index.html`) || !files.has(`${to.slice(1)}index.html`)))) bad('_redirects', 'पुराने पते कहीं और भेजे जा रहे हैं');
   if (text('.htaccess') !== htaccess(site, moves)) bad('.htaccess', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
   try { for (const p of JSON.parse(text('search-index.json'))) if (!files.has(`${p.s}/index.html`)) { bad('search-index.json', `ऐसा पेज नहीं है: ${String(p.s).slice(0, 60)}`); break; } } catch { bad('search-index.json', 'खोज की सूची टूटी है'); }

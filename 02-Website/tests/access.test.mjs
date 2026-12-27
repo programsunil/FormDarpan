@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { build } from '../build.mjs';
 import { toColumns } from '../src/lib/vacancies.mjs';
+import { checkPanel, VIEWS } from '../tools/check-panel.mjs';
 import { sandbox, post, TODAY } from './helpers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), CSS = readFileSync(join(ROOT, 'src/assets/style.css'), 'utf8');
@@ -20,6 +23,25 @@ test('colours: every pair of text and ground can be read, by day and by night', 
   for (const [name, c] of [['day', day], ['night', night]]) { for (const [a, b] of TEXT) assert.ok(contrast(c[a], c[b]) >= 4.5, `${name}: ${a} on ${b} is ${contrast(c[a], c[b]).toFixed(2)}`); for (const [a, b] of SHAPE) assert.ok(contrast(c[a], c[b]) >= 3, `${name}: ${a} beside ${b} is ${contrast(c[a], c[b]).toFixed(2)}`); }
 });
 
+test('panel: every pair of text and ground can be read', () => {
+  const css = readFileSync(join(ROOT, 'admin/ui/admin.css'), 'utf8'), c = { ...vars(css.slice(0, css.indexOf('}'))), white: '#ffffff', red: /\.err,\.wrn,\.fine\{[^}]*background:(#\w+)/.exec(css)[1], amber: /\.wrn\{[^}]*background:(#\w+)/.exec(css)[1], green: /\.fine\{[^}]*background:(#\w+)/.exec(css)[1], hover: /button:hover[^{]*\{background:(#\w+)/.exec(css)[1] };
+  for (const [a, b] of [['k', 'white'], ['k', 'bg'], ['k', 'y'], ['k', 'red'], ['k', 'amber'], ['k', 'green'], ['k', 'hover'], ['y', 'k'], ['soft', 'white'], ['soft', 'bg'], ['soft', 'red'], ['white', 'go'], ['white', 'stop'], ['white', 'k'], ['stop', 'white'], ['stop', 'hover'], ['go', 'white']]) assert.ok(contrast(c[a], c[b]) >= 4.5, `${a} on ${b}: ${contrast(c[a], c[b]).toFixed(2)}`);
+  for (const b of ['white', 'bg', 'y']) assert.ok(contrast(c.link, c[b]) >= 3, 'the ring of the keyboard on ' + b);
+});
+// Needs Edge or Chrome, as the photo tool does: without one this fails and says so. The whole of it, every page and view: node tools/check-panel.mjs
+const some = (...names) => VIEWS.filter((v) => names.includes(v.name));
+test('panel in a real browser: the login, the first page, the editor and the question before a post goes, on a phone and with letters twice as big', { timeout: 180000 }, async () => {
+  const r = await checkPanel({ pages: ['login', 'aaj', 'editor', 'sawal'], views: some('375', '375-bade-akshar') }); assert.deepEqual(r, { looked: 8, out: [] });
+});
+test('panel check: it names what is wrong, and takes its folders, its port and its browser away, also after an error', { timeout: 180000 }, async (t) => {
+  const own = mkdtempSync(join(tmpdir(), 'check-')), was = process.env.TEMP, port = 45100 + (process.pid % 900); process.env.TEMP = own; t.after(() => { process.env.TEMP = was; rmSync(own, { recursive: true, force: true, maxRetries: 9, retryDelay: 200 }); });
+  const left = () => readdirSync(own).filter((x) => /^(portal|panel)-/.test(x)), free = () => new Promise((ok, no) => { const s = createServer().once('error', no).listen(port, '127.0.0.1', () => s.close(ok)); });
+  const spoil = `const m = document.querySelector('main'), add = (tag, css, text = '') => { const e = document.createElement(tag); e.style.cssText = css; e.textContent = text; m.prepend(e); return e; }; add('div', 'width:3000px;height:4px'); add('textarea', ''); add('p', 'color:#aaa', 'fika'); add('h4', '', 'gehra'); add('button', 'width:30px;white-space:nowrap;overflow:hidden', 'lamba naam yahan'); add('button', 'outline:none', 'bina ghera');`;
+  const r = await checkPanel({ pages: ['trash'], views: some('375'), before: spoil, port }), bad = r.out[0].bad.join('\n'); for (const x of [/दाएँ-बाएँ हिलता/, /खाने का नाम नहीं: <textarea/, /रंग का अंतर 2\.\d+:1, "fika"/, /शीर्षक h1 के बाद सीधे h4/, /दबकर पढ़े नहीं जाते/, /घेरा नहीं दिखता: bina ghera/]) assert.match(bad, x); assert.deepEqual(left(), []); await free();
+  await assert.rejects(checkPanel({ pages: ['trash'], views: some('375'), before: 'throw new Error("beech mein")', port }), /beech mein/); assert.deepEqual(left(), []); await free();
+  await assert.rejects(checkPanel({ browser: '' }), { code: 'NO_BROWSER' }); await assert.rejects(checkPanel({ pages: ['nahi'] }), /यह पन्ना नहीं है/); assert.deepEqual(left(), []);
+});
+
 test('every page: language, one heading, no level left out, a name for every field, picture and button; zoom is never forbidden', (t) => {
   const dir = sandbox(t, { posts: [post({ faq: [{ q: 'Kya?', a: 'Yah.' }], howTo: ['Ek'] }), post({ slug: 'test-result', type: 'result', links: [{ kind: 'result', url: 'https://bpsc.bihar.gov.in/r' }] })] }); build({ root: dir, today: TODAY });
   const pages = readdirSync(join(dir, 'dist'), { recursive: true }).map(String).filter((f) => f.endsWith('.html')); assert.ok(pages.length > 30);
@@ -32,10 +54,18 @@ test('every page: language, one heading, no level left out, a name for every fie
   }
 });
 
+test('every page speaks Hindi and English together, and every heading of a section has both halves in the same form', (t) => {
+  const dir = sandbox(t, { posts: [post({ featured: true, faq: [{ q: 'क्या?', a: 'हाँ।' }], howTo: ['एक'], selection: ['एक'], documents: ['एक'] })] }), { files } = build({ root: dir, write: false, today: TODAY }), text = new Set(readdirSync(join(ROOT, 'content', 'pages')).map((f) => f.replace(/\.md$/, '/index.html'))); let seen = 0;
+  for (const [f, b] of files) { if (!f.endsWith('.html')) continue; const s = b.toString(), body = s.slice(s.indexOf('<main'), s.indexOf('</main>')), said = body.replace(/<[^>]*>/g, ' '), menu = /<nav class="tabs"[\s\S]*?<\/nav>/.exec(s)[0]; for (const w of ['Home', 'Jobs', 'Admit Card', 'Result', 'मेरी List']) assert.ok(menu.includes(`<span>${w}</span>`), `${f}: ${w}`);
+    if (text.has(f)) continue; assert.match(said, /[\u0900-\u097f]{3}/, f); assert.match(said, /\b(?:Jobs?|Form|Notice|Last Date|Search|Page|Exam|Update)\b/, f);
+    for (const [, c, h] of body.matchAll(/<h2( class="vh")?[^>]*>([\s\S]*?)<\/h2>/g)) if (!c) { assert.match(h, /^<b lang="en">[^<]*[A-Z][^<]*<\/b> <small>[^<]*[\u0900-\u097f][^<]*<\/small>(?: <i>[\d,]+<\/i>)?$/, `${f}: ${h}`); seen++; } }
+  assert.ok(seen > 30, String(seen));
+});
+
 test('a form that is over does not invite any more: no button, the box and the description say so, the notice stays', (t) => {
   const p = post({ dates: { applyStart: '2026-12-01', applyEnd: '2027-01-02' }, links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }, { kind: 'notification', url: 'https://bpsc.bihar.gov.in/n.pdf' }] }), at = (today) => { const dir = sandbox(t, { posts: [p] }); build({ root: dir, today }); return readFileSync(join(dir, 'dist', p.slug, 'index.html'), 'utf8'); };
-  const open = at('2027-01-02'), shut = at('2027-01-03'); assert.match(open, /data-kind="apply"/); assert.match(open, /data-big="2027-01-02"/); assert.doesNotMatch(open, /आवेदन बंद हो चुका/);
-  assert.doesNotMatch(shut, /data-kind="apply"|data-big/); assert.match(shut, /class="big done"><p><b>बंद<\/b>/); assert.match(shut, /<meta name="description" content="आवेदन बंद हो चुका है। /); assert.match(shut, /class="btn"[^>]*>नोटिस पढ़ें/); assert.match(shut, /bpsc\.bihar\.gov\.in[^<]*, आवेदन बंद हो चुका/);
+  const open = at('2027-01-02'), shut = at('2027-01-03'); assert.match(open, /data-kind="apply"/); assert.match(open, /data-big="2027-01-02"/); assert.doesNotMatch(open, /Form बंद हो चुका/);
+  assert.doesNotMatch(shut, /data-kind="apply"|data-big/); assert.match(shut, /class="big done"><p><b>बंद<\/b>/); assert.match(shut, /<meta name="description" content="Form बंद हो चुका है। /); assert.match(shut, /class="btn"[^>]*>Notice पढ़ें/); assert.match(shut, /bpsc\.bihar\.gov\.in[^<]*, Form बंद हो चुका/);
 });
 
 test('words of a row are worked out only when asked for, and once', () => {
@@ -46,7 +76,7 @@ test('words of a row are worked out only when asked for, and once', () => {
 test('the bar at the foot of a post is one line high on a phone: short names, and one button to the list where both links are of one kind', (t) => {
   const url = 'https://bpsc.bihar.gov.in/', a = 'टेलीकम्युनिकेशन की आंसर की की सूचना, 9 दिसंबर (PDF)', b = 'बाकी विषयों की आंसर की की सूचना, 19 नवंबर (PDF)', of = (links, type = 'job') => { const { files } = build({ root: sandbox(t, { posts: [post({ type, links })] }), write: false, today: TODAY }), s = files.get('test-board-clerk/index.html').toString(); return { s, bar: /<div class="act[\s\S]*?<\/div>/.exec(s)[0] }; };
   const names = (x) => [...x.matchAll(/<a class="(btn[^"]*)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2]]), two = of([{ kind: 'notification', url: url + '1.pdf', label: a }, { kind: 'notification', url: url + '2.pdf', label: b }], 'answer-key');
-  assert.match(two.bar, /^<div class="act twins">/); assert.deepEqual(names(two.bar), [['btn', a], ['btn alt', b], ['btn jump', 'नोटिस के लिंक देखें']]); assert.match(two.bar, /class="btn jump" href="#h-links"/); const list = two.s.slice(two.s.indexOf('id="h-links"')); assert.ok(list.includes(a) && list.includes(b), 'the full names stand where the button leads');
+  assert.match(two.bar, /^<div class="act twins">/); assert.deepEqual(names(two.bar), [['btn', a], ['btn alt', b], ['btn jump', 'Notice के Links देखें']]); assert.match(two.bar, /class="btn jump" href="#h-links"/); const list = two.s.slice(two.s.indexOf('id="h-links"')); assert.ok(list.includes(a) && list.includes(b), 'the full names stand where the button leads');
   const apart = of([{ kind: 'login', url: url + 'l' }, { kind: 'admit', url: url + 'a' }]); assert.match(apart.bar, /^<div class="act">/); for (const [, n] of names(apart.bar)) assert.ok([...n].length <= 13, n); assert.equal(names(apart.bar).length, 2);
   // A phone gets either the two or the one, never all three; nothing in the bar is lower than 44 pixels, and the smallest screens leave out only the address.
   const phone = /@media \(max-width:47\.99em\)\{([^@]*)\}/.exec(CSS)[1], small = /@media \(max-width:22em\)\{(\.act\{[^@]*)\}/.exec(CSS)[1]; assert.match(CSS, /\.act \.jump\{display:none\}/); assert.match(phone, /\.act\.twins \.btn\{display:none\}\.act\.twins \.jump\{display:flex\}/); assert.ok(Number(/min-height:(\d+)px/.exec(small)[1]) >= 44); assert.match(small, /\.act \.host\{display:none\}/); assert.match(apart.bar, /<small class="host">bpsc\.bihar\.gov\.in<\/small>/);

@@ -18,6 +18,7 @@ import { cleanPost, checkPost, lost, sharedHost } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr } from '../src/lib/util.mjs';
+import { loadExams, isOver } from '../src/lib/exams.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_SHORT } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -47,6 +48,7 @@ class Bad extends Error { constructor(m, code = 400) { super(m); this.code = cod
 const ours = (e) => e instanceof Bad || (/[\u0900-\u097f]/.test(e.message) && !e.syscall && !/\bE[A-Z]{3,}: /.test(e.message));
 const NO_LINE = 'अलग से ध्यान दें: इस काम की लाइन "किसने कब क्या किया" वाले रिकॉर्ड में नहीं लिखी जा सकी। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है और data फोल्डर की audit.jsonl किसी दूसरे प्रोग्राम में खुली नहीं है।';
 const CUT = 'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड काटा या बदला गया है, और यह बात उसमें लिखी भी नहीं जा सकी। अगर यह आपने नहीं किया, तो 06-Security की "हैक हो जाए तो" गाइड देखें।';
+const BROKEN = 'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड पैनल के बाहर से काटा या बदला गया है, या बिजली जाने से अधूरा रह गया।', BROKEN_DO = ' अगर बिजली नहीं गई थी और आपने यह फाइल नहीं छेड़ी, तो 06-Security की "हैक हो जाए तो" गाइड देखें। ब्योरा "सुरक्षा और बैकअप" में लिखा है।';
 const NOT_READ = 'अलग से ध्यान दें: "किसने कब क्या किया" वाला रिकॉर्ड अभी खुला नहीं, इसलिए यह नहीं देखा जा सका कि उसमें किसी ने छेड़छाड़ की है या नहीं। पैनल अपने आप फिर देखेगा।';
 const NO_MARK = 'अलग से ध्यान दें: रिकॉर्ड का पहरा देने वाला निशान लॉगिन वाली फाइल में नहीं लिखा जा सका। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है; अगले काम के साथ निशान अपने-आप फिर लिखा जाएगा।';
 
@@ -122,6 +124,29 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) => (v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' });
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };
+  /** Pages an old address may lead to: lists that are always there, and published posts. Anything else could be missing from the next build, and the build stops at an address that leads nowhere. */
+  const GOALS = { '/': 'पहला पेज', '/sabhi-bharti/': 'सभी भर्तियाँ', ...Object.fromEntries(Object.values(TYPES).map((T) => [`/${T.path}/`, T.hi])) };
+  /** Where the address of a post that is taken away shall lead: a page, '' for nowhere, undefined when nothing was said and it stays as it is. Asked before anything is changed, so a refused answer changes nothing. */
+  const wayFor = (to, slug, live, seen) => {
+    if (to === undefined || to === '') return to; const no = (m) => new Bad(m + '। कुछ नहीं बदला');
+    if (typeof to !== 'string') throw no('पुराना पता कहाँ जाए, यह सही नहीं लिखा'); if (live) throw no('जो पोस्ट छपी है उसका पता कहीं और नहीं जा सकता'); if (!seen) throw no('यह पोस्ट कभी छपी नहीं, इसलिए इसका कोई पुराना पता नहीं है');
+    if (!Object.hasOwn(GOALS, to) && !store.list().some((p) => p.status === 'published' && !p.sample && p.slug !== slug && to === `/${p.slug}/`)) throw no(`पुराना पता "${to.slice(0, 90)}" पर नहीं भेज सकते, ऐसा कोई पेज साइट पर नहीं है। पन्ना दोबारा खोलकर सूची से चुनें`);
+    store.moves(); return to;
+  };
+  /** After a post has come or gone. One that is there again needs no way from its address, and the build would stop if it were left. What led to a page that went follows it to the new one, or ends. */
+  const reroute = (slug, live, to) => {
+    try {
+      const was = store.moves(), now = new Map(was), lost = [], back = []; if (live || to === '') now.delete(slug); else if (to) now.set(slug, to);
+      if (live) for (const k of store.led(slug)) { if (k !== slug && store.get(k)?.status !== 'published') { now.set(k, `/${slug}/`); back.push(k); } }
+      else store.led(slug, [...was].filter(([, v]) => v === `/${slug}/`).map(([k]) => k));
+      if (!live) for (const [k, v] of was) if (v === `/${slug}/` && now.has(k)) { if (now.has(slug)) now.set(k, now.get(slug)); else { now.delete(k); lost.push(k); } }
+      const changed = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)); if (!changed.length) return now.get(slug) ?? '';
+      store.saveMoves(now); log('पुराने पते बदले', changed.map((k) => (now.has(k) ? `${k} अब ${now.get(k)} पर` : `${k} अब कहीं और नहीं`)).join(', '));
+      if (lost.length) asides.getStore()?.add(`ये पुराने पते इसी पेज पर आते थे, अब इनसे भी "पेज नहीं मिला" दिखेगा: ${lost.join(', ')}`);
+      if (back.length) asides.getStore()?.add(`ये पुराने पते फिर से इसी पोस्ट पर आते हैं: ${back.join(', ')}`);
+      return now.get(slug) ?? '';
+    } catch (e) { aside('पोस्ट का काम हो गया, पर पुराने पतों की सूची नहीं बदली: ' + (ours(e) ? e.message : 'फाइल लिखी नहीं जा सकी। देखें कि डिस्क में जगह है। साइट न बने तो पोस्ट को फिर से छापकर दोबारा हटाएँ'), e); }
+  };
   let building = Promise.resolve(), look = null;
   /** The server that shows a draft. Another program may sit on its port, and the browser would open that one's page as if it were ours. So a fresh question is asked there each time, and only our own server, which knows the key, has the answer. */
   const lookKey = randomBytes(32), lookSign = (q) => createHash('sha256').update(lookKey).update(String(q)).digest('hex');
@@ -138,11 +163,26 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** What went wrong beside a finished piece of work. It goes with the answer of its own request and never turns the answer into a failure. */
   const asides = new AsyncLocalStorage(), aside = (m, e) => { console.error(e.code ?? e.name, m); asides.getStore()?.add(m); }, extra = () => { const l = [...(asides.getStore() ?? [])]; return l.length ? { notice: l.join('\n') } : {}; };
   const log = (...x) => { try { store.log(...x); } catch (e) { aside(NO_LINE, e); } };
-  /** Was the log cut or changed while the panel was closed? Until this question is answered, and a warning is really in the file, `unsettled` stays set and the mark of the log's end is not moved: it is the only proof. */
-  let unsettled = false;
+  /** What the encrypted login file knows of the log: the mark of its end, and behind it the names of the breaks the owner was told. Unreadable counts as missing. */
+  const guarded = (s) => { try { const [mark, ...known] = auth.getSecret(s, 'audit').split(' '); return { mark, known }; } catch { return { mark: '', known: [] }; } };
+  const looked = (s, n) => { const { mark, known } = guarded(s), r = store.audit(n, mark), fresh = r.breaks.filter((x) => { const i = known.indexOf(x.name); if (i >= 0) known.splice(i, 1); return i < 0; }); /* one name stands for one place, not for a copy of it */ return { ...r, mark, fresh, old: r.breaks.length - fresh.length }; };
+  /**
+   * Was the log cut or changed? The rule: a break is known only by its own name, and the known names lie where nobody comes who can merely write into the log.
+   * So a break that is not among them, or an end that does not fit the mark, is new and is warned about, however many old ones there are; one break cannot hide behind another.
+   * It becomes known after the owner was told: the browser that got the warning has come back with a next request (`anchor`). An answer that was lost is given again.
+   * Until the question is answered, and a warning is really in the file, `unsettled` stays set and the mark is not moved: it is the only proof.
+   */
+  let unsettled = false, told = [];
   const settle = (s) => {
-    let mark = '', cut = false; try { mark = auth.getSecret(s, 'audit'); } catch { /* unreadable counts as missing */ }
-    try { cut = !mark || !store.audit(1, mark).ok; if (cut) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); unsettled = false; } catch (e) { unsettled = true; aside(cut ? CUT : NOT_READ, e); }
+    let bad = false;
+    try {
+      const r = looked(s, 1), { mark, cut, fresh, old } = r; bad = !mark || cut || fresh.length > 0;
+      if (bad) {
+        store.follow(r); store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया', [!mark ? 'पहरे वाला निशान नहीं मिला' : cut && 'लाइनों की गिनती या आखिरी लाइन पहले जैसी नहीं', fresh.length && `नई टूट ${fresh.length} जगह, लाइन ${fresh.slice(0, 5).map((x) => x.line).join(', ')}`, old && `पहले बताई हुई ${old} इससे अलग`].filter(Boolean).join('; '));
+        asides.getStore()?.add(BROKEN + (old ? ` यह नई टूट है, पहले बताई हुई ${old} से अलग।` : '') + BROKEN_DO);
+      }
+      unsettled = false; told = r.breaks.slice(0, 200).map((x) => x.name); /* a log with more breaks than that is no record any more: then every login warns */ return !bad && old ? `रिकॉर्ड में पहले बताई हुई टूट (${old}) वैसी ही है, नई नहीं मिली` : '';
+    } catch (e) { unsettled = true; aside(bad ? CUT : NOT_READ, e); return ''; }
   };
   /** What the finder brought from the district sites. It only shows; a vacancy comes from the form alone. */
   const finds = createNotices({ root, listed, rows: () => { try { return store.vacancies(todayIST()).rows.map((x) => x.row); } catch { return []; } }, find: () => runFind(), log: (...x) => log(...x) });
@@ -150,7 +190,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** At most 20 lines in an hour of what somebody can cause without a login, so that nobody can fill the log. */
   const sparing = () => { let hour = 0, n = 0; return (action, detail) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; n = 0; } if (++n <= 20) log(action, `${detail}${n === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); }; };
   /** Refused requests are written down too. */
-  const refused = sparing(), stopped = (why, path) => refused('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}`), halted = sparing();
+  const refused = sparing(), stopped = (why, path) => refused('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}`), halted = sparing(), strayed = sparing();
   /** What readers do not see yet: posts and lists that changed since the last time something was sent. */
   const waiting = () => { const sent = json(join(root, 'data', 'published.json'), null); if (!sent?.sent) return { never: true, n: 0, gone: 0 }; const now = identity(root).posts, k = new Set([...Object.keys(now), ...Object.keys(sent.sent)]), d = [...k].filter((x) => now[x] !== sent.sent[x]); return { never: false, n: d.length, gone: d.filter((x) => !now[x]).length }; };
 
@@ -173,31 +213,38 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const needs = (d) => {
     const all = listed(), rest = all.filter((x) => x !== d), lean = (urls) => urls.some((u) => { const h = hostOf(u); return officialKind(h, all) === 'listed' && !officialKind(h, rest); }), today = todayIST();
     return [...store.list().filter((p) => p.status === 'published' && lean([...p.links, ...p.sources].map((x) => x.url).concat(bodyLinks(p.body)))).map((p) => `पोस्ट "${p.shortTitle || p.title}"`),
-      ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`)];
+      ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`),
+      ...exams().filter((e) => !isOver(e, today) && lean([e.notice])).map((e) => `Exam Calendar "${e.exam}"`)];
   };
-  /** Tries while the lock is on: the first is written down at once, the number when the lock is over. Nobody can fill the log with them. */
+  /** The rows of the exam calendar; a damaged file is told by the build, not here. */
+  const exams = () => { try { return loadExams(join(root, 'content', 'exams.json')); } catch { return []; } };
+  /** Tries while the lock is on: the first is written down at once, the number at 10, 100, 1000 and so on, and once more when the lock is over. A closed window or a power cut leaves no time for a last line, so the steps are what is sure to be there; ten times as many tries make only one line more, so nobody can fill the log with them. */
   const held = { until: 0, n: 0, timer: null };
   const heldEnd = () => { clearTimeout(held.timer); if (held.n > 1) log('ताले के दौरान कोशिशें', `कुल ${held.n}`); held.n = held.until = 0; };
   const failed = (e, what) => {
     if (!e.locked) { heldEnd(); if (auth.ready) { if (e.fault) halted(what + ' रुका', e.message); else log(what + ' नाकाम'); } return; }
     if (held.until !== e.until) { heldEnd(); held.until = e.until; held.timer = setTimeout(heldEnd, Math.min(Math.max(e.until - (now ?? Date.now)(), 0) + 1000, 2 ** 31 - 1)); held.timer.unref(); }
-    if (++held.n === 1) log('ताला लगा है, फिर भी कोशिश', what);
+    if (++held.n === 1) log('ताला लगा है, फिर भी कोशिश', what); else if (/^10+$/.test(held.n)) log('ताले के दौरान कोशिशें', `अब तक ${held.n}`);
   };
+
+  /** For the screen; a damaged file must not shut the panel. */
+  const oldWays = () => { try { return Object.fromEntries(store.moves()); } catch { return {}; } };
 
   const api = {
     // Asked at every tab, so it also looks at the second folder while the stick is still in.
-    'GET state': () => (store.backupTrouble(prefs().backupDir), { today: todayIST(), site: json(cfgFile, {}), prefs: prefs(), telegram: auth.hasSecret('telegram'), recoveryLeft: auth.recoveryLeft(), git: existsSync(join(root, 'live', '.git')), domains: domains(), backups: store.backups().slice(0, 5),
+    'GET state': () => (store.backupTrouble(prefs().backupDir), { today: todayIST(), site: json(cfgFile, {}), prefs: prefs(), telegram: auth.hasSecret('telegram'), recoveryLeft: auth.recoveryLeft(), git: existsSync(join(root, 'live', '.git')), domains: domains(), backups: store.backups().slice(0, 5), goals: GOALS, moves: oldWays(),
       lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS },
-      broken: store.broken(), posts: store.list().map((p) => ({ slug: p.slug, title: p.shortTitle || p.title, find: [p.org, p.titleHi, p.title, p.advtNo].join(' '), type: p.type, state: p.state, status: p.status, sample: p.sample, end: p.dates.applyEnd, updated: p.updatedOn || p.createdOn, checked: p.checkedOn, bad: checkPost(p, { today: todayIST(), listed: listed() }).errors.length })) }),
+      broken: store.broken(), posts: store.list().map((p) => ({ slug: p.slug, title: p.shortTitle || p.title, find: [p.org, p.titleHi, p.title, p.advtNo].join(' '), type: p.type, state: p.state, exam: p.exam, status: p.status, sample: p.sample, end: p.dates.applyEnd, updated: p.updatedOn || p.createdOn, checked: p.checkedOn, bad: checkPost(p, { today: todayIST(), listed: listed() }).errors.length })) }),
     'POST get': ({ slug }) => { const p = store.get(slug); if (!p) throw new Bad('पोस्ट नहीं मिली', 404); return { post: p, versions: store.versions(slug), rev: store.rev(slug) }; },
     'POST version': ({ slug, name }) => { if (!store.versions(slug).includes(name)) throw new Bad('यह पुराना रूप नहीं मिला', 404); return { post: store.version(slug, name) }; },
     'POST check': ({ post, was = '' }) => { const p = cleanPost(post), r = checkPost(p, { today: todayIST(), listed: listed() }); r.errors.push(...lost(post)); r.warnings.push(...twins(p, was)); return { ...r, hosts: hostKinds(p.links.concat(p.sources).map((l) => l.url)) }; },
     /** The page as readers would get it, made in a folder of its own; nothing is published. */
     'POST preview': async ({ post, was = '' }) => {
-      const p = { ...cleanPost(post), status: 'published' }; p.createdOn ||= todayIST(); p.updatedOn = todayIST(); if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें'); const { errors } = checkPost(p, { today: todayIST(), listed: listed() }); if (errors.length) throw new Bad('अभी नहीं दिखा सकते। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n'));
+      const p = { ...cleanPost(post), status: 'published' }; p.createdOn ||= todayIST(); if (Object.hasOwn(oldWays(), p.slug)) p.slug = p.slug.slice(0, 70).replace(/-+$/, '') + '-dekhen'; /* its own address leads somewhere else until it is published, and the build allows only one of the two */ p.updatedOn = todayIST(); if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें'); const { errors } = checkPost(p, { today: todayIST(), listed: listed() }); if (errors.length) throw new Bad('अभी नहीं दिखा सकते। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n'));
       await lookOpen(); build({ root, out: join(root, 'data', 'preview'), source: [...store.list().filter((x) => x.slug !== was && x.slug !== p.slug), p] }); return { url: `http://127.0.0.1:${lookPort}/${p.slug}/` };
     },
-    'POST save': ({ post, was = '', change = '', rev = '' }) => {
+    /** `to`: where the old address leads, when a published post is taken off the site. */
+    'POST save': ({ post, was = '', change = '', rev = '', to }) => {
       if (String(change).trim().length > 300) throw new Bad('"क्या बदला" 300 अक्षर से छोटा लिखें');
       if (was && rev && rev !== store.rev(was)) throw new Bad('यह पोस्ट इस बीच दूसरी खिड़की से बदल गई है, इसलिए सेव नहीं किया। अपना लिखा कॉपी करें, पोस्ट दोबारा खोलें और फिर बदलें', 409);
       const gone = lost(post); if (gone.length) throw new Bad('सेव नहीं किया, वरना आपका लिखा हुआ कुछ हिस्सा मिट जाता:\n' + gone.join('\n'));
@@ -212,12 +259,13 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
       p.createdOn ||= today; p.publishedOn = old?.publishedOn || (p.status === 'published' ? today : ''); p.checkedBy = mine(old, p).checkedBy; p.updatedOn = old?.status === 'published' && p.status === 'published' && !note ? old.updatedOn || old.createdOn : today;
-      store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : ''));
-      return { post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
+      const way = wayFor(to, p.slug, p.status === 'published', !!(old?.status === 'published' || old?.publishedOn)); store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : '')); const leads = p.status === 'published' || old?.publishedOn ? reroute(p.slug, p.status === 'published', way) : '';
+      return { leads, post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
     },
-    'POST trash': ({ slug }) => { const file = store.trash(slug); log('पोस्ट कचरे में', slug); return { file }; },
+    'POST trash': ({ slug, to }) => { let p = null, torn = false; try { p = store.get(slug); } catch { torn = true; /* a damaged file can go too */ } if (!p && !torn) throw new Bad('यह पोस्ट अब नहीं है, शायद दूसरी विंडो से हटाई जा चुकी है। पन्ना दोबारा खोलें', 404);
+      const way = wayFor(to, slug, false, torn || !!(p.status === 'published' || p.publishedOn)), file = store.trash(slug); log('पोस्ट कचरे में', slug); return { file, leads: reroute(slug, false, way) }; },
     'GET trash': () => store.trashed(),
-    'POST trash-restore': ({ kind, file }) => { const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? '')); log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n); return r; },
+    'POST trash-restore': ({ kind, file }) => { const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? '')); log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n); if (r.slug && store.get(r.slug)?.status === 'published') reroute(r.slug, true); return r; },
     /** The first page of the day: what is new, what closes, what is broken. */
     'GET today': () => {
       const today = todayIST(), { rows, known } = snapshot(), far = (d) => (Date.parse(d) - Date.parse(today)) / 864e5, live = rows.filter((x) => !x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)), ends = (n) => live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) === n).length, ok = (x) => !checkVacancy(x.row, { today, listed: known }).errors.length;
@@ -316,7 +364,8 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     'POST check-live': async () => { const r = await runTool('check-live'); log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी'); return { ok: r.code === 0, out: r.out }; },
     'POST check-links': async () => { const r = await runTool('check-links'); log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें'); return { ok: r.code === 0, out: r.out }; },
     'POST password': async ({ old, fresh, code }, s) => ({ session: await auth.changePassword(s, old, fresh, code).then((n) => { log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : ''); return n; }, (e) => { if (ours(e)) failed(e, 'पासवर्ड बदलना'); throw e; }) }),
-    'GET audit': (_, s) => store.audit(150, auth.getSecret(s, 'audit')),
+    /** `fresh` counts what the owner was not told yet, `old` what he was told at a login. */
+    'GET audit': (_, s) => { const { ok, rows, cut, fresh, old } = looked(s, 150); return { ok, rows, cut, fresh: fresh.length, old }; },
   };
 
   const handler = (req, res) => asides.run(new Set(), () => handle(req, res)), handle = async (req, res) => {
@@ -326,7 +375,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     };
     try {
       // Only this exact address is served. Stops "DNS rebinding", where a hostile website points its own name at this computer.
-      if (req.headers.host !== host) throw new Bad('wrong host', 421);
+      if (req.headers.host !== host) { strayed('अनुरोध रोका', `गलत नाम (Host) से: ${/^\/(?!\/)/.test(req.url) ? req.url.split('?')[0].slice(0, 60) : 'पूरा पता लिखा था'}`); throw new Bad('wrong host', 421); }
       const path = new URL(req.url, origin).pathname;
       if (req.method === 'GET' && Object.hasOwn(STATIC, path)) { const [f, type] = STATIC[path]; return reply(200, readFileSync(join(HERE, 'ui', f)), type); }
       if (!path.startsWith('/api/')) throw new Bad('not found', 404);
@@ -349,7 +398,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (key === 'POST login') {
         let r; try { r = await auth.login(body.password, body.code); } catch (e) { if (!ours(e)) throw e; failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
         // The owner is in from here on. Whatever fails now is said beside the answer and does not take the login back.
-        heldEnd(); settle(auth.session(r.id)); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); } findDaily();
+        heldEnd(); const calm = settle(auth.session(r.id)); log('लॉगिन', [r.used === 'recovery' && 'रिकवरी कोड से', calm].filter(Boolean).join('; ')); try { daily(); } catch (e) { console.error(e); } findDaily();
         return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft, ...extra() }, undefined, setCookie(r.id));
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
@@ -361,7 +410,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       return reply(200, { ...out, ...extra() });
     } catch (e) {
       const known = ours(e); let there = true;
-      const no = known ? '' : randomBytes(3).toString('hex'); if (!known) { console.error(no, e); try { store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).slice(0, 60)} ${e.name}`); } catch { there = false; /* the log itself may be what broke */ } }
+      const no = known ? '' : randomBytes(3).toString('hex'); if (!known) { console.error(no, e); try { store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).split('?')[0].slice(0, 60)} ${e.name}`); } catch { there = false; /* the log itself may be what broke */ } }
       if (!res.headersSent) reply(e.code >= 400 && e.code < 600 ? e.code : known ? 400 : 500, { error: known ? e.message : `अंदर की गड़बड़ी (नंबर ${no})। यही नंबर ${there ? '"सुरक्षा और बैकअप" की सूची में भी' : 'काली विंडो में'} लिखा है।` });
     }
   };
@@ -370,7 +419,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const open = (x, at) => new Promise((ok, no) => { x.once('error', no); x.listen(port, at, ok); });
   // One automatic backup on the first login of each day.
   // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
-  function anchor(s) { if (unsettled) { settle(s); if (unsettled) return; } const h = store.head(); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
+  function anchor(s) { if (unsettled) { settle(s); return; } const h = [store.head(), ...told].join(' '); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
   function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { const { problem } = store.backup(prefs().backupDir); if (problem) store.log('बैकअप में गड़बड़ी', problem); } catch (e) { console.error(e.message); try { store.log('बैकअप में गड़बड़ी', e.message); } catch { /* the same full disk stops the log too */ } } } }
   return { server, auth, store, server6, daily, finds, findDaily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
 }

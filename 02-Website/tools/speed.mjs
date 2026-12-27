@@ -5,11 +5,12 @@
 // "good" values: main content 2.5 s, movement 0.1, answer to a touch 0.2 s. Real phones and lines differ; this shows whether we got worse.
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFileSync, existsSync, statSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, mkdtempSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, extname, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants } from 'node:zlib';
+import { closeBrowser } from './browser.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), rest = (ms) => new Promise((r) => { setTimeout(r, ms); }), mid = (l) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)];
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
@@ -57,7 +58,7 @@ export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = ED
     }
     const [answer, key, touch] = work.length ? [0, 1, 2].map((k) => mid(work.map((x) => x[k]))) : [0, 0, 0], bad = [...rows.flatMap((r) => [r.main > LIMITS.main && `${r.name}: मुख्य बात ${Math.round(r.main)} ms में दिखी`, r.moves > LIMITS.moves && `${r.name}: पेज खुलते समय हिलता है (${r.moves.toFixed(2)})`, r.kb > LIMITS.kb && `${r.name}: ${Math.round(r.kb)} KB, बहुत भारी`]), key > LIMITS.touch && `खोज में अक्षर ${Math.round(key)} ms बाद दिखता है`, touch > LIMITS.touch && `छँटाई का बटन ${Math.round(touch)} ms बाद जवाब देता है`, answer > 3000 && `पहली खोज का जवाब ${answer === Infinity ? 'आया ही नहीं' : Math.round(answer) + ' ms बाद आया'}`].filter(Boolean);
     return { rows, answer, key, touch, bad };
-  } finally { edge.kill(); srv.close(); srv.closeAllConnections(); setTimeout(() => { try { rmSync(prof, { recursive: true, force: true }); } catch { /* still in use; Windows clears it later */ } }, 700); }
+  } finally { srv.close(); srv.closeAllConnections(); await closeBrowser(edge, prof); }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const r = await speed(process.argv[2] ? { dir: process.argv[2] } : {}); console.log('सस्ते फोन और धीमे 4G पर (नकली, इसी कंप्यूटर पर नापा):\n');

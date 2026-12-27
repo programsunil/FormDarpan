@@ -108,14 +108,25 @@ Computed on 27 December 2026 from the values above with the WCAG 2.x formula. Li
 | Menu label | 0.8125rem | 1rem | `.tabs a` |
 | Smallest text | 0.8125rem | same | `.strip a`, `.dock .hm[data-n]::after` |
 
-Text gets smaller than that in two layouts only: 0.7rem when the reader's letters are very large, where 1rem is itself bigger, and 0.6875rem for menu labels below 320px. The `.hero .th` rules are not used by any template.
+Text gets smaller than that in two layouts only: 0.7rem when the reader's letters are very large, where 1rem is itself bigger, and 0.6875rem for menu labels below 320px.
 
-- **Spacing:** no tokens. Values are written in place; 8, 10, 12 and 16px are the most common. Side padding is 16px, 32px from 960px (`.w`). Reuse a value that is already there.
+- **Spacing:** six tokens in `:root`, the values the style sheet already used most. Side padding is `--s5`, 32px from 960px (`.w`). A new rule takes a token before it takes a number.
+
+  | Token | Value | For |
+  |---|---|---|
+  | `--s1` | 4px | between lines that belong together |
+  | `--s2` | 8px | inside a button, between small things |
+  | `--s3` | 10px | above a list |
+  | `--s4` | 12px | above and below a row |
+  | `--s5` | 16px | edge of the page, inside a box |
+  | `--s6` | 28px | between two sections |
+
+  16 and 28px are replaced wherever they are a distance (margin, padding, gap); the indents 14, 28, 42 and 56px of the level list are steps of their own and stay numbers. 4, 8, 10 and 12px still stand as numbers in older rules: putting tokens there too was measured at 575 bytes more in the file (60 compressed) without any change for the reader. Replace them when such a rule is reworked. A negative edge stays `-16px`, because `calc()` would be longer than the number.
 - **Container:** 1200px (`.w`); reading text 46em (`article section`, `.prose`).
 - **Shape:** `--r` 10px, `--r2` 12px; shadows `--lift` (bottom bar) and `--drop` (day strip).
 - **Touch height:** `--bar` 64px, main buttons 52px (`.btn`), small buttons 46px (`.mini`), links in lists 44px or more (`.l a`).
-- **Layers (`z-index`):** links in a row 1, contents bar 4, day strip 5, bottom bar 9, skip link 20. Sheets are native `<dialog>` and need none.
-- **Motion:** sheet 0.26s, circles 0.16 to 0.18s, chart bars 0.45s once, change of page 0.14s. All of it is off when the device asks for less motion (the two `prefers-reduced-motion` blocks).
+- **Layers (`z-index`):** `--z-row` 1 links in a row, `--z-toc` 4 contents bar, `--z-strip` 5 day strip, `--z-bar` 9 bottom bar, `--z-skip` 20 skip link. No number is written anywhere else. Sheets are native `<dialog>` and need none.
+- **Motion:** sheet `--t` 0.26s, circles 0.16 to 0.18s, chart bars 0.45s once, change of page 0.14s. A new movement takes `--t`. All of it is off when the device asks for less motion (the two `prefers-reduced-motion` blocks).
 
 ## 5. Breakpoints
 
@@ -146,6 +157,7 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Icons, drawn as inline SVG | `icon()` in `parts.mjs` | `.i` |
 | Vacancy row and day cell | `row()`, `daysCell()` in `parts.mjs`; `row` in `lookup.js` | `.rows`, `.d`, `.t`, `.f`, `.l` |
 | News line | `newsItem()` in `parts.mjs`; its browser version in `lookup.js` | `.news` |
+| Exam calendar: months, lines, list by state in a `<details>` | `examPage()` in `pages.mjs` | `.cal`, `.by` |
 | Stage label | `chip()` in `parts.mjs`; recounted by `count()` in `app.js` | `.chip` |
 | Chart of closing days | `skyline()` in `home.mjs` | `.sky` |
 | Schooling circles as links / as form fields | `homePage()` in `home.mjs` / `filters()` in `vacancies.mjs`, `finderPage()` in `pages.mjs` | `.omr` / `.omrs` |
@@ -162,6 +174,10 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Forms of the tools and the real-site check | `finderPage()`, `agePage()`, `photoPage()`, `realSitePage()` in `pages.mjs` | `.panel`, `.answer` |
 | Page numbers | `listPages()`, `vacancyPages()` | `.pages` |
 | Ad space, preview box | `adSlot()` in `layout.mjs` | `.ad`, `.ad-demo` |
+
+**A choice: text in a list row cannot be selected.** The link of a vacancy row and of a news line covers the whole row (`.t h3 a::after`, `.news li a::after`), so a thumb may land anywhere. The text lies under it and cannot be marked with the mouse. Lifting the second lines above the link was considered and refused: those lines would then be dead places in the middle of the row, where a click opens nothing, with or without JavaScript, and a row is opened far more often than copied from. Whoever wants to copy opens the row: the sheet (`#one`) and the page of a post show the full text and it can be selected. The lines of the exam calendar take no click as a whole, so their text can be selected in place.
+
+**Both languages.** Every section heading has one form, `duo()` in `parts.mjs`: the English half bold (`b[lang=en]`), the Hindi half smaller behind it (`small`), a number last (`i`). A vacancy row shows the English name as heading (two lines at most), the Hindi name below it (`.hi`; two lines when the English one is short), then state, kind and body in Hindi. A qualification that would be squeezed goes to a line of its own (`.f` wraps). Which word is written how: [WORDS.md](WORDS.md).
 
 ## 7. States
 
@@ -244,3 +260,79 @@ Run for this document on 27 December 2026, on a scratch build of the code that b
 | `check-access` | its own list of 10 pages, 7 views each | no problem |
 
 Still open from section 04: 2560px, a real slow connection, and a review of every page by eye. Screenshots are not stored in the project; `--shots` makes them.
+
+## 11. Brand
+
+For everything that carries the name: site, channels, pictures, videos. Colours and contrast are in sections 2 and 3.
+
+### Name
+
+| Where | Write |
+|---|---|
+| Hindi, always first | फॉर्म दर्पण (two words, nukta-free, no hyphen) |
+| English | FormDarpan (one word, capital F and D) |
+| Address | formdarpan.com, small letters, without `www` and without `https://` in a picture |
+| Handle | @formdarpan |
+
+Not: Form Darpan, FORMDARPAN, Formdarpan, FD, फार्म दर्पण, फ़ॉर्म दर्पण. Nothing is added to the name that sounds like an office: no "official", "sarkari", "bharat", "seva kendra". Reasons for the name: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md).
+
+### Mark
+
+A form with its box ticked. It is our own drawing and must stay alike wherever it is drawn: `mark` in `02-Website/src/templates/layout.mjs` (header), `favicon.svg` in `02-Website/build.mjs` (a plum tile with round corners, without the shade of the folded corner), `emblem()` in `02-Website/src/lib/png.mjs` (PNG icons). The pictures for the channels have a drawing of their own in `03-Hosting/brand/src/banao.mjs`.
+
+Rendered in Edge at one device pixel per pixel on 27 December 2026 and looked at enlarged, on plum, white and dark grey:
+
+| Width | What can be seen |
+|---|---|
+| 12px | A white sheet with a yellow spot; the tick is lost |
+| 16px | Sheet, box and tick are recognised, the two lines run into grey |
+| 20px | Tick clear, lines still soft |
+| 24px | Every part stands for itself |
+| 32, 48px | Clean |
+
+- **Smallest size: 24px.** 16px only where the browser sets it (tab icon). The header of the site uses 30px.
+- **Free space:** a quarter of the width of the mark on every side. In the header of the site the name stands closer (9px beside 30px); that pair is fixed and is not taken apart.
+- **Ground:** plum `--jam`. On any other ground use the tile, never the bare white sheet.
+- **Channel photo:** `logo-1024.png` as it is. The mark sits in the middle, so a round crop cuts nothing off.
+
+### Colours
+
+| Part | Token | Rule |
+|---|---|---|
+| Ground | `--jam` `#47102f` | Plum fills the ground, also in dark mode of an app |
+| Name | `--onjam` `#fff` | White on plum, 15.18:1 |
+| Second line | `--onjam2` `#edd6e2` | Quiet text on plum, 11.08:1 |
+| Tick box, one line of a picture | `--yel` `#ffd21f` | On plum only. **On a page of the site yellow means days left and nothing else** (section 1); the mark is allowed, what else breaks the rule today is defect 2 in section 9 |
+
+### Never
+
+- No emblem, no Ashoka lions or wheel, no flag and no saffron-white-green, no map of India as a sign, no logo of a commission, board or bank.
+- No word "official", "authorised" or "सरकारी वेबसाइट" about ourselves. Every profile and picture says that we are private: "निजी वेबसाइट, सरकारी नहीं".
+- Nothing that looks like a government page: no seal, no ribbon with ministries, no "Digital India" sign.
+- The mark is not turned, stretched, outlined, given a shadow or drawn in other colours.
+
+### Voice
+
+1. Say आप, as to a grown-up person who has little time.
+2. Hindi sentences with the everyday job words in English letters: Exam Date, Notice, Admit Card, Last Date, Apply Online. Headings carry both: "Exam Calendar 2027 (परीक्षा कैलेंडर)". Names of exams stand in English first, the Hindi name smaller below.
+3. Date and source first: "BPSC AEDO: Last Date 31 दिसंबर, Notice का link नीचे।" Everything else after that.
+4. One thought in a sentence, about 15 words. The plain word before the office word.
+5. Say what is not known: "Notice में नहीं लिखा है", "संभावित". Never fill a gap with a guess.
+6. No promises: not a job, not a selection, not "100 %". We tell what the notice says.
+7. No exclamation marks, no capitals for loudness, no emoji in the text of the site.
+8. No fear and no hurry: "3 दिन बाकी" is a fact, "जल्दी करें, मौका न चूकें" is pressure.
+
+### Pictures
+
+They lie in `03-Hosting/brand/` and are drawn by `src/banao.mjs` there, from the same mark.
+
+| File | For |
+|---|---|
+| `logo-1024.png` | Photo of every channel |
+| `youtube-banner-2560x1440.png` | YouTube |
+| `facebook-cover-1640x624.png` | Facebook page |
+| `x-header-1500x500.png` | X |
+| `linkedin-cover-2256x382.png` | LinkedIn page |
+| `parichay.md` | Texts about us, keywords and links for each channel |
+
+The picture for shared links of the site is `02-Website/src/og-FormDarpan.png`.

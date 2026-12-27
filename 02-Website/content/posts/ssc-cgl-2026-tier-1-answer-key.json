@@ -120,11 +120,13 @@
   "sources": [
     {
       "name": "SSC की सूचना, 04-11-2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf",
+      "date": "2026-11-04"
     },
     {
       "name": "CGL 2026 के संभावित पद, 24-09-2026",
-      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Tentative_vacancy_CGLE2026_24092026.pdf"
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Tentative_vacancy_CGLE2026_24092026.pdf",
+      "date": "2026-09-24"
     }
   ],
   "checkedOn": "2026-12-27",

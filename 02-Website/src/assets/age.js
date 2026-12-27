@@ -18,6 +18,6 @@
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const a = age(f.dob.value, f.on.value);
-    out.classList.toggle('bad', !a); out.textContent = a ? `उम्र: ${a.y} साल, ${a.m} महीने, ${a.d} दिन` : 'जन्मतिथि दूसरी तारीख के बाद की है। दोनों तारीखें जाँचें।';
+    out.classList.toggle('bad', !a); out.textContent = a ? `आपकी Age: ${a.y} साल, ${a.m} महीने, ${a.d} दिन` : 'जन्मतिथि दूसरी तारीख के बाद की है। दोनों तारीखें जाँचें।';
   });
 })();

@@ -16,6 +16,8 @@ Run in `02-Website`. Needs Node.js 24.7 or newer; the screen tools also need Edg
 
 Do not run two full test runs at once: they compete for ports and time.
 
+`node tools/check-panel.mjs` does the same for the owner's panel: it starts a panel on a throwaway copy with a login of its own and measures 12 pages in 4 views (a minute). The first set-up and the Excel page are not in it.
+
 `check-access` first asks whether the page really opened: a wrong address or folder is reported as "पेज नहीं खुला" and ends with 1.
 
 ## What the files cover

@@ -63,7 +63,7 @@ Because pages are built in advance, dates age. The browser recounts "days left" 
 
 Limits to know:
 
-- Files under `content/` and most of `data/` are not encrypted. Anyone who can use the owner's Windows account can read or change them. Inside the login file, the one-time-code secret, the Telegram token and the log mark are encrypted (`seal` in `admin/auth.mjs`). The full copy for a USB stick is encrypted as a whole (`tools/full-copy.mjs`); the daily backups are not.
+- Files under `content/` and most of `data/` are not encrypted. Anyone who can use the owner's Windows account can read or change them. Inside the login file, the one-time-code secret, the Telegram token and the log mark with the breaks already told are encrypted (`seal` in `admin/auth.mjs`). The full copy for a USB stick is encrypted as a whole (`tools/full-copy.mjs`); the daily backups and the log beside them are not, also not in the second folder, and the settings page says so.
 - With ads on, pages that carry ads get a weaker CSP with no script list (`ADS_CSP` in `src/lib/headers.mjs`). Other pages stay strict.
 - There is one login and no roles.
 - The fingerprint behind the "tests have passed" check covers `src/`, `tools/`, `admin/` and the start files, not `tests/` (`identity()`, `codeMark()` in `tools/publish.mjs`). A weakened test is not noticed there.
@@ -125,6 +125,7 @@ Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-S
 | `tools/run-tests.mjs` | All test files, three at a time; writes `data/tests.json` only when every test passed and the program did not change meanwhile |
 | `tools/check-screen.mjs` | Every link and button on phone and computer, in Edge or Chrome without a window; started by hand |
 | `tools/check-access.mjs` | Small and wide screens, double-size letters, keyboard, names, headings, contrast by day and night; started by hand |
+| `tools/check-panel.mjs` | The same for the panel, with the measuring of `check-access.mjs`: starts one on a throwaway copy with a login of its own, goes in by keyboard, opens every tab, the editors and the question before a post goes, and takes folders, port and browser away again. About a minute; started by hand. A short form of it runs in the test `access` |
 | `tools/restore.mjs` | Open or apply a backup; refuses to apply while the panel is open |
 | `tools/full-copy.mjs` | One encrypted file with code history, newest backup, log and the search tools of `08-Khoj/`, without the login; opens it again |
 | `tests/` | Node's built-in test runner. `3-sab-test-chalayen.bat` starts `tools/run-tests.mjs`; `npm test` runs the same files but does not write `data/tests.json` |
@@ -151,7 +152,7 @@ Rules that exist twice and must change together:
 | Damaged `notices.json` | The panel says so; the next round puts it aside as `.kharab` and begins anew, showing notices put up in the last 30 days at most (`findNotices()`) | Nothing |
 | District sites change their layout | The site is named as "opened, but its list was not understood", never as "nothing new" (`readSite()`) | Correct `src/lib/notices.mjs` |
 | Data from a newer program | Refused with both numbers named (`raise()`) | Install the newer program |
-| Mistake in `redirects.json`, or a text page missing from `NO_AD_PATHS` | Build stops and names it (`build()`) | Correct the entry, or add the page |
+| Mistake in `redirects.json`, or a text page missing from `NO_AD_PATHS` | Build stops and names it (`build()`). The panel itself writes only entries the build takes (`wayFor`, `reroute` in `admin/server.mjs`) | Correct the entry, or add the page |
 | Vacancy changed elsewhere while open | 409, nothing is written (`vacAt()` in `admin/store.mjs`) | Reopen the list |
 | Same post open in two tabs | The second save gets 409 and nothing is written (`POST save`, `rev`) | Copy the text, reopen the post |
 | Post or vacancies removed by mistake | They lie in the trash | Put them back in the panel (`untrash()`); after a day a published post returns as a draft |

@@ -1,14 +1,15 @@
 // Fixed lists: kinds of post, states, qualifications. URLs are built from `path`, so do not rename after launch.
 
+// `hi` is the word of the panel and of the search, `name` is what readers see (docs/WORDS.md).
 export const TYPES = {
-  job: { path: 'latest-jobs', hi: 'नई भर्ती', en: 'Latest Jobs', one: 'भर्ती' },
-  'admit-card': { path: 'admit-card', hi: 'एडमिट कार्ड', en: 'Admit Card', one: 'एडमिट कार्ड' },
-  result: { path: 'result', hi: 'रिजल्ट', en: 'Result', one: 'रिजल्ट' },
-  'answer-key': { path: 'answer-key', hi: 'आंसर की', en: 'Answer Key', one: 'आंसर की' },
-  syllabus: { path: 'syllabus', hi: 'सिलेबस', en: 'Syllabus', one: 'सिलेबस' },
-  admission: { path: 'admission', hi: 'एडमिशन', en: 'Admission', one: 'एडमिशन' },
-  yojana: { path: 'sarkari-yojana', hi: 'सरकारी योजना', en: 'Yojana', one: 'योजना' },
-  service: { path: 'seva', hi: 'प्रमाणपत्र और सेवा', en: 'Certificates', one: 'सेवा' },
+  job: { path: 'latest-jobs', hi: 'नई भर्ती', en: 'Latest Jobs', one: 'भर्ती', name: 'Latest Jobs' },
+  'admit-card': { path: 'admit-card', hi: 'एडमिट कार्ड', en: 'Admit Card', one: 'एडमिट कार्ड', name: 'Admit Card' },
+  result: { path: 'result', hi: 'रिजल्ट', en: 'Result', one: 'रिजल्ट', name: 'Result' },
+  'answer-key': { path: 'answer-key', hi: 'आंसर की', en: 'Answer Key', one: 'आंसर की', name: 'Answer Key' },
+  syllabus: { path: 'syllabus', hi: 'सिलेबस', en: 'Syllabus', one: 'सिलेबस', name: 'Syllabus' },
+  admission: { path: 'admission', hi: 'एडमिशन', en: 'Admission', one: 'एडमिशन', name: 'Admission' },
+  yojana: { path: 'sarkari-yojana', hi: 'सरकारी योजना', en: 'Yojana', one: 'योजना', name: 'सरकारी योजना' },
+  service: { path: 'seva', hi: 'प्रमाणपत्र और सेवा', en: 'Certificates', one: 'सेवा', name: 'Certificate और सेवा' },
 };
 
 export const STATES = {
@@ -22,6 +23,18 @@ export const STATES = {
   'andaman-nicobar': 'अंडमान-निकोबार', 'dadra-daman-diu': 'दादरा-नगर हवेली और दमन-दीव', lakshadweep: 'लक्षद्वीप',
 };
 
+/** The same states in English letters, for the choice of a state and the pages of the states. */
+export const STATES_EN = {
+  'all-india': 'All India', bihar: 'Bihar', 'uttar-pradesh': 'Uttar Pradesh', jharkhand: 'Jharkhand', 'madhya-pradesh': 'Madhya Pradesh',
+  rajasthan: 'Rajasthan', delhi: 'Delhi', haryana: 'Haryana', uttarakhand: 'Uttarakhand', chhattisgarh: 'Chhattisgarh',
+  'west-bengal': 'West Bengal', punjab: 'Punjab', 'himachal-pradesh': 'Himachal Pradesh', gujarat: 'Gujarat', maharashtra: 'Maharashtra',
+  odisha: 'Odisha', assam: 'Assam', 'andhra-pradesh': 'Andhra Pradesh', telangana: 'Telangana', karnataka: 'Karnataka',
+  kerala: 'Kerala', 'tamil-nadu': 'Tamil Nadu', goa: 'Goa', 'jammu-kashmir': 'Jammu Kashmir', ladakh: 'Ladakh',
+  chandigarh: 'Chandigarh', puducherry: 'Puducherry', sikkim: 'Sikkim', tripura: 'Tripura', manipur: 'Manipur', meghalaya: 'Meghalaya',
+  mizoram: 'Mizoram', nagaland: 'Nagaland', 'arunachal-pradesh': 'Arunachal Pradesh',
+  'andaman-nicobar': 'Andaman Nicobar', 'dadra-daman-diu': 'Dadra Daman Diu', lakshadweep: 'Lakshadweep',
+};
+
 // `rank` lets the eligibility finder treat a graduate as also eligible for 10th/12th level posts.
 export const QUALS = {
   any: { hi: 'कोई भी', rank: 0 }, none: { hi: 'पढ़ाई की शर्त नहीं', rank: 0 }, '4th': { hi: 'चौथी पास', rank: 0.5 }, '8th': { hi: '8वीं पास', rank: 1 }, '10th': { hi: '10वीं पास', rank: 2 },
@@ -30,22 +43,25 @@ export const QUALS = {
   medical: { hi: 'मेडिकल / नर्सिंग', rank: 0 }, law: { hi: 'कानून (LLB)', rank: 0 }, pg: { hi: 'पोस्ट ग्रेजुएट', rank: 5 }, phd: { hi: 'Ph.D.', rank: 6 },
 };
 
-/** Short names for the vacancy rows, and the general schooling that a special course includes (an ITI pass has also passed class 10). */
+/** Schooling as readers see it: short in a row, and "10th Pass" where there is room. QUALS.hi and QUAL_SHORT below are the words of the panel and of its Excel table; they stay, so that a table saved earlier can still be read. */
+export const QUAL_NAME = { any: 'योग्यता Notice में', none: 'पढ़ाई की शर्त नहीं', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
+export const qualFull = (q) => ({ '4th': '4th Pass', '8th': '8th Pass', '10th': '10th Pass', '12th': '12th Pass', btech: 'B.Tech / BE', bed: 'B.Ed / D.El.Ed', medical: 'Medical / Nursing', law: 'Law (LLB)', pg: 'Post Graduate (PG)' })[q] ?? QUAL_NAME[q];
+/** Short names for the panel, and the general schooling that a special course includes (an ITI pass has also passed class 10). */
 export const QUAL_SHORT = { any: 'योग्यता नोटिस में', none: 'पढ़ाई की शर्त नहीं', '4th': 'चौथी', '8th': '8वीं', '10th': '10वीं', '12th': '12वीं', iti: 'ITI', diploma: 'डिप्लोमा', graduate: 'ग्रेजुएट', btech: 'B.Tech', bed: 'B.Ed', medical: 'मेडिकल', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
 const INCLUDES = { iti: 2, diploma: 2, medical: 3, btech: 4, bed: 4, law: 4 };
 /** May somebody who has passed `mine` apply for a post that asks for one of `asked`? "any" means the notice has to be read, so it is no yes. */
 export const canApply = (mine, asked) => asked.some((q) => q === 'none' || q === mine || (QUALS[q].rank > 0 && QUALS[q].rank <= (QUALS[mine].rank || INCLUDES[mine] || 0)));
 
 export const LINK_KINDS = {
-  apply: 'ऑनलाइन आवेदन', login: 'लॉगिन / फॉर्म पूरा करें', admit: 'एडमिट कार्ड डाउनलोड', result: 'रिजल्ट देखें', key: 'आंसर की देखें',
-  notification: 'आधिकारिक नोटिस', syllabus: 'सिलेबस', official: 'आधिकारिक वेबसाइट', other: 'दूसरा लिंक',
+  apply: 'Apply Online करें', login: 'Login / Form पूरा करें', admit: 'Admit Card Download', result: 'Result देखें', key: 'Answer Key देखें',
+  notification: 'Official Notice', syllabus: 'Syllabus', official: 'Official Website', other: 'दूसरा Link',
 };
 /** Links of these kinds must go to an official site; anything else is flagged in the admin panel. */
 export const MUST_BE_OFFICIAL = new Set(['apply', 'login', 'admit', 'result', 'key', 'notification', 'official']);
 
 export const DATE_FIELDS = {
-  applyStart: 'आवेदन शुरू', applyEnd: 'आवेदन की आखिरी तारीख', feeEnd: 'फीस जमा की आखिरी तारीख',
-  correctionEnd: 'फॉर्म सुधार की आखिरी तारीख', admitDate: 'एडमिट कार्ड', examDate: 'परीक्षा', resultDate: 'रिजल्ट',
+  applyStart: 'Form शुरू', applyEnd: 'Form की Last Date', feeEnd: 'Fee जमा की Last Date',
+  correctionEnd: 'Form सुधार की Last Date', admitDate: 'Admit Card', examDate: 'Exam', resultDate: 'Result',
 };
 
 /**
