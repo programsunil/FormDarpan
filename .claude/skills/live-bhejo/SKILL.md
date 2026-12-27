@@ -14,9 +14,9 @@ The owner typed this. It approves sending the release that was prepared and show
    - `git status --short` is empty. The program builds from the files on disk, not from the commit, so a post saved since then would go out unchecked.
    - `git diff --name-only <that commit> HEAD` shows nothing outside `docs/` and `00-Yojana/`.
 2. Tell the owner in two sentences what goes out (pages, what changed) and get the last yes.
-3. `node tools/publish.mjs --send`. Do not run it without `--send` first: that run remembers the new state, and its questions never come back, even if the owner then says no.
+3. `node tools/publish.mjs --send`. Send directly: preparing first asks the same questions a second time.
    - Exit code 2: nothing was written. Put each question to the owner in plain Hindi and wait. After their yes: `node tools/publish.mjs --send --accept <code>`, with the code printed under exactly these questions.
-   - Exit code 1: a problem stopped it. Report the exact words and do not work around it. If it says that the tests did not run on this program, run `node tools/run-tests.mjs` and start this step again. Do not run the live check now: `live/` may already hold the new files while online there are the old ones, and that looks like a break-in although it is none.
+   - Exit code 1: a problem stopped it. Report the exact words and do not work around it. If it says that the tests did not run on this program, run `node tools/run-tests.mjs` and start this step again. Nothing new is online, so a live check now says nothing about this sending.
    - Exit code 0: sent.
 4. After about two minutes `node tools/check-live.mjs`. If it complains, wait five more minutes and run it once more; the host may be slow. Then open home, one post and the list of vacancies at the real address, at phone width too.
 5. Still wrong after the second check: say it at once and propose the way back from the release entry. Going back is also a release and needs the owner's yes.

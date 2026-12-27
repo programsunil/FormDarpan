@@ -2,7 +2,7 @@
 // the newest backup of posts, vacancies and settings, and the activity log. Not in it: the login of the panel, its phone code and tokens.
 //   node tools/full-copy.mjs <folder>             asks for a password (twice) and writes formdarpan-YYYY-MM-DD.copy
 //   node tools/full-copy.mjs --open <file> <to>   asks for the password and unpacks into a new folder
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, renameSync, mkdtempSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, lstatSync, rmSync, renameSync, mkdtempSync, cpSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -64,12 +64,16 @@ export function collect(root = ROOT, git = runGit) {
 export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST, day = todayIST() }) {
   needArgon();
   if (/^\s*[\\/]{2}/.test(to)) throw new Error('नेटवर्क वाला फोल्डर नहीं चलता'); if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('यह फोल्डर नहीं मिला: ' + to); const bad = passwordProblem(password); if (bad) throw new Error(bad);
-  const { files, say } = collect(root, git), b = seal(files, password, cost), f = join(to, `formdarpan-${day}.copy`); writeFileSync(f + '.tmp', b, { flush: true });
+  const f = join(to, `formdarpan-${day}.copy`), tool = join(to, OPENER);
+  // A link in the place of our folder would lead the clearing below into somebody's other files.
+  for (const x of [f, f + '.tmp', tool, ...['admin', 'src', 'tools'].map((d) => join(tool, d))]) if (lstatSync(x, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error(`इस जगह पर हमारी फाइल नहीं, किसी और फोल्डर का रास्ता (link) रखा है: ${x}\nउसे हटाएँ, फिर दोबारा चलाएँ। कुछ नहीं मिटाया गया।`);
+  const { files, say } = collect(root, git), b = seal(files, password, cost); writeFileSync(f + '.tmp', b, { flush: true });
   // Read back from the stick before it gets its name: a copy that cannot be opened must never lie there looking finished.
   try { if (unseal(readFileSync(f + '.tmp'), password).files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); } catch (e) { rmSync(f + '.tmp', { force: true }); throw e; } renameSync(f + '.tmp', f);
   // The program that opens the lock goes along: on a new computer nothing else would be there to do it. Only code, nothing secret.
-  const tool = join(to, OPENER); for (const d of ['admin', 'src', 'tools']) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
-  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).sort().slice(0, -8); for (const x of old) rmSync(join(to, x));
+  for (const d of ['admin', 'src', 'tools']) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
+  const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).sort().filter((x) => x !== basename(f)).slice(0, -7); // the copy just made always stays, also beside files with a later date in their name
+  for (const x of old) rmSync(join(to, x));
   // The first page of the panel asks for a new copy after some days. The day is noted now, while the stick is still in; a note that fails does not spoil the copy.
   try { const { backupDir } = JSON.parse(readFileSync(join(root, 'data', 'prefs.json'), 'utf8')); if (backupDir) createStore(root).backupTrouble(backupDir); } catch { /* no second place set, or nothing can be written: the panel looks by itself when it is open */ }
   return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length, opener: tool };

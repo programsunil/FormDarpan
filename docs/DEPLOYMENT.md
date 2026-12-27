@@ -98,7 +98,7 @@ Trigger a rollback when the live check fails twice, five minutes apart; when a w
 
 There is no database and a release does not change stored posts. Posts, the vacancy list and backups carry a shape number: older data is brought up when it is read, data of a newer program is refused (`02-Website/src/lib/shape.mjs`; test `admin`: "data has a number for its shape"). So after going back to an older program, newer data may be refused; restore a backup from that time.
 
-Rehearsal of rollback: **not done**, the site is not online. Do it on the trial address before the domain is joined ([steps](../03-Hosting/02-site-live-karne-ke-kadam.md)): release a harmless wording change, roll back, look, release again.
+Rehearsal of rollback: **not done**, the site is not online. Do it on the trial address before the domain is joined ([steps](../03-Hosting/02-site-live-karne-ke-kadam.md)): release a harmless wording change, roll back, look, then change one more word and release again: a release without a change sends nothing, and the live check would go on reporting the older version.
 
 ## 5. First launch, in order
 
@@ -114,6 +114,7 @@ Rehearsal of rollback: **not done**, the site is not online. Do it on the trial 
 | 6 | Full tests with `node tools/run-tests.mjs` (the first sending stops without them), `node tools/check-links.mjs`, build, read pages on a phone-size screen | AI or developer | [README](../02-Website/README.md) | Repeat on the release version |
 | 7 | Locked full copy on USB (`8-poori-copy-USB.bat`) | Owner | [06-Security/04](../06-Security/04-backup-aur-wapsi.md) | Open |
 | 8 | Private GitHub repository, link `live/`, first send, read every line of the first question | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), part B | Open |
+| 8a | Look again at the six institutions for which `/asli-site/` prints a security warning, on the day of the launch | AI | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
 | 9 | Host project: no build command, output `/`, branch `main`. Then live check with `--base` on the `pages.dev` address, before step 10 redirects it. Rehearse a rollback here | Owner | Same, part C | Open |
 | 10 | Address, https, redirects of `www`, `.in` and `pages.dev`; mail hiding and script injection off | Owner | Same, part D | Open |
 | 11 | Live check, phone on mobile data, redirect check | Owner with AI | Same, part E | Open |
@@ -152,7 +153,7 @@ Scratch development build of commit `fc7e9d4` on 27 December 2026: 124 pages, 27
 |---|---:|---:|
 | Home page | 41 KB | 9 KB |
 | Vacancy list, largest page | 178 KB | 29 KB |
-| Vacancy data, loaded when the list is searched or filtered | 1,531 KB | 330 KB |
+| Vacancy data, loaded when the list is searched or filtered | 2,083 KB | 477 KB with 2,180 vacancies on this computer; without the 128 rows held back a little less |
 | Style sheet | 36 KB | 9 KB |
 
 gzip was measured on the PC (1 KB = 1,024 bytes). Cloudflare says it serves gzip and Brotli when possible ([official page](https://developers.cloudflare.com/pages/configuration/serving-pages/)); the real transfer size was not measured. Publishing warns when the vacancy data passes 450 KB after gzip (`heavy` in `publish()`).
@@ -168,7 +169,7 @@ What can really go wrong, and the answer:
 | Government site is down | Give a second official way if one exists; never copy a login page |
 | Old page asks for a style file that the new release removed. Names change with content and old files are removed (`names` and `writeChanged()` in `02-Website/build.mjs`) | No design or program change on a peak day. The host may keep old files for up to a week but says they can disappear at any time ([official page](https://developers.cloudflare.com/pages/configuration/serving-pages/)) |
 | Host trouble while sending | The old site stays. Try again later, one release at a time |
-| Vacancy data grows | 330 KB per reader who searches is the heaviest part on a slow phone. Watch it when rows are added |
+| Vacancy data grows | About 470 KB per reader who searches, over our own limit of 450 KB, is the heaviest part on a slow phone. Watch it when rows are added |
 | Wrong news spreads fast | Page prepared beforehand with "not out yet"; same address; change link and status only |
 
 Never add: Pages Functions, Workers code in front of the files, or custom Cache Rules. Functions bring a daily request limit; [Cloudflare warns](https://developers.cloudflare.com/pages/configuration/serving-pages/) that custom caching can serve old content after a release.

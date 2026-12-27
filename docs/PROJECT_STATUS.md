@@ -9,10 +9,10 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Stage | State |
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
-| Tested | 227 tests passed on `bba29dd` (27 December 2026); screens checked by program |
+| Tested | 233 tests passed in the final audit, also with a real-looking address filled in (27 December 2026); screens checked by program |
 | Online | no: no domain, no host account, panel login not set up yet |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 336 done with evidence, 32 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 331 done with evidence, 37 partly, 1 not, 60 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
@@ -21,26 +21,31 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 336 done with evidence,
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. Panel login, then owner name, city and e-mail in the settings
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
-6. Compare the 27 published posts with their notices once by eye
+6. Compare every published post with its notice once by eye (29 on 27 December 2026; the panel shows which)
 7. First locked copy on a USB stick, and one rehearsal on another computer: [06-Security/04](../06-Security/04-backup-aur-wapsi.md)
 8. Host, rehearsal on the trial address, then the real address: [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md)
 
-## In work
+**Work of the AI before the launch:** Look again at the six institutions for which `/asli-site/` prints a security warning, on the day of the launch ([05-Legal/01](../05-Legal/01-launch-se-pehle.md)); write the date of the look for each.
 
-| What | Where | Who |
-|---|---|---|
-| Second batch: panel, source rule, checks ([CHANGELOG](../CHANGELOG.md)). Written and tested; last review, all tests on the joined state and joining are left | branch `khep-2` | lead session |
+## Final audit, 27 December 2026
+
+Six readers read commit `7baa202`; every finding was tried to be refuted by another reader. Three points stopped a launch and are repaired with tests: a test that failed once the real address was filled in, git refusing the folder in a second Windows account, and a rehearsal guide that ended with the old version online. What is left is in the table below. Rows changed: see the ledger.
 
 ## Open, nobody on it
 
 | What | Ledger |
 |---|---|
-| Date of the notice into the 27 posts, when the owner compares them; a request with a wrong Host into the log; the 3,000 most common passwords; asking before a published post becomes a draft | 09-16, 11-I2, 11-B2, 09-31 |
+| A changed number of posts, qualification or link in the short list leaves no line for readers; the policy page now says so | 12-17 |
+| The locked copy leaves out `08-Khoj` (collecting tools and proofs) | 13-05 |
+| No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
+| Addresses in an imported table are not shown before importing; `ask-first.json` is not in the daily backup; preview opens a foreign program on port 4702; unsaved draft stays in the browser after "discard" | 11 |
+| Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |
+| Date of the notice into the published posts, when the owner compares them; a request with a wrong Host into the log; the 3,000 most common passwords; asking before a published post becomes a draft | 09-16, 11-I2, 11-B2, 09-31 |
 | Matched exam dates into posts, so that the exam calendar holds more than one | 02-C2, 16-C1 |
 | Outside scanners (Gitleaks, Semgrep, ZAP); needs the owner's yes to the downloads | 11-K1 |
 | Very long lines in the program files; one writer, one quiet moment | 06-08 |
 | Pictures for the channels, voice rules | 03-D3 |
-| Data file per state, when it passes 450 KB | 14-13 |
+| **Data file per state: due now.** It is 477 KB compressed with 2,180 vacancies, the limit we set is 450 KB | 14-13 |
 | The collecting tools in `08-Khoj` do not read robots.txt | 00-C12 |
 
 ## Decisions that stand

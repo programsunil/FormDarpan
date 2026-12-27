@@ -4,5 +4,6 @@ dist/
 dist.*
 dist.build-files.json
 live/
+live-*/
 live.build-files.json
 *.log

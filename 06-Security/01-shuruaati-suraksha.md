@@ -16,7 +16,7 @@
   1. पहले USB पर [पूरी कॉपी](04-backup-aur-wapsi.md) बना लें।
   2. चालू करें। इसकी **recovery key** आपके Microsoft खाते में जाती है। वहाँ से देखकर उसे कागज़ पर लिख लें।
   3. key खो गई और Windows ने माँग ली, तो डिस्क आप भी नहीं खोल पाएँगे। इसलिए कागज़ के बिना चालू न करें ([Microsoft की गाइड](https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows))।
-- [ ] वेबसाइट के काम के लिए अलग Windows user बनाएँ (Standard, Administrator नहीं)।
+- [ ] वेबसाइट के काम के लिए अलग Windows user बनाएँ (Standard, Administrator नहीं)। हमारे प्रोग्राम उस user में भी चलते हैं। वहाँ पहली बार `3-sab-test-chalayen.bat` चलाकर देख लें कि **sab thik hai** आता है।
 - [ ] उस user में crack सॉफ्टवेयर, गेम mod, अनजान EXE और फालतू ब्राउज़र extension कभी नहीं।
 - [ ] स्क्रीन 5 मिनट में अपने-आप लॉक हो।
 - [ ] ब्राउज़र में पासवर्ड सेव न करें। Password manager रखें (जैसे Bitwarden) और हर जगह अलग पासवर्ड।

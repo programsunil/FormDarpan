@@ -93,7 +93,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (id && taken.has(id)) all.push(`यही भर्ती (${id}) इसी तालिका में ऊपर भी है`); taken.add(id); if (!old) snap.ids.set(id, (snap.ids.get(id) ?? 0) + 1); // an id given to one new line is taken for the next
       const changes = old ? differs(old.row, r.v) : [], like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
       const twinKey = [same(r.v.org), same(r.v.title), r.v.notice, r.v.state, same(r.v.place), r.v.applyEnd].join('|'); if (!old && r.v.org && r.v.title) { if (lines.has(twinKey)) all.push(`यही भर्ती इसी तालिका की लाइन ${lines.get(twinKey)} में भी है`); else lines.set(twinKey, line); }
-      const v = old ? moved(old.row, r.v) : r.v; return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, errors: all, warnings: [...warnings, ...r.warnings], row: v, rev: old?.rev ?? '' };
+      const v = old ? moved(old.row, r.v) : r.v; return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, errors: all, warnings: [...warnings, ...(r.v.checkedBy === 'owner' && old?.row.checkedBy !== 'owner' ? ['इस लाइन में लिखा है कि आपने खुद नोटिस से मिलाया। सच में मिलाया हो तभी जोड़ें; वरना वह खाना खाली कर दें'] : []), ...r.warnings], row: v, rev: old?.rev ?? '' };
     });
     return { mark: snap.mark, unknown: t.unknown, columns: t.columns, out };
   };

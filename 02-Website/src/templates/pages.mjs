@@ -26,7 +26,7 @@ export function finderPage(ctx) {
     body: inner('मेरे लिए कौन-सी भर्ती है?', 'तीन बातें चुनें। यह हिसाब आपके फोन में ही होता है; आपकी जन्मतिथि हमारे पास नहीं आती।', [['/mere-liye/', 'मेरे लिए भर्ती']], html`${noscript}
 <form id="finder" class="panel" autocomplete="off">
 <p><label for="dob">जन्मतिथि</label><input id="dob" type="date" min="1950-01-01" max="${ctx.today}"></p>
-<fieldset><legend>आपने क्या-क्या पास किया है (गोले भरिए)</legend><p id="qual-err" class="bad" role="alert" hidden></p><div class="omrs">${EDU.map((k) => html`<label><input type="checkbox" name="qual" value="${k}" aria-describedby="qual-err"><span>${QUALS[k].hi}</span></label>`)}</div></fieldset>
+<fieldset><legend>आपने क्या-क्या पास किया है (गोले भरिए)</legend><p id="qual-err" class="bad" role="alert" hidden></p><div class="omrs">${EDU.map((k) => html`<label><input type="checkbox" value="${k}" aria-describedby="qual-err"><span>${QUALS[k].hi}</span></label>`)}</div></fieldset>
 <p><label for="st">राज्य</label><select id="st"><option value="">पूरा देश</option>${states.map((s) => html`<option value="${s}">${STATES[s]}</option>`)}</select></p>
 <p><label class="inline"><input type="checkbox" id="relax"> मुझे आरक्षण या दूसरी छूट मिलती है (ज़्यादा उम्र वाली भर्ती भी दिखाएँ)</label></p>
 <p><button class="btn" type="submit">मेरी भर्तियाँ दिखाएँ</button></p></form>

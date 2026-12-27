@@ -3,8 +3,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { raise, SHAPE } from './shape.mjs';
-import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks } from './util.mjs';
-import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, SHORTENERS } from './taxonomy.mjs';
+import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts } from './util.mjs';
+import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
 const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, body: 12000, cell: 400 };
 const MAX = { otherDates: 12, fees: 12, tables: 8, cols: 12, rows: 300, practice: 20, selection: 15, howTo: 20, documents: 25, links: 25, faq: 12, sources: 10 };
@@ -188,6 +188,9 @@ export function checkPost(p, { today, listed = [] } = {}) {
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) old(hostOf(u), 'पोस्ट के अंदर का लिंक');
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) if (SHORTENERS.has(hostOf(u))) errors.push(`पोस्ट के अंदर छोटा किया हुआ लिंक (${hostOf(u)}) है, असली पता डालें`);
   for (const u of bodyLinks(p.body)) if (safeUrl(u) && !publicUrl(u)) errors.push(`पोस्ट के अंदर का यह पता सही नहीं है: ${u.slice(0, 80)}`);
+  // Official sites themselves still print addresses that belong to strangers now, so a copied line can carry one.
+  for (const h of plainHosts(JSON.stringify(p))) if (unsafe(h)) warnings.push(`पोस्ट में यह पता लिखा है: ${h}। ${unsafe(h)}, सादे अक्षरों में भी नहीं`);
+  for (const l of [...p.links, ...p.sources]) if (l.url && sharedHost(hostOf(l.url)) && !SHORTENERS.has(hostOf(l.url))) warnings.push(`${l.url.slice(0, 90)}: इस साइट पर कोई भी अपना पेज या चैनल बना सकता है। खोलकर देखें कि यह सही संस्था का है`);
   if (!isDate(p.checkedOn)) errors.push('आधिकारिक साइट से मिलान की तारीख भरें');
   else if (today && p.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
   for (const [k, n] of [['createdOn', 'पोस्ट की तारीख'], ['publishedOn', 'छपने की तारीख'], ['updatedOn', 'अपडेट की तारीख']]) if (p[k] && !isDate(p[k])) errors.push(`${n} सही नहीं है`);

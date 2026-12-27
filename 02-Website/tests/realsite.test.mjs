@@ -55,7 +55,7 @@ test('exam calendar: only coming exams, each once, tentative named; thin calenda
   assert.ok(!make([mk('over', '2027-01-04')]).get('index.html').toString().includes('/exam-calendar/'), 'no menu entry for an empty calendar');
 });
 test('the new pages pass the publishing scan with the real list of sites, and a changed one does not', () => {
-  const site = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')), files = build({ root: ROOT, write: false, today: TODAY }).files, base = 'http://127.0.0.1:4701';
+  const site = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')), files = build({ root: ROOT, write: false, today: TODAY }).files, base = /CHANGE-ME/.test(site.url) ? 'http://127.0.0.1:4701' : new URL(site.url).origin; // the owner fills in the real address before the launch
   const run = () => strictFiles(files, { site, base, listed: listed.map((d) => d.domain) }).filter((x) => /asli-site|exam-calendar|accessibility|check\.|style\./.test(x));
   assert.deepEqual(run(), []); const f = 'asli-site/index.html', s = files.get(f).toString();
   files.set(f, Buffer.from(s.replace('data-now="ssc.gov.in"', 'data-now="evil.example/x"'))); assert.equal(run().length > 0, true);

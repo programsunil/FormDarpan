@@ -58,7 +58,7 @@ ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.ma
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="पेज">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला पेज</a>` : ''}<span>पेज ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला पेज</a>` : ''}</nav>` : ''}
 <p class="note">हर भर्ती उसके सरकारी नोटिस से मिलाई गई है। सूची ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>।</p>
 </div>`;
-    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `सभी सरकारी भर्तियाँ (पेज ${i})` : `सभी सरकारी भर्तियाँ ${ctx.year}: ${inr(all.length)} भर्तियाँ, आखिरी तारीख के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली सरकारी भर्तियाँ, आखिरी तारीख के क्रम में, सीधे सरकारी नोटिस के लिंक के साथ।`, path: url(i), body, crumbs: [[LIST, 'सभी भर्तियाँ']], scripts: ['lookup.js', 'list.js'], ads: false, noindex: !all.length || i > 1 }) };
+    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `सभी सरकारी भर्तियाँ (पेज ${i})` : `सभी सरकारी भर्तियाँ ${ctx.year}: ${inr(all.length)} भर्तियाँ, आखिरी तारीख के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली और जल्द खुलने वाली सरकारी भर्तियाँ, आखिरी तारीख के क्रम में, सीधे सरकारी नोटिस के लिंक के साथ।`, path: url(i), body, crumbs: [[LIST, 'सभी भर्तियाँ']], scripts: ['lookup.js', 'list.js'], ads: false, noindex: !all.length || i > 1 }) };
   });
 }
 

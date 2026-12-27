@@ -59,7 +59,7 @@ Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four t
 | Page shift, search with results | 0.57 | 0 | 0.1 |
 | Page shift, list with a filter in the address | 0.05 to 0.12 | 0.07 | 0.1 |
 | Page of Maharashtra, compressed | 38.8 KB | 17.3 KB | 40 KB, a test |
-| Data file for search and filters, compressed | - | about 330 KB | warning at 450 KB |
+| Data file for search and filters, compressed | - | 477 KB with 2,180 vacancies | warning at 450 KB |
 
 ## Not verified
 

@@ -65,7 +65,7 @@ export function safeUrl(u) {
 }
 /** A link that may stand on a page: no bare numbers and no names of a home network, because a notice never lives there. */
 export const publicUrl = (u) => { const t = safeUrl(u); return t && !/^[\d.]+$|^\[|\.(localhost|local|internal)\.?$/i.test(new URL(t).hostname) ? t : null; };
-export const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+export const hostOf = (u) => { try { return new URL(u).hostname.replace(/\.$/, '').replace(/^www\./, ''); } catch { return ''; } };
 
 /** Text from other websites, shown as harmless characters: it could otherwise clear the black window or fake a line in it. */
 export const plain = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, '?');
@@ -83,3 +83,5 @@ export const inr = (n) => Number(n).toLocaleString('en-IN');
 
 /** ' lang="en"' for a text without a single Hindi letter, so that a screen reader does not read English with a Hindi voice. */
 export const langOf = (t) => raw(/[a-z]{3}/i.test(t) && !/[\u0900-\u097f]/.test(t) ? ' lang="en"' : '');
+/** Every site name written anywhere in a text, linked or not. */
+export const plainHosts = (text) => [...new Set((String(text).toLowerCase().match(/[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/g) ?? []))];

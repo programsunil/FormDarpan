@@ -14,7 +14,7 @@ import { headersFor } from '../src/lib/headers.mjs';
 import { createStore } from '../admin/store.mjs';
 import { ROOT, TODAY, firstYes, post, sandbox, sendYes, tested } from './helpers.mjs';
 
-const tracked = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
+const HOME = join(ROOT, '..'), tracked = runGit(['ls-files', '-z', '02-Website'], HOME).text.split('\0').filter(Boolean).map((f) => f.slice('02-Website/'.length));
 test('every program file can be read by Node', () => {
   const list = tracked.filter((f) => /\.(mjs|js)$/.test(f) && existsSync(join(ROOT, f))); assert.ok(list.length > 40);
   // One process reads them all: starting Node once per file would take half a minute.
@@ -22,7 +22,7 @@ test('every program file can be read by Node', () => {
   assert.equal(r.status, 0, r.stderr); assert.equal(r.stdout, '');
 });
 test('no key, password file or dangerous call among the files that are kept in history', () => {
-  const names = spawnSync('git', ['log', '--all', '--pretty=format:', '--name-only', '--diff-filter=A'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 5e7 }).stdout.split('\n');
+  const names = runGit(['log', '--all', '--pretty=format:', '--name-only', '--diff-filter=A'], HOME).text.split('\n'); assert.ok(tracked.length > 40 && names.length > 40, 'git named no files, so nothing was looked at');
   assert.deepEqual(names.filter((f) => /(^|\/)(data|live)\/|admin\.json$|\.(key|pem|p12|pfx)$|(^|\/)\.env(?!\.example)/.test(f)), []);
   const KEY = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36}\b|\bAIza[\w-]{35}\b|\bsk-[A-Za-z0-9_-]{32,}\b|\bxox[bp]-[\w-]{20,}/;
   const CALL = /\binnerHTML\b|\bouterHTML\s*=|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(/, bad = [];

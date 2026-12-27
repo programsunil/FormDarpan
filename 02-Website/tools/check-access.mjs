@@ -11,8 +11,8 @@ import { previewServer } from '../preview.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
-const PAGES = ['/', '/sabhi-bharti/', '/bpsc-aedo-bharti-2026/', '/result/', '/mere-liye/', '/search/?q=police', '/tools/photo-resize/', '/asli-site/', '/privacy-policy/', '/404.html'];
-const VIEWS = [{ name: '320', w: 320, h: 640 }, { name: '375', w: 375, h: 812, deep: true }, { name: '375-bade-akshar', w: 375, h: 812, font: 32 }, { name: 'aada-phone', w: 812, h: 375 }, { name: '768', w: 768, h: 1024 }, { name: '1920', w: 1920, h: 1080 }, { name: '375-gahra', w: 375, h: 812, dark: true, deep: true }];
+const PAGES = ['/', '/sabhi-bharti/', '/bpsc-aedo-bharti-2026/', '/ssc-je-2026-paper-1-answer-key/', '/result/', '/mere-liye/', '/search/?q=police', '/tools/photo-resize/', '/asli-site/', '/privacy-policy/', '/404.html'];
+const VIEWS = [{ name: '320', w: 320, h: 640 }, { name: '375', w: 375, h: 812, deep: true }, { name: '375-bade-akshar', w: 375, h: 812, font: 32 }, { name: 'aada-phone', w: 812, h: 375 }, { name: '768', w: 768, h: 1024 }, { name: '1280-bade-akshar', w: 1280, h: 900, font: 32 }, { name: '1920', w: 1920, h: 1080 }, { name: '375-gahra', w: 375, h: 812, dark: true, deep: true }];
 
 /** Runs inside the page. */
 const wide = () => {
@@ -20,6 +20,8 @@ const wide = () => {
   const out = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh')).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className);
   return [`पेज ${d.scrollWidth - d.clientWidth}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
 };
+/** A name squeezed to nothing makes no page wider, so the check above does not see it. */
+const squeezed = () => { const n = [...document.querySelectorAll('.rows h3,.news h3,.act .btn')].filter((e) => e.checkVisibility() && (e.getBoundingClientRect().width < 80 || e.scrollWidth > e.clientWidth + 1)); return n.length ? [`${n.length} नाम या बटन दबकर पढ़े नहीं जाते, जैसे "${n[0].textContent.trim().slice(0, 40)}"`] : []; };
 const deep = async () => {
   const bad = [], shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.vh,.skip');
   let last = 0; for (const h of document.querySelectorAll('h1,h2,h3,h4')) { const n = +h.tagName[1]; if (n > last + 1) bad.push(`शीर्षक h${last} के बाद सीधे h${n}: ${h.textContent.slice(0, 30)}`); last = n; }
@@ -57,7 +59,7 @@ export async function checkAccess({ dir = join(ROOT, 'dist'), pages = PAGES, sho
         const ready = new Promise((r) => { loaded = r; setTimeout(r, 8000); }); await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` }); await ready; await new Promise((r) => { setTimeout(r, p.includes('?') ? 500 : 80); });
         const want = new URL(p, `http://127.0.0.1:${port}`), is = await run(opened), at = is && new URL(is.at), slash = (u) => u.origin + u.pathname.replace(/\/$/, '');
         if (!at || slash(at) !== slash(want) || is.status !== 200) { out.push({ page: p, view: v.name, bad: ['पेज नहीं खुला' + (is?.status ? ` (${is.status})` : '')] }); continue; }
-        const bad = await run(wide) ?? ['जाँच नहीं चली']; if (v.deep) bad.push(...((await run(deep)) ?? ['जाँच नहीं चली'])); looked++;
+        const bad = [...((await run(wide)) ?? ['जाँच नहीं चली']), ...((await run(squeezed)) ?? ['जाँच नहीं चली'])]; if (v.deep) bad.push(...((await run(deep)) ?? ['जाँच नहीं चली'])); looked++;
         if (shots) { const s = await go('Page.captureScreenshot', { format: 'jpeg', quality: 60 }); writeFileSync(join(shots, `${p.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home'}.${v.name}.jpg`), Buffer.from(s.result.data, 'base64')); }
         if (v.deep && !v.dark) for (let i = 0; i < keys; i++) { for (const type of ['keyDown', 'keyUp']) await go('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 }); await run(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); })); let r = await run(reached); if (r?.hidden) { await new Promise((x) => { setTimeout(x, 400); }); r = await run(reached); } if (!r || r.end) break; if (r.hidden) bad.push(`कीबोर्ड यहाँ पहुँचा पर दिखा नहीं: ${r.id}`); if (r.plain) bad.push(`कीबोर्ड का घेरा नहीं दिखता: ${r.id}`); }
         if (bad.length) out.push({ page: p, view: v.name, bad: [...new Set(bad)] });

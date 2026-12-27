@@ -3,8 +3,9 @@
   const { make, num, canApply } = Lookup, form = document.getElementById('finder'), found = document.getElementById('found'), hits = document.getElementById('hits'), rows = document.getElementById('rows'), more = document.getElementById('more');
   const ageOn = (dob, on) => { const [y, m, d] = dob.split('-').map(Number), [Y, M, D] = on.split('-').map(Number); return Y - y - (M < m || (M === m && D < d) ? 1 : 0); };
   const soon = (p) => (p.b && p.b > Lookup.today ? 1 : 0); // the form has not opened yet
+  // No field of this form has a name, so nothing goes out when the button is pressed before this script runs.
   // Schooling, state and relaxation stay behind # so that they are still there after a look at one vacancy. The birth date is never written anywhere.
-  const boxes = [...form.querySelectorAll('input[name=qual]')], was = new URLSearchParams(location.hash.slice(1)), show = () => found.scrollIntoView({ block: 'center', behavior: 'instant' }); let quiet = false;
+  const boxes = [...form.querySelectorAll('.omrs input')], was = new URLSearchParams(location.hash.slice(1)), show = () => found.scrollIntoView({ block: 'center', behavior: 'instant' }); let quiet = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = boxes.filter((c) => c.checked).map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));

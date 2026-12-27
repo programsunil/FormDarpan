@@ -1,6 +1,6 @@
 # Release report
 
-Section 23 of the [master prompt](MASTER_PROMPT.md), 27 December 2026, version `dd129b5`; rows touched by batch `khep-2` on `9641282`.
+Section 23 of the [master prompt](MASTER_PROMPT.md), 27 December 2026, version `7baa202` with the repairs of the final audit (branch `antim-jaanch`).
 
 ## Verdict: not ready to go online
 
@@ -14,9 +14,9 @@ The program is ready for a rehearsal on the trial address of the host. The real 
 | Security of the program | PASS, small points open | [SECURITY](SECURITY.md), [ASVS list](../06-Security/05-asvs.md), `tests/strict`, `harden`, `safety`, `auth` | list of the most common passwords (V-13), wrong Host not in the log (V-08); outside scanners not run | later; scanners need the owner's yes |
 | Security of the computer and accounts | BLOCKED | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Windows updates, folder lock, two-step login everywhere | owner |
 | Privacy and law | BLOCKED | [data map](../05-Legal/04-data-ka-naksha.md), 11 policy pages | owner name, city, e-mail; lawyer | owner |
-| Content | PARTIAL | every post names a source on an official or checked site, or it is refused; 27 posts matched by program and AI | no person has recorded comparing them | owner |
+| Content | PARTIAL | every post names a source on an official or checked site, or it is refused; 29 posts matched by program and AI | no person has recorded comparing them | owner |
 | Search engines and speed | PASS in the lab | [SEO](SEO.md), `tests/seo` | Search Console, measurements from real readers | after launch |
-| Tests | PASS | 227 of 227, run on `bba29dd` | once more on the joined state | lead |
+| Tests | PASS | 233 of 233, also with launch settings filled in | once more on the released version | lead |
 | Trial address | BLOCKED | steps in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) | host account | owner |
 | Backup and going back | PARTIAL | [BACKUP_RECOVERY](BACKUP_RECOVERY.md) | first USB copy, new computer, going back at the host never tried | owner |
 | Watching | BLOCKED | [bell when the site is down](../03-Hosting/03-live-hone-ke-baad.md), [when to do what](../03-Hosting/05-email-dns-aur-nigrani.md) | account and a trial alarm | owner |

@@ -23,6 +23,7 @@ export function identity(root) {
   const code = {}, cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
   for (const d of ['src', 'tools', 'admin', 'content/pages']) for (const f of walk(join(root, d))) code[`${d}/${f}`] = sha256(readFileSync(join(root, d, f)));
   for (const f of readdirSync(root).filter((x) => /^(build\.mjs|preview\.mjs|package\.json)$|\.bat$/i.test(x))) code[f] = sha256(readFileSync(join(root, f)));
+  if (existsSync(join(root, 'ask-first.json'))) code['content/ask-first.json'] = sha256(readFileSync(join(root, 'ask-first.json'))); // without it the sites that want to be asked would go online unnoticed
   const settings = {}; for (const [k, v] of Object.entries(cfg)) if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) settings[`${k}.${k2}`] = v2; else settings[k] = v;
   const posts = {}; for (const f of walk(join(root, 'content/posts'))) { const b = readFileSync(join(root, 'content/posts', f)); if (JSON.parse(b).status === 'published') posts[f.replace(/\.json$/, '')] = sha256(b); }
   const list = join(root, 'content/vacancies.json'); if (existsSync(list)) posts._vacancies = sha256(readFileSync(list)); // the list of vacancies counts as one more piece of content
@@ -51,7 +52,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   const heavy = [...r.files].filter(([f]) => /^assets\/bharti\./.test(f)).map(([, b]) => Math.round(gzipSync(b).length / 1024))[0]; if (heavy > 450) say.push(`ध्यान दें: भर्ती सूची की फाइल दबकर भी ${heavy} KB की है। धीमे फोन पर देर लगेगी; सूची को राज्यों में बाँटने का समय आ गया है।`);
   const polite = ['esic.gov.in', 'esic.nic.in', 'ctet.nic.in', 'jac.jharkhand.gov.in', 'rrb.indianrailways.gov.in', 'rrbapply.gov.in'].filter((h) => [...r.files].some(([f, b]) => /\.(html|json)$/.test(f) && b.includes(h + '/'))); if (polite.length) say.push(`ध्यान दें: ये साइटें लिंक से पहले अनुमति माँगती हैं: ${polite.join(', ')}। अनुमति या वकील की राय अभी न ली हो तो 05-Legal की सूची देखें।`);
 
-  const untested = (first || differs(seen.code, now.code).some((k) => !k.startsWith('content/'))) && json(join(root, 'data', 'tests.json'), {}).code !== codeMark(now.code), testWord = 'इस प्रोग्राम पर सारे टेस्ट अभी नहीं चले हैं। पहले 3-sab-test-chalayen.bat चलाएँ और "सब ठीक है" आने पर भेजें।';
+  const untested = (first || differs(seen.code, now.code).some((k) => !k.startsWith('content/'))) && json(join(root, 'data', 'tests.json'), {}).code !== codeMark(now.code), testWord = 'इस प्रोग्राम पर सारे टेस्ट अभी नहीं चले हैं। पहले 3-sab-test-chalayen.bat चलाएँ और "sab thik hai" (सब ठीक है) आने पर भेजें।';
   if (untested && send) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', testWord);
   const origin = originOf(out), ask = [], fresh = s.hosts.filter((h) => !seen.hosts.includes(h));
   if (fresh.length) ask.push(`ये साइटें पहली बार हमारे पेजों में आई हैं। हर एक खोलकर पक्का करें कि सही है: ${fresh.join(', ')}`);
@@ -98,7 +99,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   const at = new Date().toISOString(), commit = (git(['rev-parse', 'HEAD'], out).text ?? '').trim();
   writeFileSync(join(root, 'data', 'sent.json'), JSON.stringify({ at, commit, files: Object.fromEntries([...r.files].map(([f, b]) => [f, [sha256(b), blob(b)]])) }));
   appendFileSync(join(root, 'data', 'releases.jsonl'), JSON.stringify({ at, what: 'भेजा', url: site.url, commit, pages: r.pages, posts: r.posts, open: r.open, code: codeMark(now.code).slice(0, 12), node: process.version }) + '\n');
-  say.push('GitHub पर भेज दिया। करीब दो मिनट बाद "लाइव साइट जाँचें" दबाएँ।'); return { code: 0, text: say.join('\n') };
+  say.push(/Everything up-to-date/.test(p.out) ? 'GitHub पर पहले से यही रूप था, इसलिए नया कुछ नहीं गया। ऑनलाइन साइट पर पुराना रूप दिख रहा हो (जैसे वापस लौटाने के बाद), तो कोई पोस्ट बदलकर दोबारा भेजें।' : 'GitHub पर भेज दिया। करीब दो मिनट बाद "लाइव साइट जाँचें" दबाएँ।'); return { code: 0, text: say.join('\n') };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

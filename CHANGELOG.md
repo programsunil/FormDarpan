@@ -15,6 +15,14 @@ Newest first. Posts have their own history on their pages; this file is about th
 - Full copy: read back before it gets its name, holds the list of sendings; an old Node.js is told so in words.
 - New check `tools/check-photo.mjs` and tests for the photo tool and the calendar file. `tools/check-access.mjs` no longer calls a page good that did not open.
 
+## 2026-12-27, final audit
+
+- Three points that would have stopped the launch: tests pass with the real address filled in; the tools work in a second Windows account; the rehearsal ends with the newest version online.
+- The form "मेरे लिए भर्ती" sends nothing when its script has not run yet.
+- With large letters a computer shows the phone layout; long button labels and fees break into lines. The checking tool now notices names squeezed to nothing.
+- Before publishing: only our own git settings are accepted; a foreign Telegram or WhatsApp channel is asked about; a post says so when it names a taken-over address; the USB copy follows no links and never deletes the copy just made.
+- The list page says "open and soon opening" where it counts both. The correction page says what is not logged.
+
 ## 2026-12-27, multi-agent guide, audited revision
 
 - Added from the newer guide: who is lead and who is helper, how a branch is joined, what the usual npm commands mean here, what to do when something is stuck, questions the owner can ask.
