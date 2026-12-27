@@ -32,6 +32,7 @@ Do not run two full test runs at once: they compete for ports and time.
 | `auth`, `admin`, `editor` | login, panel routes, editor without loss |
 | `strict`, `harden`, `safety` | scan before publishing, headers, planted code and git settings, secrets, reserved addresses |
 | `publish`, `links` | sending, live check, restore, weekly link check |
+| `notices` | reading foreign lists, first and later rounds, refusals and faults, one round at a time, the panel part and its screen; with a stand-in for the internet |
 | `load`, `speed` | 5000 posts; 1,500 requests at once to a server on this computer |
 | `agent-setup` | rules for AI helpers |
 

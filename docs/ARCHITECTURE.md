@@ -121,6 +121,7 @@ Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-S
 | `src/assets/style.css` | All styles of the site |
 | `tools/publish.mjs`, `tools/git.mjs` | Production build, scan, questions, push; safe git calls |
 | `tools/check-live.mjs`, `tools/check-links.mjs` | Compare the online site with `live/`; open outside links |
+| `tools/find-notices.mjs`, `src/lib/notices.mjs`, `admin/notices.mjs` | New notices of the district sites: the round, reading a page (pure text in, data out), the part of the panel. Nothing of it reaches the build |
 | `tools/run-tests.mjs` | All test files, three at a time; writes `data/tests.json` only when every test passed and the program did not change meanwhile |
 | `tools/check-screen.mjs` | Every link and button on phone and computer, in Edge or Chrome without a window; started by hand |
 | `tools/check-access.mjs` | Small and wide screens, double-size letters, keyboard, names, headings, contrast by day and night; started by hand |
@@ -147,6 +148,8 @@ Rules that exist twice and must change together:
 | Mistake in a published post | Whole build stops (`build()`) | Correct the post |
 | Mistake in one vacancy row | Row is left out and named; the build goes on (`openVacancies()`) | Correct the row |
 | Damaged `vacancies.json` | Build stops; the panel never writes over it (`vacRead()` in `admin/store.mjs`) | Restore a backup |
+| Damaged `notices.json` | The panel says so; the next round puts it aside as `.kharab` and begins anew, showing notices put up in the last 30 days at most (`findNotices()`) | Nothing |
+| District sites change their layout | The site is named as "opened, but its list was not understood", never as "nothing new" (`readSite()`) | Correct `src/lib/notices.mjs` |
 | Data from a newer program | Refused with both numbers named (`raise()`) | Install the newer program |
 | Mistake in `redirects.json`, or a text page missing from `NO_AD_PATHS` | Build stops and names it (`build()`) | Correct the entry, or add the page |
 | Vacancy changed elsewhere while open | 409, nothing is written (`vacAt()` in `admin/store.mjs`) | Reopen the list |

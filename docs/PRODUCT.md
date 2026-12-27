@@ -63,6 +63,7 @@ All are free. Nothing is sold. "Built" means that the code exists; nothing has b
 | Publishing: scan, questions, sending, release record | built, never sent to a real host | [DEPLOYMENT](DEPLOYMENT.md) | `strict`, `publish`, `safety` |
 | Live check | built, never run against a real host | `tools/check-live.mjs` | `publish`, `safety` |
 | Link check of official sites | built | `tools/check-links.mjs` | `links` |
+| New notices of about 780 district sites, once a day | built | `tools/find-notices.mjs`, `admin/notices.mjs` | `notices` |
 | Daily backup, restore, locked full copy | built | [BACKUP_RECOVERY](BACKUP_RECOVERY.md) | `publish`, `harden`, `safety` |
 
 ### Prepared, waiting or left out

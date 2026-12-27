@@ -17,6 +17,7 @@ In Hindi and shorter, for the owner: [pages and fields](../00-Yojana/04-dhaancha
 | `content/pages/<slug>.md` | Policy and about pages | File name |
 | `content/pages/redirects.json` | Old addresses and where they lead now. Optional; does not exist yet | Old slug |
 | `official-domains.json` | Checked official sites outside government endings | `domain` |
+| `district-sites.json` | Sites the finder reads: `state`, `name`, `hi`, `host`, `body` (zila parishad), `skip`, `since`; districts without a known site in `missing`. Public addresses only | `host` |
 | `site.config.json` | Name, address, contact, ads, HTTPS step | One object |
 | `data/` | Login, history, trash, log, backups, records of tests and releases. Never published | See section 7 |
 
@@ -246,6 +247,10 @@ Two parts of the answer of `GET /api/today`:
 | POST `/api/vacancy-bulk-check` | `keys` (`id`, `rev`; up to 1000), `set` | Shows what the step would do, first 200 rows | 400; 409 |
 | POST `/api/vacancy-bulk` | the same and `sure`, the number of rows | Backup, then all rows or none | 400 wrong number or a row with a mistake; 409 |
 | POST `/api/vacancy-undo` | `file` (the `was` value of the bulk answer) | Takes a bulk change back; rows changed again since stay as they are | 409; 400 |
+| GET `/api/notices` | | New notices of the district sites: `items`, `running`, `on`, `all`, `read`, `never`, `trouble` (why which sites were not read), `missing`. Links are checked again here with `safeLinks()`; others are only counted (`strange`) | `off: true` without `district-sites.json` |
+| POST `/api/notices-find` | | Starts `tools/find-notices.mjs` and does not wait. `started: false` when one runs already | 400 |
+| POST `/api/notices-mark` | `ids`, `done` | Puts notices aside or takes them back. Never touches the vacancies | 409 none of them is kept any more |
+| POST `/api/notices-auto` | `on` | Once a day by itself, or only by the button | |
 
 `set.what` is `field`, `hide`, `show` or `delete`. `field` takes `set.field` and `set.value` for `applyEnd`, `applyStart`, `state`, `level`, `place`, `kind`, `mode` or `note` (`BULK`). "Compared today" is not offered for many rows, because each notice has to be opened. A bulk removal is taken back through the trash.
 
@@ -362,6 +367,9 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `telegram-sent.json` | Fingerprint and day of the last 500 messages sent |
 | `preview/`, `preview.build-files.json` | The last draft that was looked at |
 | `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`checkLinks()`) |
+| `notices.json` | Written only by `tools/find-notices.mjs`. `sites`: per host the last reading, why it failed, its lists (searched anew every 7 days), robots.txt, and fingerprints of the notices seen (kept 200 days). `items`: new notices, kept 60 days or until 30 days after the site takes them down, at most 4000 |
+| `notices-seen.json` | Written only by the panel (`admin/notices.mjs`): notices put aside, and whether the daily round is on |
+| `notices.lock` | While a round runs: process number, start, progress |
 | `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`restore()`) |
 
 Backups do not hold `data/` itself, so the login, history, trash and log are not in them, and they are not encrypted. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log and `releases.jsonl`, also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).

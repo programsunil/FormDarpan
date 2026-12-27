@@ -2,6 +2,12 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, new notices of the district sites
+
+- New tab "नए नोटिस" in the panel, and a box on the page "आज". Once a day `tools/find-notices.mjs` reads the notice lists of about 780 district and zila parishad sites and shows what was not there before. "भर्ती बनाएँ" opens the form with state, district and address filled in, never with a last date. Nothing is published or added by itself.
+- `district-sites.json`: the sites with Hindi names. Four districts had carried the address of a namesake in another state; sites of about 40 districts that were thought to have none were found.
+- The program says its true name, obeys robots.txt, asks six sites at a time and one question at a time, and leaves alone what refuses it or has a faulty certificate. Sites that were not read are named with the reason.
+
 ## 2026-12-27, search data in columns
 
 - The file that search and filters load holds one column per field now: 357 KB instead of 477 KB for 2,180 vacancies, with the same facts. A test on the real list compares the rows the browser gets with the rows the scan checked, and stops above 450 KB.
