@@ -69,7 +69,7 @@ test('a foreign code of a search engine, a second one, and content that does not
 
 test('sites with a virus warning or in other hands: never official, never in the list, and any link to them stops publishing', async (t) => {
   const { officialKind, unsafe } = await import('../src/lib/taxonomy.mjs'), { checkVacancy } = await import('../src/lib/vacancies.mjs');
-  for (const h of ['zposmanabad.gov.in', 'www.zposmanabad.gov.in', 'da.alagappauniversity.ac.in', 'mspcl.in', 'cghealthuniv.com']) { assert.equal(officialKind(h, ['mspcl.in', 'alagappauniversity.ac.in', 'cghealthuniv.com']), null, h); assert.match(unsafe(h), /लिंक न लगाएँ/); }
+  assert.match(unsafe('punjabsacs.punjab.gov.in'), /सट्टे के लिंक/); assert.match(unsafe('www.zppune.org'), /सरकारी संस्था के पास नहीं/); for (const h of ['zposmanabad.gov.in', 'www.zposmanabad.gov.in', 'da.alagappauniversity.ac.in', 'mspcl.in', 'cghealthuniv.com', 'www.zppune.org', 'mlbmcj.in', 'punjabsacs.punjab.gov.in']) { assert.equal(officialKind(h, ['mspcl.in', 'alagappauniversity.ac.in', 'cghealthuniv.com']), null, h); assert.match(unsafe(h), /लिंक न लगाएँ/); }
   for (const h of ['patna.nic.in', 'notmspcl.in', 'mspcl.in.example.com', '']) assert.equal(unsafe(h), '', h); assert.equal(officialKind('patna.nic.in'), 'gov');
   const row = { id: 'x', org: 'Test', orgHi: 'जाँच', title: 'Clerk', titleHi: 'क्लर्क', posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', applyEnd: '2027-02-01', notice: 'https://zposmanabad.gov.in/n.pdf', mode: 'offline', checkedOn: '2027-01-01' };
   assert.match(checkVacancy(cleanVacancy(row), { today: TODAY }).errors.join(), /वायरस की चेतावनी/);
