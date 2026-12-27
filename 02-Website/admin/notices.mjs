@@ -19,18 +19,19 @@ export function createNotices({ root, listed, rows, find, log }) {
   const now = () => { const r = running(data); return r ? { done: r.done, all: r.all, found: r.found } : job ? { done: 0, all: 0, found: 0 } : null; };
   /** Every notice with the name of its district, the links that may be shown, and the vacancy that already names one of its files. */
   const items = (mem, conf) => {
-    const at = new Map(conf.sites.map((s) => [s.host, s])), have = new Map(), ok = listed(), wait = askFirst(root), { done } = marks(), today = todayIST(); for (const r of rows()) for (const u of [r.notice, r.apply]) if (/\.\w{3,4}$|\/.{12,}/.test(fileKey(u ?? ''))) have.set(fileKey(u), r.id);
+    const at = new Map(conf.sites.map((s) => [s.host, s])), have = new Map(), ok = listed(), wait = askFirst(root), { done } = marks(), today = todayIST(); for (const r of rows()) if (/\/.{6,}/.test(fileKey(r.notice ?? ''))) have.set(fileKey(r.notice), r.id); // the notice alone: one address for the forms serves many vacancies
     return mem.items.filter((x) => x && typeof x.id === 'string' && at.has(x.host) && Array.isArray(x.urls)).map((x) => {
-      const s = at.get(x.host), urls = x.urls.filter((u) => typeof u === 'string'), links = safeLinks(urls, ok), row = urls.map((u) => have.get(fileKey(u))).find(Boolean) ?? '';
-      return { id: x.id, state: s.state, place: s.hi, body: s.body ?? '', title: text(x.title, 300), more: text(x.more, 500), start: isDate(x.start) ? x.start : '', down: isDate(x.down) ? x.down : '', over: isDate(x.down) && x.down < today, found: isDate(x.found) ? x.found : '', kind: x.kind === 'after' ? 'after' : 'job', again: x.again === true, links, strange: urls.length - links.length, page: safeLinks([text(x.page, 900)], ok)[0] ?? '', ask: links.length ? wait(...links) : '', row, done: Object.hasOwn(done, x.id) };
+      const s = at.get(x.host), urls = x.urls.filter((u) => typeof u === 'string'), links = safeLinks(urls, ok), row = [...urls, ...(Array.isArray(x.with) ? x.with : [])].map((u) => have.get(fileKey(u))).find(Boolean) ?? '';
+      return { id: x.id, state: s.state, place: s.hi, body: s.body ?? '', title: text(x.title, 300), more: text(x.more, 500), start: isDate(x.start) ? x.start : '', down: isDate(x.down) ? x.down : '', over: isDate(x.down) && x.down < today, found: isDate(x.found) ? x.found : '', kind: x.kind === 'after' ? 'after' : 'job', again: x.again === true, longer: isDate(x.longer) ? x.longer : '', links, strange: urls.length - links.length, page: safeLinks([text(x.page, 900)], ok)[0] ?? '', ask: links.length ? wait(...links) : '', row, done: Object.hasOwn(done, x.id) };
     }).sort((a, b) => b.found.localeCompare(a.found) || a.state.localeCompare(b.state) || a.place.localeCompare(b.place));
   };
-  const waits = (x) => !x.done && !x.row && !x.over && x.kind === 'job';
+  /** Waits to be read. A new file on a notice whose vacancy we have is shown too: it may be a new last date. */
+const waits = (x) => !x.done && (!x.row || x.again) && !x.over && x.kind === 'job';
   const api = {
     list() {
       if (!there()) return { off: true, items: [] }; const conf = readSites(root), mem = memory(), groups = {}, name = (s) => `${s.hi}${s.body ? ` ${s.body}` : ''} (${STATES[s.state] ?? s.state})`; let read = 0, never = 0;
       for (const s of conf.sites) { const m = mem.sites[s.host], why = s.skip ? 'certificate' : m?.why || (m?.lost ? 'part' : ''); if (why) (groups[why] ??= []).push(name(s)); if (!why || why === 'part' || why === 'spam') m?.on ? read++ : never++; }
-      return { on: mem.on ?? '', broken: mem.broken, last, running: now(), auto: marks().auto, all: conf.sites.length, read, never, missing: conf.missing.map(name), trouble: Object.entries(groups).map(([k, names]) => ({ why: k === 'part' ? 'पढ़ी गई, पर इसकी कोई एक सूची नहीं खुली' : WHY[k] ?? 'नहीं पढ़ी गई', names })).sort((a, b) => b.names.length - a.names.length), items: items(mem, conf) };
+      return { on: mem.last?.at ?? mem.on ?? '', notes: (Array.isArray(mem.last?.notes) ? mem.last.notes : []).filter((x) => typeof x === 'string').slice(0, 5), broken: mem.broken, last, running: now(), auto: marks().auto, all: conf.sites.length, read, never, missing: conf.missing.map(name), trouble: Object.entries(groups).map(([k, names]) => ({ why: k === 'part' ? 'पढ़ी गई, पर कोई एक सूची नहीं खुली या पूरी नहीं पढ़ी जा सकी' : WHY[k] ?? 'नहीं पढ़ी गई', names })).sort((a, b) => b.names.length - a.names.length), items: items(mem, conf) };
     },
     /** For the first page of the day. */
     brief() { if (!there()) return null; const l = api.list(), w = l.items.filter(waits); return { n: w.length, today: w.filter((x) => x.found === todayIST()).length, on: l.on, running: l.running, all: l.all, unread: l.all - l.read, last: l.last, broken: l.broken }; },
