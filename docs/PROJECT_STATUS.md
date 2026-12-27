@@ -1,6 +1,6 @@
 # Project status
 
-**As of 27 December 2026.** Update this page at the end of every batch. Details: [ledger](REQUIREMENTS_TRACEABILITY.md), [release report](RELEASE_REPORT.md), [tests](TESTING.md).
+**As of 28 December 2026.** Update this page at the end of every batch. Details: [ledger](REQUIREMENTS_TRACEABILITY.md), [release report](RELEASE_REPORT.md), [tests](TESTING.md).
 
 ## In one line
 
@@ -8,16 +8,16 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 
 | Stage | State |
 |---|---|
-| Coded | yes, branches `main` and `master-prompt` |
-| Tested | All tests, 11 pages in 9 views, and the first login of the panel walked through in a browser on a copy: password button, phone code, settings saved (27 December 2026, 07:15) |
+| Coded | yes, branch `main` |
+| Tested | All tests, 30 kinds of pages looked at by eye on phone and computer (28 December 2026), and the first login of the panel walked through in a browser on a copy: password button, phone code, settings saved (27 December 2026, 07:15) |
 | Online | no: no domain, no host account. The panel login is made |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 353 done with evidence, 19 partly, 0 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 354 done with evidence, 19 partly, 0 not, 56 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
 1. ~~Windows updates and the lock on the project folder~~ done on 27 December 2026 (rows 11-A4, 11-A5)
-2. Domain: the registry did not show the name on 27 December 2026, 01:28 UTC; the owner says the ticket was sent that morning, case number not noted yet. Text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
+2. Domain, set aside by the owner on 28 December 2026 until he takes it up again. The registry did not show the name that day at 00:18; none of the mailboxes looked at holds a letter from Cloudflare. Text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. ~~Panel login~~ made by the owner on 27 December 2026, 07:26 (line in the panel log). Name, city, site address and contact@formdarpan.com are filled in since 27 December 2026; the mailbox itself needs the domain
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
@@ -38,7 +38,7 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 | No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
 | Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |
 | Data file per state: due when the packed file passes 450 KB (about 2,750 vacancies). Storing it in columns brought 477 KB down to 357 KB with 2,180 vacancies | 14-13 |
-| Repairs after the four reviewers of 27 December (commits after `ad79010`) were not read again by an independent reader | 01-B9 |
+| The very commit that goes online needs its own independent reading before the first sending. On 28 December the changes were read three times: 18, 11 and 10 findings, all repaired; the last ten repairs have tests but no second reader yet | 01-B9 |
 | Exam Calendar: AFCAT, Gujarat board (no government page names their sites), Bihar Board 2027 (not out yet) | 02-C2 |
 | A list of leaked passwords, only with the owner's yes to a download; DAST when the site is online | 11-B2, 11-K1 |
 

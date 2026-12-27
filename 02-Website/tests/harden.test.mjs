@@ -15,6 +15,7 @@ import { codeAt } from '../admin/totp.mjs';
 import { restore } from '../tools/restore.mjs';
 import { previewServer } from '../preview.mjs';
 import { cleanPost, checkPost } from '../src/lib/content.mjs';
+import { build } from '../build.mjs';
 import { sandbox, post, TODAY } from './helpers.mjs';
 
 const cost = { N: 1024, r: 8, p: 1 }, PW = 'neela-hathi-udta-patang', step = () => Math.floor(Date.now() / 30000); let port = 48200 + (process.pid % 700);
@@ -72,6 +73,11 @@ test('changing the password while a long job runs does not lock the owner out', 
 test('a log cut together with its marker, or with a spoiled marker, is reported and does not block the login', async (t) => {
   for (const how of ['gone', 'spoiled']) { const dir = sandbox(t), x = await login(t, dir), f = join(dir, 'data/audit.jsonl'), a = join(dir, 'data/admin.json'); await x.post('backup', {}, x.auth); writeFileSync(f, readFileSync(f, 'utf8').split('\n')[0] + '\n'); const j = JSON.parse(readFileSync(a, 'utf8')); assert.ok(j.box.audit); if (how === 'gone') delete j.box.audit; else j.box.audit = j.totp; if (how === 'spoiled') j.box.audit = j.box.audit.slice(0, -6) + 'AAAAAA'; writeFileSync(a, JSON.stringify(j));
     const y = await start(t, dir); assert.equal((await y.post('login', { password: PW, code: x.codes[0] })).code, 200, how); assert.match(readFileSync(f, 'utf8'), /चेतावनी/, how); }
+});
+test('a post file that holds more than the page would show stops the build and is named; as a draft it stops nothing', (t) => {
+  const make = (o) => { const dir = sandbox(t, { posts: [post()] }), f = join(dir, 'content/posts/test-board-clerk.json'), j = JSON.parse(readFileSync(f, 'utf8')); writeFileSync(f, JSON.stringify({ ...j, ...o(j) })); return () => build({ root: dir, write: false, today: TODAY }); };
+  assert.throws(make((j) => ({ age: { ...j.age, note: 'क'.repeat(1001) } })), /test-board-clerk: यह पोस्ट में पूरा नहीं दिखेगा.*उम्र में छूट की बात: 1001/); assert.throws(make(() => ({ summary: 'क'.repeat(700) })), /छोटी जानकारी: 700/); assert.ok(make((j) => ({ age: { ...j.age, note: 'क'.repeat(1000) } }))());
+  assert.ok(make(() => ({ status: 'draft', summary: 'क'.repeat(700) }))());
 });
 test('nothing typed is thrown away silently: too long, half filled or too wide input is refused also for a draft', async (t) => {
   const dir = sandbox(t), x = await login(t, dir), save = async (o) => { const r = await x.post('save', { post: { ...post(o), status: 'draft' }, was: '' }, x.auth); return [r.code, JSON.parse(r.text).error ?? '']; }, many = (n, v) => Array.from({ length: n }, () => v);

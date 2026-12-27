@@ -1,7 +1,7 @@
 import { html, raw, dateHi, langOf, daysBetween, HI_MONTHS } from '../lib/util.mjs';
 import { md } from '../lib/markdown.mjs';
 import { STATES, qualFull, MOVED_LIST } from '../lib/taxonomy.mjs';
-import { isMonth, monthOf } from '../lib/exams.mjs';
+import { isMonth, monthOf, openEnd } from '../lib/exams.mjs';
 import { layout, band } from './layout.mjs';
 import { icon, comingExams, shortDay, weekday, duo, stateText } from './parts.mjs';
 import { EDU } from './vacancies.mjs';
@@ -9,13 +9,14 @@ import { EDU } from './vacancies.mjs';
 /** An inner page: the band with its name, then the text. */
 const inner = (h1, sub, crumbs, body) => html`${band(h1, sub, crumbs)}<div class="w">${body}</div>`;
 
-export function textPage(ctx, { slug, title, desc, text }) {
+export function textPage(ctx, { slug, name, hi, desc, text }) {
+  const crumbs = [[`/${slug}/`, name]];
   return layout(ctx, {
-    title,
+    title: hi ? `${name}: ${hi}` : name,
     desc,
     path: `/${slug}/`,
-    body: inner(title, '', [[`/${slug}/`, title]], html`<article class="prose page">${md(text)}</article>`),
-    crumbs: [[`/${slug}/`, title]],
+    body: inner(hi ? duo(name, hi) : name, '', crumbs, html`<article class="prose page">${md(text)}</article>`),
+    crumbs,
     ads: false,
   });
 }
@@ -187,6 +188,7 @@ function examWhen(l, month) {
     guess = l.tentative ? ' (संभावित)' : '';
   if (isMonth(l.from)) return `${to ? `${name(l.from)} से ${name(to)}, ` : ''}महीना ${l.tentative ? 'संभावित' : 'तय'}, तारीख बाकी`;
   const day = (s) => `${+s.slice(8)} ${name(s)}`;
+  if (openEnd(l)) return `${day(l.from)}, ${weekday(l.from)} से शुरू${guess}`;
   if (!to) return `${day(l.from)}, ${weekday(l.from)}${guess}`;
   const span = `${l.from.slice(0, 7) === to.slice(0, 7) ? +l.from.slice(8) : day(l.from)} से ${day(to)}`;
   return `${span}${daysBetween(l.from, to) < 7 ? `, ${weekday(l.from)} से ${weekday(to)}` : ''}${guess}`; // over several weeks "Tuesday to Saturday" would say something else
@@ -195,8 +197,11 @@ function examWhen(l, month) {
 function examShort(ctx, l) {
   const year = (s) => (s.slice(0, 4) === ctx.today.slice(0, 4) ? '' : ` ${s.slice(0, 4)}`),
     day = (s) => (isMonth(s) ? HI_MONTHS[+s.slice(5) - 1] : shortDay(s)) + year(s);
+  if (openEnd(l) && l.from < ctx.today) return `${day(l.from)} से${l.tentative ? ' (संभावित)' : ''}`;
   return `${l.from < ctx.today.slice(0, l.from.length) && l.to ? `${day(l.to)} तक` : day(l.from)}${l.tentative ? ' (संभावित)' : ''}`;
 }
+/** Without the dot below: मिज़ोरम and मिजोरम are one name. */
+const bare = (s) => s.normalize('NFD').replace(/\u093c/g, '');
 /** Exams still to come, month by month. With a post of our own the name leads there, otherwise the official notice stands beside it. */
 export function examPage(ctx) {
   const list = comingExams(ctx),
@@ -208,7 +213,7 @@ export function examPage(ctx) {
     name = `Exam Calendar ${years[0]?.[0] ?? ctx.year}`,
     crumbs = [['/exam-calendar/', 'Exam Calendar']]; // the year most of them fall in: in December that is the next one
   const line = (l, month) =>
-    html`<li id="v-${l.id}"><b>${examWhen(l, month)}</b><div><h3${langOf(l.name)}>${l.page ? html`<a href="${l.page}">${l.name}</a>` : l.name}</h3>${l.nameHi && l.nameHi !== l.name ? html`<p class="n">${l.nameHi}</p>` : ''}<p>${l.state === 'all-india' || l.org.includes(STATES[l.state]) ? '' : `${STATES[l.state]}, `}${l.org}</p>${l.note ? html`<p>${l.note}</p>` : ''}</div>${l.page ? '' : html`<a href="${l.notice}" rel="noopener" target="_blank">सरकारी Notice<span class="vh">: ${l.name}</span></a>`}</li>`;
+    html`<li id="v-${l.id}"><b>${examWhen(l, month)}</b><div><h3${langOf(l.name)}>${l.page ? html`<a href="${l.page}">${l.name}</a>` : l.name}</h3>${l.nameHi && l.nameHi !== l.name ? html`<p class="n">${l.nameHi}</p>` : ''}<p>${l.state === 'all-india' || bare(l.org).includes(bare(STATES[l.state])) ? '' : `${STATES[l.state]}, `}${l.org}</p>${l.note ? html`<p>${l.note}</p>` : ''}</div>${l.page ? '' : html`<a href="${l.notice}" rel="noopener" target="_blank">सरकारी Notice<span class="vh">: ${l.name}</span></a>`}</li>`;
   return layout(ctx, {
     title: `${name}: आने वाली सरकारी परीक्षाओं की Exam Date`,
     desc: 'आने वाली सरकारी परीक्षाओं की Exam Date, महीने के क्रम में (परीक्षा कैलेंडर)। हर परीक्षा के साथ सरकारी Notice का link या पूरी जानकारी।',
@@ -226,7 +231,7 @@ export function examPage(ctx) {
 ${[...months].map(([m, own]) => html`<section class="lvl"><h2>${duo(`${EN_MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`, HI_MONTHS[+m.slice(5) - 1])}</h2><ul class="cal">${own.map((l) => line(l, m))}</ul></section>`)}`
           : html`<p class="empty">अभी किसी आने वाली परीक्षा की Exam Date हमारे पास नहीं है। सरकारी Notice आते ही यहीं दिखेगी। तब तक <a href="/sabhi-bharti/">खुली भर्तियाँ</a> देखें।</p>`
       }
-<p class="note">"संभावित" का मतलब: Notice में यह तारीख पक्की नहीं है, बदल सकती है। परीक्षा कई दिन चले और आखिरी दिन न लिखा हो, तो यहाँ पहला दिन है। अपना दिन, समय और Exam Centre अपने Admit Card पर देखें। यह सूची ${dateHi(ctx.today)} को बनी।</p>`,
+<p class="note">"संभावित" का मतलब: Notice में यह तारीख पक्की नहीं है, बदल सकती है। "से शुरू" का मतलब: परीक्षा कई दिन चलेगी, आखिरी दिन अभी Notice में नहीं है। कई दिन की परीक्षा में एक ही दिन लिखा हो, तो वह पहला दिन है। अपना दिन, समय और Exam Centre अपने Admit Card पर देखें। ${list.length ? `हर लाइन सरकारी Notice से मिलाई हुई है; सबसे पुराना मिलान ${dateHi(list.reduce((a, l) => (l.seen < a ? l.seen : a), list[0].seen))} का है। उसके बाद तारीख बदली हो सकती है, इसलिए Notice एक बार खोलकर देख लें।` : ''}</p>`,
     ),
   });
 }

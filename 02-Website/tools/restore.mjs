@@ -1,7 +1,7 @@
 // Brings posts and settings back from a backup.   node tools/restore.mjs                 shows the list
 //   node tools/restore.mjs <file>          opens it in a separate folder, changes nothing else
 //   node tools/restore.mjs <file> --apply  puts it in place; what was there is kept in data/before-restore-…
-import { readFileSync, readdirSync, existsSync, mkdirSync, renameSync, cpSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, mkdirSync, renameSync, cpSync, writeFileSync } from 'node:fs';
 import { connect } from 'node:net';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +36,9 @@ export function restore({ root = ROOT, file, apply = false }) {
   mkdirSync(old, { recursive: true });
   for (const f of LISTS) if (existsSync(join(root, f))) cpSync(join(root, f), join(old, f));
   if (existsSync(join(root, 'content'))) renameSync(join(root, 'content'), join(old, 'content'));
+  // What the panel remembers of old addresses belongs to the state that was replaced: it would turn them again at the next save.
+  const led = join('data', 'moves-led.json');
+  if (existsSync(join(root, led))) renameSync(join(root, led), join(old, 'moves-led.json'));
   cpSync(trial, root, { recursive: true });
   mkdirSync(join(root, 'content', 'posts'), { recursive: true });
   // A backup from before the list of vacancies or the exam calendar existed must not take them away.
@@ -44,6 +47,12 @@ export function restore({ root = ROOT, file, apply = false }) {
     if (has) cpSync(join(old, 'content', f), join(root, 'content', f));
     return has;
   };
+  // The same for the list of old addresses, but it follows the backup: an empty list, which publishing asks about, not a lost one, which it stops at.
+  const moves = join(root, 'content', 'pages', 'redirects.json');
+  if (!existsSync(moves)) {
+    mkdirSync(join(moves, '..'), { recursive: true });
+    writeFileSync(moves, '{}\n');
+  }
   const kept = stays('vacancies.json'),
     keptExams = stays('exams.json');
   let lost = [];

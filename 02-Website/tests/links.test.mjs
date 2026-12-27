@@ -48,7 +48,7 @@ test('old addresses are refused or pointed out, with the new one named', () => {
 test('dates marked "tentative" say so on the page; unknown or empty ones are dropped', (t) => {
   assert.deepEqual(cleanPost(post({ tentative: ['examDate', 'examDate', 'admitDate', '__proto__', 5] })).tentative, ['examDate']);
   const { files } = build({ root: sandbox(t, { posts: [post({ tentative: ['examDate'] })] }), production: true, write: false, today: TODAY }), s = files.get('test-board-clerk/index.html').toString(); assert.equal(s.split('10 मार्च 2027 (संभावित)').length - 1, 2); assert.ok(!s.includes('20 जनवरी 2027 (संभावित)'));
-  const soon = build({ root: sandbox(t, { posts: [post({ dates: { applyStart: '2027-01-15' }, tentative: ['applyStart'] })] }), production: true, write: false, today: TODAY }).files; assert.match(soon.get('last-date/index.html').toString(), /फॉर्म की शुरू होने की तारीख संभावित है[\s\S]*Form 15 जन से/); assert.equal(JSON.parse(soon.get('search-index.json').toString())[0].bt, true);
+  const soon = build({ root: sandbox(t, { posts: [post({ dates: { applyStart: '2027-01-15' }, tentative: ['applyStart'] })] }), production: true, write: false, today: TODAY }).files; assert.match(soon.get('last-date/index.html').toString(), /Form शुरू होने की तारीख संभावित[\s\S]*Form 15 जन से/); assert.equal(JSON.parse(soon.get('search-index.json').toString())[0].bt, true);
 });
 test('a disputed or government-like website name never goes live', (t) => {
   for (const n of ['Sarkari Result Bihar', 'sarkariresult.co', 'my-sarkari-exam.in', 'Rojgar Bihar', 'NaukriDarpan', 'BhartiDarpan', 'bhartisuchak.in', 'सरकारी रिजल्ट', 'job-gov.in', 'Bihar Sarkar Jobs', 'official jobs']) assert.ok(nameProblem(n), n);

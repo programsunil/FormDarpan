@@ -39,6 +39,10 @@ test('a full post takes the place of the short row for the same notice', () => {
   assert.deepEqual(l.map((v) => [v.id, v.page]), [['other', ''], ['test-post', '/test-post/']]); assert.match(l[1].note, /8 जनवरी 2027/); assert.equal(l[1].level, 'state'); assert.deepEqual(l[1].quals, ['any']);
   assert.equal(withPosts([], [{ ...p, cancelled: true }], today).length, 0); assert.equal(withPosts([], [p], today)[0].level, 'city');
 });
+test('a post takes the place of its short row also when one of them writes the address of the notice with www', () => {
+  const d = { state: 'bihar', links: [{ kind: 'notification', url: 'https://www.rrcer.org/n.pdf' }], type: 'job', cancelled: false, slug: 'er', title: 'T', titleHi: 'टी', shortTitle: '', org: 'O', advtNo: '', quals: ['iti'], totalPosts: 5, tentative: [], featured: false, checkedOn: '2027-01-02', checkedBy: '', dates: { applyStart: '2027-01-01', applyEnd: '2027-02-01', feeEnd: '' } }, r = { id: 'er-row', state: 'bihar', notice: 'https://rrcer.org/n.pdf', kind: 'apprentice', post: '' };
+  const list = withPosts([r], [d], '2027-01-05'); assert.equal(list.length, 1); assert.deepEqual([list[0].id, list[0].kind, list[0].was], ['er', 'apprentice', 'er-row']); assert.equal(withPosts([{ ...r, notice: 'https://rrcer.org/n2.pdf' }], [d], '2027-01-05').length, 2);
+});
 test('a cancelled recruitment takes its short row along; an address shared by several vacancies replaces none', () => {
   const p = (x) => ({ slug: 'test-post', type: 'job', cancelled: false, title: 'T', shortTitle: 'पोस्ट', org: 'जाँच', advtNo: '', state: 'bihar', quals: ['12th'], totalPosts: 9, tentative: [], checkedOn: today, dates: { applyStart: '2026-12-01', applyEnd: '2027-01-10', feeEnd: '' }, links: [{ kind: 'notification', url: 'https://test.bihar.gov.in/n.pdf' }], ...x }), ids = (l) => l.map((v) => v.id), said = [], say = (m) => said.push(m);
   assert.deepEqual(ids(withPosts([row({ post: 'test-post', notice: 'https://test.bihar.gov.in/other.pdf' })], [p({ cancelled: true })], today, say)), []); assert.deepEqual(ids(withPosts([row()], [p({ cancelled: true })], today, say)), []); assert.equal(said.length, 0);
@@ -46,7 +50,7 @@ test('a cancelled recruitment takes its short row along; an address shared by se
   assert.deepEqual(ids(withPosts([row({ id: 'a' }), row({ id: 'b' })], [p()], today)).sort(), ['a', 'b', 'test-post']);
   assert.deepEqual(ids(withPosts([row({ id: 'a', notice: 'https://test.bihar.gov.in/' })], [p({ links: [{ kind: 'official', url: 'https://test.bihar.gov.in/' }] })], today)).sort(), ['a', 'test-post'], 'the home page of a body is no proof either');
   assert.equal(withPosts([row()], [p()], today)[0].was, 'test-body-clerk-2026', 'a saved row is found again under its post'); assert.deepEqual(ids(withPosts([row({ id: 'test-post', notice: 'https://test.bihar.gov.in/x.pdf' })], [p()], today)).sort(), ['test-post', 'test-post-suchi']);
-  const open = p({ dates: { applyStart: today, applyEnd: '', feeEnd: '' } }); assert.match(withPosts([], [open], today)[0].note, /आखिरी तारीख अभी नहीं आई/); assert.equal(withPosts([], [{ ...open, checkedOn: '2026-11-01' }], today).length, 0, 'not for ever');
+  const open = p({ dates: { applyStart: today, applyEnd: '', feeEnd: '' } }); assert.match(withPosts([], [open], today)[0].note, /Last Date अभी नहीं आई/); assert.equal(withPosts([], [{ ...open, checkedOn: '2026-11-01' }], today).length, 0, 'not for ever');
 });
 test('the script and the ready-made page agree: same lists, same order, same rule who may apply', () => {
   const src = readFileSync(new URL('../src/assets/lookup.js', import.meta.url), 'utf8'), L = vm.runInNewContext(src + ';Lookup', { document: {}, URL, Intl });

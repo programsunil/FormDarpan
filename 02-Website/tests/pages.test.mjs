@@ -50,13 +50,14 @@ test('the day of the notice stands beside its source, in Hindi and through the s
 test('progress line: no "date still to come" for a stage that is already over', (t) => {
   const none = { applyStart: '', applyEnd: '', feeEnd: '', correctionEnd: '', admitDate: '', examDate: '', resultDate: '' };
   const mk = (slug, type, dates) => post({ slug, type, title: `Test Board ${slug}`, dates: { ...none, ...dates } });
-  const dir = sandbox(t, { posts: [mk('r-over', 'result', { examDate: '2026-01-10', resultDate: '2026-02-10' }), mk('r-ahead', 'admit-card', { admitDate: '2026-01-10', examDate: '2099-01-10' }), mk('r-form', 'job', { applyStart: '2026-01-10', applyEnd: '2099-01-10' }), mk('r-exam', 'job', { applyEnd: '2026-01-10', examDate: '2099-01-10' })] });
+  const dir = sandbox(t, { posts: [mk('r-over', 'result', { examDate: '2026-01-10', resultDate: '2026-02-10' }), mk('r-ahead', 'admit-card', { admitDate: '2026-01-10', examDate: '2099-01-10' }), mk('r-form', 'job', { applyStart: '2026-01-10', applyEnd: '2099-01-10' }), mk('r-exam', 'job', { applyEnd: '2026-01-10', examDate: '2099-01-10' }), { ...mk('r-iti', 'job', { applyStart: '2026-01-10', applyEnd: '2099-01-10' }), title: 'Railway Apprentice 2099' }, { ...mk('r-iti-cbt', 'job', { applyEnd: '2099-01-10', examDate: '2099-02-10' }), title: 'Bank Apprentice 2099' }] });
   build({ root: dir, out: join(dir, 'dist'), today: TODAY });
   const steps = (s) => [...(/<section class="route"[\s\S]*?<\/section>/.exec(read(dir, `${s}/index.html`))?.[0] ?? '').matchAll(/<li[^>]*><b>(?:<a[^>]*>)?([^<]+)[\s\S]*?<span>([^<]*)/g)].map((m) => m[1] + (m[2].includes('आनी बाकी') ? '?' : ''));
   assert.deepEqual(steps('r-over'), ['Exam', 'Result']);
   assert.deepEqual(steps('r-ahead'), ['Admit Card', 'Exam', 'Result?']);
   assert.deepEqual(steps('r-form'), ['Form शुरू', 'Last Date', 'Admit Card?', 'Exam?', 'Result?']);
   assert.deepEqual(steps('r-exam'), ['Last Date', 'Admit Card?', 'Exam', 'Result?']);
+  assert.deepEqual(steps('r-iti'), ['Form शुरू', 'Last Date', 'Merit List?'], 'chosen from marks: nobody waits for an admit card that never comes'); assert.deepEqual(steps('r-iti-cbt'), ['Last Date', 'Exam', 'Merit List?'], 'unless the notice names a day');
 });
 
 test('what the site keeps in the browser stands by name on the cookie page; nothing else is kept', () => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { build } from '../build.mjs';
@@ -34,4 +34,9 @@ test('an old address leads to a page of our own and nowhere else', (t) => {
   for (const o of [{ 'test-board-clerk': '/result/' }, { old: 'https://evil.example/' }, { old: '//evil.example/' }, { old: '/nahi-hai/' }, { '../x': '/result/' }]) assert.throws(() => go(o), /redirects\.json/, JSON.stringify(o));
   const see = (s) => strictFiles(new Map([...files, ['_redirects', Buffer.from(s)]]), { site, base: 'https://test-portal.in' }).filter((x) => x.startsWith('_redirects')).length; assert.equal(see(files.get('_redirects').toString()), 0);
   for (const s of ['/ https://evil.example 302', '/old-post https://evil.example 302', '/old-post /test-board-clerk/ 200', '']) assert.ok(see(s), s);
+});
+test('text pages: both names in heading and title; a page with one name, out of an older backup, still builds', (t) => {
+  const dir = sandbox(t, { posts: [post()] }), f = join(dir, 'content', 'pages', 'about.md'), see = () => build({ root: dir, write: false, today: TODAY }).files.get('about/index.html').toString();
+  const both = see(); assert.match(both, /<h1><b lang="en">About Us<\/b> <small>हमारे बारे में<\/small><\/h1>/); assert.match(both, /<title>About Us: हमारे बारे में/);
+  writeFileSync(f, readFileSync(f, 'utf8').replace('# About Us | हमारे बारे में', '# हमारे बारे में')); const old = see(); assert.match(old, /<h1>हमारे बारे में<\/h1>/); assert.match(old, /<title>हमारे बारे में/); assert.ok(!old.includes('undefined'));
 });

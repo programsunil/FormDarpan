@@ -6,7 +6,7 @@ import { raise, SHAPE } from './shape.mjs';
 import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts } from './util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
-const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, body: 12000, cell: 400 };
+const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
 const MAX = {
   otherDates: 12,
   fees: 12,
@@ -76,7 +76,7 @@ export function cleanPost(p) {
       maxOn: str(p.age?.maxOn, 10),
       min: intOrNull(p.age?.min),
       max: intOrNull(p.age?.max),
-      note: str(p.age?.note, LIM.line),
+      note: str(p.age?.note, LIM.age),
     },
     tables: arr(p.tables, MAX.tables)
       .map((t) => ({
@@ -155,7 +155,7 @@ export function lost(p) {
     ['body', LIM.body, 'और जानकारी'],
   ])
     long(p?.[k], max, what);
-  long(p?.age?.note, LIM.line, 'उम्र में छूट की बात');
+  long(p?.age?.note, LIM.age, 'उम्र में छूट की बात');
   for (const [v, what] of [
     [p?.age?.min, 'न्यूनतम उम्र'],
     [p?.age?.max, 'अधिकतम उम्र'],
@@ -271,7 +271,7 @@ const twoInOne = (u) => /https?:\/\//i.test(String(u).trim().slice(8)),
     return /^\/((index|default|home)\.[a-z]{3,5})?$/i.test(x.pathname) && !x.search && !x.hash;
   };
 
-const RESERVED = new Set([
+export const RESERVED = new Set([
   ...Object.values(TYPES).map((t) => t.path),
   'state',
   'yogyata',
@@ -443,7 +443,8 @@ export function checkPost(p, { today, listed = [] } = {}) {
 }
 
 /** Damaged files stop the build. With a `broken` list they are named there and skipped, so the panel still opens. */
-export function loadPosts(dir, broken = null) {
+/** `cut` is told of every published post whose file holds more than the site would show. The panel says the same when a post is saved; a file written by hand passes only here. */
+export function loadPosts(dir, broken = null, cut = null) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
@@ -458,6 +459,8 @@ export function loadPosts(dir, broken = null) {
         }
         const p = cleanPost(data);
         if (p.slug + '.json' !== f) throw new Error(`${f}: फाइल का नाम और slug (${p.slug}) अलग हैं`);
+        const gone = cut && p.status === 'published' ? lost(data) : [];
+        if (gone.length) cut(p.slug, gone);
         return [p];
       } catch (e) {
         if (!broken) throw e;

@@ -54,6 +54,7 @@ const SOCIAL = {
   instagram: 'Instagram',
   facebook: 'Facebook',
   x: 'X',
+  linkedin: 'LinkedIn',
 };
 
 const AD_NAMES = { postTop: 'तारीख और फीस के बाद', postMid: 'टेबल के बाद', postEnd: 'सवाल-जवाब के बाद' };
@@ -173,7 +174,7 @@ ${
 }</div>
 <nav aria-label="और Pages"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
 <nav aria-label="हमारे बारे में और नियम"><ul>
-<li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact और शिकायत</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookie और विज्ञापन नीति</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">Copyright और हटाने का अनुरोध</a></li><li><a href="/accessibility/">सबके लिए आसान Website</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
+<li><a href="/about/">About Us</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact और शिकायत</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookie और विज्ञापन नीति</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">Terms और शर्तें</a></li><li><a href="/copyright/">Copyright और हटाने का अनुरोध</a></li><li><a href="/accessibility/">सबके लिए आसान Website</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
 <p class="end">© ${ctx.year} ${site.name}${counts ? html`. यह Page <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
 </div></footer>
 </body>

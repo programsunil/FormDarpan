@@ -1,0 +1,607 @@
+{
+  "slug": "uiic-assistant-bharti-2026",
+  "type": "job",
+  "status": "published",
+  "sample": false,
+  "featured": false,
+  "title": "UIIC Assistant Recruitment 2026: 400 पद, Last Date 14 जनवरी",
+  "titleHi": "यूनाइटेड इंडिया इंश्योरेंस कंपनी में Assistant के 400 पद",
+  "shortTitle": "UIIC Assistant भर्ती 2026 (400 पद)",
+  "org": "यूनाइटेड इंडिया इंश्योरेंस कंपनी (UIIC)",
+  "advtNo": "HO:HRM:REC:ASST:1:2026",
+  "state": "all-india",
+  "quals": [
+    "graduate"
+  ],
+  "exam": "uiic-assistant-2026",
+  "totalPosts": 400,
+  "summary": "सरकारी बीमा कंपनी United India Insurance में Assistant के 400 पद। किसी भी विषय के Graduate भर सकते हैं, पर जिस राज्य का पद चुनेंगे वहाँ की भाषा पढ़ना, लिखना और बोलना आना ज़रूरी है। Hindi वाले राज्यों में 108 पद हैं, जिनमें UP में 10 और Bihar में सिर्फ 1 है। Form और Fee दोनों की Last Date 14 जनवरी 2027 है।",
+  "dates": {
+    "applyStart": "2026-12-26",
+    "applyEnd": "2027-01-14",
+    "feeEnd": "2027-01-14",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2027-02-20",
+    "resultDate": ""
+  },
+  "tentative": [
+    "examDate"
+  ],
+  "otherDates": [
+    {
+      "label": "Form बंद होने का समय",
+      "text": "Notice में सिर्फ तारीख 14 जनवरी 2027 है, समय नहीं दिया गया"
+    },
+    {
+      "label": "उम्र और Qualification किस दिन तक की गिनी जाएगी",
+      "text": "30 नवंबर 2026"
+    },
+    {
+      "label": "Call Letter (Admit Card)",
+      "text": "हर Exam से 7 दिन पहले, uiic.co.in पर (यह भी Tentative है)"
+    },
+    {
+      "label": "Prelims Exam (Tier-I)",
+      "text": "20 फरवरी 2027 (Notice में Tentative लिखा है)"
+    },
+    {
+      "label": "Mains Exam (Tier-II)",
+      "text": "तारीख बाद में आएगी"
+    },
+    {
+      "label": "भरे हुए Form का Print",
+      "text": "Form के Page के अनुसार 29 जनवरी 2027 तक"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General, OBC, EWS और बाकी सभी",
+      "amount": "₹1,000 + GST"
+    },
+    {
+      "label": "SC, ST, PwBD और UIIC के Permanent कर्मचारी",
+      "amount": "₹250 + GST"
+    }
+  ],
+  "feeNote": "SC, ST और PwBD को Application Fee नहीं लगती, ₹250 सिर्फ Service Charge है। महिलाओं और Ex-Servicemen के लिए Fee में अलग छूट Notice में नहीं है। GST कितना लगेगा, यह Notice में नहीं दिया गया। बैंक का चार्ज लगे तो वह भी आपको देना है। Fee किसी हाल में वापस नहीं होगी और अगली भर्ती में भी नहीं जुड़ेगी।",
+  "age": {
+    "asOn": "2026-11-30",
+    "maxOn": "",
+    "min": 21,
+    "max": 30,
+    "note": "जन्म 30 नवंबर 1996 से 30 नवंबर 2005 के बीच हो (दोनों दिन शामिल)। छूट: SC/ST 5 साल, OBC (Non-Creamy Layer) 3 साल, PwBD 10 साल, विधवा, तलाकशुदा या कानूनी रूप से अलग रह रही महिला जिसने दोबारा शादी न की हो 5 साल, UIIC के कर्मचारी 5 साल। Ex-Servicemen: सेना की नौकरी के साल + 3 साल, पर 45 साल की उम्र तक। Disabled Ex-Servicemen: सेना की नौकरी के साल + 3 साल (SC/ST को 8 साल, 50 साल की उम्र तक)। दो छूट जुड़ सकती हैं, पर कुल उम्र 45 से ऊपर नहीं (SC/ST के Disabled Ex-Servicemen में 50)।"
+  },
+  "tables": [
+    {
+      "title": "Hindi वाले राज्यों के पद",
+      "head": [
+        "राज्य",
+        "भाषा",
+        "UR",
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Rajasthan",
+          "Hindi",
+          "18",
+          "7",
+          "8",
+          "13",
+          "5",
+          "51"
+        ],
+        [
+          "Haryana",
+          "Hindi",
+          "9",
+          "3",
+          "0",
+          "1",
+          "2",
+          "15"
+        ],
+        [
+          "Chhattisgarh",
+          "Hindi",
+          "5",
+          "0",
+          "6",
+          "0",
+          "0",
+          "11"
+        ],
+        [
+          "Uttar Pradesh",
+          "Hindi",
+          "5",
+          "0",
+          "0",
+          "2",
+          "3",
+          "10"
+        ],
+        [
+          "Madhya Pradesh",
+          "Hindi",
+          "5",
+          "1",
+          "0",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "New Delhi",
+          "Hindi",
+          "2",
+          "0",
+          "0",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Uttarakhand",
+          "Hindi",
+          "5",
+          "0",
+          "0",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "Bihar",
+          "Hindi",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Himachal Pradesh",
+          "Hindi",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Chandigarh",
+          "Hindi / Punjabi",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "कुल",
+          "-",
+          "51",
+          "12",
+          "14",
+          "20",
+          "11",
+          "108"
+        ]
+      ]
+    },
+    {
+      "title": "बाकी राज्यों के पद और वहाँ की भाषा",
+      "head": [
+        "राज्य",
+        "भाषा",
+        "UR",
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Tamil Nadu",
+          "Tamil",
+          "26",
+          "19",
+          "0",
+          "29",
+          "9",
+          "83"
+        ],
+        [
+          "Kerala",
+          "Malayalam",
+          "31",
+          "6",
+          "0",
+          "15",
+          "6",
+          "58"
+        ],
+        [
+          "Karnataka",
+          "Kannada",
+          "13",
+          "2",
+          "4",
+          "8",
+          "3",
+          "30"
+        ],
+        [
+          "Maharashtra",
+          "Marathi",
+          "12",
+          "3",
+          "2",
+          "4",
+          "4",
+          "25"
+        ],
+        [
+          "Telangana",
+          "Telugu",
+          "12",
+          "1",
+          "0",
+          "2",
+          "1",
+          "16"
+        ],
+        [
+          "Punjab",
+          "Punjabi",
+          "5",
+          "1",
+          "0",
+          "7",
+          "2",
+          "15"
+        ],
+        [
+          "West Bengal",
+          "Bengali",
+          "5",
+          "4",
+          "1",
+          "4",
+          "0",
+          "14"
+        ],
+        [
+          "Assam",
+          "Assamese",
+          "7",
+          "0",
+          "0",
+          "4",
+          "1",
+          "12"
+        ],
+        [
+          "Andhra Pradesh",
+          "Telugu",
+          "7",
+          "1",
+          "0",
+          "2",
+          "1",
+          "11"
+        ],
+        [
+          "Gujarat",
+          "Gujarati",
+          "3",
+          "0",
+          "0",
+          "3",
+          "1",
+          "7"
+        ],
+        [
+          "Odisha",
+          "Odia",
+          "4",
+          "0",
+          "1",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "Jammu & Kashmir",
+          "Dogri / Urdu",
+          "3",
+          "0",
+          "0",
+          "2",
+          "0",
+          "5"
+        ],
+        [
+          "Puducherry",
+          "Tamil",
+          "4",
+          "0",
+          "0",
+          "0",
+          "1",
+          "5"
+        ],
+        [
+          "Goa",
+          "Konkani",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Ladakh",
+          "Bhoti / Ladakhi",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Meghalaya",
+          "Khasi / Garo",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Sikkim",
+          "English / Nepali",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "कुल",
+          "-",
+          "137",
+          "37",
+          "8",
+          "81",
+          "29",
+          "292"
+        ]
+      ]
+    },
+    {
+      "title": "Prelims (Tier-I) का तरीका",
+      "head": [
+        "विषय",
+        "सवाल",
+        "अंक",
+        "समय",
+        "भाषा"
+      ],
+      "rows": [
+        [
+          "English Language",
+          "30",
+          "30",
+          "20 मिनट",
+          "English"
+        ],
+        [
+          "Reasoning",
+          "35",
+          "35",
+          "20 मिनट",
+          "English / Hindi"
+        ],
+        [
+          "Numerical Ability",
+          "35",
+          "35",
+          "20 मिनट",
+          "English / Hindi"
+        ],
+        [
+          "कुल",
+          "100",
+          "100",
+          "60 मिनट",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": "Mains (Tier-II) का तरीका",
+      "head": [
+        "विषय",
+        "सवाल",
+        "अंक",
+        "समय",
+        "भाषा"
+      ],
+      "rows": [
+        [
+          "English Language",
+          "40",
+          "50",
+          "30 मिनट",
+          "English"
+        ],
+        [
+          "Reasoning",
+          "40",
+          "50",
+          "30 मिनट",
+          "English / Hindi"
+        ],
+        [
+          "Numerical Ability",
+          "40",
+          "50",
+          "30 मिनट",
+          "English / Hindi"
+        ],
+        [
+          "General Awareness (Financial Sector पर ज़ोर)",
+          "40",
+          "50",
+          "15 मिनट",
+          "English / Hindi"
+        ],
+        [
+          "Computer Knowledge",
+          "40",
+          "50",
+          "15 मिनट",
+          "English / Hindi"
+        ],
+        [
+          "कुल",
+          "200",
+          "250",
+          "120 मिनट",
+          "-"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Prelims (Tier-I): Online Objective Exam, 100 अंक, 1 घंटा। हर विषय का समय अलग है। इसके अंक Merit में नहीं जुड़ेंगे।",
+    "Mains (Tier-II): Online Objective Exam, 250 अंक, 2 घंटे। Final Merit List इसी के अंकों से बनेगी।",
+    "दोनों Exam में हर विषय में अलग से पास होना है और कुल मिलाकर भी। पास होने के अंक कंपनी तय करेगी, Notice में नहीं दिए गए।",
+    "गलत जवाब पर उस सवाल के अंक का एक चौथाई कटेगा। सवाल छोड़ने पर कुछ नहीं कटेगा।",
+    "Regional Language Test: जिस राज्य का पद चुना है, वहाँ की भाषा का Test। इसमें सिर्फ पास होना है, अंक Merit में नहीं जुड़ेंगे। फेल हुए तो चयन नहीं होगा।",
+    "Merit List हर राज्य और हर वर्ग की अलग बनेगी। अंक बराबर हों तो बड़ी उम्र वाले ऊपर रहेंगे।",
+    "आखिर में Certificate की जाँच और Medical Fitness देखी जाएगी। Interview का ज़िक्र Notice में नहीं है।"
+  ],
+  "howTo": [
+    "uiic.co.in पर Recruitment में \"Recruitment of Assistants - 2026\" खोलें और Apply Online दबाएँ। Form ibpsreg.ibps.in पर खुलेगा।",
+    "\"Click here for New Registration\" दबाकर नाम, मोबाइल और Email भरें। Provisional Registration Number और Password स्क्रीन पर दिखेंगे और Email, SMS से भी आएँगे। दोनों लिख लें।",
+    "राज्य सोचकर चुनें। एक ही राज्य का Form भर सकते हैं और बाद में राज्य, वर्ग या Exam शहर नहीं बदलेगा। \"Save and Next\" से Form बीच में रोककर बाद में पूरा कर सकते हैं।",
+    "Photo: हाल की रंगीन Photo, हल्का या सफेद background, 200 x 230 Pixel, 20 से 50 KB। इसके अलावा Form भरते समय \"Capture Photo\" से Webcam पर, या \"Click here to Scan\" से मोबाइल पर Live Photo भी खींचनी है।",
+    "Signature: सफेद कागज़ पर काली स्याही से, CAPITAL अक्षरों में नहीं। Signature की KB वाली साइज़ Notice में अलग से नहीं दी गई, Form के Page पर देखें।",
+    "Left Thumb Impression: सफेद कागज़ पर काली या नीली स्याही से, JPG, 240 x 240 Pixel, 20 से 50 KB।",
+    "Handwritten Declaration: अपने हाथ से, अंग्रेज़ी में, काली स्याही से, CAPITAL अक्षरों में नहीं। JPG, 800 x 400 Pixel, 50 से 100 KB। इसका पूरा वाक्य Notice की PDF के Page 18 पर छपा है, वही लिखें। किसी और ने लिखा या दूसरी भाषा में लिखा तो Form रद्द माना जाएगा।",
+    "\"Validate your details\" और \"Save & Next\" के बाद Preview में सब मिला लें। \"COMPLETE REGISTRATION\" दबाने के बाद कुछ नहीं बदलेगा।",
+    "\"Payment\" Tab से Fee भरें: Debit Card, Credit Card, Internet Banking, IMPS या Mobile Wallet। बीच में Back या Refresh न दबाएँ। e-Receipt नहीं बनी तो Payment नहीं हुआ माना जाएगा, फिर से Login करके भरें।",
+    "\"Submit\" दबाकर Form और e-Receipt का Print रख लें। Form के Page के Important Points के अनुसार एक से ज़्यादा Form भरे तो सबसे बाद वाला पूरा Form माना जाएगा और बाकी की Fee चली जाएगी।"
+  ],
+  "documents": [
+    "Form भरते समय: Photo, Signature, Left Thumb Impression और Handwritten Declaration की Scan कॉपी",
+    "नीचे के कागज़ Regional Language Test के दिन चाहिए: Original और Self-attested फोटोकॉपी",
+    "जन्मतिथि का प्रमाण",
+    "Graduation का Certificate, जिससे दिखे कि 30 नवंबर 2026 तक पास कर चुके थे",
+    "SC/ST का सबसे नया जाति प्रमाणपत्र",
+    "OBC (Non-Creamy Layer) का नया Certificate, केंद्र सरकार के Format में। जाति केंद्र और आपके राज्य, दोनों की सूची में होनी चाहिए",
+    "EWS Certificate: आय 2025-26 की हो और Certificate 31 मार्च 2026 के बाद बना हो",
+    "PwBD Certificate, कम से कम 40% Disability का। \"Likely to improve\" लिखे Temporary Certificate पर आरक्षण नहीं मिलेगा",
+    "Ex-Servicemen और उनके आश्रितों के लिए उनका Certificate",
+    "सरकारी नौकरी या PSU में हैं तो NOC",
+    "Exam के दिन: Photo चिपकाया हुआ Call Letter, Photo ID का Original और फोटोकॉपी, और 2 Passport साइज़ Photo। Ration Card और Learner's License नहीं चलेंगे"
+  ],
+  "body": "## राज्य चुनने से पहले समझ लें\n- Bihar में सिर्फ 1 पद है और वह SC का है।\n- UP में 10 पद हैं: UR 5, OBC 2, EWS 3। SC और ST का कोई पद नहीं है।\n- जिस राज्य में SC या ST का पद नहीं है, वहाँ SC/ST वाले UR के पद पर Form भर सकते हैं। तब सिर्फ Fee की छूट मिलेगी, उम्र की नहीं। जैसे UP में Form भरने वाले SC उम्मीदवार की उम्र भी 30 साल तक ही होनी चाहिए।\n- जिस राज्य में PwBD या Ex-Servicemen का पद नहीं है, वहाँ वे अपने वर्ग के पद पर Form भर सकते हैं। उम्र की छूट मिलेगी, और PwBD को Fee की भी।\n- Notice में उस राज्य का निवासी होने की शर्त नहीं लिखी है। शर्त वहाँ की भाषा की है।\n## कौन Form नहीं भर सकता\n- जिनका Graduation का Exam हो चुका है पर Result 30 नवंबर 2026 के बाद आया या आएगा।\n- UIIC में पहले से Assistant या उससे ऊपर के पद पर काम करने वाले।\n## वेतन और नौकरी की शर्तें\n- Pay Scale ₹36,290 से ₹1,00,865। Metro शहर में शुरुआत में कुल मिलाकर करीब ₹50,000 महीना, दूसरी जगह कम-ज़्यादा हो सकता है।\n- Probation कम से कम 6 महीने का है।\n- जहाँ Posting मिलेगी, वहाँ कम से कम 5 साल रहना है। इस बीच Transfer की माँग नहीं मानी जाएगी।\n- Posting की जगह कंपनी तय करेगी और वह भारत में कहीं भी हो सकती है। Form में दी गई पसंद मानना कंपनी के लिए ज़रूरी नहीं है।\n## और बातें\n- Graduation में कम से कम प्रतिशत की कोई शर्त Notice में नहीं दी गई।\n- 400 पदों में 18 पद PwBD, 50 पद Ex-Servicemen और 24 पद Disabled Ex-Servicemen या शहीदों के आश्रितों के लिए हैं। ये कुल पदों के अंदर ही हैं।\n- पदों की संख्या Provisional है, यानी कंपनी घटा या बढ़ा सकती है।\n- Exam के शहरों की सूची Notice में नहीं दी गई। शहर Form में चुनना है।\n- Scribe चाहिए तो यह Form में ही बताना है। बाद में माँगने पर शायद न मिले।\n- SC, ST, OBC और PwBD के लिए Online Pre-Examination Training होगी। इसकी सूचना Email पर आएगी।\n- UIIC की Website पर चेतावनी है कि Form की Fee के अलावा कंपनी कोई पैसा नहीं माँगती।\n- मदद के लिए UIIC का Toll Free नंबर: 1800222366 या 18001034566, सुबह 9:30 से शाम 6 बजे तक। शनिवार, रविवार और Bank की छुट्टी के दिन बंद।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Online Form: नया Registration और Login",
+      "url": "https://ibpsreg.ibps.in/uiiclajul26/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice अंग्रेज़ी में (PDF)",
+      "url": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice हिंदी में (PDF)",
+      "url": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20uiic-assistant-notification-2026-Hindi.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "UIIC की Website पर इस भर्ती का Page",
+      "url": "https://uiic.co.in/web/recruitment/details/1624",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "UIIC का Recruitment Page",
+      "url": "https://uiic.co.in/web/careers/recruitment",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "क्या Bihar के लोग Form भर सकते हैं?",
+      "a": "हाँ। Bihar में 1 ही पद है और वह SC का है, इसलिए बाकी लोग दूसरा राज्य चुन सकते हैं जिसकी भाषा उन्हें आती हो। Notice में निवासी होने की शर्त नहीं लिखी है। Hindi भाषा वाले राज्यों में सबसे ज़्यादा पद Rajasthan (51) और Haryana (15) में हैं। ध्यान रहे, चुने जाने पर Posting की जगह पर कम से कम 5 साल रहना होगा।"
+    },
+    {
+      "q": "Final Semester वाले या जिनका Result बाकी है, वे भर सकते हैं?",
+      "a": "नहीं। Graduation 30 नवंबर 2026 तक पास होना चाहिए। Exam दे चुके हैं पर Result उसके बाद आया, तब भी नहीं भर सकते।"
+    },
+    {
+      "q": "क्या एक से ज़्यादा राज्य के लिए Form भर सकते हैं?",
+      "a": "नहीं, एक ही राज्य या UT के लिए। Registration पूरा होने के बाद राज्य भी नहीं बदलेगा।"
+    },
+    {
+      "q": "भाषा का Test कब होगा और उसके अंक जुड़ेंगे?",
+      "a": "Mains में चुने गए लोगों का Regional Language Test होगा। तारीख Notice में नहीं दी गई। अंक Merit में नहीं जुड़ेंगे, पर पास होना ज़रूरी है। फेल होने पर Mains में अच्छे अंक होने पर भी चयन नहीं होगा।"
+    },
+    {
+      "q": "क्या Prelims 20 फरवरी 2027 को पक्का है?",
+      "a": "नहीं, Notice में यह तारीख Tentative है और कंपनी बदल सकती है। Call Letter Exam से 7 दिन पहले uiic.co.in पर आएगा, इसलिए फरवरी में Website देखते रहें।"
+    }
+  ],
+  "practice": [],
+  "sources": [
+    {
+      "name": "UIIC का पूरा Notice (अंग्रेज़ी, यही मान्य है)",
+      "url": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf",
+      "date": "2026-12-24"
+    },
+    {
+      "name": "UIIC का Notice हिंदी में",
+      "url": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20uiic-assistant-notification-2026-Hindi.pdf",
+      "date": "2026-12-24"
+    },
+    {
+      "name": "UIIC Assistant का Online Form पेज (तारीखें)",
+      "url": "https://ibpsreg.ibps.in/uiiclajul26/"
+    },
+    {
+      "name": "UIIC की वेबसाइट, Recruitment पेज",
+      "url": "https://uiic.co.in/web/careers/recruitment"
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": "2026-12-28"
+}

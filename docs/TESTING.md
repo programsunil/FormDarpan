@@ -44,7 +44,7 @@ Do not run two full test runs at once: they compete for ports and time.
 
 ## The guard before a commit
 
-`git config core.hooksPath 02-Website/tools/git-hooks`, once per computer (done on the owner's computer on 27 December 2026; a restored copy needs it again). From then on git asks `tools/commit-check.mjs` before every commit: on `main` a change under `src`, `admin`, `tools`, `tests` or in `build.mjs` is kept only when `node tools/run-tests.mjs` has passed for this very program. Also stopped: a commit that leaves out a part of what was tested, a test deleted or changed since, and an automatic merge (run the tests, then `git commit`). Texts, posts, vacancies and other branches are free. Not covered, because git asks nobody: a fast-forward, a cherry-pick, a revert. Reason: on 27 December 2026 a commit went through although one test had failed.
+`git config core.hooksPath 02-Website/tools/git-hooks`, once per computer (done on the owner's computer on 27 December 2026; a restored copy needs it again). From then on git asks `tools/commit-check.mjs` before every commit: on `main` a change under `src`, `admin`, `tools`, `tests` or in `build.mjs` or a `.bat` file is kept only when `node tools/run-tests.mjs` has passed for this very program. Also stopped: a commit that leaves out a part of what was tested (also a file that `.gitignore` hides), a test deleted or changed since, a commit typed by hand in the middle of a rebase of `main`, and an automatic merge (run the tests, then `git commit`). Texts, posts, vacancies and other branches are free. Not covered, because git asks nobody: a fast-forward, a cherry-pick, a revert, a rebase (also not at `--continue` after a conflict), `git am`. Publishing still refuses a program without the proof, so readers are never reached. Reason: on 27 December 2026 a commit went through although one test had failed.
 
 ## Last results
 
@@ -85,6 +85,6 @@ Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four t
 | Listening with NVDA or TalkBack | needs a person | owner or a tester |
 | Anything on the real host: TLS, headers, 404, speed, going back | site is not online | after the rehearsal in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) |
 | Many readers at once | the test with 1,500 requests at once runs on this computer only and says nothing about the host, which may not be load-tested without its permission | - |
-| Outside scanners (Semgrep, Gitleaks, ZAP) | not installed; own checks in `safety`, `strict`, `harden` instead | needs the owner's yes to the download |
+| Outside scanner of the running site (ZAP) | nothing is online yet. Gitleaks and Semgrep ran on 27 December 2026: 11 hints, none real ([SECURITY](SECURITY.md)) | the trial address |
 
 Open defects are in the lists of [SECURITY](SECURITY.md), [DESIGN_SYSTEM](DESIGN_SYSTEM.md) and [DEPLOYMENT](DEPLOYMENT.md), and as rows of the [ledger](REQUIREMENTS_TRACEABILITY.md).

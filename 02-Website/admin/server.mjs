@@ -14,7 +14,7 @@ import { otpauth } from './totp.mjs';
 import { build } from '../build.mjs';
 import { previewServer } from '../preview.mjs';
 import { identity } from '../tools/publish.mjs';
-import { cleanPost, checkPost, lost, sharedHost } from '../src/lib/content.mjs';
+import { cleanPost, checkPost, lost, sharedHost, RESERVED } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr } from '../src/lib/util.mjs';
@@ -323,7 +323,7 @@ export function createAdmin({
       .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
       .join('|');
   const TOLD = new RegExp(
-    `^(?:आखिरी तारीख \\d+ \\S+ \\d{4} से बदलकर \\d+ \\S+ \\d{4} हुई।|पद [\\d,]+ से बदलकर [\\d,]+ हुए।|योग्यता बदली है, पहले (?:${SHORT})(?:, (?:${SHORT}))* थी।|फॉर्म का पता बदला है।|नोटिस का पता बदला है।) ?`,
+    `^(?:(?:Last Date|आखिरी तारीख) \\d+ \\S+ \\d{4} से बदलकर \\d+ \\S+ \\d{4} हुई।|पद [\\d,]+ से बदलकर [\\d,]+ हुए।|(?:Qualification|योग्यता) बदली है, पहले (?:${SHORT})(?:, (?:${SHORT}))* थी।|(?:Form|फॉर्म) का पता बदला है।|(?:Notice|नोटिस) का पता बदला है।) ?`,
   );
   const moved = (old, v) => {
     if (old.note !== v.note || !FACTS_OF_ROW.some((k) => JSON.stringify(old[k]) !== JSON.stringify(v[k]))) return v;
@@ -336,17 +336,17 @@ export function createAdmin({
             isDate(old.applyEnd) &&
               isDate(v.applyEnd) &&
               old.applyEnd !== v.applyEnd &&
-              `आखिरी तारीख ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई।`,
+              `Last Date ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई।`,
             old.posts && v.posts && old.posts !== v.posts && `पद ${inr(old.posts)} से बदलकर ${inr(v.posts)} हुए।`,
             old.quals.length &&
               !old.quals.includes('any') &&
               old.quals.join() !== v.quals.join() &&
-              `योग्यता बदली है, पहले ${show('quals', old.quals)} थी।`,
-            old.apply && v.apply && old.apply !== v.apply && 'फॉर्म का पता बदला है।',
-            old.notice !== v.notice && 'नोटिस का पता बदला है।',
+              `Qualification बदली है, पहले ${show('quals', old.quals)} थी।`,
+            old.apply && v.apply && old.apply !== v.apply && 'Form का पता बदला है।',
+            old.notice !== v.notice && 'Notice का पता बदला है।',
           ].filter(Boolean);
     while (now.length && [...now, own].join(' ').trim().length > LIM.note) now.pop();
-    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'आखिरी तारीख अभी नहीं आई, नोटिस देखते रहें') };
+    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'Last Date अभी नहीं आई, Notice देखते रहें') };
   };
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) =>
@@ -375,42 +375,77 @@ export function createAdmin({
     store.moves();
     return to;
   };
-  /** After a post has come or gone. One that is there again needs no way from its address, and the build would stop if it were left. What led to a page that went follows it to the new one, or ends. */
+  /**
+   * After a post has come or gone. One that is there again needs no way from its address, and the build would stop if it were left. What led to a page that went follows it to the new one, or ends.
+   * data/moves-led.json remembers for every page that went which addresses led to it, in the order in which the pages went, so that they lead there again when it is back.
+   */
   const reroute = (slug, live, to) => {
+    const goal = `/${slug}/`,
+      lost = [],
+      back = [];
     try {
       const was = store.moves(),
         now = new Map(was),
-        lost = [],
-        back = [];
+        led = store.led(),
+        // Whatever is decided about an address itself counts more than what we remember of it.
+        forget = (k, from = 0) => {
+          for (const [s, l] of [...led].slice(from))
+            led.set(
+              s,
+              l.filter((x) => x !== k),
+            );
+        },
+        // An address with a page of its own is left alone; `null` for a file that cannot be read.
+        free = (k) => {
+          if (k === slug || !isSlug(k) || RESERVED.has(k)) return false;
+          try {
+            return store.get(k)?.status !== 'published';
+          } catch {
+            return null;
+          }
+        };
+      if (live || to !== undefined) forget(slug);
       if (live || to === '') now.delete(slug);
       else if (to) now.set(slug, to);
-      if (live)
-        for (const k of store.led(slug)) {
-          if (k !== slug && store.get(k)?.status !== 'published') {
-            now.set(k, `/${slug}/`);
-            back.push(k);
+      if (live) {
+        const at = [...led.keys()].indexOf(slug),
+          list = led.get(slug) ?? [];
+        for (const k of list.filter(free)) {
+          now.set(k, goal);
+          back.push(k);
+          forget(k, at + 1); // pages that went later only got it from this one
+        }
+        led.set(
+          slug,
+          list.filter((k) => free(k) === null),
+        ); // a damaged draft: asked again at the next save
+      } else {
+        const mine = [...was].filter(([, v]) => v === goal).map(([k]) => k);
+        if (mine.length) {
+          led.delete(slug); // to the end of the order
+          led.set(slug, mine);
+        }
+        for (const k of mine.filter((x) => now.has(x))) {
+          if (now.has(slug)) now.set(k, now.get(slug));
+          else {
+            now.delete(k);
+            lost.push(k);
           }
         }
-      else
-        store.led(
-          slug,
-          [...was].filter(([, v]) => v === `/${slug}/`).map(([k]) => k),
-        );
-      if (!live)
-        for (const [k, v] of was)
-          if (v === `/${slug}/` && now.has(k)) {
-            if (now.has(slug)) now.set(k, now.get(slug));
-            else {
-              now.delete(k);
-              lost.push(k);
-            }
-          }
+      }
       const changed = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k));
-      if (!changed.length) return now.get(slug) ?? '';
-      store.saveMoves(now);
-      log('पुराने पते बदले', changed.map((k) => (now.has(k) ? `${k} अब ${now.get(k)} पर` : `${k} अब कहीं और नहीं`)).join(', '));
-      if (lost.length) asides.getStore()?.add(`ये पुराने पते इसी पेज पर आते थे, अब इनसे भी "पेज नहीं मिला" दिखेगा: ${lost.join(', ')}`);
-      if (back.length) asides.getStore()?.add(`ये पुराने पते फिर से इसी पोस्ट पर आते हैं: ${back.join(', ')}`);
+      if (changed.length) {
+        store.saveMoves(now);
+        log('पुराने पते बदले', changed.map((k) => (now.has(k) ? `${k} अब ${now.get(k)} पर` : `${k} अब कहीं और नहीं`)).join(', '));
+        if (lost.length)
+          asides.getStore()?.add(`ये पुराने पते इसी पेज पर आते थे, अब इनसे भी "पेज नहीं मिला" दिखेगा: ${lost.join(', ')}`);
+        if (back.length) asides.getStore()?.add(`ये पुराने पते फिर से इसी पोस्ट पर आते हैं: ${back.join(', ')}`);
+      }
+      try {
+        store.saveLed(led); // only now: had the list not been written, the memory would still be needed
+      } catch (e) {
+        aside('पुराने पते ठीक हैं, पर यह याद नहीं रखा जा सका कि पहले कौन-सा पता किस पोस्ट पर आता था। देखें कि डिस्क में जगह है', e);
+      }
       return now.get(slug) ?? '';
     } catch (e) {
       aside(
@@ -800,10 +835,11 @@ export function createAdmin({
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
       p.createdOn ||= today;
-      p.publishedOn = old?.publishedOn || (p.status === 'published' ? today : '');
+      const wasLive = old?.status === 'published'; // one written by hand may lack the day; it was online all the same
+      p.publishedOn = old?.publishedOn || (wasLive ? old.createdOn || today : p.status === 'published' ? today : '');
       p.checkedBy = mine(old, p).checkedBy;
       p.updatedOn = old?.status === 'published' && p.status === 'published' && !note ? old.updatedOn || old.createdOn : today;
-      const way = wayFor(to, p.slug, p.status === 'published', !!(old?.status === 'published' || old?.publishedOn));
+      const way = wayFor(to, p.slug, p.status === 'published', !!(wasLive || old?.publishedOn));
       store.save(p, was);
       const what = old
         ? Object.keys(p).filter(
@@ -818,7 +854,7 @@ export function createAdmin({
             : 'पोस्ट सेव (ड्राफ्ट)',
         p.slug + (what.length ? ': ' + what.join(', ') : ''),
       );
-      const leads = p.status === 'published' || old?.publishedOn ? reroute(p.slug, p.status === 'published', way) : '';
+      const leads = p.status === 'published' || wasLive || old?.publishedOn ? reroute(p.slug, p.status === 'published', way) : '';
       return { leads, post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
     },
     'POST trash': ({ slug, to }) => {

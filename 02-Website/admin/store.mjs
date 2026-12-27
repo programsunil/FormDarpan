@@ -18,6 +18,7 @@ import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
 import { isSlug, isDate, todayIST, dateHi } from '../src/lib/util.mjs';
+import { EMPTY, movesKnown } from '../tools/mark.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
@@ -84,7 +85,8 @@ export function createStore(root) {
     auditFile = join(data, 'audit.jsonl'),
     vacFile = join(root, 'content', 'vacancies.json'),
     copyFile = join(data, 'backup-last.json'),
-    moveFile = join(root, 'content', 'pages', 'redirects.json');
+    moveFile = join(root, 'content', 'pages', 'redirects.json'),
+    ledFile = join(data, 'moves-led.json');
   for (const d of [posts, hist, trash, backups]) mkdirSync(d, { recursive: true });
   const fileOf = (slug) => {
     if (!isSlug(slug)) throw new Error('गलत slug');
@@ -267,7 +269,10 @@ export function createStore(root) {
       if (existsSync(to)) throw moved(`इसी पते (${p.slug}) की पोस्ट पहले से है। पहले उसे देखें`);
       const old = Date.now() - Date.parse(file.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')) > 864e5,
         draft = p.status === 'published' && old;
-      if (draft) p.status = 'draft';
+      if (draft) {
+        p.status = 'draft';
+        p.publishedOn ||= p.createdOn || todayIST(); // it was online: its address may lead on and is not renamed
+      }
       const text = JSON.stringify(p, null, 2) + '\n';
       writeSafe(to, text);
       mark(p.slug, text);
@@ -276,7 +281,14 @@ export function createStore(root) {
     },
     /** Where old addresses lead, "old-slug" to "/new-page/". The build reads the same file and stops at a wrong line. */
     moves() {
-      if (!existsSync(moveFile)) return new Map();
+      if (!existsSync(moveFile)) {
+        // Going on with an empty list would write over the loss, and publishing could no longer see it.
+        if ((movesKnown(root).latest ?? EMPTY) !== EMPTY)
+          throw new Error(
+            'पुराने पतों वाली फाइल (redirects.json) गायब है, जबकि पहले थी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
+          );
+        return new Map();
+      }
       const text = readFileSync(moveFile, 'utf8');
       let j = null;
       try {
@@ -290,8 +302,10 @@ export function createStore(root) {
         );
       return new Map(Object.entries(j));
     },
-    /** The list from before goes into the history first. */
+    /** The list from before goes into the history first. One that somebody else changed does not become ours by being written once more: publishing asks about it. */
     saveMoves(m) {
+      const { cur, latest } = movesKnown(root),
+        ours = (cur ?? EMPTY) === (latest ?? EMPTY);
       if (existsSync(moveFile)) {
         const d = join(hist, '_redirects');
         mkdirSync(d, { recursive: true });
@@ -300,24 +314,27 @@ export function createStore(root) {
       mkdirSync(join(moveFile, '..'), { recursive: true });
       const text = JSON.stringify(Object.fromEntries(m), null, 2) + '\n';
       writeSafe(moveFile, text);
-      mark('_redirects', text);
+      if (ours) mark('_redirects', text);
     },
-    /** Which old addresses led to a post when it went, so that they lead there again when it comes back. With a list: remember it. Without: tell it and forget it. */
-    led(slug, list) {
-      const f = join(data, 'moves-led.json');
-      let j = {};
+    /** Which old addresses led to a page when it went: page -> addresses, in the order in which the pages went. A damaged file counts as nothing remembered. */
+    led() {
+      let j = null;
       try {
-        j = JSON.parse(readFileSync(f, 'utf8')) ?? {};
+        j = JSON.parse(readFileSync(ledFile, 'utf8'));
       } catch {
         /* nothing remembered */
       }
-      const was = Array.isArray(j[slug]) ? j[slug] : [];
-      if (list ? list.length : was.length) {
-        if (list) j[slug] = list;
-        else delete j[slug];
-        writeSafe(f, JSON.stringify(j));
-      }
-      return was;
+      if (!j || typeof j !== 'object') return new Map();
+      return new Map(
+        Object.entries(j)
+          .filter(([, l]) => Array.isArray(l))
+          .map(([s, l]) => [s, l.filter((k) => typeof k === 'string')]),
+      );
+    },
+    /** Written only when something changed; pages with nothing left go. */
+    saveLed(m) {
+      const text = (x) => JSON.stringify(Object.fromEntries([...x].filter(([, l]) => l.length)));
+      if (text(m) !== text(this.led())) writeSafe(ledFile, text(m));
     },
     versions(slug) {
       fileOf(slug);

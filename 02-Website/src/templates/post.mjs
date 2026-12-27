@@ -32,16 +32,18 @@ const TWINS = {
   admit: 'Admit Card के Links देखें',
   notification: 'Notice के Links देखें',
 };
-const BUTTON_ORDER = ['apply', 'login', 'admit', 'result', 'key', 'syllabus', 'notification', 'official'];
+const BUTTON_ORDER = ['apply', 'login', 'admit', 'result', 'key', 'notification', 'syllabus', 'official'];
 
 function route(ctx, p, siblings) {
+  // An apprentice is mostly chosen from the marks of school and ITI. An admit card or an exam is only shown when the notice gives its day.
+  const merit = /apprentice|अप्रेंटिस/i.test(`${p.title} ${p.titleHi}`);
   const stations = [
     ['applyStart', 'Form शुरू', 'job'],
     ['applyEnd', 'Last Date', 'job'],
     ['admitDate', 'Admit Card', 'admit-card'],
     ['examDate', 'Exam', null],
-    ['resultDate', 'Result', 'result'],
-  ];
+    ['resultDate', merit ? 'Merit List' : 'Result', 'result'],
+  ].filter(([k]) => !merit || !['admitDate', 'examDate'].includes(k) || isDate(p.dates[k]));
   const known = stations.filter(([k]) => isDate(p.dates[k]));
   if (known.length < 2 || p.cancelled) return '';
   const next = known.find(([k]) => p.dates[k] >= ctx.today)?.[0];

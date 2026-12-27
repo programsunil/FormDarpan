@@ -1,0 +1,500 @@
+{
+  "slug": "nsc-trainee-bharti-2026",
+  "type": "job",
+  "status": "published",
+  "sample": false,
+  "featured": false,
+  "title": "NSC Trainee Recruitment 2026: 177 पद, Last Date 8 जनवरी",
+  "titleHi": "राष्ट्रीय बीज निगम में Trainee, Management Trainee और Junior Officer के पद",
+  "shortTitle": "NSC Trainee भर्ती 2026 (177 पद)",
+  "org": "राष्ट्रीय बीज निगम (National Seeds Corporation, NSC)",
+  "advtNo": "RECTT/2/NSC/2026",
+  "state": "all-india",
+  "quals": [
+    "diploma",
+    "graduate",
+    "pg"
+  ],
+  "exam": "nsc-trainee-2026",
+  "totalPosts": 177,
+  "summary": "राष्ट्रीय बीज निगम (NSC) में 8 तरह के 177 पद हैं, जिनमें सबसे ज़्यादा 87 पद Trainee (Agriculture) के हैं। B.Sc. (Agriculture) या B.Com में 60% अंक, या Agriculture/Mechanical Engineering के 3 साल के Diploma में 55% अंक वाले Form भर सकते हैं; 24 पद MBA, M.Sc. (Agriculture) और Master's Degree वालों के हैं। Online Form और Fee की Last Date 8 जनवरी 2027 है, और Junior Officer I को छोड़कर बाकी सभी पदों पर चुने जाने पर Surety Bond भरना होगा।",
+  "dates": {
+    "applyStart": "2026-12-09",
+    "applyEnd": "2027-01-08",
+    "feeEnd": "2027-01-08",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2027-02-21",
+    "resultDate": ""
+  },
+  "tentative": [
+    "examDate"
+  ],
+  "otherDates": [
+    {
+      "label": "Form बंद होने का समय",
+      "text": "Notice में सिर्फ तारीख 8 जनवरी 2027 है, समय नहीं दिया गया"
+    },
+    {
+      "label": "पढ़ाई पूरी और उम्र किस दिन तक की गिनी जाएगी",
+      "text": "8 जनवरी 2027"
+    },
+    {
+      "label": "Computer Based Test (CBT)",
+      "text": "21 फरवरी 2027 (Notice में Tentative लिखा है)"
+    },
+    {
+      "label": "Admit Card (Call Letter)",
+      "text": "तारीख Notice में नहीं दी गई। indiaseeds.com से Download होगा, सूचना Email और SMS से आएगी"
+    },
+    {
+      "label": "भरे हुए Form का Print",
+      "text": "Form के Page के अनुसार 23 जनवरी 2027 तक"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General, OBC और EWS (महिला, PwBD और Ex-Servicemen को छोड़कर)",
+      "amount": "₹1,350 (Fee ₹850 + Intimation Charge ₹500)"
+    },
+    {
+      "label": "SC, ST, PwBD, Ex-Servicemen और सभी वर्ग की महिलाएँ",
+      "amount": "₹500 (सिर्फ Intimation Charge)"
+    }
+  ],
+  "feeNote": "छूट सिर्फ ₹850 की Application Fee में है, ₹500 का Intimation Charge सबको देना है। रकम में GST जुड़ा है, पर Payment Gateway का चार्ज अलग से लगेगा। Payment सिर्फ Online होगा; Draft, Cheque या Postal Order नहीं चलेगा। पैसा वापस नहीं होगा। एक से ज़्यादा Form भरे तो सिर्फ सबसे बाद वाला पूरा भरा Form माना जाएगा, और बाकी Form की Fee और Intimation Charge दोनों चले जाएँगे।",
+  "age": {
+    "asOn": "2027-01-08",
+    "maxOn": "",
+    "min": 18,
+    "max": null,
+    "note": "ज़्यादा से ज़्यादा उम्र: Junior Officer I (Official Language) के लिए 30 साल, बाकी सभी पदों के लिए 27 साल। छूट: SC/ST 5 साल, OBC (Non-Creamy Layer) 3 साल, PwBD 10 साल। सेना के अफसर, ECO और SSCO, जो कम से कम 5 साल की सेवा और अपना कार्यकाल पूरा करके निकले हों: 5 साल। बाकी भूतपूर्व सैनिक (PBOR): उम्र में से सेवा के साल घटाकर 3 साल, पर Management Trainee और Trainee (Quality Control) में नहीं। छूट जोड़कर भी उम्र 56 साल से ऊपर न हो। EWS को उम्र में छूट Notice में नहीं है। NSC के अपने कर्मचारी, जिनकी सेवा कम से कम 4 साल की है, उन पर उम्र की सीमा नहीं है।"
+  },
+  "tables": [
+    {
+      "title": "पद, Qualification और उम्र",
+      "head": [
+        "Post",
+        "पद",
+        "Qualification (सब Full-time)",
+        "उम्र (छूट से पहले)"
+      ],
+      "rows": [
+        [
+          "Trainee (Agriculture)",
+          "87",
+          "B.Sc. (Agriculture), कम से कम 60% अंक, MS Office की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Trainee (Marketing)",
+          "39",
+          "B.Sc. (Agriculture), कम से कम 60% अंक, MS Office की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Trainee (Quality Control)",
+          "4",
+          "B.Sc. (Agriculture), कम से कम 60% अंक, MS Office की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Trainee (Accounts)",
+          "11",
+          "B.Com, कम से कम 60% अंक, MS Office और Computer की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Diploma Trainee (Agri. Engg.)",
+          "12",
+          "Agriculture Engineering या Mechanical Engineering का 3 साल का Diploma, कम से कम 55% अंक, MS Office की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Management Trainee (Marketing)",
+          "10",
+          "B.Sc. (Agriculture) और उसके साथ Marketing या Agri. Business Management में Full-time MBA या 2 साल की Full-time PG Degree/Diploma; या फिर M.Sc. (Agriculture)। कम से कम 60% अंक, MS Office की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Management Trainee (HR)",
+          "4",
+          "Personnel Management, Industrial Relations, Labour Welfare या HR Management में 2 साल की Full-time PG Degree/Diploma, या 2 साल की Full-time MBA (HRM)। कम से कम 60% अंक, MS Office की जानकारी",
+          "27 तक"
+        ],
+        [
+          "Junior Officer I (Official Language)",
+          "10",
+          "Hindi/English वाली Master's Degree और अनुवाद का 2 साल का अनुभव (पूरी शर्त नीचे लिखी है)",
+          "30 तक"
+        ],
+        [
+          "कुल",
+          "177",
+          "-",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": "किस वर्ग के कितने पद",
+      "head": [
+        "Post",
+        "कुल",
+        "UR",
+        "EWS",
+        "OBC",
+        "SC",
+        "ST",
+        "PwBD",
+        "Ex-Servicemen"
+      ],
+      "rows": [
+        [
+          "Management Trainee (Marketing)",
+          "10",
+          "4",
+          "1",
+          "3",
+          "1",
+          "1",
+          "1",
+          "-"
+        ],
+        [
+          "Management Trainee (HR)",
+          "4",
+          "1",
+          "1",
+          "2",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Junior Officer I (Official Language)",
+          "10",
+          "3",
+          "1",
+          "3",
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "Diploma Trainee (Agri. Engg.)",
+          "12",
+          "6",
+          "1",
+          "4",
+          "1",
+          "-",
+          "-",
+          "1"
+        ],
+        [
+          "Trainee (Agriculture)",
+          "87",
+          "28",
+          "10",
+          "22",
+          "16",
+          "11",
+          "5",
+          "4"
+        ],
+        [
+          "Trainee (Quality Control)",
+          "4",
+          "1",
+          "-",
+          "1",
+          "1",
+          "1",
+          "-",
+          "-"
+        ],
+        [
+          "Trainee (Marketing)",
+          "39",
+          "14",
+          "5",
+          "9",
+          "8",
+          "3",
+          "-",
+          "2"
+        ],
+        [
+          "Trainee (Accounts)",
+          "11",
+          "4",
+          "2",
+          "3",
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "कुल",
+          "177",
+          "61",
+          "21",
+          "47",
+          "30",
+          "18",
+          "9",
+          "9"
+        ]
+      ]
+    },
+    {
+      "title": "पैसा (लगभग), Bond और Training के बाद का पद",
+      "head": [
+        "Post",
+        "हर महीने (HRA अलग)",
+        "Training के बाद",
+        "Surety Bond"
+      ],
+      "rows": [
+        [
+          "Management Trainee",
+          "₹63,640",
+          "Assistant Manager, Pay Scale ₹40,000 से ₹1,40,000",
+          "₹3,00,000 (SC/ST ₹1,50,000)"
+        ],
+        [
+          "Diploma Trainee",
+          "₹35,002",
+          "Junior Engineer Gd. IV, Pay Scale ₹22,000 से ₹77,000",
+          "₹1,70,000 (SC/ST ₹85,000)"
+        ],
+        [
+          "Trainee",
+          "₹27,047",
+          "Junior Executive, Pay Scale ₹17,000 से ₹60,000",
+          "₹1,40,000 (SC/ST ₹70,000)"
+        ],
+        [
+          "Junior Officer I (Official Language)",
+          "₹41,602 (Basic ₹22,000 + DA ₹13,002 + Perks ₹6,600)",
+          "शुरू से Regular नौकरी, Pay Scale ₹22,000 से ₹77,000, 1 साल का Probation (1 साल और बढ़ सकता है)",
+          "Bond नहीं लिखा है। Offer Letter मिलने पर ₹5,000 Security, Joining पर वापस"
+        ]
+      ]
+    },
+    {
+      "title": "CBT का तरीका",
+      "head": [
+        "हिस्सा",
+        "सवाल",
+        "अंक",
+        "समय"
+      ],
+      "rows": [
+        [
+          "Part I: अपने पद का विषय",
+          "70",
+          "70",
+          "60 मिनट"
+        ],
+        [
+          "Part II: Reasoning, Current Affairs, General Knowledge, Computer (MS Office), English Language, Quantitative/Numerical Aptitude (हर एक के 5 सवाल)",
+          "30",
+          "30",
+          "30 मिनट"
+        ],
+        [
+          "कुल",
+          "100",
+          "100",
+          "90 मिनट"
+        ]
+      ]
+    },
+    {
+      "title": "Part I में क्या पूछा जाएगा",
+      "head": [
+        "Post",
+        "विषय (Notice के अनुसार मोटी रूपरेखा)"
+      ],
+      "rows": [
+        [
+          "Trainee (Agriculture), Trainee (Marketing)",
+          "ICAR का B.Sc. (Agriculture) वाला पूरा Course"
+        ],
+        [
+          "Trainee (Quality Control)",
+          "Seed Technology (Certification) और B.Sc. (Agriculture) के बाकी सभी विषय"
+        ],
+        [
+          "Trainee (Accounts)",
+          "Company Accounts, Accounting Entries, Cash Book, Bank Book; Direct और Indirect Tax; Financial और Cost Management; New Labour Code, Gratuity और Bonus Act; RBI की Credit Policy और Banking"
+        ],
+        [
+          "Diploma Trainee (Agri. Engg.)",
+          "Farm Machinery, Farm Power, Soil & Water Conservation, Irrigation & Drainage, Agriculture Processing Engineering"
+        ],
+        [
+          "Management Trainee (Marketing)",
+          "Agronomy, Seed Technology, Plant Breeding & Genetics, Agriculture Marketing/Agri. Business Management"
+        ],
+        [
+          "Management Trainee (HR)",
+          "HR/Personnel Management, Industrial Relations, Labour Laws, Organization Behaviour"
+        ],
+        [
+          "Junior Officer I (Official Language)",
+          "राजभाषा अधिनियम, नीति और नियम; English से Hindi और Hindi से English अनुवाद; हिंदी साहित्य"
+        ]
+      ]
+    },
+    {
+      "title": "PwBD: कौन सा पद किस दिव्यांगता के लिए चुना गया है",
+      "head": [
+        "Post",
+        "Notice में मान्य"
+      ],
+      "rows": [
+        [
+          "Management Trainee (Marketing)",
+          "एक हाथ, एक पैर, Low Vision, कम सुनना"
+        ],
+        [
+          "Management Trainee (HR), Junior Officer I",
+          "एक हाथ, एक पैर, एक हाथ और एक पैर, दोनों पैर, Low Vision, कम सुनना"
+        ],
+        [
+          "Diploma Trainee (Agri. Engg.)",
+          "एक हाथ, एक पैर, कम सुनना"
+        ],
+        [
+          "Trainee (Agriculture), Trainee (Marketing)",
+          "एक पैर, Low Vision, कम सुनना"
+        ],
+        [
+          "Trainee (Quality Control)",
+          "एक पैर, कम सुनना"
+        ],
+        [
+          "Trainee (Accounts)",
+          "एक पैर, दोनों पैर, Low Vision, कम सुनना"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Stage 1, CBT: Computer पर 100 सवाल, 100 अंक, 90 मिनट। Paper Hindi और English दोनों में होगा।",
+    "गलत जवाब पर 0.25 अंक कटेगा। पास होने के लिए 100 में से कम से कम 35 अंक चाहिए, और दोनों Part के सवाल करने ज़रूरी हैं। 35 अंक आने से बुलावा पक्का नहीं होता, आगे Merit से बुलाया जाएगा।",
+    "Trainee, Diploma Trainee और Junior Officer I: CBT के अंकों से Document Verification के लिए बुलाया जाएगा। Final Merit सिर्फ CBT से बनेगी, Interview नहीं है।",
+    "Management Trainee: CBT के बाद Interview और Document Verification। Final Merit में CBT का वज़न 70% और Interview का 30% है।",
+    "Exam कई पाली में हुआ तो अंकों को बराबरी पर लाने के लिए Equated Score बनेगा।",
+    "आखिर में Medical Fitness, चाल-चलन (Character & Antecedents) और जाति, EWS या PwBD Certificate की जाँच होगी।"
+  ],
+  "howTo": [
+    "पहले पद तय करें। सिर्फ एक पद के लिए Form भरना है। दो भर दिए तो आखिरी वाला ही माना जाएगा।",
+    "indiaseeds.com पर Recruitment में Current Vacancy खोलें और विज्ञापन RECTT/2/NSC/2026 के सामने \"Click here to Apply online\" दबाएँ। Form ibpsreg.ibps.in पर खुलेगा।",
+    "\"Click here for New Registration\" दबाकर नाम, मोबाइल नंबर और Email भरें। Provisional Registration Number और Password लिख लें, ये Email और SMS से भी आएँगे। Email और मोबाइल नंबर बाद में नहीं बदलेंगे।",
+    "Photo: हाल की रंगीन, हल्के या सफेद background पर, 4.5 x 3.5 cm, 200 x 230 Pixel, 20 से 50 KB। इसके अलावा Live Photo भी देनी है: \"Capture Photo\" से Webcam पर, या \"Click here to Scan\" से मोबाइल पर।",
+    "Signature: सफेद कागज़ पर काली स्याही से, 140 x 60 Pixel, 10 से 20 KB। CAPITAL अक्षरों में नहीं। Left Thumb Impression: काली या नीली स्याही से, 240 x 240 Pixel, 20 से 50 KB। दोनों JPG/JPEG में।",
+    "Handwritten Declaration: अपने हाथ से, English में, काली स्याही से, CAPITAL अक्षरों में नहीं। 800 x 400 Pixel, 50 से 100 KB, JPG/JPEG। पूरा वाक्य Notice के Page 20 पर छपा है, वही लिखें। किसी और से लिखवाया या दूसरी भाषा में लिखा तो Form मान्य नहीं होगा।",
+    "Marksheet और Certificate PDF में Upload करें। हर खाने की एक ही File बनाएँ, 500 KB से बड़ी नहीं।",
+    "\"Validate your details\" और \"Save & Next\" से आगे बढ़ें, फिर Preview में सब मिला लें। \"COMPLETE REGISTRATION\" दबाने के बाद कुछ नहीं बदलेगा।",
+    "\"Payment\" Tab से Fee भरें: Debit Card, Credit Card, Internet Banking, IMPS या Mobile Wallet। बीच में Back या Refresh न दबाएँ। e-Receipt नहीं बनी तो Payment नहीं हुआ है, फिर से Login करके भरें।",
+    "\"Submit\" दबाएँ और Form और e-Receipt का Print रख लें। भर्ती पूरी होने तक इसे संभालकर रखें।"
+  ],
+  "documents": [
+    "Form में Upload: 10वीं और 12वीं का Certificate और Marksheet (PDF)",
+    "Form में Upload: पद के लिए माँगी गई Degree, PG या Diploma का Certificate और Marksheet (PDF)। दूसरी पढ़ाई हो तो उसके कागज़ भी",
+    "Form में Upload, जिस पर लागू हो: Experience Certificate, जाति/OBC/EWS Certificate, PwBD Certificate, Ex-Servicemen Certificate",
+    "OBC (Non-Creamy Layer) और EWS का Certificate 1 अप्रैल 2026 या उसके बाद का बना हो, केंद्र सरकार के Format में",
+    "PwBD Certificate कम से कम 40% दिव्यांगता का",
+    "नीचे के कागज़ Document Verification में Original और Self-attested कॉपी, दोनों चाहिए। साथ में Online Form का Print और Admit Card भी ले जाना है",
+    "जन्मतिथि के लिए Birth Certificate या 10वीं की Marksheet, और हर साल या हर Semester की Marksheet",
+    "Computer Course का Certificate, कम से कम 6 महीने के Course का",
+    "Transfer Certificate (TC)",
+    "अंक CGPA में हों तो University का वह नियम जिससे प्रतिशत निकाला है",
+    "केंद्र या राज्य सरकार, PSU, स्वायत्त (Autonomous) या सहायता पाने वाली संस्था में काम करते हैं तो NOC। Notice के अनुसार इसके बिना CBT में भी नहीं बैठने देंगे",
+    "Exam के दिन: Photo लगा Call Letter, Photo ID का Original और Photocopy। ID पर नाम ठीक वही हो जो Call Letter पर है। Ration Card और Learner's License नहीं चलेंगे"
+  ],
+  "body": "## Form भरने से पहले समझ लें\n- पढ़ाई 8 जनवरी 2027 तक पूरी होनी चाहिए। Final Year या आखिरी Semester वाले Form नहीं भर सकते।\n- 59.99% को 60% नहीं माना जाएगा। अंकों में SC, ST, OBC या PwBD के लिए छूट Notice में नहीं लिखी है।\n- Degree या Diploma Full-time Course का होना चाहिए।\n- माँगी गई Qualification ठीक वही होनी चाहिए। उसके बराबर मानी जाने वाली (Equivalent) पढ़ाई नहीं चलेगी। उससे ऊँची पढ़ाई भी हो तो उससे Form नहीं रुकता।\n- B.Sc. या M.Sc. (Agriculture) के Course को ICAR की मंज़ूरी होना ज़रूरी नहीं है, अगर उसे किसी दूसरी सरकारी संस्था या University से मान्यता है।\n- सिर्फ भारत के नागरिक Form भर सकते हैं। किसी एक राज्य का निवासी होने की शर्त Notice में नहीं लिखी है।\n\n## Junior Officer I (Official Language) की पूरी शर्त\nMaster's Degree इन तीन में से किसी एक तरह की हो:\n- Hindi या English में Master's। Degree में दूसरी भाषा (English या Hindi) अनिवार्य या वैकल्पिक विषय रही हो, या Exam का माध्यम।\n- किसी और विषय में Master's, Hindi या English माध्यम से। Degree में English या Hindi अनिवार्य या वैकल्पिक विषय रही हो, या Exam का माध्यम।\n- किसी और विषय में Master's। Degree में Hindi और English दोनों विषय रहे हों, या एक Exam का माध्यम और दूसरी विषय।\n\nसाथ में केंद्र या राज्य सरकार के दफ्तर या भारत सरकार के उपक्रम में Hindi से English और English से Hindi अनुवाद का 2 साल का अनुभव चाहिए। अनुवाद का Diploma या Certificate Course किया हो तो यह अनुभव नहीं चाहिए। NSC ने 15 दिसंबर 2026 के Notice में साफ किया कि अनुवाद का यह Course Distance या Private से भी चलेगा, अगर मान्यता प्राप्त संस्था का हो। Master's Degree Full-time ही होनी चाहिए।\n\n## Bond और Training\n- Management Trainee, Diploma Trainee और Trainee की पहले 1 साल की Training होगी। काम ठीक न रहा तो यह 6 महीने तक बढ़ सकती है।\n- Training के बाद पक्का पद अपने आप नहीं मिलता। काम और Test ठीक रहने पर ही रखने पर विचार होगा; Management Trainee का इसके लिए Interview भी होगा। जिन्हें नहीं रखा गया, उन्हें सिर्फ Certificate मिलेगा।\n- इन पदों पर ₹100 के Stamp Paper पर Surety Bond भरना है: Training पूरी करनी है और पक्का होने के बाद कम से कम 3 साल NSC में काम करना है। रकम ऊपर की Table में है।\n- Junior Officer I को Offer Letter मिलने के 7 दिन के अंदर लिखकर हाँ कहनी है और ₹5,000 का Demand Draft देना है। Joining पर यह वापस मिलेगा, Join नहीं किया तो नहीं मिलेगा।\n- HRA अलग से मिलेगा: जगह के हिसाब से Basic Pay का 27%, 18% या 9%। इसकी जगह Single Seated Accommodation भी दिया जा सकता है।\n- Posting पूरे देश में कहीं भी हो सकती है।\n\n## Exam के शहर (Tentative)\nAhmedabad/Gandhinagar, Bengaluru, Bhopal, Bhubaneswar, Chandigarh/Mohali, Delhi/NCR, Guwahati, Hyderabad, Kolkata, Lucknow और Pune। बिहार का कोई शहर इस List में नहीं है। NSC आपको चुने हुए शहर से अलग शहर भी दे सकता है, और बाद में शहर बदलने की माँग नहीं मानी जाएगी।\n\n## Exam के दिन\n- Call Letter पर लिखे Reporting Time के बाद पहुँचने पर बैठने नहीं देंगे। Exam 90 मिनट का है, पर Center पर करीब 4 घंटे लग सकते हैं।\n- मोबाइल, Smart Watch, Calculator या कोई भी Electronic चीज़ अंदर नहीं ले जा सकते।\n- जिन दिव्यांग उम्मीदवारों को Scribe चाहिए, उन्हें Scribe खुद लाना है और यह बात Form में ही चुननी है। Scribe के नियम और Form A से D Notice के Page 14 से 16 और 26 से 29 पर हैं।\n\n## पदों की Table के बारे में\n- पदों का जोड़ हमने खुद मिलाया, कुल 177 ठीक बैठता है।\n- OBC के 47 में 1 और ST के 18 में 1 पुराना बचा हुआ (Backlog) पद जुड़ा है। दोनों Trainee (Agriculture) के हैं।\n- PwBD के 9 और Ex-Servicemen के 9 पद 177 के अंदर ही हैं।\n- PwBD के 9 पद इस तरह हैं: Trainee (Agriculture) में VH 1, OH 1, HH 1 और MD 2 (इनमें 1 Backlog); Trainee (Accounts) में VH 1 और HH 1; Management Trainee (Marketing) में HH 1; Junior Officer I में VH 1। VH यानी न देख पाना या Low Vision, HH यानी न सुन पाना या कम सुनना, OH यानी शरीर की दिव्यांगता (Cerebral Palsy, बौनापन, Acid Attack, Muscular Dystrophy और ठीक हो चुका कुष्ठ भी इसी में)। MD यानी एक से ज़्यादा दिव्यांगता; Notice ने Autism, Intellectual Disability, Specific Learning Disability, Mental Illness और Deaf-Blindness को भी इसी में रखा है।\n- PwBD वाली Table में किसी भी पद के सामने Blind नहीं लिखा है, सिर्फ Low Vision है। जो बिल्कुल नहीं देख सकते, वे Form भरने से पहले NSC से पूछ लें।\n- PwBD को उम्र की छूट हर उस पद पर है जो उनकी दिव्यांगता के लिए चुना गया है, चाहे वहाँ PwBD का पद खाली हो या न हो। Notice की सलाह है कि वे अपने लिए चुने गए पद का ही Form भरें।\n- पदों की संख्या NSC घटा या बढ़ा सकता है। EWS के पद भी Notice में Tentative लिखे हैं।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: नया Registration और Login",
+      "url": "https://ibpsreg.ibps.in/nseclnove26/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice, English (PDF, 29 Page)",
+      "url": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Junior Officer I की Qualification पर सफाई, 15 दिसंबर (PDF)",
+      "url": "https://www.indiaseeds.com/career/2026Rec/JO1Clr151226.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "NSC की Website पर इस भर्ती का Page (Current Vacancy)",
+      "url": "https://www.indiaseeds.com/current-vacancy",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "Final Year वाले या जिनका Result बाकी है, वे भर सकते हैं?",
+      "a": "नहीं। Notice के अनुसार पढ़ाई 8 जनवरी 2027 तक पूरी होनी चाहिए। Final Year या आखिरी Semester वाले योग्य नहीं हैं।"
+    },
+    {
+      "q": "मेरे B.Sc. (Agriculture) में 59.8% अंक हैं। क्या 60% माना जाएगा?",
+      "a": "नहीं। Notice में साफ लिखा है कि 59.99% को भी 60% नहीं माना जाएगा। CGPA है तो अपनी University के नियम से प्रतिशत निकालकर भरें, और उस नियम की कॉपी Document Verification में दिखानी होगी।"
+    },
+    {
+      "q": "Bond का मतलब क्या है?",
+      "a": "आप लिखकर देते हैं कि Training पूरी करेंगे और पक्का होने के बाद कम से कम 3 साल NSC में काम करेंगे। Trainee के लिए Bond ₹1,40,000 का है, SC/ST के लिए ₹70,000 का। पैसा कब और कैसे वसूला जाएगा, यह Notice में नहीं दिया गया।"
+    },
+    {
+      "q": "क्या दो पदों के लिए Form भर सकते हैं?",
+      "a": "नहीं, एक ही पद के लिए भरना है। एक से ज़्यादा भरे तो सबसे बाद वाला पूरा भरा Form माना जाएगा और बाकी Form का पैसा चला जाएगा। यह बात एक ही पद के लिए दो बार Form भरने पर भी लागू है।"
+    },
+    {
+      "q": "क्या General वर्ग की महिला को ₹1,350 देने हैं?",
+      "a": "नहीं। हर वर्ग की महिला को ₹850 की Application Fee से छूट है। उन्हें सिर्फ ₹500 का Intimation Charge देना है, और Payment Gateway का चार्ज लगे तो वह भी।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NSC का पूरा विज्ञापन RECTT/2/NSC/2026 (English)",
+      "url": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf",
+      "date": "2026-12-09"
+    },
+    {
+      "name": "NSC का Notice: Junior Officer I की Qualification पर सफाई",
+      "url": "https://www.indiaseeds.com/career/2026Rec/JO1Clr151226.pdf",
+      "date": "2026-12-15"
+    },
+    {
+      "name": "Online Form का पहला Page: तारीखें, How to Apply और Important Points",
+      "url": "https://ibpsreg.ibps.in/nseclnove26/",
+      "date": ""
+    },
+    {
+      "name": "NSC की Website का Current Vacancy Page",
+      "url": "https://www.indiaseeds.com/current-vacancy",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": "2026-12-28"
+}

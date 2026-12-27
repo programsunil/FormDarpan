@@ -32,6 +32,8 @@ export const isMonth = (s) => typeof s === 'string' && /^20\d\d-(0[1-9]|1[0-2])$
 /** "10 फरवरी 2027" or "फरवरी 2027", as the file says it. */
 const say = (s) => (isMonth(s) ? `${HI_MONTHS[+s.slice(5) - 1]} ${s.slice(0, 4)}` : dateHi(s));
 const last = (e) => e.to || e.from;
+/** The first day is known, the last one is not: `to` names only the month until which the line stays. Readers see "से शुरू", never the month as an end. */
+export const openEnd = (e) => isDate(e.from) && isMonth(e.to);
 /** An exam stays until its last day is over, one with only a month until that month is over. */
 export const isOver = (e, today) => last(e) < today.slice(0, last(e).length);
 
@@ -55,14 +57,15 @@ export function cleanExam(v) {
   };
 }
 
+const hindi = /[\u0900-\u097f]/;
 /** @returns {{errors:string[], warnings:string[]}} An exam that is over is asked without its link (links: false): a site that was lost later must not stop the build for a row nobody sees any more. */
 export function checkExam(e, { today = '', listed = [], links = true } = {}) {
   const errors = [],
-    warnings = [],
-    hindi = /[\u0900-\u097f]/;
+    warnings = [];
   if (!isSlug(e.id)) errors.push('पहचान (id) सिर्फ छोटे अंग्रेज़ी अक्षर, अंक और - से बने');
   for (const k of ['exam', 'examHi', 'org']) if (e[k].length < 2) errors.push(`${NAMES[k]} लिखें`);
   for (const [k, n] of Object.entries(LIM)) if (e[k].length > n) errors.push(`${NAMES[k]} ${n} अक्षर से लंबा है`);
+  if (e.note && !hindi.test(e.note)) warnings.push(`note नहीं दिखेगा, उसमें हिंदी में एक वाक्य हो: ${e.note.slice(0, 40)}`); // a leftover like "hpbose.org": no reason to stop the site, also not one out of an older backup
   if (hindi.test(e.exam)) errors.push('परीक्षा का नाम (exam) अंग्रेज़ी अक्षरों में लिखें, जैसे लोग खोजते हैं; हिंदी नाम examHi में आता है');
   for (const k of ['examHi', 'org']) if (e[k].length > 1 && !hindi.test(e[k])) errors.push(`${NAMES[k]} हिंदी में लिखें`);
   if (/[<>]/.test(e.exam + e.examHi + e.org + e.note)) errors.push('नाम या note में < या > नहीं चलता');
@@ -74,13 +77,15 @@ export function checkExam(e, { today = '', listed = [], links = true } = {}) {
 
   if (!isDate(e.from) && !isMonth(e.from))
     errors.push(`पहला दिन (from) "2027-02-10" की तरह लिखें, या सिर्फ महीना "2027-02": ${e.from || 'खाली'}`);
-  else if (e.to && !(isDate(e.from) ? isDate(e.to) : isMonth(e.to)))
-    errors.push(`आखिरी दिन (to) पहले दिन की तरह लिखें, दोनों में दिन हो या दोनों में सिर्फ महीना: ${e.to}`);
-  else if (last(e) < e.from) errors.push('आखिरी दिन (to) पहले दिन से पहले का है');
+  else if (e.to && !isDate(e.to) && !isMonth(e.to))
+    errors.push(`आखिरी दिन (to) "2027-02-12" की तरह लिखें, या सिर्फ महीना "2027-02": ${e.to}`);
+  else if (e.to && isMonth(e.from) && isDate(e.to)) errors.push(`पहले में सिर्फ महीना है, तो आखिरी (to) में भी सिर्फ महीना लिखें: ${e.to}`);
+  else if (last(e) < e.from.slice(0, last(e).length)) errors.push('आखिरी दिन (to) पहले दिन से पहले का है');
   else {
     const day = (s) => (isMonth(s) ? s + '-01' : s);
     if (daysBetween(day(e.from), day(last(e))) > 200) errors.push('परीक्षा 200 दिन से लंबी लिखी है; साल जाँचें');
-    if (today && daysBetween(today, day(e.from)) > 730) errors.push(`परीक्षा दो साल से ज़्यादा दूर है (${say(e.from)}); साल जाँचें`);
+    if (today && daysBetween(today, day(e.from)) > 730)
+      errors.push(`परीक्षा दो साल से ज़्यादा दूर है (${say(e.from)}); साल जाँचें`);
     if (isDate(e.checkedOn) && isOver(e, e.checkedOn))
       errors.push(`मिलान के दिन (${dateHi(e.checkedOn)}) यह परीक्षा हो चुकी थी (${say(last(e))}); साल जाँचें या लाइन हटाएँ`);
   }
@@ -215,10 +220,11 @@ export function examLines(rows, posts, today, warn = () => {}) {
       from: r.from,
       to: r.to,
       tentative: r.tentative,
-      note: r.note,
+      note: hindi.test(r.note) ? r.note : '',
       page: link ? `/${link.slug}/` : '',
       notice: r.notice,
       checkedOn: r.checkedOn,
+      seen: r.checkedOn,
     };
     if (r.post && !link) warn(`${at}पोस्ट "${r.post}" छपी हुई नहीं है; लाइन में सरकारी नोटिस का लिंक रहेगा`);
     if (!p) {
@@ -232,11 +238,12 @@ export function examLines(rows, posts, today, warn = () => {}) {
     }
     const d = p.dates.examDate,
       guess = p.tentative.includes('examDate'),
-      checkedOn = mod(p) > r.checkedOn ? mod(p) : r.checkedOn;
+      checkedOn = mod(p) > r.checkedOn ? mod(p) : r.checkedOn,
+      seen = p.checkedOn && p.checkedOn < r.checkedOn ? p.checkedOn : r.checkedOn;
     if (d === r.from) {
       if (guess !== r.tentative)
         warn(`${at}एक जगह तारीख "संभावित" है और दूसरी जगह पक्की (exams.json और पोस्ट "${p.slug}"); Calendar में "संभावित" लिखा है`);
-      lines.push({ ...line, checkedOn, tentative: r.tentative || guess });
+      lines.push({ ...line, checkedOn, seen, tentative: r.tentative || guess });
       continue;
     }
     if (!isMonth(r.from) || apart(r, d)) {
@@ -245,7 +252,12 @@ export function examLines(rows, posts, today, warn = () => {}) {
       );
     } else if (r.note && d >= today)
       warn(`${at}दिन पोस्ट "${p.slug}" से आया है, इसलिए लाइन की बात (note) नहीं दिखेगी। exams.json में दिन लिखकर note दोबारा पढ़ें`);
-    if (d >= today) lines.push({ ...line, checkedOn, from: d, to: '', tentative: guess, note: '' });
+    if (d >= today) lines.push({ ...line, checkedOn, seen, from: d, to: '', tentative: guess, note: '' });
+    // Two months may mean "for so long" or "some time in these": the row cannot tell, the owner can.
+    if (isMonth(r.from) && !apart(r, d) && (d < today || r.to))
+      warn(
+        `${at}पोस्ट "${p.slug}" का दिन ${say(d)} है। ${d < today ? 'वह निकल गया, इसलिए लाइन नहीं दिखेगी' : 'उस दिन के बाद लाइन हट जाएगी'}। परीक्षा कई दिन की हो तो exams.json में from में पहला दिन और to में आखिरी दिन या महीना लिखें`,
+      );
   }
   for (const p of dated.values()) {
     if (used.has(p) || p.dates.examDate < today) continue;
@@ -262,6 +274,7 @@ export function examLines(rows, posts, today, warn = () => {}) {
       page: `/${p.slug}/`,
       notice: '',
       checkedOn: mod(p),
+      seen: p.checkedOn || mod(p),
     });
   }
   const rank = (l) => `${monthOf(l, today)} ${isMonth(l.from) ? 1 : 0} ${l.from} ${last(l)}`;

@@ -1,9 +1,9 @@
-# secrets, logs and generated files never leave this computer
-data/
-dist/
-dist.*
-dist.build-files.json
-live/
-live-*/
-live.build-files.json
+# secrets, logs and generated files never leave this computer. The leading / keeps a program folder of the same name visible
+/data/
+/dist/
+/dist.*
+/dist.build-files.json
+/live/
+/live-*/
+/live.build-files.json
 *.log

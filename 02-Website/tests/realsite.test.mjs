@@ -75,10 +75,21 @@ test('search data of the real list: the browser gets the same rows as the scan, 
   const facts = (v) => JSON.stringify(COLUMNS.map((k) => (Object.hasOwn(v, k) ? v[k] : null))); assert.deepEqual([...got].map(facts), left.map(facts));
   const kb = gzipSync(files.get(f)).length / 1024; assert.ok(kb < 450, `${Math.round(kb)} KB`);
 });
+test('search: a Hindi word that left the pages still finds what is now written in English letters (docs/WORDS.md)', () => {
+  const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl });
+  for (const [hi, en] of [['कटऑफ', 'Cut Off'], ['कट ऑफ', 'Cut Off'], ['ग्रेजुएशन', 'Graduation'], ['ग्रेजुएट', 'Graduate'], ['रजिस्ट्रेशन', 'Registration'], ['आखिरी तारीख', 'Last Date'], ['अंतिम तारीख', 'Last Date'], ['अंतिम तिथि', 'Last Date'], ['आखिरी तिथि', 'Last Date'], ['गूगल फॉर्म', 'Google Form'], ['पेज', 'Page'], ['होम पेज', 'Home Page'], ['मॉडल पेपर', 'Model Paper'], ['प्रश्न पत्र', 'Question Paper'], ['मेरिट लिस्ट', 'Merit List'], ['मेरिट', 'Merit'], ['एडमिट कार्ड', 'Admit Card'], ['आंसर की', 'Answer Key'], ['वॉक-इन', 'Walk-in'], ['फीस', 'Fee'], ['शुल्क', 'Fee'], ['नोटिस', 'Notice'], ['रिजल्ट', 'Result'], ['सिलेबस', 'Syllabus'], ['योग्यता', 'Qualification'], ['वेबसाइट', 'Website'], ['लिंक', 'Link'], ['ऑनलाइन', 'Online'], ['ऑफलाइन', 'Offline'], ['डाउनलोड', 'Download'], ['फोटो', 'Photo'], ['हस्ताक्षर', 'Signature'], ['अपलोड', 'Upload'], ['लॉगिन', 'Login'], ['डिप्लोमा', 'Diploma'], ['सर्टिफिकेट', 'Certificate'], ['इंटरव्यू', 'Interview'], ['पेपर', 'Paper'], ['प्रिंट', 'Print'], ['अप्रेंटिस', 'Apprentice'], ['ट्रेड', 'Trade'], ['आवेदन', 'Apply']]) {
+    const want = L.words(hi); assert.ok(want.length, hi); assert.ok(L.hits(L.plain(`पद ${en} यहाँ`), want), `${hi} -> ${en}`); assert.ok(L.hits(L.plain(`पद ${hi} यहाँ`), L.words(en)), `${en} -> ${hi}`);
+  }
+});
+test('search: what candidates in Bihar type finds our own posts, in Hindi and in English letters', () => {
+  const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), files = build({ root: ROOT, write: false, today: TODAY }).files, posts = JSON.parse(files.get('search-index.json')).map((p) => L.plain(p.t + ' ' + p.k));
+  for (const q of ['बिहार बोर्ड', 'बिहार बोर्ड मॉडल पेपर', 'bpsc 72', '72nd bpsc', '72वीं bpsc', 'बीपीएससी 72वीं', 'एसएससी जीडी', 'एसएससी सीजीएल', 'एसएससी सीएचएसएल', 'एसएससी एमटीएस', 'एसएससी जेई', 'बीएसएससी', 'बीपीएससी टीआरई 4']) assert.ok(posts.some((t) => L.hits(t, L.words(q))), q);
+  assert.equal(L.plain('8वीं 10th 12वीं 72nd'), '8वीं 10th 12वीं 72', 'a class stays a class'); assert.ok(L.hits(L.plain('Application Fee नहीं है'), L.words('आवेदन शुल्क नहीं')));
+});
 test('search: Hindi words in Roman letters, and a proposal for one wrong letter, never for a word that exists', () => {
   const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), texts = ['पुलिस सिपाही भर्ती बिहार', 'प्राथमिक शिक्षक', 'आंगनवाड़ी सेविका', 'delhi police constable'].map(L.plain);
   const found = (q) => texts.filter((t) => L.hits(t, L.words(q))).length;
-  for (const q of ['sipahi', 'shikshak', 'anganbadi', 'sevika', 'teacher']) assert.ok(found(q) > 0, q);
+  for (const q of ['sipahi', 'shikshak', 'anganbadi', 'sevika', 'teacher']) assert.ok(found(q) > 0, q); assert.ok(L.loose('muzaffarpur')[0].bones); assert.equal(L.loose('qqqqzz')[0].bones, undefined, 'a word without a vowel is no Hindi word in English letters');
   assert.equal(L.guess('ploice', texts), 'police'); assert.equal(L.guess('पोलिस', texts), 'पुलिस'); assert.equal(L.guess('constble bharti', texts), 'constable bharti');
   assert.equal(L.guess('police', texts), ''); assert.equal(L.guess('zzzzzz', texts), ''); assert.equal(L.guess('abc', texts), '');
 });

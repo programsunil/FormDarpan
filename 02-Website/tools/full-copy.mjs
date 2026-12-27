@@ -125,7 +125,7 @@ export function openerMark(tool) {
 const ourMarks = (root) => {
   try {
     const j = JSON.parse(readFileSync(join(root, 'data', NOTED), 'utf8'));
-    return Array.isArray(j) ? j : j?.mark ? [j] : [];
+    return (Array.isArray(j) ? j : [j]).filter((x) => typeof x?.mark === 'string');
   } catch {
     return [];
   }

@@ -10,7 +10,7 @@
   "securityEmail": "contact@formdarpan.com",
   "hostName": "Cloudflare",
   "hostPolicy": "https://www.cloudflare.com/privacypolicy/",
-  "policyDate": "27 दिसंबर 2026",
+  "policyDate": "28 दिसंबर 2026",
   "startedYear": 2027,
   "social": {
     "telegram": "https://t.me/formdarpan",
@@ -18,7 +18,8 @@
     "youtube": "https://www.youtube.com/@formdarpan",
     "instagram": "https://www.instagram.com/formdarpan/",
     "facebook": "",
-    "x": "https://x.com/formdarpan"
+    "x": "https://x.com/formdarpan",
+    "linkedin": "https://www.linkedin.com/company/formdarpan/"
   },
   "googleVerification": "",
   "bingVerification": "",
