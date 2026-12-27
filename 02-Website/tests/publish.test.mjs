@@ -6,7 +6,7 @@ import { syncBuiltinESMExports } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { build } from '../build.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
-import { publish, domainState } from '../tools/publish.mjs';
+import { publish, domainState, codeMark, identity } from '../tools/publish.mjs';
 import { checkLive } from '../tools/check-live.mjs';
 import { compareTree } from '../tools/git.mjs';
 import { restore } from '../tools/restore.mjs';
@@ -55,6 +55,11 @@ test('live check: same site passes; a page changed only for phones from Google, 
 test('restore: looks without touching, then puts back exactly and keeps what was there', (t) => {
   const dir = sandbox(t, { posts: [post()] }); const name = createStore(dir).backup().name, file = join(dir, 'data/backups', name), f = join(dir, 'content/posts/test-board-clerk.json'), was = readFileSync(f, 'utf8'); writeFileSync(f, '{"hacked":1}'); writeFileSync(join(dir, 'content/posts/spam.json'), '{}');
   restore({ root: dir, file }); assert.match(readFileSync(f, 'utf8'), /hacked/); const r = restore({ root: dir, file, apply: true }); assert.equal(readFileSync(f, 'utf8'), was); assert.ok(!existsSync(join(dir, 'content/posts/spam.json'))); assert.match(readFileSync(join(r.old, 'content/posts/test-board-clerk.json'), 'utf8'), /hacked/);
+});
+test('old addresses the panel sends elsewhere are no changed program: no question about them, one by name when somebody else wrote the list', (t) => {
+  const dir = sandbox(t, { posts: [post(), post({ slug: 'doosri' })] }), go = (o) => publish({ root: dir, today: TODAY, ...o }), store = createStore(dir), code = codeMark(identity(dir).code); const first = go({}); assert.match(first.text, /पोस्ट \(2\)/); assert.ok(!/_redirects|_exams|_vacancies/.test(first.text)); assert.match(first.text, /पुराने पते जो कहीं और जाते हैं: कोई नहीं/); assert.equal(go({ accept: first.key }).code, 0);
+  store.saveMoves(new Map([['purani-post', '/result/']])); assert.equal(codeMark(identity(dir).code), code); assert.deepEqual(Object.keys(identity(dir).code).filter((k) => /redirects/.test(k)), []); const own = go({}); assert.equal(own.code, 0, own.text);
+  writeFileSync(join(dir, 'content/pages/redirects.json'), JSON.stringify({ 'purani-post': '/doosri/' })); const odd = go({}); assert.equal(odd.code, 2); assert.match(odd.text, /बाहर से बदली.*पुराने पतों की सूची/); assert.doesNotMatch(odd.text, /प्रोग्राम या नीति/);
 });
 test('live check: a page shown only to Google, a fake answer for missing pages, forced moves, cookies and changed side files are caught', async (t) => {
   const dir = sandbox(t, { posts: [post()] }); firstYes((o) => publish({ root: dir, today: TODAY, ...o })); const live = join(dir, 'live'), s = site(dir);

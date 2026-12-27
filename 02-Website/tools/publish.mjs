@@ -20,20 +20,24 @@ const show = (s) => String(s).split(/\r?\n/).map(plain).join('\n'); // git's own
 const few = (l, n = 12) => l.slice(0, n).join(', ') + (l.length > n ? ` और ${l.length - n} और` : '');
 
 /** Fingerprints of our programs, the policy pages, each setting and each published post. */
+const MOVES = 'content/pages/redirects.json';
 export function identity(root) {
   const code = {}, cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
-  for (const d of ['src', 'tools', 'admin', 'content/pages']) for (const f of walk(join(root, d))) code[`${d}/${f}`] = sha256(readFileSync(join(root, d, f)));
+  for (const d of ['src', 'tools', 'admin', 'content/pages']) for (const f of walk(join(root, d))) if (`${d}/${f}` !== MOVES) code[`${d}/${f}`] = sha256(readFileSync(join(root, d, f)));
   for (const f of readdirSync(root).filter((x) => /^(build\.mjs|preview\.mjs|package\.json)$|\.bat$/i.test(x))) code[f] = sha256(readFileSync(join(root, f)));
   if (existsSync(join(root, 'ask-first.json'))) code['content/ask-first.json'] = sha256(readFileSync(join(root, 'ask-first.json'))); // without it the sites that want to be asked would go online unnoticed
   const settings = {}; for (const [k, v] of Object.entries(cfg)) if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) settings[`${k}.${k2}`] = v2; else settings[k] = v;
   const posts = {}; for (const f of walk(join(root, 'content/posts'))) { const b = readFileSync(join(root, 'content/posts', f)); if (JSON.parse(b).status === 'published') posts[f.replace(/\.json$/, '')] = sha256(b); }
   const list = join(root, 'content/vacancies.json'); if (existsSync(list)) posts._vacancies = sha256(readFileSync(list)); // the list of vacancies counts as one more piece of content
   const exams = join(root, 'content/exams.json'); if (existsSync(exams)) posts._exams = sha256(readFileSync(exams));
+  if (existsSync(join(root, MOVES))) posts._redirects = sha256(readFileSync(join(root, MOVES))); // written by the panel, so it is compared like a post and not like the program
   return { code, settings, posts };
 }
 /** One fingerprint for all programs together; run-tests.mjs writes it down when every test has passed. */
 export const codeMark = (code) => sha256(JSON.stringify(Object.entries(code).filter(([k]) => !k.startsWith('content/')).sort()));
-const plainName = (k) => ({ _vacancies: 'भर्ती सूची', _exams: 'Exam Calendar' }[k] ?? k);
+/** "old-post → /result/", for the first sending. */
+const oldWays = (root) => Object.entries(existsSync(join(root, MOVES)) ? JSON.parse(readFileSync(join(root, MOVES), 'utf8')) : {}).map(([a, b]) => `${a} → ${b}`).slice(0, 20).join(', ') || 'कोई नहीं';
+const plainName = (k) => ({ _vacancies: 'भर्ती सूची', _exams: 'Exam Calendar', _redirects: 'पुराने पतों की सूची (redirects.json)' }[k] ?? k);
 const differs = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).sort();
 /** The policy text as readers see it, without its date. */
 const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads', 'terms', 'disclaimer', 'copyright'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
@@ -73,7 +77,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (first) { // Nothing to compare with: the first launch, a new computer, or somebody removed the memory. Then every line that matters is shown.
     const c = site.ads || {}; ask.push(`इस कंप्यूटर से पहली बार भेज रहे हैं, इसलिए ये बातें एक बार मिला लें। एक लाइन भी अनजान या गलत लगे तो आगे न बढ़ें।
    पता: ${site.url}\n   संचालक: ${site.ownerName}, ${site.city}\n   ईमेल: ${[...new Set([site.email, site.grievanceEmail, site.securityEmail])].join(', ')}\n   विज्ञापन: ${c.mode === 'live' ? c.client : 'बंद'}${c.extraAdsTxt?.length ? `, ads.txt की और लाइनें: ${c.extraAdsTxt.join(' / ')}` : ''}
-   सोशल: ${Object.values(site.social || {}).filter(Boolean).join(', ') || 'कोई नहीं'}\n   गिनती वाला टूल: ${site.cloudflareAnalyticsToken || 'बंद'}\n   Google और Bing के कोड: ${[site.googleVerification, site.bingVerification].filter(Boolean).join(', ') || 'कोई नहीं'}\n   .gov.in के बाहर की मानी हुई साइटें (${listed.length}; IBPS, LIC जैसी, पूरी सूची पैनल में है): ${listed.length ? few(listed, 40) : 'कोई नहीं'}\n   पोस्ट (${Object.keys(now.posts).filter((k) => k !== '_vacancies').length}): ${few(Object.keys(now.posts).filter((k) => k !== '_vacancies'), 40)}\n   भर्ती सूची: ${now.posts._vacancies ? 'है, सबसे ऊपर की कुछ भर्तियाँ "सभी सरकारी भर्तियाँ" पेज पर देख लें' : 'खाली'}
+   सोशल: ${Object.values(site.social || {}).filter(Boolean).join(', ') || 'कोई नहीं'}\n   गिनती वाला टूल: ${site.cloudflareAnalyticsToken || 'बंद'}\n   Google और Bing के कोड: ${[site.googleVerification, site.bingVerification].filter(Boolean).join(', ') || 'कोई नहीं'}\n   .gov.in के बाहर की मानी हुई साइटें (${listed.length}; IBPS, LIC जैसी, पूरी सूची पैनल में है): ${listed.length ? few(listed, 40) : 'कोई नहीं'}\n   पोस्ट (${Object.keys(now.posts).filter((k) => !k.startsWith('_')).length}): ${few(Object.keys(now.posts).filter((k) => !k.startsWith('_')), 40)}\n   भर्ती सूची: ${now.posts._vacancies ? 'है, सबसे ऊपर की कुछ भर्तियाँ "सभी सरकारी भर्तियाँ" पेज पर देख लें' : 'खाली'}\n   Exam Calendar: ${now.posts._exams ? 'है, पेज खोलकर देख लें' : 'खाली'}\n   पुराने पते जो कहीं और जाते हैं: ${oldWays(root)}
    नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "संपर्क और शिकायत" और "हमारे बारे में" खोलकर पढ़ लें`);
   } else {
     const odd = Object.keys(now.posts).filter((k) => now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k]);

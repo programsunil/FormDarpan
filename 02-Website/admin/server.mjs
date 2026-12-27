@@ -135,11 +135,15 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** After a post has come or gone. One that is there again needs no way from its address, and the build would stop if it were left. What led to a page that went follows it to the new one, or ends. */
   const reroute = (slug, live, to) => {
     try {
-      const was = store.moves(), now = new Map(was), lost = []; if (live || to === '') now.delete(slug); else if (to) now.set(slug, to);
+      const was = store.moves(), now = new Map(was), lost = [], back = []; if (live || to === '') now.delete(slug); else if (to) now.set(slug, to);
+      if (live) for (const k of store.led(slug)) { if (k !== slug && store.get(k)?.status !== 'published') { now.set(k, `/${slug}/`); back.push(k); } }
+      else store.led(slug, [...was].filter(([, v]) => v === `/${slug}/`).map(([k]) => k));
       if (!live) for (const [k, v] of was) if (v === `/${slug}/` && now.has(k)) { if (now.has(slug)) now.set(k, now.get(slug)); else { now.delete(k); lost.push(k); } }
-      const changed = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)); if (!changed.length) return;
+      const changed = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)); if (!changed.length) return now.get(slug) ?? '';
       store.saveMoves(now); log('पुराने पते बदले', changed.map((k) => (now.has(k) ? `${k} अब ${now.get(k)} पर` : `${k} अब कहीं और नहीं`)).join(', '));
       if (lost.length) asides.getStore()?.add(`ये पुराने पते इसी पेज पर आते थे, अब इनसे भी "पेज नहीं मिला" दिखेगा: ${lost.join(', ')}`);
+      if (back.length) asides.getStore()?.add(`ये पुराने पते फिर से इसी पोस्ट पर आते हैं: ${back.join(', ')}`);
+      return now.get(slug) ?? '';
     } catch (e) { aside('पोस्ट का काम हो गया, पर पुराने पतों की सूची नहीं बदली: ' + (ours(e) ? e.message : 'फाइल लिखी नहीं जा सकी। देखें कि डिस्क में जगह है। साइट न बने तो पोस्ट को फिर से छापकर दोबारा हटाएँ'), e); }
   };
   let building = Promise.resolve(), look = null;
@@ -251,10 +255,11 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
       p.createdOn ||= today; p.publishedOn = old?.publishedOn || (p.status === 'published' ? today : ''); p.checkedBy = mine(old, p).checkedBy; p.updatedOn = old?.status === 'published' && p.status === 'published' && !note ? old.updatedOn || old.createdOn : today;
-      const way = wayFor(to, p.slug, p.status === 'published', !!(old?.status === 'published' || old?.publishedOn)); store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : '')); if (p.status === 'published' || old?.publishedOn) reroute(p.slug, p.status === 'published', way);
-      return { post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
+      const way = wayFor(to, p.slug, p.status === 'published', !!(old?.status === 'published' || old?.publishedOn)); store.save(p, was); const what = old ? Object.keys(p).filter((k) => !['v', 'updatedOn', 'changes', 'publishedOn'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(old[k])) : []; log(p.status === 'published' ? 'पोस्ट सेव (छपी)' : old?.status === 'published' ? 'पोस्ट साइट से हटाकर ड्राफ्ट की' : 'पोस्ट सेव (ड्राफ्ट)', p.slug + (what.length ? ': ' + what.join(', ') : '')); const leads = p.status === 'published' || old?.publishedOn ? reroute(p.slug, p.status === 'published', way) : '';
+      return { leads, post: p, ...r, versions: store.versions(p.slug), rev: store.rev(p.slug) };
     },
-    'POST trash': ({ slug, to }) => { let p = null; try { p = store.get(slug); } catch { /* a damaged file can go too */ } const way = wayFor(to, slug, false, !!(p?.status === 'published' || p?.publishedOn)), file = store.trash(slug); log('पोस्ट कचरे में', slug); reroute(slug, false, way); return { file }; },
+    'POST trash': ({ slug, to }) => { let p = null, torn = false; try { p = store.get(slug); } catch { torn = true; /* a damaged file can go too */ } if (!p && !torn) throw new Bad('यह पोस्ट अब नहीं है, शायद दूसरी विंडो से हटाई जा चुकी है। पन्ना दोबारा खोलें', 404);
+      const way = wayFor(to, slug, false, torn || !!(p.status === 'published' || p.publishedOn)), file = store.trash(slug); log('पोस्ट कचरे में', slug); return { file, leads: reroute(slug, false, way) }; },
     'GET trash': () => store.trashed(),
     'POST trash-restore': ({ kind, file }) => { const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? '')); log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n); if (r.slug && store.get(r.slug)?.status === 'published') reroute(r.slug, true); return r; },
     /** The first page of the day: what is new, what closes, what is broken. */
@@ -366,7 +371,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     };
     try {
       // Only this exact address is served. Stops "DNS rebinding", where a hostile website points its own name at this computer.
-      if (req.headers.host !== host) { strayed('अनुरोध रोका', `गलत नाम (Host) से: ${String(req.url).split('?')[0].slice(0, 60)}`); throw new Bad('wrong host', 421); }
+      if (req.headers.host !== host) { strayed('अनुरोध रोका', `गलत नाम (Host) से: ${/^\/(?!\/)/.test(req.url) ? req.url.split('?')[0].slice(0, 60) : 'पूरा पता लिखा था'}`); throw new Bad('wrong host', 421); }
       const path = new URL(req.url, origin).pathname;
       if (req.method === 'GET' && Object.hasOwn(STATIC, path)) { const [f, type] = STATIC[path]; return reply(200, readFileSync(join(HERE, 'ui', f)), type); }
       if (!path.startsWith('/api/')) throw new Bad('not found', 404);
