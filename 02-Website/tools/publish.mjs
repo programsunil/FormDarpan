@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { build, writeChanged } from '../build.mjs';
 import { scanFiles, sha256 } from '../src/lib/scan.mjs';
 import { runGit, compareTree, treeOk, plantedIn, originOf, blob } from './git.mjs';
-import { MOVES, codeMark, identity, walk } from './mark.mjs';
+import { EMPTY, MOVES, codeMark, identity, known as knownMark, movesKnown, walk } from './mark.mjs';
 import { createStore } from '../admin/store.mjs';
 import { dateHi, todayIST, plain } from '../src/lib/util.mjs';
 
@@ -76,6 +76,7 @@ export function publish({
   // Two memories: what was prepared last, and what was really sent last. A yes given while preparing does not count for sending.
   const day = dateHi(today ?? todayIST()),
     wrote = json(join(root, 'data', 'posts-seen.json'), {}),
+    ways = movesKnown(root),
     first = !seen.settings || !seen.listed || !seen.code || !seen.posts;
   const s = scanFiles(r.files, { site, base: new URL(site.url).origin, listed });
   for (const f of walk(out))
@@ -89,7 +90,7 @@ export function publish({
     );
   if (seen.posts?._exams && !now.posts._exams)
     s.problems.push('Exam Calendar की फाइल (content/exams.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ');
-  if (seen.posts?._redirects && !existsSync(join(root, MOVES)))
+  if (ways.cur === null && (ways.latest ?? EMPTY) !== EMPTY)
     s.problems.push(
       'पुराने पतों की फाइल (content/pages/redirects.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ',
     );
@@ -153,9 +154,12 @@ export function publish({
    )}\n   भर्ती सूची: ${now.posts._vacancies ? 'है, सबसे ऊपर की कुछ भर्तियाँ "सभी सरकारी भर्तियाँ" पेज पर देख लें' : 'खाली'}\n   Exam Calendar: ${now.posts._exams ? 'है, पेज खोलकर देख लें' : 'खाली'}\n   पुराने पते जो कहीं और जाते हैं: ${oldWays(root)}
    नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "Contact और शिकायत" और "About Us" खोलकर पढ़ लें`);
   } else {
-    const odd = Object.keys(now.posts).filter((k) => now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k]);
-    // Emptied by somebody else: it is no piece of content any more, so its name is not in `now`.
-    if (seen.posts._redirects && !now.posts._redirects && sha256(readFileSync(join(root, MOVES))) !== wrote._redirects) odd.push('_redirects');
+    const odd = Object.keys(now.posts).filter(
+      (k) => k !== '_redirects' && now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k],
+    );
+    // The list of old addresses is not the one known last: changed or emptied from outside. For sending, a yes given while preparing is not enough.
+    const [cur, own, latest, sentOnce] = [ways.cur, ways.own, ways.latest, seen.moves ? seen.moves.cur : knownMark(seen.posts._redirects)].map((x) => x ?? EMPTY);
+    if (cur !== latest || (send && cur !== own && cur !== sentOnce)) odd.push('_redirects');
     if (odd.length)
       ask.push(
         `ये पोस्ट एडमिन पैनल के बाहर से बदली या जोड़ी गई हैं (बैकअप वापस लाने पर भी ऐसा दिखता है): ${few(odd.map((k) => plainName(k)))}\nहर एक खोलकर देखें। बदलाव आपका न हो तो आगे न बढ़ें।`,
@@ -224,6 +228,7 @@ export function publish({
       settings: now.settings,
       code: now.code,
       posts: now.posts,
+      moves: { cur: ways.cur, own: ways.own },
       policy: sent ? policy : last.policy,
       at: new Date().toISOString(),
     };

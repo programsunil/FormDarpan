@@ -18,6 +18,7 @@ import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
 import { isSlug, isDate, todayIST, dateHi } from '../src/lib/util.mjs';
+import { EMPTY, movesKnown } from '../tools/mark.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
@@ -109,18 +110,6 @@ export function createStore(root) {
     seen[name] = sha(text);
     writeSafe(marks, JSON.stringify(seen));
   };
-  /** The fingerprints under which the list of old addresses is known: as the panel wrote it last, and as it was published last. */
-  const movesKnown = () =>
-    [
-      [marks, (j) => j?._redirects],
-      [join(data, 'published.json'), (j) => j?.posts?._redirects],
-    ].flatMap(([f, pick]) => {
-      try {
-        return pick(JSON.parse(readFileSync(f, 'utf8'))) || [];
-      } catch {
-        return [];
-      }
-    });
   // What went wrong with the last backup: here (`own`) and in the second folder (`second`). A backup made without the second folder says nothing about it.
   let copyKept = null;
   const copyRead = () => {
@@ -294,7 +283,7 @@ export function createStore(root) {
     moves() {
       if (!existsSync(moveFile)) {
         // Going on with an empty list would write over the loss, and publishing could no longer see it.
-        if (movesKnown().some((x) => x !== sha('{}\n')))
+        if ((movesKnown(root).latest ?? EMPTY) !== EMPTY)
           throw new Error(
             'पुराने पतों वाली फाइल (redirects.json) गायब है, जबकि पहले थी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
           );
@@ -315,8 +304,8 @@ export function createStore(root) {
     },
     /** The list from before goes into the history first. One that somebody else changed does not become ours by being written once more: publishing asks about it. */
     saveMoves(m) {
-      const known = movesKnown(),
-        ours = existsSync(moveFile) ? known.includes(sha(readFileSync(moveFile))) : !known.length || known.every((x) => x === sha('{}\n'));
+      const { cur, latest } = movesKnown(root),
+        ours = (cur ?? EMPTY) === (latest ?? EMPTY);
       if (existsSync(moveFile)) {
         const d = join(hist, '_redirects');
         mkdirSync(d, { recursive: true });

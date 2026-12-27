@@ -81,7 +81,12 @@ export function build({
   }
 
   // Posts: published ones must pass every check, drafts are left out.
-  const all = source ?? loadPosts(join(root, 'content', 'posts'));
+  // A sentence that would be cut off on the page may hold a condition: better no page than half a rule.
+  const all =
+    source ??
+    loadPosts(join(root, 'content', 'posts'), null, (slug, gone) => {
+      throw new Error(`${slug}: यह पोस्ट में पूरा नहीं दिखेगा, इसलिए साइट नहीं बनी। पैनल में छोटा करें: ${gone.join('; ')}`);
+    });
   const posts = [];
   for (const p of all) {
     if (p.status !== 'published') continue;
@@ -350,7 +355,7 @@ export function build({
         if (typeof v !== 'string' && typeof v !== 'number') throw new Error(`${f}: ${m} site.config.json में नहीं है`);
         return String(v).includes('CHANGE-ME') ? '(यहाँ आपकी जानकारी आएगी)' : v;
       });
-    const m = /^# (.+?) \| (.+)\n+> (.+)\n([\s\S]*)$/.exec(text.trim());
+    const m = /^# (.+?)(?: \| (.+))?\n+> (.+)\n([\s\S]*)$/.exec(text.trim()); // one name only: a page out of a backup from before 28 December 2026
     if (!m) throw new Error(`${f}: पहली लाइन "# English नाम | हिंदी नाम" और दूसरी "> विवरण" होनी चाहिए`);
     const slug = f.slice(0, -3);
     if (!NO_AD_PATHS.includes(`/${slug}/`)) throw new Error(`${f}: नया नीति पेज पहले src/lib/headers.mjs की NO_AD_PATHS सूची में जोड़ें`);
@@ -433,7 +438,20 @@ export function build({
     );
   // Old addresses of posts that were renamed, merged or removed: content/pages/redirects.json, { "old-slug": "/new-page/" }.
   const moveFile = join(root, 'content', 'pages', 'redirects.json'),
-    moves = existsSync(moveFile) ? Object.entries(readJson(moveFile)) : [];
+    moves = [];
+  if (existsSync(moveFile)) {
+    let j = null;
+    try {
+      j = readJson(moveFile);
+    } catch {
+      /* said below */
+    }
+    if (!j || typeof j !== 'object' || Array.isArray(j))
+      throw new Error(
+        'पुराने पतों वाली फाइल (redirects.json) टूटी है, इसलिए साइट नहीं बनी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
+      );
+    moves.push(...Object.entries(j));
+  }
   for (const [from, to] of moves)
     if (!isSlug(from) || files.has(`${from}/index.html`) || !/^\/(?:[a-z0-9-]+\/)*$/.test(to) || !files.has(`${to.slice(1)}index.html`))
       throw new Error(

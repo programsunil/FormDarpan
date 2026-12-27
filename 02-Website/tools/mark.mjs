@@ -12,6 +12,33 @@ export const walk = (d, rel = '') =>
       )
     : [];
 export const MOVES = 'content/pages/redirects.json';
+/** A list without a line: the panel leaves {} behind when the last old address has gone. */
+export const EMPTY = 'empty';
+const listMark = (text) => (/^\s*\{\s*\}\s*$/.test(text) ? EMPTY : sha256(text));
+/**
+ * What is known of the list of old addresses, for the panel and for publishing alike.
+ * `cur`: the file as it lies there, null when it is gone. `own`: as the panel wrote it last.
+ * `latest`: the younger of `own` and the list the last preparing went on with, which may hold a change from outside the owner said yes to.
+ */
+export function movesKnown(root) {
+  const read = (f) => {
+      try {
+        return JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
+      } catch {
+        return null; // nothing remembered yet
+      }
+    },
+    f = join(root, MOVES),
+    own = known(read('posts-seen.json')?._redirects),
+    last = read('published.json');
+  return {
+    cur: existsSync(f) ? listMark(readFileSync(f, 'utf8')) : null,
+    own,
+    latest: last?.moves && last.moves.own === own ? last.moves.cur : (own ?? known(last?.posts?._redirects)),
+  };
+}
+/** A fingerprint out of our notes, with the one of an empty list written as EMPTY. */
+export const known = (x) => (x === sha256('{}\n') ? EMPTY : (x ?? null));
 
 /** Fingerprints of our programs, the policy pages, each setting and each published post. */
 export function identity(root) {
@@ -38,8 +65,7 @@ export function identity(root) {
     ['_exams', 'content/exams.json'],
     ['_redirects', MOVES],
   ])
-    // An empty list of old addresses is no list: the panel leaves {} behind when the last one has gone.
-    if (existsSync(join(root, f)) && !(f === MOVES && /^\s*\{\s*\}\s*$/.test(readFileSync(join(root, f), 'utf8')))) posts[k] = print(f);
+    if (existsSync(join(root, f)) && !(f === MOVES && listMark(readFileSync(join(root, f), 'utf8')) === EMPTY)) posts[k] = print(f);
   return { code, settings, posts };
 }
 /** One fingerprint for all programs together; run-tests.mjs writes it down when every test has passed. */

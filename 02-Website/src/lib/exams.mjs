@@ -57,15 +57,15 @@ export function cleanExam(v) {
   };
 }
 
+const hindi = /[\u0900-\u097f]/;
 /** @returns {{errors:string[], warnings:string[]}} An exam that is over is asked without its link (links: false): a site that was lost later must not stop the build for a row nobody sees any more. */
 export function checkExam(e, { today = '', listed = [], links = true } = {}) {
   const errors = [],
-    warnings = [],
-    hindi = /[\u0900-\u097f]/;
+    warnings = [];
   if (!isSlug(e.id)) errors.push('पहचान (id) सिर्फ छोटे अंग्रेज़ी अक्षर, अंक और - से बने');
   for (const k of ['exam', 'examHi', 'org']) if (e[k].length < 2) errors.push(`${NAMES[k]} लिखें`);
   for (const [k, n] of Object.entries(LIM)) if (e[k].length > n) errors.push(`${NAMES[k]} ${n} अक्षर से लंबा है`);
-  if (e.note && !hindi.test(e.note)) errors.push(`note हिंदी में एक वाक्य हो या खाली: ${e.note.slice(0, 40)}`);
+  if (e.note && !hindi.test(e.note)) warnings.push(`note नहीं दिखेगा, उसमें हिंदी में एक वाक्य हो: ${e.note.slice(0, 40)}`); // a leftover like "hpbose.org": no reason to stop the site, also not one out of an older backup
   if (hindi.test(e.exam)) errors.push('परीक्षा का नाम (exam) अंग्रेज़ी अक्षरों में लिखें, जैसे लोग खोजते हैं; हिंदी नाम examHi में आता है');
   for (const k of ['examHi', 'org']) if (e[k].length > 1 && !hindi.test(e[k])) errors.push(`${NAMES[k]} हिंदी में लिखें`);
   if (/[<>]/.test(e.exam + e.examHi + e.org + e.note)) errors.push('नाम या note में < या > नहीं चलता');
@@ -220,7 +220,7 @@ export function examLines(rows, posts, today, warn = () => {}) {
       from: r.from,
       to: r.to,
       tentative: r.tentative,
-      note: r.note,
+      note: hindi.test(r.note) ? r.note : '',
       page: link ? `/${link.slug}/` : '',
       notice: r.notice,
       checkedOn: r.checkedOn,

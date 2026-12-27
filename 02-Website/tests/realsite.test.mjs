@@ -81,6 +81,11 @@ test('search: a Hindi word that left the pages still finds what is now written i
     const want = L.words(hi); assert.ok(want.length, hi); assert.ok(L.hits(L.plain(`पद ${en} यहाँ`), want), `${hi} -> ${en}`); assert.ok(L.hits(L.plain(`पद ${hi} यहाँ`), L.words(en)), `${en} -> ${hi}`);
   }
 });
+test('search: what candidates in Bihar type finds our own posts, in Hindi and in English letters', () => {
+  const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), files = build({ root: ROOT, write: false, today: TODAY }).files, posts = JSON.parse(files.get('search-index.json')).map((p) => L.plain(p.t + ' ' + p.k));
+  for (const q of ['बिहार बोर्ड', 'बिहार बोर्ड मॉडल पेपर', 'bpsc 72', '72nd bpsc', '72वीं bpsc', 'बीपीएससी 72वीं', 'एसएससी जीडी', 'एसएससी सीजीएल', 'एसएससी सीएचएसएल', 'एसएससी एमटीएस', 'एसएससी जेई', 'बीएसएससी', 'बीपीएससी टीआरई 4']) assert.ok(posts.some((t) => L.hits(t, L.words(q))), q);
+  assert.equal(L.plain('8वीं 10th 12वीं 72nd'), '8वीं 10th 12वीं 72', 'a class stays a class'); assert.ok(L.hits(L.plain('Application Fee नहीं है'), L.words('आवेदन शुल्क नहीं')));
+});
 test('search: Hindi words in Roman letters, and a proposal for one wrong letter, never for a word that exists', () => {
   const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), texts = ['पुलिस सिपाही भर्ती बिहार', 'प्राथमिक शिक्षक', 'आंगनवाड़ी सेविका', 'delhi police constable'].map(L.plain);
   const found = (q) => texts.filter((t) => L.hits(t, L.words(q))).length;

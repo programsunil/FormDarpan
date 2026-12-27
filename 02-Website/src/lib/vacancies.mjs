@@ -192,16 +192,18 @@ const CITY = /नगर (?:निगम|पालिका|परिषद|प�
 /** Our own full posts stand in the same list. `page` is the address of the post; the short row for the same notice gives way to it. */
 export function withPosts(vacancies, posts, today, warn = () => {}) {
   const link = (p, k) => p.links.find((l) => l.kind === k && l.url.startsWith('https://'))?.url || '';
+  // One notice, once written with www and once without, is one notice.
+  const place = (state, u) => `${state} ${u.replace(/^https:\/\/www\./, 'https://')}`;
   const used = new Set(),
     own = [],
     byNotice = new Map(),
     byPost = new Map(vacancies.filter((v) => v.post).map((v) => [v.post, v]));
   for (const v of vacancies) {
-    const k = `${v.state} ${v.notice}`;
+    const k = place(v.state, v.notice);
     byNotice.set(k, byNotice.has(k) ? null : v);
   } // one address for several vacancies proves nothing
   for (const p of posts) {
-    const seen = byPost.get(p.slug) || (link(p, 'notification') && byNotice.get(`${p.state} ${link(p, 'notification')}`));
+    const seen = byPost.get(p.slug) || (link(p, 'notification') && byNotice.get(place(p.state, link(p, 'notification'))));
     if (p.cancelled && ['job', 'admission'].includes(p.type)) {
       if (seen) used.add(seen);
       else warn(`${p.slug}: यह भर्ती रद्द है। देखें कि "भर्ती सूची" में इसी की छोटी लाइन तो नहीं बची`);
@@ -218,14 +220,14 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       twin = seen && !used.has(seen) ? seen : null;
     if (twin) used.add(twin);
     const guess = [
-      ['applyStart', 'शुरू होने की'],
-      ['applyEnd', 'आखिरी'],
+      ['applyStart', 'Form शुरू होने की तारीख'],
+      ['applyEnd', 'Last Date'],
     ]
       .filter(([k]) => p.tentative.includes(k))
       .map(([, n]) => n)
       .join(' और ');
     const fee = guess
-      ? `फॉर्म की ${guess} तारीख संभावित है`
+      ? `${guess} संभावित`
       : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd
         ? `Fee ${dateHi(p.dates.feeEnd)} तक ही जमा होगी`
         : '';

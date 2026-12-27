@@ -12,10 +12,10 @@ const inner = (h1, sub, crumbs, body) => html`${band(h1, sub, crumbs)}<div class
 export function textPage(ctx, { slug, name, hi, desc, text }) {
   const crumbs = [[`/${slug}/`, name]];
   return layout(ctx, {
-    title: `${name}: ${hi}`,
+    title: hi ? `${name}: ${hi}` : name,
     desc,
     path: `/${slug}/`,
-    body: inner(duo(name, hi), '', crumbs, html`<article class="prose page">${md(text)}</article>`),
+    body: inner(hi ? duo(name, hi) : name, '', crumbs, html`<article class="prose page">${md(text)}</article>`),
     crumbs,
     ads: false,
   });
