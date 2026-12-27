@@ -1,8 +1,9 @@
-import { html, raw, dateHi } from '../lib/util.mjs';
+import { html, raw, dateHi, langOf, daysBetween, HI_MONTHS } from '../lib/util.mjs';
 import { md } from '../lib/markdown.mjs';
 import { STATES, QUALS, MOVED_LIST } from '../lib/taxonomy.mjs';
+import { isMonth, monthOf } from '../lib/exams.mjs';
 import { layout, band } from './layout.mjs';
-import { icon, comingExams, longDay, weekday } from './parts.mjs';
+import { icon, comingExams, shortDay, weekday } from './parts.mjs';
 import { EDU } from './vacancies.mjs';
 
 /** An inner page: the band with its name, then the text. */
@@ -72,12 +73,24 @@ export function realSitePage(ctx) {
 <section class="lvl"><h2>.gov.in के बाहर की जाँची हुई साइटें <i>${ctx.sites.length}</i></h2><p class="sub">कई बैंक, बोर्ड और विश्वविद्यालय दूसरे नाम से चलते हैं। इनका पता हमने किसी सरकारी पेज या छपे नोटिस से मिलाया है।</p><details><summary>पूरी सूची देखें</summary><ul class="line" id="hosts">${ctx.sites.map((s) => html`<li data-h="${s.domain}"><span>${s.name}</span><b>${s.domain}</b></li>`)}</ul></details></section>`) });
 }
 
-/** Exams still to come, month by month. Fills itself from the posts; the reader always lands on the post with the notice. */
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** "10 फरवरी, बुध", "2 से 6 फरवरी, मंगल से शनि", "मई से जून, महीना तय, तारीख बाकी". The heading above has said the year; another one is written out. */
+function examWhen(l, month) {
+  const name = (s) => HI_MONTHS[+s.slice(5, 7) - 1] + (s.slice(0, 4) === month.slice(0, 4) ? '' : ` ${s.slice(0, 4)}`), to = l.to > l.from ? l.to : '', guess = l.tentative ? ' (संभावित)' : '';
+  if (isMonth(l.from)) return `${to ? `${name(l.from)} से ${name(to)}, ` : ''}महीना तय, तारीख बाकी${guess}`;
+  const day = (s) => `${+s.slice(8)} ${name(s)}`; if (!to) return `${day(l.from)}, ${weekday(l.from)}${guess}`;
+  const span = `${l.from.slice(0, 7) === to.slice(0, 7) ? +l.from.slice(8) : day(l.from)} से ${day(to)}`;
+  return `${span}${daysBetween(l.from, to) < 7 ? `, ${weekday(l.from)} से ${weekday(to)}` : ''}${guess}`; // over several weeks "Tuesday to Saturday" would say something else
+}
+/** Exams still to come, month by month. With a post of our own the name leads there, otherwise the official notice stands beside it. */
 export function examPage(ctx) {
-  const list = comingExams(ctx), months = Object.groupBy(list, (p) => p.dates.examDate.slice(0, 7)), crumbs = [['/exam-calendar/', 'परीक्षा कैलेंडर']];
-  return layout(ctx, { title: `परीक्षा कैलेंडर: आने वाली सरकारी परीक्षाओं की तारीख`, desc: 'आने वाली सरकारी परीक्षाएँ तारीख के क्रम में, सरकारी नोटिस के लिंक वाली पूरी सूचना के साथ।', path: '/exam-calendar/', ads: false, crumbs, noindex: list.length < 3,
-    body: inner('परीक्षा कैलेंडर', 'जिन परीक्षाओं की तारीख सरकारी नोटिस में आ चुकी है, सिर्फ वही यहाँ हैं।', crumbs, html`${list.length ? Object.entries(months).map(([m, l]) => html`<section class="lvl"><h2>${dateHi(m + '-01').slice(2)}</h2><ul class="line">${l.map((p) => html`<li><b>${longDay(ctx, p.dates.examDate)}, ${weekday(p.dates.examDate)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}</b><span><a href="/${p.slug}/">${p.shortTitle || p.title}</a></span></li>`)}</ul></section>`) : html`<p class="empty">अभी किसी आने वाली परीक्षा की पक्की तारीख हमारे पास नहीं है। नोटिस आते ही यहीं दिखेगी।</p>`}
-<p class="note">परीक्षा कई दिन चले तो यहाँ पहला दिन लिखा है। अपना दिन और समय एडमिट कार्ड पर देखें। सूची ${dateHi(ctx.today)} को बनी।</p>`) });
+  const list = comingExams(ctx), months = Map.groupBy(list, (l) => monthOf(l, ctx.today)), states = [...Object.keys(STATES).filter((s) => s !== 'all-india'), 'all-india'].map((s) => [s, list.filter((l) => l.state === s)]).filter(([, l]) => l.length);
+  const years = [...Map.groupBy(list, (l) => monthOf(l, ctx.today).slice(0, 4))].sort((a, b) => b[1].length - a[1].length), name = `Exam Calendar ${years[0]?.[0] ?? ctx.year}`, crumbs = [['/exam-calendar/', 'Exam Calendar']]; // the year most of them fall in: in December that is the next one
+  const line = (l, month) => html`<li id="v-${l.id}"><b>${examWhen(l, month)}</b><div><h3${langOf(l.name)}>${l.page ? html`<a href="${l.page}">${l.name}</a>` : l.name}</h3>${l.nameHi && l.nameHi !== l.name ? html`<p class="n">${l.nameHi}</p>` : ''}<p>${l.state === 'all-india' || l.org.includes(STATES[l.state]) ? '' : `${STATES[l.state]}, `}${l.org}</p>${l.note ? html`<p>${l.note}</p>` : ''}</div>${l.page ? '' : html`<a href="${l.notice}" rel="noopener" target="_blank">सरकारी Notice<span class="vh">: ${l.name}</span></a>`}</li>`;
+  return layout(ctx, { title: `${name}: आने वाली सरकारी परीक्षाओं की Exam Date`, desc: 'आने वाली सरकारी परीक्षाओं की Exam Date, महीने के क्रम में (परीक्षा कैलेंडर)। हर परीक्षा के साथ सरकारी Notice का link या पूरी जानकारी।', path: '/exam-calendar/', ads: false, crumbs, noindex: list.length < 3,
+    body: inner(html`${name.replace(/ (?=\d)/, '\u00a0')} <span>(परीक्षा कैलेंडर)</span>`, 'यहाँ सिर्फ वे परीक्षाएँ हैं, जिनकी Exam Date या महीना सरकारी Notice में आ चुका है।', crumbs, html`${list.length ? html`${states.length > 1 ? html`<div class="states"><details><summary>अपने राज्य (State) की परीक्षाएँ देखें</summary><dl class="by">${states.map(([s, own]) => html`<dt>${STATES[s]}</dt>${own.map((l) => html`<dd><a href="#v-${l.id}"><i${langOf(l.name)}>${l.name}</i><b>${isMonth(l.from) ? HI_MONTHS[+l.from.slice(5) - 1] : shortDay(l.from)}</b></a></dd>`)}`)}</dl></details></div>` : ''}
+${[...months].map(([m, own]) => html`<section class="lvl"><h2>${EN_MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)} <i>${HI_MONTHS[+m.slice(5) - 1]}</i></h2><ul class="cal">${own.map((l) => line(l, m))}</ul></section>`)}` : html`<p class="empty">अभी किसी आने वाली परीक्षा की Exam Date हमारे पास नहीं है। सरकारी Notice आते ही यहीं दिखेगी। तब तक <a href="/sabhi-bharti/">खुली भर्तियाँ</a> देखें।</p>`}
+<p class="note">"संभावित" का मतलब: Notice में यह तारीख पक्की नहीं है, बदल सकती है। परीक्षा कई दिन चले और आखिरी दिन न लिखा हो, तो यहाँ पहला दिन है। अपना दिन, समय और Exam Centre अपने Admit Card पर देखें। यह सूची ${dateHi(ctx.today)} को बनी।</p>`) });
 }
 
 /** Kept on the phone by sw.js and shown when there is no connection and no copy of the page that was asked for. */

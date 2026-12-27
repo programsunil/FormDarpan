@@ -57,12 +57,6 @@ ${daysCell(ctx, r)}
 export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
 /** The same facts for the browser, with short names because there are many of them. */
 export const packed = (r) => { const o = { i: r.id, t: shortName(r.titleHi), o: whoText(r), s: r.state, l: r.level, k: r.kind, q: r.quals, n: r.posts || 0, b: r.applyStart, e: r.applyEnd, u: r.notice, a: r.apply, m: r.mode, w: r.note, d: r.advt, g: r.page || '', p: r.was || '', c: r.checkedOn || '', h: r.checkedBy === 'owner' ? 1 : '', x: `${r.org} ${r.title}` }; for (const k of Object.keys(o)) if (o[k] === '') delete o[k]; return o; };
-const examsOf = new WeakMap();
-/** Exams that are still to come, by date. Two posts about the same exam on the same day are one line; the newer post wins.
-    Every page asks for this list (the menu needs it), so it is made once per build. */
-export function comingExams(ctx) {
-  if (examsOf.has(ctx)) return examsOf.get(ctx);
-  const seen = new Set(), list = [];
-  for (const p of ctx.posts) { const d = p.dates.examDate, k = `${p.exam || p.slug} ${d}`; if (p.cancelled || !isDate(d) || d < ctx.today || seen.has(k)) continue; seen.add(k); list.push(p); }
-  examsOf.set(ctx, list.sort((a, b) => a.dates.examDate.localeCompare(b.dates.examDate))); return list;
-}
+/** Exams that are still to come, in order of time: rows of content/exams.json and exams of our own posts, each once (examLines() in lib/exams.mjs).
+    Every page asks for this list (the menu needs it), so build.mjs makes it once. */
+export const comingExams = (ctx) => ctx.exams;

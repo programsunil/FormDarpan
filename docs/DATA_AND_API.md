@@ -392,3 +392,32 @@ No automatic deletion exists for history, trash or the log.
 | Redirects in the panel | They are written by hand in `content/pages/redirects.json` (section 4). Without an entry a trashed post's address gives 404 after publishing |
 | Database alerts | No database |
 | OpenAPI file | This page is the inventory; the only client is the panel's own script |
+
+## 9. Exam calendar
+
+`content/exams.json` is `{ "v": 1, "items": [row] }`, up to 500 rows (`MAX_EXAMS` in `src/lib/exams.mjs`). Dates of coming exams that have no full post, or whose post does not say everything. No file is an empty list. `v` has its own count (`EXAMS_SHAPE`), apart from `SHAPE` in section 1; a file without it counts as 1, any other number is refused. Written by hand; the panel cannot edit it. Fields: `cleanExam()`. Checks: `checkExam()`.
+
+| Field | Type and limit | Rule |
+|---|---|---|
+| `id` | slug | Required, unique. The jump address of the line is `#v-<id>` |
+| `exam` | text, 90 | Required. The name people search, in English letters; Hindi letters are an error. Shown first |
+| `examHi` | text, 120 | Required, with Hindi letters. Shown smaller below |
+| `org` | text, 120 | Required, Hindi name of the body |
+| `state` | key of `STATES` | Required |
+| `from` | date, or month `YYYY-MM` | Required. A month only when the official calendar names no day; the page then always says "महीना तय, तारीख बाकी" |
+| `to` | the same kind as `from`, or empty | Last day, or last month ("May-June"). Not before `from`, not over 200 days after it |
+| `tentative` | `true` or `false` | Required, anything else is an error. Shown as "(संभावित)" |
+| `notice` | address, 900 | Required. The same rules as `notice` of a vacancy: `https://`, official or listed host, not on `UNSAFE`, no short link, no dead old address |
+| `noticeDate` | date or empty | Day printed on the notice. Not in the future; after `checkedOn` is a warning |
+| `checkedOn` | date | Required, not in the future. An exam that was already over on this day is an error: the year is wrong |
+| `post` | slug or empty | Our post about this exam. An unknown one gives a warning and the link to the notice |
+| `note` | text, 160 | One short sentence for readers |
+
+Differences to the vacancies: **a wrong row stops the build**, and all wrong rows are named with their `id`; a wrong vacancy is only left out. Too long text is an error, it is never cut. `from` more than two years ahead is an error.
+
+- **Over.** `openExams()` drops a row at the build after its last day, or after its last month. A row that is over is still checked, except for its link. An exam that runs today stands under the present month.
+- **One line per exam.** `examLines()` joins the rows with the exams of our published posts (`dates.examDate`). A row belongs to a post when `post` names it, or when `id` is the slug or the `exam` of the post. The link then leads to the post; names, last day and note come from the row. If the days differ, the page shows the day of the post and the build warns. If a post stands for two stages (Tier 1 and Tier 2), give each stage a row with the same `post`. The exam of a cancelled post is not shown, with a warning.
+- **Sites that want to be asked first** (`askFirst()`): their rows stay off the live site as vacancies do, with a warning.
+- `build()` makes the list once (`ctx.exams`), because the menu of every page asks whether it is empty. Page: `examPage()` in `src/templates/pages.mjs`. Hidden from search engines below three exams. `lastmod` in the site map is the newest `checkedOn`.
+
+Tests: `exams`, and "exam calendar" in `realsite`.
