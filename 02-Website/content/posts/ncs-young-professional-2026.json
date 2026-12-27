@@ -1,0 +1,363 @@
+{
+  "slug": "ncs-young-professional-2026",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "NCS Young Professional 2026: 140 पद, Last Date 25 जनवरी",
+  "titleHi": "राष्ट्रीय करियर सेवा (NCS) में Young Professional, श्रम और रोज़गार मंत्रालय",
+  "shortTitle": "NCS Young Professional 2026 (140 पद)",
+  "org": "रोज़गार महानिदेशालय (DGE), श्रम और रोज़गार मंत्रालय, भारत सरकार",
+  "advtNo": "",
+  "state": "all-india",
+  "quals": [
+    "graduate",
+    "pg"
+  ],
+  "exam": "dge-ncs-young-professional-2026",
+  "totalPosts": 140,
+  "summary": "सिर्फ 3 साल की Graduation वाले यह Form नहीं भर सकते: PG या कम से कम 4 साल की Graduation, 1 साल का काम का अनुभव और 10वीं से हर Exam में 50% अंक चाहिए। देश भर में 140 पद हैं (Bihar 5, UP 9), ₹60,000 महीना, पर यह Contract है, पक्की सरकारी नौकरी नहीं। Form की Last Date 25 जनवरी 2027 है।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "2027-01-25",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form शुरू होने की तारीख",
+      "text": "NCS के Page पर नहीं दी गई। 28 दिसंबर 2026 को Page पर Apply Online का बटन मौजूद था"
+    },
+    {
+      "label": "Form बंद होने का समय",
+      "text": "Page पर सिर्फ तारीख 25 जनवरी 2027 है, समय नहीं दिया गया"
+    },
+    {
+      "label": "उम्र किस दिन तक की गिनी जाएगी",
+      "text": "Form की Last Date, 25 जनवरी 2027"
+    },
+    {
+      "label": "Aptitude Test और Interview",
+      "text": "तारीख नहीं दी गई"
+    }
+  ],
+  "fees": [
+    {
+      "label": "सभी वर्ग",
+      "amount": "NCS के Page और Guidelines में कोई Fee नहीं लिखी"
+    }
+  ],
+  "feeNote": "Interview के लिए बुलाए गए तो टिकट दिखाने पर आने-जाने का असली किराया वापस मिलेगा, पर ज़्यादा से ज़्यादा Train के Sleeper Class के किराए तक। Aptitude Test के लिए आने-जाने का खर्च नहीं मिलेगा।",
+  "age": {
+    "asOn": "2027-01-25",
+    "maxOn": "",
+    "min": 22,
+    "max": 35,
+    "note": "उम्र Form की Last Date, 25 जनवरी 2027, को 22 से 35 साल के बीच हो। NCS के Page और Guidelines में किसी भी वर्ग के लिए उम्र की छूट नहीं लिखी है। जिनके 35 साल पूरे हो चुके हैं और 36 नहीं हुए, उनके बारे में Page पर साफ नहीं लिखा; Form में 35 साल से ज़्यादा उम्र पर रोक है।"
+  },
+  "tables": [
+    {
+      "title": "Hindi वाले राज्यों में पद (संभावित)",
+      "head": [
+        "राज्य",
+        "पद"
+      ],
+      "rows": [
+        [
+          "Uttar Pradesh",
+          "9"
+        ],
+        [
+          "Rajasthan",
+          "9"
+        ],
+        [
+          "Bihar",
+          "5"
+        ],
+        [
+          "Jharkhand",
+          "5"
+        ],
+        [
+          "Madhya Pradesh",
+          "5"
+        ],
+        [
+          "Chhattisgarh",
+          "4"
+        ],
+        [
+          "Haryana",
+          "2"
+        ],
+        [
+          "Uttarakhand",
+          "2"
+        ],
+        [
+          "Delhi",
+          "1"
+        ],
+        [
+          "Himachal Pradesh",
+          "1"
+        ],
+        [
+          "इन राज्यों का जोड़",
+          "43"
+        ]
+      ]
+    },
+    {
+      "title": "बाकी राज्यों में पद (संभावित)",
+      "head": [
+        "राज्य",
+        "पद"
+      ],
+      "rows": [
+        [
+          "Odisha",
+          "11"
+        ],
+        [
+          "Andhra Pradesh",
+          "8"
+        ],
+        [
+          "Karnataka",
+          "7"
+        ],
+        [
+          "Maharashtra",
+          "7"
+        ],
+        [
+          "Tamil Nadu",
+          "7"
+        ],
+        [
+          "Jammu & Kashmir",
+          "6"
+        ],
+        [
+          "Telangana",
+          "6"
+        ],
+        [
+          "West Bengal",
+          "6"
+        ],
+        [
+          "Assam",
+          "5"
+        ],
+        [
+          "Gujarat",
+          "5"
+        ],
+        [
+          "Nagaland",
+          "4"
+        ],
+        [
+          "Arunachal Pradesh",
+          "3"
+        ],
+        [
+          "Kerala",
+          "3"
+        ],
+        [
+          "Punjab",
+          "3"
+        ],
+        [
+          "Ladakh",
+          "2"
+        ],
+        [
+          "Meghalaya",
+          "2"
+        ],
+        [
+          "Mizoram",
+          "2"
+        ],
+        [
+          "Puducherry",
+          "2"
+        ],
+        [
+          "Sikkim",
+          "2"
+        ],
+        [
+          "Tripura",
+          "2"
+        ],
+        [
+          "Andaman & Nicobar Islands",
+          "1"
+        ],
+        [
+          "Goa",
+          "1"
+        ],
+        [
+          "Lakshadweep",
+          "1"
+        ],
+        [
+          "Manipur",
+          "1"
+        ],
+        [
+          "इन राज्यों का जोड़",
+          "97"
+        ],
+        [
+          "पूरे देश में कुल",
+          "140"
+        ]
+      ]
+    },
+    {
+      "title": "Aptitude Test का तरीका (Computer पर, Objective सवाल)",
+      "head": [
+        "विषय",
+        "अंक"
+      ],
+      "rows": [
+        [
+          "Computer और Technology (MS Office, Excel, Internet, Cyber Security, AI)",
+          "20"
+        ],
+        [
+          "English",
+          "20"
+        ],
+        [
+          "General Awareness, NCS योजना और रोज़गार से जुड़ी जानकारी",
+          "20"
+        ],
+        [
+          "Data Interpretation और Maths",
+          "20"
+        ],
+        [
+          "Reasoning",
+          "20"
+        ],
+        [
+          "कुल",
+          "100"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Form की जाँच: Qualification, अनुभव, अंक और उम्र पूरी है या नहीं।",
+    "Test के लिए छँटनी, हर राज्य की अलग। Form ज़्यादा आए तो पढ़ाई, अनुभव, Certificate और Computer की जानकारी के आधार पर कुछ ही लोग Test के लिए बुलाए जाएँगे।",
+    "Aptitude Test: Online, Objective, 100 अंक। समय, Negative Marking और पास होने के अंक Page पर नहीं दिए गए। Guidelines के अनुसार ये बातें Test से पहले बताई जाएँगी।",
+    "Interview के लिए छँटनी: आम तौर पर एक पद पर ज़्यादा से ज़्यादा 5 लोग बुलाए जाएँगे।",
+    "Interview: बातचीत, काम की समझ, अनुभव और सीखने की क्षमता देखी जाएगी।",
+    "Final Merit List: Aptitude Test का 70% और Interview का 30%। हर राज्य की List अलग बनेगी।",
+    "Original कागज़ों की जाँच और Medical Fitness Certificate के बाद ही काम शुरू होगा।"
+  ],
+  "howTo": [
+    "ncs.gov.in/yp-registration खोलें और पूरी जानकारी पढ़ें। नीचे \"Read all eligibility conditions and the Guidelines carefully before applying\" पर टिक करें, तभी \"Apply Online\" बटन चलेगा। आगे Form के चार हिस्से हैं। वहाँ कुछ अलग लिखा मिले तो Form में लिखी बात मानें।",
+    "Personal Information: नाम, माता-पिता का नाम, जन्मतिथि, वर्ग और पता भरें। मोबाइल नंबर और Email, दोनों OTP से Verify करने होंगे। मोबाइल नंबर Verify होने के बाद ही फाइलें Upload होंगी।",
+    "Photo और Signature Upload करें: JPG या PNG, हर फाइल 5 MB तक। CV भी लगाना है: PDF, JPG या PNG, 5 MB तक। Photo का Pixel वाला Size Page पर नहीं दिया गया।",
+    "Educational Qualification: 10वीं, 12वीं और Graduation, तीनों अलग-अलग जोड़ें। Graduation 4 साल से कम की है तो PG भी जोड़ना ज़रूरी है। हर एक की Marksheet या Certificate Upload करें (PDF, JPG या PNG, 5 MB तक)।",
+    "Work Experience: संस्था का नाम, पद, शुरू और खत्म होने की तारीख और काम का ब्योरा भरें। हर नौकरी का Experience Certificate Upload करना है। Salary Slip लगाने की जगह भी है।",
+    "Other Details: एक राज्य चुनें और Test का शहर चुनें। आपका राज्य List में न दिखे तो Form जमा करने से पहले NCS की Helpline 1514 पर पूछें। फिर भाषाएँ (पढ़ना, लिखना, बोलना) और Computer की जानकारी भरें।",
+    "चारों घोषणाओं पर टिक करें और पूरा Form एक बार फिर पढ़ें। \"Confirm & Submit\" दबाने के बाद कुछ नहीं बदलेगा।",
+    "स्क्रीन पर आया Reference Number लिख लें और \"Download PDF\" से Form की कॉपी रख लें।"
+  ],
+  "documents": [
+    "Photo और Signature (JPG या PNG, 5 MB तक)",
+    "CV",
+    "10वीं, 12वीं, Graduation और PG की Marksheet या Certificate",
+    "Experience Certificate, और Salary Slip अगर हो",
+    "Professional Certificate, अगर Form में लिखा है",
+    "जाँच के समय Original: जन्मतिथि का प्रमाण, पहचान पत्र, पढ़ाई और अनुभव के कागज़, वर्ग का Certificate (जिस पर लागू हो)",
+    "Interview का किराया वापस लेने के लिए यात्रा का टिकट",
+    "काम शुरू करने से पहले Medical Fitness Certificate"
+  ],
+  "body": "## Qualification की शर्तें, ध्यान से देखें\n- PG, या कम से कम 4 साल की Graduation। विषय की कोई शर्त नहीं लिखी है।\n- 3 साल की BA, BSc या BCom के साथ PG भी हो, तो Form भर सकते हैं। सिर्फ 3 साल की Graduation काफी नहीं है।\n- 10वीं, 12वीं, Graduation और PG, जो भी किया है, हर एक में कम से कम 50% अंक। एक में भी कम हैं तो Form नहीं भर सकते। किसी वर्ग के लिए अंकों की छूट नहीं लिखी है।\n- काम से जुड़ा कम से कम 1 साल का अनुभव। Part-time काम, Internship और पढ़ाई के दौरान का काम नहीं गिना जाएगा। अनुभव Registered संस्था का हो और उसकी जाँच हो सके।\n- PhD वालों का काम से जुड़ा Research, 3 साल तक, अनुभव में गिना जा सकता है।\n- English अच्छी आनी चाहिए। साथ में Hindi या एक क्षेत्रीय भाषा पढ़ना, लिखना और बोलना आना चाहिए। जो राज्य चुनेंगे, वहाँ की भाषा आनी ज़रूरी है।\n- MS Office, खासकर Excel और PowerPoint, चलाना आना चाहिए।\n## Young Professional का काम क्या है\n- Model Career Centre, Career Lounge, NICS या DGE में रहकर नौकरी ढूँढने वालों और कंपनियों को NCS Portal से जोड़ना।\n- Job Fair और भर्ती कैंप लगवाना, कॉलेजों और कंपनियों से संपर्क करना।\n- Career की सलाह दिलाने में मदद करना और इलाके में किस काम की माँग है, इसका पता लगाना।\n- Centre के काम का हिसाब और रिपोर्ट बनाना।\n## पैसा\n- ₹60,000 महीना, इसी में ₹500 फोन और इंटरनेट के हैं।\n- ₹2,000 महीना स्थानीय आने-जाने के लिए अलग से।\n- काम ठीक रहा तो हर साल ₹5,000 की बढ़ोतरी।\n## Contract की शर्तें\n- पहले 3 साल, फिर एक-एक साल करके दो बार बढ़ सकता है। कुल 5 साल से ज़्यादा नहीं। बढ़ना काम की जाँच और योजना के चलते रहने पर निर्भर है।\n- शुरू के 3 महीने Probation के हैं। 3 हफ्ते तक की Training होगी।\n- इससे पक्की सरकारी नौकरी का कोई हक नहीं बनता।\n- बीच में छोड़ना हो तो 1 महीने पहले बताना होगा, या 1 महीने का पैसा देना होगा। सरकार भी 1 महीने की सूचना या पैसे पर हटा सकती है।\n- साल में 18 दिन की छुट्टी, सरकारी (Gazetted) छुट्टियाँ अलग। बची छुट्टी अगले साल नहीं जुड़ेगी। महिलाओं को कानून के अनुसार मातृत्व छुट्टी, अगर पिछले 12 महीनों में कम से कम 80 दिन काम किया हो।\n## राज्य चुनने से पहले\n- एक ही राज्य चुन सकते हैं और Merit List उसी राज्य की लगेगी।\n- राज्य के अंदर कौन सा जिला मिलेगा, यह विभाग तय करेगा। बाद में उसी राज्य में Transfer भी हो सकता है।\n- वर्ग के हिसाब से पदों का बँटवारा या आरक्षण Page पर नहीं दिया गया। Form में General, OBC, SC और ST का विकल्प है।\n- 140 पद संभावित हैं, यानी संख्या बदल सकती है।\n- Test किन शहरों में होगा, यह Page और Guidelines में नहीं दिया गया। शहर की पसंद Form में भरनी है, पर आखिरी फैसला विभाग का होगा।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Online Form और पूरी जानकारी (NCS)",
+      "url": "https://ncs.gov.in/yp-registration",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Guidelines: सभी शर्तें (PDF, अंग्रेज़ी)",
+      "url": "https://dge.gov.in/sites/default/files/2026-12/Guidelines_for_Engagement_of_YPs_2026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Annexure-I: किस राज्य में कितने पद (PDF)",
+      "url": "https://ncs.gov.in/assets/pdf/yp-annexure-i-state-wise-vacancies.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "रोज़गार महानिदेशालय (DGE) की Website",
+      "url": "https://dge.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "3 साल की BA, BSc या BCom वाले Form भर सकते हैं?",
+      "a": "सिर्फ 3 साल की Graduation पर नहीं। साथ में PG होना चाहिए। Graduation 4 साल या ज़्यादा की हो, जैसे 4 साल की B.Tech, तो PG के बिना भी भर सकते हैं। 1 साल का अनुभव और हर Exam में 50% अंक दोनों हाल में चाहिए।"
+    },
+    {
+      "q": "क्या Fresher Form भर सकते हैं?",
+      "a": "नहीं। कम से कम 1 साल का अनुभव चाहिए, और Internship, Part-time या पढ़ाई के साथ किया काम नहीं गिना जाएगा।"
+    },
+    {
+      "q": "क्या यह पक्की सरकारी नौकरी है?",
+      "a": "नहीं, यह Contract है। पहले 3 साल और ज़्यादा से ज़्यादा 5 साल। इसके आधार पर पक्की नौकरी का दावा नहीं किया जा सकता।"
+    },
+    {
+      "q": "क्या Bihar का व्यक्ति UP या Delhi के लिए Form भर सकता है?",
+      "a": "Page पर उस राज्य का निवासी होने की शर्त नहीं लिखी है। शर्त यह है कि वहाँ की भाषा आती हो। पर एक ही राज्य चुन सकते हैं, और चयन उसी राज्य के पदों पर होगा।"
+    },
+    {
+      "q": "SC, ST, OBC या महिलाओं को उम्र या अंकों में छूट है?",
+      "a": "NCS के Page और Guidelines में ऐसी कोई छूट नहीं लिखी है। पूछना हो तो NCS की Toll Free Helpline 1514 है।"
+    }
+  ],
+  "practice": [],
+  "sources": [
+    {
+      "name": "NCS का Young Professional भर्ती Page",
+      "url": "https://ncs.gov.in/yp-registration"
+    },
+    {
+      "name": "Annexure-I: राज्यों के हिसाब से पद",
+      "url": "https://ncs.gov.in/assets/pdf/yp-annexure-i-state-wise-vacancies.pdf"
+    },
+    {
+      "name": "DGE की Guidelines for Engagement of Young Professionals, 2026",
+      "url": "https://dge.gov.in/sites/default/files/2026-12/Guidelines_for_Engagement_of_YPs_2026.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "publishedOn": "",
+  "updatedOn": "2026-12-28",
+  "changes": []
+}

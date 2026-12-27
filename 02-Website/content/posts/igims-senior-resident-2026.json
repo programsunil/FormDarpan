@@ -1,0 +1,805 @@
+{
+  "slug": "igims-senior-resident-2026",
+  "type": "job",
+  "status": "published",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "IGIMS Patna Senior Resident 2026: 195 पद, Last Date 11 जनवरी",
+  "titleHi": "इंदिरा गांधी आयुर्विज्ञान संस्थान, पटना में Senior Resident के 195 पद",
+  "shortTitle": "IGIMS Senior Resident भर्ती 2026 (195 पद)",
+  "org": "इंदिरा गांधी आयुर्विज्ञान संस्थान (IGIMS), पटना",
+  "advtNo": "06/Senior Resident/IGIMS/Estt./2026",
+  "state": "bihar",
+  "quals": [
+    "medical"
+  ],
+  "exam": "igims-senior-resident-2026",
+  "totalPosts": 195,
+  "summary": "यह भर्ती सिर्फ PG कर चुके डॉक्टरों के लिए है: संबंधित या उससे जुड़े विषय में MD या MS चाहिए, सिर्फ MBBS से काम नहीं चलेगा। IGIMS Patna के 41 विभागों में Senior Resident (Non Academic) के 195 पद हैं, 3 साल के लिए। आरक्षण सिर्फ Bihar के निवासी को मिलेगा। Form Online नहीं है: भरा हुआ Form 11 जनवरी 2027 को दोपहर 3 बजे तक डाक या Courier से संस्थान में पहुँच जाना चाहिए।",
+  "dates": {
+    "applyStart": "",
+    "applyEnd": "2027-01-11",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form पहुँचने का समय",
+      "text": "11 जनवरी 2027 को दोपहर 3 बजे तक। यह पहुँचने का समय है, डाक में डालने का नहीं"
+    },
+    {
+      "label": "Notice की तारीख",
+      "text": "16 दिसंबर 2026। Form भेजना किस दिन से शुरू है, यह अलग से नहीं लिखा"
+    },
+    {
+      "label": "Exam और Interview",
+      "text": "Notice में तारीख नहीं दी गई। सूचना ईमेल या igims.org पर आएगी"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General (UR), EWS और BC",
+      "amount": "₹1,000"
+    },
+    {
+      "label": "EBC, SC, ST और PwBD (दिव्यांग)",
+      "amount": "₹250"
+    }
+  ],
+  "feeNote": "Fee सिर्फ Demand Draft से, जो \"Director, IGIMS, Patna\" के नाम बना हो और Patna में देय (payable at Patna) हो। Draft के बिना Form रद्द होगा। हर विभाग के Form के साथ अलग Draft लगेगा। महिलाओं के लिए Fee में अलग छूट Notice में नहीं लिखी है। Fee किसी हाल में वापस नहीं होगी।",
+  "age": {
+    "asOn": "2027-01-11",
+    "maxOn": "",
+    "min": null,
+    "max": 45,
+    "note": "उम्र 11 जनवरी 2027 को गिनी जाएगी। कम से कम उम्र Notice में नहीं दी गई। छूट Bihar सरकार के नियम से: SC/ST को 5 साल (50 साल तक), BC/EBC को 3 साल (48 साल तक) और हर वर्ग की महिला को 3 साल (48 साल तक)। PwBD और सरकारी संस्थान में काम करने वालों को भी नियम के अनुसार छूट है, पर कितने साल की, यह Notice में नहीं दिया गया। दो छूट जुड़ेंगी या नहीं, यह भी नहीं लिखा है।"
+  },
+  "tables": [
+    {
+      "title": "विभाग और वर्ग के हिसाब से पद (27 विभाग)",
+      "head": [
+        "विभाग",
+        "UR",
+        "EWS",
+        "BC",
+        "EBC",
+        "SC",
+        "ST",
+        "महिला",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Anatomy",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Anaesthesia",
+          "4",
+          "2",
+          "3",
+          "2",
+          "2",
+          "0",
+          "4",
+          "17"
+        ],
+        [
+          "Anaesthesia (Trauma & Emergency)",
+          "2",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "5"
+        ],
+        [
+          "Biochemistry",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "E.N.T",
+          "2",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Forensic Medicine",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Hematology",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Nuclear Medicine",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Microbiology",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Obs. & Gynecology",
+          "2",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "5"
+        ],
+        [
+          "Reproductive Medicine",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Gynecological Oncology",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Ophthalmology",
+          "6",
+          "2",
+          "3",
+          "3",
+          "3",
+          "0",
+          "10",
+          "27"
+        ],
+        [
+          "Orthopedics",
+          "2",
+          "0",
+          "1",
+          "2",
+          "1",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "Pharmacology",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Pathology",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "5"
+        ],
+        [
+          "Physical Medicine & Rehabilitation",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Virology",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Palliative Care",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Pediatrics",
+          "2",
+          "1",
+          "0",
+          "1",
+          "1",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "Community Medicine",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "2"
+        ],
+        [
+          "Radiation Oncology",
+          "0",
+          "0",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Radiology",
+          "3",
+          "1",
+          "2",
+          "3",
+          "2",
+          "0",
+          "1",
+          "12"
+        ],
+        [
+          "Physiology",
+          "1",
+          "0",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "4"
+        ],
+        [
+          "Chest & T.B",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Psychiatry",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Skin & V.D",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "कुल",
+          "37",
+          "10",
+          "14",
+          "21",
+          "23",
+          "3",
+          "16",
+          "124"
+        ]
+      ]
+    },
+    {
+      "title": "Medicine वाले विभाग: Experience Certificate General Medicine का मिलेगा",
+      "head": [
+        "विभाग",
+        "UR",
+        "EWS",
+        "BC",
+        "EBC",
+        "SC",
+        "ST",
+        "महिला",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "General Medicine",
+          "1",
+          "0",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "4"
+        ],
+        [
+          "General Medicine (Emergency)",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Cardiology",
+          "2",
+          "1",
+          "2",
+          "2",
+          "1",
+          "0",
+          "1",
+          "9"
+        ],
+        [
+          "Medical Oncology",
+          "2",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Gastroenterology",
+          "2",
+          "0",
+          "1",
+          "1",
+          "2",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "Endocrinology",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Neuro-Medicine",
+          "2",
+          "0",
+          "1",
+          "1",
+          "1",
+          "0",
+          "1",
+          "6"
+        ],
+        [
+          "कुल",
+          "11",
+          "1",
+          "5",
+          "7",
+          "7",
+          "0",
+          "2",
+          "33"
+        ]
+      ]
+    },
+    {
+      "title": "Surgery वाले विभाग: Experience Certificate General Surgery का मिलेगा",
+      "head": [
+        "विभाग",
+        "UR",
+        "EWS",
+        "BC",
+        "EBC",
+        "SC",
+        "ST",
+        "महिला",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "General Surgery",
+          "4",
+          "2",
+          "2",
+          "2",
+          "2",
+          "0",
+          "4",
+          "16"
+        ],
+        [
+          "General Surgery (Emergency)",
+          "2",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Cardio Thoracic Vascular Surgery",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Neuro-Surgery",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Surgical Oncology",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "Urology",
+          "2",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "4"
+        ],
+        [
+          "G.I. Surgery",
+          "2",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "2",
+          "7"
+        ],
+        [
+          "कुल",
+          "13",
+          "3",
+          "3",
+          "7",
+          "6",
+          "0",
+          "6",
+          "38"
+        ]
+      ]
+    },
+    {
+      "title": "महिलाओं के 24 पद किस विभाग में हैं",
+      "head": [
+        "विभाग",
+        "UR",
+        "EWS",
+        "BC",
+        "EBC",
+        "SC",
+        "WBC",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Anaesthesia",
+          "2",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "4"
+        ],
+        [
+          "Anaesthesia (Trauma & Emergency)",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Ophthalmology",
+          "4",
+          "1",
+          "1",
+          "2",
+          "1",
+          "1",
+          "10"
+        ],
+        [
+          "Radiology",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Cardiology",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Neuro-Medicine",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "General Surgery",
+          "2",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "4"
+        ],
+        [
+          "G.I. Surgery",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "कुल",
+          "13",
+          "1",
+          "1",
+          "4",
+          "2",
+          "3",
+          "24"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Exam: लिखित, 80 अंक। कितने सवाल होंगे, कितना समय मिलेगा और गलत जवाब पर अंक कटेंगे या नहीं, यह Notice में नहीं दिया गया।",
+    "Interview (Viva): 20 अंक, Exam के बाद।",
+    "Exam और Interview के आधार पर संस्थान की Selection Committee चयन करेगी।",
+    "Interview या कागज़ों की जाँच के समय सारे Original Certificate दिखाने होंगे।",
+    "Emergency Medicine की Qualification वाले पदों का Interview अलग होगा।",
+    "Notice में साफ लिखा है कि Interview में शामिल होने से नियुक्ति का हक नहीं बनता।"
+  ],
+  "howTo": [
+    "Notice की PDF का Print निकालें। Form उसी में है: PDF के Page 5 पर Form, Page 6 और 7 पर Admit Card का Format, Page 8 पर List of Enclosures।",
+    "जितने विभाग, उतने Form। एक से ज़्यादा विभाग चुन रहे हैं तो हर विभाग का Form, Draft और कागज़ अलग रखें। Form के कॉलम 13 में उन सब विभागों के नाम भी क्रम से लिखें, वहाँ 4 नाम की जगह है।",
+    "₹1,000 या ₹250 का Demand Draft \"Director, IGIMS, Patna\" के नाम बनवाएँ, जो Patna में देय हो। कॉलम 15 में Bank का नाम, जगह, तारीख, Draft नंबर और रकम लिखें।",
+    "Form भरकर हाल की Passport साइज़ Photo चिपकाएँ और हर Page पर Signature करें। चालू मोबाइल नंबर और ईमेल लिखें, क्योंकि संस्थान सारी सूचना ईमेल या Website से देगा।",
+    "Page 6 पर Admit Card की दो कॉपी छपी हैं: Invigilator की और आपकी। दोनों भरें, दोनों पर हाल की Photo चिपकाएँ और Page 7 की घोषणा पर Signature करें। Page 6 की Signature वाली जगह खाली छोड़ें, वह Exam में Invigilator के सामने करना है। Roll Number, Exam Center और समय भी खाली छोड़ें, वह दफ्तर भरेगा।",
+    "नौकरी में हैं तो NOC लगाएँ और कॉलम 14 में अपने Employer के Signature कराएँ। NOC के बिना Interview में मौका नहीं मिलेगा। नौकरी में नहीं हैं तो लिखकर दें कि आप कहीं नौकरी या कोई Course नहीं कर रहे।",
+    "एक घोषणा भी लगाएँ: साल 2026-27 में किसी Medical College के लिए आपने Declaration Form भरा और NMC की टीम के सामने गए थे या नहीं।",
+    "सब फोटोकॉपी पर खुद Signature करें (Self-attested) और List of Enclosures में हर कागज़ के आगे निशान लगाएँ। Form अधूरा रहा या कागज़ कम हुए तो बिना बताए रद्द हो सकता है।",
+    "लिफाफे के ऊपर मोटे अक्षरों में Advt. No. 06/Senior Resident/IGIMS/Estt./2026 और पद का नाम लिखें।",
+    "Speed Post, Registered Post या Courier से भेजें: Director, Indira Gandhi Institute of Medical Sciences (IGIMS), Sheikhpura, Patna - 800014। 11 जनवरी 2027 को दोपहर 3 बजे के बाद पहुँचा Form नहीं लिया जाएगा।"
+  ],
+  "documents": [
+    "भरा हुआ Form, हर Page पर Signature के साथ",
+    "Demand Draft",
+    "दो कॉपी में भरा हुआ Admit Card, दोनों पर Photo",
+    "10th का Certificate (जन्मतिथि के लिए)",
+    "MBBS या BDS की Marksheet और Degree Certificate",
+    "MD, MS, DNB या MDS की Marksheet और Degree Certificate",
+    "State Medical Council या NMC का Registration Certificate, और Additional Registration का Certificate",
+    "SC/ST: जाति का Certificate, Circle Officer का बना हुआ, निवास (Residential) Certificate के साथ",
+    "BC/EBC: जाति का Certificate, और Bihar सरकार वाला Non-Creamy Layer Certificate (Form X), जो Interview की तारीख से 1 साल से ज़्यादा पुराना न हो। साथ में निवास Certificate",
+    "EWS Certificate, Circle Officer का, 1 अप्रैल 2026 के बाद और Interview की तारीख तक का बना हुआ, निवास Certificate के साथ",
+    "PwBD Certificate, अगर लागू हो, Bihar सरकार के तय किए अधिकारी का बना हुआ",
+    "नौकरी में हैं तो NOC। नहीं हैं तो नौकरी और Course न करने की लिखित घोषणा",
+    "NMC टीम वाली घोषणा (साल 2026-27)",
+    "Publication और Research के कागज़, और Experience Certificate, अगर हों",
+    "List of Enclosures (PDF का Page 8), निशान और Signature के साथ"
+  ],
+  "body": "## Qualification ठीक से समझ लें\n- NMC Act की Schedule I और II में शामिल Medical Qualification।\n- इसके साथ संबंधित विषय में, या उससे जुड़े (allied) Surgical या Medical विषय में MD या MS, जो NMC या DCI से मान्य हो।\n- DNB और MDS का नाम कागज़ों की सूची में है, पर Qualification वाली लाइन में सिर्फ MD/MS लिखा है। DNB या MDS वाले Form भेजने से पहले संस्थान से पूछ लें।\n- Emergency Medicine के लिए MD या DNB (Emergency Medicine)। ऐसे उम्मीदवार न मिलने पर MD Medicine वालों को भी देखा जाएगा। इसके लिए अलग Form और अलग Fee है।\n- केंद्र या राज्य की Medical Council में Registration ज़रूरी है।\n- PG का Result बाकी हो तो क्या होगा, इस पर Notice में कुछ नहीं लिखा है। Form के साथ PG की Marksheet और Degree Certificate माँगी गई है।\n## Bihar से बाहर के डॉक्टर ध्यान दें\n- Form भारत का कोई भी योग्य नागरिक भर सकता है, पर आरक्षण सिर्फ Bihar के निवासी (Domicile) को मिलेगा।\n- इसलिए UP या दूसरे राज्य वालों के लिए UR के 61 पद बचते हैं। महिलाओं के पद भी आरक्षण में आते हैं।\n- बाहर के SC, ST, BC, EBC और महिलाओं को उम्र की छूट मिलेगी या नहीं, यह Notice में साफ नहीं लिखा है। बाहर के SC, ST और EBC को ₹250 वाली Fee मिलेगी या नहीं, यह भी साफ नहीं है।\n## पदों की गिनती\n- पद UR 61, EWS 14, BC 22, EBC 35, SC 36, ST 3 और महिलाओं के 24 हैं। कुल 195।\n- इस Notice में महिलाओं के पद अलग कॉलम में हैं और कुल में जुड़े हुए हैं: UR 13, EWS 1, BC 1, EBC 4, SC 2 और WBC (पिछड़े वर्ग की महिला) 3।\n- PwBD के लिए 4% आरक्षण है, पर किस विभाग में, यह Notice में नहीं दिया गया।\n- पद घट या बढ़ सकते हैं। आरक्षण का मामला अदालत में है, इसलिए वर्ग वाले पद बदल भी सकते हैं।\n## वेतन और नौकरी की शर्तें\n- पहले साल ₹67,700, दूसरे साल ₹69,700 और तीसरे साल ₹71,800 महीना। इसके ऊपर NPA और नियम वाले भत्ते।\n- नौकरी 3 साल के लिए है।\n- Bond: बीच में छोड़ने पर जितने साल बाकी रहेंगे, हर साल के बदले एक महीने का वेतन जमा करना होगा। चुने जाने पर यह कानूनी Bond भरना है।\n- हर तरह की Private Practice मना है, Laboratory वाली भी। पकड़े जाने पर नौकरी जाएगी।\n- Campus में रहना ज़रूरी है। संस्थान मकान न दे पाए तो HRA मिलेगा।\n## Exam के दिन\n- Admit Card और Photo ID का Original साथ रखें: Aadhaar, Passport, Voter ID, PAN Card या Driving License। ID की फोटोकॉपी या मोबाइल में दिखाई Photo नहीं चलेगी।\n- अपना Pen और Pencil लाएँ। मोबाइल, घड़ी और Electronic सामान मना है।\n- Exam खत्म होने पर Admit Card की Invigilator वाली कॉपी जमा करें। जमा नहीं की तो हो सकता है कि आपके जवाब जाँचे ही न जाएँ।\n- मोटे सोल वाले जूते और बड़े बटन वाले कपड़े पहनकर न जाएँ।\n- मदद के लिए संस्थान के फोन नंबर: 0612-2297631 और 0612-2297099।",
+  "links": [
+    {
+      "kind": "notification",
+      "label": "पूरा Notice (PDF, 8 Page, Form इसी में है)",
+      "url": "https://www.igims.org/resources/uploads/TenderManagement/179741857799.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Form का Format: उसी PDF का Page 5",
+      "url": "https://www.igims.org/resources/uploads/TenderManagement/179741857799.pdf#page=5",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "IGIMS का Opportunity Page (भर्ती के सारे Notice)",
+      "url": "https://www.igims.org/opportunity",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "IGIMS की Website",
+      "url": "https://www.igims.org/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "क्या UP या दूसरे राज्य के डॉक्टर Form भर सकते हैं?",
+      "a": "हाँ, Notice भारत के सभी योग्य नागरिकों के लिए है। पर आरक्षण सिर्फ Bihar के निवासी को मिलेगा। बाहर वालों के लिए UR के 61 पद बचते हैं।"
+    },
+    {
+      "q": "11 जनवरी को Speed Post कर दिया तो चलेगा?",
+      "a": "नहीं। Form उस दिन दोपहर 3 बजे तक संस्थान में पहुँच जाना चाहिए। डाक या Courier की देरी की ज़िम्मेदारी संस्थान नहीं लेता, इसलिए रास्ते में लगने वाले दिन जोड़कर भेजें।"
+    },
+    {
+      "q": "दो विभागों के लिए एक ही Form चलेगा?",
+      "a": "नहीं। हर विभाग के लिए अलग Form, अलग Demand Draft और अलग कागज़ चाहिए। Form के कॉलम 13 में उन सब विभागों के नाम भी लिखने हैं।"
+    },
+    {
+      "q": "सिर्फ MBBS वाले भर सकते हैं?",
+      "a": "नहीं। संबंधित या उससे जुड़े विषय में MD या MS ज़रूरी है, और Medical Council में Registration भी।"
+    },
+    {
+      "q": "3 साल से पहले छोड़ दिया तो कितना पैसा देना होगा?",
+      "a": "जितने साल बाकी रहेंगे, हर साल के बदले एक महीने का वेतन। जैसे एक साल पूरा करके छोड़ा और दो साल बाकी हैं, तो दो महीने का वेतन। इसका Bond चुने जाने पर भरना है।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IGIMS का पूरा Notice, Form के साथ (Advt. No. 06/Senior Resident/IGIMS/Estt./2026)",
+      "url": "https://www.igims.org/resources/uploads/TenderManagement/179741857799.pdf",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "IGIMS का Opportunity Page (Last Date और भेजने का तरीका)",
+      "url": "https://www.igims.org/opportunity"
+    }
+  ],
+  "practice": [],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": "2026-12-28"
+}

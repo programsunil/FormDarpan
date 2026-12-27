@@ -1,0 +1,469 @@
+{
+  "slug": "aiims-patna-senior-resident-2026",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "AIIMS Patna Senior Resident 2026: 128 पद, Last Date 20 जनवरी",
+  "titleHi": "एम्स पटना में Senior Resident (Non-Academic) के 128 पद",
+  "shortTitle": "AIIMS Patna Senior Resident 2026 (128 पद)",
+  "org": "अखिल भारतीय आयुर्विज्ञान संस्थान (AIIMS), पटना",
+  "advtNo": "F-208799/SR-Rect. (Res. Sch.)/2026/4573",
+  "state": "bihar",
+  "quals": [
+    "medical"
+  ],
+  "exam": "aiims-patna-senior-resident-2026",
+  "totalPosts": 128,
+  "summary": "यह भर्ती सिर्फ PG वाले डॉक्टरों के लिए है: संबंधित विषय में MD, MS, DNB, DM या M.Ch चाहिए, और Dentistry के लिए MDS। जो 3 साल की Senior Residency पूरी कर चुके हैं, वे Form नहीं भर सकते। AIIMS Patna के 25 विभागों में Senior Resident (Non-Academic) के 128 पद हैं, 3 साल के लिए। Online Form 20 जनवरी 2027 की रात 11:59 बजे तक भरेगा और Exam 14 फरवरी 2027 को है।",
+  "dates": {
+    "applyStart": "2026-12-26",
+    "applyEnd": "2027-01-20",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "2027-02-14",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form बंद होने का समय",
+      "text": "20 जनवरी 2027, रात 11:59 बजे"
+    },
+    {
+      "label": "Fee की Last Date",
+      "text": "Notice में अलग से नहीं दी गई। Fee के बिना Form अधूरा माना जाएगा, इसलिए Form की Last Date तक भर दें"
+    },
+    {
+      "label": "Exam का समय और जगह",
+      "text": "14 फरवरी 2027, सुबह 10:00 से 11:30 बजे, AIIMS Patna। पूरा पता Admit Card में होगा"
+    },
+    {
+      "label": "Qualification किस दिन तक पूरी हो",
+      "text": "28 फरवरी 2027। PG का Result भी इस दिन तक आ जाना चाहिए"
+    },
+    {
+      "label": "Admit Card",
+      "text": "तारीख Notice में नहीं दी गई। Exam से पहले aiimspatna.edu.in पर आएगा, Registration Number और जन्मतिथि से निकलेगा"
+    },
+    {
+      "label": "Interview",
+      "text": "तारीख और समय बाद में aiimspatna.edu.in पर आएगा"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General और OBC",
+      "amount": "₹1,500 + Transaction Charge"
+    },
+    {
+      "label": "SC, ST और EWS",
+      "amount": "₹1,200 + Transaction Charge"
+    },
+    {
+      "label": "महिला, PwBD और Ex-Servicemen",
+      "amount": "कोई Fee नहीं"
+    }
+  ],
+  "feeNote": "Fee सिर्फ Online जमा होगी: Internet Banking, Debit Card या Credit Card से। Cash, Cheque, Money Order, Postal Order, Pay Order या Banker's Cheque नहीं चलेगा। Bank का चार्ज भी आपको देना है। Fee वापस नहीं होगी। Payment की रसीद संभालकर रखें, कागज़ों की जाँच में माँगी जा सकती है।",
+  "age": {
+    "asOn": "2027-02-28",
+    "maxOn": "",
+    "min": null,
+    "max": 45,
+    "note": "Notice में उम्र गिनने के दो दिन लिखे हैं: ऊपर 28 फरवरी 2027, और नीचे वाक्य में Form की Last Date (20 जनवरी 2027)। यहाँ 28 फरवरी वाला दिन रखा गया है। जो इन दोनों तारीखों के बीच 45 साल पार कर रहे हैं, वे Fee भरने से पहले AIIMS Patna से पूछ लें। कम से कम उम्र Notice में नहीं दी गई। छूट: SC/ST 5 साल (50 तक), OBC 3 साल (48 तक), PwBD General 10 साल (55 तक), PwBD OBC 13 साल (58 तक), PwBD SC/ST 15 साल (60 तक)। Ex-Servicemen और Commissioned Officer (ECO, SSCO) को इसके ऊपर 5 साल और, अगर Last Date तक सेना में कम से कम 6 महीने की लगातार नौकरी हो (पूरी शर्त Notice के Page 3 और 4 पर)। महिलाओं और EWS के लिए उम्र की छूट नहीं है।"
+  },
+  "tables": [
+    {
+      "title": "विभाग और वर्ग के हिसाब से पद",
+      "head": [
+        "विभाग",
+        "UR",
+        "OBC",
+        "SC",
+        "ST",
+        "EWS",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Anaesthesiology, Pain Medicine & Critical Care",
+          "7",
+          "3",
+          "2",
+          "1",
+          "2",
+          "15"
+        ],
+        [
+          "Anatomy",
+          "0",
+          "1",
+          "1",
+          "1",
+          "0",
+          "3"
+        ],
+        [
+          "Biochemistry",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "3"
+        ],
+        [
+          "C&FM",
+          "2",
+          "1",
+          "1",
+          "0",
+          "1",
+          "5"
+        ],
+        [
+          "Clinical Haematology",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "3"
+        ],
+        [
+          "Dentistry",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "Dermatology",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "3"
+        ],
+        [
+          "Emergency Medicine",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "FMT",
+          "0",
+          "0",
+          "1",
+          "1",
+          "1",
+          "3"
+        ],
+        [
+          "General Medicine",
+          "9",
+          "0",
+          "3",
+          "2",
+          "2",
+          "16"
+        ],
+        [
+          "General Surgery",
+          "4",
+          "0",
+          "2",
+          "1",
+          "2",
+          "9"
+        ],
+        [
+          "Hospital Administration",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Microbiology",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "2"
+        ],
+        [
+          "Nuclear Medicine",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Obstetrics & Gynaecology",
+          "3",
+          "0",
+          "1",
+          "0",
+          "1",
+          "5"
+        ],
+        [
+          "Ophthalmology",
+          "2",
+          "1",
+          "2",
+          "0",
+          "1",
+          "6"
+        ],
+        [
+          "Orthopaedics",
+          "5",
+          "2",
+          "2",
+          "1",
+          "0",
+          "10"
+        ],
+        [
+          "Paediatrics",
+          "0",
+          "3",
+          "1",
+          "2",
+          "0",
+          "6"
+        ],
+        [
+          "Pathology",
+          "5",
+          "1",
+          "1",
+          "1",
+          "1",
+          "9"
+        ],
+        [
+          "Pharmacology",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "PMR",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "Psychiatry",
+          "2",
+          "1",
+          "0",
+          "0",
+          "1",
+          "4"
+        ],
+        [
+          "Radiodiagnosis",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "6"
+        ],
+        [
+          "Radiation Oncology",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "7"
+        ],
+        [
+          "Transfusion Medicine and Blood Centre",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "कुल",
+          "51",
+          "21",
+          "24",
+          "14",
+          "18",
+          "128"
+        ]
+      ]
+    },
+    {
+      "title": "Exam का तरीका",
+      "head": [
+        "बात",
+        "Notice के अनुसार"
+      ],
+      "rows": [
+        [
+          "सवाल",
+          "80, सब Multiple Choice"
+        ],
+        [
+          "अंक",
+          "80, हर सही जवाब का 1 अंक"
+        ],
+        [
+          "समय",
+          "90 मिनट"
+        ],
+        [
+          "गलत जवाब",
+          "अंक नहीं कटेगा"
+        ],
+        [
+          "Interview",
+          "20 अंक, Exam से अलग"
+        ]
+      ]
+    },
+    {
+      "title": "Exam में पास होने के अंक",
+      "head": [
+        "वर्ग",
+        "कम से कम"
+      ],
+      "rows": [
+        [
+          "UR और EWS",
+          "40%"
+        ],
+        [
+          "OBC (Non-Creamy Layer)",
+          "35%"
+        ],
+        [
+          "SC और ST",
+          "30%"
+        ],
+        [
+          "PwBD (किसी भी वर्ग के)",
+          "30%"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Exam: 80 अंक, 80 सवाल, 90 मिनट। इसमें वर्ग के हिसाब से तय अंक लाना ज़रूरी है।",
+    "Interview: 20 अंक। हर विभाग और वर्ग में पदों से ज़्यादा से ज़्यादा 3 गुना लोग बुलाए जाएँगे।",
+    "Final Merit List Exam और Interview के अंक जोड़कर बनेगी।",
+    "अंक बराबर हों तो बड़ी उम्र वाले ऊपर रहेंगे।",
+    "चुने जाने पर AIIMS का Medical Board जाँच करेगा। Fit होने पर ही Joining मिलेगी।",
+    "सारी सूचना सिर्फ aiimspatna.edu.in पर आएगी, चुने गए लोगों को अलग से चिट्ठी नहीं जाएगी। कॉपी की दोबारा जाँच नहीं होगी।"
+  ],
+  "howTo": [
+    "www.aiimspatna.edu.in खोलें और इस भर्ती (Senior Resident Non-Academic) के Online Form का Link चुनें। Form का सीधा पता Notice में नहीं छपा है।",
+    "Registration करें। User ID और Password स्क्रीन पर दिखेंगे और ईमेल पर भी आएँगे। दोनों लिख लें।",
+    "बाद में लौटकर भरना हो तो \"existing user\" वाले Link से Login करें। Password भूल जाएँ तो \"forgot password\" दबाएँ।",
+    "नाम, जन्मतिथि, वर्ग, पता और पढ़ाई ध्यान से भरें। Form जमा होने के बाद उसमें कुछ भी नहीं बदलेगा, नाम, वर्ग, विभाग, PwBD और Photo भी नहीं।",
+    "Photo: हाल की रंगीन Passport साइज़, हल्का या सफेद background, JPG, 200 x 230 Pixel, 80 से 100 KB। टोपी और काला चश्मा नहीं। धर्म की वजह से सिर ढका हो तो चलेगा, पर चेहरा न ढके।",
+    "Signature: सफेद कागज़ पर काली स्याही से, JPG, 140 x 60 Pixel, 50 से 80 KB। पूरा Signature करें, छोटा नहीं, और हर कागज़ पर वैसा ही रखें।",
+    "बाकी कागज़ साफ PDF में Upload करें, हर फाइल 1 MB तक।",
+    "Preview में देखें कि Photo और Signature साफ दिख रहे हैं। नहीं दिखें तो दोबारा Upload करें, फिर \"SUBMIT\" दबाएँ।",
+    "Payment Reference Number लिख लें और Link से Fee भरें। Fee बाद में भरनी हो तो इसी नंबर से दोबारा Login होगा। जिन्हें Fee देनी है, उनका Form Fee के बिना INCOMPLETE रहेगा।",
+    "Registered Application Form का Print निकालकर रखें। Interview में यही Print, सारे Original और एक सेट Self-attested फोटोकॉपी लानी है।"
+  ],
+  "documents": [
+    "चालू ईमेल, मोबाइल नंबर और Aadhaar Card",
+    "Photo और Signature (JPG)",
+    "10th या 12th का Certificate, जिसमें जन्मतिथि हो",
+    "MBBS का Degree Certificate",
+    "Internship पूरी होने का Certificate",
+    "MD, MS, MDS, DNB, DM या M.Ch का Degree या Provisional Certificate",
+    "NMC या State Medical Council का UG और PG Registration Certificate",
+    "OBC: केंद्र सरकार वाला Non-Creamy Layer Certificate, साल 2026-27 का, 1 अप्रैल 2026 से 20 जनवरी 2027 के बीच बना हुआ",
+    "EWS: केंद्र सरकार की नौकरी वाला Certificate, साल 2026-27 का, 1 अप्रैल 2026 से 20 जनवरी 2027 के बीच बना हुआ",
+    "SC/ST का Certificate। OBC, EWS, SC और ST, चारों का Certificate केंद्र सरकार के Format में और Tehsildar या उससे ऊपर के अधिकारी का हो",
+    "PwBD Certificate, कम से कम 40% Disability का, सरकारी Medical Board का, Medical Superintendent, CMO या अस्पताल के Head के Signature के साथ",
+    "नौकरी में हैं (सरकारी या Private) तो NOC। इसे Upload भी करना है और Interview के दिन दिखाना भी है, नहीं तो Interview में बैठने नहीं दिया जाएगा",
+    "Ex-Servicemen, ECO या SSCO वाली उम्र की छूट ले रहे हैं तो तय Format का Certificate, Interview के समय",
+    "Experience Certificate, और Research या Publication के कागज़, अगर हों"
+  ],
+  "body": "## Qualification ठीक से समझ लें\n- संबंधित विषय में MD, MS, DNB, DM, M.Ch या बराबर की Degree, जो MCI, NMC या NBE से मान्य हो।\n- Clinical Haematology में MD General Medicine और MD Paediatrics वाले भी भर सकते हैं।\n- Dentistry में सिर्फ दो विषय के MDS चलेंगे: Oral & Maxillofacial Surgery, और Conservative & Endodontics।\n- PG का Exam और उसका Result, दोनों 28 फरवरी 2027 तक हो जाने चाहिए। PG का समय भी इसी दिन तक पूरा होना चाहिए।\n## कौन Form नहीं भर सकता\n- सिर्फ MBBS या BDS वाले।\n- जिनकी 3 साल की Senior Residency पूरी हो चुकी है।\n- जिनका PG का Result 28 फरवरी 2027 के बाद आएगा।\n## पदों की गिनती\n- UR 51, OBC 21, SC 24, ST 14 और EWS 18, कुल 128।\n- इन्हीं के अंदर 5 पद PwBD के लिए हैं, पाँचों UR में: Anaesthesiology, General Medicine, General Surgery, Orthopaedics और Pathology में 1-1।\n- EWS का उम्मीदवार न मिला तो वह पद UR वाले से भरा जाएगा।\n- पद घट या बढ़ सकते हैं। AIIMS इसके लिए पहले से सूचना देने को बाध्य नहीं है।\n## वेतन और नौकरी की शर्तें\n- वेतन ₹67,700 (Level 11, 7th CPC), इसके ऊपर NPA और नियम वाले भत्ते।\n- नौकरी 3 साल की है और इसमें भारत के किसी भी संस्थान का पिछला Teaching Experience भी जोड़ा जाएगा। यानी पहले किया हुआ समय इन्हीं 3 साल में गिना जाएगा।\n- Private Practice मना है। काम पूरे समय का है।\n- Offer Letter में दी गई तारीख तक Join करना होगा, नहीं तो चयन रद्द।\n- Bond का ज़िक्र Notice में नहीं है।\n## और बातें\n- एक से ज़्यादा विभाग के लिए Form भर सकते हैं या नहीं, यह Notice में नहीं दिया गया। Form जमा होने के बाद विभाग नहीं बदलेगा, इसलिए पहले सोच लें।\n- पता, मोबाइल नंबर या ईमेल बदल जाए तो AIIMS को तुरंत बताना है।\n- Exam की जगह पर मोबाइल या Electronic सामान ले जाना मना है, बंद करके भी नहीं। किताब और Notes भी मना हैं। पकड़े जाने पर Form रद्द होगा और AIIMS Patna के Exam से 3 साल तक रोका जा सकता है।\n- Notice पर \"Rolling Advertisement/2026/Phase-I\" लिखा है। अगला Phase कब आएगा, यह नहीं दिया गया।\n- मदद के लिए फोन: 0612-2821066। ईमेल का पता Notice के Page 10 पर है। ईमेल में Application ID और विभाग ज़रूर लिखें।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "AIIMS Patna की Website: Online Form का Link यहीं मिलेगा",
+      "url": "https://www.aiimspatna.edu.in/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice, English (PDF, 10 Page)",
+      "url": "https://api.aiimspatna.edu.in/advertisement/SR-Non-Acad-Advt-2026_AIIMS%20Patna_11zon-21122026.pdf",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "दिसंबर 2026 में PG का Final Exam दे रहे हैं, क्या Form भर सकते हैं?",
+      "a": "हाँ, Notice में इसकी साफ छूट है। पर चयन के लिए 28 फरवरी 2027 तक PG पास होना और Result आ जाना ज़रूरी है।"
+    },
+    {
+      "q": "पहले कहीं Senior Resident रह चुके हैं, तब?",
+      "a": "3 साल की Senior Residency पूरी कर चुके हैं तो नहीं भर सकते। इससे कम वालों को Notice नहीं रोकता, पर 3 साल की नौकरी में उनका पिछला Teaching Experience भी गिना जाएगा।"
+    },
+    {
+      "q": "क्या महिलाओं को Fee लगेगी?",
+      "a": "नहीं, महिला, PwBD और Ex-Servicemen को कोई Fee नहीं देनी है। पर महिलाओं के लिए उम्र की अलग छूट नहीं है।"
+    },
+    {
+      "q": "गलत जवाब पर अंक कटेंगे?",
+      "a": "नहीं। सही जवाब का 1 अंक मिलेगा। गलत जवाब पर कुछ नहीं कटेगा और छोड़े हुए सवाल का कोई अंक नहीं मिलेगा।"
+    },
+    {
+      "q": "Bihar का BC या EBC Certificate चलेगा?",
+      "a": "सिर्फ राज्य वाले Format का Certificate काफी नहीं है। AIIMS में आरक्षण केंद्र सरकार के नियम से है, इसलिए केंद्र के Format वाला OBC Non-Creamy Layer Certificate चाहिए, जो 1 अप्रैल 2026 से 20 जनवरी 2027 के बीच बना हो।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AIIMS Patna का पूरा Notice (Advt. No. F-208799/SR-Rect. (Res. Sch.)/2026/4573)",
+      "url": "https://api.aiimspatna.edu.in/advertisement/SR-Non-Acad-Advt-2026_AIIMS%20Patna_11zon-21122026.pdf",
+      "date": "2026-12-21"
+    }
+  ],
+  "practice": [],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": ""
+}

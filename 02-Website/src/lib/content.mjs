@@ -55,6 +55,7 @@ export function cleanPost(p) {
     sample: p.sample === true,
     featured: p.featured === true,
     cancelled: p.cancelled === true,
+    noExam: p.noExam === true, // chosen from marks or an interview: nobody is told to wait for an admit card
     title: str(p.title, LIM.title),
     titleHi: str(p.titleHi, LIM.titleHi),
     shortTitle: str(p.shortTitle, 80),
@@ -334,6 +335,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   for (const d of sharedOf(listed))
     errors.push(`"जाँची हुई साइट" की सूची में ${d} है, जहाँ कोई भी अपना पेज बना सकता है। पैनल की "सेटिंग" में उसे हटाएँ`);
   if (!p.type) errors.push('पोस्ट का प्रकार चुनें');
+  if (p.noExam && p.dates.examDate) errors.push('"लिखित परीक्षा नहीं है" पर निशान है, पर Exam की तारीख भी लिखी है; दोनों में से एक गलत है');
   if (p.title.length < 10) errors.push('शीर्षक बहुत छोटा है (कम से कम 10 अक्षर)');
   if (p.title.length > 75) warnings.push(`शीर्षक ${p.title.length} अक्षर का है; Google में लगभग 60 के बाद कट सकता है`);
   if (/[<>]/.test(p.title + p.shortTitle)) errors.push('शीर्षक या छोटे नाम में < या > नहीं चलता; "से कम" या "से ज़्यादा" लिखें');
