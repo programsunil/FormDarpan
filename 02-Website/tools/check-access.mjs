@@ -130,7 +130,8 @@ export const reached = () => {
     cs = getComputedStyle(e);
   const id = (e.textContent || e.id || e.name || e.tagName).trim().slice(0, 30),
     x = Math.min(innerWidth - 2, Math.max(1, r.x + Math.min(r.width / 2, 60))),
-    y = r.y + r.height / 2;
+    // a table longer than the screen is looked at in the middle of what can be seen of it
+    y = r.height > innerHeight ? (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2 : r.y + r.height / 2;
   if (e.type === 'radio' || e.type === 'checkbox' || e.classList.contains('skip')) return { id };
   const hit = y > 0 && y < innerHeight && document.elementFromPoint(x, y);
   return {
