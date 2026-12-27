@@ -779,7 +779,7 @@ export function createAdmin({
       }
     ),
     'POST get': ({ slug }) => {
-      const p = store.get(slug);
+      const p = store.getWhole(slug);
       if (!p) throw new Bad('पोस्ट नहीं मिली', 404);
       return { post: p, versions: store.versions(slug), rev: store.rev(slug) };
     },

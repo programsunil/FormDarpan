@@ -228,7 +228,7 @@ export function publish({
       settings: now.settings,
       code: now.code,
       posts: now.posts,
-      moves: { cur: ways.cur, own: ways.own },
+      moves: { cur: ways.cur, own: ways.own, no: ways.no },
       policy: sent ? policy : last.policy,
       at: new Date().toISOString(),
     };

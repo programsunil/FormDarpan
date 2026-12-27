@@ -39,7 +39,7 @@ const str = (v, max) =>
 const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
 
 /** The search file holds one column per field, not one object per row: the names are not repeated 2,000 times and alike things stand side by side, so it packs a quarter smaller. An empty place is ''. */
-export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x'];
+export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f'];
 export function toColumns(list) {
   const odd = list.flatMap(Object.keys).find((k) => !COLUMNS.includes(k));
   if (odd) throw new Error(`toColumns: "${odd}" is missing in COLUMNS`); // a forgotten field must not get lost in silence
@@ -151,7 +151,19 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
 }
 
 /** @returns {object[]} cleaned rows; a damaged file stops the build with its name */
-export function loadVacancies(file) {
+/** What cleanVacancy() would cut or not understand in a row written by hand. */
+export function lostRow(v) {
+  const out = [],
+    t = (x) => String(x ?? '').trim();
+  for (const k of ['id', 'org', 'orgHi', 'title', 'titleHi', 'advt', 'place', 'note'])
+    if (t(v?.[k]).length > LIM[k]) out.push(`${k}: ${t(v[k]).length} अक्षर हैं, ${LIM[k]} से ज़्यादा नहीं दिखते`);
+  if (t(v?.posts) && cleanVacancy(v).posts === null) out.push(`posts: "${t(v.posts).slice(0, 30)}" पूरा अंक नहीं है`);
+  if (t(v?.level) && !Object.hasOwn(LEVELS, t(v.level))) out.push(`level: "${t(v.level).slice(0, 30)}" हम नहीं जानते`);
+  for (const q of Array.isArray(v?.quals) ? v.quals : []) if (!Object.hasOwn(QUALS, t(q))) out.push(`quals: "${t(q).slice(0, 30)}" हम नहीं जानते`);
+  return out;
+}
+
+export function loadVacancies(file, cut = null) {
   if (!existsSync(file)) return [];
   let j;
   try {
@@ -162,6 +174,11 @@ export function loadVacancies(file) {
   if (!Array.isArray(j?.items)) throw new Error('vacancies.json: सूची (items) नहीं मिली');
   j = raise('list', j);
   if (j.items.length > MAX_ROWS) throw new Error(`vacancies.json: ${j.items.length} लाइनें हैं, ${MAX_ROWS} से ज़्यादा नहीं चलतीं`);
+  if (cut)
+    for (const v of j.items) {
+      const gone = lostRow(v);
+      if (gone.length && !v?.hidden) cut(v?.id || v?.title || 'बिना नाम', gone);
+    }
   return j.items.map(cleanVacancy);
 }
 
@@ -238,6 +255,8 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       orgHi: p.org,
       title: p.title,
       titleHi: p.shortTitle || p.title,
+      // Only for the search: the other names of this vacancy, those of the short row it replaces among them.
+      find: [p.titleHi, twin?.title, twin?.titleHi, twin?.org, twin?.orgHi].filter(Boolean).join(' '),
       posts: p.totalPosts,
       state: p.state,
       quals: p.quals.length ? p.quals : ['any'],

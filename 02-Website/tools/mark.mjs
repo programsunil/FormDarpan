@@ -17,7 +17,7 @@ export const EMPTY = 'empty';
 const listMark = (text) => (/^\s*\{\s*\}\s*$/.test(text) ? EMPTY : sha256(text));
 /**
  * What is known of the list of old addresses, for the panel and for publishing alike.
- * `cur`: the file as it lies there, null when it is gone. `own`: as the panel wrote it last.
+ * `cur`: the file as it lies there, null when it is gone. `own`: as the panel wrote it last, `no`: how often it has written it.
  * `latest`: the younger of `own` and the list the last preparing went on with, which may hold a change from outside the owner said yes to.
  */
 export function movesKnown(root) {
@@ -29,12 +29,15 @@ export function movesKnown(root) {
       }
     },
     f = join(root, MOVES),
-    own = known(read('posts-seen.json')?._redirects),
+    ours = read('posts-seen.json'),
+    own = known(ours?._redirects),
+    no = ours?._redirectsNo ?? 0,
     last = read('published.json');
   return {
     cur: existsSync(f) ? listMark(readFileSync(f, 'utf8')) : null,
     own,
-    latest: last?.moves && last.moves.own === own ? last.moves.cur : (own ?? known(last?.posts?._redirects)),
+    no,
+    latest: last?.moves && last.moves.own === own && (last.moves.no ?? 0) === no ? last.moves.cur : (own ?? known(last?.posts?._redirects)),
   };
 }
 /** A fingerprint out of our notes, with the one of an empty list written as EMPTY. */

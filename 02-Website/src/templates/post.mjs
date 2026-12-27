@@ -141,7 +141,7 @@ export function postPage(ctx, p) {
         ? html`${age.min} से ${age.max} <i>साल</i>`
         : age.max !== null
           ? html`${age.max} <i>साल तक</i>`
-          : html`${age.min} <i>साल से</i>`;
+          : html`${age.min} <i>साल से${age.note ? '; ऊपर की सीमा नीचे लिखी है' : ''}</i>`;
   // For a result or an admit card the first question is since when it is out. A day we do not know is left out: it does not mean "not yet".
   const day = (k) => html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>`,
     out =

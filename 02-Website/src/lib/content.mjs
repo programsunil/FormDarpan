@@ -21,6 +21,9 @@ const MAX = {
   faq: 12,
   sources: 10,
 };
+/** True only while wholePost() runs: the panel gets the text as it lies in the file, so that the owner shortens it himself. */
+let whole = false;
+const cap = (max) => (whole ? Infinity : max);
 // Control and direction characters go away; a cut never leaves half an emoji behind (it would stop the whole build).
 const many = (v, max) =>
   typeof v === 'string'
@@ -28,14 +31,14 @@ const many = (v, max) =>
         .replace(/\r\n?/g, '\n')
         .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069\ufffe\uffff]/g, '')
         .trim()
-        .slice(0, max)
+        .slice(0, cap(max))
         .replace(/[\ud800-\udbff]$/, '')
         .toWellFormed()
     : '';
 /** One-line fields. Only `body` may have line breaks. */
 const str = (v, max) => many(v, max).replace(/\s*[\n\t\u2028\u2029]\s*/g, ' ');
 const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
-const arr = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
+const arr = (v, max) => (Array.isArray(v) ? v.slice(0, cap(max)) : []);
 const intOrNull = (v) =>
   v === '' || v === null || v === undefined ? null : Number.isInteger(Number(v)) && Number(v) >= 0 && Number(v) < 1e8 ? Number(v) : null;
 
@@ -129,6 +132,16 @@ export function cleanPost(p) {
   };
 }
 
+/** The post without any cut, for the editor of the panel. Saving asks lost() and refuses what is too long. */
+export function wholePost(p) {
+  whole = true;
+  try {
+    return cleanPost(p);
+  } finally {
+    whole = false;
+  }
+}
+
 /** What cleanPost() would drop. The panel refuses to save then: saving reloads the editor, and the typed text would be gone without a word. */
 export function lost(p) {
   const out = [],
@@ -156,6 +169,18 @@ export function lost(p) {
   ])
     long(p?.[k], max, what);
   long(p?.age?.note, LIM.age, 'उम्र में छूट की बात');
+  long(p?.exam, 60, 'भर्ती का कोड');
+  // Names we do not know: a spelling mistake in a file written by hand would make a tentative day look certain.
+  const names = (l, map, what) => l.filter((x) => t(x) && !(typeof x === 'string' && Object.hasOwn(map, x))).forEach((x) => out.push(`${what}: "${few(x)}" हम नहीं जानते`));
+  names(list(p?.tentative), DATE_FIELDS, 'संभावित तारीख');
+  names(list(p?.quals), QUALS, 'योग्यता');
+  names(Object.keys(p?.dates ?? {}), DATE_FIELDS, 'तारीख का नाम');
+  names(
+    list(p?.links).map((l) => l?.kind),
+    LINK_KINDS,
+    'लिंक का प्रकार',
+  );
+  list(p?.changes).forEach((c) => long(c?.text, 300, 'बदलाव की लाइन'));
   for (const [v, what] of [
     [p?.age?.min, 'न्यूनतम उम्र'],
     [p?.age?.max, 'अधिकतम उम्र'],

@@ -137,7 +137,7 @@ export const reached = () => {
   return {
     id,
     hidden:
-      !hit || !(e === hit || e.contains(hit) || hit.contains(e) || hit.closest('a,button') === e || hit.closest('li') === e.closest('li')),
+      !hit || !(e === hit || e.contains(hit) || hit.contains(e) || hit.closest('a,button') === e || (e.closest('li') && hit.closest('li') === e.closest('li'))),
     plain: cs.outlineStyle === 'none' && !e.closest('.rows h3,.ask'),
   };
 };
