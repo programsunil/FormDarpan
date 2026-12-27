@@ -64,8 +64,8 @@ test('the new pages pass the publishing scan with the real list of sites, and a 
 });
 test('channels: the invitation appears only when a channel is set; the share picture belongs to one name', (t) => {
   const files = (config) => build({ root: sandbox(t, { posts: [post()], config }), write: false, today: TODAY }).files, page = (c) => files(c).get('test-board-clerk/index.html').toString();
-  assert.ok(!page({}).includes('चैनल से जुड़ें')); const s = page({ social: { telegram: 'https://t.me/formdarpan', whatsapp: '' } });
-  assert.match(s, /चैनल से जुड़ें: <a href="https:\/\/t\.me\/formdarpan" target="_blank" rel="noopener">Telegram चैनल<\/a>।/);
+  assert.ok(!page({}).includes('Channel से जुड़ें')); const s = page({ social: { telegram: 'https://t.me/formdarpan', whatsapp: '' } });
+  assert.match(s, /Channel से जुड़ें: <a href="https:\/\/t\.me\/formdarpan" target="_blank" rel="noopener">Telegram Channel<\/a>।/);
   const own = readFileSync(join(ROOT, 'src', 'og-FormDarpan.png')); assert.ok(files({ nameEn: 'FormDarpan' }).get('og.png').equals(own)); assert.ok(!files({}).get('og.png').equals(own));
 });
 test('search data of the real list: the browser gets the same rows as the scan, and the packed file stays under our 450 KB', async () => {

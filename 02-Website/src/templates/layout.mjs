@@ -6,17 +6,17 @@ import { icon, comingExams } from './parts.mjs';
 export const mark = raw('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M7 4h18l8 8v24H7z"/><path fill="#d9c3cf" d="M25 4v8h8z"/><path stroke="#47102f" stroke-width="2.6" d="M12 16h11M12 22h7"/><path fill="#ffd21f" d="M20 24h17v13H20z"/><path stroke="#47102f" stroke-width="2.6" fill="none" d="m24.5 30.5 3 3 5.5-6"/></svg>');
 
 /** The five places people go to most; on a phone they sit at the thumb. Everything else is one tap away at the foot of every page. */
-const TABS = [['/', 'home', 'होम'], ['/sabhi-bharti/', 'list', 'भर्तियाँ'], ['/admit-card/', 'card', 'एडमिट कार्ड'], ['/result/', 'done', 'रिजल्ट'], ['/tools/', 'save', 'मेरी सूची']];
-const MORE = [['/sabhi-bharti/', 'सभी भर्तियाँ'], ['/admit-card/', 'एडमिट कार्ड'], ['/result/', 'रिजल्ट'], ['/search/', 'खोजें'], ['/tools/', 'मेरी सूची और टूल'], ...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].hi]), ['/last-date/', 'आखिरी तारीख'], ['/exam-calendar/', 'परीक्षा कैलेंडर'], ['/mere-liye/', 'मेरे लिए भर्ती'], ['/tools/umar-calculator/', 'उम्र कैलकुलेटर'], ['/tools/photo-resize/', 'फोटो छोटा करें'], ['/asli-site/', 'असली सरकारी साइट पहचानें']];
+const TABS = [['/', 'home', 'Home'], ['/sabhi-bharti/', 'list', 'Jobs'], ['/admit-card/', 'card', 'Admit Card'], ['/result/', 'done', 'Result'], ['/tools/', 'save', 'मेरी List']];
+const MORE = [['/sabhi-bharti/', 'सभी Jobs'], ['/admit-card/', 'Admit Card'], ['/result/', 'Result'], ['/search/', 'Search करें'], ['/tools/', 'मेरी List और Tools'], ...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].name]), ['/last-date/', 'Last Date की List'], ['/exam-calendar/', 'Exam Calendar'], ['/mere-liye/', 'मेरे लिए Jobs'], ['/tools/umar-calculator/', 'Age Calculator'], ['/tools/photo-resize/', 'Photo Resize करें'], ['/asli-site/', 'असली सरकारी Website पहचानें']];
 
 /** The way back: shown on every inner page. */
-export const trail = (crumbs) => html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">होम</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>`;
+export const trail = (crumbs) => html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">Home</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>`;
 
 /** Only places where there is something to read: a kind without a single post is not offered. */
 const kindsOf = new WeakMap(), kinds = (ctx) => { if (!kindsOf.has(ctx)) kindsOf.set(ctx, new Set(ctx.posts.map((p) => p.type))); return kindsOf.get(ctx); }; // asked for on every page, counted once
 export const moreLinks = (ctx) => MORE.filter(([h]) => { if (h === '/exam-calendar/') return comingExams(ctx).length > 0; const t = Object.keys(TYPES).find((k) => `/${TYPES[k].path}/` === h); return !t || kinds(ctx).has(t); });
 
-const SOCIAL = { telegram: 'Telegram', whatsapp: 'WhatsApp चैनल', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X' };
+const SOCIAL = { telegram: 'Telegram', whatsapp: 'WhatsApp Channel', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X' };
 
 const AD_NAMES = { postTop: 'तारीख और फीस के बाद', postMid: 'टेबल के बाद', postEnd: 'सवाल-जवाब के बाद' };
 /** An ad position, on post pages only. Off: nothing. Preview: a labelled grey box. Live: the AdSense unit with its space reserved. */
@@ -34,7 +34,7 @@ export const band = (h1, sub = '', crumbs = []) => html`<div class="ph"><div cla
 export function layout(ctx, { title, desc, path, body, ld = [], crumbs = [], noindex = false, scripts = [], ogType = 'website', ads = true, modified = '', cls = 'plain' }) {
   const { site, asset } = ctx;
   const abs = (p) => ctx.base + p;
-  const crumbLd = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'होम'], ...crumbs].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) }] : [];
+  const crumbLd = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'Home'], ...crumbs].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) }] : [];
   const adsLive = ads && site.ads.mode === 'live' && site.ads.client && String(body).includes('class="adsbygoogle"'); // no ad on the page, no ad company on the page
   const fullTitle = path === '/' || [...title].length > 55 ? title : `${title} | ${site.name}`; // a long title needs its room for itself
   // A page that counts days says in its foot on which day it was made: app.js and lookup.js never count from an earlier one, whatever the clock of the phone says.
@@ -87,14 +87,14 @@ ${body}
 </main>
 <p class="vh" id="said" role="status"></p>
 <footer class="foot"><div class="w">
-<div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी नोटिस पढ़कर तारीख, पद और योग्यता लिखते हैं और उसी नोटिस का लिंक देते हैं।</p>
+<div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी Notice पढ़कर Last Date, Posts और Qualification लिखते हैं और उसी Notice का Link देते हैं।</p>
 <p lang="en">Private website, not a government website. Check the official notice before you apply.</p>
-<p>तारीख बदल सकती है। फॉर्म और फीस हमेशा सरकारी साइट पर ही भरें, और भरने से पहले नोटिस एक बार ज़रूर मिला लें।</p>
+<p>तारीख बदल सकती है। Form और Fee हमेशा सरकारी Website पर ही भरें, और भरने से पहले Notice एक बार ज़रूर मिला लें।</p>
 ${Object.entries(site.social).some(([, u]) => u) ? html`<p>${Object.entries(site.social).filter(([, u]) => u).map(([k, u]) => html`<a href="${u}" rel="noopener me" target="_blank">${SOCIAL[k]}</a> `)}</p>` : ''}</div>
-<nav aria-label="और सूचनाएँ"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
+<nav aria-label="और Pages"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
 <nav aria-label="हमारे बारे में और नियम"><ul>
-<li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>संपर्क और शिकायत</a></li><li><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a></li><li><a href="/cookies-and-ads/">कुकी और विज्ञापन नीति</a></li><li><a href="/disclaimer/">डिस्क्लेमर</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">कॉपीराइट और हटाने का अनुरोध</a></li><li><a href="/accessibility/">सबके लिए आसान साइट</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS फ़ीड</a></li></ul></nav>
-<p class="end">© ${ctx.year} ${site.name}${counts ? html`. यह पेज <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
+<li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact और शिकायत</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookie और विज्ञापन नीति</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">Copyright और हटाने का अनुरोध</a></li><li><a href="/accessibility/">सबके लिए आसान Website</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
+<p class="end">© ${ctx.year} ${site.name}${counts ? html`. यह Page <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
 </div></footer>
 </body>
 </html>`;

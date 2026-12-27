@@ -36,7 +36,7 @@ test('official address check cannot be fooled by look-alikes', () => {
 });
 test('a correct post passes', () => assert.deepEqual(check({}).errors, []));
 test('mistakes seen on real portals are caught', () => {
-  assert.match(check({ dates: { applyStart: '2026-12-26', applyEnd: '2027-01-14', examDate: '2026-02-20' } }).errors.join(), /परीक्षा/);   // exam a year too early
+  assert.match(check({ dates: { applyStart: '2026-12-26', applyEnd: '2027-01-14', examDate: '2026-02-20' } }).errors.join(), /Exam/);   // exam a year too early
   assert.match(check({ dates: { applyStart: '2027-01-14', applyEnd: '2027-01-01' } }).errors.join(), /पहले की है/);
   assert.match(check({ links: [{ kind: 'apply', url: 'https://bpsc-online.in/apply' }] }).errors.join(), /सूची में नहीं/);
   assert.match(check({ links: [{ kind: 'notification', url: 'https://bit.ly/abc' }] }).errors.join(), /छोटा किया/);

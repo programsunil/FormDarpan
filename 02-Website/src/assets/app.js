@@ -12,8 +12,8 @@
     for (const el of $$('.chip[data-to]')) {
       const from = el.dataset.from, to = el.dataset.to;
       if (from && today < from) continue;
-      let key = 'open', text = 'आवेदन चालू';
-      if (to) { const n = days(to); if (n < 0) { key = 'closed'; text = 'आवेदन बंद'; } else { key = n <= 5 ? 'last' : 'open'; text = n === 0 ? 'आज आखिरी दिन' : n + ' दिन बाकी'; } }
+      let key = 'open', text = 'Form चालू';
+      if (to) { const n = days(to); if (n < 0) { key = 'closed'; text = 'Form बंद'; } else { key = n <= 5 ? 'last' : 'open'; text = n === 0 ? 'आज आखिरी दिन' : n + ' दिन बाकी'; } }
       el.className = 'chip ' + key; el.textContent = text;
     }
     for (const c of $$('.d[data-end]')) {
@@ -30,14 +30,14 @@
         const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length; if (!box) continue; if (i) { i.textContent = (s.classList.contains('cut') ? Number(i.textContent.replace(/\D/g, '')) - (lost.get(s) || 0) : n).toLocaleString('en-IN'); i.hidden = !n; }
         // "cut": the page carries only the first of them, the others stand in the full list behind a.more.
         if (!n) $('.rest', s)?.remove();
-        if (!n) box.replaceWith(make('p', 'empty', s.classList.contains('cut') ? 'यहाँ दिखाई गई भर्तियों की आखिरी तारीख निकल चुकी है। और खुली भर्तियाँ पूरी सूची में हैं।' : 'यहाँ की सब भर्तियों की आखिरी तारीख निकल चुकी है।'));
+        if (!n) box.replaceWith(make('p', 'empty', s.classList.contains('cut') ? 'यहाँ दिखाई गई Jobs की Last Date निकल चुकी है। और खुली Jobs पूरी List में हैं।' : 'यहाँ की सब Jobs की Last Date निकल चुकी है।'));
       }
       // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.
       const sum = $('.ph .count'); if (sum) { if ($('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
       for (const a of $$('a.more')) a.textContent = a.textContent.replace(/\d[\d,]* /, '');
       for (const n of $$('.omr span,.steps5 b,.states b')) n.hidden = true;
       const head = $('.hero h1'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own
-      if (head) $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), new Date(made).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + ' को');
+      if (head) $('span', head).replaceChildren('Jobs खुली थीं', make('br'), new Date(made).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + ' को');
       if (sub) sub.hidden = true; if (soon && !$('.rows li', soon)) $('h2', soon).hidden = true;
     }
     const big = $('.big[data-big]');
@@ -57,11 +57,11 @@
   const btn = document.querySelector('[data-save]');
   if (post && btn) {
     const { slug, title } = post.dataset;
-    const draw = () => { btn.textContent = read().some((x) => x.s === slug) ? 'सूची में है, हटाएँ' : 'मेरी सूची में रखें'; };
+    const draw = () => { btn.textContent = read().some((x) => x.s === slug) ? 'List में है, हटाएँ' : 'मेरी List में रखें'; };
     btn.addEventListener('click', () => {
       const list = read(); const i = list.findIndex((x) => x.s === slug);
       if (i >= 0) list.splice(i, 1); else list.unshift({ s: slug, t: title });
-      try { localStorage.setItem('saved', JSON.stringify(list)); draw(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया'); } catch { btn.textContent = 'इस ब्राउज़र में सेव नहीं हो सका'; say(btn.textContent); }
+      try { localStorage.setItem('saved', JSON.stringify(list)); draw(); say(i >= 0 ? 'List से हटा दिया' : 'मेरी List में रख दिया'); } catch { btn.textContent = 'इस ब्राउज़र में Save नहीं हो सका'; say(btn.textContent); }
     });
     draw(); btn.hidden = false;
   }
@@ -73,7 +73,7 @@
 
   /** The share sheet of the phone; a computer without one copies the text instead. */
   const send = async (title, url, b) => {
-    try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'कॉपी हो गया'; say('कॉपी हो गया'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
+    try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'Copy हो गया'; say('Copy हो गया'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
   };
   const go = $('#share'); if (go) go.hidden = false; if (go && post) go.addEventListener('click', () => send(post.dataset.title, location.origin + location.pathname, go));
 
@@ -82,16 +82,16 @@
   let sheet;
   function open(li) {
     if (!sheet) { sheet = make('dialog'); sheet.id = 'one'; sheet.setAttribute('aria-labelledby', 'one-h'); document.body.append(sheet); sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); }
-    const title = $('h3 a', li).textContent, id = li.id.slice(2), d = li.dataset, h = make('h2', '', title), shut = make('button', 'x', '\u00d7'), dl = make('dl'), cell = $('.d', li).cloneNode(true), note = $('.n', li);
+    const title = $('h3 a', li).textContent, id = li.id.slice(2), d = li.dataset, h = make('h2', '', title), shut = make('button', 'x', '\u00d7'), dl = make('dl'), cell = $('.d', li).cloneNode(true), note = $('.n', li), hi = $('.hi', li);
     h.id = 'one-h'; shut.type = 'button'; shut.setAttribute('aria-label', 'बंद करें'); shut.addEventListener('click', () => sheet.close());
     const start = d.b && new Date(d.b).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-    for (const [k, v] of [['कहाँ', d.s], ['विभाग', $('.o span', li).textContent], ['पद', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'नोटिस में देखें'], ['कम से कम पढ़ाई', $('.f span', li).textContent], ['नौकरी का प्रकार', $('.k', li)?.textContent], ['आवेदन', $('.l span', li)?.textContent || 'ऑनलाइन'], ['फॉर्म शुरू', start], ['विज्ञापन संख्या', d.a], ['नोटिस से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (d.h ? '' : ', कंप्यूटर से')]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
-    const keep = make('button', 'mini'), share = make('button', 'mini', 'दोस्त को भेजें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'सूची में है, हटाएँ' : 'मेरी सूची में रखें'; }; keep.type = share.type = 'button';
-    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'इस ब्राउज़र में सेव नहीं हो सका'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'सूची से हटा दिया' : 'मेरी सूची में रख दिया'); }); paint();
+    for (const [k, v] of [['State', d.s], ['विभाग', $('.o span', li).textContent], ['Total Posts', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'Notice में देखें'], ['Qualification', $('.f span', li).textContent], ['Job Type', $('.k', li)?.textContent], ['Apply', $('.l span', li)?.textContent || 'Online'], ['Form शुरू', start], ['Advt No', d.a], ['Notice से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (d.h ? '' : ', कंप्यूटर से')]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
+    const keep = make('button', 'mini'), share = make('button', 'mini', 'दोस्त को Share करें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'List में है, हटाएँ' : 'मेरी List में रखें'; }; keep.type = share.type = 'button';
+    keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'इस ब्राउज़र में Save नहीं हो सका'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'List से हटा दिया' : 'मेरी List में रख दिया'); }); paint();
     share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
     const told = make('p', 'vh'); told.setAttribute('role', 'status');
-    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', note.textContent)); const wrong = make('a', '', 'गलती बताएँ'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('गलती: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share), make('p', 'note', 'फॉर्म भरने से पहले नोटिस ज़रूर पढ़ें। कुछ गलत दिखे तो ', wrong, '।'), told);
-    const foot = make('div', 'sf', ...$$('.l a', li).map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'नोटिस' ? 'btn alt' : 'btn'; if (a.textContent === 'नोटिस') b.textContent = 'नोटिस पढ़ें'; return b; }));
+    const body = make('div', 'sb', cell, dl); if (hi) cell.before(make('p', 'hi', hi.textContent)); if (note) body.append(make('p', 'n', note.textContent)); const wrong = make('a', '', 'गलती बताएँ'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('गलती: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share), make('p', 'note', 'Form भरने से पहले Notice ज़रूर पढ़ें। कुछ गलत दिखे तो ', wrong, '।'), told);
+    const foot = make('div', 'sf', ...$$('.l a', li).map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'Notice' ? 'btn alt' : 'btn'; b.textContent = a.textContent === 'Notice' ? 'Notice पढ़ें' : 'Apply Online'; return b; }));
     sheet.replaceChildren(make('div', 'sh', h, shut), body, foot); sheet.showModal(); body.scrollTop = 0;
   }
   // Rows with a page of their own open that page; the others open the sheet.
@@ -110,12 +110,12 @@
     ics.hidden = false;
     ics.addEventListener('click', () => {
       const d = ics.dataset.ics.replace(/-/g, '');
-      const t = ('आखिरी तारीख: ' + post.dataset.title).replace(/([\\;,])/g, '\\$1').replace(/\r\n?|\n/g, '\\n');
+      const t = ('Last Date: ' + post.dataset.title).replace(/([\\;,])/g, '\\$1').replace(/\r\n?|\n/g, '\\n');
       // The format allows 75 bytes a line: longer ones go on after a line break and one space, never inside a letter.
       const fold = (s) => { let out = '', n = 0; for (const c of s) { const b = c < '\x80' ? 1 : c < '\u0800' ? 2 : c.length > 1 ? 4 : 3; if (n + b > 75) { out += '\r\n '; n = 1; } out += c; n += b; } return out; };
       const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//HI', 'BEGIN:VEVENT', 'UID:' + post.dataset.slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
       const a = make('a');
-      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); say('कैलेंडर की फाइल बन गई'); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर सेव करें'; setTimeout(() => { ics.textContent = was; }, 4000);
+      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); say('Calendar की फाइल बन गई'); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर Save करें'; setTimeout(() => { ics.textContent = was; }, 4000);
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
   }

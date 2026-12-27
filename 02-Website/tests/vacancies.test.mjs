@@ -1,8 +1,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'; import { join } from 'node:path'; import { tmpdir } from 'node:os';
 import vm from 'node:vm'; import { readFileSync } from 'node:fs';
-import { canApply, QUALS, QUAL_SHORT, STATES } from '../src/lib/taxonomy.mjs';
-import { shortName } from '../src/templates/parts.mjs';
+import { canApply, QUALS, QUAL_NAME, STATES, STATES_EN } from '../src/lib/taxonomy.mjs';
+import { shortName, rowNames, packed, stateText } from '../src/templates/parts.mjs';
 import { cleanVacancy, checkVacancy, loadVacancies, openVacancies, withPosts } from '../src/lib/vacancies.mjs';
 const today = '2026-12-26';
 const row = (x = {}) => cleanVacancy({ id: 'test-body-clerk-2026', org: 'Test Body', orgHi: 'जाँच विभाग', title: 'Clerk', titleHi: 'क्लर्क', posts: 12, state: 'bihar', quals: ['12th'], kind: 'regular', advt: '1/2026', applyStart: '2026-12-01', applyEnd: '2027-01-10', notice: 'https://test.bihar.gov.in/n.pdf', apply: 'https://test.bihar.gov.in/', mode: 'online', note: '', checkedOn: today, proof: 'p. 1', ...x });
@@ -50,8 +50,15 @@ test('a cancelled recruitment takes its short row along; an address shared by se
 });
 test('the script and the ready-made page agree: same lists, same order, same rule who may apply', () => {
   const src = readFileSync(new URL('../src/assets/lookup.js', import.meta.url), 'utf8'), L = vm.runInNewContext(src + ';Lookup', { document: {}, URL, Intl });
-  assert.deepEqual(Object.keys(L.QUAL), Object.keys(QUALS)); assert.deepEqual({ ...L.QUAL }, QUAL_SHORT); assert.deepEqual({ ...L.STATE }, STATES);
+  assert.deepEqual(Object.keys(L.QUAL), Object.keys(QUALS)); assert.deepEqual({ ...L.QUAL }, QUAL_NAME); assert.deepEqual({ ...L.STATE }, STATES); assert.deepEqual(Object.keys(STATES_EN), Object.keys(STATES)); for (const s of Object.keys(STATES)) assert.equal(L.both(s), stateText(s));
   for (const m of Object.keys(QUALS).slice(2)) for (const a of Object.keys(QUALS)) assert.equal(L.canApply(m, [a]), canApply(m, [a]), m + ' ' + a);
   const find = (q, t) => L.hits(L.plain(t), L.words(q)); for (const [q, t] of [['12वीं पास', 'क्लर्क 12वीं'], ['12th pass', 'क्लर्क 12वीं'], ['पुलिस भर्ती 2026', 'up police constable'], ['आँगनवाड़ी', 'आंगनबाड़ी सहायिका'], ['यूपी पुलिस', 'police उत्तर प्रदेश up यूपी'], ['प्रवेश पत्र', 'SSC CHSL एडमिट कार्ड'], ['उत्तर कुंजी', 'SSC आंसर की'], ['answer key', 'BSSC आंसर की'], ['बीपीएससी', 'BPSC AEDO'], ['पोस्ट ऑफिस', 'ग्रामीण डाक सेवक'], ['होम गार्ड', 'होमगार्ड भर्ती'], ['नगर पालिका', 'नगर निगम सफाई']]) assert.ok(find(q, t), q); assert.ok(!find('up', 'group d')); for (const [q, t] of [['उत्तर कुंजी', 'उत्तर प्रदेश क्लर्क'], ['पोस्ट ऑफिस', 'क्लर्क, फॉर्म डाक से भेजें'], ['नगर निगम', 'दादरा-नगर हवेली'], ['रेलवे', 'SRHC अस्पताल में नरेला']]) assert.ok(!find(q, t), q); assert.equal(L.words('सरकारी नौकरी').length, 0);
   assert.equal(shortName('रेलवे महाभर्ती 2026'), 'रेलवे महाभर्ती 2026'); assert.equal(shortName('पटना क्लर्क भर्ती 2026'), 'पटना क्लर्क');
+});
+test('two names: English is the heading, Hindi the second line, and the search file carries both without the body twice', () => {
+  const r = { ...row({ title: 'Patna Clerk Recruitment 2026-27', titleHi: 'पटना क्लर्क भर्ती 2026', org: 'Patna High Court' }), page: '' }; assert.deepEqual(rowNames(r), ['Patna Clerk', 'पटना क्लर्क']);
+  assert.deepEqual(rowNames({ title: 'BPSC AEDO भर्ती 2026: 935 पद', titleHi: 'BPSC AEDO भर्ती 2026 (935 पद)' }), ['BPSC AEDO भर्ती 2026 (935 पद)', ''], 'a post of our own has one name, mixed already'); assert.deepEqual(rowNames({ title: 'Test Board Clerk Online Form', titleHi: 'Test Board Clerk Online Form' }), ['Test Board Clerk Online Form', '']);
+  assert.equal(packed(r).t, 'Patna Clerk'); assert.equal(packed(r).x, 'Patna High Court|पटना क्लर्क'); assert.equal(packed({ ...r, org: 'Patna' }).x, '|पटना क्लर्क'); assert.equal(packed({ ...r, org: 'Pat' }).x, 'Pat|पटना क्लर्क', 'part of a word is not the word');
+  const L = vm.runInNewContext(readFileSync(new URL('../src/assets/lookup.js', import.meta.url), 'utf8') + ';Lookup', { document: {}, URL, Intl }), has = (q, t) => L.hits(L.plain(t), L.words(q));
+  for (const [q, t] of [['डिप्लोमा', 'Diploma'], ['मेडिकल', 'Medical'], ['संविदा', 'Contract'], ['वॉक-इन', 'Walk-in'], ['walk in', 'वॉक-इन इंटरव्यू'], ['योग्यता', 'Qualification Notice में'], ['चौथी', '4th'], ['परीक्षा', 'Exam का Form'], ['recruitment', 'Clerk']]) assert.ok(has(q, t) || !L.words(q).length, q);
 });

@@ -32,10 +32,18 @@ test('every page: language, one heading, no level left out, a name for every fie
   }
 });
 
+test('every page speaks Hindi and English together, and every heading of a section has both halves in the same form', (t) => {
+  const dir = sandbox(t, { posts: [post({ featured: true, faq: [{ q: 'क्या?', a: 'हाँ।' }], howTo: ['एक'], selection: ['एक'], documents: ['एक'] })] }), { files } = build({ root: dir, write: false, today: TODAY }), text = new Set(readdirSync(join(ROOT, 'content', 'pages')).map((f) => f.replace(/\.md$/, '/index.html'))); let seen = 0;
+  for (const [f, b] of files) { if (!f.endsWith('.html')) continue; const s = b.toString(), body = s.slice(s.indexOf('<main'), s.indexOf('</main>')), said = body.replace(/<[^>]*>/g, ' '), menu = /<nav class="tabs"[\s\S]*?<\/nav>/.exec(s)[0]; for (const w of ['Home', 'Jobs', 'Admit Card', 'Result', 'मेरी List']) assert.ok(menu.includes(`<span>${w}</span>`), `${f}: ${w}`);
+    if (text.has(f)) continue; assert.match(said, /[\u0900-\u097f]{3}/, f); assert.match(said, /\b(?:Jobs?|Form|Notice|Last Date|Search|Page|Exam|Update)\b/, f);
+    if (f.startsWith('exam-calendar/')) continue; for (const [, c, h] of body.matchAll(/<h2( class="vh")?[^>]*>([\s\S]*?)<\/h2>/g)) if (!c) { assert.match(h, /^<b lang="en">[^<]*[A-Z][^<]*<\/b> <small>[^<]*[\u0900-\u097f][^<]*<\/small>(?: <i>[\d,]+<\/i>)?$/, `${f}: ${h}`); seen++; } }
+  assert.ok(seen > 30, String(seen));
+});
+
 test('a form that is over does not invite any more: no button, the box and the description say so, the notice stays', (t) => {
   const p = post({ dates: { applyStart: '2026-12-01', applyEnd: '2027-01-02' }, links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }, { kind: 'notification', url: 'https://bpsc.bihar.gov.in/n.pdf' }] }), at = (today) => { const dir = sandbox(t, { posts: [p] }); build({ root: dir, today }); return readFileSync(join(dir, 'dist', p.slug, 'index.html'), 'utf8'); };
-  const open = at('2027-01-02'), shut = at('2027-01-03'); assert.match(open, /data-kind="apply"/); assert.match(open, /data-big="2027-01-02"/); assert.doesNotMatch(open, /आवेदन बंद हो चुका/);
-  assert.doesNotMatch(shut, /data-kind="apply"|data-big/); assert.match(shut, /class="big done"><p><b>बंद<\/b>/); assert.match(shut, /<meta name="description" content="आवेदन बंद हो चुका है। /); assert.match(shut, /class="btn"[^>]*>नोटिस पढ़ें/); assert.match(shut, /bpsc\.bihar\.gov\.in[^<]*, आवेदन बंद हो चुका/);
+  const open = at('2027-01-02'), shut = at('2027-01-03'); assert.match(open, /data-kind="apply"/); assert.match(open, /data-big="2027-01-02"/); assert.doesNotMatch(open, /Form बंद हो चुका/);
+  assert.doesNotMatch(shut, /data-kind="apply"|data-big/); assert.match(shut, /class="big done"><p><b>बंद<\/b>/); assert.match(shut, /<meta name="description" content="Form बंद हो चुका है। /); assert.match(shut, /class="btn"[^>]*>Notice पढ़ें/); assert.match(shut, /bpsc\.bihar\.gov\.in[^<]*, Form बंद हो चुका/);
 });
 
 test('words of a row are worked out only when asked for, and once', () => {
@@ -46,7 +54,7 @@ test('words of a row are worked out only when asked for, and once', () => {
 test('the bar at the foot of a post is one line high on a phone: short names, and one button to the list where both links are of one kind', (t) => {
   const url = 'https://bpsc.bihar.gov.in/', a = 'टेलीकम्युनिकेशन की आंसर की की सूचना, 9 दिसंबर (PDF)', b = 'बाकी विषयों की आंसर की की सूचना, 19 नवंबर (PDF)', of = (links, type = 'job') => { const { files } = build({ root: sandbox(t, { posts: [post({ type, links })] }), write: false, today: TODAY }), s = files.get('test-board-clerk/index.html').toString(); return { s, bar: /<div class="act[\s\S]*?<\/div>/.exec(s)[0] }; };
   const names = (x) => [...x.matchAll(/<a class="(btn[^"]*)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2]]), two = of([{ kind: 'notification', url: url + '1.pdf', label: a }, { kind: 'notification', url: url + '2.pdf', label: b }], 'answer-key');
-  assert.match(two.bar, /^<div class="act twins">/); assert.deepEqual(names(two.bar), [['btn', a], ['btn alt', b], ['btn jump', 'नोटिस के लिंक देखें']]); assert.match(two.bar, /class="btn jump" href="#h-links"/); const list = two.s.slice(two.s.indexOf('id="h-links"')); assert.ok(list.includes(a) && list.includes(b), 'the full names stand where the button leads');
+  assert.match(two.bar, /^<div class="act twins">/); assert.deepEqual(names(two.bar), [['btn', a], ['btn alt', b], ['btn jump', 'Notice के Links देखें']]); assert.match(two.bar, /class="btn jump" href="#h-links"/); const list = two.s.slice(two.s.indexOf('id="h-links"')); assert.ok(list.includes(a) && list.includes(b), 'the full names stand where the button leads');
   const apart = of([{ kind: 'login', url: url + 'l' }, { kind: 'admit', url: url + 'a' }]); assert.match(apart.bar, /^<div class="act">/); for (const [, n] of names(apart.bar)) assert.ok([...n].length <= 13, n); assert.equal(names(apart.bar).length, 2);
   // A phone gets either the two or the one, never all three; nothing in the bar is lower than 44 pixels, and the smallest screens leave out only the address.
   const phone = /@media \(max-width:47\.99em\)\{([^@]*)\}/.exec(CSS)[1], small = /@media \(max-width:22em\)\{(\.act\{[^@]*)\}/.exec(CSS)[1]; assert.match(CSS, /\.act \.jump\{display:none\}/); assert.match(phone, /\.act\.twins \.btn\{display:none\}\.act\.twins \.jump\{display:flex\}/); assert.ok(Number(/min-height:(\d+)px/.exec(small)[1]) >= 44); assert.match(small, /\.act \.host\{display:none\}/); assert.match(apart.bar, /<small class="host">bpsc\.bihar\.gov\.in<\/small>/);

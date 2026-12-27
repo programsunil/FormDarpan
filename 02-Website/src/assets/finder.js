@@ -10,7 +10,7 @@
     e.preventDefault();
     const dob = form.dob.value, st = form.st.value, relax = form.relax.checked, quals = boxes.filter((c) => c.checked).map((c) => c.value), can = (asked) => quals.some((q) => canApply(q, asked));
     const first = boxes[0], set = first.closest('fieldset'); found.className = 'lead';
-    const err = document.getElementById('qual-err'); err.hidden = quals.length > 0; err.textContent = quals.length ? '' : 'पहले अपनी पढ़ाई चुनें: कम से कम एक गोला भरिए।';
+    const err = document.getElementById('qual-err'); err.hidden = quals.length > 0; err.textContent = quals.length ? '' : 'पहले अपनी Qualification चुनें: कम से कम एक गोला भरिए।';
     if (!quals.length) { found.textContent = ''; first.setAttribute('aria-invalid', 'true'); set.scrollIntoView({ block: 'center' }); first.focus({ preventScroll: true }); hits.replaceChildren(); rows.replaceChildren(); more.hidden = true; return; }
     first.removeAttribute('aria-invalid');
     const keep = new URLSearchParams(quals.map((q) => ['qual', q])); if (st) keep.set('state', st); if (relax) keep.set('relax', '1'); history.replaceState(null, '', '#' + keep);
@@ -32,12 +32,12 @@
       }).sort((a, b) => soon(a) - soon(b) || (a.e || '9').localeCompare(b.e || '9'));
       // The short rows carry no age limits: they are shown apart and say so.
       const others = vac.filter((v) => !v.g && (!st || v.s === st || v.s === 'all-india') && can(v.q)), later = list.filter(soon).length, now = list.length - later;
-      found.textContent = list.length ? [now === 1 ? 'आपके लिए 1 चालू सूचना मिली' : now ? `आपके लिए ${now} चालू सूचनाएँ मिलीं` : '', later ? `${now ? 'और ' : ''}${later} फॉर्म जल्द शुरू होंगे` : ''].filter(Boolean).join(', ') : 'अभी इस चुनाव पर कोई चालू फॉर्म नहीं है। राज्य हटाकर या छूट वाला खाना चुनकर देखें।';
-      if (others.length) found.textContent = (list.length ? found.textContent + '। ' : '') + `${num(others.length)} ${list.length ? 'और ' : ''}भर्तियाँ आपकी पढ़ाई से मिलती हैं; उनकी उम्र सीमा नोटिस में देखें।`;
+      found.textContent = list.length ? [now === 1 ? 'आपके लिए 1 चालू Form मिला' : now ? `आपके लिए ${now} चालू Form मिले` : '', later ? `${now ? 'और ' : ''}${later} Form जल्द शुरू होंगे` : ''].filter(Boolean).join(', ') : 'अभी इस चुनाव पर कोई चालू Form नहीं है। State हटाकर या छूट वाला खाना चुनकर देखें।';
+      if (others.length) found.textContent = (list.length ? found.textContent + '। ' : '') + `${num(others.length)} ${list.length ? 'और ' : ''}Jobs आपकी Qualification से मिलती हैं; उनकी Age Limit Notice में देखें।`;
       hits.replaceChildren(...list.map((p) => {
         const li = Lookup.item(p), on = p.m || p.o;
         // "37 years at most" can mean that 37 years and one month is too old, so the edge is pointed out, never decided here.
-        if (dob && on && p.a[1] !== null && ageOn(dob, on) >= p.a[1]) li.append(make('small', 'edge', ageOn(dob, on) > p.a[1] ? 'आपकी उम्र सामान्य सीमा से ऊपर है। छूट मिलती है या नहीं, नोटिस में देखें।' : 'आप उम्र की आखिरी सीमा पर हैं। नोटिस में जन्मतिथि की शर्त ज़रूर देखें।'));
+        if (dob && on && p.a[1] !== null && ageOn(dob, on) >= p.a[1]) li.append(make('small', 'edge', ageOn(dob, on) > p.a[1] ? 'आपकी उम्र General की Age Limit से ऊपर है। छूट मिलती है या नहीं, Notice में देखें।' : 'आप Age Limit के आखिरी किनारे पर हैं। Notice में जन्मतिथि की शर्त ज़रूर देखें।'));
         return li;
       }));
       rows.replaceChildren(...others.slice(0, 40).map(Lookup.row)); more.hidden = others.length <= 40;
