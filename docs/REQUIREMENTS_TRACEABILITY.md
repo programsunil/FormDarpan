@@ -9,7 +9,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 00 | [Project inputs and rules](#00-project-inputs-and-rules) | शुरुआती बातें और नियम | 18 | 1 | 0 | 2 | 0 | 0 |
 | 01 | [Execution engine](#01-execution-engine) | काम करने का तरीका | 11 | 2 | 0 | 0 | 0 | 0 |
 | 02 | [Discovery and planning](#02-discovery-and-planning) | खोज और योजना | 14 | 1 | 0 | 1 | 1 | 1 |
-| 03 | [Domain, brand, ownership](#03-domain-brand-ownership) | डोमेन, नाम, मालिकाना | 8 | 1 | 0 | 8 | 0 | 0 |
+| 03 | [Domain, brand, ownership](#03-domain-brand-ownership) | डोमेन, नाम, मालिकाना | 9 | 1 | 0 | 7 | 0 | 0 |
 | 04 | [UI/UX and design system](#04-uiux-and-design-system) | डिज़ाइन | 15 | 3 | 0 | 0 | 0 | 1 |
 | 05 | [Accessibility](#05-accessibility) | सबके लिए आसान | 16 | 2 | 0 | 0 | 0 | 1 |
 | 06 | [Architecture and code quality](#06-architecture-and-code-quality) | ढाँचा और कोड | 13 | 2 | 0 | 0 | 1 | 3 |
@@ -31,7 +31,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 22 | [Documentation and resume](#22-documentation-and-resume) | दस्तावेज़ | 17 | 1 | 0 | 0 | 0 | 1 |
 | 23 | [Final launch audit](#23-final-launch-audit) | आखिरी ऑडिट | 6 | 1 | 0 | 7 | 2 | 1 |
 | 24 | [Schedule and final delivery](#24-schedule-and-final-delivery) | समय और सौंपना | 10 | 0 | 0 | 2 | 0 | 0 |
-| | **All 490** | | **334** | **36** | **1** | **58** | **17** | **44** |
+| | **All 490** | | **335** | **36** | **1** | **57** | **17** | **44** |
 
 ## Open launch blockers (P0, not PASS and not N/A)
 
@@ -43,7 +43,6 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 03-A3 | डोमेन आपके अपने खाते में हो | BLOCKED | Domain not active yet | Owner completes the purchase or sends 03-Hosting/04-cloudflare-ticket.md | मालिक |
 | 03-B1 | सारे खाते आपके नाम पर हों | BLOCKED | Only the owner can create and confirm accounts | Owner fills the register while creating each account | मालिक |
 | 03-B5 | हमेशा https और एक ही असली पता | BLOCKED | Certificate, redirects and mixed content cannot be verified without a domain | Owner does parts D and E. Me, optional: add the www redirect to check-live.mjs | मालिक |
-| 03-D4 | मालिक का नाम और "सरकारी नहीं" साफ दिखे | BLOCKED | Owner details are missing | Owner fills name, city and mail in the panel settings | मालिक |
 | 09-23 | अपने शब्द और इंसान की जाँच | BLOCKED | No person has recorded comparing the published posts with their notices. A wrong date could go online with the first release. | Before launch open every published post (29 on 27 December 2026), compare with the notice, set the day of comparing. | मालिक |
 | 10-05 | पता, ताला (https) और तेज़ नेटवर्क चालू | BLOCKED | No domain and no account, so the site cannot go online. | Get the domain, create the accounts, follow the steps. | मालिक |
 | 10-09 | हमले और नकली भीड़ से बचाव | BLOCKED | Can be switched on and checked only when the site is online. Risk low until then. | Do 03-Hosting/02 part D and 03-Hosting/03. | मालिक |
@@ -151,7 +150,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 03-D1 | P1 | PASS | Original logo, favicon, app icon | अपना लोगो और ऐप आइकन | 02-Website/src/templates/layout.mjs:6, 02-Website/src/lib/png.mjs (drawn by our code); favicon.svg, icon-192.png, icon-512.png and manifest in the build |  |  |
 | 03-D2 | P1 | PASS | Social preview and social assets carry the brand | शेयर करने पर साइट का नाम दिखे | Checked on commit ed2da76 (master-prompt), 27 Dec 2026. Opened 02-Website/src/og-FormDarpan.png (1200x630): name, mark, purpose and "निजी वेबसाइट, सरकारी नहीं"; build.mjs uses it for this name only. One picture for all posts; a picture per post is a later improvement |  |  |
 | 03-D3 | P1 | PARTIAL | Brand kit: name rules, colours, mark, tone, do and do not | पहचान की एक पर्ची: रंग, लोगो, नाम कैसे लिखें | Checked on f73bb57, 27 Dec 2026. docs/DESIGN_SYSTEM.md sections 1 to 4 (colours, contrast, rules), 03-Hosting/01 (name), docs/DEPLOYMENT.md section 5 (short brand paragraph) | No minimum mark size, no voice rules, no avatar or cover picture for channels → Add these to one section and export the pictures | Claude |
-| 03-D4 | P0 | BLOCKED | Prominent independence and owner contact | मालिक का नाम और "सरकारी नहीं" साफ दिखे | Checked on f73bb57, 27 Dec 2026. Own build: independence line on all 124 pages, Hindi and English. Owner fields are CHANGE-ME, 9 pages show the placeholder; production build refuses both CHANGE-ME and empty (own run) | Owner details are missing → Owner fills name, city and mail in the panel settings | मालिक |
+| 03-D4 | P0 | PASS | Prominent independence and owner contact | मालिक का नाम और "सरकारी नहीं" साफ दिखे | Owner gave name and city on 27 Dec 2026; filled in site.config.json (3024e56). Production build run the same day: 130 pages, scan 0 problems; name and city stand on about, contact and privacy page, no page shows a placeholder; independence line on every page | The mailbox contact@formdarpan.com works only after the domain is registered (12-07) | - |
 | 03-D5 | P1 | PASS | Licence register for assets, fonts and data | किस तस्वीर, फॉन्ट या डेटा का हक किसका है, इसकी सूची | Checked on commit ed2da76 (master-prompt), 27 Dec 2026. docs/ASSET_LICENSES.md and LICENSE; tracked files hold no font or photo, only our share picture |  |  |
 
 ## 04 UI/UX and design system
@@ -382,7 +381,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 11-K1 | P1 | FAIL | SAST, secret scan and DAST run and recorded | बाहरी औज़ारों से कोड की जाँच | semgrep, gitleaks and trivy are not installed (which, 27 Dec 2026); docs/SECURITY.md "Scans not done". Own checks only: tests/safety.test.mjs and src/lib/scan.mjs. Trivy has nothing to scan: no packages, no containers | No recorded result of an outside scanner → After the owner says yes to the download: Gitleaks on the history, Semgrep on 02-Website, ZAP baseline only on the local preview; record version, date, findings and false positives in docs/SECURITY.md section 4 | Claude |
 | 11-K2 | P1 | BLOCKED | TLS and header scans of the live site | लाइव साइट की बाहरी जाँच | Not online; steps for Mozilla Observatory and SSL Labs in 03-Hosting/03 | Needs a public address → Owner runs both on launch day and every three months | मालिक |
 | 11-K3 | P1 | PASS | Vulnerability register with severity, mitigation, deadline | कमियों की सूची, आखिरी तारीख के साथ | docs/SECURITY.md section 4, register with severity and "fix by" |  |  |
-| 11-K4 | P1 | BLOCKED | Security contact and security.txt | सुरक्षा की कमी बताने का पता | build.mjs:138 writes security.txt once securityEmail is set; it is CHANGE-ME, so the file is absent from the scratch build run 27 Dec 2026 on 126c038; contact.md has the section | Needs the real address → Owner fills the security e-mail in settings | मालिक |
+| 11-K4 | P1 | BLOCKED | Security contact and security.txt | सुरक्षा की कमी बताने का पता | build.mjs writes security.txt: seen in the production build of 27 Dec 2026 with contact@formdarpan.com; contact.md has the section | The mailbox does not exist yet → e-mail forwarding after the domain is registered (03-Hosting/02, part क) | मालिक |
 
 ## 12 Privacy, copyright, legal
 
@@ -394,7 +393,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 12-04 | P1 | PASS | Data inventory and retention matrix | किस डेटा को कहाँ और कब तक रखते हैं, इसका नक्शा | 05-Legal/04-data-ka-naksha.md |  |  |
 | 12-05 | P0 | PASS | Privacy notice matches what the site does | प्राइवेसी पेज सच बताए | privacy-policy.md read again against src/assets on 126c038: only the keys saved and fd-list and the offline cache are used, all named; prefetch, search words, host logs, mail route and WhatsApp share are named; publish test "privacy policy changed but its date did not" passes Final audit, 27 December 2026: the finder form could send the chosen schooling when its script had not run; its fields have no names any more (tests/audit) |  |  |
 | 12-06 | P2 | PASS | Reader can delete local data and is told how | पाठक अपनी सूची मिटा सके और उसे पता हो | Button #wipe src/templates/pages.mjs:42 and src/assets/saved.js:20 clears both lists and offline pages; privacy-policy.md:22 names the button; policyDate 27 दिसंबर 2026 |  |  |
-| 12-07 | P1 | BLOCKED | Access, correction, deletion and grievance route | शिकायत और अधिकार का रास्ता | Written in privacy-policy.md and contact.md (24 hours, 15 days); reply texts in 05-Legal/02; name, city and grievanceEmail are CHANGE-ME, the live build refuses until then (build.mjs:30-33) | No working address → Owner fills name, city and three e-mails | मालिक |
+| 12-07 | P1 | BLOCKED | Access, correction, deletion and grievance route | शिकायत और अधिकार का रास्ता | Written in privacy-policy.md and contact.md (24 hours, 15 days); reply texts in 05-Legal/02; name, city and contact@formdarpan.com are filled in and printed (production build of 27 Dec 2026) | The mailbox does not exist yet → e-mail forwarding after the domain is registered, then one trial letter | मालिक |
 | 12-08 | P2 | PARTIAL | Vendor list with contracts and transfers | किन कंपनियों के पास डेटा जाता है | privacy-policy.md names the host, transfer abroad and the mail company. The data map in the main folder (not committed) lists Cloudflare, mail company, WhatsApp, Telegram, HetrixTools, later Google | Not in this branch; no link to data-processing terms per company; the mail company is still a blank line → Merge the data map; add per company the link to its data terms and the start date; the owner writes in the mail company | Claude |
 | 12-09 | P0 | PASS | No nonessential tracker before consent | बिना पूछे कोई ट्रैकर नहीं | Scratch build run 27 Dec 2026 on 126c038: 124 pages, 0 outside resources; analytics and ads off; no document.cookie in src/assets; check-live.mjs reports any Set-Cookie |  |  |
 | 12-10 | P1 | DEFERRED | Consent when ads start | विज्ञापन के समय सहमति | Ads off, so no ad cookie today. Non-personalised request in src/assets/ads-first.js, strict 7/7 pass run 27 Dec 2026 on 126c038; 03-Hosting/03 says the consent bar is not built and must be before ads or by April 2027 | Consent bar not built; needed only when ads start → Build the bar before ads are switched on; owner turns on the AdSense consent message that day and asks lawyer question 3 | Claude |

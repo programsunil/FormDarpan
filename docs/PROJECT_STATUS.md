@@ -12,14 +12,14 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Tested | All tests, 11 pages in 9 views, and the first login of the panel walked through in a browser on a copy: password button, phone code, settings saved (27 December 2026, 07:15) |
 | Online | no: no domain, no host account, panel login not set up yet |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 334 done with evidence, 36 partly, 1 not, 58 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 335 done with evidence, 36 partly, 1 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
 1. ~~Windows updates and the lock on the project folder~~ done on 27 December 2026 (rows 11-A4, 11-A5)
 2. Domain: the registry did not show the name on 27 December 2026, 01:28 UTC; the owner says the ticket was sent that morning, case number not noted yet. Text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
-4. Panel login, then owner name, city and e-mail in the settings
+4. Panel login. Name, city, site address and contact@formdarpan.com are filled in since 27 December 2026; the mailbox itself needs the domain
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
 6. Compare every published post with its notice once by eye (29 on 27 December 2026; the panel shows which)
 7. First locked copy on a USB stick, and one rehearsal on another computer: [06-Security/04](../06-Security/04-backup-aur-wapsi.md)
