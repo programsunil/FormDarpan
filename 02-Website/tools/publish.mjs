@@ -151,7 +151,7 @@ export function publish({
      Object.keys(now.posts).filter((k) => !k.startsWith('_')),
      40,
    )}\n   भर्ती सूची: ${now.posts._vacancies ? 'है, सबसे ऊपर की कुछ भर्तियाँ "सभी सरकारी भर्तियाँ" पेज पर देख लें' : 'खाली'}\n   Exam Calendar: ${now.posts._exams ? 'है, पेज खोलकर देख लें' : 'खाली'}\n   पुराने पते जो कहीं और जाते हैं: ${oldWays(root)}
-   नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "संपर्क और शिकायत" और "हमारे बारे में" खोलकर पढ़ लें`);
+   नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "Contact और शिकायत" और "About Us" खोलकर पढ़ लें`);
   } else {
     const odd = Object.keys(now.posts).filter((k) => now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k]);
     // Emptied by somebody else: it is no piece of content any more, so its name is not in `now`.

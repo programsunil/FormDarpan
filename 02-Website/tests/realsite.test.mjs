@@ -78,7 +78,7 @@ test('search data of the real list: the browser gets the same rows as the scan, 
 test('search: Hindi words in Roman letters, and a proposal for one wrong letter, never for a word that exists', () => {
   const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), texts = ['पुलिस सिपाही भर्ती बिहार', 'प्राथमिक शिक्षक', 'आंगनवाड़ी सेविका', 'delhi police constable'].map(L.plain);
   const found = (q) => texts.filter((t) => L.hits(t, L.words(q))).length;
-  for (const q of ['sipahi', 'shikshak', 'anganbadi', 'sevika', 'teacher']) assert.ok(found(q) > 0, q);
+  for (const q of ['sipahi', 'shikshak', 'anganbadi', 'sevika', 'teacher']) assert.ok(found(q) > 0, q); assert.ok(L.loose('muzaffarpur')[0].bones); assert.equal(L.loose('qqqqzz')[0].bones, undefined, 'a word without a vowel is no Hindi word in English letters');
   assert.equal(L.guess('ploice', texts), 'police'); assert.equal(L.guess('पोलिस', texts), 'पुलिस'); assert.equal(L.guess('constble bharti', texts), 'constable bharti');
   assert.equal(L.guess('police', texts), ''); assert.equal(L.guess('zzzzzz', texts), ''); assert.equal(L.guess('abc', texts), '');
 });

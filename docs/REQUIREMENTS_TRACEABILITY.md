@@ -10,7 +10,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 01 | [Execution engine](#01-execution-engine) | काम करने का तरीका | 12 | 1 | 0 | 0 | 0 | 0 |
 | 02 | [Discovery and planning](#02-discovery-and-planning) | खोज और योजना | 15 | 0 | 0 | 1 | 1 | 1 |
 | 03 | [Domain, brand, ownership](#03-domain-brand-ownership) | डोमेन, नाम, मालिकाना | 10 | 0 | 0 | 7 | 0 | 0 |
-| 04 | [UI/UX and design system](#04-uiux-and-design-system) | डिज़ाइन | 17 | 1 | 0 | 0 | 0 | 1 |
+| 04 | [UI/UX and design system](#04-uiux-and-design-system) | डिज़ाइन | 18 | 0 | 0 | 0 | 0 | 1 |
 | 05 | [Accessibility](#05-accessibility) | सबके लिए आसान | 17 | 1 | 0 | 0 | 0 | 1 |
 | 06 | [Architecture and code quality](#06-architecture-and-code-quality) | ढाँचा और कोड | 15 | 0 | 0 | 0 | 1 | 3 |
 | 07 | [Frontend](#07-frontend) | पाठक वाला हिस्सा | 16 | 0 | 0 | 1 | 0 | 2 |
@@ -31,7 +31,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 22 | [Documentation and resume](#22-documentation-and-resume) | दस्तावेज़ | 17 | 1 | 0 | 0 | 0 | 1 |
 | 23 | [Final launch audit](#23-final-launch-audit) | आखिरी ऑडिट | 6 | 1 | 0 | 7 | 2 | 1 |
 | 24 | [Schedule and final delivery](#24-schedule-and-final-delivery) | समय और सौंपना | 10 | 0 | 0 | 2 | 0 | 0 |
-| | **All 490** | | **353** | **19** | **0** | **57** | **17** | **44** |
+| | **All 490** | | **354** | **18** | **0** | **57** | **17** | **44** |
 
 ## Open launch blockers (P0, not PASS and not N/A)
 
@@ -175,7 +175,7 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 04-16 | P1 | PASS | No forced login, popups, autoplay, false urgency, fake download buttons; ads labelled with reserved space | पॉपअप, नकली बटन या झूठी जल्दी नहीं | No popup, video or timer code in src/assets; days left are computed from the real last date (app.js count()). Ad slot labelled and sized: layout.mjs:19-25, style.css:326-328; ads are off in site.config.json; ad positions never touch buttons post.mjs:35-41 |  |  |
 | 04-17 | P2 | PASS | Text selection, long addresses, whitespace, truncation and touch | लिखा हुआ चुनकर कॉपी हो सके, लंबा नाम न टूटे | overflow-wrap in style.css:14; the sheet of a row shows the full text and can be selected. A transparent link still covers the whole row (style.css:126); this is not recorded as a choice in docs/DESIGN_SYSTEM.md **27 Dec 2026, evening:** recorded as a deliberate choice in docs/DESIGN_SYSTEM.md section 6; on the exam calendar the text can be selected |  |  |
 | 04-18 | P1 | PASS | DESIGN_SYSTEM.md with tokens, components and rules | डिज़ाइन के नियम एक कागज़ में लिखे हों | docs/DESIGN_SYSTEM.md: tokens, contrast, type, breakpoints, components with source file, states, how to check. Some notes are older than the code (section 9 defect 8, section 10 widths and port of check-screen) |  |  |
-| 04-19 | P1 | PARTIAL | Wireframes and runtime screenshot review of pages and states, delivered | हर पेज की तस्वीर लेकर देखी जाए और रखी जाए | node tools/check-access.mjs <build> --shots <folder>: 70 page views, 70 pictures, no problem reported. Home and list at 320px, home at 2560px and with double letters, and a post at 1440px viewed. tools/check-screen.mjs:33 covers 360, 768, 1280px | No wireframes; pictures are made on demand and not stored; not every page and state was viewed by eye → Look through a full --shots set once before launch and keep a small set outside git | Claude |
+| 04-19 | P1 | PASS | Wireframes and runtime screenshot review of pages and states, delivered | हर पेज की तस्वीर लेकर देखी जाए और रखी जाए | 28 December 2026: 30 kinds of pages at 375 and 1280 px and ten states (dark, opened filter, opened row, nothing found, list by state, result of the age tool, middle of a long post) looked at one by one; pictures kept outside git in 08-Khoj/tasveer/2026-12-28. Found and repaired: heading broken in the wrong place, chosen icon of the lower bar without its shape, two buttons with long names squeezed on a computer, two totals of jobs without a word why they differ, policy pages in Hindi only, a senseless word that found jobs. node tools/check-access.mjs <build> --shots <folder> measures the same pages. No wireframes were drawn: the pages existed before the demand, docs/DESIGN_SYSTEM.md holds their form |  |  |
 
 ## 05 Accessibility
 

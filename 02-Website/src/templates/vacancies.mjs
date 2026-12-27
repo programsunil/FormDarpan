@@ -111,7 +111,7 @@ export function vacancyPages(ctx) {
   return Array.from({ length: n }, (_, k) => {
     const i = k + 1,
       part = all.slice(k * PAGE, i * PAGE);
-    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
+    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर। जिनके Form आगे शुरू होंगे, वे Jobs भी इसमें हैं।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
 <div class="w lp">
 <form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>Home</span></a><div class="ask"><label class="vh" for="q">Post, विभाग, जिला या State Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>Filter</span></button></form>
 ${dayStrip(ctx, all)}

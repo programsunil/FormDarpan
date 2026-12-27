@@ -9,13 +9,14 @@ import { EDU } from './vacancies.mjs';
 /** An inner page: the band with its name, then the text. */
 const inner = (h1, sub, crumbs, body) => html`${band(h1, sub, crumbs)}<div class="w">${body}</div>`;
 
-export function textPage(ctx, { slug, title, desc, text }) {
+export function textPage(ctx, { slug, name, hi, desc, text }) {
+  const crumbs = [[`/${slug}/`, name]];
   return layout(ctx, {
-    title,
+    title: `${name}: ${hi}`,
     desc,
     path: `/${slug}/`,
-    body: inner(title, '', [[`/${slug}/`, title]], html`<article class="prose page">${md(text)}</article>`),
-    crumbs: [[`/${slug}/`, title]],
+    body: inner(duo(name, hi), '', crumbs, html`<article class="prose page">${md(text)}</article>`),
+    crumbs,
     ads: false,
   });
 }
