@@ -110,7 +110,7 @@ Rehearsal of rollback: **not done**, the site is not online. Do it on the trial 
 | 2 | Trademark look-up, buy domain, two-step login, auto-renew, transfer lock | Owner | [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md) | Waiting for the owner |
 | 3 | Lawyer's answers | Owner | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
 | 4 | Site mail address | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), part A | Open |
-| 5 | Panel login; site address, name, city, mail in settings | Owner | Same, part B | Open |
+| 5 | Panel login; site address, name, city, mail in settings | Owner | Same, part B | Done, 27 December 2026; the mailbox is step 4 |
 | 6 | Full tests with `node tools/run-tests.mjs` (the first sending stops without them), `node tools/check-links.mjs`, build, read pages on a phone-size screen | AI or developer | [README](../02-Website/README.md) | Repeat on the release version |
 | 7 | Locked full copy on USB (`8-poori-copy-USB.bat`) | Owner | [06-Security/04](../06-Security/04-backup-aur-wapsi.md) | Open |
 | 8 | Private GitHub repository, link `live/`, first send, read every line of the first question | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), part B | Open |
