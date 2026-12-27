@@ -137,7 +137,7 @@ How rows are collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-
 
 **`content/pages/*.md`.** First line `# title`, then `> description`, then text. `{{name}}` and other settings are filled in; `{{host}}` is the site's host name. `{{#ads}}` and `{{^ads}}` blocks, and the same for `analytics`, follow what is switched on (`build()`). A new page must also be listed in `NO_AD_PATHS` (`src/lib/headers.mjs`), or the build stops. The panel cannot edit these pages.
 
-**`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, for posts that were renamed, merged or removed. The old address must be a slug without a live page, the new one a live page of ours, or the build stops. It becomes `_redirects` and rules in `.htaccess` (301), and `strictFiles()` checks both again. Written by hand; the panel cannot edit it. Test `seo`: "an old address leads to a page of our own and nowhere else". Not tried on a real host.
+**`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, for posts that were renamed, merged or removed. The old address must be a slug without a live page, the new one a live page of ours, or the build stops. It becomes `_redirects` and rules in `.htaccess` (301), and `strictFiles()` checks both again. The panel writes it when a published post is set back to draft or removed and the owner chooses where its old address shall lead (`wayFor`, `reroute` in `admin/server.mjs`): to one of the lists that are always there (`goals` in `GET state`) or to another published post that is no sample. Anything else is refused before the post is touched. The entry goes when the post is published again. When a page goes to which old addresses lead, they follow it to its new address or end, and the answer names them. While an entry stands, a look at the draft uses the address `<slug>-dekhen`, because the build allows only a page or a way, not both. A damaged file is never written over. By hand other pages of ours are possible too. Tests `admin`: "an old address leads only to a list of ours or a published post", "the build takes every page the panel offers", "a page to which old addresses lead can go too"; `seo`: "an old address leads to a page of our own and nowhere else". Not tried on a real host.
 
 **`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` says where the proof came from: 5 to 160 characters in the panel. The part before the first `;` is shown to readers as the name (`build()`). Shared endings such as `co.in` or `bihar.in`, and hosts where anybody can publish, with every name below them (`docs.google.com`, `t.me`, `x.github.io`, `*.amazonaws.com`), are refused in the panel. If one stands in the file, every post has an error, so the build stops at the first published one (`sharedHost()` in `src/lib/content.mjs`). An entry can be taken out again (`POST domain-remove`).
 
@@ -212,16 +212,16 @@ A POST also needs `x-csrf`. All are in `api` in `admin/server.mjs`, except `logo
 | Method and path | Body | What it does | Own errors |
 |---|---|---|---|
 | POST `/api/logout` | | Ends the session | |
-| GET `/api/state` | | Settings, fixed lists, domains, post list, damaged files, last 5 backups. Also looks into the second folder and notes the day of its newest copy (`backupTrouble()`) | |
+| GET `/api/state` | | Settings, fixed lists, domains, post list, pages an old address may lead to (`goals`) and where some lead now (`moves`), damaged files, last 5 backups. Also looks into the second folder and notes the day of its newest copy (`backupTrouble()`) | |
 | GET `/api/today` | | Page of the day: open vacancies, closing soon, not compared for 14 days, drafts, broken links, last backup, changes not sent yet; `trouble` and `online`, see below | |
 | POST `/api/get` | `slug` | One post, its versions and `rev` | 404; 400 bad slug |
 | POST `/api/version` | `slug`, `name` | One older version | 404; 400 bad slug |
 | POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | |
 | POST `/api/preview` | `post`, `was` | Builds the site with this post into `data/preview/`; answers its address on port 4702. Publishes nothing. Before that it asks the port a fresh question which only this panel's own server can answer (`X-Look`, `lookOpen()`) | 400 bad slug or mistakes; 409 another program sits on port 4702: no address is given and nothing is built |
-| POST `/api/save` | `post`, `was`, `rev`, `change` | Saves; keeps the old file in history. Answers the new `rev` | 409 changed elsewhere; 400: text would be cut, bad slug, slug taken, slug of a once published post changed, errors in a published post, a fact changed on a published post without `change`, `change` over 300 characters |
-| POST `/api/trash` | `slug` | Moves the post to the trash | 400 not found |
+| POST `/api/save` | `post`, `was`, `rev`, `change`, `to` | Saves; keeps the old file in history. Answers the new `rev`. `to` counts when a post that was published becomes or stays a draft: the page its old address leads to, `""` for none, left out: as it is (section 4, `redirects.json`) | 409 changed elsewhere; 400: text would be cut, bad slug, slug taken, slug of a once published post changed, errors in a published post, a fact changed on a published post without `change`, `change` over 300 characters, `to` is no page an old address may lead to, or the post is published or never was |
+| POST `/api/trash` | `slug`, `to` | Moves the post to the trash; `to` as in `save` | 400 not found, or `to` as in `save` |
 | GET `/api/trash` | | Newest 60 removed posts and 60 removed groups of vacancies | |
-| POST `/api/trash-restore` | `kind` (`posts` or `vacancies`), `file` | Puts it back. A post published before comes back as a draft if it lay there for more than a day. Of a group, rows whose `id` is in the list again stay in the trash | 409 gone, or address taken; 400 bad name or list full |
+| POST `/api/trash-restore` | `kind` (`posts` or `vacancies`), `file` | Puts it back. A post published before comes back as a draft if it lay there for more than a day; one that comes back published takes its address back. Of a group, rows whose `id` is in the list again stay in the trash | 409 gone, or address taken; 400 bad name or list full |
 
 Facts on a published post are dates, other dates, the `tentative` marks, fees and fee note, age, number of posts, qualifications, links, tables and `cancelled` (`FACTS`). A missing field against an empty one, empty cells at the end of a row and another order of ticks are no change (`bare`).
 
@@ -355,6 +355,7 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `panel-name.txt` | Random name of the panel address |
 | `prefs.json` | `backupDir`, `telegramChat` (`POST settings`) |
 | `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`versions`); older ones stay on disk |
+| `history/_redirects/<time>.json` | `redirects.json` as it was before each change by the panel (`saveMoves`) |
 | `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows. After a bulk change, `many.<time>.json` also holds the new fingerprints in `after`, which undo needs (`vacAside()`) |
 | `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically; restoring one takes it out |
 | `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`). In the second folder nothing is removed |
@@ -392,6 +393,6 @@ No automatic deletion exists for history, trash or the log.
 | Media library and uploads | Posts link to the original notice; the panel has no upload route. A table for Excel is sent as text and not kept |
 | Background queue | Builds and checks are started by the owner |
 | Notifications to readers | Only a Telegram channel message, sent by hand |
-| Redirects in the panel | They are written by hand in `content/pages/redirects.json` (section 4). Without an entry a trashed post's address gives 404 after publishing |
+| A page for all old addresses in the panel | The panel asks only when a published post goes (section 4). Without an answer its address gives 404 after publishing. Other entries of `content/pages/redirects.json` are written by hand |
 | Database alerts | No database |
 | OpenAPI file | This page is the inventory; the only client is the panel's own script |

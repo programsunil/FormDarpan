@@ -151,7 +151,7 @@ Rules that exist twice and must change together:
 | Damaged `notices.json` | The panel says so; the next round puts it aside as `.kharab` and begins anew, showing notices put up in the last 30 days at most (`findNotices()`) | Nothing |
 | District sites change their layout | The site is named as "opened, but its list was not understood", never as "nothing new" (`readSite()`) | Correct `src/lib/notices.mjs` |
 | Data from a newer program | Refused with both numbers named (`raise()`) | Install the newer program |
-| Mistake in `redirects.json`, or a text page missing from `NO_AD_PATHS` | Build stops and names it (`build()`) | Correct the entry, or add the page |
+| Mistake in `redirects.json`, or a text page missing from `NO_AD_PATHS` | Build stops and names it (`build()`). The panel itself writes only entries the build takes (`wayFor`, `reroute` in `admin/server.mjs`) | Correct the entry, or add the page |
 | Vacancy changed elsewhere while open | 409, nothing is written (`vacAt()` in `admin/store.mjs`) | Reopen the list |
 | Same post open in two tabs | The second save gets 409 and nothing is written (`POST save`, `rev`) | Copy the text, reopen the post |
 | Post or vacancies removed by mistake | They lie in the trash | Put them back in the panel (`untrash()`); after a day a published post returns as a draft |

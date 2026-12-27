@@ -29,7 +29,7 @@ const logLine = (raw) => { let e = null, h; try { ({ h, ...e } = JSON.parse(raw)
 /** Only a file that is not there counts as empty; any other trouble is trouble. */
 const sizeOf = (f) => { try { return statSync(f).size; } catch (e) { if (e.code === 'ENOENT') return 0; throw e; } };
 export function createStore(root) {
-  const posts = join(root, 'content', 'posts'), data = join(root, 'data'), hist = join(data, 'history'), marks = join(data, 'posts-seen.json'), trash = join(data, 'trash'), backups = join(data, 'backups'), auditFile = join(data, 'audit.jsonl'), vacFile = join(root, 'content', 'vacancies.json'), copyFile = join(data, 'backup-last.json');
+  const posts = join(root, 'content', 'posts'), data = join(root, 'data'), hist = join(data, 'history'), marks = join(data, 'posts-seen.json'), trash = join(data, 'trash'), backups = join(data, 'backups'), auditFile = join(data, 'audit.jsonl'), vacFile = join(root, 'content', 'vacancies.json'), copyFile = join(data, 'backup-last.json'), moveFile = join(root, 'content', 'pages', 'redirects.json');
   for (const d of [posts, hist, trash, backups]) mkdirSync(d, { recursive: true });
   const fileOf = (slug) => { if (!isSlug(slug)) throw new Error('गलत slug'); return join(posts, slug + '.json'); };
   const keep = (slug) => { const f = fileOf(slug); if (!existsSync(f)) return; const d = join(hist, slug); mkdirSync(d, { recursive: true }); writeFileSync(join(d, stamp() + '.json'), readFileSync(f)); };
@@ -82,6 +82,10 @@ export function createStore(root) {
       const old = Date.now() - Date.parse(file.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')) > 864e5, draft = p.status === 'published' && old; if (draft) p.status = 'draft';
       const text = JSON.stringify(p, null, 2) + '\n'; writeSafe(to, text); mark(p.slug, text); rmSync(f); return { slug: p.slug, draft };
     },
+    /** Where old addresses lead, "old-slug" to "/new-page/". The build reads the same file and stops at a wrong line. */
+    moves() { if (!existsSync(moveFile)) return new Map(); const text = readFileSync(moveFile, 'utf8'); let j = null; try { j = JSON.parse(text); } catch { /* said below */ } if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('पुराने पतों वाली फाइल (redirects.json) टूटी है, इसलिए साइट नहीं बनेगी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ'); return new Map(Object.entries(j)); },
+    /** The list from before goes into the history first. */
+    saveMoves(m) { if (existsSync(moveFile)) { const d = join(hist, '_redirects'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, stamp() + '.json'), readFileSync(moveFile), { flush: true }); } mkdirSync(join(moveFile, '..'), { recursive: true }); writeSafe(moveFile, JSON.stringify(Object.fromEntries(m), null, 2) + '\n'); },
     versions(slug) { fileOf(slug); const d = join(hist, slug); return existsSync(d) ? readdirSync(d).filter((x) => VERSION_RE.test(x)).sort().reverse().slice(0, 50) : []; },
     version(slug, name) { if (!VERSION_RE.test(name)) throw new Error('गलत नाम'); fileOf(slug); return cleanPost(JSON.parse(readFileSync(join(hist, slug, name), 'utf8'))); },
     /** Every row with `rev`, the fingerprint of what the browser is shown; `over` is the same for all rows whose last date has passed, '' when there are none. */
