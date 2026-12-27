@@ -10,9 +10,9 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 |---|---|
 | Coded | yes, branches `main` and `master-prompt` |
 | Tested | All tests, 11 pages in 9 views, and the first login of the panel walked through in a browser on a copy: password button, phone code, settings saved (27 December 2026, 07:15) |
-| Online | no: no domain, no host account, panel login not set up yet |
+| Online | no: no domain, no host account. The panel login is made |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 335 done with evidence, 36 partly, 1 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 336 done with evidence, 35 partly, 1 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
@@ -35,7 +35,6 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 
 | What | Ledger |
 |---|---|
-| A changed number of posts, qualification or link in the short list leaves no line for readers; the policy page now says so | 12-17 |
 | The locked copy leaves out `08-Khoj` (collecting tools and proofs) | 13-05 |
 | No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
 | Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |

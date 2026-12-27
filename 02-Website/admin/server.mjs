@@ -15,10 +15,10 @@ import { build } from '../build.mjs';
 import { previewServer } from '../preview.mjs';
 import { identity } from '../tools/publish.mjs';
 import { cleanPost, checkPost, lost, sharedHost } from '../src/lib/content.mjs';
-import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS } from '../src/lib/vacancies.mjs';
+import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
-import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks } from '../src/lib/util.mjs';
-import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem } from '../src/lib/taxonomy.mjs';
+import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr } from '../src/lib/util.mjs';
+import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_SHORT } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
@@ -96,7 +96,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     const out = t.rows.map(({ line, row, errors, warnings }) => {
       const old = row.id ? byId.get(row.id) : undefined, r = vet(old ? { ...old.row, ...row } : { checkedOn: '', ...row }, old ? row.id : '', old?.rev ?? '', snap), all = [...errors, ...r.errors], id = r.v.id, name = r.v.titleHi || r.v.title || `लाइन ${line}`;
       if (id && taken.has(id)) all.push(`यही भर्ती (${id}) इसी तालिका में ऊपर भी है`); taken.add(id); if (!old) snap.ids.set(id, (snap.ids.get(id) ?? 0) + 1); // an id given to one new line is taken for the next
-      const changes = old ? differs(old.row, r.v) : [], like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
+      const changes = old ? differs(old.row, moved(old.row, r.v)) : [], like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
       const twinKey = [same(r.v.org), same(r.v.title), r.v.notice, r.v.state, same(r.v.place), r.v.applyEnd].join('|'); if (!old && r.v.org && r.v.title) { if (lines.has(twinKey)) all.push(`यही भर्ती इसी तालिका की लाइन ${lines.get(twinKey)} में भी है`); else lines.set(twinKey, line); }
       const v = old ? moved(old.row, r.v) : r.v; return { line, id, name, org: r.v.orgHi || r.v.org, end: show('applyEnd', r.v.applyEnd), kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new', like, changes, hosts: sites(r.v, old?.row, snap.known), errors: all, warnings: [...warnings, ...(r.v.checkedBy === 'owner' && old?.row.checkedBy !== 'owner' ? ['इस लाइन में लिखा है कि आपने खुद नोटिस से मिलाया। सच में मिलाया हो तभी जोड़ें; वरना वह खाना खाली कर दें'] : []), ...r.warnings], row: v, rev: old?.rev ?? '' };
     });
@@ -109,8 +109,16 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     if (!part) throw new Bad('यह काम नहीं पता');
     return keys.map(({ id, rev }) => { const row = at.get(id + ' ' + rev); if (!row) throw new Bad('सूची इस बीच बदल गई है। दोबारा चुनें', 409); const r = what === 'delete' ? { v: row, errors: [] } : vet({ ...row, ...part }, id, rev, snap); return { id, rev, name: row.titleHi || row.title || id, org: row.orgHi || row.org, row: moved(row, r.v), changes: differs(row, moved(row, r.v)), errors: what === 'hide' ? [] : r.errors }; });
   };
-  /** A last date that moved is said to the readers by itself, unless the owner wrote something else. */
-  const moved = (old, v) => { if (!isDate(old.applyEnd) || !isDate(v.applyEnd) || old.applyEnd === v.applyEnd || old.note !== v.note) return v; const rest = v.note.replace(/^आखिरी तारीख \d+ \S+ \d{4} से बदलकर \d+ \S+ \d{4} हुई।? ?/, ''); return { ...v, note: `आखिरी तारीख ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई। ${rest}`.trim().slice(0, 220) }; };
+  /** A fact that changed is said to the readers by itself, in front of the note, unless the owner wrote something else there. Our sentences of an earlier change go, also when the fact was taken out. The owner's words are never cut: if there is no room, ours stay away. A row that came into the list today is still being typed, nobody has seen it. */
+  const FACTS_OF_ROW = ['applyEnd', 'posts', 'quals', 'apply', 'notice'], SHORT = Object.values(QUAL_SHORT).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const TOLD = new RegExp(`^(?:आखिरी तारीख \\d+ \\S+ \\d{4} से बदलकर \\d+ \\S+ \\d{4} हुई।|पद [\\d,]+ से बदलकर [\\d,]+ हुए।|योग्यता बदली है, पहले (?:${SHORT})(?:, (?:${SHORT}))* थी।|फॉर्म का पता बदला है।|नोटिस का पता बदला है।) ?`);
+  const moved = (old, v) => {
+    if (old.note !== v.note || !FACTS_OF_ROW.some((k) => JSON.stringify(old[k]) !== JSON.stringify(v[k]))) return v;
+    let own = v.note; while (TOLD.test(own)) own = own.replace(TOLD, '');
+    const now = old.addedOn === todayIST() ? [] : [isDate(old.applyEnd) && isDate(v.applyEnd) && old.applyEnd !== v.applyEnd && `आखिरी तारीख ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई।`, old.posts && v.posts && old.posts !== v.posts && `पद ${inr(old.posts)} से बदलकर ${inr(v.posts)} हुए।`, old.quals.length && !old.quals.includes('any') && old.quals.join() !== v.quals.join() && `योग्यता बदली है, पहले ${show('quals', old.quals)} थी।`, old.apply && v.apply && old.apply !== v.apply && 'फॉर्म का पता बदला है।', old.notice !== v.notice && 'नोटिस का पता बदला है।'].filter(Boolean);
+    while (now.length && [...now, own].join(' ').trim().length > LIM.note) now.pop();
+    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'आखिरी तारीख अभी नहीं आई, नोटिस देखते रहें') };
+  };
   /** The owner compared it himself when he set the day of comparing. */
   const mine = (old, v) => (v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' });
   const refuse = (errors) => { if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n')); };

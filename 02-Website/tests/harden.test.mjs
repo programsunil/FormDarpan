@@ -32,7 +32,7 @@ test('the panel answers only under its own secret name, on both loopback address
 });
 test('changing the password: five wrong guesses lock it and end every session', async (t) => {
   const dir = sandbox(t), a = createAuth(join(dir, 'data/admin.json'), { cost }), { secret } = await a.setupStart(a.setupCode, PW), s = a.setupFinish(codeAt(secret, step())); for (let i = 0; i < 5; i++) await assert.rejects(a.changePassword(a.session(s.id) ?? {}, 'galat', PW + '1'), /गलत है/); await assert.rejects(a.changePassword({}, PW, PW + '1'), /मिनट/); assert.equal(a.session(s.id), null);
-  for (const x of ['7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(x), '', x); for (const x of ['patna@9876512345', 'Raju@1990#2027$12', 'bihar@123456', 'Kumar@123456', 'bhartidarpan', 'password123456']) assert.ok(passwordProblem(x), x); for (const x of [PW, 'नीला हाथी उड़ती पतंग', 'correct horse battery']) assert.equal(passwordProblem(x), '', x);
+  for (const x of ['7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(x), '', x); for (const x of ['patna@9876512345', 'Raju@1990#2027$12', 'bihar@123456', 'Kumar@123456', 'bhartidarpan', 'password123456']) assert.ok(passwordProblem(x), x); for (const x of [PW, 'नीला हाथी उड़ती पतंग', 'copper horse battery']) assert.equal(passwordProblem(x), '', x);
 });
 test('a cut, replaced or deleted activity log is reported at the next login', async (t) => {
   for (const how of ['cut', 'gone', 'forged']) {

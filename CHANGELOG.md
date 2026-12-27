@@ -2,6 +2,13 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, small repairs
+
+- Short list: a changed number of posts, schooling, last date, form address or notice is said in the row itself, unless the owner wrote something else there. The owner's note is never cut: before, a moved date trimmed the end of 294 long notes. The Excel check shows the note as it will be.
+- Passwords of the panel: about 390 well-known phrases in two scripts are refused, among them "correct horse battery staple", also with digits between the words.
+- State pages show the true number of each level, also when only the first 100 forms stand on the page; a line says where the rest is. Below a post a button leads to all open forms of the state.
+- 89 vacancies from sites that were shut at night; 24 sites proved by a government page. Accounts on YouTube, Instagram, X and LinkedIn; the Facebook address is empty until a page exists.
+
 ## 2026-12-27, new notices of the district sites
 
 - New tab "नए नोटिस" in the panel, and a box on the page "आज". Once a day `tools/find-notices.mjs` reads the notice lists of about 780 district and zila parishad sites and shows what was not there before. "भर्ती बनाएँ" opens the form with state, district and address filled in, never with a last date. Nothing is published or added by itself.

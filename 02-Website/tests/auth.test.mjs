@@ -24,6 +24,10 @@ test('one-time codes match the official RFC 6238 examples', () => {
   for (const [time, want] of [[59, '94287082'], [1111111109, '07081804'], [1234567890, '89005924'], [20000000000, '65353130']]) assert.equal(totp.codeAt(secret, Math.floor(time / 30), 8), want);
   assert.deepEqual(totp.unbase32(totp.base32(Buffer.from('hello'))), Buffer.from('hello'));
 });
+test('a well-known phrase is no password, however long; four unrelated words of the same kind are', () => {
+  for (const p of ['correcthorsebatterystaple', 'Correct Horse Battery Staple', 'c0rrect-h0rse-battery-staple!', 'thequickbrownfox', 'The quick brown fox 2027', 'maytheforcebewithyou', 'M@yTheForceBeWithYou1', 'thisismypassword', 'iloveyouforever', 'trustnoone1234', 'dilwale dulhania le jayenge', 'saare jahan se achha', 'jai jawan jai kisan', 'mujhe nahi pata 123', 'सारे जहाँ से अच्छा', 'जय जवान जय किसान', 'मुझे नहीं पता है', 'खुल जा सिम सिम', 'correct1horse2battery3staple', 'correct horse battery 5 staple', 'horse battery staple correct', 'dilwale dulhaniya le jayenge', 'never gonna give you up', 'zindagi na milegi dobara', 'we will rock you 2027', 'गणपति बप्पा मोरया']) assert.ok(passwordProblem(p), p);
+  for (const p of ['horse lamp river spoon', 'battery cloud mango stairs', 'fox violin copper meadow', 'टमाटर झोला बादल कुर्सी', 'jahaz tamatar kursi badal']) assert.equal(passwordProblem(p), '', p);
+});
 test('password rules', () => { assert.deepEqual([SCRYPT.N, SCRYPT.r, SCRYPT.p], [131072, 8, 1]); for (const p of ['short', 'aaaaaaaaaaaaaaaa', 'password123456', 'admin1234567890', 'P@ssw0rd@Patna', 'Cr1cket@India2026', 'jaimatadi@786786', '']) assert.ok(passwordProblem(p), p); assert.equal(passwordProblem(PW), ''); });
 test('weak passwords are refused by kind, not only by name', () => {
   const kinds = {
@@ -39,7 +43,7 @@ test('weak passwords are refused by kind, not only by name', () => {
   for (const [kind, l] of Object.entries(kinds)) for (const p of l) assert.ok(passwordProblem(p), kind + ': ' + p);
 });
 test('real passphrases pass, in Latin and Hindi letters, also with a common word among them', () => {
-  for (const p of ['neela hathi udta patang', 'correct horse battery staple', 'tamatar-jhola-badal-kursi', 'chaand4taare-nadi-pahaad', 'purana lota meetha aangan', 'winter copper lantern pigeon', 'cricket jhola badal tamatar', 'patna wali laal cycle hawa', 'google nahin kabutar chitthi', 'master of seven quiet rivers', 'monkey umbrella violin glacier', 'student defines first property', 'Barish2027 kaagaz naav mendhak', 'jhoom barabar chirag samosa',
+  for (const p of ['neela hathi udta patang', 'copper horse battery window', 'tamatar-jhola-badal-kursi', 'chaand4taare-nadi-pahaad', 'purana lota meetha aangan', 'winter copper lantern pigeon', 'cricket jhola badal tamatar', 'patna wali laal cycle hawa', 'google nahin kabutar chitthi', 'master of seven quiet rivers', 'monkey umbrella violin glacier', 'student defines first property', 'Barish2027 kaagaz naav mendhak', 'jhoom barabar chirag samosa',
     'नीला हाथी उड़ती पतंग', 'आम नीम जल रेत', 'बिहार वाली लाल साइकिल हवा', 'पुराना लोटा मीठा आँगन', 'टमाटर झोला बादल कुर्सी', 'चिट्ठी-कबूतर-लालटेन-नदी', '7#kQ9$2mP!4xR&8z', 'h7R2kq94TzVw31bN']) assert.equal(passwordProblem(p), '', p);
 });
 test('names, gods, slogans, counting and exam words are no password; four or five unrelated words still are, in both scripts', () => {

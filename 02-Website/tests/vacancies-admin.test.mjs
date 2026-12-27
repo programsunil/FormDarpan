@@ -10,7 +10,7 @@ import { codeAt } from '../admin/totp.mjs';
 import { todayIST, dateHi } from '../src/lib/util.mjs';
 import { STATES, QUALS } from '../src/lib/taxonomy.mjs';
 import { KINDS, MODES, LEVELS, MAX_ROWS, cleanVacancy } from '../src/lib/vacancies.mjs';
-import { toCsv, readTable, readDate, COLUMNS, LABEL } from '../src/lib/table.mjs';
+import { toCsv, readTable, readDate, COLUMNS, LABEL, show } from '../src/lib/table.mjs';
 import { createStore, restoreBackup } from '../admin/store.mjs';
 import { ROOT, sandbox, post } from './helpers.mjs';
 
@@ -132,11 +132,31 @@ test('table for Excel: every field comes back unchanged; formulas are text; date
   for (const [s, d] of [['5 जनवरी 2027', '2027-01-05'], ['2027-1-5', '2027-01-05'], ['25/01/2027', '2027-01-25'], ['31/02/2027', ''], ['कल', '']]) assert.equal(readDate(s)[0], d, s); assert.match(readDate('05/02/2027')[1], /5 फरवरी 2027/); assert.equal(readDate('25/01/2027')[1], '');
   assert.throws(() => readTable('????? ???\n1'), /CSV UTF-8/); assert.throws(() => readTable('a\tb\n1\t2'), /खानों के नाम/); assert.throws(() => readTable(`${LABEL.id}\tid\nx\ty`), /दो बार/); assert.deepEqual(readTable(`id;${LABEL.applyEnd}\r\nx;5 मार्च 2027\r\n`).rows[0].row, { id: 'x', applyEnd: '2027-03-05' });
 });
+test('a corrected fact is said in the row itself: posts, schooling, date, form and notice; our sentences make room, the words of the owner are never cut', async (t) => {
+  const p = await panel(t, [row({ posts: 1200, note: 'उम्र 18 से 37 साल। फीस नहीं है।' })]), now = () => p.disk().items[0], save = async (x) => { const { row: r, rev } = (await p.list()).rows[0]; const a = await p.call('vacancy-save', { row: { ...r, ...x }, id: r.id, rev }); assert.equal(a.code, 200, JSON.stringify(a.json)); return now().note; }, own = 'उम्र 18 से 37 साल। फीस नहीं है।';
+  assert.equal(await save({ posts: 1350 }), `पद 1,200 से बदलकर 1,350 हुए। ${own}`);
+  assert.equal(await save({ posts: 1400, quals: ['10th', 'btech'] }), `पद 1,350 से बदलकर 1,400 हुए। योग्यता बदली है, पहले ${show('quals', ['12th'])} थी। ${own}`);
+  assert.equal(await save({ quals: ['12th'] }), `योग्यता बदली है, पहले ${show('quals', ['10th', 'btech'])} थी। ${own}`, 'two kinds of schooling are read back and replaced too');
+  assert.equal(await save({ applyEnd: add(40), notice: 'https://two.bihar.gov.in/naya.pdf' }), `आखिरी तारीख ${dateHi(add(20))} से बदलकर ${dateHi(add(40))} हुई। नोटिस का पता बदला है। ${own}`);
+  assert.equal(await save({ place: 'पटना' }), `आखिरी तारीख ${dateHi(add(20))} से बदलकर ${dateHi(add(40))} हुई। नोटिस का पता बदला है। ${own}`, 'a fact that readers do not act on changes nothing');
+  assert.equal(await save({ applyEnd: '' }), own, 'the date is gone, so is the sentence about it'); assert.equal(await save({ posts: null }), own); assert.equal(await save({ posts: 40 }), own, 'a number that comes for the first time is no correction');
+  assert.equal(await save({ quals: ['any'] }), `योग्यता बदली है, पहले ${show('quals', ['12th'])} थी। ${own}`); assert.equal(await save({ quals: ['10th'] }), own, 'before, only "see the notice" stood there');
+  assert.equal(await save({ posts: 5, note: 'पद घटे, नोटिस पेज 2 देखें' }), 'पद घटे, नोटिस पेज 2 देखें');
+  const first = 'योग्यता बदली है, पहले 10वीं पास और ITI दोनों की ज़रूरत थी।'; await save({ note: first }); assert.equal(await save({ posts: 6 }), `पद 5 से बदलकर 6 हुए। ${first}`, 'a sentence of the owner that begins like ours stays');
+  for (const long of ['क'.repeat(205) + '।', 'डिप्लोमा चाहिए; '.repeat(13).trim()]) { await save({ note: long }); assert.equal(await save({ posts: now().posts + 1 }), long, 'no room: the note stays whole'); }
+  // no date and no words left: the row would not be taken any more
+  await save({ applyEnd: add(20), note: '' }); await save({ applyEnd: add(30) }); assert.match(now().note, /^आखिरी तारीख/); assert.match(await save({ applyEnd: '' }), /^आखिरी तारीख अभी नहीं आई/);
+});
+test('a row that came into the list today is still being typed: a corrected slip of the pen is no news for readers', async (t) => {
+  const p = await panel(t, [row({ posts: 12000, addedOn: today }), row({ id: 'do', org: 'Two', title: 'Peon', notice: 'https://two.bihar.gov.in/a.pdf', posts: 7, addedOn: add(-1), note: 'पक्की बात' })]), text = 'id\tposts\ntest-body-clerk\t1200\ndo\t9', c = (await p.call('vacancy-import-check', { text })).json;
+  assert.deepEqual(c.out.map((x) => x.changes.map(([k]) => k)), [[LABEL.posts], [LABEL.posts, LABEL.note]], 'the check shows the note as it will be'); assert.equal(c.out[1].changes[1][2], 'पद 7 से बदलकर 9 हुए। पक्की बात');
+  await p.call('vacancy-import', { text, mark: c.mark, change: true }); assert.deepEqual(p.disk().items.map((x) => x.note), ['', 'पद 7 से बदलकर 9 हुए। पक्की बात']);
+});
 test('Excel to the list: compared first, wrong and double lines stay out, a short table changes only its column', async (t) => {
   const p = await panel(t, [row(), row({ id: 'do', org: 'Two', title: 'Peon', notice: 'https://two.bihar.gov.in/a.pdf' })]), H = ['titleHi', 'title', 'orgHi', 'org', 'state', 'quals', 'kind', 'mode', 'applyEnd', 'notice', 'checkedOn'], line = (o) => H.map((k) => ({ titleHi: 'नई', title: 'New Post', orgHi: 'नया', org: 'New Office', state: 'बिहार', quals: '12वीं', kind: 'संविदा', mode: 'ऑनलाइन', applyEnd: add(30), notice: 'https://new.bihar.gov.in/n.pdf', checkedOn: today, ...o })[k]).join('\t'), text = [H.join('\t'), line({}), line({ notice: 'https://new.bihar.gov.in/doosra.pdf' }), line({ org: 'Test Body', title: 'Clerk' }), line({ title: 'X', notice: 'https://evil.example/n' }), line({})].join('\n');
   const c = (await p.call('vacancy-import-check', { text })).json; assert.deepEqual(c.out.map((x) => x.kind), ['new', 'new', 'twin', 'bad', 'bad']); assert.match(c.out[4].errors.join(), /लाइन 2 में भी है/, 'the same line twice in one table'); assert.notEqual(c.out[0].id, c.out[1].id); assert.equal(p.disk().items.length, 2, 'looking writes nothing');
   assert.equal((await p.call('vacancy-import', { text, mark: 'x' })).code, 409); const r = await p.call('vacancy-import', { text, mark: c.mark }); assert.deepEqual([r.json.added, r.json.changed, r.json.left], [2, 0, 3]); assert.equal(p.disk().items.at(-1).addedOn, today); assert.equal(p.disk().items.length, 4); assert.equal(readdirSync(join(p.root, 'data/backups')).length, 1); assert.match(p.log(), /Excel से/);
-  const short = `id\tapplyEnd\ndo\t${add(40)}\ntest-body-clerk\t${add(20)}`, s = (await p.call('vacancy-import-check', { text: short })).json; assert.deepEqual(s.out.map((x) => [x.kind, x.changes.length]), [['change', 1], ['same', 0]]); assert.equal((await p.call('vacancy-import', { text: short, mark: s.mark })).code, 400, 'changes need the tick');
+  const short = `id\tapplyEnd\ndo\t${add(40)}\ntest-body-clerk\t${add(20)}`, s = (await p.call('vacancy-import-check', { text: short })).json; assert.deepEqual(s.out.map((x) => [x.kind, x.changes.map(([k]) => k)]), [['change', [LABEL.applyEnd, LABEL.note]], ['same', []]], 'the sentence for readers is shown before it is written'); assert.equal((await p.call('vacancy-import', { text: short, mark: s.mark })).code, 400, 'changes need the tick');
   await p.call('vacancy-import', { text: short, mark: s.mark, change: true }); assert.deepEqual(p.disk().items[1], { ...row({ id: 'do', org: 'Two', title: 'Peon', notice: 'https://two.bihar.gov.in/a.pdf', applyEnd: add(40) }), checkedBy: '', addedOn: '', note: `आखिरी तारीख ${dateHi(add(20))} से बदलकर ${dateHi(add(40))} हुई।` }); assert.equal(p.files('data/history/_vacancies').at(-1)[1][0].applyEnd, add(20), 'the old form is kept');
   const cut = await p.send('POST', 'vacancy-import-check', { text: 'x'.repeat(700e3) }).then((x) => x.code, (e) => e.code); assert.ok(cut === 413 || cut === 'ECONNRESET', 'a big table only after the login: ' + cut); assert.equal((await p.call('vacancy-import-check', { text: 'id\n' + 'a\n'.repeat(1001) })).code, 400); const e = (await p.call('vacancy-export', {})).json; assert.equal(readTable(e.csv).rows.length, 4);
 });

@@ -121,7 +121,7 @@ Betting words, short links and addresses known to be dead are errors, as in post
 
 A row with an error is left out of the site and named; it does not stop the build. Hidden rows and rows past `applyEnd` are left out quietly. Without `applyEnd`, a warning comes 21 days after `checkedOn` (`openVacancies()`).
 
-When the panel moves `applyEnd` and `note` was not changed, it writes "last date changed from ... to ..." into `note` (`moved` in `admin/server.mjs`).
+When the panel changes `applyEnd`, `posts`, `quals`, `apply` or `notice` and `note` was not changed, it puts a sentence for readers in front of `note`, for example "पद 10 से बदलकर 12 हुए।" (`moved` in `admin/server.mjs`). The next change replaces the sentences of the last one, also when the fact was taken out. The owner's words are never cut: if 220 signs are not enough, our sentence stays away. No sentence for a first number, for schooling that was "any", or for a row that came into the list the same day. Rows written by the collecting tools do not get such a sentence.
 
 ### The table for Excel
 
