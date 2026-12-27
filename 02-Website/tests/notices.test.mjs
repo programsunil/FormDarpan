@@ -191,7 +191,7 @@ test('the list of sites: real states, every host once, official, none that was t
   const names = j.sites.map((s) => `${s.state} ${s.hi} ${s.body ?? ''}`); assert.equal(new Set(names).size, names.length, 'no district twice'); assert.ok(!/[A-Z]:\\|Users|08-Khoj/.test(readFileSync(join(ROOT, 'district-sites.json'), 'utf8')));
 });
 
-let port = 47300 + (process.pid % 700);
+let port = 45200 + (process.pid % 700); // apart from the other test files, which run at the same time
 async function panel(t, { items = [], sites = {}, vacancies, ...o } = {}) {
   const root = sandbox(t), p = ++port; writeFileSync(join(root, 'district-sites.json'), readFileSync(join(ROOT, 'district-sites.json'))); mkdirSync(join(root, 'data'), { recursive: true }); writeFileSync(join(root, 'data/notices.json'), JSON.stringify({ v: 1, on: '2027-01-10T05:00:00.000Z', sites, items })); if (vacancies) writeFileSync(join(root, 'content/vacancies.json'), JSON.stringify({ updatedOn: '2026-12-01', items: vacancies }));
   const a = createAdmin({ root, port: p, cost: { N: 1024, r: 8, p: 1 }, runBuild: async () => ({ code: 0, out: 'ok' }), runFind: async () => { throw new Error('not asked for'); }, ...o }), origin = await a.start(); t.after(() => { for (const x of [a.server, a.server6]) { x.closeAllConnections(); x.close(); } });
