@@ -80,6 +80,9 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (seen.settings) { const d = differs(seen.settings, now.settings); if (d.length) ask.push(`ये सेटिंग पिछली बार से बदली हैं। क्या आपने बदली हैं?\n${d.map((k) => `   ${k}: ${JSON.stringify(now.settings[k] ?? '') || '(खाली)'}`).join('\n')}`); }
   if (seen.code) { const d = differs(seen.code, now.code); if (d.length) ask.push(`वेबसाइट का प्रोग्राम या नीति वाले पेज बदले हैं: ${few(d)}\nआपने खुद या किसी जानकार से नहीं बदलवाया तो "रुकें" दबाएँ और 06-Security की गाइड देखें।`); }
   if (send && seen.origin && origin !== seen.origin) ask.push(`भेजने का पता बदला है। पहले: ${plain(seen.origin)}\nअब: ${plain(origin)}\nआपने खुद नहीं बदला तो आगे न बढ़ें।`);
+  // A name is quickly chosen, but until the owner has made the account anybody else may take it, and our readers would land there.
+  const channels = Object.entries(site.social || {}).filter(([k, u]) => u && u !== seen.settings?.[`social.${k}`]).map(([k, u]) => `   ${k}: ${u}`);
+  if (send && channels.length) ask.push(`ये चैनल पाठकों को दिखेंगे। हर एक को अभी ब्राउज़र में खोलकर देखें: क्या वह बन चुका है और आपका ही है? जो न बना हो, उसका खाना सेटिंग में खाली कर दें।\n${channels.join('\n')}`);
   if (send && first && origin) ask.push(`साइट यहाँ भेजी जाएगी: ${plain(origin)}\nयह आपका अपना GitHub पता होना चाहिए।`);
   if (send && first) ask.push('पहली बार ऑनलाइन जाने से पहले ये तीन काम हो चुके हों: नाम की ट्रेडमार्क खोज (03-Hosting/01), वकील से बात (05-Legal/01), Windows के अपडेट और फोल्डर पर ताला (06-Security/01)। एक भी बाकी हो तो रुकें।');
   if (known === 'unsure') ask.push(`${name} चालू है या नहीं, यह अभी पता नहीं चला (इंटरनेट धीमा या बंद हो सकता है)। ब्राउज़र में देख लें, तभी आगे बढ़ें।`);

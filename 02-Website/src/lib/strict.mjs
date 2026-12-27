@@ -8,7 +8,7 @@ import { KINDS, LEVELS, MODES, fromColumns } from './vacancies.mjs';
 import { hostOf, safeUrl, isDate } from './util.mjs';
 
 const any = /^/, empty = /^$/, num = /^\d+(\.\d+)?$/, date = /^\d{4}-\d\d-\d\d$/, day = /^(\d{4}-\d\d-\d\d)?$/, word = /^[\w-]+$/, yes = /^true$/;
-const heading = { id: word, 'data-built': date, class: word, lang: /^(hi|en)$/, 'aria-hidden': /^true$/ };
+const heading = { id: word, class: word, lang: /^(hi|en)$/, 'aria-hidden': /^true$/ };
 /** tag -> attributes it may have -> what the value may look like */
 const TAGS = {
   html: { lang: /^hi$/ }, head: {}, title: {}, body: { class: /^[a-z -]{1,40}$/ }, b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|h\d\d?)$/ }, strong: { 'data-left': date }, em: {}, br: {}, dt: {}, dd: {}, ol: { class: word, id: /^rows$/, 'data-src': /^\/assets\/bharti\.[0-9a-f]{10}\.json$/ }, summary: {}, details: {}, thead: {}, tbody: {}, fieldset: {}, legend: {}, noscript: {}, h3: { lang: /^en$/ },

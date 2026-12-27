@@ -27,7 +27,7 @@ export function homePage(ctx) {
   const news = (id, h, list, more, limit) => (list.length ? html`<section class="news" id="${id}"><h2>${h}</h2><ul>${list.slice(0, limit).map((p) => newsItem(ctx, p))}</ul>${list.length > limit || more[2] ? html`<p class="all"><a href="${more[0]}">${more[1]}</a></p>` : ''}</section>` : '');
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${STATES[s]}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
-<h1 data-built="${ctx.today}"><b>${inr(now)}</b> <span>सरकारी फॉर्म<br>अभी खुले हैं</span></h1>
+<h1><b>${inr(now)}</b> <span>सरकारी फॉर्म<br>अभी खुले हैं</span></h1>
 <form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">पद, विभाग, जिला या परीक्षा खोजें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="पद, जिला या परीक्षा" autocomplete="off" enterkeyhint="search" maxlength="60"><button>ढूँढें</button></form>
 <div class="when"><h2>किस दिन कितने फॉर्म बंद होंगे</h2>${skyline(ctx)}</div>
 </div></section>
@@ -51,8 +51,9 @@ ${news('help', 'सिलेबस और काम की जानकारी
 
 export function lastDatePage(ctx) {
   const now = ctx.rows.filter((r) => r.applyEnd && !(r.applyStart > ctx.today)).slice(0, 100), later = ctx.rows.filter((r) => r.applyStart > ctx.today).sort((a, b) => a.applyStart.localeCompare(b.applyStart)).slice(0, 60);
+  const cut = ctx.rows.length > now.length + later.length ? ' cut' : ''; // the full list holds more than this page
   const body = html`${band('आखिरी तारीख के हिसाब से चालू फॉर्म', 'आखिरी दिन सरकारी साइट धीमी हो जाती है, इसलिए 2 से 3 दिन पहले भरें।', [['/last-date/', 'आखिरी तारीख']])}
-<div class="w">${now.length ? html`<section class="lvl"><h2>सबसे पहले बंद होने वाले</h2>${rows(ctx, now)}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई चालू फॉर्म नहीं है।</p>`}
-${later.length ? html`<section class="lvl"><h2>जल्द शुरू होने वाले</h2>${rows(ctx, later)}</section>` : ''}</div>`;
+<div class="w">${now.length ? html`<section class="lvl${cut}"><h2>सबसे पहले बंद होने वाले</h2>${rows(ctx, now)}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई चालू फॉर्म नहीं है।</p>`}
+${later.length ? html`<section class="lvl${cut}"><h2>जल्द शुरू होने वाले</h2>${rows(ctx, later)}</section>` : ''}</div>`;
   return layout(ctx, { title: 'चालू सरकारी फॉर्म और उनकी आखिरी तारीख', desc: 'सभी चालू सरकारी भर्ती और एडमिशन फॉर्म, आखिरी तारीख के क्रम में।', path: '/last-date/', body, crumbs: [['/last-date/', 'आखिरी तारीख']], noindex: !now.length });
 }

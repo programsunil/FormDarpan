@@ -1,7 +1,8 @@
 // Shared by the list, search, finder and "my list" pages: finds words and draws rows. Nothing leaves the phone.
 const Lookup = (() => {
   'use strict';
-  const now = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); // date in India, asked anew each time: a page can stay open past midnight
+  // Date in India, asked anew each time: a page can stay open past midnight. Never before the day the page was made: then the clock of the phone is behind.
+  const made = document.querySelector?.('.foot time')?.getAttribute('datetime') || '', now = () => { const d = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); return d < made ? made : d; };
   const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
   const num = (n) => Number(n).toLocaleString('en-IN');
   const MON = ['जन', 'फर', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुल', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'];

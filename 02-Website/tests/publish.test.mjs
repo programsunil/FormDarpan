@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync, renameSync } from 'node:fs';
-import { join } from 'node:path';
+import fs, { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync, renameSync, symlinkSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { syncBuiltinESMExports } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { build } from '../build.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
@@ -12,7 +13,7 @@ import { restore } from '../tools/restore.mjs';
 import { createStore, restoreBackup } from '../admin/store.mjs';
 import { headersFor } from '../src/lib/headers.mjs';
 import { spawnSync } from 'node:child_process';
-import { fullCopy, openCopy, unseal } from '../tools/full-copy.mjs';
+import { fullCopy, openCopy, seal, unseal } from '../tools/full-copy.mjs';
 import { tmpdir } from 'node:os';
 import { todayIST } from '../src/lib/util.mjs';
 import * as crypto from 'node:crypto';
@@ -135,12 +136,31 @@ test('the locked full copy: opens only with the password, shows every change, ho
   const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.ok(!readdirSync(o.dir).some((x) => /admin/.test(x))); assert.equal(spawnSync('git', ['clone', '-q', join(o.dir, 'code.bundle'), join(home, 'naya')], { encoding: 'utf8' }).status, 0); assert.equal(readFileSync(join(home, 'naya/guide.md'), 'utf8'), 'गाइड'); assert.ok(!existsSync(join(home, 'naya/02-Website/data'))); assert.throws(() => openCopy({ file: r.file, to: join(home, 'khuli'), password }), /खाली नहीं/);
   for (let i = 10; i < 20; i++) writeFileSync(join(usb, `formdarpan-2026-12-${i}.copy`), 'x'); writeFileSync(join(usb, 'meri-photo.jpg'), 'x'); fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); const left = readdirSync(usb); assert.equal(left.filter((x) => x.endsWith('.copy')).length, 8); assert.ok(left.includes('meri-photo.jpg'), 'only our own files are tidied');
 });
+test('the full copy takes the search tools and their proofs along, no saved pictures, and follows no link; a name that leads out of the folder does not open', (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'khoj-')); t.after(() => rmSync(home, { recursive: true, force: true })); const root = join(home, 'ghar/02-Website'), khoj = join(home, 'ghar/08-Khoj'), usb = join(home, 'usb'), other = join(home, 'kisi-aur-ka'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 };
+  for (const d of [join(root, 'content/posts'), join(khoj, 'zila/hosts'), join(khoj, 'node_modules/x'), usb, other]) mkdirSync(d, { recursive: true }); for (const f of ['README.md', 'ek.mjs', 'jodo.sh', 'zila/kaam.py', 'zila/hosts/बिहार सूची.json', 'zila/saboot.txt', 'zila/notice.pdf', 'zila/photo.png', 'node_modules/x/a.js']) writeFileSync(join(khoj, f), 'सबूत ' + f); writeFileSync(join(other, 'niji.txt'), 'NIJI'); symlinkSync(other, join(khoj, 'zila/rasta'), 'junction');
+  const want = ['README.md', 'ek.mjs', 'jodo.sh', 'zila/hosts/बिहार सूची.json', 'zila/kaam.py', 'zila/saboot.txt'].map((f) => '08-Khoj/' + f), r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }), at = (n) => n.filter((x) => x.startsWith('08-Khoj')).sort();
+  assert.deepEqual(at(r.names), want); assert.ok(r.say.some((x) => /08-Khoj में 1 जगह .*link/.test(x)), 'the link that was left out is named'); const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.deepEqual(at(o.names), want); assert.equal(readFileSync(join(o.dir, '08-Khoj/zila/hosts/बिहार सूची.json'), 'utf8'), 'सबूत zila/hosts/बिहार सूची.json'); assert.match(readFileSync(join(o.dir, 'PADHEN.txt'), 'utf8'), /08-Khoj/);
+  for (const n of ['08-Khoj/../../bahar.json', '08-Khoj/a/../b.json', '08-Khoj//a.json', '08-Khoj/C:/a.json', '08-Khoj/a\\..\\b.json', '08-Khoj/con.txt', '08-Khoj/a./b.txt', '08-Khoj/.git/x.txt', '08-Khoj/x.exe', '08-Khojx/a.txt', '/08-Khoj/a.txt', '08-Khoj/a.txt\n']) assert.throws(() => unseal(seal(new Map([[n, Buffer.from('x')]]), password, cost), password), /गड़बड़/, n);
+  rmSync(khoj, { recursive: true }); symlinkSync(other, khoj, 'junction'); const s = fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); assert.deepEqual(at(s.names), [], 'not even when the whole folder is a link'); assert.ok(s.say.some((x) => /link/.test(x)));
+});
+test('the search folder itself cannot be read: the copy is made all the same and says so', (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'khoj-')); t.after(() => rmSync(home, { recursive: true, force: true })); const root = join(home, 'ghar/02-Website'), khoj = join(home, 'ghar/08-Khoj'), usb = join(home, 'usb'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 }; for (const d of [join(root, 'content/posts'), khoj, usb]) mkdirSync(d, { recursive: true }); writeFileSync(join(khoj, 'ek.mjs'), 'x');
+  const real = { readdirSync: fs.readdirSync, lstatSync: fs.lstatSync }, back = () => { Object.assign(fs, real); syncBuiltinESMExports(); }; t.after(back);
+  for (const k of Object.keys(real)) { fs[k] = (p, ...a) => { if (resolve(String(p)) === khoj) throw Object.assign(new Error('EPERM: operation not permitted'), { code: 'EPERM' }); return real[k](p, ...a); }; syncBuiltinESMExports(); let r; try { r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }); } finally { back(); }
+    assert.ok(r.say.some((x) => /08-Khoj फोल्डर खुल नहीं रहा \(EPERM\)/.test(x)), k); assert.ok(!r.names.some((x) => x.startsWith('08-Khoj'))); assert.ok(openCopy({ file: r.file, to: join(home, 'khuli-' + k), password }).names.some((x) => x.startsWith('backup-')), k + ', the rest is in the copy'); }
+});
 test('a finished full copy is noted at once for the reminder about the second place; a note that cannot be written does not spoil the copy', (t) => {
   const base = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(base, { recursive: true, force: true })); const root = join(base, 'ghar/02-Website'), usb = join(base, 'usb'), memo = join(root, 'data/backup-last.json'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 }, day = todayIST(), old = JSON.stringify({ dir: usb, since: '2020-01-01' });
   mkdirSync(join(root, 'content/posts'), { recursive: true }); mkdirSync(join(root, 'data')); mkdirSync(usb); writeFileSync(join(root, 'data/prefs.json'), JSON.stringify({ backupDir: usb, telegramChat: '' })); const late = () => createStore(root).backupTrouble(usb).late;
   writeFileSync(memo, old); rmSync(usb, { recursive: true }); assert.match(late(), /एक भी कॉपी नहीं/); mkdirSync(usb);
   fullCopy({ root, to: usb, password, cost, day }); renameSync(usb, usb + '-drawer'); assert.equal(JSON.parse(readFileSync(memo, 'utf8')).reached, day); assert.equal(late(), '', 'the stick is out again and the panel was never open'); renameSync(usb + '-drawer', usb);
   mkdirSync(memo + '.tmp'); assert.ok(existsSync(fullCopy({ root, to: usb, password, cost, day }).file)); rmSync(memo + '.tmp', { recursive: true }); for (const bad of ['{half', 'null', '{"backupDir":5}']) { writeFileSync(join(root, 'data/prefs.json'), bad); assert.ok(existsSync(fullCopy({ root, to: usb, password, cost, day }).file), bad); }
+});
+test('sending: every new channel is asked about by itself, because a name that is not taken yet can become somebody else\'s', (t) => {
+  const dir = sandbox(t, { posts: [post()], config: { social: { telegram: 'https://t.me/hamara', youtube: '' } } }), go = (o) => publish({ root: dir, today: TODAY, git: (a, cwd) => (a[0] === 'ls-tree' ? fakeTree(cwd) : { code: a[0] === 'diff' ? 1 : 0, out: '' }), ...o }), word = /क्या वह बन चुका है और आपका ही है/;
+  const first = go({}); assert.doesNotMatch(first.text, word, 'preparing shows it in the list only'); assert.equal(go({ accept: first.key }).code, 0); mkdirSync(join(dir, 'live/.git')); tested(dir); const ask = go({ send: true }); assert.equal(ask.code, 2); assert.match(ask.text, word); assert.match(ask.text, /telegram: https:\/\/t\.me\/hamara/); assert.doesNotMatch(ask.text, /youtube:/); assert.equal(go({ send: true, accept: ask.key }).code, 0);
+  assert.equal(go({ send: true }).code, 0, 'not asked again once it was sent'); const f = join(dir, 'site.config.json'), c = JSON.parse(readFileSync(f, 'utf8')); c.social.youtube = 'https://www.youtube.com/@hamara'; writeFileSync(f, JSON.stringify(c)); const more = go({ send: true }); assert.equal(more.code, 2); assert.match(more.text, /youtube: https:/); assert.doesNotMatch(more.text, /   telegram: /);
 });
 test('sending: nothing goes out while the domain of the site is not registered, and nobody guesses when the answer is unclear', (t) => {
   const dir = sandbox(t, { posts: [post()] }), ran = [], hosts = []; let state = 'no';

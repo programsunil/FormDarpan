@@ -251,6 +251,10 @@ select{width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border
 .act{gap:8px;align-items:center;padding:6px 12px calc(6px + var(--safe)) 4px}
 .act .hm{flex:0 0 56px;min-height:52px}
 .act .btn{order:2;flex:1.2;min-width:0;overflow-wrap:anywhere;padding:4px 8px}.act .btn.alt{order:1;flex:1}.act .btn:first-of-type:last-of-type{flex:1}
+/* On a phone the bar is one line high: long names of two links of one kind stand in the list of links, and the smallest phones leave the address out. */
+.act .jump{display:none}
+@media (max-width:47.99em){.act.twins .btn{display:none}.act.twins .jump{display:flex}}
+@media (max-width:22em){.act{padding-block:4px calc(4px + var(--safe))}.act .btn,.act .hm{min-height:48px}.act .btn,.act .btn.alt{flex:1;padding-inline:4px}.act .host{display:none}}
 .nums{display:grid;grid-template-columns:1fr 1fr;margin-inline:-16px;border-bottom:1px solid var(--line)}
 .nums div{padding:12px 16px;border-bottom:1px solid var(--line);margin-bottom:-1px}
 .nums div:nth-child(odd){border-right:1px solid var(--line)}

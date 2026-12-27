@@ -1,4 +1,4 @@
-import { html, raw, jsonForScript, langOf } from '../lib/util.mjs';
+import { html, raw, dateHi, jsonForScript, langOf } from '../lib/util.mjs';
 import { TYPES } from '../lib/taxonomy.mjs';
 import { icon, comingExams } from './parts.mjs';
 
@@ -37,6 +37,8 @@ export function layout(ctx, { title, desc, path, body, ld = [], crumbs = [], noi
   const crumbLd = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'होम'], ...crumbs].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) }] : [];
   const adsLive = ads && site.ads.mode === 'live' && site.ads.client && String(body).includes('class="adsbygoogle"'); // no ad on the page, no ad company on the page
   const fullTitle = path === '/' || [...title].length > 55 ? title : `${title} | ${site.name}`; // a long title needs its room for itself
+  // A page that counts days says in its foot on which day it was made: app.js and lookup.js never count from an earlier one, whatever the clock of the phone says.
+  const counts = path === '/' || / data-(?:end|to|left|big|ics|on|src)="/.test(String(body));
   return '<!doctype html>\n' + html`<html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -92,7 +94,7 @@ ${Object.entries(site.social).some(([, u]) => u) ? html`<p>${Object.entries(site
 <nav aria-label="और सूचनाएँ"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
 <nav aria-label="हमारे बारे में और नियम"><ul>
 <li><a href="/about/">हमारे बारे में</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>संपर्क और शिकायत</a></li><li><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a></li><li><a href="/cookies-and-ads/">कुकी और विज्ञापन नीति</a></li><li><a href="/disclaimer/">डिस्क्लेमर</a></li><li><a href="/terms/">उपयोग की शर्तें</a></li><li><a href="/copyright/">कॉपीराइट और हटाने का अनुरोध</a></li><li><a href="/accessibility/">सबके लिए आसान साइट</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS फ़ीड</a></li></ul></nav>
-<p class="end">© ${ctx.year} ${site.name}</p>
+<p class="end">© ${ctx.year} ${site.name}${counts ? html`. यह पेज <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
 </div></footer>
 </body>
 </html>`;

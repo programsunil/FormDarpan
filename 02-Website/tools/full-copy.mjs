@@ -1,5 +1,5 @@
 // One locked file with everything that is needed to start again on another computer: the history of the code and guides (git),
-// the newest backup of posts, vacancies and settings, and the activity log. Not in it: the login of the panel, its phone code and tokens.
+// the newest backup of posts, vacancies and settings, the activity log, and the search tools with their proofs (08-Khoj). Not in it: the login of the panel, its phone code and tokens.
 //   node tools/full-copy.mjs <folder>             asks for a password (twice) and writes formdarpan-YYYY-MM-DD.copy
 //   node tools/full-copy.mjs --open <file> <to>   asks for the password and unpacks into a new folder
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, lstatSync, rmSync, renameSync, mkdtempSync, cpSync } from 'node:fs';
@@ -20,6 +20,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), MAGIC = Buffer
 const needArgon = () => { if (typeof crypto.argon2Sync !== 'function') throw new Error(`इस कंप्यूटर का Node.js पुराना है (${process.version}), इससे कॉपी न बन सकती है न खुल सकती है। nodejs.org से नया LTS रूप लगाएँ, फिर दोबारा चलाएँ। आपकी पोस्ट और पुरानी कॉपियाँ सुरक्षित हैं।`); };
 const lock = (password, salt, c) => crypto.argon2Sync('argon2id', { message: password.normalize('NFKC'), nonce: salt, parallelism: c.p, tagLength: 32, memory: c.m, passes: c.t });
 const sha = (b) => createHash('sha256').update(b).digest('hex'), NAME = /^(code\.bundle|(?:audit|releases)\.jsonl|backup-[\dTZ-]+\.json|PADHEN\.txt)$/;
+/** The search tools and their proofs: programs and text, no saved PDFs or pictures. The same rule reads the names back, so that no name can lead out of the folder: plain folders, no dot at the start or end of a part, no device name of Windows. */
+const SEARCH = '08-Khoj', FOUND = /^08-Khoj(?:\/(?!(?:con|prn|aux|nul|com\d|lpt\d)(?:[./]|$))[\p{L}\p{N}_-][\p{L}\p{M}\p{N} _.()+,=@&-]*(?<![ .]))+$/iu, KEEP = /\.(mjs|cjs|js|py|sh|ps1|bat|md|json|txt)$/i, BIGGEST = 50e6;
+const known = (n) => NAME.test(n) || (FOUND.test(n) && KEEP.test(n));
 
 /** AES-256-GCM: a changed or cut file does not open at all. */
 export function seal(files, password, cost = COST) {
@@ -32,7 +35,7 @@ export function unseal(b, password) {
   const end = b.indexOf(10, MAGIC.length) + 1, head = b.subarray(MAGIC.length, end), h = JSON.parse(head); const { m, t, p } = h.cost ?? {}; if (!(m <= 1 << 20 && t <= 20 && p <= 8)) throw new Error('फाइल का ऊपर वाला हिस्सा सही नहीं है');
   const d = createDecipheriv('aes-256-gcm', lock(password, Buffer.from(h.salt, 'base64'), h.cost), Buffer.from(h.iv, 'base64'), { authTagLength: 16 }); d.setAAD(head); d.setAuthTag(b.subarray(end, end + 16)); let x;
   try { x = gunzipSync(Buffer.concat([d.update(b.subarray(end + 16)), d.final()]), { maxOutputLength: 2e9 }); } catch { throw new Error('पासवर्ड गलत है, या फाइल खराब है'); }
-  const cut = x.indexOf(10) + 1, files = new Map(); let at = cut; for (const f of JSON.parse(x.subarray(0, cut))) { const part = x.subarray(at, at += f.size); if (!NAME.test(f.name) || sha(part) !== f.sha) throw new Error('फाइल के अंदर कुछ गड़बड़ है: ' + String(f.name).slice(0, 60)); files.set(f.name, part); } return { made: h.made, files };
+  const cut = x.indexOf(10) + 1, files = new Map(); let at = cut; for (const f of JSON.parse(x.subarray(0, cut))) { const part = x.subarray(at, at += f.size); if (!known(String(f.name)) || sha(part) !== f.sha) throw new Error('फाइल के अंदर कुछ गड़बड़ है: ' + String(f.name).slice(0, 60)); files.set(f.name, part); } return { made: h.made, files };
 }
 
 /** Folder beside the copies with the program that can open them. */
@@ -43,14 +46,32 @@ code.bundle        पूरा कोड, पोस्ट, गाइड और 
 backup-....json    सबसे नया बैकअप: पोस्ट, भर्ती सूची, नीति पेज, सेटिंग
 audit.jsonl        किसने कब क्या किया
 releases.jsonl     कौन सा रूप कब ऑनलाइन गया
+08-Khoj            भर्ती खोजने के औज़ार और सबूत (सहेजी PDF और तस्वीरें नहीं)
 
 नए कंप्यूटर पर वापस लाना:
 1. nodejs.org से Node.js LTS और git-scm.com से Git for Windows लगाएँ।
 2. यहीं PowerShell खोलकर चलाएँ:   git clone code.bundle "D:\\Research Website"
 3. backup-....json को "D:\\Research Website\\02-Website\\data\\backups" में रखें (फोल्डर न हो तो बनाएँ)।
-4. 02-Website में 5-backup-wapas-layen.bat चलाकर वही बैकअप लगाएँ।
-5. 1-admin-kholen.bat चलाकर नया लॉगिन बनाएँ। पुराना लॉगिन इस कॉपी में नहीं है, जानबूझकर।
+4. 08-Khoj फोल्डर की चीज़ें "D:\\Research Website\\08-Khoj" में डालें।
+5. 02-Website में 5-backup-wapas-layen.bat चलाकर वही बैकअप लगाएँ।
+6. 1-admin-kholen.bat चलाकर नया लॉगिन बनाएँ। पुराना लॉगिन इस कॉपी में नहीं है, जानबूझकर।
 `;
+/** Reads the search folder. Links and junctions are not followed, not even one in the place of the folder itself. A file that cannot go along, or the folder itself when it cannot be read, is named and never stops the copy. */
+function searchFiles(home, say) {
+  const files = new Map(), left = []; let links = 0;
+  const walk = (rel) => {
+    for (const e of readdirSync(join(home, rel), { withFileTypes: true })) {
+      const n = rel + '/' + e.name;
+      if (e.isSymbolicLink()) links++; else if (e.isDirectory()) { if (/^(node_modules|\.git)$/.test(e.name)) continue; try { walk(n); } catch { left.push(n); } }
+      else if (e.isFile() && KEEP.test(n)) { try { if (!FOUND.test(n) || statSync(join(home, n)).size > BIGGEST) left.push(n); else files.set(n, readFileSync(join(home, n))); } catch { left.push(n); } }
+    }
+  };
+  try { const top = lstatSync(join(home, SEARCH), { throwIfNoEntry: false }); if (top?.isSymbolicLink()) links++; else if (top?.isDirectory()) walk(SEARCH); }
+  catch (e) { say.push(`${SEARCH} फोल्डर खुल नहीं रहा (${e.code || e.message}), इसलिए उसकी कोई चीज़ इस कॉपी में नहीं है। बाकी सब कॉपी में है।`); }
+  if (links) say.push(`${SEARCH} में ${links} जगह किसी और फोल्डर का रास्ता (link) है; वहाँ की चीज़ें कॉपी में नहीं हैं।`);
+  if (left.length) say.push(`${SEARCH} की ${left.length} फाइलें कॉपी में नहीं आईं (नाम अजीब, बहुत बड़ी या खुल नहीं रही), जैसे ${left[0].slice(0, 80)}`);
+  return files;
+}
 export function collect(root = ROOT, git = runGit) {
   const files = new Map([['PADHEN.txt', Buffer.from(README)]]), say = [], home = resolve(root, '..'), name = createStore(root).backup().name; files.set(name, readFileSync(join(root, 'data', 'backups', name)));
   const log = join(root, 'data', 'audit.jsonl'); if (existsSync(log)) files.set('audit.jsonl', readFileSync(log));
@@ -59,6 +80,7 @@ export function collect(root = ROOT, git = runGit) {
     const s = git(['status', '--porcelain'], home).text.split('\n').filter(Boolean).length; if (s) say.push(`${s} फाइलों के नए बदलाव अभी इतिहास में दर्ज नहीं हैं; बैकअप में पोस्ट और भर्तियों का नया रूप है, कोड का नहीं।`);
     const tmp = mkdtempSync(join(tmpdir(), 'copy-')), f = join(tmp, 'code.bundle'); try { const r = git(['bundle', 'create', f, '--all'], home); if (r.code) throw new Error('कोड की कॉपी नहीं बनी: ' + r.out.slice(-300)); files.set('code.bundle', readFileSync(f)); } finally { rmSync(tmp, { recursive: true, force: true }); }
   } else say.push('कोड का इतिहास (git) नहीं मिला, इसलिए कॉपी में कोड नहीं है।');
+  for (const [n, b] of searchFiles(home, say)) files.set(n, b);
   return { files, say };
 }
 export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST, day = todayIST() }) {
@@ -81,7 +103,7 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
 export function openCopy({ file, to, password }) {
   needArgon();
   const { made, files } = unseal(readFileSync(file), password), dir = resolve(to); if (existsSync(dir) && readdirSync(dir).length) throw new Error('यह फोल्डर खाली नहीं है: ' + dir); mkdirSync(dir, { recursive: true });
-  for (const [n, b] of files) writeFileSync(join(dir, n), b); return { made, dir, names: [...files.keys()] };
+  for (const [n, b] of files) { mkdirSync(dirname(join(dir, n)), { recursive: true }); writeFileSync(join(dir, n), b); } return { made, dir, names: [...files.keys()] };
 }
 /** The password is typed unseen. */
 function ask(q) {

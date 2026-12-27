@@ -17,8 +17,8 @@ const opt = (type, name, v, t, n = null, on = false) => html`<label><input type=
 
 /** The days on which forms close. Without the script each day leads to the plain list. */
 export function dayStrip(ctx, list) {
-  const days = [...countBy(list.filter((r) => r.applyEnd), (r) => r.applyEnd)].slice(0, 60);
-  return html`<nav class="strip" aria-label="आखिरी तारीख चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>भर्तियाँ</span></a><ol>${days.map(([d, n], i) => html`<li${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} फॉर्म</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
+  const days = [...countBy(list.filter((r) => r.applyEnd), (r) => r.applyEnd)].slice(0, 60), posts = new Map(); for (const r of list) posts.set(r.applyEnd, (posts.get(r.applyEnd) || 0) + (r.posts || 0)); // data-n: list.js takes the days that are over off the totals
+  return html`<nav class="strip" aria-label="आखिरी तारीख चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>भर्तियाँ</span></a><ol>${days.map(([d, n], i) => html`<li data-n="${posts.get(d)}"${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} फॉर्म</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
 }
 
 function filters(ctx, list) {
@@ -62,9 +62,10 @@ ${n > 1 ? html`<nav class="pages" id="pages" aria-label="पेज">${i > 1 ? ht
   });
 }
 
-/** Rows of one state or one schooling, from the village up to the centre. */
-export function byLevel(ctx, list) {
-  return Object.keys(LEVELS).reverse().map((k) => [k, list.filter((r) => r.level === k)]).filter(([, l]) => l.length).map(([k, l]) => html`<section class="lvl"><h2>${LEVELS[k]} <i>${inr(l.length)}</i></h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol></section>`);
+/** Rows of one state, from the village up to the centre. A level of which `all` holds more than `list` is marked "cut": app.js says so when its rows are over. */
+export function byLevel(ctx, list, all = list) {
+  const has = countBy(all, (r) => r.level);
+  return Object.keys(LEVELS).reverse().map((k) => [k, list.filter((r) => r.level === k)]).filter(([, l]) => l.length).map(([k, l]) => html`<section class="lvl${has.get(k) > l.length ? ' cut' : ''}"><h2>${LEVELS[k]} <i>${inr(l.length)}</i></h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol></section>`);
 }
 export const eligible = (list, q) => list.filter((r) => canApply(q, r.quals));
 export { QUALS, longDay };

@@ -3,11 +3,12 @@
   'use strict';
   const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const made = $('.foot time')?.getAttribute('datetime') || ''; // the day this page was made
   let today; const days = (to) => Math.round((Date.parse(to) - Date.parse(today)) / 864e5);
 
   /** Counts every "days left" again: the page may have been built days ago, or the reader comes back to it the next morning. */
   function count() {
-    const now = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); if (now === today) return; today = now; // date in India
+    const phone = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), now = phone < made ? made : phone; if (now === today) return; today = now; let gone = 0; // date in India; a clock that is behind the page is wrong
     for (const el of $$('.chip[data-to]')) {
       const from = el.dataset.from, to = el.dataset.to;
       if (from && today < from) continue;
@@ -16,15 +17,28 @@
       el.className = 'chip ' + key; el.textContent = text;
     }
     for (const c of $$('.d[data-end]')) {
-      const n = days(c.dataset.end); if (n < 0) { c.closest('li')?.remove(); continue; }
+      const n = days(c.dataset.end); if (n < 0) { c.closest('li')?.remove(); gone++; continue; }
       c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही' : 'दिन';
     }
     for (const s of $$('[data-left]')) { const n = days(s.dataset.left); s.textContent = n < 0 ? 'बंद हो गई' : n < 1 ? 'आज तक ही' : n + ' दिन बाकी'; }
+    for (const b of $$('[data-ics]')) if (days(b.dataset.ics) < 0) b.remove(); // nothing to be reminded of any more
     // The chart of days on the home page: days that are over go, and the names "today" and "tomorrow" move on.
     for (const li of $$('.sky li[data-d]')) { const n = days(li.dataset.d); if (n < 0) li.remove(); else if (n < 2) $('span:not(.z)', li).textContent = n ? 'कल' : 'आज'; }
-    // Numbers printed on an earlier day are named as such, instead of calling them today's.
-    const head = $('h1[data-built]');
-    if (head && head.dataset.built < today) { const day = new Date(head.dataset.built).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }), all = $('.soon a.more'); $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), day + ' को'); if (all && /\d/.test(all.textContent)) all.textContent = 'सभी भर्तियाँ देखें'; const soon = $('.soon'); if (soon) { $('.sub', soon).hidden = true; if (!$('.rows li', soon)) $('h2', soon).hidden = true; } }
+    // Numbers of an earlier day: the rows in sight are counted again, what cannot be counted here goes, and the big number says of which day it is.
+    if (made && made < today) {
+      for (const s of $$('.lvl')) {
+        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length; if (!box) continue; if (i) { i.textContent = n.toLocaleString('en-IN'); i.hidden = !n; }
+        // "cut": the page carries only the first of them, the others stand in the full list behind a.more.
+        if (!n) box.replaceWith(make('p', 'empty', s.classList.contains('cut') ? 'यहाँ दिखाई गई भर्तियों की आखिरी तारीख निकल चुकी है। और खुली भर्तियाँ पूरी सूची में हैं।' : 'यहाँ की सब भर्तियों की आखिरी तारीख निकल चुकी है।'));
+      }
+      // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.
+      const sum = $('.ph .count'); if (sum) { if ($('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
+      for (const a of $$('a.more')) a.textContent = a.textContent.replace(/\d[\d,]* /, '');
+      for (const n of $$('.omr span,.steps5 b,.states b')) n.hidden = true;
+      const head = $('.hero h1'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own
+      if (head) $('span', head).replaceChildren('फॉर्म खुले थे', make('br'), new Date(made).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + ' को');
+      if (sub) sub.hidden = true; if (soon && !$('.rows li', soon)) $('h2', soon).hidden = true;
+    }
     const big = $('.big[data-big]');
     if (big) { const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); if (n < 0) { big.classList.add('done'); for (const a of $$('.act [data-kind=apply]')) a.remove(); } }
     for (const ol of $$('.route ol')) {

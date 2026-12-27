@@ -13,6 +13,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 - Name, city, site address and contact address are filled in. Nothing can be sent while the domain is not registered: publishing asks the name server system.
 - The panel makes a strong password by button, fills the set-up code in by itself, does not send the same wrong code twice, and ends the setup with a page that says the login is made.
 - Importing a table shows the site of both addresses of every new line. A draft that was thrown away is really gone. The draft look checks that port 4702 is our own. `ask-first.json` is in the daily backup.
+- Addresses for five channels are chosen and filled in, though the accounts do not exist yet; before a sending each new channel is asked about by itself. Guide: 03-Hosting/05.
 - Vacancies: 448 notes about where the form is were compared with the notices, 24 rows got a direct link.
 
 ## 2026-12-27, search data in columns

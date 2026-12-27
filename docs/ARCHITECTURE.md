@@ -126,7 +126,7 @@ Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-S
 | `tools/check-screen.mjs` | Every link and button on phone and computer, in Edge or Chrome without a window; started by hand |
 | `tools/check-access.mjs` | Small and wide screens, double-size letters, keyboard, names, headings, contrast by day and night; started by hand |
 | `tools/restore.mjs` | Open or apply a backup; refuses to apply while the panel is open |
-| `tools/full-copy.mjs` | One encrypted file with code history, newest backup and log, without the login; opens it again |
+| `tools/full-copy.mjs` | One encrypted file with code history, newest backup, log and the search tools of `08-Khoj/`, without the login; opens it again |
 | `tests/` | Node's built-in test runner. `3-sab-test-chalayen.bat` starts `tools/run-tests.mjs`; `npm test` runs the same files but does not write `data/tests.json` |
 
 Rules that exist twice and must change together:

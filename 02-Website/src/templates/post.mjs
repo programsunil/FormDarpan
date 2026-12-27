@@ -7,6 +7,10 @@ import { postLd } from '../lib/seo.mjs';
 
 /** On the two big buttons there is room for a short name only. */
 const BUTTON = { apply: 'फॉर्म भरें', login: 'लॉगिन करें', admit: 'एडमिट कार्ड डाउनलोड', result: 'रिजल्ट देखें', key: 'आंसर की देखें', syllabus: 'सिलेबस देखें', notification: 'नोटिस पढ़ें', official: 'सरकारी साइट' };
+/** Shorter still when two buttons stand side by side. */
+const BESIDE = { ...BUTTON, admit: 'एडमिट कार्ड' };
+/** The one button of a phone when both links are of the same kind. */
+const TWINS = { result: 'रिजल्ट के लिंक देखें', key: 'आंसर की के लिंक देखें', admit: 'एडमिट कार्ड के लिंक देखें', notification: 'नोटिस के लिंक देखें' };
 const BUTTON_ORDER = ['apply', 'login', 'admit', 'result', 'key', 'syllabus', 'notification', 'official'];
 
 function route(ctx, p, siblings) {
@@ -60,6 +64,9 @@ export function postPage(ctx, p) {
   const links = p.cancelled ? p.links.filter((l) => !['apply', 'login'].includes(l.kind)) : p.links, live = links.filter((l) => safeUrl(l.url));
   const first = { result: 'result', 'answer-key': 'key', syllabus: 'syllabus' }[p.type];
   const buttons = [...new Set([first, ...BUTTON_ORDER])].flatMap((k) => live.filter((l) => l.kind === k && !(k === 'apply' && over(ctx, p)))).slice(0, 2);
+  // Two links of one kind can only be told apart by their long names, and those fill a third of a small phone. There one button
+  // leads to the list of links instead, where every name stands in full (.twins in style.css).
+  const twins = buttons.length === 2 && buttons[0].kind === buttons[1].kind, names = buttons.length === 2 ? BESIDE : BUTTON;
   const dates = Object.entries(DATE_FIELDS).filter(([k]) => isDate(p.dates[k])).sort((a, b) => p.dates[a[0]].localeCompare(p.dates[b[0]]));
   const { age } = p, years = age.min !== null && age.max !== null ? html`${age.min} से ${age.max} <i>साल</i>` : age.max !== null ? html`${age.max} <i>साल तक</i>` : html`${age.min} <i>साल से</i>`;
   // For a result or an admit card the first question is whether it is out, and since when.
@@ -86,7 +93,7 @@ export function postPage(ctx, p) {
   const body = html`${band(p.title, html`${p.titleHi && p.titleHi !== p.title ? html`${p.titleHi}<br>` : ''}${p.org}${p.advtNo ? `, विज्ञापन ${p.advtNo}` : ''}`, crumbs)}
 <div class="w pg">
 <aside class="side" aria-label="फॉर्म और नोटिस">${clock(ctx, p)}
-${buttons.length ? html`<div class="act"><button type="button" class="hm" id="share" hidden>${icon('send')}<span>भेजें</span></button>${buttons.map((l, i) => html`<a class="btn${i ? ' alt' : ''}"${l.kind === 'apply' ? raw(' data-kind="apply"') : ''} href="${safeUrl(l.url)}" target="_blank" rel="noopener">${buttons[1 - i]?.kind === l.kind && l.label ? l.label : BUTTON[l.kind] || LINK_KINDS[l.kind]}<small>${l.from > ctx.today ? `${dateHi(l.from)} से चालू` : hostOf(l.url)}</small></a>`)}</div>` : ''}</aside>
+${buttons.length ? html`<div class="act${twins ? ' twins' : ''}"><button type="button" class="hm" id="share" hidden>${icon('send')}<span>भेजें</span></button>${buttons.map((l, i) => html`<a class="btn${i ? ' alt' : ''}"${l.kind === 'apply' ? raw(' data-kind="apply"') : ''} href="${safeUrl(l.url)}" target="_blank" rel="noopener">${twins && l.label ? l.label : names[l.kind] || LINK_KINDS[l.kind]}${l.from > ctx.today ? html`<small>${dateHi(l.from)} से चालू</small>` : html`<small class="host">${hostOf(l.url)}</small>`}</a>`)}${twins ? html`<a class="btn jump" href="#h-links">${TWINS[buttons[0].kind] || 'ज़रूरी लिंक देखें'}<small class="host">${links.length} लिंक, इसी पेज में</small></a>` : ''}</div>` : ''}</aside>
 <article class="post" data-slug="${p.slug}" data-title="${p.shortTitle || p.title}">
 ${p.sample ? html`<p class="warn"><b>यह सिर्फ नमूना पोस्ट है।</b> इसमें दी गई भर्ती असली नहीं है।</p>` : ''}
 ${p.cancelled ? html`<p class="warn"><b>यह भर्ती रद्द हो चुकी है।</b> अब इसका फॉर्म या फीस न भरें। रद्द होने का नोटिस नीचे "यह जानकारी कहाँ से ली" में है।</p>` : ''}
