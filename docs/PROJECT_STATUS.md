@@ -12,7 +12,7 @@ The site and the panel are built and tested on the owner's computer. **Nothing i
 | Tested | All tests, 11 pages in 9 views, and the first login of the panel walked through in a browser on a copy: password button, phone code, settings saved (27 December 2026, 07:15) |
 | Online | no: no domain, no host account. The panel login is made |
 
-Of 490 demands of the [master prompt](MASTER_PROMPT.md): 351 done with evidence, 21 partly, 0 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
+Of 490 demands of the [master prompt](MASTER_PROMPT.md): 352 done with evidence, 20 partly, 0 not, 57 wait for the owner or the launch, 17 deliberately later, 44 do not apply.
 
 ## Waiting for the owner, in this order
 
@@ -35,16 +35,13 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 
 | What | Ledger |
 |---|---|
-| The locked copy leaves out `08-Khoj` (collecting tools and proofs) | 13-05 |
 | No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
 | Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |
-| Date of the notice into the published posts, when the owner compares them; a request with a wrong Host into the log; the 3,000 most common passwords; asking before a published post becomes a draft | 09-16, 11-I2, 11-B2, 09-31 |
-| Matched exam dates into posts, so that the exam calendar holds more than one | 02-C2, 16-C1 |
-| Outside scanners (Gitleaks, Semgrep, ZAP); needs the owner's yes to the downloads | 11-K1 |
-| Very long lines in the program files; one writer, one quiet moment | 06-08 |
-| Pictures for the channels, voice rules | 03-D3 |
 | Data file per state: due when the packed file passes 450 KB (about 2,750 vacancies). Storing it in columns brought 477 KB down to 357 KB with 2,180 vacancies | 14-13 |
 | The collecting tools in `08-Khoj` do not read robots.txt | 00-C12 |
+| Repairs after the four reviewers of 27 December (commits after `ad79010`) were not read again by an independent reader | 01-B9 |
+| Exam Calendar: AFCAT, Gujarat board (no government page names their sites), Bihar Board 2027 (not out yet) | 02-C2 |
+| A list of leaked passwords, only with the owner's yes to a download; DAST when the site is online | 11-B2, 11-K1 |
 
 ## Decisions that stand
 
