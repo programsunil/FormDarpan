@@ -47,6 +47,7 @@ class Bad extends Error { constructor(m, code = 400) { super(m); this.code = cod
 const ours = (e) => e instanceof Bad || (/[\u0900-\u097f]/.test(e.message) && !e.syscall && !/\bE[A-Z]{3,}: /.test(e.message));
 const NO_LINE = 'अलग से ध्यान दें: इस काम की लाइन "किसने कब क्या किया" वाले रिकॉर्ड में नहीं लिखी जा सकी। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है और data फोल्डर की audit.jsonl किसी दूसरे प्रोग्राम में खुली नहीं है।';
 const CUT = 'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड काटा या बदला गया है, और यह बात उसमें लिखी भी नहीं जा सकी। अगर यह आपने नहीं किया, तो 06-Security की "हैक हो जाए तो" गाइड देखें।';
+const BROKEN = 'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड पैनल के बाहर से काटा या बदला गया है, या बिजली जाने से अधूरा रह गया।', BROKEN_DO = ' अगर बिजली नहीं गई थी और आपने यह फाइल नहीं छेड़ी, तो 06-Security की "हैक हो जाए तो" गाइड देखें। ब्योरा "सुरक्षा और बैकअप" में लिखा है।';
 const NOT_READ = 'अलग से ध्यान दें: "किसने कब क्या किया" वाला रिकॉर्ड अभी खुला नहीं, इसलिए यह नहीं देखा जा सका कि उसमें किसी ने छेड़छाड़ की है या नहीं। पैनल अपने आप फिर देखेगा।';
 const NO_MARK = 'अलग से ध्यान दें: रिकॉर्ड का पहरा देने वाला निशान लॉगिन वाली फाइल में नहीं लिखा जा सका। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है; अगले काम के साथ निशान अपने-आप फिर लिखा जाएगा।';
 
@@ -138,11 +139,26 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** What went wrong beside a finished piece of work. It goes with the answer of its own request and never turns the answer into a failure. */
   const asides = new AsyncLocalStorage(), aside = (m, e) => { console.error(e.code ?? e.name, m); asides.getStore()?.add(m); }, extra = () => { const l = [...(asides.getStore() ?? [])]; return l.length ? { notice: l.join('\n') } : {}; };
   const log = (...x) => { try { store.log(...x); } catch (e) { aside(NO_LINE, e); } };
-  /** Was the log cut or changed while the panel was closed? Until this question is answered, and a warning is really in the file, `unsettled` stays set and the mark of the log's end is not moved: it is the only proof. */
-  let unsettled = false;
+  /** What the encrypted login file knows of the log: the mark of its end, and behind it the names of the breaks the owner was told. Unreadable counts as missing. */
+  const guarded = (s) => { try { const [mark, ...known] = auth.getSecret(s, 'audit').split(' '); return { mark, known }; } catch { return { mark: '', known: [] }; } };
+  const looked = (s, n) => { const { mark, known } = guarded(s), r = store.audit(n, mark), fresh = r.breaks.filter((x) => { const i = known.indexOf(x.name); if (i >= 0) known.splice(i, 1); return i < 0; }); /* one name stands for one place, not for a copy of it */ return { ...r, mark, fresh, old: r.breaks.length - fresh.length }; };
+  /**
+   * Was the log cut or changed? The rule: a break is known only by its own name, and the known names lie where nobody comes who can merely write into the log.
+   * So a break that is not among them, or an end that does not fit the mark, is new and is warned about, however many old ones there are; one break cannot hide behind another.
+   * It becomes known after the owner was told: the browser that got the warning has come back with a next request (`anchor`). An answer that was lost is given again.
+   * Until the question is answered, and a warning is really in the file, `unsettled` stays set and the mark is not moved: it is the only proof.
+   */
+  let unsettled = false, told = [];
   const settle = (s) => {
-    let mark = '', cut = false; try { mark = auth.getSecret(s, 'audit'); } catch { /* unreadable counts as missing */ }
-    try { cut = !mark || !store.audit(1, mark).ok; if (cut) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); unsettled = false; } catch (e) { unsettled = true; aside(cut ? CUT : NOT_READ, e); }
+    let bad = false;
+    try {
+      const r = looked(s, 1), { mark, cut, fresh, old } = r; bad = !mark || cut || fresh.length > 0;
+      if (bad) {
+        store.follow(r); store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया', [!mark ? 'पहरे वाला निशान नहीं मिला' : cut && 'लाइनों की गिनती या आखिरी लाइन पहले जैसी नहीं', fresh.length && `नई टूट ${fresh.length} जगह, लाइन ${fresh.slice(0, 5).map((x) => x.line).join(', ')}`, old && `पहले बताई हुई ${old} इससे अलग`].filter(Boolean).join('; '));
+        asides.getStore()?.add(BROKEN + (old ? ` यह नई टूट है, पहले बताई हुई ${old} से अलग।` : '') + BROKEN_DO);
+      }
+      unsettled = false; told = r.breaks.slice(0, 200).map((x) => x.name); /* a log with more breaks than that is no record any more: then every login warns */ return !bad && old ? `रिकॉर्ड में पहले बताई हुई टूट (${old}) वैसी ही है, नई नहीं मिली` : '';
+    } catch (e) { unsettled = true; aside(bad ? CUT : NOT_READ, e); return ''; }
   };
   /** What the finder brought from the district sites. It only shows; a vacancy comes from the form alone. */
   const finds = createNotices({ root, listed, rows: () => { try { return store.vacancies(todayIST()).rows.map((x) => x.row); } catch { return []; } }, find: () => runFind(), log: (...x) => log(...x) });
@@ -175,13 +191,13 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     return [...store.list().filter((p) => p.status === 'published' && lean([...p.links, ...p.sources].map((x) => x.url).concat(bodyLinks(p.body)))).map((p) => `पोस्ट "${p.shortTitle || p.title}"`),
       ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`)];
   };
-  /** Tries while the lock is on: the first is written down at once, the number when the lock is over. Nobody can fill the log with them. */
+  /** Tries while the lock is on: the first is written down at once, the number at 10, 100, 1000 and so on, and once more when the lock is over. A closed window or a power cut leaves no time for a last line, so the steps are what is sure to be there; ten times as many tries make only one line more, so nobody can fill the log with them. */
   const held = { until: 0, n: 0, timer: null };
   const heldEnd = () => { clearTimeout(held.timer); if (held.n > 1) log('ताले के दौरान कोशिशें', `कुल ${held.n}`); held.n = held.until = 0; };
   const failed = (e, what) => {
     if (!e.locked) { heldEnd(); if (auth.ready) { if (e.fault) halted(what + ' रुका', e.message); else log(what + ' नाकाम'); } return; }
     if (held.until !== e.until) { heldEnd(); held.until = e.until; held.timer = setTimeout(heldEnd, Math.min(Math.max(e.until - (now ?? Date.now)(), 0) + 1000, 2 ** 31 - 1)); held.timer.unref(); }
-    if (++held.n === 1) log('ताला लगा है, फिर भी कोशिश', what);
+    if (++held.n === 1) log('ताला लगा है, फिर भी कोशिश', what); else if (/^10+$/.test(held.n)) log('ताले के दौरान कोशिशें', `अब तक ${held.n}`);
   };
 
   const api = {
@@ -316,7 +332,8 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     'POST check-live': async () => { const r = await runTool('check-live'); log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी'); return { ok: r.code === 0, out: r.out }; },
     'POST check-links': async () => { const r = await runTool('check-links'); log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें'); return { ok: r.code === 0, out: r.out }; },
     'POST password': async ({ old, fresh, code }, s) => ({ session: await auth.changePassword(s, old, fresh, code).then((n) => { log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : ''); return n; }, (e) => { if (ours(e)) failed(e, 'पासवर्ड बदलना'); throw e; }) }),
-    'GET audit': (_, s) => store.audit(150, auth.getSecret(s, 'audit')),
+    /** `fresh` counts what the owner was not told yet, `old` what he was told at a login. */
+    'GET audit': (_, s) => { const { ok, rows, cut, fresh, old } = looked(s, 150); return { ok, rows, cut, fresh: fresh.length, old }; },
   };
 
   const handler = (req, res) => asides.run(new Set(), () => handle(req, res)), handle = async (req, res) => {
@@ -326,7 +343,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     };
     try {
       // Only this exact address is served. Stops "DNS rebinding", where a hostile website points its own name at this computer.
-      if (req.headers.host !== host) throw new Bad('wrong host', 421);
+      if (req.headers.host !== host) { stopped('गलत नाम (Host) से', String(req.url).split('?')[0]); throw new Bad('wrong host', 421); }
       const path = new URL(req.url, origin).pathname;
       if (req.method === 'GET' && Object.hasOwn(STATIC, path)) { const [f, type] = STATIC[path]; return reply(200, readFileSync(join(HERE, 'ui', f)), type); }
       if (!path.startsWith('/api/')) throw new Bad('not found', 404);
@@ -349,7 +366,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (key === 'POST login') {
         let r; try { r = await auth.login(body.password, body.code); } catch (e) { if (!ours(e)) throw e; failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
         // The owner is in from here on. Whatever fails now is said beside the answer and does not take the login back.
-        heldEnd(); settle(auth.session(r.id)); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); } findDaily();
+        heldEnd(); const calm = settle(auth.session(r.id)); log('लॉगिन', [r.used === 'recovery' && 'रिकवरी कोड से', calm].filter(Boolean).join('; ')); try { daily(); } catch (e) { console.error(e); } findDaily();
         return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft, ...extra() }, undefined, setCookie(r.id));
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
@@ -361,7 +378,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       return reply(200, { ...out, ...extra() });
     } catch (e) {
       const known = ours(e); let there = true;
-      const no = known ? '' : randomBytes(3).toString('hex'); if (!known) { console.error(no, e); try { store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).slice(0, 60)} ${e.name}`); } catch { there = false; /* the log itself may be what broke */ } }
+      const no = known ? '' : randomBytes(3).toString('hex'); if (!known) { console.error(no, e); try { store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).split('?')[0].slice(0, 60)} ${e.name}`); } catch { there = false; /* the log itself may be what broke */ } }
       if (!res.headersSent) reply(e.code >= 400 && e.code < 600 ? e.code : known ? 400 : 500, { error: known ? e.message : `अंदर की गड़बड़ी (नंबर ${no})। यही नंबर ${there ? '"सुरक्षा और बैकअप" की सूची में भी' : 'काली विंडो में'} लिखा है।` });
     }
   };
@@ -370,7 +387,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const open = (x, at) => new Promise((ok, no) => { x.once('error', no); x.listen(port, at, ok); });
   // One automatic backup on the first login of each day.
   // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
-  function anchor(s) { if (unsettled) { settle(s); if (unsettled) return; } const h = store.head(); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
+  function anchor(s) { if (unsettled) { settle(s); return; } const h = [store.head(), ...told].join(' '); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
   function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { const { problem } = store.backup(prefs().backupDir); if (problem) store.log('बैकअप में गड़बड़ी', problem); } catch (e) { console.error(e.message); try { store.log('बैकअप में गड़बड़ी', e.message); } catch { /* the same full disk stops the log too */ } } } }
   return { server, auth, store, server6, daily, finds, findDaily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
 }

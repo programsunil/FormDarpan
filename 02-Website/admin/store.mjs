@@ -24,6 +24,8 @@ export function badPlace(dir, root) {
 const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/, TRASH_RE = /^[a-z0-9][a-z0-9-]{0,90}\.\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$/;
 export function writeSafe(file, text) { writeFileSync(file + '.tmp', text, { flush: true }); renameSync(file + '.tmp', file); }
 
+/** One line of the log. `link` is what the next line names it by: its fingerprint, and for a line that cannot be read one of the line as it lies there. So half a line after a power cut is one break, not two. */
+const logLine = (raw) => { let e = null, h; try { ({ h, ...e } = JSON.parse(raw)); } catch { /* half a line */ } return { e, link: typeof h === 'string' ? h : sha(raw), whole: !!e && sha(JSON.stringify(e)) === h }; };
 /** Only a file that is not there counts as empty; any other trouble is trouble. */
 const sizeOf = (f) => { try { return statSync(f).size; } catch (e) { if (e.code === 'ENOENT') return 0; throw e; } };
 export function createStore(root) {
@@ -49,7 +51,6 @@ export function createStore(root) {
   };
   const whyNot = (e) => ({ ENOSPC: 'डिस्क में जगह नहीं बची', EACCES: 'लिखने की इजाज़त नहीं मिली', EPERM: 'लिखने की इजाज़त नहीं मिली', EROFS: 'वहाँ लिखने पर ताला लगा है', EBUSY: 'फाइल किसी और प्रोग्राम में खुली है', ENOENT: 'फाइल या फोल्डर नहीं मिला' }[e.code] ?? (/[\u0900-\u097f]/.test(e.message) && !e.syscall ? e.message : `कंप्यूटर ने मना किया (${e.code ?? e.name})`)) + (e.syscall && e.path ? `: ${basename(e.path)}` : ''); // never the whole path
   let lastHash = 'start', count = 0;
-  if (existsSync(auditFile)) { const all = readFileSync(auditFile, 'utf8').trim().split('\n'), l = all.at(-1); count = all.length; if (!readFileSync(auditFile, 'utf8').endsWith('\n')) appendFileSync(auditFile, '\n'); try { lastHash = JSON.parse(l).h; } catch { lastHash = 'broken'; } }
 
   const store = {
     /** One damaged file must not hide all the others: it is left out here and named by broken(). */
@@ -115,13 +116,16 @@ export function createStore(root) {
       try { appendFileSync(auditFile, JSON.stringify({ ...e, h }) + '\n'); } catch (err) { try { if (sizeOf(auditFile) > size) truncateSync(auditFile, size); } catch { /* cannot be mended now; the log then says itself that it is damaged */ } throw err; } // half a line on a full disk would make the next one look forged
       lastHash = h; count++; }, // counted only when it is really there
     head: () => `${count}:${lastHash}`,
+    /** Reads the whole log. `cut`: the end no longer fits the mark. `breaks`: every place inside where a line does not follow the one before it, named by these two lines, so that any change beside it makes another name. */
     audit(n = 100, mark = '') {
       if (mark === '0:start') mark = ''; // the first set-up could not write a line: nothing was there that could have been cut
-      if (!existsSync(auditFile)) return { ok: !mark, rows: [] };
-      const rows = readFileSync(auditFile, 'utf8').trim().split('\n').filter(Boolean); let prev = 'start', ok = true; const out = [], [at, want] = mark.split(':'); if (mark) { try { if (JSON.parse(rows[at - 1]).h !== want) ok = false; } catch { ok = false; } }
-      for (const r of rows) { try { const { h, ...e } = JSON.parse(r); if (e.p !== prev || sha(JSON.stringify(e)) !== h) ok = false; prev = h; out.push({ at: e.at, action: e.action, detail: e.detail }); } catch { ok = false; } }
-      return { ok, rows: out.slice(-n).reverse() };
+      const text = existsSync(auditFile) ? readFileSync(auditFile, 'utf8') : '', lines = text.split('\n').filter((x) => x.trim()), out = [], breaks = [], [at, want] = mark.split(':'); let prev = 'start', before = '';
+      const cut = !!mark && (!lines[at - 1] || logLine(lines[at - 1]).link !== want);
+      lines.forEach((raw, i) => { const { e, link, whole } = logLine(raw); if (!whole || e.p !== prev) breaks.push({ name: sha(before + '\n' + raw).slice(0, 24), line: i + 1 }); if (e) out.push({ at: e.at, action: e.action, detail: e.detail }); prev = link; before = raw; });
+      return { ok: !cut && !breaks.length, cut, breaks, rows: out.slice(-n).reverse(), end: { count: lines.length, link: prev, half: !!text && !text.endsWith('\n') } };
     },
+    /** The next line follows the end that audit() has just seen. */
+    follow({ end }) { if (end.half) appendFileSync(auditFile, '\n'); count = end.count; lastHash = end.link; },
     /** `second` is said to the owner after pressing the button. `problem` is '' when nothing went wrong; a second folder that is not there (`away`) is no fault. */
     backup(extra = '') { try { return makeBackup(extra); } catch (e) { const why = whyNot(e); copyNote({ own: 'बैकअप नहीं बना: ' + why }); throw new Error('बैकअप नहीं बना: ' + why, { cause: e }); } },
     /** What the owner has to know about the last backup. The second folder counts only while it is the one in the settings. `late` is no fault: no new copy was seen there for some days. */
@@ -132,6 +136,8 @@ export function createStore(root) {
     },
     backups: () => readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort().reverse(),
   };
+  /** The log lies beside every backup under the same time, so that a log cut later can be held against it. It holds what was done with which post, site or file, never a password, code or token (test `admin`). A restore leaves the log of today alone: to put an older one in its place would itself be a cut. */
+  const logOf = (name) => name.replace(/^backup-(.*)\.json$/, 'audit-$1.jsonl');
   function makeBackup(extra) {
     const files = {}, skipped = []; const walk = (d, rel) => { for (const x of readdirSync(d, { withFileTypes: true })) { if (x.isDirectory()) walk(join(d, x.name), rel + x.name + '/'); else if (NAME.test(rel + x.name)) files[rel + x.name] = readFileSync(join(d, x.name), 'utf8'); else skipped.push(rel + x.name); } };
     walk(join(root, 'content'), 'content/');
@@ -140,11 +146,12 @@ export function createStore(root) {
     const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
     let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
     if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
+    let log = null; try { log = readFileSync(auditFile); writeSafe(join(backups, logOf(name)), log); } catch (e) { if (e.code !== 'ENOENT') second = [second, 'बैकअप बन गया, पर "किसने कब क्या किया" वाला रिकॉर्ड उसके साथ नहीं रखा जा सका: ' + whyNot({ code: e.code, name: e.name, message: '' })].filter(Boolean).join('। '); }
     const say = second; second = ''; let miss = '', away = false;
     const wrong = extra && badPlace(extra, root); if (wrong) second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + wrong;
-    else if (extra) { if (!existsSync(extra)) { away = true; second = 'दूसरी जगह अभी नहीं मिली, इसलिए कॉपी सिर्फ इसी कंप्यूटर में बनी। पेन ड्राइव पर भी चाहिए तो उसे लगाकर दोबारा दबाएँ'; } else try { writeSafe(join(extra, name), body); second = 'दूसरी जगह भी सेव'; } catch (e) { second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e); } }
+    else if (extra) { if (!existsSync(extra)) { away = true; second = 'दूसरी जगह अभी नहीं मिली, इसलिए कॉपी सिर्फ इसी कंप्यूटर में बनी। पेन ड्राइव पर भी चाहिए तो उसे लगाकर दोबारा दबाएँ'; } else try { writeSafe(join(extra, name), body); if (log) writeSafe(join(extra, logOf(name)), log); second = 'दूसरी जगह भी सेव'; } catch (e) { second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e); } }
     second = [say, second].filter(Boolean).join('। ');
-    const mine = readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort(); const day = new Map(); for (const x of mine) if (!day.has(x.slice(7, 17))) day.set(x.slice(7, 17), x); const keepIt = new Set([...mine.slice(-20), ...[...day.values()].slice(-60)]); for (const x of mine) if (!keepIt.has(x)) rmSync(join(backups, x));
+    const mine = readdirSync(backups).filter((x) => /^backup-[\dTZ-]+\.json$/.test(x)).sort(); const day = new Map(); for (const x of mine) if (!day.has(x.slice(7, 17))) day.set(x.slice(7, 17), x); const keepIt = new Set([...mine.slice(-20), ...[...day.values()].slice(-60)]); for (const x of mine) if (!keepIt.has(x)) { rmSync(join(backups, x)); rmSync(join(backups, logOf(x)), { force: true }); }
     copyNote({ at: new Date().toISOString(), own: say }); if (extra) { secondNow(extra); if (!away) copyNote({ second: miss, failedOn: miss ? todayIST() : '' }); } // a folder that is away says nothing about an earlier failure
     return { name, files: Object.keys(files).length, second, away, problem: [say, miss].filter(Boolean).join('। ') };
   }
@@ -159,7 +166,7 @@ export function createStore(root) {
   function vacAside(dir, id, items, after) { mkdirSync(dir, { recursive: true }); const file = `${isSlug(id) ? id : 'row'}.${stamp()}.json`; writeFileSync(join(dir, file), JSON.stringify({ items, after }, null, 2) + '\n', { flush: true }); return file; }
   function vacDrop(j, id, at) { const file = vacAside(join(trash, '_vacancies'), id, at.map((i) => j.items[i])), gone = new Set(at); vacWrite({ ...j, items: j.items.filter((_, i) => !gone.has(i)) }); return file; }
   function vacWrite(j) { const text = JSON.stringify(j, null, 2) + '\n'; writeSafe(vacFile, text); mark('_vacancies', text); }
-  return store;
+  store.follow(store.audit(0)); return store;
 }
 
 /** Checks a backup file and returns its contents. */

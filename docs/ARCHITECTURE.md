@@ -63,7 +63,7 @@ Because pages are built in advance, dates age. The browser recounts "days left" 
 
 Limits to know:
 
-- Files under `content/` and most of `data/` are not encrypted. Anyone who can use the owner's Windows account can read or change them. Inside the login file, the one-time-code secret, the Telegram token and the log mark are encrypted (`seal` in `admin/auth.mjs`). The full copy for a USB stick is encrypted as a whole (`tools/full-copy.mjs`); the daily backups are not.
+- Files under `content/` and most of `data/` are not encrypted. Anyone who can use the owner's Windows account can read or change them. Inside the login file, the one-time-code secret, the Telegram token and the log mark with the breaks already told are encrypted (`seal` in `admin/auth.mjs`). The full copy for a USB stick is encrypted as a whole (`tools/full-copy.mjs`); the daily backups and the log beside them are not, also not in the second folder, and the settings page says so.
 - With ads on, pages that carry ads get a weaker CSP with no script list (`ADS_CSP` in `src/lib/headers.mjs`). Other pages stay strict.
 - There is one login and no roles.
 - The fingerprint behind the "tests have passed" check covers `src/`, `tools/`, `admin/` and the start files, not `tests/` (`identity()`, `codeMark()` in `tools/publish.mjs`). A weakened test is not noticed there.

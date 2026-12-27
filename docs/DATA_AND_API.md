@@ -186,9 +186,9 @@ Checked in this order (`handler`):
 
 Success is 200 with JSON. An error is `{ "error": "message" }`, in Hindi except a few such as `not found`. Messages the code wrote itself are shown with 400 unless another code is named; anything unexpected, and every report of the computer itself, is 500 with a number (`ours`); the same number stands in the activity log and, with the detail, in the console. If the log cannot be written, the message names the console only.
 
-Any successful answer may also hold `notice`: the work is done, but its log line or the mark of the log could not be written. The screen shows it above the page until it is read (`beside` in `admin/ui/admin.js`).
+Any successful answer may also hold `notice`: the work is done, but its log line or the mark of the log could not be written. After a login it also holds the warning about a new break in the log (`settle`). The screen shows it above the page until it is read (`beside` in `admin/ui/admin.js`).
 
-Requests refused for a foreign origin or a wrong CSRF mark are logged, at most 20 an hour (`stopped`); tries that failed because the login file could not be written likewise (`halted`). Tries during a lock give one line at the first and one with their number afterwards (`failed`, `heldEnd`), wrong codes of the first set-up are logged too (`guess`), those from the window at most 11 lines per start.
+Requests refused for a wrong `Host`, a foreign origin or a wrong CSRF mark are logged, all together at most 20 an hour, with the path but without the foreign name or anything behind "?" (`stopped`); tries that failed because the login file could not be written likewise (`halted`). Tries during a lock give a line at the first, one with their number so far at 10, 100, 1000 and so on, and one with the whole number afterwards (`failed`, `heldEnd`). The steps are there because a closed window or a power cut leaves no time for a last line; wrong codes of the first set-up are logged too (`guess`), those from the window at most 11 lines per start.
 
 Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`createAdmin()`). Build and tools: 180 s, last 20000 characters of output (`run()`). There is no general rate limit and no pagination: `state` and `vacancies` return everything.
 
@@ -270,7 +270,7 @@ Two parts of the answer of `GET /api/today`:
 | POST `/api/check-live` | | Compares the online site with what was sent | `ok: false` with output |
 | POST `/api/check-links` | | Opens outside links | `ok: false` with output |
 | POST `/api/password` | `old`, `fresh`, `code` (one-time or recovery) | New password; ends all sessions, returns a new one. A weak new password, or one equal to `old`, is refused before the code is used up. Failures count as failed logins; at the fifth all sessions end (`changePassword`, `prove`) | 400, also while locked |
-| GET `/api/audit` | | Last 150 log lines and `ok` (log is unbroken) | |
+| GET `/api/audit` | | Last 150 log lines, `ok` (log is unbroken), `cut` (the end does not fit the mark), `fresh` (breaks the owner was not told yet), `old` (breaks he was told at a login) | |
 
 A failed build, publish or check still answers 200: read `ok`, not the status.
 
@@ -357,9 +357,10 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`versions`); older ones stay on disk |
 | `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows. After a bulk change, `many.<time>.json` also holds the new fingerprints in `after`, which undo needs (`vacAside()`) |
 | `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically; restoring one takes it out |
-| `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`) |
+| `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`). In the second folder nothing is removed |
+| `backups/audit-<time>.jsonl` | The activity log as it was at that backup, also in the second folder; removed together with its backup (`logOf`). A restore never puts it back: an older log in the place of today's would itself be a cut. It names posts, sites and files, never a password, code or token. Test `admin`: "the activity log lies beside every backup" |
 | `backup-last.json` | Last backup: `at`, `own` (what went wrong here), and for the second folder `dir`, `since` (day it was first asked about), `reached` (day of the newest copy seen there), `second`, `failedOn` (last failure and its day). Days in the future are not believed. The full copy writes `reached` too. `secondNow`, `copyNote` in `admin/store.mjs` |
-| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`) |
+| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`). See "Breaks in the log" below |
 | `posts-seen.json` | Fingerprint of each file as the panel wrote it (`mark`) |
 | `published.json` | What was last prepared or sent: outside sites, page count, settings, fingerprints of programs and posts, for the questions before the next one; `sent` holds the same for the last real sending (`remember` in `tools/publish.mjs`) |
 | `sent.json` | The last real sending: `at`, `commit`, and for each file its SHA-256 and git fingerprint. The live check compares with this (`publish()`, `checkLive()`) |
@@ -374,7 +375,9 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `notices.lock` | While a round runs: process number, start, progress |
 | `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`restore()`) |
 
-Backups do not hold `data/` itself, so the login, history, trash and log are not in them, and they are not encrypted. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log, `releases.jsonl` and the programs and text files of `08-Khoj/` (which is not in git), also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
+**Breaks in the log.** A break is a place where a line does not follow the one before it, or a last line that no longer fits the mark in the login file. It is named by the two lines it lies between, so any further change beside it gives it another name. A login that finds a name it does not know warns: a line "चेतावनी" in the log with the place, and a `notice` on the screen. The name goes into the encrypted login file, behind the mark, with the next request of that browser; an answer that never arrived is given again. From then on a login only notes "पहले बताई हुई टूट … वैसी ही है". Who can write into the log alone cannot make a break known, nor hide one behind another. At most 200 names are kept; a log with more breaks warns at every login (`settle`, `anchor` in `admin/server.mjs`). Tests `admin`: "a break in the log is warned about once", "nobody can hide a break". Not covered: login file and log both put back to an older state together.
+
+Backups do not hold `data/` itself, so the login, history and trash are not in them; a copy of the log lies beside them. They are not encrypted, also not in the second folder. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log, `releases.jsonl` and the programs and text files of `08-Khoj/` (which is not in git), also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
 
 Not in this folder: half-written work of a post or a vacancy lies in the owner's browser (`localStorage`, key `adhura-kaam`, only under the panel's address) in case the power goes. It is removed after a successful save, when the owner answers "yes" to throwing the changes away, when the post goes to the trash, and at logout. Closing the page keeps it; the page "आज" then offers it. Test `vacancies-admin`: "screen: thrown away means gone".
 
