@@ -1,7 +1,7 @@
 {
   "slug": "iocl-mathura-apprentice-2026",
   "type": "job",
-  "status": "draft",
+  "status": "published",
   "noExam": true,
   "sample": false,
   "featured": false,
@@ -350,6 +350,6 @@
   "checkedBy": "",
   "createdOn": "2026-12-28",
   "updatedOn": "2026-12-28",
-  "publishedOn": "",
+  "publishedOn": "2026-12-28",
   "changes": []
 }
