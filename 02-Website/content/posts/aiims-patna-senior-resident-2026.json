@@ -1,7 +1,7 @@
 {
   "slug": "aiims-patna-senior-resident-2026",
   "type": "job",
-  "status": "draft",
+  "status": "published",
   "sample": false,
   "featured": false,
   "cancelled": false,
@@ -465,5 +465,5 @@
   "createdOn": "2026-12-28",
   "updatedOn": "2026-12-28",
   "changes": [],
-  "publishedOn": ""
+  "publishedOn": "2026-12-28"
 }
