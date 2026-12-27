@@ -85,6 +85,6 @@ Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four t
 | Listening with NVDA or TalkBack | needs a person | owner or a tester |
 | Anything on the real host: TLS, headers, 404, speed, going back | site is not online | after the rehearsal in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) |
 | Many readers at once | the test with 1,500 requests at once runs on this computer only and says nothing about the host, which may not be load-tested without its permission | - |
-| Outside scanners (Semgrep, Gitleaks, ZAP) | not installed; own checks in `safety`, `strict`, `harden` instead | needs the owner's yes to the download |
+| Outside scanner of the running site (ZAP) | nothing is online yet. Gitleaks and Semgrep ran on 27 December 2026: 11 hints, none real ([SECURITY](SECURITY.md)) | the trial address |
 
 Open defects are in the lists of [SECURITY](SECURITY.md), [DESIGN_SYSTEM](DESIGN_SYSTEM.md) and [DEPLOYMENT](DEPLOYMENT.md), and as rows of the [ledger](REQUIREMENTS_TRACEABILITY.md).
