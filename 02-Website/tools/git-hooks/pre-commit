@@ -1,0 +1,3 @@
+#!/bin/sh
+# Switched on once per computer with: git config core.hooksPath 02-Website/tools/git-hooks
+exec node 02-Website/tools/commit-check.mjs

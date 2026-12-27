@@ -8,6 +8,7 @@ import { checkPost, cleanPost } from '../src/lib/content.mjs';
 import { publicUrl } from '../src/lib/util.mjs';
 import { publish, codeMark, identity } from '../tools/publish.mjs';
 import { runGit, plantedIn as planted } from '../tools/git.mjs';
+import { commitProblem } from '../tools/commit-check.mjs';
 import { strictFiles } from '../src/lib/strict.mjs';
 import { checkLive } from '../tools/check-live.mjs';
 import { headersFor } from '../src/lib/headers.mjs';
@@ -93,4 +94,13 @@ test('git speaks only https and to our own folders; a row the owner compared pas
   const row = { id: 'a-1', org: 'Test', orgHi: 'जाँच', title: 'Clerk', titleHi: 'क्लर्क', posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', level: 'state', mode: 'online', applyEnd: '2027-02-01', notice: 'https://ssc.gov.in/n', checkedOn: '2027-01-02', checkedBy: 'owner' };
   const dir = sandbox(t, { posts: [post()] }), { files } = build({ root: dir, vacancies: [row], write: false, production: true, today: TODAY }), data = [...files.keys()].find((f) => f.startsWith('assets/bharti.')); assert.match(files.get(data).toString(), /"h":\[(?:"",)*1/);
   assert.deepEqual(strictFiles(files, { site: JSON.parse(readFileSync(join(dir, 'site.config.json'), 'utf8')), base: 'https://test-portal.in', listed: ['ibps.in'] }), []);
+});
+test('commit guard: on main a changed program needs all tests passed for this very program; texts and other branches are free', () => {
+  const at = '2027-01-05T10:00:00.000Z', note = { at, code: 'abc', pass: 300 }, base = { branch: 'main', files: ['02-Website/src/lib/taxonomy.mjs'], note, mark: 'abc', testsChanged: Date.parse(at) - 1 };
+  assert.equal(commitProblem(base), '');
+  assert.match(commitProblem({ ...base, mark: 'xyz' }), /फिर बदला/); assert.match(commitProblem({ ...base, note: null }), /सबूत नहीं/); assert.match(commitProblem({ ...base, testsChanged: Date.parse(at) + 1 }), /टेस्ट की फाइल/);
+  for (const f of ['02-Website/build.mjs', '02-Website/admin/store.mjs', '02-Website/tests/seo.test.mjs', '02-Website/tools/publish.mjs', '02-Website/package.json']) assert.ok(commitProblem({ ...base, files: ['docs/SEO.md', f], note: null }), f);
+  assert.equal(commitProblem({ ...base, note: null, files: ['docs/SEO.md', '02-Website/content/vacancies.json', '02-Website/content/posts/a.json'] }), '');
+  assert.equal(commitProblem({ ...base, note: null, branch: 'panel2' }), '');
+  assert.match(readFileSync(join(ROOT, 'tools/git-hooks/pre-commit'), 'utf8'), /^#!\/bin\/sh\n[^\r]*exec node 02-Website\/tools\/commit-check\.mjs\n$/);
 });

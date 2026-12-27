@@ -36,6 +36,10 @@ Do not run two full test runs at once: they compete for ports and time.
 | `load`, `speed` | 5000 posts; 1,500 requests at once to a server on this computer |
 | `agent-setup` | rules for AI helpers |
 
+## The guard before a commit
+
+`git config core.hooksPath 02-Website/tools/git-hooks`, once per computer (done on the owner's computer on 27 December 2026; a restored copy needs it again). From then on git asks `tools/commit-check.mjs` before every commit: on `main` a change under `src`, `admin`, `tools`, `tests` or in `build.mjs` is kept only when `node tools/run-tests.mjs` has passed for this very program. Texts, posts, vacancies and other branches are free. Reason: on 27 December 2026 a commit went through although one test had failed.
+
 ## Last results
 
 | Date | Version | What | Result |

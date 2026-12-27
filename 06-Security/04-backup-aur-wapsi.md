@@ -97,6 +97,12 @@ git clone "D:\wapas\code.bundle" "D:\Research Website"
 
 6. `D:\wapas` की `backup-….json` फाइल को `D:\Research Website\02-Website\data\backups` में रखें और **उसका नाम लिख लें**। `data` या `backups` फोल्डर न हो तो बना लें। `audit.jsonl` को, और `releases.jsonl` हो तो उसे भी, `02-Website\data` में रखें। `D:\wapas\08-Khoj` के अंदर की सब चीज़ें `D:\Research Website\08-Khoj` में डालें; "बदलें?" पूछे तो हाँ करें।
 7. `5-backup-wapas-layen.bat` चलाएँ, सूची में से **वही नाम** कॉपी करके चिपकाएँ और पूछने पर `LAGAO` लिखें। (पहले पैनल खोलेंगे तो वह अपना नया बैकअप बना देगा और वही सबसे ऊपर दिखेगा।)
+   फिर एक बार यह चलाएँ, ताकि बिना टेस्ट वाला प्रोग्राम सहेजा न जा सके:
+
+```powershell
+git -C "D:\Research Website" config core.hooksPath 02-Website/tools/git-hooks
+```
+
 8. `3-sab-test-chalayen.bat` चलाएँ। आखिर में `sab thik hai` और पास हुए टेस्ट की गिनती आनी चाहिए।
 9. `1-admin-kholen.bat` चलाकर नया लॉगिन बनाएँ। Telegram का token दोबारा डालना होगा।
 10. [03-Hosting की गाइड](../03-Hosting/02-site-live-karne-ke-kadam.md) के भाग ख के **GitHub** वाले कदम 4 से 7 दोहराएँ। GitHub पर पुरानी साइट रखी है; नई मशीन वहीं से आगे चलेगी।
