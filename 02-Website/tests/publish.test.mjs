@@ -165,6 +165,8 @@ test('the program that opens the copy has a fingerprint; swapped on the stick or
   for (const harm of [(d) => writeFileSync(join(d, 'tools/full-copy.mjs'), 'x'), (d) => writeFileSync(join(d, 'src/lib/naya.mjs'), 'x'), (d) => rmSync(join(d, 'src/lib/util.mjs'))]) {
     harm(first.opener); assert.notEqual(openerMark(first.opener), first.mark); const r = make('2027-01-07'); assert.ok(said(r, changed)); assert.equal(r.mark, first.mark, 'and the honest one is back');
   }
+  // Two sticks in turn: the second one still holds the program we put there before the last change of it.
+  const older = first.mark, noted = join(root, 'data/opener.json'); writeFileSync(noted, JSON.stringify([{ mark: older, on: '2027-01-07' }, { mark: 'aaaa-bbbb-cccc-dddd-eeee', on: '2027-01-08' }])); assert.ok(!said(make('2027-01-08'), changed), 'an older one of ours is no stranger'); writeFileSync(noted, JSON.stringify([{ mark: 'aaaa-bbbb-cccc-dddd-eeee', on: '2027-01-08' }])); assert.ok(said(make('2027-01-08'), changed)); writeFileSync(noted, JSON.stringify({ mark: older, on: '2027-01-07' })); assert.ok(!said(make('2027-01-08'), changed), 'a note in the first form is read too');
   mkdirSync(join(first.opener, 'node_modules')); const r = make('2027-01-08'); assert.ok(said(r, stranger)); assert.ok(!said(r, changed)); assert.ok(existsSync(join(first.opener, 'node_modules')), 'not ours, so it is named and not deleted');
   // The guide has the same sum in PowerShell for a new computer: both must give one answer.
   const line = /```powershell\r?\n(.*Get-FileHash.*)\r?\n```/.exec(readFileSync(join(ROOT, '../06-Security/04-backup-aur-wapsi.md'), 'utf8'))[1];

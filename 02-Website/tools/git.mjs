@@ -11,8 +11,8 @@ process.env.NoDefaultCurrentDirectoryInExePath = '1'; // Windows must not pick u
 const SAFE = ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'core.autocrlf=false', '-c', 'core.safecrlf=false'];
 /** Git refuses a folder that belongs to another Windows account ("dubious ownership"). The owner may work in a second account, as 06-Security/01 advises, so exactly the folder we were asked about is named as trusted. */
 const trusted = (cwd) => { try { return ['-c', 'safe.directory=' + realpathSync.native(resolve(cwd)).replace(/\\/g, '/')]; } catch { return []; } };
-export function runGit(args, cwd) {
-  const r = spawnSync('git', [...SAFE, ...(cwd ? trusted(cwd) : []), ...args], { cwd, encoding: 'utf8', windowsHide: true, timeout: 170e3, maxBuffer: 64e6, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_NO_REPLACE_OBJECTS: '1', GIT_ALLOW_PROTOCOL: 'https:file', // never ssh or ext::, which start other programs
+export function runGit(args, cwd, { encoding = 'utf8', maxBuffer = 64e6 } = {}) {
+  const r = spawnSync('git', [...SAFE, ...(cwd ? trusted(cwd) : []), ...args], { cwd, encoding, windowsHide: true, timeout: 170e3, maxBuffer, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_NO_REPLACE_OBJECTS: '1', GIT_ALLOW_PROTOCOL: 'https:file', // never ssh or ext::, which start other programs
       ...(cwd && { GIT_CEILING_DIRECTORIES: dirname(resolve(cwd)) }), // never the history of our own code one folder up
      NoDefaultCurrentDirectoryInExePath: '1' } });
   return { code: r.status ?? 1, out: `${r.stdout || ''}${r.stderr || ''}${r.error ? r.error.message : ''}`, text: r.stdout || '' };

@@ -8,5 +8,7 @@ const pause = (ms) => new Promise((r) => { setTimeout(r, ms); });
 export async function closeBrowser(edge, folder) {
   const over = new Promise((r) => { if (edge.exitCode !== null || edge.signalCode !== null) r(); else edge.once('exit', r).once('error', r); });
   edge.kill(); await Promise.race([over, pause(5000)]);
-  try { rmSync(folder, { recursive: true, force: true, maxRetries: 25, retryDelay: 200 }); return true; } catch { return false; /* still in use; Windows clears it later */ }
+  for (const end = Date.now() + 5000; ; await pause(200)) {
+    try { rmSync(folder, { recursive: true, force: true }); return true; } catch { if (Date.now() > end) return false; /* still in use, for example by a virus scanner; Windows clears it later */ }
+  }
 }

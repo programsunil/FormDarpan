@@ -55,13 +55,14 @@ export function openerMark(tool) {
   for (const d of PARTS) if (lstatSync(join(tool, d), { throwIfNoEntry: false })?.isDirectory()) walk(d);
   return lines.length ? sha(Buffer.from(lines.sort((a, b) => (a.slice(66) < b.slice(66) ? -1 : 1)).join('\n'))).slice(0, 20).replace(/.{4}(?=.)/g, '$&-') : '';
 }
+/** Marks of all openers we have put on a stick, the newest last: two sticks may be used in turn, and the second one still holds the program of an earlier copy. */
+const ourMarks = (root) => { try { const j = JSON.parse(readFileSync(join(root, 'data', NOTED), 'utf8')); return Array.isArray(j) ? j : j?.mark ? [j] : []; } catch { return []; } };
 /** Was the program on the stick changed since we put it there? Our own note of it lies on the computer, not on the stick. */
 function openerChanged(root, tool) {
-  const f = join(root, 'data', NOTED), now = openerMark(tool);
-  let was = ''; try { was = JSON.parse(readFileSync(f, 'utf8')).mark; } catch { /* the first copy */ }
+  const now = openerMark(tool), known = ourMarks(root);
   const more = existsSync(tool) ? readdirSync(tool).filter((x) => !PARTS.includes(x)) : [];
   return [
-    ...(was && now && was !== now ? ['पेन ड्राइव पर रखा खोलने वाला प्रोग्राम वैसा नहीं मिला जैसा पिछली बार रखा था। किसी ने उसे बदला हो सकता है। अब नया रख दिया है। बीच में पेन ड्राइव वाले प्रोग्राम से कॉपी खोली थी तो इस कॉपी का पासवर्ड बदल दें।'] : []),
+    ...(known.length && now && !known.some((x) => x.mark === now) ? ['पेन ड्राइव पर रखा खोलने वाला प्रोग्राम वैसा नहीं मिला जैसा हमने कभी रखा था। किसी ने उसे बदला हो सकता है। अब नया रख दिया है। बीच में पेन ड्राइव वाले प्रोग्राम से कॉपी खोली थी तो इस कॉपी का पासवर्ड बदल दें।'] : []),
     ...(more.length ? [`${OPENER} फोल्डर में कुछ ऐसा रखा है जो हमने नहीं रखा: ${more.slice(0, 3).join(', ')}। उसे न खोलें, देखकर हटा दें।`] : []),
   ];
 }
@@ -120,7 +121,7 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
   // The program that opens the lock goes along: on a new computer nothing else would be there to do it. Only code, nothing secret.
   say.push(...openerChanged(root, tool));
   for (const d of PARTS) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
-  const mark = openerMark(tool); try { writeFileSync(join(root, 'data', NOTED), JSON.stringify({ mark, on: day })); } catch { /* then the next copy cannot compare, nothing else */ }
+  const mark = openerMark(tool); try { writeFileSync(join(root, 'data', NOTED), JSON.stringify([...ourMarks(root).filter((x) => x.mark !== mark), { mark, on: day }].slice(-60))); } catch { /* then the next copy cannot compare, nothing else */ }
   const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).filter((x) => x.slice(11, 21) < day && lstatSync(join(to, x)).isFile()).sort().slice(0, -7); // the copy just made always stays; files with a later date in their name are left alone and do not count
   for (const x of old) rmSync(join(to, x));
   // The first page of the panel asks for a new copy after some days. The day is noted now, while the stick is still in; a note that fails does not spoil the copy.

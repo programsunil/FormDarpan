@@ -11,30 +11,15 @@ import { spawnSync } from 'node:child_process';
 import { build, writeChanged } from '../build.mjs';
 import { scanFiles, sha256 } from '../src/lib/scan.mjs';
 import { runGit, compareTree, treeOk, plantedIn, originOf, blob } from './git.mjs';
+import { MOVES, codeMark, identity, walk } from './mark.mjs';
 import { createStore } from '../admin/store.mjs';
 import { dateHi, todayIST, plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const walk = (d, rel = '') => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (rel === '' && e.name === '.git' ? [] : e.isDirectory() ? walk(join(d, e.name), rel + e.name + '/') : [rel + e.name])) : []);
+export { codeMark, identity };
 const show = (s) => String(s).split(/\r?\n/).map(plain).join('\n'); // git's own words, with any screen commands taken out
 const few = (l, n = 12) => l.slice(0, n).join(', ') + (l.length > n ? ` और ${l.length - n} और` : '');
 
-/** Fingerprints of our programs, the policy pages, each setting and each published post. */
-const MOVES = 'content/pages/redirects.json';
-export function identity(root) {
-  const code = {}, cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
-  for (const d of ['src', 'tools', 'admin', 'content/pages']) for (const f of walk(join(root, d))) if (`${d}/${f}` !== MOVES) code[`${d}/${f}`] = sha256(readFileSync(join(root, d, f)));
-  for (const f of readdirSync(root).filter((x) => /^(build\.mjs|preview\.mjs|package\.json)$|\.bat$/i.test(x))) code[f] = sha256(readFileSync(join(root, f)));
-  if (existsSync(join(root, 'ask-first.json'))) code['content/ask-first.json'] = sha256(readFileSync(join(root, 'ask-first.json'))); // without it the sites that want to be asked would go online unnoticed
-  const settings = {}; for (const [k, v] of Object.entries(cfg)) if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) settings[`${k}.${k2}`] = v2; else settings[k] = v;
-  const posts = {}; for (const f of walk(join(root, 'content/posts'))) { const b = readFileSync(join(root, 'content/posts', f)); if (JSON.parse(b).status === 'published') posts[f.replace(/\.json$/, '')] = sha256(b); }
-  const list = join(root, 'content/vacancies.json'); if (existsSync(list)) posts._vacancies = sha256(readFileSync(list)); // the list of vacancies counts as one more piece of content
-  const exams = join(root, 'content/exams.json'); if (existsSync(exams)) posts._exams = sha256(readFileSync(exams));
-  if (existsSync(join(root, MOVES))) posts._redirects = sha256(readFileSync(join(root, MOVES))); // written by the panel, so it is compared like a post and not like the program
-  return { code, settings, posts };
-}
-/** One fingerprint for all programs together; run-tests.mjs writes it down when every test has passed. */
-export const codeMark = (code) => sha256(JSON.stringify(Object.entries(code).filter(([k]) => !k.startsWith('content/')).sort()));
 /** "old-post → /result/", for the first sending. */
 const oldWays = (root) => Object.entries(existsSync(join(root, MOVES)) ? JSON.parse(readFileSync(join(root, MOVES), 'utf8')) : {}).map(([a, b]) => `${a} → ${b}`).slice(0, 20).join(', ') || 'कोई नहीं';
 const plainName = (k) => ({ _vacancies: 'भर्ती सूची', _exams: 'Exam Calendar', _redirects: 'पुराने पतों की सूची (redirects.json)' }[k] ?? k);

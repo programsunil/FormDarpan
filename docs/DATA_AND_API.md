@@ -366,7 +366,9 @@ Private. Not in git (`.gitignore`) and never published. Backups also go to the o
 | `published.json` | What was last prepared or sent: outside sites, page count, settings, fingerprints of programs and posts, for the questions before the next one; `sent` holds the same for the last real sending (`remember` in `tools/publish.mjs`) |
 | `sent.json` | The last real sending: `at`, `commit`, and for each file its SHA-256 and git fingerprint. The live check compares with this (`publish()`, `checkLive()`) |
 | `releases.jsonl` | One line per sending: `at`, `what`, `url`, `commit`, `pages`, `posts`, `open`, `code`, `node`. Once the file exists, each live check adds `at`, `what`, `url`, `ok`, `looked`, `bad` |
-| `tests.json` | Written by `tools/run-tests.mjs` when every test passed: `at`, `pass`, `code`. `code` is the fingerprint of the programs; if the program changed and this does not match it, preparing asks and sending stops (`codeMark()`) |
+| `opener.json` | Marks of the openers that full copies have put on a stick, `mark` and `on`, the last 60. Without it the next copy cannot say whether the program on the stick was changed (`openerChanged()`) |
+| `moves-led.json` | Per post that went: the old addresses that led to it, so that they lead there again when it comes back (`led()`) |
+| `tests.json` | Written by `tools/run-tests.mjs` when every test passed: `at`, `pass`, `code`, `tests`. `code` is the fingerprint of the programs, `tests` that of the tests (`tools/mark.mjs`); if the program changed and this does not match it, preparing asks and sending stops (`codeMark()`) |
 | `telegram-sent.json` | Fingerprint and day of the last 500 messages sent |
 | `preview/`, `preview.build-files.json` | The last draft that was looked at |
 | `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`checkLinks()`) |

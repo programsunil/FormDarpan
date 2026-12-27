@@ -1,0 +1,3 @@
+#!/bin/sh
+# An automatic merge stops here until the tests have passed for the joined program; then: git commit
+exec node 02-Website/tools/commit-check.mjs

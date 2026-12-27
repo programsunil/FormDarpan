@@ -40,7 +40,7 @@ Do not run two full test runs at once: they compete for ports and time.
 
 ## The guard before a commit
 
-`git config core.hooksPath 02-Website/tools/git-hooks`, once per computer (done on the owner's computer on 27 December 2026; a restored copy needs it again). From then on git asks `tools/commit-check.mjs` before every commit: on `main` a change under `src`, `admin`, `tools`, `tests` or in `build.mjs` is kept only when `node tools/run-tests.mjs` has passed for this very program. Texts, posts, vacancies and other branches are free. Reason: on 27 December 2026 a commit went through although one test had failed.
+`git config core.hooksPath 02-Website/tools/git-hooks`, once per computer (done on the owner's computer on 27 December 2026; a restored copy needs it again). From then on git asks `tools/commit-check.mjs` before every commit: on `main` a change under `src`, `admin`, `tools`, `tests` or in `build.mjs` is kept only when `node tools/run-tests.mjs` has passed for this very program. Also stopped: a commit that leaves out a part of what was tested, a test deleted or changed since, and an automatic merge (run the tests, then `git commit`). Texts, posts, vacancies and other branches are free. Not covered, because git asks nobody: a fast-forward, a cherry-pick, a revert. Reason: on 27 December 2026 a commit went through although one test had failed.
 
 ## Last results
 
