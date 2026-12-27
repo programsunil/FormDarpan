@@ -1,0 +1,53 @@
+// New notices of the district sites for the panel. tools/find-notices.mjs writes data/notices.json; only this file writes data/notices-seen.json
+// (what the owner has put aside). So neither can undo the work of the other. Nothing here reaches the site: a vacancy comes only from the form.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { writeSafe } from './store.mjs';
+import { readMemory, readSites, running, WHY } from '../tools/find-notices.mjs';
+import { fileKey, safeLinks } from '../src/lib/notices.mjs';
+import { askFirst } from '../src/lib/ask.mjs';
+import { todayIST, isDate } from '../src/lib/util.mjs';
+import { STATES } from '../src/lib/taxonomy.mjs';
+
+const text = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+/** `listed` gives the checked sites, `rows` the vacancies as they lie in the list, `find` runs the tool and ends with it. */
+export function createNotices({ root, listed, rows, find, log }) {
+  const data = join(root, 'data'), seenFile = join(data, 'notices-seen.json'), there = () => existsSync(join(root, 'district-sites.json')); let job = null, last = '';
+  /** A damaged file of marks only means that things are shown once more. */
+  const marks = () => { let j = {}; try { j = JSON.parse(readFileSync(seenFile, 'utf8')); } catch { /* none yet */ } return { auto: j?.auto !== false, done: j?.done && typeof j.done === 'object' ? j.done : {} }; };
+  const memory = () => { try { return { ...readMemory(data), broken: false }; } catch { return { on: '', sites: {}, items: [], broken: true }; } };
+  const now = () => { const r = running(data); return r ? { done: r.done, all: r.all, found: r.found } : job ? { done: 0, all: 0, found: 0 } : null; };
+  /** Every notice with the name of its district, the links that may be shown, and the vacancy that already names one of its files. */
+  const items = (mem, conf) => {
+    const at = new Map(conf.sites.map((s) => [s.host, s])), have = new Map(), ok = listed(), wait = askFirst(root), { done } = marks(), today = todayIST(); for (const r of rows()) for (const u of [r.notice, r.apply]) if (/\.\w{3,4}$|\/.{12,}/.test(fileKey(u ?? ''))) have.set(fileKey(u), r.id);
+    return mem.items.filter((x) => x && typeof x.id === 'string' && at.has(x.host) && Array.isArray(x.urls)).map((x) => {
+      const s = at.get(x.host), urls = x.urls.filter((u) => typeof u === 'string'), links = safeLinks(urls, ok), row = urls.map((u) => have.get(fileKey(u))).find(Boolean) ?? '';
+      return { id: x.id, state: s.state, place: s.hi, body: s.body ?? '', title: text(x.title, 300), more: text(x.more, 500), start: isDate(x.start) ? x.start : '', down: isDate(x.down) ? x.down : '', over: isDate(x.down) && x.down < today, found: isDate(x.found) ? x.found : '', kind: x.kind === 'after' ? 'after' : 'job', again: x.again === true, links, strange: urls.length - links.length, page: safeLinks([text(x.page, 900)], ok)[0] ?? '', ask: links.length ? wait(...links) : '', row, done: Object.hasOwn(done, x.id) };
+    }).sort((a, b) => b.found.localeCompare(a.found) || a.state.localeCompare(b.state) || a.place.localeCompare(b.place));
+  };
+  const waits = (x) => !x.done && !x.row && !x.over && x.kind === 'job';
+  const api = {
+    list() {
+      if (!there()) return { off: true, items: [] }; const conf = readSites(root), mem = memory(), groups = {}, name = (s) => `${s.hi}${s.body ? ` ${s.body}` : ''} (${STATES[s.state] ?? s.state})`; let read = 0, never = 0;
+      for (const s of conf.sites) { const m = mem.sites[s.host], why = s.skip ? 'certificate' : m?.why || (m?.lost ? 'part' : ''); if (why) (groups[why] ??= []).push(name(s)); if (!why || why === 'part' || why === 'spam') m?.on ? read++ : never++; }
+      return { on: mem.on ?? '', broken: mem.broken, last, running: now(), auto: marks().auto, all: conf.sites.length, read, never, missing: conf.missing.map(name), trouble: Object.entries(groups).map(([k, names]) => ({ why: k === 'part' ? 'पढ़ी गई, पर इसकी कोई एक सूची नहीं खुली' : WHY[k] ?? 'नहीं पढ़ी गई', names })).sort((a, b) => b.names.length - a.names.length), items: items(mem, conf) };
+    },
+    /** For the first page of the day. */
+    brief() { if (!there()) return null; const l = api.list(), w = l.items.filter(waits); return { n: w.length, today: w.filter((x) => x.found === todayIST()).length, on: l.on, running: l.running, all: l.all, unread: l.all - l.read, last: l.last, broken: l.broken }; },
+    /** Put aside, or taken back. Marks of notices that are no longer kept go with them. */
+    mark(ids, done) {
+      const all = new Set(memory().items.map((x) => x.id)), want = Array.isArray(ids) ? [...new Set(ids)].filter((x) => typeof x === 'string' && all.has(x)) : []; if (!want.length) throw Object.assign(new Error('यह नोटिस अब सूची में नहीं है। पन्ना दोबारा खोलें'), { code: 409 });
+      const m = marks(), left = Object.fromEntries(Object.entries(m.done).filter(([k]) => all.has(k))); for (const id of want) if (done) left[id] = todayIST(); else delete left[id]; writeSafe(seenFile, JSON.stringify({ ...m, done: left })); return { n: want.length };
+    },
+    auto(on) { writeSafe(seenFile, JSON.stringify({ ...marks(), auto: on === true })); return { auto: on === true }; },
+    /** Starts the reading and does not wait for it: a full round takes a quarter of an hour. */
+    start() {
+      if (!there()) throw new Error('जिलों की साइटों वाली फाइल (district-sites.json) नहीं मिली'); if (now()) return { started: false }; last = '';
+      job = find().then((r) => { last = r.code === 0 ? '' : String(r.out ?? '').trim().split('\n').at(-1).slice(0, 300) || 'काम बीच में रुक गया।'; log('नए नोटिस ढूँढे', r.code === 0 ? 'ठीक' : 'रुका'); }, (e) => { last = 'प्रोग्राम नहीं चला।'; console.error(e); }).finally(() => { job = null; }); return { started: true };
+    },
+    /** Once a day by itself, when the panel is opened. */
+    daily() { if (!there() || !marks().auto || now()) return false; const { on } = memory(); return on && todayIST(new Date(on)) === todayIST() ? false : api.start().started; },
+    done: () => job,
+  };
+  return api;
+}

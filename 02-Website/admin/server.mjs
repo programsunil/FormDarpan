@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createAuth } from './auth.mjs';
 import { createStore, writeSafe, badPlace } from './store.mjs';
+import { createNotices } from './notices.mjs';
 import { qrSvg } from './qr.mjs';
 import { otpauth } from './totp.mjs';
 import { build } from '../build.mjs';
@@ -49,7 +50,7 @@ const CUT = 'चेतावनी: "किसने कब क्या कि�
 const NOT_READ = 'अलग से ध्यान दें: "किसने कब क्या किया" वाला रिकॉर्ड अभी खुला नहीं, इसलिए यह नहीं देखा जा सका कि उसमें किसी ने छेड़छाड़ की है या नहीं। पैनल अपने आप फिर देखेगा।';
 const NO_MARK = 'अलग से ध्यान दें: रिकॉर्ड का पहरा देने वाला निशान लॉगिन वाली फाइल में नहीं लिखा जा सका। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है; अगले काम के साथ निशान अपने-आप फिर लिखा जाएगा।';
 
-export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, name, lookPort = 4702 } = {}) {
+export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, runBuild, fetchFn = fetch, runTool, runFind, auto = false, name, lookPort = 4702 } = {}) {
   const store = createStore(root), auth = createAuth(join(root, 'data', 'admin.json'), { now, cost });
   const cfgFile = join(root, 'site.config.json'), domFile = join(root, 'official-domains.json'), prefFile = join(root, 'data', 'prefs.json');
   const json = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d);
@@ -60,6 +61,8 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const host = `${name}:${port}`, origin = `http://${host}`;
   runBuild ??= () => run(process.execPath, [join(root, 'build.mjs')], root);
   runTool ??= (name, args = []) => run(process.execPath, [join(root, 'tools', name + '.mjs'), ...args], root);
+
+  runFind ??= () => run(process.execPath, [join(root, 'tools', 'find-notices.mjs')], root, 90 * 60e3); // a full round over some 780 sites
 
   /** Two pages for one notice compete with each other in Google; better to correct the first one. */
   const twins = (p, was) => { const n = (s) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ''); return store.list().filter((x) => x.slug !== was && x.slug !== p.slug && x.type === p.type && ((p.advtNo && n(x.advtNo) === n(p.advtNo) && n(x.org) === n(p.org)) || (p.title && n(x.title) === n(p.title)))).slice(0, 3).map((x) => `यही सूचना पहले से है: "${x.shortTitle || x.title}"। नई पोस्ट बनाने के बजाय उसी को खोलकर सुधारें।`); };
@@ -119,6 +122,9 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
     let mark = '', cut = false; try { mark = auth.getSecret(s, 'audit'); } catch { /* unreadable counts as missing */ }
     try { cut = !mark || !store.audit(1, mark).ok; if (cut) store.log('चेतावनी: पुराना रिकॉर्ड काटा या बदला गया'); unsettled = false; } catch (e) { unsettled = true; aside(cut ? CUT : NOT_READ, e); }
   };
+  /** What the finder brought from the district sites. It only shows; a vacancy comes from the form alone. */
+  const finds = createNotices({ root, listed, rows: () => { try { return store.vacancies(todayIST()).rows.map((x) => x.row); } catch { return []; } }, find: () => runFind(), log: (...x) => log(...x) });
+  const findDaily = () => { if (auto) try { finds.daily(); } catch (e) { console.error(e); } };
   /** At most 20 lines in an hour of what somebody can cause without a login, so that nobody can fill the log. */
   const sparing = () => { let hour = 0, n = 0; return (action, detail) => { const h = Math.floor(Date.now() / 36e5); if (h !== hour) { hour = h; n = 0; } if (++n <= 20) log(action, `${detail}${n === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`); }; };
   /** Refused requests are written down too. */
@@ -197,8 +203,12 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       const links = json(join(root, 'data', 'links-last.json'), null), old = (d) => !isDate(d) || far(d) < -14;
       return { today, open: live.length, ends: [ends(0), ends(1), live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) <= 7).length], stale: live.filter((x) => old(x.row.checkedOn)).length, wrong: live.filter((x) => !ok(x)).length, hidden: rows.filter((x) => x.row.hidden).length, over: rows.length - live.length - rows.filter((x) => x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)).length,
         added: { posts: all.filter((p) => p.createdOn === today).length, checked: rows.filter((x) => x.row.checkedOn === today).length, rows: rows.filter((x) => x.row.addedOn === today).length }, fresh: pub.filter((p) => (p.publishedOn || p.createdOn) === today).map(brief), drafts: all.filter((p) => p.status !== 'published' && !p.sample).map(brief), closing: pub.filter((p) => !p.cancelled && isDate(p.dates.applyEnd) && far(p.dates.applyEnd) >= 0 && far(p.dates.applyEnd) <= 3).map(brief), recheck: pub.filter((p) => !p.cancelled && (!p.dates.applyEnd || p.dates.applyEnd >= today) && old(p.checkedOn)).map(brief),
-        links: links && { on: istDay(links.on), total: links.total, skipped: links.skipped, never: links.never ?? links.skipped, bad: links.bad.slice(0, 40), note: links.note.length }, backup: istDay(store.backups()[0]?.slice(7, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')), trouble: store.backupTrouble(prefs().backupDir), waiting: waiting(), online: online(), broken: store.broken() };
+        links: links && { on: istDay(links.on), total: links.total, skipped: links.skipped, never: links.never ?? links.skipped, bad: links.bad.slice(0, 40), note: links.note.length }, backup: istDay(store.backups()[0]?.slice(7, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')), trouble: store.backupTrouble(prefs().backupDir), waiting: waiting(), online: online(), broken: store.broken(), finds: finds.brief() };
     },
+    'GET notices': () => ({ today: todayIST(), ...finds.list() }),
+    'POST notices-find': () => finds.start(),
+    'POST notices-mark': ({ ids, done }) => { const r = finds.mark(ids, done === true); log(done === true ? 'नए नोटिस: देख लिए' : 'नए नोटिस: वापस लाए', r.n); return r; },
+    'POST notices-auto': ({ on }) => { const r = finds.auto(on); log('नए नोटिस रोज़ अपने आप', r.auto ? 'चालू' : 'बंद'); return r; },
     'GET vacancies': () => {
       const today = todayIST(), known = listed(), list = store.vacancies(today), ids = new Map(); for (const { row } of list.rows) ids.set(row.id, (ids.get(row.id) ?? 0) + 1);
       return { today, ...list, rows: list.rows.map((x) => { const r = checkVacancy(x.row, { today, listed: known }); if (ids.get(x.row.id) > 1) r.errors.push('यही पहचान (id) दो बार है'); return { ...x, ...r }; }) };
@@ -317,7 +327,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
       if (key === 'POST login') {
         let r; try { r = await auth.login(body.password, body.code); } catch (e) { if (!ours(e)) throw e; failed(e, 'लॉगिन'); throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401); }
         // The owner is in from here on. Whatever fails now is said beside the answer and does not take the login back.
-        heldEnd(); settle(auth.session(r.id)); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); }
+        heldEnd(); settle(auth.session(r.id)); log('लॉगिन', r.used === 'recovery' ? 'रिकवरी कोड से' : ''); try { daily(); } catch (e) { console.error(e); } findDaily();
         return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft, ...extra() }, undefined, setCookie(r.id));
       }
       if (!s) throw new Bad('लॉगिन करें', 401);
@@ -340,7 +350,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   // The end of the log is remembered inside the encrypted login file, so cutting, replacing or deleting the log shows.
   function anchor(s) { if (unsettled) { settle(s); if (unsettled) return; } const h = store.head(); try { if (h !== anchor.last && auth.putSecret(s, 'audit', h)) anchor.last = h; } catch (e) { aside(NO_MARK, e); } }
   function daily() { const d = new Date().toISOString().slice(0, 10); if (!store.backups().some((b) => b.startsWith('backup-' + d))) { try { const { problem } = store.backup(prefs().backupDir); if (problem) store.log('बैकअप में गड़बड़ी', problem); } catch (e) { console.error(e.message); try { store.log('बैकअप में गड़बड़ी', e.message); } catch { /* the same full disk stops the log too */ } } } }
-  return { server, auth, store, server6, daily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
+  return { server, auth, store, server6, daily, finds, findDaily, stopLook: () => { look?.closeAllConnections?.(); look?.close(); look = null; }, start: async () => { await open(server6, '::1').catch((e) => { if (!['EADDRNOTAVAIL', 'EAFNOSUPPORT'].includes(e.code)) throw e; }); await open(server, '127.0.0.1'); return origin; } };
 }
 
 function cookie(req, name) { for (const c of (req.headers.cookie || '').split(';')) { const i = c.indexOf('='); if (c.slice(0, i).trim() === name) return c.slice(i + 1).trim(); } return ''; }
@@ -353,11 +363,11 @@ function readBody(req, most) {
   });
 }
 /** Runs a fixed program with fixed arguments; no shell, so typed text can never become a command. */
-function run(cmd, args, cwd) {
+function run(cmd, args, cwd, limit = 180e3) {
   return new Promise((ok) => {
     let out = ''; const p = spawn(cmd, args, { cwd, shell: false, windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
     const add = (d) => { out = (out + d).slice(-20000); }; p.stdout.on('data', add); p.stderr.on('data', add);
-    const t = setTimeout(() => { add('\nतीन मिनट में पूरा नहीं हुआ, इसलिए रोक दिया गया।'); p.kill(); }, 180e3);
+    const t = setTimeout(() => { add(`\n${limit === 180e3 ? 'तीन' : Math.round(limit / 6e4)} मिनट में पूरा नहीं हुआ, इसलिए रोक दिया गया।`); p.kill(); }, limit);
     p.on('error', (e) => { clearTimeout(t); console.error(e); ok({ code: 1, out: `प्रोग्राम नहीं चला (${e.code ?? e.name})। पैनल बंद करके दोबारा खोलें।` }); }); p.on('close', (code) => { clearTimeout(t); ok({ code: code ?? 1, out }); });
   });
 }
@@ -365,8 +375,8 @@ function run(cmd, args, cwd) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { previewServer } = await import('../preview.mjs');
   try {
-    const a = createAdmin();
-    const url = await a.start(); a.daily(); // also on days without a login: posts are changed outside the panel too
+    const a = createAdmin({ auto: true });
+    const url = await a.start(); a.findDaily(); a.daily(); // also on days without a login: posts are changed outside the panel too
     previewServer().on('error', () => console.log('प्रीव्यू पहले से चल रहा है।'));
     console.log(`\n  PANEL: ${url}\n  SITE (सिर्फ देखने के लिए): http://127.0.0.1:4701\n\n  इस विंडो को खुला रखें। काम खत्म हो तब इसे बंद करें।\n`);
     if (process.argv.includes('--open') && process.platform === 'win32') spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();

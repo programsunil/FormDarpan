@@ -32,3 +32,4 @@ pre{white-space:pre-wrap;background:var(--k);color:#fff;padding:.8rem;overflow:a
 .todo{list-style:none;margin:0 0 .6rem;padding:0}.todo li{display:flex;gap:.7rem;align-items:flex-start;padding:.35rem 0;border-top:1px solid #e2e5e9}
 .tray{border:2px solid var(--k);position:sticky;top:0;z-index:2}.tray .acts{margin-bottom:.3rem}.peek{max-height:46vh;overflow:auto}.vac td:first-child input{vertical-align:-3px;margin:0 .5rem 0 0}
 #toast.act{pointer-events:auto;display:flex;gap:1rem;align-items:center}#toast.act button{color:var(--k)}#toast:not(.on){visibility:hidden}
+.find{flex-wrap:wrap;justify-content:space-between;padding:.8rem 0!important}.find .what{flex:1 1 380px;min-width:0}.find .what p{margin-bottom:.3rem}.find .mini{flex:0 1 300px;align-content:flex-start}details{margin:.3rem 0}summary{cursor:pointer;font-weight:700}
