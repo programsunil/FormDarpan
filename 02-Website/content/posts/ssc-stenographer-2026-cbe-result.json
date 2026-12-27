@@ -146,8 +146,8 @@
     },
     {
       "kind": "result",
-      "label": "SSC का नोटिस बोर्ड (सूचियाँ यहीं मिलेंगी)",
-      "url": "https://ssc.gov.in/home/notice-board",
+      "label": "SSC का रिजल्ट पेज (सूचियाँ यहीं मिलेंगी)",
+      "url": "https://ssc.gov.in/home/candidate-result",
       "from": ""
     },
     {
@@ -164,8 +164,8 @@
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf"
     }
   ],
-  "checkedOn": "2026-12-26",
+  "checkedOn": "2026-12-27",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "changes": []
 }

@@ -106,8 +106,8 @@
   ],
   "selection": [],
   "howTo": [
-    "JCECEB की वेबसाइट खोलें और होमपेज के \"Result\" वाले हिस्से में परीक्षा का नाम चुनकर रिजल्ट डाउनलोड करें।",
-    "\"Click Here for All Online Counselling - 2026\" वाला लिंक खोलें और रजिस्ट्रेशन करें।",
+    "JCECEB की वेबसाइट का \"Download\" पेज खोलें। सबसे ऊपर इंटर स्तर और मैट्रिक स्तर के रिजल्ट की अलग-अलग PDF हैं। अपने स्तर की PDF खोलकर अपना रोल नंबर खोजें। (नोटिस में \"Result\" वाला हिस्सा लिखा है, पर 27 दिसंबर की सुबह तक वहाँ इस परीक्षा का नाम नहीं था।)",
+    "JCECEB के होमपेज पर \"Click Here for All Online Counselling - 2026\" वाला लिंक खोलें, वहाँ Para-Medical के सामने \"Click Here\" दबाएँ और रजिस्ट्रेशन करें।",
     "कॉलेज और कोर्स अपनी पसंद के क्रम में भरें। गिनती की कोई सीमा नहीं है। पर्षद की सलाह है कि जहाँ-जहाँ एडमिशन लेना चाहें, वे सारे विकल्प ज़्यादा से ज़्यादा भरें।",
     "काउंसलिंग फीस ऑनलाइन जमा करें।",
     "सीट मिलने पर पत्र निकालें और तय तारीख के अंदर असली कागज़ लेकर उसी कॉलेज में एडमिशन कराएँ।"
@@ -120,14 +120,26 @@
   "links": [
     {
       "kind": "result",
-      "label": "रिजल्ट और काउंसलिंग (JCECEB)",
-      "url": "https://jceceb.jharkhand.gov.in/",
+      "label": "रिजल्ट की PDF (JCECEB का Download पेज)",
+      "url": "https://jceceb.jharkhand.gov.in/Links/download.aspx",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "ऑनलाइन काउंसलिंग (JCECEB)",
+      "url": "https://cap.jceceb.co.in/",
       "from": ""
     },
     {
       "kind": "notification",
       "label": "नोटिस, 21 दिसंबर 2026 (PDF)",
       "url": "https://jceceb.jharkhand.gov.in/IMP_l/1478.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "JCECEB की वेबसाइट",
+      "url": "https://jceceb.jharkhand.gov.in/",
       "from": ""
     }
   ],
@@ -148,8 +160,8 @@
       "url": "https://jceceb.jharkhand.gov.in/IMP_l/1478.pdf"
     },
     {
-      "name": "JCECEB की वेबसाइट",
-      "url": "https://jceceb.jharkhand.gov.in/"
+      "name": "JCECEB का Download पेज (रिजल्ट की PDF)",
+      "url": "https://jceceb.jharkhand.gov.in/Links/download.aspx"
     }
   ],
   "checkedOn": "2026-12-27",

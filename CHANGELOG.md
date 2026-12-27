@@ -7,6 +7,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 - Short list: a changed number of posts, schooling, last date, form address or notice is said in the row itself, unless the owner wrote something else there. The owner's note is never cut: before, a moved date trimmed the end of 294 long notes. The Excel check shows the note as it will be.
 - Passwords of the panel: about 390 well-known phrases in two scripts are refused, among them "correct horse battery staple", also with digits between the words.
 - State pages show the true number of each level, also when only the first 100 forms stand on the page; a line says where the rest is. Below a post a button leads to all open forms of the state.
+- All 29 published posts were compared with their notices again; 13 were corrected. The largest: BPSC TRE 4.0 has 33,320 posts since the corrigendum of 29 September, not 32,388.
 - 89 vacancies from sites that were shut at night; 24 sites proved by a government page. Accounts on YouTube, Instagram, X and LinkedIn; the Facebook address is empty until a page exists.
 
 ## 2026-12-27, new notices of the district sites

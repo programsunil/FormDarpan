@@ -21,7 +21,7 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 336 done with evidence,
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. ~~Panel login~~ made by the owner on 27 December 2026, 07:26 (line in the panel log). Name, city, site address and contact@formdarpan.com are filled in since 27 December 2026; the mailbox itself needs the domain
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
-6. Compare every published post with its notice once by eye (29 on 27 December 2026; the panel shows which)
+6. One look of the owner at the published posts, if wanted. On 27 December 2026 all 29 were compared with their notices fact by fact by one AI reader, and every difference by a second one; 13 posts were corrected. The mark "compared by the owner" is only set by the owner in the panel
 7. First locked copy on a USB stick, and one rehearsal on another computer: [06-Security/04](../06-Security/04-backup-aur-wapsi.md)
 8. Host, rehearsal on the trial address, then the real address: [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md)
 
