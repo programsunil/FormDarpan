@@ -1,6 +1,6 @@
 # Words of the site
 
-How readers' pages speak: Hindi sentences, everyday job words in English letters. The owner asked for it on 27 December 2026. It holds for templates, browser scripts and page titles. Since 28 December 2026 it also holds for the texts of posts and the remarks of vacancies (`08-Khoj/nayi-post/shabd-milao.py` changed the words and nothing else: every number, date and address was compared). Words between quotation marks that name a button of a government site stay as the site writes them. Policy pages follow the same words since that day; their first line is `# English name | Hindi name`. The sentence that we are no government site stays as it is.
+How readers' pages speak: Hindi sentences, everyday job words in English letters. The owner asked for it on 27 December 2026. It holds for templates, browser scripts and page titles. Since 28 December 2026 it also holds for the texts of posts and the remarks of vacancies (`08-Khoj/nayi-post/shabd-milao.py` changed the words and nothing else: every number, date and address was compared). योग्यता stays Hindi where it means aptitude (सामान्य योग्यता, मानसिक योग्यता: subjects of an exam) or a certificate of competency (योग्यता प्रमाणपत्र). Words between quotation marks that name a button of a government site stay as the site writes them. Policy pages follow the same words since that day; their first line is `# English name | Hindi name`. The sentence that we are no government site stays as it is.
 
 ## Rules
 

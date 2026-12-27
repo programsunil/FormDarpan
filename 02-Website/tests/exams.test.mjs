@@ -71,13 +71,15 @@ test('an exam goes when its last day is over; one that is running stays, under t
 test('an exam whose last day is not known stays until its month is over and says when it begins; the month is never shown as an end', (t) => {
   const items = [row({ id: 'pg', from: '2027-02-10', to: '2027-02', tentative: true }), row({ id: 'two', state: 'bihar', from: '2027-02-20', to: '2027-03' })], at = (today) => make(t, items, { today });
   const before = at('2027-02-01'); assert.deepEqual(before.when, { pg: '10 फरवरी, बुध से शुरू (संभावित)', two: '20 फरवरी, शनि से शुरू' }); assert.match(before.main, /"से शुरू" का मतलब/);
-  const running = at('2027-02-25'); assert.deepEqual(running.ids, ['pg', 'two']); assert.match(running.main, /<b>10 फर[^<]* से<\/b>/, 'the short list by state says since when');
+  const running = at('2027-02-25'); assert.deepEqual(running.ids, ['pg', 'two']); assert.match(running.main, /<b>10 फर[^<]* से \(संभावित\)<\/b>/, 'the short list by state says since when, and that it is not certain');
   assert.deepEqual(at('2027-03-01').ids, ['two']); assert.deepEqual(at('2027-04-01').ids, []);
 });
-test('a row of several months whose post knows the first day stays while the exam goes on; one of a single month is named when its day is over', (t) => {
+test('a row of months whose post knows the day shows that day and goes after it; the owner is told, for two months beforehand', (t) => {
+  // Two months are "some time in these" as often as "for so long" (OPSC mains: "जनवरी या फरवरी"): nobody may read weeks of an exam into one day.
   const posts = [exam('gd', '2027-02-10')], at = (today, o) => make(t, [row({ post: 'gd', from: '2027-01', to: '2027-03', ...o })], { posts, today });
-  assert.deepEqual(at('2027-02-09').when, { 'ssc-cgl-tier-2': '10 फरवरी, बुध से शुरू' }); for (const day of ['2027-02-11', '2027-03-31']) { const r = at(day); assert.deepEqual(r.ids, ['ssc-cgl-tier-2'], day); assert.deepEqual(r.said, []); }
-  assert.deepEqual(at('2027-04-01').ids, []); const one = at('2027-02-11', { from: '2027-02', to: '' }); assert.deepEqual(one.ids, []); assert.equal(one.said.length, 1); assert.match(one.said[0], /10 फरवरी 2027\) निकल गया.*from और to/);
+  for (const day of ['2027-02-09', '2027-02-10']) { const r = at(day); assert.deepEqual(r.when, { 'ssc-cgl-tier-2': '10 फरवरी, बुध' }, day); assert.equal(r.said.length, 1); assert.match(r.said[0], /10 फरवरी 2027 है। उस दिन के बाद लाइन हट जाएगी.*from में पहला दिन और to में/); }
+  const over = at('2027-02-11'); assert.deepEqual(over.ids, []); assert.match(over.said.join(), /वह निकल गया, इसलिए लाइन नहीं दिखेगी/); const one = at('2027-02-11', { from: '2027-02', to: '' }); assert.deepEqual(one.ids, []); assert.match(one.said.join(), /वह निकल गया/);
+  assert.deepEqual(at('2027-02-20', { from: '2027-02-10', to: '2027-03' }).when, { 'ssc-cgl-tier-2': '10 फरवरी, बुध से शुरू' }, 'said by the owner: it goes on');
 });
 test('the calendar says the oldest day of comparing, not the day it was built; a state is not named twice because of a dot below', (t) => {
   const r = make(t, [row({ checkedOn: '2027-01-02' }), row({ id: 'mz', state: 'mizoram', org: 'मिज़ोरम लोक सेवा आयोग (MPSC)', checkedOn: '2026-12-27' })], { today: '2027-02-01' });

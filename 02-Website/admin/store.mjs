@@ -109,6 +109,18 @@ export function createStore(root) {
     seen[name] = sha(text);
     writeSafe(marks, JSON.stringify(seen));
   };
+  /** The fingerprints under which the list of old addresses is known: as the panel wrote it last, and as it was published last. */
+  const movesKnown = () =>
+    [
+      [marks, (j) => j?._redirects],
+      [join(data, 'published.json'), (j) => j?.posts?._redirects],
+    ].flatMap(([f, pick]) => {
+      try {
+        return pick(JSON.parse(readFileSync(f, 'utf8'))) || [];
+      } catch {
+        return [];
+      }
+    });
   // What went wrong with the last backup: here (`own`) and in the second folder (`second`). A backup made without the second folder says nothing about it.
   let copyKept = null;
   const copyRead = () => {
@@ -268,7 +280,10 @@ export function createStore(root) {
       if (existsSync(to)) throw moved(`इसी पते (${p.slug}) की पोस्ट पहले से है। पहले उसे देखें`);
       const old = Date.now() - Date.parse(file.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')) > 864e5,
         draft = p.status === 'published' && old;
-      if (draft) p.status = 'draft';
+      if (draft) {
+        p.status = 'draft';
+        p.publishedOn ||= p.createdOn || todayIST(); // it was online: its address may lead on and is not renamed
+      }
       const text = JSON.stringify(p, null, 2) + '\n';
       writeSafe(to, text);
       mark(p.slug, text);
@@ -277,7 +292,14 @@ export function createStore(root) {
     },
     /** Where old addresses lead, "old-slug" to "/new-page/". The build reads the same file and stops at a wrong line. */
     moves() {
-      if (!existsSync(moveFile)) return new Map();
+      if (!existsSync(moveFile)) {
+        // Going on with an empty list would write over the loss, and publishing could no longer see it.
+        if (movesKnown().some((x) => x !== sha('{}\n')))
+          throw new Error(
+            'पुराने पतों वाली फाइल (redirects.json) गायब है, जबकि पहले थी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
+          );
+        return new Map();
+      }
       const text = readFileSync(moveFile, 'utf8');
       let j = null;
       try {
@@ -291,8 +313,10 @@ export function createStore(root) {
         );
       return new Map(Object.entries(j));
     },
-    /** The list from before goes into the history first. */
+    /** The list from before goes into the history first. One that somebody else changed does not become ours by being written once more: publishing asks about it. */
     saveMoves(m) {
+      const known = movesKnown(),
+        ours = existsSync(moveFile) ? known.includes(sha(readFileSync(moveFile))) : !known.length || known.every((x) => x === sha('{}\n'));
       if (existsSync(moveFile)) {
         const d = join(hist, '_redirects');
         mkdirSync(d, { recursive: true });
@@ -301,7 +325,7 @@ export function createStore(root) {
       mkdirSync(join(moveFile, '..'), { recursive: true });
       const text = JSON.stringify(Object.fromEntries(m), null, 2) + '\n';
       writeSafe(moveFile, text);
-      mark('_redirects', text);
+      if (ours) mark('_redirects', text);
     },
     /** Which old addresses led to a page when it went: page -> addresses, in the order in which the pages went. A damaged file counts as nothing remembered. */
     led() {

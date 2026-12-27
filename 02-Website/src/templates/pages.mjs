@@ -197,7 +197,7 @@ function examWhen(l, month) {
 function examShort(ctx, l) {
   const year = (s) => (s.slice(0, 4) === ctx.today.slice(0, 4) ? '' : ` ${s.slice(0, 4)}`),
     day = (s) => (isMonth(s) ? HI_MONTHS[+s.slice(5) - 1] : shortDay(s)) + year(s);
-  if (openEnd(l) && l.from < ctx.today) return `${day(l.from)} से`;
+  if (openEnd(l) && l.from < ctx.today) return `${day(l.from)} से${l.tentative ? ' (संभावित)' : ''}`;
   return `${l.from < ctx.today.slice(0, l.from.length) && l.to ? `${day(l.to)} तक` : day(l.from)}${l.tentative ? ' (संभावित)' : ''}`;
 }
 /** Without the dot below: मिज़ोरम and मिजोरम are one name. */

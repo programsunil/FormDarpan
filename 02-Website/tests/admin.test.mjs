@@ -193,6 +193,12 @@ test('a published post without its day was online all the same; a damaged draft 
   await x.set(b, 'draft', '/result/'); assert.deepEqual(JSON.parse(readFileSync(led, 'utf8')), { [b]: [a] }); const { old } = restore({ root: x.root, file: join(x.root, 'data/backups', kept), apply: true }); assert.ok(!existsSync(led)); assert.ok(existsSync(join(old, 'moves-led.json'))); assert.deepEqual(x.ways(), { [a]: '/result/' }); await x.set(b, 'published'); assert.deepEqual(x.ways(), { [a]: '/result/' }, 'a plain save turns nothing');
 });
 
+test('a published post without its day that comes back from the trash as a draft still counts as once online: its address may lead on and is not renamed', async (t) => {
+  const { root, call, now, set, ways } = await three(t), slug = 'doosri-post', f = join(root, 'content/posts', slug + '.json'), { publishedOn, ...raw } = JSON.parse(readFileSync(f, 'utf8')); assert.ok(publishedOn); writeFileSync(f, JSON.stringify(raw));
+  const file = (await call('trash', { slug, to: '' })).json.file, old = slug + '.2026-01-01T00-00-00-000Z.json'; renameSync(join(root, 'data/trash', file), join(root, 'data/trash', old)); assert.equal((await call('trash-restore', { kind: 'posts', file: old })).json.draft, true); assert.equal(now(slug).publishedOn, raw.createdOn);
+  assert.equal((await set(slug, 'draft', '/result/')).code, 200); assert.deepEqual(ways(), { [slug]: '/result/' }); assert.equal((await call('save', { post: { ...now(slug), slug: 'naya-naam' }, was: slug })).code, 400);
+});
+
 /** Logs in; with `back` the browser comes back with a next request, as the page does. Says what the owner sees and what stands in the log. */
 const enter = async ({ send, root, codes }, back = true) => {
   const l = await send('POST', '/api/login', { body: { password: PW, code: codes.shift() } }); assert.equal(l.code, 200, l.text); const headers = { Cookie: l.headers['set-cookie'][0].split(';')[0] }; if (back) await send('GET', '/api/state', { headers });

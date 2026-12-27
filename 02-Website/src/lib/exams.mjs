@@ -252,11 +252,12 @@ export function examLines(rows, posts, today, warn = () => {}) {
       );
     } else if (r.note && d >= today)
       warn(`${at}दिन पोस्ट "${p.slug}" से आया है, इसलिए लाइन की बात (note) नहीं दिखेगी। exams.json में दिन लिखकर note दोबारा पढ़ें`);
-    // The official calendar names several months and the post their first day: the exam goes on, so the line stays until the last month is over.
-    const goesOn = isMonth(r.from) && r.to && !apart(r, d);
-    if (d >= today || goesOn) lines.push({ ...line, checkedOn, seen, from: d, to: goesOn ? r.to : '', tentative: guess, note: '' });
-    else if (isMonth(r.from) && !apart(r, d))
-      warn(`${at}पोस्ट "${p.slug}" का दिन (${say(d)}) निकल गया, इसलिए लाइन नहीं दिखेगी। परीक्षा कई दिन की हो तो exams.json में from और to लिखें`);
+    if (d >= today) lines.push({ ...line, checkedOn, seen, from: d, to: '', tentative: guess, note: '' });
+    // Two months may mean "for so long" or "some time in these": the row cannot tell, the owner can.
+    if (isMonth(r.from) && !apart(r, d) && (d < today || r.to))
+      warn(
+        `${at}पोस्ट "${p.slug}" का दिन ${say(d)} है। ${d < today ? 'वह निकल गया, इसलिए लाइन नहीं दिखेगी' : 'उस दिन के बाद लाइन हट जाएगी'}। परीक्षा कई दिन की हो तो exams.json में from में पहला दिन और to में आखिरी दिन या महीना लिखें`,
+      );
   }
   for (const p of dated.values()) {
     if (used.has(p) || p.dates.examDate < today) continue;
