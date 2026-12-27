@@ -51,8 +51,9 @@ ${news('help', 'सिलेबस और काम की जानकारी
 
 export function lastDatePage(ctx) {
   const now = ctx.rows.filter((r) => r.applyEnd && !(r.applyStart > ctx.today)).slice(0, 100), later = ctx.rows.filter((r) => r.applyStart > ctx.today).sort((a, b) => a.applyStart.localeCompare(b.applyStart)).slice(0, 60);
+  const cut = ctx.rows.length > now.length + later.length ? ' cut' : ''; // the full list holds more than this page
   const body = html`${band('आखिरी तारीख के हिसाब से चालू फॉर्म', 'आखिरी दिन सरकारी साइट धीमी हो जाती है, इसलिए 2 से 3 दिन पहले भरें।', [['/last-date/', 'आखिरी तारीख']])}
-<div class="w">${now.length ? html`<section class="lvl"><h2>सबसे पहले बंद होने वाले</h2>${rows(ctx, now)}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई चालू फॉर्म नहीं है।</p>`}
-${later.length ? html`<section class="lvl"><h2>जल्द शुरू होने वाले</h2>${rows(ctx, later)}</section>` : ''}</div>`;
+<div class="w">${now.length ? html`<section class="lvl${cut}"><h2>सबसे पहले बंद होने वाले</h2>${rows(ctx, now)}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई चालू फॉर्म नहीं है।</p>`}
+${later.length ? html`<section class="lvl${cut}"><h2>जल्द शुरू होने वाले</h2>${rows(ctx, later)}</section>` : ''}</div>`;
   return layout(ctx, { title: 'चालू सरकारी फॉर्म और उनकी आखिरी तारीख', desc: 'सभी चालू सरकारी भर्ती और एडमिशन फॉर्म, आखिरी तारीख के क्रम में।', path: '/last-date/', body, crumbs: [['/last-date/', 'आखिरी तारीख']], noindex: !now.length });
 }

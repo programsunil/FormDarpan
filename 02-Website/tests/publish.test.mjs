@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync, renameSync, symlinkSync } from 'node:fs';
-import { join } from 'node:path';
+import fs, { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync, readdirSync, mkdtempSync, renameSync, symlinkSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { syncBuiltinESMExports } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { build } from '../build.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
@@ -142,6 +143,12 @@ test('the full copy takes the search tools and their proofs along, no saved pict
   assert.deepEqual(at(r.names), want); assert.ok(r.say.some((x) => /08-Khoj में 1 जगह .*link/.test(x)), 'the link that was left out is named'); const o = openCopy({ file: r.file, to: join(home, 'khuli'), password }); assert.deepEqual(at(o.names), want); assert.equal(readFileSync(join(o.dir, '08-Khoj/zila/hosts/बिहार सूची.json'), 'utf8'), 'सबूत zila/hosts/बिहार सूची.json'); assert.match(readFileSync(join(o.dir, 'PADHEN.txt'), 'utf8'), /08-Khoj/);
   for (const n of ['08-Khoj/../../bahar.json', '08-Khoj/a/../b.json', '08-Khoj//a.json', '08-Khoj/C:/a.json', '08-Khoj/a\\..\\b.json', '08-Khoj/con.txt', '08-Khoj/a./b.txt', '08-Khoj/.git/x.txt', '08-Khoj/x.exe', '08-Khojx/a.txt', '/08-Khoj/a.txt', '08-Khoj/a.txt\n']) assert.throws(() => unseal(seal(new Map([[n, Buffer.from('x')]]), password, cost), password), /गड़बड़/, n);
   rmSync(khoj, { recursive: true }); symlinkSync(other, khoj, 'junction'); const s = fullCopy({ root, to: usb, password, cost, day: '2027-01-06' }); assert.deepEqual(at(s.names), [], 'not even when the whole folder is a link'); assert.ok(s.say.some((x) => /link/.test(x)));
+});
+test('the search folder itself cannot be read: the copy is made all the same and says so', (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'khoj-')); t.after(() => rmSync(home, { recursive: true, force: true })); const root = join(home, 'ghar/02-Website'), khoj = join(home, 'ghar/08-Khoj'), usb = join(home, 'usb'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 }; for (const d of [join(root, 'content/posts'), khoj, usb]) mkdirSync(d, { recursive: true }); writeFileSync(join(khoj, 'ek.mjs'), 'x');
+  const real = { readdirSync: fs.readdirSync, lstatSync: fs.lstatSync }, back = () => { Object.assign(fs, real); syncBuiltinESMExports(); }; t.after(back);
+  for (const k of Object.keys(real)) { fs[k] = (p, ...a) => { if (resolve(String(p)) === khoj) throw Object.assign(new Error('EPERM: operation not permitted'), { code: 'EPERM' }); return real[k](p, ...a); }; syncBuiltinESMExports(); let r; try { r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }); } finally { back(); }
+    assert.ok(r.say.some((x) => /08-Khoj फोल्डर खुल नहीं रहा \(EPERM\)/.test(x)), k); assert.ok(!r.names.some((x) => x.startsWith('08-Khoj'))); assert.ok(openCopy({ file: r.file, to: join(home, 'khuli-' + k), password }).names.some((x) => x.startsWith('backup-')), k + ', the rest is in the copy'); }
 });
 test('a finished full copy is noted at once for the reminder about the second place; a note that cannot be written does not spoil the copy', (t) => {
   const base = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(base, { recursive: true, force: true })); const root = join(base, 'ghar/02-Website'), usb = join(base, 'usb'), memo = join(root, 'data/backup-last.json'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 }, day = todayIST(), old = JSON.stringify({ dir: usb, since: '2020-01-01' });

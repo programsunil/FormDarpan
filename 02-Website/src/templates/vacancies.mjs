@@ -62,9 +62,10 @@ ${n > 1 ? html`<nav class="pages" id="pages" aria-label="पेज">${i > 1 ? ht
   });
 }
 
-/** Rows of one state or one schooling, from the village up to the centre. */
-export function byLevel(ctx, list) {
-  return Object.keys(LEVELS).reverse().map((k) => [k, list.filter((r) => r.level === k)]).filter(([, l]) => l.length).map(([k, l]) => html`<section class="lvl"><h2>${LEVELS[k]} <i>${inr(l.length)}</i></h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol></section>`);
+/** Rows of one state, from the village up to the centre. A level of which `all` holds more than `list` is marked "cut": app.js says so when its rows are over. */
+export function byLevel(ctx, list, all = list) {
+  const has = countBy(all, (r) => r.level);
+  return Object.keys(LEVELS).reverse().map((k) => [k, list.filter((r) => r.level === k)]).filter(([, l]) => l.length).map(([k, l]) => html`<section class="lvl${has.get(k) > l.length ? ' cut' : ''}"><h2>${LEVELS[k]} <i>${inr(l.length)}</i></h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol></section>`);
 }
 export const eligible = (list, q) => list.filter((r) => canApply(q, r.quals));
 export { QUALS, longDay };

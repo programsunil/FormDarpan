@@ -56,7 +56,7 @@ releases.jsonl     कौन सा रूप कब ऑनलाइन गय�
 5. 02-Website में 5-backup-wapas-layen.bat चलाकर वही बैकअप लगाएँ।
 6. 1-admin-kholen.bat चलाकर नया लॉगिन बनाएँ। पुराना लॉगिन इस कॉपी में नहीं है, जानबूझकर।
 `;
-/** Reads the search folder. Links and junctions are not followed, not even one in the place of the folder itself. A file that cannot go along is named and never stops the copy. */
+/** Reads the search folder. Links and junctions are not followed, not even one in the place of the folder itself. A file that cannot go along, or the folder itself when it cannot be read, is named and never stops the copy. */
 function searchFiles(home, say) {
   const files = new Map(), left = []; let links = 0;
   const walk = (rel) => {
@@ -66,7 +66,8 @@ function searchFiles(home, say) {
       else if (e.isFile() && KEEP.test(n)) { try { if (!FOUND.test(n) || statSync(join(home, n)).size > BIGGEST) left.push(n); else files.set(n, readFileSync(join(home, n))); } catch { left.push(n); } }
     }
   };
-  const top = lstatSync(join(home, SEARCH), { throwIfNoEntry: false }); if (top?.isSymbolicLink()) links++; else if (top?.isDirectory()) walk(SEARCH);
+  try { const top = lstatSync(join(home, SEARCH), { throwIfNoEntry: false }); if (top?.isSymbolicLink()) links++; else if (top?.isDirectory()) walk(SEARCH); }
+  catch (e) { say.push(`${SEARCH} फोल्डर खुल नहीं रहा (${e.code || e.message}), इसलिए उसकी कोई चीज़ इस कॉपी में नहीं है। बाकी सब कॉपी में है।`); }
   if (links) say.push(`${SEARCH} में ${links} जगह किसी और फोल्डर का रास्ता (link) है; वहाँ की चीज़ें कॉपी में नहीं हैं।`);
   if (left.length) say.push(`${SEARCH} की ${left.length} फाइलें कॉपी में नहीं आईं (नाम अजीब, बहुत बड़ी या खुल नहीं रही), जैसे ${left[0].slice(0, 80)}`);
   return files;

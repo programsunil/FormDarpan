@@ -172,7 +172,7 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Focus | 3px ring, shown for keyboard use (`:focus-visible`) |
 | Chosen | `aria-current`, `aria-pressed` or `:checked`, with an underline, tick, filled circle or icon, or another label besides colour |
 | Disabled | Level button without entries (`run()` in `list.js`) |
-| Page opened on a later day | Rows and days that are over go. Totals of the list are counted down from the day strip (`late()` in `list.js`, `data-n` holds the posts of a day), the number of a level from its rows in sight (`count()` in `app.js`). Numbers that need the whole list (schooling, state, level) go until the list is loaded; the big number of the home page names its day. The calendar button goes with the last date |
+| Page opened on a later day | Rows and days that are over go. Totals of the list are counted down from the day strip (`late()` in `list.js`, `data-n` holds the posts of a day), the number of a level from its rows in sight, the total in the sentence of a state (`.ph .count`) by the rows that went (`count()` in `app.js`); without a row left that sentence goes. A section that carries only the first of its forms has the class `cut`: when they are over it says that more open ones stand in the full list. Numbers that need the whole list (schooling, state, level) go until the list is loaded; the big number of the home page names its day. The calendar button goes with the last date |
 | Clock of the phone behind the page | Days are counted from the day the page was made. Every page that counts days names that day in its foot (`.foot time`, set in `layout()`); `app.js` and `lookup.js` read it there |
 | Loading | "List is coming" after 350ms (`run()` in `list.js`) |
 | Failed or offline | Reason and "try again" button, choices kept (`failed` in `lookup.js`); `/offline/` page (`offlinePage()`) |
@@ -191,7 +191,7 @@ Goal: WCAG 2.2 AA. The public text is `02-Website/content/pages/accessibility.md
 
 In the code: skip link (`layout()`); one `h1` and one `main` per page, enforced by the scan (`page()` in `02-Website/src/lib/strict.mjs`); labels on fields; native `<dialog>`, which brings Escape and focus handling; `lang="en"` on titles without Hindi letters (`langOf()` in `02-Website/src/lib/util.mjs`); tables with column headers in a scroll box that the keyboard can reach (`table()` in `post.mjs`); the page moves when a fixed bar would cover the focused item (the `focusin` listener in `app.js`).
 
-Tests in `access`: "colours: every pair of text and ground can be read", "every page: language, one heading, no level left out" and "the bar at the foot of a post is one line high on a phone". Tests in `pages` open finished pages on another day in a small stand-in for a browser: "opened three days after it was made", "a phone whose clock is behind", "the calendar button goes when the last date is over".
+Tests in `access`: "colours: every pair of text and ground can be read", "every page: language, one heading, no level left out" and "the bar at the foot of a post is one line high on a phone". Tests in `pages` open finished pages on another day in a small stand-in for a browser: "opened three days after it was made", "carries only the first 100 forms", "every page, opened one day later" (the whole of `app.js` runs on each), "a phone whose clock is behind", "the calendar button goes when the last date is over".
 
 The bar of a post, measured in Edge on 27 December 2026 on all 29 posts of the build (highest bar; buttons never under 48px):
 

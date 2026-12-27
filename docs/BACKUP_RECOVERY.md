@@ -6,7 +6,7 @@ The steps for the owner are in Hindi: [06-Security/04-backup-aur-wapsi.md](../06
 |---|---|---|---|
 | `02-Website/data/backups` | posts, vacancy list, policy pages, settings, checked sites, sites to ask before a link (`ask-first.json`) | first use of the panel each day, before a release | `createStore().backup` in `admin/store.mjs`, called by the panel and by `tools/publish.mjs` |
 | second folder named in the settings | the same files, readable | together with the first, if the folder is there | the same |
-| full copy on USB, locked with a password | the above, all code with its history, guides, activity log, list of sendings, search tools and proofs (`08-Khoj`: programs, `.md`, `.json`, `.txt`; no saved PDFs or pictures, links and junctions are not followed) | weekly, by the owner | `tools/full-copy.mjs`, `8-poori-copy-USB.bat` |
+| full copy on USB, locked with a password | the above, all code with its history, guides, activity log, list of sendings, search tools and proofs (`08-Khoj`: programs, `.md`, `.json`, `.txt`; no saved PDFs or pictures, links and junctions are not followed; if the folder cannot be read, the copy is made without it and says so) | weekly, by the owner | `tools/full-copy.mjs`, `8-poori-copy-USB.bat` |
 | private GitHub repository | finished pages only | every release | `tools/publish.mjs` |
 
 The panel login, the phone code and the Telegram token are in no copy on purpose; they are made new.
