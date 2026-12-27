@@ -6,6 +6,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPosts } from '../src/lib/content.mjs';
 import { loadVacancies, checkVacancy } from '../src/lib/vacancies.mjs';
+import { checkExam, isOver, loadExams } from '../src/lib/exams.mjs';
 import { LINK_KINDS, officialKind, movedTo } from '../src/lib/taxonomy.mjs';
 import { hostOf, safeUrl, publicUrl, bodyLinks, plain } from '../src/lib/util.mjs';
 
@@ -56,6 +57,10 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
   for (const v of loadVacancies(join(root, 'content', 'vacancies.json'))) { // the open rows of the vacancy list; those that are over are not shown any more
     if (v.hidden || (v.applyEnd && v.applyEnd < today.slice(0, 10)) || checkVacancy(v, { listed }).errors.length) continue; // a row with a mistake is not on the site, and its address may be anybody's
     for (const [u, n] of [[v.notice, 'नोटिस'], [v.apply, 'आवेदन']]) if (safeUrl(u)) where.set(safeUrl(u), [...(where.get(safeUrl(u)) ?? []), `भर्ती सूची: ${v.titleHi} › ${n}`]);
+  }
+  for (const e of loadExams(join(root, 'content', 'exams.json'))) { // the exams that are still to come
+    if (isOver(e, today.slice(0, 10)) || checkExam(e, { listed }).errors.length) continue;
+    const u = safeUrl(e.notice); where.set(u, [...(where.get(u) ?? []), `Exam Calendar: ${e.exam}`]);
   }
   const bad = [], note = [], state = {};
   const look = async (url) => {

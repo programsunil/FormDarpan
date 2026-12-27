@@ -28,10 +28,12 @@ export function identity(root) {
   const settings = {}; for (const [k, v] of Object.entries(cfg)) if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) settings[`${k}.${k2}`] = v2; else settings[k] = v;
   const posts = {}; for (const f of walk(join(root, 'content/posts'))) { const b = readFileSync(join(root, 'content/posts', f)); if (JSON.parse(b).status === 'published') posts[f.replace(/\.json$/, '')] = sha256(b); }
   const list = join(root, 'content/vacancies.json'); if (existsSync(list)) posts._vacancies = sha256(readFileSync(list)); // the list of vacancies counts as one more piece of content
+  const exams = join(root, 'content/exams.json'); if (existsSync(exams)) posts._exams = sha256(readFileSync(exams));
   return { code, settings, posts };
 }
 /** One fingerprint for all programs together; run-tests.mjs writes it down when every test has passed. */
 export const codeMark = (code) => sha256(JSON.stringify(Object.entries(code).filter(([k]) => !k.startsWith('content/')).sort()));
+const plainName = (k) => ({ _vacancies: 'भर्ती सूची', _exams: 'Exam Calendar' }[k] ?? k);
 const differs = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).sort();
 /** The policy text as readers see it, without its date. */
 const policyOf = (files, date) => sha256(['privacy-policy', 'cookies-and-ads', 'terms', 'disclaimer', 'copyright'].map((s) => /<main[\s\S]*<\/main>/.exec(files.get(`${s}/index.html`)?.toString('utf8') ?? '')?.[0] ?? '').join('').replaceAll(date, ''));
@@ -53,6 +55,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   for (const f of walk(out)) if (!r.files.has(f) && !json(out + '.build-files.json', []).includes(f)) s.problems.push(`live/${f}: यह फाइल हमने नहीं बनाई। देखें कि यह कहाँ से आई, फिर हटाएँ।`);
   if (seen.policy && seen.policy.text !== policy.text && seen.policy.date === policy.date && policy.date !== day) s.problems.push(`प्राइवेसी या कुकी नीति बदली है, पर उसकी तारीख पुरानी है। एडमिन की सेटिंग में "नीति की तारीख" में यह लिखें: ${day}`);
   if (seen.posts?._vacancies && !now.posts._vacancies) s.problems.push('भर्ती सूची की फाइल (content/vacancies.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ');
+  if (seen.posts?._exams && !now.posts._exams) s.problems.push('Exam Calendar की फाइल (content/exams.json) नहीं मिली, जबकि पिछली बार थी। 5-backup-wapas-layen.bat से बैकअप वापस लाएँ');
   if (s.problems.length) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया:', ...s.problems);
   if (r.files.size > 18000) say.push(`ध्यान दें: ${r.files.size} फाइलें हो गई हैं। Cloudflare के मुफ्त प्लान की सीमा 20,000 है; बहुत पुरानी पोस्ट हटाने या प्लान बदलने की तैयारी करें।`);
 
@@ -74,7 +77,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
    नीति और संपर्क वाले पेज: एडमिन के "बनी हुई साइट देखें" से "संपर्क और शिकायत" और "हमारे बारे में" खोलकर पढ़ लें`);
   } else {
     const odd = Object.keys(now.posts).filter((k) => now.posts[k] !== wrote[k] && now.posts[k] !== seen.posts[k]);
-    if (odd.length) ask.push(`ये पोस्ट एडमिन पैनल के बाहर से बदली या जोड़ी गई हैं (बैकअप वापस लाने पर भी ऐसा दिखता है): ${few(odd.map((k) => (k === '_vacancies' ? 'भर्ती सूची' : k)))}\nहर एक खोलकर देखें। बदलाव आपका न हो तो आगे न बढ़ें।`);
+    if (odd.length) ask.push(`ये पोस्ट एडमिन पैनल के बाहर से बदली या जोड़ी गई हैं (बैकअप वापस लाने पर भी ऐसा दिखता है): ${few(odd.map((k) => plainName(k)))}\nहर एक खोलकर देखें। बदलाव आपका न हो तो आगे न बढ़ें।`);
   }
   if (seen.listed) { const more = listed.filter((d) => !seen.listed.includes(d)); if (more.length) ask.push(`"जाँची हुई साइट" की सूची में ये नई जुड़ी हैं। क्या आपने जोड़ी हैं? ${more.join(', ')}`); }
   if (seen.settings) { const d = differs(seen.settings, now.settings); if (d.length) ask.push(`ये सेटिंग पिछली बार से बदली हैं। क्या आपने बदली हैं?\n${d.map((k) => `   ${k}: ${JSON.stringify(now.settings[k] ?? '') || '(खाली)'}`).join('\n')}`); }
@@ -91,7 +94,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (ask.length && accept !== key) return { code: 2, key, text: [...(accept ? ['सवाल पूछने के बाद कुछ और बदला है, इसलिए दोबारा पूछ रहा हूँ।'] : []), ...ask, ...say].join('\n\n') };
 
   const w = writeChanged(out, r.files); say.push(`लाइव फोल्डर तैयार: ${r.pages} पेज, ${r.posts} पोस्ट; ${w.written} फाइलें बदलीं, ${w.removed} हटीं। स्कैन में कोई गड़बड़ी नहीं मिली।`);
-  if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d, 20)}`); }
+  if (seen.posts) { const d = differs(seen.posts, now.posts); if (d.length) say.push(`पिछली बार के बाद बदली पोस्ट: ${few(d.map(plainName), 20)}`); }
   const remember = (sent) => { mkdirSync(join(root, 'data'), { recursive: true }); const state = { hosts: [...new Set([...seen.hosts, ...s.hosts])], pages: r.pages, open: r.open, listed, origin, settings: now.settings, code: now.code, posts: now.posts, policy: sent ? policy : last.policy, at: new Date().toISOString() }; writeFileSync(seenFile, JSON.stringify({ ...state, sent: sent ? now.posts : last.sent, release: sent ? state : last.release })); };
   if (!send) { remember(false); return { code: 0, text: say.join('\n') }; }
 

@@ -77,7 +77,7 @@ const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 /** "10 फरवरी, बुध", "2 से 6 फरवरी, मंगल से शनि", "मई से जून, महीना तय, तारीख बाकी". The heading above has said the year; another one is written out. */
 function examWhen(l, month) {
   const name = (s) => HI_MONTHS[+s.slice(5, 7) - 1] + (s.slice(0, 4) === month.slice(0, 4) ? '' : ` ${s.slice(0, 4)}`), to = l.to > l.from ? l.to : '', guess = l.tentative ? ' (संभावित)' : '';
-  if (isMonth(l.from)) return `${to ? `${name(l.from)} से ${name(to)}, ` : ''}महीना तय, तारीख बाकी${guess}`;
+  if (isMonth(l.from)) return `${to ? `${name(l.from)} से ${name(to)}, ` : ''}महीना ${l.tentative ? 'संभावित' : 'तय'}, तारीख बाकी`;
   const day = (s) => `${+s.slice(8)} ${name(s)}`; if (!to) return `${day(l.from)}, ${weekday(l.from)}${guess}`;
   const span = `${l.from.slice(0, 7) === to.slice(0, 7) ? +l.from.slice(8) : day(l.from)} से ${day(to)}`;
   return `${span}${daysBetween(l.from, to) < 7 ? `, ${weekday(l.from)} से ${weekday(to)}` : ''}${guess}`; // over several weeks "Tuesday to Saturday" would say something else

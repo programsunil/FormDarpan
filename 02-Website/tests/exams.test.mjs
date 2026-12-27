@@ -1,5 +1,9 @@
 // The exam calendar: content/exams.json from the file to the finished page.
 import test from 'node:test';
+import { restore } from '../tools/restore.mjs';
+import { checkLinks } from '../tools/check-links.mjs';
+import { identity } from '../tools/publish.mjs';
+import { createStore } from '../admin/store.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -50,7 +54,7 @@ test('every mistake stops the build, says what is wrong and names the row', (t) 
 test('months in order; inside a month the days first, then the exams with only a month', (t) => {
   const r = make(t, [row({ id: 'may', from: '2027-05', to: '2027-06', tentative: true }), row({ id: 'feb-month', from: '2027-02' }), row({ id: 'feb-20', from: '2027-02-20' }), row(), row({ id: 'next-year', from: '2028-01-09' }), row({ id: 'jan', from: '2027-01-09' })]);
   assert.deepEqual(r.ids, ['jan', 'ssc-cgl-tier-2', 'feb-20', 'feb-month', 'may', 'next-year']); assert.deepEqual(r.heads, ['January 2027 जनवरी', 'February 2027 फरवरी', 'May 2027 मई', 'January 2028 जनवरी']);
-  assert.equal(r.when['feb-month'], 'महीना तय, तारीख बाकी'); assert.equal(r.when.may, 'मई से जून, महीना तय, तारीख बाकी (संभावित)'); assert.equal(r.when['ssc-cgl-tier-2'], '10 फरवरी, बुध'); assert.equal(r.when['next-year'], '9 जनवरी, रवि');
+  assert.equal(r.when['feb-month'], 'महीना तय, तारीख बाकी'); assert.equal(r.when.may, 'मई से जून, महीना संभावित, तारीख बाकी'); assert.equal(r.when['ssc-cgl-tier-2'], '10 फरवरी, बुध'); assert.equal(r.when['next-year'], '9 जनवरी, रवि');
   assert.match(r.s, /<h1>Exam Calendar\u00a02027 <span>\(परीक्षा कैलेंडर\)<\/span><\/h1>/); assert.match(r.main, /<h3 lang="en">SSC CGL Tier 2<\/h3><p class="n">संयुक्त स्नातक/); assert.match(r.main, /Admit Card पर देखें/);
 });
 test('several days: one month, two months, two years, weeks; tentative is said', (t) => {
@@ -102,4 +106,14 @@ test('a full calendar passes the scan before publishing, and hostile text stays 
   const items = Array.from({ length: 40 }, (_, i) => row({ id: `exam-${i}`, exam: `Exam "${i}" & Test`, examHi: `परीक्षा 'क' & ख ${i}`, note: 'तारीख "बदली" है & नई है', from: i % 4 ? `2027-${String(1 + (i % 10)).padStart(2, '0')}-20` : `2027-${String(1 + (i % 10)).padStart(2, '0')}`, tentative: i % 3 === 0, state: ['all-india', 'bihar', 'delhi'][i % 3], notice: `https://ssc.gov.in/n.pdf?id=${i}&x="`.replace('"', '%22') }));
   const r = make(t, items, { posts: [exam('soon', '2027-02-10')] }), site = JSON.parse(readFileSync(join(r.root, 'site.config.json'), 'utf8')), s = scanFiles(r.files, { site, base: site.url, listed: ['ibps.in'] });
   assert.equal(r.lines.length, 41); assert.deepEqual(s.problems, []); assert.deepEqual(s.hosts, []); assert.ok(r.main.includes('Exam &quot;1&quot; &amp; Test')); assert.equal(new Set(r.ids).size, 41);
+});
+test('the calendar file is no stranger: publishing asks about it by name, a lost one stops, the link check opens its notices, an old backup leaves it', async (t) => {
+  const d = make(t, [row(), row({ id: 'over', from: '2027-01-01', checkedOn: '2027-01-01', notice: 'https://ssc.gov.in/purana.pdf' })], { posts: [post()] }).root, f = join(d, 'content/exams.json');
+  const was = identity(d).posts._exams; assert.match(was, /^[0-9a-f]{64}$/); writeFileSync(f, JSON.stringify({ v: 1, items: [row({ to: '2027-02-11' })] })); assert.notEqual(identity(d).posts._exams, was);
+  const seen = [], answer = async (u) => { seen.push(String(u)); return new Response('', { status: /n\.pdf$/.test(String(u)) ? 404 : 200 }); };
+  const r = await checkLinks({ root: d, today: TODAY + 'T05:00:00.000Z', fetchFn: answer, curl: async () => ({ exit: 1, code: 0 }) });
+  assert.ok(seen.includes(row().notice)); assert.ok(!seen.some((u) => /purana/.test(u)), 'an exam that is over is not asked');
+  assert.ok(JSON.stringify(r).includes('Exam Calendar: SSC CGL Tier 2'));
+  const before = createStore(d).backup().name, file = join(d, 'data/backups', before), j = JSON.parse(readFileSync(file, 'utf8')); delete j.files['content/exams.json']; writeFileSync(file, JSON.stringify(j));
+  const back = restore({ root: d, file, apply: true }); assert.equal(back.keptExams, true); assert.equal(loadExams(f)[0].to, '2027-02-11');
 });
