@@ -19,7 +19,7 @@ test('titles and descriptions: none twice among open pages, none cut inside a wo
   assert.equal(brief('क ख ग', 9), 'क ख ग'); assert.equal(brief('पहला दूसरा तीसरा', 12), 'पहला दूसरा…'); assert.ok([...Array(60)].every((_, n) => brief('एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह', n + 5).length <= n + 6));
 });
 test('weight: pages stay light on slow phones (compressed KB)', () => {
-  const kb = (f) => gzipSync(real.get(f)).length / 1024, over = [], most = (f) => (f === 'index.html' ? 15 : /^(sabhi-bharti|state|yogyata|last-date|latest-jobs|asli-site)\//.test(f) ? 40 : 18); // lists carry up to 100 rows
+  const kb = (f) => gzipSync(real.get(f)).length / 1024, over = [], most = (f) => (f === 'index.html' ? 15 : /^(sabhi-bharti|state|yogyata|last-date|latest-jobs|asli-site|exam-calendar)\//.test(f) ? 40 : 18); // lists carry up to 100 rows, the exam calendar all coming exams
   for (const f of html) if (kb(f) > most(f)) over.push(`${f}: ${kb(f).toFixed(1)} KB`); assert.deepEqual(over, []);
   const extra = [...real.keys()].filter((f) => /^assets\/.*\.(js|css)$/.test(f)).map((f) => [f, kb(f)]); assert.ok(extra.reduce((s, [, n]) => s + n, 0) < 40, JSON.stringify(extra));
 });

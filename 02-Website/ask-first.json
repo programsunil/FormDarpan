@@ -210,6 +210,14 @@
    "allowedOn": ""
   },
   {
+   "host": "hssc.gov.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website/portal to this site.",
+   "policy": "https://hssc.gov.in/hyperlinkingPolicy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
    "host": "icar-crri.in",
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website/portal to this website.",
@@ -431,6 +439,22 @@
    "words": "If the user wishes to provide a hypertext or other link to this portal, please contact the website administrator",
    "policy": "https://rrb.indianrailways.gov.in/patna/footer/websitepolicies",
    "readOn": "2026-12-26",
+   "allowedOn": ""
+  },
+  {
+   "host": "tbse.tripura.gov.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website to this site.",
+   "policy": "https://tbse.tripura.gov.in/hyperlink-policy",
+   "readOn": "2026-12-27",
+   "allowedOn": ""
+  },
+  {
+   "host": "tpsc.tripura.gov.in",
+   "kind": "ask",
+   "words": "Prior permission is required before hyperlinks are directed from any website to this site.",
+   "policy": "https://tpsc.tripura.gov.in/hyperlink-policy",
+   "readOn": "2026-12-27",
    "allowedOn": ""
   },
   {
