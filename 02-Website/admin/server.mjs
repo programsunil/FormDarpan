@@ -85,7 +85,7 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   /** What differs, in the words of the screen. */
   const differs = (a, b) => COLUMNS.filter(([k]) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(([k]) => [LABEL[k], show(k, a[k]) || 'खाली', show(k, b[k]) || 'खाली']);
   /** On which sites the addresses of a line lie: both for a new line, for an old one only what changes. The owner sees this before anything is added. */
-  const sites = (v, old, known) => ['notice', 'apply'].filter((k) => !old || (v[k] && v[k] !== old[k])).map((k) => { const host = hostOf(v[k]); return { what: k, host, kind: host ? officialKind(host, known) : null }; });
+  const sites = (v, old, known) => ['notice', 'apply'].filter((k) => !old || (v[k] && v[k] !== old[k])).map((k) => { const host = hostOf(v[k]); return { what: k, host, kind: host ? officialKind(host, known) : null, ...(host || !v[k] ? {} : { given: true }) }; }); // given: something stands there, but no address can be read from it
   /** A table from Excel against the list: every line is new, a change, the same as now, or refused with its mistakes. Nothing is written here. */
   const compare = (text) => {
     const t = readTable(text), snap = snapshot(), byId = new Map(snap.rows.map((x) => [x.row.id, x])), taken = new Set(), lines = new Map(), notices = new Map(snap.rows.map((x) => [x.row.notice, x.row.id]));

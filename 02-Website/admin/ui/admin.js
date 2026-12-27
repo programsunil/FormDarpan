@@ -44,10 +44,12 @@ function gate(msg) {
 /** The black window hands the set-up code over behind "#". It is read once and taken out of the address, so that it does not stay in the history of the browser. */
 let handed = ''; try { handed = /^#([A-Z2-7]{12})$/.exec(location.hash)?.[1] ?? ''; if (location.hash) history.replaceState(null, '', location.pathname); } catch { /* the page is only pretended */ }
 function setup(msg) {
+  let refused = ''; // six quick presses once used up all ten tries with the same wrong code
   const sc = h('input', { required: true, autocomplete: 'off', value: handed, readOnly: !!handed }), pw = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }), pw2 = h('input', { type: 'password', autocomplete: 'new-password', required: true });
   app.replaceChildren(h('div', { className: 'gate' }, h('form', { className: 'box', onsubmit: act(async () => {
     if (pw.value !== pw2.value) throw new Error('दोनों पासवर्ड अलग हैं');
-    const r = await call('setup-start', { code: sc.value, password: pw.value }); setup2(r);
+    if (refused && sc.value === refused) throw new Error('यही कोड अभी गलत निकला है। काली विंडो से मिलाकर ठीक करें; कुल 10 मौके मिलते हैं।');
+    const r = await call('setup-start', { code: sc.value, password: pw.value }).catch((e) => { if (/सेटअप कोड गलत/.test(e.message)) refused = sc.value; throw e; }); setup2(r);
   }) }, h('h1', {}, 'पहली बार का सेटअप'), h('p', msg ? { className: 'wrn' } : {}, msg || 'पहला कदम: अपना पासवर्ड बनाएँ।'), field('सेटअप कोड', sc, handed ? 'अपने आप भर गया है, इसे छेड़ना नहीं है।' : 'काली विंडो में SETUP CODE के आगे लिखा है'), maker(pw, pw2), field('नया पासवर्ड', pw, 'ऊपर वाला बटन दबाएँ, या अपना लिखें: कम से कम 12 अक्षर, चार-पाँच बेमेल शब्द; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'), field('वही पासवर्ड दोबारा', pw2), h('button', { className: 'main' }, 'आगे बढ़ें'))));
 }
 function setup2(r) {
@@ -75,7 +77,7 @@ function go(id, fn, ...a) { if (dirty) { if (!confirm('बदलाव सेव
 const again = (x) => { if (x.vac) go('vacancies', vacancy, x.vac, x.id, x.rev); else { main.replaceChildren(); editor(x.post, x.versions, x.was, x.prev); } dirty = true; };
 async function home() {
   S = await call('state'); main = h('main', { className: 'body' });
-  app.replaceChildren(h('header', { className: 'bar' }, h('h1', {}, S.site.name), h('nav', { className: 'tabs' }, TABS.map(([id, t, fn]) => h('button', { type: 'button', 'data-id': id, onclick: act(async () => { S = await call('state'); go(id, fn); }) }, t))), h('button', { type: 'button', onclick: act(async () => { if (dirty && !confirm('बदलाव सेव नहीं हुए हैं। छोड़ दें?')) return; dirty = false; clearDesk(); await call('logout', {}); gate('लॉगआउट हो गया।'); }) }, 'लॉगआउट')), main);
+  app.replaceChildren(h('header', { className: 'bar' }, h('h1', {}, S.site.name), h('nav', { className: 'tabs' }, TABS.map(([id, t, fn]) => h('button', { type: 'button', 'data-id': id, onclick: act(async () => { S = await call('state'); go(id, fn); }) }, t))), h('button', { type: 'button', onclick: act(async () => { if ((dirty || readDesk()) && !confirm('बदलाव सेव नहीं हुए हैं। छोड़ दें? जो लिखा था वह मिट जाएगा।')) return; dirty = false; clearDesk(); await call('logout', {}); gate('लॉगआउट हो गया।'); }) }, 'लॉगआउट')), main);
   go('today', today);
   if (stash) { const x = stash; stash = null; again(x); toast('आपका अधूरा काम वापस आ गया। अब सेव कर लें।'); }
 }
@@ -276,7 +278,7 @@ function excel() {
   file.onchange = act(async () => { const f = file.files[0]; if (!f) return; if (/\.xlsx?$/i.test(f.name)) throw new Error('यह .xlsx फाइल है। Excel में "Save As" करके "CSV UTF-8 (Comma delimited)" चुनें, या खाने कॉपी करके नीचे चिपकाएँ'); if (f.size > 3e6) throw new Error('फाइल 3 MB से बड़ी है। हिस्सों में बाँटें'); const b = await f.arrayBuffer(), u = new Uint8Array(b), wide = u[0] === 255 && u[1] === 254; t.value = new TextDecoder(wide ? 'utf-16le' : 'utf-8').decode(b); await check(); });
   const KIND = { new: 'नई', change: 'बदलाव', twin: 'मिलती-जुलती पहले से है', same: 'पहले से ऐसी ही है', bad: 'गलती' };
   /** Where the addresses of a line lead, as the server judged them. */
-  const site = ({ what, host, kind }) => { const n = { notice: 'नोटिस', apply: 'आवेदन' }[what]; return h('div', { className: host && !kind ? 'late' : 'hint' }, host ? `${n} की साइट: ${host}${kind ? { gov: ' (सरकारी)', listed: ' (जाँची हुई सूची में)' }[kind] : ' – न सरकारी पता है, न जाँची हुई सूची में'}` : `${n} की साइट: पता नहीं दिया`); };
+  const site = ({ what, host, kind, given }) => { const n = { notice: 'नोटिस', apply: 'आवेदन' }[what]; return h('div', { className: host && !kind ? 'late' : 'hint' }, host ? `${n} की साइट: ${host}${kind ? { gov: ' (सरकारी)', listed: ' (जाँची हुई सूची में)' }[kind] : ' – न सरकारी पता है, न जाँची हुई सूची में'}` : given ? `${n} की साइट: पता ठीक से नहीं लिखा` : `${n} की साइट: पता नहीं दिया`); };
   const check = async () => {
     const text = t.value, r = await call('vacancy-import-check', { text }), by = (k) => r.out.filter((x) => x.kind === k), also = new Set(), change = h('input', { type: 'checkbox' }), go1 = h('button', { type: 'button', className: 'main' });
     const count = () => { const n = by('new').length + also.size, c = change.checked ? by('change').length : 0; go1.textContent = [n && `${n} नई जोड़ें`, c && `${c} में बदलाव करें`].filter(Boolean).join(' और ') || 'जोड़ने लायक कुछ नहीं है'; go1.disabled = !(n + c); }; change.onchange = count; count();
