@@ -47,7 +47,7 @@ export function checkExam(e, { today = '', listed = [], links = true } = {}) {
     const day = (s) => (isMonth(s) ? s + '-01' : s);
     if (daysBetween(day(e.from), day(last(e))) > 200) errors.push('परीक्षा 200 दिन से लंबी लिखी है; साल जाँचें');
     if (today && daysBetween(today, day(e.from)) > 730) errors.push(`परीक्षा दो साल से ज़्यादा दूर है (${say(e.from)}); साल जाँचें`);
-    if (isDate(e.checkedOn) && isOver(e, e.checkedOn)) errors.push(`मिलान के दिन (${dateHi(e.checkedOn)}) यह परीक्षा हो चुकी थी (${say(last(e))}); साल जाँचें`);
+    if (isDate(e.checkedOn) && isOver(e, e.checkedOn)) errors.push(`मिलान के दिन (${dateHi(e.checkedOn)}) यह परीक्षा हो चुकी थी (${say(last(e))}); साल जाँचें या लाइन हटाएँ`);
   }
   if (!isDate(e.checkedOn)) errors.push(`मिलान की तारीख (checkedOn) लिखें${e.checkedOn ? ', यह सही नहीं है: ' + e.checkedOn : ''}`); else if (today && e.checkedOn > today) errors.push('मिलान की तारीख (checkedOn) आगे की नहीं हो सकती');
   if (e.noticeDate && (!isDate(e.noticeDate) || e.noticeDate < '2000' || (today && e.noticeDate > today))) errors.push(`नोटिस की तारीख (noticeDate) सही नहीं है: ${e.noticeDate}`);
