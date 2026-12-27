@@ -19,19 +19,19 @@ Checked on 27 December 2026 on commit `dd129b5`; the rows touched by batch `khep
 | 10 | [Hosting and scalability](#10-hosting-and-scalability) | होस्टिंग | 12 | 0 | 0 | 3 | 1 | 2 |
 | 11 | [Cybersecurity](#11-cybersecurity) | सुरक्षा | 29 | 3 | 1 | 5 | 1 | 7 |
 | 12 | [Privacy, copyright, legal](#12-privacy-copyright-legal) | प्राइवेसी और कानून | 11 | 1 | 0 | 3 | 1 | 1 |
-| 13 | [Backup, monitoring, incidents](#13-backup-monitoring-incidents) | बैकअप और निगरानी | 6 | 2 | 0 | 5 | 0 | 2 |
+| 13 | [Backup, monitoring, incidents](#13-backup-monitoring-incidents) | बैकअप और निगरानी | 7 | 1 | 0 | 5 | 0 | 2 |
 | 14 | [Performance](#14-performance) | स्पीड | 9 | 3 | 0 | 2 | 1 | 2 |
-| 15 | [SEO](#15-seo) | Google में दिखना | 26 | 3 | 0 | 3 | 1 | 1 |
+| 15 | [SEO](#15-seo) | Google में दिखना | 27 | 2 | 0 | 3 | 1 | 1 |
 | 16 | [Traffic and growth](#16-traffic-and-growth) | पाठक बढ़ाना | 8 | 1 | 0 | 1 | 3 | 2 |
 | 17 | [Monetization](#17-monetization) | कमाई | 10 | 0 | 0 | 3 | 2 | 1 |
 | 18 | [Analytics](#18-analytics) | गिनती | 6 | 0 | 0 | 2 | 2 | 2 |
 | 19 | [QA and testing](#19-qa-and-testing) | टेस्ट | 18 | 3 | 0 | 1 | 1 | 4 |
-| 20 | [CI/CD and deployment](#20-cicd-and-deployment) | ऑनलाइन भेजना | 10 | 1 | 0 | 6 | 0 | 2 |
+| 20 | [CI/CD and deployment](#20-cicd-and-deployment) | ऑनलाइन भेजना | 11 | 0 | 0 | 6 | 0 | 2 |
 | 21 | [Maintenance and handover](#21-maintenance-and-handover) | रख-रखाव | 7 | 2 | 0 | 2 | 0 | 0 |
 | 22 | [Documentation and resume](#22-documentation-and-resume) | दस्तावेज़ | 17 | 1 | 0 | 0 | 0 | 1 |
 | 23 | [Final launch audit](#23-final-launch-audit) | आखिरी ऑडिट | 6 | 1 | 0 | 7 | 2 | 1 |
 | 24 | [Schedule and final delivery](#24-schedule-and-final-delivery) | समय और सौंपना | 10 | 0 | 0 | 2 | 0 | 0 |
-| | **All 490** | | **336** | **35** | **1** | **57** | **17** | **44** |
+| | **All 490** | | **339** | **32** | **1** | **57** | **17** | **44** |
 
 ## Open launch blockers (P0, not PASS and not N/A)
 
