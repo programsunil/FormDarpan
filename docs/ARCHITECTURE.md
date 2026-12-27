@@ -125,6 +125,7 @@ Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-S
 | `tools/run-tests.mjs` | All test files, three at a time; writes `data/tests.json` only when every test passed and the program did not change meanwhile |
 | `tools/check-screen.mjs` | Every link and button on phone and computer, in Edge or Chrome without a window; started by hand |
 | `tools/check-access.mjs` | Small and wide screens, double-size letters, keyboard, names, headings, contrast by day and night; started by hand |
+| `tools/check-panel.mjs` | The same for the panel, with the measuring of `check-access.mjs`: starts one on a throwaway copy with a login of its own, goes in by keyboard, opens every tab, the editors and the question before a post goes, and takes folders, port and browser away again. About a minute; started by hand. A short form of it runs in the test `access` |
 | `tools/restore.mjs` | Open or apply a backup; refuses to apply while the panel is open |
 | `tools/full-copy.mjs` | One encrypted file with code history, newest backup, log and the search tools of `08-Khoj/`, without the login; opens it again |
 | `tests/` | Node's built-in test runner. `3-sab-test-chalayen.bat` starts `tools/run-tests.mjs`; `npm test` runs the same files but does not write `data/tests.json` |

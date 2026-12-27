@@ -10,19 +10,19 @@ import { fileURLToPath } from 'node:url';
 import { previewServer } from '../preview.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+export const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 const PAGES = ['/', '/sabhi-bharti/', '/bpsc-aedo-bharti-2026/', '/ssc-je-2026-paper-1-answer-key/', '/result/', '/mere-liye/', '/search/?q=police', '/tools/photo-resize/', '/asli-site/', '/privacy-policy/', '/404.html'];
 const VIEWS = [{ name: '320', w: 320, h: 640 }, { name: '375', w: 375, h: 812, deep: true }, { name: '375-bade-akshar', w: 375, h: 812, font: 32 }, { name: 'aada-phone', w: 812, h: 375 }, { name: '768', w: 768, h: 1024 }, { name: '960', w: 960, h: 800 }, { name: '1280-bade-akshar', w: 1280, h: 900, font: 32 }, { name: '1920', w: 1920, h: 1080 }, { name: '375-gahra', w: 375, h: 812, dark: true, deep: true }];
 
 /** Runs inside the page. */
-const wide = () => {
+export const wide = () => {
   const d = document.documentElement; if (d.scrollWidth <= d.clientWidth) return [];
   const out = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh')).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className);
   return [`पेज ${d.scrollWidth - d.clientWidth}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
 };
 /** A name squeezed to nothing makes no page wider, so the check above does not see it. */
 const squeezed = () => { const n = [...document.querySelectorAll('.rows h3,.news h3,.act .btn')].filter((e) => e.checkVisibility() && (e.getBoundingClientRect().width < 80 || e.scrollWidth > e.clientWidth + 1)); return n.length ? [`${n.length} नाम या बटन दबकर पढ़े नहीं जाते, जैसे "${n[0].textContent.trim().slice(0, 40)}"`] : []; };
-const deep = async () => {
+export const deep = async () => {
   const bad = [], shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.vh,.skip');
   let last = 0; for (const h of document.querySelectorAll('h1,h2,h3,h4')) { const n = +h.tagName[1]; if (n > last + 1) bad.push(`शीर्षक h${last} के बाद सीधे h${n}: ${h.textContent.slice(0, 30)}`); last = n; }
   for (const e of document.querySelectorAll('a[href],button,input,select')) { const name = e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent; if (shown(e) && !name.trim()) bad.push(`बिना नाम का बटन या खाना: ${e.outerHTML.slice(0, 80)}`); }
@@ -35,8 +35,8 @@ const deep = async () => {
   return bad;
 };
 /** The browser's own error page and the page for "not found" can be measured too, and would pass: so first ask what is open. */
-const opened = () => ({ at: location.href, status: performance.getEntriesByType('navigation')[0]?.responseStatus });
-const reached = () => {
+export const opened = () => ({ at: location.href, status: performance.getEntriesByType('navigation')[0]?.responseStatus });
+export const reached = () => {
   const e = document.activeElement; if (!e || e === document.body) return { end: true }; const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
   const id = (e.textContent || e.id || e.name || e.tagName).trim().slice(0, 30), x = Math.min(innerWidth - 2, Math.max(1, r.x + Math.min(r.width / 2, 60))), y = r.y + r.height / 2;
   if (e.type === 'radio' || e.type === 'checkbox' || e.classList.contains('skip')) return { id };

@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { build } from '../build.mjs';
 import { toColumns } from '../src/lib/vacancies.mjs';
+import { checkPanel, VIEWS } from '../tools/check-panel.mjs';
 import { sandbox, post, TODAY } from './helpers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), CSS = readFileSync(join(ROOT, 'src/assets/style.css'), 'utf8');
@@ -18,6 +21,25 @@ test('colours: every pair of text and ground can be read, by day and by night', 
   const day = vars(CSS.slice(CSS.indexOf(':root{'), CSS.indexOf('@media (prefers-color-scheme:dark)'))), night = { ...day, ...vars(CSS.slice(CSS.indexOf('@media (prefers-color-scheme:dark)'), CSS.indexOf('*,::before'))) };
   const TEXT = [['ink', 'paper'], ['ink', 'ground'], ['ink', 'press'], ['ink', 'yel2'], ['mute', 'paper'], ['mute', 'ground'], ['mute', 'press'], ['jam3', 'paper'], ['jam3', 'ground'], ['onjam', 'jam'], ['onjam', 'jam2'], ['onjam2', 'jam'], ['yink', 'yel'], ['onbtn', 'btn'], ['no', 'paper'], ['yes', 'paper']], SHAPE = [['btn', 'paper'], ['jam3', 'paper'], ['mute', 'paper'], ['yel', 'jam']];
   for (const [name, c] of [['day', day], ['night', night]]) { for (const [a, b] of TEXT) assert.ok(contrast(c[a], c[b]) >= 4.5, `${name}: ${a} on ${b} is ${contrast(c[a], c[b]).toFixed(2)}`); for (const [a, b] of SHAPE) assert.ok(contrast(c[a], c[b]) >= 3, `${name}: ${a} beside ${b} is ${contrast(c[a], c[b]).toFixed(2)}`); }
+});
+
+test('panel: every pair of text and ground can be read', () => {
+  const css = readFileSync(join(ROOT, 'admin/ui/admin.css'), 'utf8'), c = { ...vars(css.slice(0, css.indexOf('}'))), white: '#ffffff', red: /\.err,\.wrn,\.fine\{[^}]*background:(#\w+)/.exec(css)[1], amber: /\.wrn\{[^}]*background:(#\w+)/.exec(css)[1], green: /\.fine\{[^}]*background:(#\w+)/.exec(css)[1], hover: /button:hover[^{]*\{background:(#\w+)/.exec(css)[1] };
+  for (const [a, b] of [['k', 'white'], ['k', 'bg'], ['k', 'y'], ['k', 'red'], ['k', 'amber'], ['k', 'green'], ['k', 'hover'], ['y', 'k'], ['soft', 'white'], ['soft', 'bg'], ['soft', 'red'], ['white', 'go'], ['white', 'stop'], ['white', 'k'], ['stop', 'white'], ['stop', 'hover'], ['go', 'white']]) assert.ok(contrast(c[a], c[b]) >= 4.5, `${a} on ${b}: ${contrast(c[a], c[b]).toFixed(2)}`);
+  for (const b of ['white', 'bg', 'y']) assert.ok(contrast(c.link, c[b]) >= 3, 'the ring of the keyboard on ' + b);
+});
+// Needs Edge or Chrome, as the photo tool does: without one this fails and says so. The whole of it, every page and view: node tools/check-panel.mjs
+const some = (...names) => VIEWS.filter((v) => names.includes(v.name));
+test('panel in a real browser: the login, the first page, the editor and the question before a post goes, on a phone and with letters twice as big', { timeout: 180000 }, async () => {
+  const r = await checkPanel({ pages: ['login', 'aaj', 'editor', 'sawal'], views: some('375', '375-bade-akshar') }); assert.deepEqual(r, { looked: 8, out: [] });
+});
+test('panel check: it names what is wrong, and takes its folders, its port and its browser away, also after an error', { timeout: 180000 }, async (t) => {
+  const own = mkdtempSync(join(tmpdir(), 'check-')), was = process.env.TEMP, port = 45100 + (process.pid % 900); process.env.TEMP = own; t.after(() => { process.env.TEMP = was; rmSync(own, { recursive: true, force: true, maxRetries: 9, retryDelay: 200 }); });
+  const left = () => readdirSync(own).filter((x) => /^(portal|panel)-/.test(x)), free = () => new Promise((ok, no) => { const s = createServer().once('error', no).listen(port, '127.0.0.1', () => s.close(ok)); });
+  const spoil = `const m = document.querySelector('main'), add = (tag, css, text = '') => { const e = document.createElement(tag); e.style.cssText = css; e.textContent = text; m.prepend(e); return e; }; add('div', 'width:3000px;height:4px'); add('textarea', ''); add('p', 'color:#aaa', 'fika'); add('h4', '', 'gehra'); add('button', 'width:30px;white-space:nowrap;overflow:hidden', 'lamba naam yahan'); add('button', 'outline:none', 'bina ghera');`;
+  const r = await checkPanel({ pages: ['trash'], views: some('375'), before: spoil, port }), bad = r.out[0].bad.join('\n'); for (const x of [/दाएँ-बाएँ हिलता/, /खाने का नाम नहीं: <textarea/, /रंग का अंतर 2\.\d+:1, "fika"/, /शीर्षक h1 के बाद सीधे h4/, /दबकर पढ़े नहीं जाते/, /घेरा नहीं दिखता: bina ghera/]) assert.match(bad, x); assert.deepEqual(left(), []); await free();
+  await assert.rejects(checkPanel({ pages: ['trash'], views: some('375'), before: 'throw new Error("beech mein")', port }), /beech mein/); assert.deepEqual(left(), []); await free();
+  await assert.rejects(checkPanel({ browser: '' }), { code: 'NO_BROWSER' }); await assert.rejects(checkPanel({ pages: ['nahi'] }), /यह पन्ना नहीं है/); assert.deepEqual(left(), []);
 });
 
 test('every page: language, one heading, no level left out, a name for every field, picture and button; zoom is never forbidden', (t) => {
