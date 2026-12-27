@@ -51,7 +51,7 @@ test('site: the lists with vacancies come first; tenders, single notices, admin 
   assert.deepEqual(languages('<link hreflang="en" href="https://gaya.nic.in/"><a hreflang="hi" href="http://gaya.nic.in/hi/"><a hreflang="x" href="https://evil.com/hi/"><a hreflang="ur" href="/a/b/">', 'https://gaya.nic.in/'), ['https://gaya.nic.in/hi/']);
 });
 test('kind: results and lists of names stand apart, a call for applications does not', () => {
-  for (const x of ['Provisional merit list of Staff Nurse posts', 'संविदा भर्ती की अनंतिम चयन सूची', 'Result of recruitment', 'कोतवाल पद पात्र अपात्र यादी', 'पदों की दावा-आपत्ति हेतु पात्र/अपात्र सूची एवं दावा-आपत्ति आमंत्रित']) assert.equal(kindOf(x), 'after', x);
+  for (const x of ['Provisional merit list of Staff Nurse posts', 'संविदा भर्ती की अनंतिम चयन सूची', 'Result of recruitment', 'Edit Option enabled for the Panchayat Secretary Recruitment 2026', 'Postpone of MBBS walk in interview', 'कोतवाल पद पात्र अपात्र यादी', 'पदों की दावा-आपत्ति हेतु पात्र/अपात्र सूची एवं दावा-आपत्ति आमंत्रित']) assert.equal(kindOf(x), 'after', x);
   for (const x of ['Recruitment of Kotwal 2027', 'आंगनवाड़ी सेविका भर्ती हेतु आवेदन आमंत्रित', 'Walk-in interview, original marks card required', 'ನೇಮಕಾತಿ ಪ್ರಕಟಣೆ']) assert.equal(kindOf(x), 'job', x); assert.equal(kindOf('Tender for vehicles'), 'other');
 });
 test('known by: the file whatever the language, then name and day; the place belongs to it', () => {

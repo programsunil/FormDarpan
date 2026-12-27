@@ -84,7 +84,7 @@ const AFTER = /merit|provisional|select(?:ion|ed)?[- ]?(?:list|candidate)|\bresu
 const CALL = /invit|आमंत्रित|मागविण्या|walk.?in|applications? (?:are|for)|recruitment notification|ಆಹ್ವಾನ|ആഹ്വാനം|ക്ഷണിച്ച/i;
 const OTHER = /tender|quotation|auction|निविदा|कोटेशन|नीलामी|लिलाव|ಟೆಂಡರ್|ଟେଣ୍ଡର|দরপত্র/i;
 /** These are never a call for applications, even where objections are "invited". */
-const LISTS = /merit.?list|(?:claims?|objections?).{0,20}(?:invit|call)|provisional.{0,20}list|दावा|आपत्ति|मेरिट सूची|पात्र ?[/ व-]{0,3}(?:एवं |व )?अपात्र|चयन सूची|प्रतीक्षा सूची|निवड यादी/i;
+const LISTS = /merit.?list|edit option|correction window|postpone|deployment of|allocations? (?:list|for)|list of .{0,40}selected|recruited .{0,20}list|திருத்தம்|(?:claims?|objections?).{0,20}(?:invit|call)|provisional.{0,20}list|दावा|आपत्ति|मेरिट सूची|पात्र ?[/ व-]{0,3}(?:एवं |व )?अपात्र|चयन सूची|प्रतीक्षा सूची|निवड यादी/i;
 export const kindOf = (title, more = '') => { const t = `${title} ${more}`; return OTHER.test(t) && !JOB.test(t) ? 'other' : LISTS.test(t) || (AFTER.test(t) && !CALL.test(t)) ? 'after' : 'job'; };
 
 /** The same file stands under every language and on two hosts of one store; only its path names it. */
