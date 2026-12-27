@@ -58,7 +58,7 @@ export const JOB = /recruit|vacanc|walk.?in|engagement|appointment|empanel|\bpos
 export const LIST = /recruit|vacanc|career|employment[-_ ]?(?:news|notice)|teacher[-_ ]?appointment|(?:^|[\s/_-])jobs?(?:$|[\s/_-])|भर्ती|भरती|शिक्षक[\s-]*नियोजन|ભરતી|নিয়োগ|নিযুক্তি|ನೇಮಕ|నియామక|ఉద్యోగ|നിയമന|നിയമിക്ക|റിക്രൂട്ട്|ஆட்சேர்ப்பு|வேலைவாய்ப்பு|ਭਰਤੀ|ନିଯୁକ୍ତି/i;
 /** Lists where a vacancy may stand between other notices. */
 const MIXED = /announce|notice[-_ ]?board|public[-_ ]?notice|general[-_ ]?notice|notifications?|advertis|whats?-?new|updates|(?:^|[/_-])notices?(?:$|[/_-])|घोषणा|सूचना|अधिसूचना|विज्ञप्ति|नोटिस|जाहीर|ಪ್ರಕಟಣೆ|പ്രഖ്യാപന|அறிவிப்பு|ਐਲਾਨ|ਨੋਟਿਸ|જાહેરાત|বিজ্ঞপ্তি|বিজ্ঞাপন|জাননী|ବିଜ୍ଞାପନ|ବିଜ୍ଞପ୍ତି|ప్రకటన/i;
-const NEVER = /wp-admin|\/quicktabs\/|wp-login|\/login|seniority|holiday|guarantee|employment[-_ ]exchange|right[-_ ]to|अधिकार|अवकाश|tender|निविदा|auction|नीलामी|लिलाव|election|निर्वाचन|निवडणूक|land-?acqu|भूसंपादन|भू-अर्जन|census|quotation|court|tour|feed|archive|gallery|transfer|gazette|events?(?:$|[/_-])|results?(?:$|[/_-])|ଟେଣ୍ଡର|ਟੈਂਡਰ|ટેન્ડર|ಟೆಂಡರ್|ദര്/i;
+const NEVER = /wp-admin|press|प्रेस|પ્રેસ|పత్రికా|ಪತ್ರಿಕಾ|document-category|admission|सूचना-(?:विज्ञान|केंद्र|का)|informatics|\/quicktabs\/|wp-login|\/login|seniority|holiday|guarantee|employment[-_ ]exchange|right[-_ ]to|अधिकार|अवकाश|tender|निविदा|auction|नीलामी|लिलाव|election|निर्वाचन|निवडणूक|land-?acqu|भूसंपादन|भू-अर्जन|census|quotation|court|tour|feed|archive|gallery|transfer|gazette|events?(?:$|[/_-])|results?(?:$|[/_-])|ଟେଣ୍ଡର|ਟੈਂਡਰ|ટેન્ડર|ಟೆಂಡರ್|ദര്/i;
 const FILE = /\.(pdf|docx?|xlsx?|zip|jpe?g|png|rtf)$/i;
 const clear = (u) => { try { return decodeURIComponent(u); } catch { return u; } };
 const pathOf = (u) => { try { return clear(new URL(u).pathname); } catch { return ''; } }, hostname = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -68,7 +68,7 @@ export const isList = (u) => /\/notice[-_]category\//i.test(pathOf(u));
 export function listsOf(pages, most = 10) {
   const out = new Map(), store = pages.some((p) => /\/notice[-_]category\//i.test(p.html)); // where such lists exist, /notice/<name>/ is one single notice
   for (const p of pages) for (const l of links(p.html, p.url)) {
-    const path = pathOf(l.url), name = path.split(/\/notice[-_]category\//i)[1] ?? path; if (hostname(l.url) !== hostname(p.url) || FILE.test(path) || path.length < 2 || !l.url.startsWith('https:') || l.url.includes('?') || /^\/[a-z]{2}\/?$/i.test(path) || /^(\/[a-z]{2})?\/notice\/[^/]{25,}/i.test(path) || (store && /^(\/[a-z]{2})?\/notice\//i.test(path))) continue; // an address with a question may do something; it is never opened
+    const path = pathOf(l.url), name = path.split(/\/notice[-_]category\//i)[1] ?? path; if (hostname(l.url) !== hostname(p.url) || FILE.test(path) || path.length < 2 || !l.url.startsWith('https:') || l.url.includes('?') || (store && /^(\/[a-z]{2})?\/notices\/$/i.test(path)) || (!isList(l.url) && ((path.split('/').filter(Boolean).at(-1) ?? '').length > 34 || path.split('-').length > 4)) || /^\/[a-z]{2}\/?$/i.test(path) || /^(\/[a-z]{2})?\/notice\/[^/]{25,}/i.test(path) || (store && /^(\/[a-z]{2})?\/notice\//i.test(path))) continue; // an address with a question may do something; it is never opened
     if (NEVER.test(path) || (!isList(l.url) && (NEVER.test(l.text) || l.text.length > 60 || path.split('/').filter(Boolean).length > 4))) continue; // a long name is a notice, not a list
     const jobs = LIST.test(name) || LIST.test(l.text), mixed = MIXED.test(name) || MIXED.test(l.text); if (!jobs && !mixed) continue;
     const url = l.url; if (!out.has(url) || jobs) out.set(url, { url, jobs });
@@ -93,10 +93,10 @@ export const kindOf = (title, more = '') => { const t = [JOB, LISTS, AFTER, OTHE
 /** The same file stands under every language and on two hosts of one store; only its path names it. */
 export const fileKey = (u) => clear(String(u)).replace(/^https?:\/\/(www\.)?/, '').replace(/^cdn\.s3waas\.gov\.in\//, '').replace(/^([^?]*\.(?:pdf|docx?|xlsx?|zip|jpe?g|png|rtf))\?.*$/i, '$1'); // "file.pdf?x=1" is the file; in "view.aspx?id=7" the question names it
 const same = (s) => String(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '').slice(0, 160);
-const short = (s) => createHash('sha256').update(s).digest('base64url').slice(0, 14);
-/** What a notice is known by: its files, or without one its name and day. `name` stands for the bare name: a link without a day beside it is the notice of the same name in the list.
+export const short = (s) => createHash('sha256').update(s).digest('base64url').slice(0, 14);
+/** What a notice is known by. `pair` is its first file with its day: that names it in every language. Otherwise its files, or without one its name and day. `name` stands for the bare name: a link without a day beside it is the notice of the same name in the list.
  *  The host belongs to all of them, because many tahsils of different districts use the same words. */
-export const keysOf = (host, n) => ({ files: n.urls.map((u) => short(`${host} f ${fileKey(u)}`)), day: short(`${host} t ${same(n.title)} ${n.start}`), row: short(`${host} r ${same(n.title)} ${n.start}`), name: short(`${host} n ${same(n.title)}`) });
+export const keysOf = (host, n) => ({ files: n.urls.map((u) => short(`${host} f ${fileKey(u)}`)), day: short(`${host} t ${same(n.title)} ${n.start}`), ...(n.start && FILE.test(pathOf(n.urls[0] ?? '')) ? { pair: short(`${host} p ${fileKey(n.urls[0])} ${n.start}`) } : {}), name: short(`${host} n ${same(n.title)}`) });
 /** Links a reader may be sent to: government endings or our checked list, and none of the sites that were taken over. */
 export const safeLinks = (urls, listed) => urls.filter((u) => u.startsWith('https:') && officialKind(hostname(u), listed)).slice(0, 8);
 
@@ -108,12 +108,14 @@ export function notices(html, url, jobs) {
   table.forEach(take);
   // Sites without such a table: every link that speaks of a vacancy. There is no day beside it, so only what is new since the last reading counts.
   // On a page of vacancies the name often stands beside a link that only says "View".
-  if (!table.length) for (const l of links(page, url)) if (jobs && FILE.test(pathOf(l.url)) && !JOB.test(l.text)) { const title = BARE.test(l.text) ? l.before : l.text; if (!NEVER.test(title)) take({ title, more: '', start: '', down: '', urls: [l.url] }); } else if (l.text.length >= 12 && JOB.test(l.text) && !NEVER.test(l.text) && (FILE.test(pathOf(l.url)) || pathOf(l.url).split('/').filter(Boolean).length > 1) && !isList(l.url)) take({ title: l.text, more: '', start: '', down: '', urls: [l.url] });
-  const all = links(page, url); return { list: out, rows: table.length, table, bad, files: all.filter((l) => FILE.test(pathOf(l.url))).length, more: /\/page\/\d+\//.test(page) };
+  if (!table.length && !isList(url)) for (const l of links(page, url)) if (jobs && FILE.test(pathOf(l.url)) && !JOB.test(l.text)) { const title = BARE.test(l.text) ? l.before : l.text; if (!NEVER.test(title)) take({ title, more: '', start: '', down: '', urls: [l.url] }); } else if (l.text.length >= 12 && JOB.test(l.text) && !NEVER.test(l.text) && (FILE.test(pathOf(l.url)) || pathOf(l.url).split('/').filter(Boolean).length > 1 || pathOf(l.url).split('-').length > 3) && !isList(l.url)) take({ title: l.text, more: '', start: '', down: '', urls: [l.url] });
+  const all = links(page, url); return { list: out, rows: table.length, table, bad, files: all.filter((l) => FILE.test(pathOf(l.url))).length, last: all.reduce((n, l) => Math.max(n, Number(/\/page\/(\d{1,4})\/?$/.exec(pathOf(l.url))?.[1] ?? 1)), 1) };
 }
 /** Does a page without a single row say so itself, or did the reader not understand it? The sentence of the district sites, in their languages; a site with another one is named as "not understood". */
-export const saysEmpty = (html) => /no notice matched|जुळली नाही|મેળ ખાતી નથી|ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
+export const saysEmpty = (html) => /no notice matched|जुळली नाही|મેળ ખાતી નથી|ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ|సరిపోలలేదు|പൊരുത്തപ്പെടുന്നില്ല|ਮੇਲ ਨਹੀਂ ਖਾਂਦ|மன்னிக்கவும்|no (?:posts|notices?) matched|no information is available|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
 
+/** The "not found" page of the district sites comes with the code for "all is well". */
+export const saysGone = (html) => /We couldn.t find what you searched for|404 page not found/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/&#8217;|&rsquo;/g, "'").replace(/\s+/g, ' '));
 /** robots.txt: the paths that programs are asked to leave alone. Our own name or, without one, the lines for everybody. */
 export function robots(text) {
   const no = [], yes = []; let mine = false, inRules = false;
