@@ -135,6 +135,7 @@ export const packed = (r) => {
       p: r.was || '',
       c: r.checkedOn || '',
       h: r.checkedBy === 'owner' ? 1 : '',
+      f: r.find || '',
       x: hi ? `${says(name, r.org) ? '' : r.org}|${hi}` : `${r.org} ${r.title}`,
     };
   for (const k of Object.keys(o)) if (o[k] === '') delete o[k];

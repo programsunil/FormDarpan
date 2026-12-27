@@ -101,7 +101,7 @@ export function build({
   }
   posts.sort(byNewest);
   // The list of all open vacancies: the short rows and our own full posts together.
-  const open = openVacancies(vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json')), {
+  const open = openVacancies(vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json'), (id, gone) => warnings.push(`भर्ती सूची, ${id}: पूरा नहीं दिखेगा: ${gone.join('; ')}`)), {
     today,
     listed,
     warn: (m) => warnings.push(m),
@@ -378,6 +378,7 @@ export function build({
           q: p.quals,
           e: p.dates.applyEnd,
           a: [p.age.min, p.age.max],
+          y: (p.age.max === null && !!p.age.note) || undefined, // the upper limit stands in words only
           o: p.age.asOn,
           m: p.age.maxOn || undefined,
           b: p.dates.applyStart || undefined,

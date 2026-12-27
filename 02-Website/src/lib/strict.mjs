@@ -287,6 +287,7 @@ const ROW = {
   c: 'string',
   h: 'number',
   x: 'string',
+  f: 'string',
 };
 /** The list of vacancies for the browser: only known fields with known values, and links that lead to official sites or to our own pages. */
 function vacancyFile(f, s, files, listed, bad) {

@@ -17,7 +17,7 @@ The program is ready for a rehearsal on the trial address of the host. The real 
 | Content | PARTIAL | every post names a source on an official or checked site, or it is refused; 34 posts and 326 exams matched by program and AI, each by two readers | no person has recorded comparing them | owner |
 | Search engines and speed | PASS in the lab | [SEO](SEO.md), `tests/seo` | Search Console, measurements from real readers | after launch |
 | Tests | PASS | all of `node tools/run-tests.mjs`; the number and the day stand in [TESTING](TESTING.md) | once more on the released version | lead |
-| Independent reading | PASS for the state of 28 December | 27 December: 35 findings; 28 December, three readings one after the other: 18, 11 and 10. All repaired with tests; the last ten repairs were read by their builder only ([CHANGELOG](../CHANGELOG.md)) | the very commit that goes online | lead |
+| Independent reading | PASS for the state of 28 December | 27 December: 35 findings; 28 December, four readings one after the other: 18, 11, 10 and 10. All repaired with tests; the repairs of the last reading were read by their builder only ([CHANGELOG](../CHANGELOG.md)) | the very commit that goes online | lead |
 | Trial address | BLOCKED | steps in [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) | host account | owner |
 | Backup and going back | PARTIAL | [BACKUP_RECOVERY](BACKUP_RECOVERY.md) | first USB copy, new computer, going back at the host never tried | owner |
 | Watching | BLOCKED | [bell when the site is down](../03-Hosting/03-live-hone-ke-baad.md), [when to do what](../03-Hosting/05-email-dns-aur-nigrani.md) | account and a trial alarm | owner |

@@ -156,5 +156,5 @@ test('the calendar file is no stranger: publishing asks about it by name, a lost
   assert.ok(JSON.stringify(r).includes('Exam Calendar: SSC CGL Tier 2'));
   const b = createStore(d).backup(); assert.equal(b.second, '', 'no stranger for the backup'); assert.ok(JSON.parse(readFileSync(join(d, 'data/backups', b.name), 'utf8')).files['content/exams.json']);
   const now = readFileSync(f, 'utf8'); rmSync(f); const old = createStore(d).backup().name, file = join(d, 'data/backups', old); writeFileSync(f, now); // as a backup from before the calendar existed
-  const back = restore({ root: d, file, apply: true }); assert.equal(back.keptExams, true); assert.equal(loadExams(f)[0].to, '2027-02-11');
+  const back = restore({ root: d, file, apply: true }); assert.equal(back.keptExams, true); assert.deepEqual(back.sites, [], 'no site was missing'); assert.equal(loadExams(f)[0].to, '2027-02-11');
 });

@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'; import { join } fr
 import vm from 'node:vm'; import { readFileSync } from 'node:fs';
 import { canApply, QUALS, QUAL_NAME, STATES, STATES_EN } from '../src/lib/taxonomy.mjs';
 import { shortName, rowNames, packed, stateText } from '../src/templates/parts.mjs';
-import { cleanVacancy, checkVacancy, loadVacancies, openVacancies, withPosts } from '../src/lib/vacancies.mjs';
+import { cleanVacancy, checkVacancy, loadVacancies, lostRow, openVacancies, withPosts } from '../src/lib/vacancies.mjs';
 const today = '2026-12-26';
 const row = (x = {}) => cleanVacancy({ id: 'test-body-clerk-2026', org: 'Test Body', orgHi: 'जाँच विभाग', title: 'Clerk', titleHi: 'क्लर्क', posts: 12, state: 'bihar', quals: ['12th'], kind: 'regular', advt: '1/2026', applyStart: '2026-12-01', applyEnd: '2027-01-10', notice: 'https://test.bihar.gov.in/n.pdf', apply: 'https://test.bihar.gov.in/', mode: 'online', note: '', checkedOn: today, proof: 'p. 1', ...x });
 const errs = (x) => checkVacancy(row(x), { today }).errors;
@@ -39,9 +39,13 @@ test('a full post takes the place of the short row for the same notice', () => {
   assert.deepEqual(l.map((v) => [v.id, v.page]), [['other', ''], ['test-post', '/test-post/']]); assert.match(l[1].note, /8 जनवरी 2027/); assert.equal(l[1].level, 'state'); assert.deepEqual(l[1].quals, ['any']);
   assert.equal(withPosts([], [{ ...p, cancelled: true }], today).length, 0); assert.equal(withPosts([], [p], today)[0].level, 'city');
 });
+test('a row written by hand that would be cut or not understood is named; one that fits is not', () => {
+  assert.deepEqual(lostRow({ id: 'a', org: 'O', orgHi: 'ओ', title: 'T', titleHi: 'टी', note: 'क'.repeat(220), posts: 12, level: 'state', quals: ['12th'] }), []); assert.deepEqual(lostRow({ posts: '', level: '' }), []);
+  assert.match(lostRow({ note: 'क'.repeat(269), posts: '12 (approx)', level: 'distric', quals: ['graduation'] }).join('; '), /note: 269 .*posts: "12 \(approx\)".*level: "distric".*quals: "graduation"/);
+});
 test('a post takes the place of its short row also when one of them writes the address of the notice with www', () => {
   const d = { state: 'bihar', links: [{ kind: 'notification', url: 'https://www.rrcer.org/n.pdf' }], type: 'job', cancelled: false, slug: 'er', title: 'T', titleHi: 'टी', shortTitle: '', org: 'O', advtNo: '', quals: ['iti'], totalPosts: 5, tentative: [], featured: false, checkedOn: '2027-01-02', checkedBy: '', dates: { applyStart: '2027-01-01', applyEnd: '2027-02-01', feeEnd: '' } }, r = { id: 'er-row', state: 'bihar', notice: 'https://rrcer.org/n.pdf', kind: 'apprentice', post: '' };
-  const list = withPosts([r], [d], '2027-01-05'); assert.equal(list.length, 1); assert.deepEqual([list[0].id, list[0].kind, list[0].was], ['er', 'apprentice', 'er-row']); assert.equal(withPosts([{ ...r, notice: 'https://rrcer.org/n2.pdf' }], [d], '2027-01-05').length, 2);
+  const list = withPosts([r], [d], '2027-01-05'); assert.equal(list.length, 1); assert.deepEqual([list[0].id, list[0].kind, list[0].was], ['er', 'apprentice', 'er-row']); assert.match(list[0].find, /टी/); assert.equal(withPosts([{ ...r, notice: 'https://rrcer.org/n2.pdf' }], [d], '2027-01-05').length, 2);
 });
 test('a cancelled recruitment takes its short row along; an address shared by several vacancies replaces none', () => {
   const p = (x) => ({ slug: 'test-post', type: 'job', cancelled: false, title: 'T', shortTitle: 'पोस्ट', org: 'जाँच', advtNo: '', state: 'bihar', quals: ['12th'], totalPosts: 9, tentative: [], checkedOn: today, dates: { applyStart: '2026-12-01', applyEnd: '2027-01-10', feeEnd: '' }, links: [{ kind: 'notification', url: 'https://test.bihar.gov.in/n.pdf' }], ...x }), ids = (l) => l.map((v) => v.id), said = [], say = (m) => said.push(m);

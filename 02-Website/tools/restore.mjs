@@ -55,6 +55,21 @@ export function restore({ root = ROOT, file, apply = false }) {
   }
   const kept = stays('vacancies.json'),
     keptExams = stays('exams.json');
+  // What stays from today needs the sites that were proved for it; an older backup does not know them.
+  const sites = [];
+  if ((kept || keptExams) && existsSync(join(old, 'official-domains.json')) && existsSync(join(root, 'official-domains.json'))) {
+    const load = (f) => JSON.parse(readFileSync(f, 'utf8')),
+      now = load(join(root, 'official-domains.json')),
+      under = (h, d) => h === d || h.endsWith('.' + d),
+      rows = [kept && 'vacancies.json', keptExams && 'exams.json'].filter(Boolean).flatMap((f) => load(join(root, 'content', f)).items ?? []),
+      hosts = new Set(rows.flatMap((r) => [r?.notice, r?.apply]).flatMap((u) => (URL.canParse(u ?? '') ? [new URL(u).hostname] : [])));
+    for (const d of load(join(old, 'official-domains.json')).domains)
+      if (!now.domains.some((x) => x.domain === d.domain) && [...hosts].some((h) => under(h, d.domain))) {
+        now.domains.push(d);
+        sites.push(d.domain);
+      }
+    if (sites.length) writeFileSync(join(root, 'official-domains.json'), JSON.stringify(now, null, 2) + '\n');
+  }
   let lost = [];
   if (keptExams) {
     const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8')),
@@ -70,7 +85,7 @@ export function restore({ root = ROOT, file, apply = false }) {
   }
   renameSync(trial, join(old, 'copy-of-backup'));
   createStore(root).log('बैकअप वापस लगाया', basename(file));
-  return { ...r, to: root, old, kept, keptExams, lost };
+  return { ...r, to: root, old, kept, keptExams, sites, lost };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2),
@@ -92,7 +107,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const file = existsSync(name) ? name : join(dir, basename(name));
       const r = restore({ file, apply: a.includes('--apply') });
       console.log(
-        `${r.files} फाइलें वापस आईं (बैकअप ${plain(new Date(Date.parse(r.made) + 198e5).toISOString().slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}${r.keptExams ? '\nबैकअप में Exam Calendar नहीं था, इसलिए अभी वाला रहने दिया।' : ''}${r.lost?.length ? `\nध्यान दें: Exam Calendar की ${r.lost.length} लाइनें पुरानी साइट-सूची से मेल नहीं खातीं, इसलिए साइट नहीं बनेगी: ${r.lost.slice(0, 5).join(', ')}। कदम: 04-Updates\\06-exam-calendar.md` : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`,
+        `${r.files} फाइलें वापस आईं (बैकअप ${plain(new Date(Date.parse(r.made) + 198e5).toISOString().slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}${r.keptExams ? '\nबैकअप में Exam Calendar नहीं था, इसलिए अभी वाला रहने दिया।' : ''}${r.sites?.length ? `\nइनके लिए ये ${r.sites.length} जाँची हुई साइटें सूची में रहने दीं: ${r.sites.slice(0, 12).join(', ')}${r.sites.length > 12 ? ' और दूसरी' : ''}` : ''}${r.lost?.length ? `\nध्यान दें: Exam Calendar की ${r.lost.length} लाइनें पुरानी साइट-सूची से मेल नहीं खातीं, इसलिए साइट नहीं बनेगी: ${r.lost.slice(0, 5).join(', ')}। कदम: 04-Updates\\06-exam-calendar.md` : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`,
       );
     }
   } catch (e) {

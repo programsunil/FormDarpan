@@ -59,6 +59,9 @@ Do not run two full test runs at once: they compete for ports and time.
 | 2026-12-27 | branch naye-notice, after the port range of `notices` was moved | all tests, twice; before that one run of f7799a0 had failed in one file, and `notices` was seen to take the ports of `admin`; then real readings of 782 district sites with a trial memory | 296 passed, 0 failed; 713 sites read, 0 false new ones on the second day |
 | 2026-12-27 | the same | `check-photo`, 8 cases | no problem |
 | 2026-12-27 | the same | `check-access`, home and one post in 7 views | no problem |
+| 2026-12-28 | main at 006cb8a and 9054946 | all tests, three files at a time | 357 passed, 0 failed |
+| 2026-12-28 | the same | the scan before publishing, in memory: 135 pages, 162 files | no problem |
+| 2026-12-28 | the same | `check-access`, four of the new posts in 9 views each; content of 21 earlier commits through backup, restore, build and publish by an independent reader | no problem; five of the oldest stopped, repaired the same night |
 
 ## Measured speed
 

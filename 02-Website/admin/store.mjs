@@ -15,7 +15,7 @@ import {
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
-import { cleanPost, loadPosts } from '../src/lib/content.mjs';
+import { cleanPost, loadPosts, wholePost } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
 import { isSlug, isDate, todayIST, dateHi } from '../src/lib/util.mjs';
 import { EMPTY, movesKnown } from '../tools/mark.mjs';
@@ -108,6 +108,7 @@ export function createStore(root) {
       /* first one */
     }
     seen[name] = sha(text);
+    if (name === '_redirects') seen._redirectsNo = (seen._redirectsNo || 0) + 1; // the same list written once more is younger than a yes given in between
     writeSafe(marks, JSON.stringify(seen));
   };
   // What went wrong with the last backup: here (`own`) and in the second folder (`second`). A backup made without the second folder says nothing about it.
@@ -189,6 +190,11 @@ export function createStore(root) {
     get(slug) {
       const f = fileOf(slug);
       return existsSync(f) ? cleanPost(JSON.parse(readFileSync(f, 'utf8'))) : null;
+    },
+    /** For the editor: nothing cut off, so that a rule that is too long is shortened by a person and not by us. */
+    getWhole(slug) {
+      const f = fileOf(slug);
+      return existsSync(f) ? wholePost(JSON.parse(readFileSync(f, 'utf8'))) : null;
     },
     /** Fingerprint of the file as it lies there, so that one window does not undo what another one saved. */
     rev(slug) {

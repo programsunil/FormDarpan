@@ -78,6 +78,13 @@ test('a post file that holds more than the page would show stops the build and i
   const make = (o) => { const dir = sandbox(t, { posts: [post()] }), f = join(dir, 'content/posts/test-board-clerk.json'), j = JSON.parse(readFileSync(f, 'utf8')); writeFileSync(f, JSON.stringify({ ...j, ...o(j) })); return () => build({ root: dir, write: false, today: TODAY }); };
   assert.throws(make((j) => ({ age: { ...j.age, note: 'क'.repeat(1001) } })), /test-board-clerk: यह पोस्ट में पूरा नहीं दिखेगा.*उम्र में छूट की बात: 1001/); assert.throws(make(() => ({ summary: 'क'.repeat(700) })), /छोटी जानकारी: 700/); assert.ok(make((j) => ({ age: { ...j.age, note: 'क'.repeat(1000) } }))());
   assert.ok(make(() => ({ status: 'draft', summary: 'क'.repeat(700) }))());
+  // Names we do not know would vanish: a spelling mistake makes a tentative day look certain.
+  for (const [o, why] of [[{ tentative: ['applyend'] }, /संभावित तारीख: "applyend"/], [{ quals: ['12th', 'graduation'] }, /योग्यता: "graduation"/], [{ links: [{ kind: 'aply', label: 'x', url: 'https://bpsc.bihar.gov.in/' }] }, /लिंक का प्रकार: "aply"/], [{ changes: [{ on: '2027-01-02', text: 'क'.repeat(301) }] }, /बदलाव की लाइन: 301/]]) assert.throws(make(() => o), why);
+});
+test('a post that is too long opens in the panel uncut and is not saved until a person has shortened it', async (t) => {
+  const dir = sandbox(t, { posts: [post()] }), f = join(dir, 'content/posts/test-board-clerk.json'), x = await login(t, dir), j = JSON.parse(readFileSync(f, 'utf8')), long = 'क'.repeat(1050) + ' आखिरी शर्त।'; writeFileSync(f, JSON.stringify({ ...j, age: { ...j.age, note: long } })); const before = readFileSync(f, 'utf8');
+  const open = JSON.parse((await x.post('get', { slug: 'test-board-clerk' }, x.auth)).text).post; assert.equal(open.age.note, long); const no = await x.post('save', { post: open, was: 'test-board-clerk' }, x.auth); assert.equal(no.code, 400); assert.match(no.text, /उम्र में छूट की बात: 10\d\d/); assert.equal(readFileSync(f, 'utf8'), before, 'nothing was written');
+  assert.equal(cleanPost({ ...j, age: { ...j.age, note: long } }).age.note.length, 1000, 'everybody else gets the short form as before');
 });
 test('nothing typed is thrown away silently: too long, half filled or too wide input is refused also for a draft', async (t) => {
   const dir = sandbox(t), x = await login(t, dir), save = async (o) => { const r = await x.post('save', { post: { ...post(o), status: 'draft' }, was: '' }, x.auth); return [r.code, JSON.parse(r.text).error ?? '']; }, many = (n, v) => Array.from({ length: n }, () => v);
