@@ -76,7 +76,7 @@ Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-S
 | Environment | Where | Notes |
 |---|---|---|
 | Local | `dist/`, `http://127.0.0.1:4701` | Sends the planned live headers, minus HSTS and `upgrade-insecure-requests` (`previewServer()` in `preview.mjs`) |
-| Draft look | `data/preview/`, `http://127.0.0.1:4702` | Started by the first `POST preview`; ends with the panel |
+| Draft look | `data/preview/`, `http://127.0.0.1:4702` | Started by the first `POST preview`; ends with the panel. Not opened while another program holds the port (`lookOpen()` in `admin/server.mjs`) |
 | Tests | Temporary folders | `sandbox()` in `tests/helpers.mjs` |
 | Staging | **Not built** | No accounts or private data to separate; the preview and scan are the check before publishing |
 | Production | `live/` -> GitHub -> Cloudflare Pages | Planned, not online |

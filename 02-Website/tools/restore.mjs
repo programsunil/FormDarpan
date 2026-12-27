@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, renameSync, cpSync } 
 import { connect } from 'node:net';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createStore, readBackup, restoreBackup } from '../admin/store.mjs';
+import { createStore, readBackup, restoreBackup, LISTS } from '../admin/store.mjs';
 import { plain } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +15,7 @@ export function restore({ root = ROOT, file, apply = false }) {
   const text = readFileSync(file, 'utf8'), names = Object.keys(readBackup(text).files); if (apply && (!names.includes('site.config.json') || !['posts', 'pages'].every((d) => names.some((x) => x.startsWith(`content/${d}/`))))) throw new Error('बैकअप अधूरा है, लगाया नहीं गया'); const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   if (!apply) { const to = join(root, 'data', 'opened-' + stamp); mkdirSync(to, { recursive: true }); return { ...restoreBackup(text, to), to }; }
   const old = join(root, 'data', 'before-restore-' + stamp), trial = join(root, 'data', 'trial-' + stamp); mkdirSync(trial, { recursive: true }); const r = restoreBackup(text, trial); // every name is checked before anything moves
-  mkdirSync(old, { recursive: true }); for (const f of ['site.config.json', 'official-domains.json']) if (existsSync(join(root, f))) cpSync(join(root, f), join(old, f));
+  mkdirSync(old, { recursive: true }); for (const f of LISTS) if (existsSync(join(root, f))) cpSync(join(root, f), join(old, f));
   if (existsSync(join(root, 'content'))) renameSync(join(root, 'content'), join(old, 'content'));
   cpSync(trial, root, { recursive: true }); mkdirSync(join(root, 'content', 'posts'), { recursive: true });
   // A backup from before the list of vacancies existed must not take the list away.

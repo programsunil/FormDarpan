@@ -135,7 +135,7 @@ export function createStore(root) {
   function makeBackup(extra) {
     const files = {}, skipped = []; const walk = (d, rel) => { for (const x of readdirSync(d, { withFileTypes: true })) { if (x.isDirectory()) walk(join(d, x.name), rel + x.name + '/'); else if (NAME.test(rel + x.name)) files[rel + x.name] = readFileSync(join(d, x.name), 'utf8'); else skipped.push(rel + x.name); } };
     walk(join(root, 'content'), 'content/');
-    for (const f of ['site.config.json', 'official-domains.json']) if (existsSync(join(root, f))) files[f] = readFileSync(join(root, f), 'utf8');
+    for (const f of LISTS) if (existsSync(join(root, f))) files[f] = readFileSync(join(root, f), 'utf8');
     const body = JSON.stringify({ v: SHAPE, made: new Date().toISOString(), sha256: sha(JSON.stringify(files)), files });
     const name = `backup-${stamp()}.json`; writeSafe(join(backups, name), body);
     let second = ''; try { checkFiles(files); } catch (e) { second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`; }
@@ -168,8 +168,10 @@ export function readBackup(text) {
   if (!b?.files || typeof b.made !== 'string' || sha(JSON.stringify(b.files)) !== b.sha256) throw new Error('बैकअप फाइल खराब है (fingerprint नहीं मिला)');
   return b;
 }
+/** What lies beside content/ and belongs into every backup: settings, checked sites, sites that want to be asked before a link. */
+export const LISTS = ['site.config.json', 'official-domains.json', 'ask-first.json'];
 /** The only files a backup may hold: taken from here when it is made, asked again when it comes back. */
-const NAME = /^(content\/(posts|pages)\/[a-z0-9-]+\.(json|md)|content\/vacancies\.json|site\.config\.json|official-domains\.json)$/;
+const NAME = /^(content\/(posts|pages)\/[a-z0-9-]+\.(json|md)|content\/vacancies\.json|site\.config\.json|official-domains\.json|ask-first\.json)$/;
 function checkFiles(files) {
   const box = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   for (const [name, body] of Object.entries(files)) {
@@ -178,7 +180,7 @@ function checkFiles(files) {
     if (!name.endsWith('.json')) continue;
     let j; try { j = JSON.parse(body); } catch { throw new Error('बैकअप में टूटी फाइल: ' + name); }
     if (name.startsWith('content/posts/') && (!isSlug(j?.slug) || `content/posts/${j.slug}.json` !== name)) throw new Error('बैकअप में गलत पोस्ट: ' + name);
-    if ((name === 'content/vacancies.json' && !Array.isArray(j?.items)) || (name === 'official-domains.json' && !(Array.isArray(j?.domains) && j.domains.every((d) => typeof d?.domain === 'string'))) || (name === 'site.config.json' && !(box(j?.ads) && box(j.ads.slots) && box(j.social)))) throw new Error('बैकअप में अधूरी फाइल: ' + name);
+    if ((name === 'content/vacancies.json' && !Array.isArray(j?.items)) || (name === 'official-domains.json' && !(Array.isArray(j?.domains) && j.domains.every((d) => typeof d?.domain === 'string'))) || (name === 'ask-first.json' && !(Array.isArray(j?.hosts) && j.hosts.every((d) => typeof d?.host === 'string'))) || (name === 'site.config.json' && !(box(j?.ads) && box(j.ads.slots) && box(j.social)))) throw new Error('बैकअप में अधूरी फाइल: ' + name);
   }
 }
 /** Puts a backup into `target`. Refuses names that point outside it. */
