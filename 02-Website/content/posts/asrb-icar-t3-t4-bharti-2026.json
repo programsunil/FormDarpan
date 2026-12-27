@@ -1,0 +1,586 @@
+{
+  "slug": "asrb-icar-t3-t4-bharti-2026",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "title": "ASRB ICAR T-3, T-4 भर्ती 2026: 1,393 पद, Last Date 6 जनवरी",
+  "titleHi": "तकनीकी सहायक (T-3) और वरिष्ठ तकनीकी सहायक (T-4), भारतीय कृषि अनुसंधान परिषद (ICAR)",
+  "shortTitle": "ASRB ICAR T-3, T-4 भर्ती 2026 (1,393 पद)",
+  "org": "कृषि वैज्ञानिक चयन मंडल (ASRB), ICAR",
+  "advtNo": "F. No. 2(2)/2025-Exam",
+  "state": "all-india",
+  "quals": [
+    "diploma",
+    "graduate",
+    "btech"
+  ],
+  "exam": "asrb-t3-t4-2026",
+  "totalPosts": 1393,
+  "summary": "ICAR के संस्थानों में Technical Assistant (T-3) के 1,254 और कृषि विज्ञान केंद्रों (KVK) में Senior Technical Assistant (T-4) के 139 पद। Agriculture, Veterinary, Fisheries, Home Science, Library, IT के Graduate और Engineering के Diploma या Degree वाले भर सकते हैं। Last Date बढ़कर 6 जनवरी 2027 हो गई है, पर उम्र और Qualification 17 दिसंबर 2026 तक की ही गिनी जाएगी।",
+  "dates": {
+    "applyStart": "2026-11-18",
+    "applyEnd": "2027-01-06",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form बंद होने का समय",
+      "text": "6 जनवरी 2027, रात 11:59 बजे"
+    },
+    {
+      "label": "उम्र और Qualification किस दिन तक की गिनी जाएगी",
+      "text": "17 दिसंबर 2026 (Last Date बढ़ने पर भी यह तारीख नहीं बदली)"
+    },
+    {
+      "label": "Last Date कैसे बदली",
+      "text": "पहले 17 दिसंबर 2026, फिर 31 दिसंबर 2026, अब 6 जनवरी 2027"
+    },
+    {
+      "label": "Fee जमा करने की Last Date",
+      "text": "पहले 17 दिसंबर 2026 थी। नई तारीख Notice में अलग से नहीं दी गई। जिन्हें Fee लगती है, उनका Form बिना Fee के Submit नहीं होगा"
+    },
+    {
+      "label": "Correction Window",
+      "text": "पहले 18 से 20 दिसंबर 2026 थी। Last Date बढ़ने के बाद की नई तारीख Notice में नहीं दी गई"
+    },
+    {
+      "label": "Admit Card",
+      "text": "Exam से करीब एक हफ्ता पहले asrb.gov.in पर"
+    },
+    {
+      "label": "Prelims Exam (CBT)",
+      "text": "फरवरी 2027। पक्की तारीख बाद में ASRB की Website पर आएगी"
+    },
+    {
+      "label": "Mains Exam (CBT)",
+      "text": "Notice में तारीख नहीं दी गई"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General (UR): सिर्फ T-3 या सिर्फ T-4",
+      "amount": "₹300"
+    },
+    {
+      "label": "General (UR): T-3 और T-4 दोनों",
+      "amount": "₹600"
+    },
+    {
+      "label": "OBC और EWS: सिर्फ T-3 या सिर्फ T-4",
+      "amount": "₹150"
+    },
+    {
+      "label": "OBC और EWS: T-3 और T-4 दोनों",
+      "amount": "₹300"
+    },
+    {
+      "label": "SC, ST, PwBD, हर वर्ग की महिला, Transgender और Ex-Servicemen",
+      "amount": "कोई Fee नहीं"
+    }
+  ],
+  "feeNote": "Fee Bharatkosh (bharatkosh.gov.in) पर जमा होगी और उसकी रसीद Form में Upload करनी है। Payment का चार्ज अलग से आपको देना है। Fee किसी हाल में वापस नहीं होगी और अगली परीक्षा में भी नहीं जुड़ेगी। Fee जमा की पर Form Submit नहीं किया, तब भी वापस नहीं मिलेगी। OBC में Creamy Layer वाले और जिनकी जाति Central List में नहीं है, वे General माने जाएँगे।",
+  "age": {
+    "asOn": "2026-12-17",
+    "maxOn": "",
+    "min": 21,
+    "max": 30,
+    "note": "Form की नई Last Date 6 जनवरी को नहीं, 17 दिसंबर 2026 को उम्र 21 से 30 साल होनी चाहिए। छूट: SC/ST 5 साल, OBC (Non-Creamy Layer) 3 साल, PwBD 10 साल (SC, ST, OBC के PwBD को दोनों छूट जुड़कर)। Ex-Servicemen: असली उम्र में से सेना की नौकरी घटाकर 3 साल। ICAR में पहले से काम कर रहे Technical कर्मचारी: UR में 40 साल तक, बाकी वर्गों को ऊपर की छूट जोड़कर। सेना के Disabled कर्मचारी: सरकार के नियम के अनुसार। ICAR के Project में RA/SRF रहे लोग: जितने समय काम किया उतनी छूट, ज़्यादा से ज़्यादा 16 साल 3 महीने, और बीच में 6 महीने से ज़्यादा का अंतर न हो।"
+  },
+  "tables": [
+    {
+      "title": "किस Group में कितने पद",
+      "head": [
+        "Functional Group",
+        "T-3 (ICAR संस्थान)",
+        "T-4 (KVK)",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Field/Farm और Laboratory Technician (Agriculture)",
+          "699",
+          "73",
+          "772"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Animal Science)",
+          "115",
+          "9",
+          "124"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Fisheries)",
+          "90",
+          "7",
+          "97"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Home Science / Community Science)",
+          "5",
+          "2",
+          "7"
+        ],
+        [
+          "Workshop Staff (Civil Engineering)",
+          "51",
+          "0",
+          "51"
+        ],
+        [
+          "Workshop Staff (Agricultural Engineering)",
+          "42",
+          "0",
+          "42"
+        ],
+        [
+          "Workshop Staff (Electrical Engineering)",
+          "35",
+          "0",
+          "35"
+        ],
+        [
+          "Workshop Staff (Electronics & Instrumentation)",
+          "25",
+          "0",
+          "25"
+        ],
+        [
+          "Library / Information / Documentation Staff",
+          "59",
+          "0",
+          "59"
+        ],
+        [
+          "Information Technology",
+          "133",
+          "48",
+          "181"
+        ],
+        [
+          "कुल",
+          "1,254",
+          "139",
+          "1,393"
+        ]
+      ]
+    },
+    {
+      "title": "किस Group के लिए कौन सी डिग्री",
+      "head": [
+        "Functional Group",
+        "Qualification"
+      ],
+      "rows": [
+        [
+          "Field/Farm और Laboratory Technician (Agriculture)",
+          "इनमें से किसी में Bachelor's Degree: Agriculture, Horticulture, Agriculture Engineering, Agro-forestry, Food Science, Biotechnology, Environmental Science, Home Science, Community Science, Natural Farming। 23 दिसंबर के Notice से ये भी जुड़े: Forestry, Food Technology, Dairy Technology, Dairy Science"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Animal Science)",
+          "B.V.Sc. & A.H. (Veterinary Science और Animal Husbandry)"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Fisheries)",
+          "B.F.Sc. (Fisheries Science)। कोर्ट के आदेश पर फिलहाल B.Sc. Aquaculture, Zoology, Industrial Fisheries और Zoology-Model 2 Aquaculture वाले भी भर सकते हैं, पर इनका चयन कोर्ट के फैसले पर टिका है"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Home Science / Community Science)",
+          "Home Science या Community Science में Bachelor's Degree"
+        ],
+        [
+          "Workshop Staff (Civil Engineering)",
+          "Civil Engineering में B.Tech./B.E. या तीन साल का Diploma"
+        ],
+        [
+          "Workshop Staff (Agricultural Engineering)",
+          "Agricultural Engineering, Mechanical Engineering, Textile Technology या Fiber Processing Engineering में B.Tech./B.E. या तीन साल का Diploma"
+        ],
+        [
+          "Workshop Staff (Electrical Engineering)",
+          "Electrical Engineering में B.Tech./B.E. या तीन साल का Diploma"
+        ],
+        [
+          "Workshop Staff (Electronics & Instrumentation)",
+          "Electronics Engineering या Electronics & Instrumentation Engineering में B.Tech./B.E. या तीन साल का Diploma"
+        ],
+        [
+          "Library / Information / Documentation Staff",
+          "Library Science या Library & Information Science में Bachelor's Degree"
+        ],
+        [
+          "Information Technology",
+          "Computer Application, Computer Science या IT में Bachelor's Degree, या IT, CS, ECE में B.Tech./B.E."
+        ]
+      ]
+    },
+    {
+      "title": "T-3 के पद, वर्ग के हिसाब से",
+      "head": [
+        "Functional Group",
+        "UR",
+        "OBC",
+        "SC",
+        "ST",
+        "EWS",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Field/Farm और Laboratory Technician (Agriculture)",
+          "303",
+          "149",
+          "101",
+          "47",
+          "99",
+          "699"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Animal Science)",
+          "50",
+          "31",
+          "16",
+          "6",
+          "12",
+          "115"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Fisheries)",
+          "26",
+          "21",
+          "14",
+          "15",
+          "14",
+          "90"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Home Science / Community Science)",
+          "3",
+          "0",
+          "1",
+          "1",
+          "0",
+          "5"
+        ],
+        [
+          "Workshop Staff (Civil Engineering)",
+          "33",
+          "11",
+          "1",
+          "0",
+          "6",
+          "51"
+        ],
+        [
+          "Workshop Staff (Agricultural Engineering)",
+          "17",
+          "10",
+          "5",
+          "4",
+          "6",
+          "42"
+        ],
+        [
+          "Workshop Staff (Electrical Engineering)",
+          "14",
+          "11",
+          "2",
+          "4",
+          "4",
+          "35"
+        ],
+        [
+          "Workshop Staff (Electronics & Instrumentation)",
+          "10",
+          "6",
+          "4",
+          "2",
+          "3",
+          "25"
+        ],
+        [
+          "Library / Information / Documentation Staff",
+          "31",
+          "13",
+          "5",
+          "5",
+          "5",
+          "59"
+        ],
+        [
+          "Information Technology",
+          "71",
+          "29",
+          "15",
+          "7",
+          "11",
+          "133"
+        ],
+        [
+          "कुल",
+          "558",
+          "281",
+          "164",
+          "91",
+          "160",
+          "1,254"
+        ]
+      ]
+    },
+    {
+      "title": "T-4 के पद, वर्ग के हिसाब से",
+      "head": [
+        "Functional Group",
+        "UR",
+        "OBC",
+        "SC",
+        "ST",
+        "EWS",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Field/Farm और Laboratory Technician (Agriculture)",
+          "49",
+          "9",
+          "9",
+          "2",
+          "4",
+          "73"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Animal Science)",
+          "3",
+          "3",
+          "2",
+          "0",
+          "1",
+          "9"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Fisheries)",
+          "6",
+          "1",
+          "0",
+          "0",
+          "0",
+          "7"
+        ],
+        [
+          "Field/Farm और Laboratory Technician (Home Science / Community Science)",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "Information Technology",
+          "24",
+          "12",
+          "3",
+          "4",
+          "5",
+          "48"
+        ],
+        [
+          "कुल",
+          "84",
+          "25",
+          "14",
+          "6",
+          "10",
+          "139"
+        ]
+      ]
+    },
+    {
+      "title": "Exam का तरीका",
+      "head": [
+        "Exam",
+        "क्या आएगा",
+        "सवाल",
+        "अंक",
+        "समय",
+        "गलत जवाब पर"
+      ],
+      "rows": [
+        [
+          "Prelims (सिर्फ पास होना है)",
+          "General Knowledge, General English, Quantitative Aptitude, General Agriculture: हर एक से 25 सवाल",
+          "100",
+          "100",
+          "1 घंटा",
+          "0.25 अंक कटेगा"
+        ],
+        [
+          "Mains (इसी से Merit बनेगी)",
+          "अपने Functional Group का विषय",
+          "100",
+          "300",
+          "2 घंटे",
+          "1 अंक कटेगा"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Prelims: कंप्यूटर पर Objective Exam। सवाल हिंदी और अंग्रेज़ी दोनों में, General English को छोड़कर। यह सिर्फ छँटनी के लिए है।",
+    "Prelims में कम से कम अंक: UR 30%, EWS और OBC 25%, SC, ST और PwBD 20%। इतने अंक लाने पर भी Mains में बुलाया जाना तय नहीं है।",
+    "Mains के लिए हर Functional Group में पदों के 15 गुना उम्मीदवार वर्ग के हिसाब से चुने जाएँगे।",
+    "Mains: अपने विषय का Objective Exam, हिंदी और अंग्रेज़ी दोनों में। कम से कम अंक यहाँ भी UR 30%, EWS और OBC 25%, SC, ST और PwBD 20%।",
+    "Interview नहीं है। Merit List सिर्फ Mains के अंकों से बनेगी। Exam कई पालियों में हुआ तो Normalization के बाद वाले अंक गिने जाएँगे।",
+    "अंक बराबर हों तो पहले Prelims के अंक, फिर Prelims में Quantitative Aptitude के अंक देखे जाएँगे। तब भी बराबर रहे तो बड़ी उम्र वाले ऊपर रहेंगे।",
+    "T-3 मिलेगा या T-4, यह Merit और Form में दी गई पसंद से तय होगा। Self-attested Document बाद में ASRB की Website पर Upload करने होंगे, तारीख अभी नहीं आई। उनकी जाँच Final Result के बाद ICAR करेगा।"
+  ],
+  "howTo": [
+    "asrb.gov.in खोलें। \"ताजा खबर\" में T-3/T-4 के Online Application का Link है, उससे Form वाली Website apps.cbexams.com खुलेगी। पहली बार भर रहे हैं तो \"Create your OTR ID\" दबाएँ।",
+    "नाम, माता-पिता का नाम, जन्मतिथि और Gender 10वीं के Certificate जैसा ही भरें। Registration के बाद ये नहीं बदलेंगे। मोबाइल और Email दोनों पर OTP आएगा, दोनों को Verify करें।",
+    "Photo उसी समय कैमरे से खिंचेगी: \"Start Camera\", \"Capture Photo\", फिर \"Verify Photo\"। पीछे सादा हल्का रंग हो, टोपी और काला चश्मा न हो, दोनों कान दिखें। कंप्यूटर में कैमरा नहीं है तो \"No Web Camera on PC?\" से मोबाइल पर खींचें। Password बनाकर \"Create Account & Get OTR ID\" दबाएँ और OTR ID लिख लें।",
+    "Login करके Profile के छह हिस्से भरें: Personal, Address, पढ़ाई, Twin Declaration, Document और Review। Signature काली स्याही से सफेद कागज़ पर: JPG, 10 से 100 KB। Photo ID, 10वीं, डिग्री और जाति जैसे Certificate: PDF, 20 से 500 KB। फिर \"Submit the OTR and Go to Dashboard\" दबाएँ।",
+    "ये साइज़ Form के User Manual के हैं। 11 नवंबर के Notice में Photo JPG 200 KB तक (सफेद background, बिना चश्मे के) और Certificate JPG 100 KB तक लिखे हैं। इसलिए Form के Page पर जो Format और साइज़ लिखा हो, वही मानें।",
+    "Dashboard में \"Exams\" खोलकर Apply करें। Functional Group एक ही चुन सकते हैं, चाहे आपकी डिग्री दो Group में चलती हो। फिर T-3, T-4 या दोनों चुनें। Eligibility Check में गलती दिखे तो OTR ठीक करके दोबारा Submit करें।",
+    "T-3 और T-4 दोनों चुने हैं तो पसंद का क्रम दें, यह बाद में नहीं बदलेगा। Prelims के लिए 5 शहर चुनें (एक राज्य से ज़्यादा से ज़्यादा 2) और Mains के लिए 2 शहर।",
+    "Fee लगती है तो bharatkosh.gov.in पर \"Quick Payment / Non-Registered Users\" खोलें। Depositor's Category में Individual, Ministry में Agriculture और Purpose में \"Examination/Certificate fee for ARS/NET/SMS/STO/FAO/AO\" चुनें। PAO 000001 और DDO 216968 मिलाएँ। Remarks में लिखें कि Fee T-3 की है, T-4 की या दोनों की।",
+    "Payment का Detail डालने से पहले पूरा Form जाँच लें। Notice के अनुसार Detail डालने के बाद कुछ नहीं बदलेगा। फिर रसीद (PDF या JPEG, 500 KB तक) और Transaction Number डालकर \"Save Payment & Continue\" दबाएँ और आखिर में \"Submit Application\"। इसके बाद Form Lock हो जाता है।",
+    "\"View / Print Application\" से Form की कॉपी निकालकर रखें। एक से ज़्यादा Form भरे तो सबसे बाद वाला माना जाएगा और बाकी की Fee वापस नहीं होगी। मदद के लिए 011-25846166 या 25848172 (Extn. 314), सोमवार से शुक्रवार, सुबह 9:30 से शाम 5 बजे।"
+  ],
+  "documents": [
+    "10वीं का Certificate या Marksheet (जन्मतिथि के लिए)",
+    "Bachelor's Degree या Provisional Certificate और Marksheet। Workshop Staff के लिए B.Tech./B.E. या तीन साल का Diploma",
+    "Photo ID: Aadhaar, Voter Card, PAN, Passport, Driving License या सरकार का दूसरा Photo वाला पहचान पत्र। Exam में Admit Card के साथ इसी का Original और 2 Passport साइज़ रंगीन Photo ले जाने होंगे",
+    "Signature की Scan कॉपी और चालू मोबाइल नंबर, Email",
+    "SC/ST Certificate, Notice के Appendix-I वाले Format में",
+    "OBC (Non-Creamy Layer) Certificate, Appendix-II वाले Format में और केंद्र सरकार की नौकरी के लिए बना हुआ। सिर्फ राज्य की नौकरी वाला नहीं चलेगा",
+    "EWS Certificate, Appendix-IV वाले Format में",
+    "PwBD Certificate, Form V, VI या VII में। Ex-Servicemen के लिए Appendix-VI वाला कागज़",
+    "जाति, EWS और PwBD के Certificate Form जमा करने के दिन Valid होने चाहिए",
+    "सरकारी नौकरी, ICAR या University में हैं तो Appendix-V के अनुसार NOC या Undertaking",
+    "ICAR Project में RA/SRF रहे हैं और उम्र की छूट चाहिए तो उस काम के Certificate",
+    "Fee की रसीद (जिन्हें Fee लगती है)",
+    "Certificate हिंदी या अंग्रेज़ी में न हो तो Notary से Attested अनुवाद"
+  ],
+  "body": "## Form भरने से पहले देख लें\n- डिग्री या Diploma 17 दिसंबर 2026 तक पूरा होना चाहिए। Last Date 6 जनवरी होने से इसमें कोई छूट नहीं मिली।\n- BA या B.Com. जैसी डिग्री का नाम Qualification की सूची में नहीं है। Diploma सिर्फ चार Workshop Staff वाले Group में चलता है।\n- डिग्री में कम से कम प्रतिशत की कोई शर्त Notice में नहीं दी गई।\n- Workshop Staff और Library वाले Group में T-4 का कोई पद नहीं है, सिर्फ T-3 है।\n- उम्र की छूट उसी Group में मिलेगी जहाँ आपके वर्ग का पद है। जैसे Home Science वाले Group में OBC और EWS का कोई पद नहीं है। User Manual के अनुसार ऐसे में आपको UR माना जाएगा।\n- उम्र या पास होने के अंकों में छूट ली, तो सिर्फ अपने वर्ग के पद पर चयन होगा, UR के पद पर नहीं।\n## वेतन\n- T-3: Pay Level-5, ₹29,200 से ₹92,300।\n- T-4: Pay Level-6, ₹35,400 से ₹1,12,400।\n## Bihar और UP के Exam शहर (बदल सकते हैं)\n- Prelims: Patna, Gaya, Muzaffarpur, Lucknow, Kanpur, Varanasi, Prayagraj और Agra।\n- Mains: Patna, Lucknow, Kanpur और Varanasi।\n## PwBD और Ex-Servicemen\n- T-3 में 30 पद PwBD और 74 पद Ex-Servicemen के लिए रखे गए हैं। T-4 में इनके लिए कोई पद नहीं रखा गया।\n- किस Group में कौन सी Disability चलेगी, इसकी सूची 11 नवंबर के Notice में छपे हुए Page 23 पर है (PDF का Page 24)।\n- Blindness, दोनों हाथ की Disability या Cerebral Palsy वाले Scribe चाहें तो Exam से कम से कम 10 दिन पहले ASRB को Email से बताएँ।\n- पदों की संख्या Notice में Tentative बताई गई है, यानी बदल सकती है।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Online Form: OTR Registration और Login",
+      "url": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Default.aspx",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Last Date और Qualification में बदलाव का Notice, 23 दिसंबर (PDF)",
+      "url": "https://asrb.gov.in/UserDocs/__/__a8e35380-822a-4a20-bd98-26c948adc721_ASRB%20Addendum%20Notice%2023%2012%202026_.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "यही Notice हिंदी में (PDF)",
+      "url": "https://asrb.gov.in/UserDocs/__/__46c0c7e8-43cf-4431-95a6-3e3ff4002efa_Addendum%20Notice%20ASRB%2023%2012%202026%20(6)%20Hindi.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice, 11 नवंबर (PDF)",
+      "url": "https://asrb.gov.in/UserDocs/__/__3b2453ea-e7b2-4e40-85ed-406a5459a35b_NotificationofCentralizedExamination2026forthepostsofT3T4inICAR.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Fisheries Group की Qualification वाला Notice, 18 दिसंबर (PDF)",
+      "url": "https://asrb.gov.in/UserDocs/__/__f9eea00c-087c-422a-a041-c02633da9658_Notification%20No%20FNo%20222025.pdf",
+      "from": ""
+    },
+    {
+      "kind": "syllabus",
+      "label": "Syllabus हिंदी में (PDF)",
+      "url": "https://asrb.gov.in/asset/pdf/netSyllabus/Syllabus%20Hindi%20T3T4.pdf",
+      "from": ""
+    },
+    {
+      "kind": "syllabus",
+      "label": "Syllabus अंग्रेज़ी में (PDF)",
+      "url": "https://asrb.gov.in/asset/pdf/netSyllabus/T3T4%20Syllabus.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Form भरने का User Manual, अंग्रेज़ी में (PDF)",
+      "url": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Content/docs/ASRB_T3_T4_2026_Candidate_User_Manual.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "ASRB की Website",
+      "url": "https://asrb.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "मेरी डिग्री का Result 17 दिसंबर के बाद आया। क्या 6 जनवरी तक Form भर सकते हैं?",
+      "a": "नहीं। सिर्फ Form भरने की तारीख बढ़ी है। 23 दिसंबर के Notice में साफ लिखा है कि उम्र, पढ़ाई और बाकी शर्तें 17 दिसंबर 2026 तक की ही देखी जाएँगी।"
+    },
+    {
+      "q": "B.Sc. Zoology वाले Fisheries Group में भर सकते हैं?",
+      "a": "हाँ, पर यह अनुमति Provisional है। Kerala High Court के 16 दिसंबर 2026 के आदेश पर ASRB ने इन्हें Form भरने दिया है। चयन कोर्ट के फैसले पर टिका रहेगा और फैसला खिलाफ आने पर भी Fee वापस नहीं होगी।"
+    },
+    {
+      "q": "क्या T-3 और T-4 दोनों का Form एक साथ भर सकते हैं?",
+      "a": "हाँ, एक ही Form में, पर दोनों एक ही Functional Group के होने चाहिए। General को ₹600 और OBC, EWS को ₹300 लगेंगे। पहली पसंद T-3 है या T-4, यह सोचकर भरें, क्योंकि यह क्रम बाद में नहीं बदलेगा।"
+    },
+    {
+      "q": "Diploma वाले कौन से पद भर सकते हैं?",
+      "a": "सिर्फ Workshop Staff के: Civil, Agricultural (इसमें Mechanical भी), Electrical, और Electronics & Instrumentation। Diploma तीन साल का हो और उसी Branch का हो जो ऊपर Qualification की तालिका में लिखी है। ये सभी पद T-3 के हैं।"
+    },
+    {
+      "q": "Form Submit करने के बाद गलती दिखे तो?",
+      "a": "Submit के बाद Form Lock हो जाता है। पहले 18 से 20 दिसंबर 2026 तक सुधार की Window रखी गई थी। Last Date बढ़ने के बाद नई Window कब खुलेगी, यह Notice में नहीं दिया गया। Notice में सुधार की Fee का भी ज़िक्र है, पर रकम नहीं दी गई। इसलिए Payment का Detail डालने और Submit करने से पहले पूरा Form मिला लें।"
+    }
+  ],
+  "practice": [],
+  "sources": [
+    {
+      "name": "ASRB का Addendum Notice (Last Date और योग्यता)",
+      "url": "https://asrb.gov.in/UserDocs/__/__a8e35380-822a-4a20-bd98-26c948adc721_ASRB%20Addendum%20Notice%2023%2012%202026_.pdf",
+      "date": "2026-12-23"
+    },
+    {
+      "name": "ASRB का पूरा Notice F. No. 2(2)/2025-Exam",
+      "url": "https://asrb.gov.in/UserDocs/__/__3b2453ea-e7b2-4e40-85ed-406a5459a35b_NotificationofCentralizedExamination2026forthepostsofT3T4inICAR.pdf",
+      "date": "2026-11-11"
+    },
+    {
+      "name": "ASRB का Notice, Fisheries Group की योग्यता",
+      "url": "https://asrb.gov.in/UserDocs/__/__f9eea00c-087c-422a-a041-c02633da9658_Notification%20No%20FNo%20222025.pdf",
+      "date": "2026-12-18"
+    },
+    {
+      "name": "ASRB का Notice, Last Date 31 दिसंबर करने वाला (अब बदल चुका)",
+      "url": "https://asrb.gov.in/UserDocs/__/__9667ca70-b8b3-4269-88f2-6c495401f63d_doc01689820261217193516_.pdf",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "ICAR का Exam Scheme और Syllabus",
+      "url": "https://asrb.gov.in/asset/pdf/netSyllabus/T3T4%20Syllabus.pdf",
+      "date": "2026-09-28"
+    },
+    {
+      "name": "ASRB T-3/T-4 Form का User Manual",
+      "url": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Content/docs/ASRB_T3_T4_2026_Candidate_User_Manual.pdf"
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": ""
+}

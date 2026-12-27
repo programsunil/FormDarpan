@@ -1,0 +1,587 @@
+{
+  "slug": "rrc-eastern-railway-apprentice-2026-27",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "title": "Eastern Railway Apprentice 2026-27: 3,304 पद, Last Date 21 जनवरी",
+  "titleHi": "पूर्व रेलवे (RRC ER) में Act Apprentice की Training, साल 2026-27",
+  "shortTitle": "Eastern Railway Apprentice 2026-27 (3,304 पद)",
+  "org": "RRC Eastern Railway (पूर्व रेलवे), कोलकाता",
+  "advtNo": "RRC/ER/Act Apprentices/2026-27",
+  "state": "all-india",
+  "quals": [
+    "iti"
+  ],
+  "exam": "rrc-er-apprentice-2026",
+  "totalPosts": 3304,
+  "summary": "पूर्व रेलवे में Act Apprentice की 3,304 Training Seat हैं। इनमें जमालपुर Workshop की 667, आसनसोल Division की 412 और मालदा Division की 131 Seat हैं। 10वीं में 50% अंक और उसी Trade का ITI, दोनों चाहिए। Online Form 21 जनवरी 2027 को शाम 6 बजे तक भरा जाएगा। यह Training है, पक्की नौकरी नहीं।",
+  "dates": {
+    "applyStart": "2026-12-22",
+    "applyEnd": "2027-01-21",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form शुरू होने का समय",
+      "text": "22 दिसंबर 2026, सुबह 10:00 बजे"
+    },
+    {
+      "label": "Form बंद होने का समय",
+      "text": "21 जनवरी 2027, शाम 6:00 बजे"
+    },
+    {
+      "label": "Merit List और Document Verification",
+      "text": "Notice में तारीख नहीं दी गई"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General, OBC, EWS (महिला और PwBD को छोड़कर)",
+      "amount": "₹100"
+    },
+    {
+      "label": "SC, ST, PwBD और सभी महिलाएँ",
+      "amount": "₹0 (Fee नहीं)"
+    }
+  ],
+  "feeNote": "Fee वापस नहीं होती। Payment Form भरते समय Online होगा: Debit Card, Credit Card, Internet Banking जैसे तरीकों से। Transaction Charge लगे तो वह आपको देना है। Payment अटक जाए तो फिर से Login करके कोशिश करें। Fee की अलग Last Date Notice में नहीं दी गई, इसलिए Form और Fee दोनों 21 जनवरी 2027 को शाम 6 बजे से पहले पूरे करें।",
+  "age": {
+    "asOn": "2027-01-21",
+    "maxOn": "",
+    "min": 15,
+    "max": 24,
+    "note": "Form लेने की Last Date को 15 साल पूरे हों और 24 साल पूरे न हुए हों। Upper Age में छूट: SC/ST को 5 साल, OBC (Non-Creamy Layer) को 3 साल, PwBD को 10 साल। भूतपूर्व सैनिक को सेना में सेवा के साल (ज़्यादा से ज़्यादा 10) और ऊपर से 3 साल, अगर कम से कम 6 महीने लगातार सेवा की हो। जो भूतपूर्व सैनिक इसी कोटे से सरकारी Civil नौकरी पा चुके हैं, उन्हें यह छूट नहीं है। SC, ST या OBC वाले General (UR) की Seat पर गिने जाएँ तो उम्र की छूट नहीं मिलती।"
+  },
+  "tables": [
+    {
+      "title": "किस Division या Workshop में कितने पद (Training Seat)",
+      "head": [
+        "Division / Workshop",
+        "कुल पद",
+        "General (UR)",
+        "EWS",
+        "SC",
+        "ST",
+        "OBC"
+      ],
+      "rows": [
+        [
+          "Howrah Division",
+          "659",
+          "267",
+          "66",
+          "99",
+          "49",
+          "178"
+        ],
+        [
+          "Liluah Workshop",
+          "612",
+          "249",
+          "61",
+          "92",
+          "45",
+          "165"
+        ],
+        [
+          "Sealdah Division",
+          "440",
+          "179",
+          "43",
+          "67",
+          "33",
+          "118"
+        ],
+        [
+          "Kanchrapara Workshop",
+          "222",
+          "90",
+          "22",
+          "34",
+          "16",
+          "60"
+        ],
+        [
+          "Malda Division",
+          "131",
+          "51",
+          "14",
+          "20",
+          "10",
+          "36"
+        ],
+        [
+          "Asansol Division",
+          "412",
+          "167",
+          "41",
+          "62",
+          "30",
+          "112"
+        ],
+        [
+          "Jamalpur Workshop",
+          "667",
+          "268",
+          "67",
+          "100",
+          "51",
+          "181"
+        ],
+        [
+          "IOH और CPOH, Kanchrapara (Civil Engineering)",
+          "106",
+          "61",
+          "6",
+          "11",
+          "4",
+          "24"
+        ],
+        [
+          "Signal Workshop, Howrah (S&T)",
+          "55",
+          "29",
+          "5",
+          "6",
+          "2",
+          "13"
+        ],
+        [
+          "कुल",
+          "3,304",
+          "1,361",
+          "325",
+          "491",
+          "240",
+          "887"
+        ]
+      ]
+    },
+    {
+      "title": "जमालपुर, आसनसोल और मालदा: Trade और वर्ग के हिसाब से पद",
+      "head": [
+        "जगह",
+        "Trade",
+        "कुल पद",
+        "General (UR)",
+        "EWS",
+        "SC",
+        "ST",
+        "OBC"
+      ],
+      "rows": [
+        [
+          "Jamalpur Workshop",
+          "Fitter",
+          "251",
+          "101",
+          "25",
+          "38",
+          "19",
+          "68"
+        ],
+        [
+          "Jamalpur Workshop",
+          "Welder (Gas & Electric)",
+          "218",
+          "88",
+          "22",
+          "33",
+          "16",
+          "59"
+        ],
+        [
+          "Jamalpur Workshop",
+          "Mechanic (Diesel)",
+          "62",
+          "25",
+          "6",
+          "9",
+          "5",
+          "17"
+        ],
+        [
+          "Jamalpur Workshop",
+          "Machinist",
+          "47",
+          "18",
+          "5",
+          "7",
+          "4",
+          "13"
+        ],
+        [
+          "Jamalpur Workshop",
+          "Turner",
+          "47",
+          "18",
+          "5",
+          "7",
+          "4",
+          "13"
+        ],
+        [
+          "Jamalpur Workshop",
+          "Electrician",
+          "42",
+          "18",
+          "4",
+          "6",
+          "3",
+          "11"
+        ],
+        [
+          "Jamalpur Workshop",
+          "सभी Trade",
+          "667",
+          "268",
+          "67",
+          "100",
+          "51",
+          "181"
+        ],
+        [
+          "Asansol Division",
+          "Fitter",
+          "151",
+          "61",
+          "15",
+          "23",
+          "11",
+          "41"
+        ],
+        [
+          "Asansol Division",
+          "Electrician",
+          "110",
+          "44",
+          "11",
+          "17",
+          "8",
+          "30"
+        ],
+        [
+          "Asansol Division",
+          "Welder (Gas & Electric)",
+          "96",
+          "39",
+          "10",
+          "14",
+          "7",
+          "26"
+        ],
+        [
+          "Asansol Division",
+          "Mechanic (Diesel)",
+          "41",
+          "17",
+          "4",
+          "6",
+          "3",
+          "11"
+        ],
+        [
+          "Asansol Division",
+          "Turner",
+          "14",
+          "6",
+          "1",
+          "2",
+          "1",
+          "4"
+        ],
+        [
+          "Asansol Division",
+          "सभी Trade",
+          "412",
+          "167",
+          "41",
+          "62",
+          "30",
+          "112"
+        ],
+        [
+          "Malda Division",
+          "Fitter",
+          "47",
+          "18",
+          "5",
+          "7",
+          "4",
+          "13"
+        ],
+        [
+          "Malda Division",
+          "Electrician",
+          "40",
+          "16",
+          "4",
+          "6",
+          "3",
+          "11"
+        ],
+        [
+          "Malda Division",
+          "Mechanic (Diesel)",
+          "38",
+          "15",
+          "4",
+          "6",
+          "3",
+          "10"
+        ],
+        [
+          "Malda Division",
+          "Mechanic Refrigeration & Air Conditioning",
+          "6",
+          "2",
+          "1",
+          "1",
+          "0",
+          "2"
+        ],
+        [
+          "Malda Division",
+          "सभी Trade",
+          "131",
+          "51",
+          "14",
+          "20",
+          "10",
+          "36"
+        ]
+      ]
+    },
+    {
+      "title": "किस Trade में कुल कितने पद और कहाँ",
+      "head": [
+        "Trade",
+        "कुल पद",
+        "कहाँ कितनी Seat"
+      ],
+      "rows": [
+        [
+          "Fitter",
+          "1,432",
+          "Howrah 281, Jamalpur 251, Liluah 240, Sealdah 230, Kanchrapara 191, Asansol 151, Malda 47, Signal Workshop Howrah 25, IOH/CPOH Kanchrapara 16"
+        ],
+        [
+          "Welder (Gas & Electric)",
+          "686",
+          "Jamalpur 218, Liluah 204, Asansol 96, Howrah 61, Sealdah 56, Kanchrapara 31, IOH/CPOH Kanchrapara 16, Signal Workshop Howrah 4"
+        ],
+        [
+          "Electrician",
+          "537",
+          "Howrah 220, Asansol 110, Sealdah 64, Liluah 45, Jamalpur 42, Malda 40, IOH/CPOH Kanchrapara 16"
+        ],
+        [
+          "Mechanic (Diesel)",
+          "168",
+          "Jamalpur 62, Asansol 41, Malda 38, Howrah 17, IOH/CPOH Kanchrapara 10"
+        ],
+        [
+          "Machinist",
+          "105",
+          "Jamalpur 47, Liluah 33, IOH/CPOH Kanchrapara 16, Howrah 9"
+        ],
+        [
+          "Wireman",
+          "84",
+          "Liluah 45, Sealdah 30, Howrah 9"
+        ],
+        [
+          "Turner",
+          "83",
+          "Jamalpur 47, Liluah 15, Asansol 14, IOH/CPOH Kanchrapara 7"
+        ],
+        [
+          "Mechanic Refrigeration & Air Conditioning",
+          "58",
+          "Sealdah 20, Howrah 17, Liluah 15, Malda 6"
+        ],
+        [
+          "Painter (General)",
+          "34",
+          "Liluah 15, Howrah 9, Signal Workshop Howrah 6, Sealdah 4"
+        ],
+        [
+          "Electronics Mechanic",
+          "30",
+          "Signal Workshop Howrah 20, Sealdah 10"
+        ],
+        [
+          "Blacksmith",
+          "19",
+          "Sealdah 19"
+        ],
+        [
+          "Mechanic Machine Tool Maintenance (MMTM)",
+          "14",
+          "Howrah 9, IOH/CPOH Kanchrapara 5"
+        ],
+        [
+          "Machinist (Grinder)",
+          "10",
+          "IOH/CPOH Kanchrapara 10"
+        ],
+        [
+          "Mechanic (Motor Vehicle)",
+          "9",
+          "Howrah 9"
+        ],
+        [
+          "Carpenter",
+          "9",
+          "Howrah 9"
+        ],
+        [
+          "Lineman (General)",
+          "9",
+          "Howrah 9"
+        ],
+        [
+          "Mason",
+          "7",
+          "Sealdah 7"
+        ],
+        [
+          "Sheet Metal Worker",
+          "5",
+          "IOH/CPOH Kanchrapara 5"
+        ],
+        [
+          "Instrument / Hydraulic Mechanic",
+          "5",
+          "IOH/CPOH Kanchrapara 5"
+        ],
+        [
+          "कुल",
+          "3,304",
+          ""
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "चयन सिर्फ Merit से होगा। Notice में किसी लिखित Exam या Interview की बात नहीं है।",
+    "Merit ऐसे बनेगी: 10वीं का प्रतिशत और ITI का प्रतिशत जोड़कर आधा किया जाएगा। दोनों का वज़न बराबर है। Notice का उदाहरण: 10वीं में 80.58% और ITI में 91.68% हो तो Merit 86.13 बनेगी।",
+    "10वीं में \"Best of 5\" या \"Best of 4\" विषय नहीं चलेंगे। Merit Form में भरे अंकों से बनती है, इसलिए गलत अंक भरे तो उम्मीदवारी रद्द होगी।",
+    "दो लोगों के अंक बराबर हों तो ज़्यादा उम्र वाले को पहले रखेंगे। जन्मतिथि भी एक हो तो जिसने 10वीं पहले पास की, उसे।",
+    "पूरे पूर्व रेलवे की एक Merit List नहीं बनेगी। हर Trade, Unit और वर्ग की List अलग बनेगी।",
+    "जितनी Seat हैं, उसके डेढ़ गुना लोग Document Verification (DV) के लिए बुलाए जाएँगे। इसलिए DV में बुलाया जाना चयन नहीं है।",
+    "जितनी Seat हैं, Merit में ऊपर के उतने लोगों को उनकी पसंद के हिसाब से एक Unit और एक Trade में रखा जाएगा। उनके बाद वाले लोगों को DV का मौका तभी मिलेगा जब उनकी चुनी हुई Unit में उस Trade की जगह बचे।",
+    "DV के बाद अपने वर्ग की Merit से उतने ही लोग चुने जाएँगे जितनी Seat हैं। Medical में Fit होना ज़रूरी है। एक उम्मीदवार का चयन एक ही Unit में होगा।"
+  ],
+  "howTo": [
+    "rrcer.org खोलें और \"Notice Board\" पर जाएँ। वहाँ \"Link of Online Application for Engagement of Act Apprentices\" दबाएँ। Form rrcrecruit.co.in/ActAprt2627Lv01 पर खुलता है। यह पता RRC के Notice Board पर ही दिया है।",
+    "Instructions पढ़कर सबसे नीचे \"Click To Proceed Further\" दबाएँ।",
+    "Stage 1: Trade चुनें और नाम, Email, Mobile Number जैसी जानकारी भरें। PwBD हैं तो दिव्यांगता का प्रकार भी चुनें। नाम, पिता का नाम और जन्मतिथि ठीक वैसे ही लिखें जैसे 10वीं के Certificate में हैं। पहले ऊपर की Table में देख लें कि आपके ITI Trade की Seat है।",
+    "Stage 2: Registration Number Email पर आएगा। उसे लिखकर रख लें। Email और Mobile Number आखिर तक चालू रखें, सारी सूचना इन्हीं पर आएगी, डाक से नहीं।",
+    "Stage 3: Registration Number और Password से Login करें और Division या Workshop अपनी पसंद के क्रम में चुनें। जिस जगह सबसे ज़्यादा जाना चाहते हैं, उसे पहले रखें।",
+    "Stage 4: Photo, Signature, बाएँ अंगूठे का निशान और Documents Upload करें। Photo रंगीन, साफ और 3 महीने से पुरानी न हो, टोपी या धूप का चश्मा न हो। Photo और Signature JPG/JPEG में, बाकी Documents PDF में। KB वाला Size Notice में नहीं दिया गया, वह Form में लिखा मिलेगा।",
+    "आरक्षण वाले उम्मीदवार जाति और बाकी ज़रूरी Certificate इसी समय Upload करें। Certificate Upload न हो या सही अधिकारी का बना न हो तो Form रद्द होगा।",
+    "Signature English के बड़े अक्षरों (Capital Letters) में न करें और अंगूठे का निशान धुंधला न हो। इन दोनों पर Form रद्द होता है।",
+    "Stage 5: Fee लगती है तो ₹100 Online भरें। Submit करने से पहले सब दोबारा जाँचें। Final Submit के बाद कोई सुधार नहीं होगा।",
+    "भरे हुए Form का Print निकालकर रखें। RRC को डाक से कुछ नहीं भेजना है।"
+  ],
+  "documents": [
+    "10वीं की Marksheet (PDF)",
+    "उम्र के लिए 10वीं का Certificate, या सरकारी मान्यता वाले दफ्तर का Birth Certificate। कुंडली, Affidavit और नगर निगम का Birth Extract नहीं चलेगा",
+    "NCVT या SCVT का ITI Certificate (PDF)",
+    "SC, ST, OBC या EWS का Certificate (PDF), Notice के साथ लगे Format में: SC/ST Annexure I, OBC Annexure II, EWS Annexure VI। OBC के लिए Non-Creamy Layer वाला, और साथ में Annexure IIA का Declaration",
+    "PwBD Certificate (PDF), जिस पर लागू हो, Annexure III, IV या V के Format में",
+    "रंगीन Photo और पूरा Signature (JPG/JPEG)। वही Photo 10 और बनवाकर रखें",
+    "बाएँ अंगूठे का निशान",
+    "भूतपूर्व सैनिक: Discharge Certificate और Pension Papers। सैनिक के बच्चों के लिए माता या पिता के ये कागज़ या Serving Certificate, Document Verification में",
+    "Document Verification के दिन Medical Certificate, Notice के साथ लगे Format में। इस पर केंद्र या राज्य सरकार के अस्पताल के Gazetted डॉक्टर के दस्तखत हों, जो Assistant Surgeon से नीचे के पद का न हो"
+  ],
+  "body": "## पहले यह समझ लें\n- यह Apprentices Act, 1961 के तहत Training है, नौकरी नहीं। Notice के शब्द: \"purely for apprenticeship training and not for employment\"। यानी Training कर लेने भर से रेलवे में नियुक्ति का कोई अधिकार नहीं बनता।\n- एक फायदा Notice में लिखा है: रेलवे की Level-1 भर्ती के 20% पद उन लोगों को पहले दिए जाते हैं जिन्होंने रेलवे में Apprentice Training पूरी की हो और जिनके पास National Apprenticeship Certificate हो। उन्हें भी लिखित परीक्षा में न्यूनतम अंक लाने होते हैं और बाकी शर्तें पूरी करनी होती हैं।\n- Seat की संख्या अभी अंतिम नहीं है। Notice के अनुसार यह घट या बढ़ सकती है, शून्य भी हो सकती है, और रेलवे पूरी प्रक्रिया रद्द भी कर सकता है।\n- Stipend तय नियम से मिलेगा, पर कितने रुपये, यह Notice में नहीं दिया गया। Training कितने महीने की है, यह भी Notice में नहीं दिया गया।\n\n## Qualification\n- 10वीं पास, कुल अंक कम से कम 50%, मान्यता वाले Board से। इस शर्त में किसी वर्ग के लिए छूट Notice में नहीं लिखी है।\n- साथ में उसी Trade का National Trade Certificate (ITI), जो NCVT या SCVT ने दिया हो। सिर्फ 10वीं या सिर्फ ITI से काम नहीं चलेगा।\n- \"Wood Work Technician\" का ITI (CTS) वाले Carpenter Trade में Form भर सकते हैं।\n- Form में ITI Certificate Upload करना है। जिनका Result बाकी है, उनके लिए Notice में कोई छूट नहीं लिखी है।\n\n## बिहार में और उसके पास की Seat\n- जमालपुर बिहार के मुंगेर ज़िले में है। जमालपुर Workshop 667, आसनसोल Division 412 और मालदा Division 131, कुल मिलाकर 1,210 Seat।\n- जमालपुर में सबसे ज़्यादा Seat Fitter (251) और Welder (218) की हैं। मालदा में Welder की एक भी Seat नहीं है।\n- Form में पसंद का क्रम देना होता है, इसलिए दूसरी जगहें भी चुनी जा सकती हैं।\n\n## आरक्षण के नियम\n- SC, ST और OBC वाले General (UR) की Seat पर भी गिने जा सकते हैं, पर तब General की सभी शर्तें पूरी करनी होंगी और उम्र की छूट नहीं मिलेगी।\n- PwBD और भूतपूर्व सैनिक कोटे की Seat कुल 3,304 के अंदर ही हैं, अलग से नहीं जुड़तीं। भूतपूर्व सैनिक कोटे में सैनिकों के बच्चे भी आते हैं।\n- PwBD उम्मीदवार Notice का Page 11 और 12 देखें। वहाँ लिखा है कि किस Trade में कौन सी दिव्यांगता मान्य है। Notice के Page 12 पर सिर्फ चलने-फिरने वाली (OH, कम से कम 40%) और सुनने वाली (HH) दिव्यांगता को योग्य लिखा है, जबकि Seat की Table में नज़र वाली दिव्यांगता के खाने भी हैं। ऐसे में Form से पहले RRC से पूछ लें। सुनने की मशीन (Hearing Aid) की अनुमति नहीं है।\n- Fee की छूट Notice में सिर्फ SC, ST, PwBD और महिलाओं को है। Notice के साथ \"EBC\" का एक Income Certificate Format भी लगा है। वहाँ EBC का मतलब सालाना ₹50,000 से कम आमदनी वाला परिवार है, बिहार का अत्यंत पिछड़ा वर्ग नहीं। Fee वाले हिस्से में EBC की छूट नहीं लिखी है।\n\n## Medical में क्या देखेंगे\n- लंबाई कम से कम 137 cm, वज़न कम से कम 25.4 kg और सीने का फुलाव कम से कम 3.8 cm। इनमें कमी हो तब भी सरकारी डॉक्टर उस Trade के लिए लिखकर Fit बता दे तो लिया जा सकता है।\n\n## नकली Website से बचें\n- RRC पूर्व रेलवे की सही Website rrcer.org है, यही Notice में छपी है। Form का Link हमेशा इसी के Notice Board से खोलें। मिलते-जुलते नाम वाले किसी दूसरे पते (जैसे .com वाले) पर अपनी जानकारी न भरें।\n- Notice में लिखा है कि रेलवे ने इस चयन के लिए कोई Coaching या मदद केंद्र नहीं बनाया है। कोई चयन का वादा करे तो पुलिस को बताएँ।\n\n## RRC से पूछना हो तो\n- RRC की Website के Contact Page पर Act Apprentice के लिए Phone Number 03322227904 दिया है। दफ्तर में मिलने का समय शुक्रवार, दोपहर 3:30 से 4:00 बजे लिखा है।\n\n## Table के बारे में\n- Notice में हर Unit का जोड़ अलग छपा है, सबका कुल नहीं। 9 Unit के जोड़ मिलाकर 3,304 हमने निकाला है। हर Unit का जोड़ उसकी Trade वाली पंक्तियों से मिलता है।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Online Form: Instructions और Registration",
+      "url": "https://rrcrecruit.co.in/ActAprt2627Lv01/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice, English (PDF, 26 Page)",
+      "url": "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "RRC का Notice Board (Form का Link यहीं से है)",
+      "url": "https://www.rrcer.org/notice_board.html",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "RRC Eastern Railway की Website",
+      "url": "https://www.rrcer.org/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "क्या यह रेलवे की पक्की नौकरी है?",
+      "a": "नहीं। Notice साफ कहता है कि यह सिर्फ Apprentice की Training है और इससे नियुक्ति का अधिकार नहीं बनता। Training पूरी करके National Apprenticeship Certificate पाने वालों को Level-1 भर्ती के 20% पदों पर पहले मौका मिलता है, पर उसकी लिखित परीक्षा और बाकी शर्तें पूरी करनी होती हैं।"
+    },
+    {
+      "q": "क्या बिहार, झारखंड और UP के लोग भर सकते हैं?",
+      "a": "हाँ। Notice भारतीय नागरिकों के लिए है और उसमें किसी राज्य का निवासी होने की शर्त नहीं है। जमालपुर Workshop बिहार में ही है। आसनसोल और मालदा Division की Seat भी हैं।"
+    },
+    {
+      "q": "मेरे 10वीं में 50% से कम अंक हैं पर ITI में अच्छे अंक हैं, क्या भर सकता हूँ?",
+      "a": "नहीं। 10वीं में कुल अंक कम से कम 50% होना ज़रूरी है। ITI के अंक इस कमी को पूरा नहीं करते।"
+    },
+    {
+      "q": "दो Trade में ITI है तो क्या दो Form भर सकते हैं?",
+      "a": "Form के Instructions Page पर लिखा है कि हर Trade का अलग Form भरें और एक Trade में एक ही Form। पर Notice में रद्द होने वाले Form की सूची में \"एक उम्मीदवार के एक से ज़्यादा Form\" भी है। दोनों बातें मेल नहीं खातीं, इसलिए दूसरा Form भरने से पहले RRC से पूछ लें। चयन हर हाल में एक ही Seat पर होगा।"
+    },
+    {
+      "q": "DV के लिए बुलावा आया तो क्या चयन पक्का है?",
+      "a": "नहीं। Seat से डेढ़ गुना लोग DV में बुलाए जाते हैं। आखिरी चयन Merit, कागज़ की जाँच और Medical के बाद उतने ही लोगों का होगा जितनी Seat हैं।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "RRC Eastern Railway का Notice RRC/ER/Act Apprentices/2026-27",
+      "url": "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
+      "date": "2026-12-15"
+    },
+    {
+      "name": "RRC Eastern Railway का Notice Board",
+      "url": "https://www.rrcer.org/notice_board.html",
+      "date": ""
+    },
+    {
+      "name": "Online Form का Instructions Page (Notice Board से जुड़ा)",
+      "url": "https://rrcrecruit.co.in/ActAprt2627Lv01/",
+      "date": ""
+    },
+    {
+      "name": "RRC Eastern Railway का Contact Page",
+      "url": "https://www.rrcer.org/contacts.html",
+      "date": ""
+    },
+    {
+      "name": "मुंगेर ज़िला प्रशासन: Subdivision और Block की सूची (जमालपुर कहाँ है)",
+      "url": "https://munger.nic.in/subdivision-blocks/",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": ""
+}

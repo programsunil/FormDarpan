@@ -1,0 +1,518 @@
+{
+  "slug": "rrc-western-railway-apprentice-2026-27",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "title": "RRC WR Apprentice 2026-27: 6,473 पद, Last Date 23 जनवरी",
+  "titleHi": "पश्चिम रेलवे में Act Apprentice की Training, साल 2026-27",
+  "shortTitle": "Western Railway Apprentice 2026-27 (6,473 पद)",
+  "org": "RRC Western Railway (पश्चिम रेलवे), मुंबई",
+  "advtNo": "RRC/WR/02/2026 Apprentice",
+  "state": "all-india",
+  "quals": [
+    "iti"
+  ],
+  "exam": "rrc-wr-apprentice-2026",
+  "totalPosts": 6473,
+  "summary": "पश्चिम रेलवे के 6 Division, 7 Workshop और मुंबई के Head Quarter Office में Act Apprentice की 6,473 Training Seat हैं। 10वीं में 50% अंक और उसी Trade का ITI, दोनों चाहिए, और दोनों 23 दिसंबर 2026 तक पास होने चाहिए। Online Form 23 जनवरी 2027 को शाम 5 बजे तक भरा जाएगा। यह 1 साल की Training है, पक्की नौकरी नहीं।",
+  "dates": {
+    "applyStart": "2026-12-24",
+    "applyEnd": "2027-01-23",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Form शुरू होने का समय",
+      "text": "24 दिसंबर 2026, सुबह 11:00 बजे"
+    },
+    {
+      "label": "Form बंद होने का समय",
+      "text": "23 जनवरी 2027, शाम 5:00 बजे"
+    },
+    {
+      "label": "10वीं और ITI इस तारीख तक पास हों (Notice की तारीख)",
+      "text": "23 दिसंबर 2026"
+    },
+    {
+      "label": "Merit List और Document Verification",
+      "text": "Notice में तारीख नहीं दी गई"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General, OBC, EWS (महिला और PwBD को छोड़कर)",
+      "amount": "₹100"
+    },
+    {
+      "label": "SC, ST, PwBD और सभी महिलाएँ",
+      "amount": "₹0 (Fee नहीं)"
+    }
+  ],
+  "feeNote": "Fee वापस नहीं होती। Payment सिर्फ Online है: Debit Card, Credit Card, UPI या Internet Banking। Bank का Transaction Charge लगे तो वह आपको देना है। Fee की अलग Last Date Notice में नहीं दी गई, इसलिए Form और Fee दोनों 23 जनवरी 2027 को शाम 5 बजे से पहले पूरे करें।",
+  "age": {
+    "asOn": "2027-01-23",
+    "maxOn": "",
+    "min": 15,
+    "max": 24,
+    "note": "23 जनवरी 2027 को 15 साल पूरे हों और 24 साल पूरे न हुए हों। Upper Age में छूट: SC/ST को 5 साल, OBC को 3 साल, PwBD को 10 साल। भूतपूर्व सैनिक को सेना में सेवा के साल (ज़्यादा से ज़्यादा 10) और ऊपर से 3 साल, अगर कम से कम 6 महीने लगातार सेवा की हो। जो भूतपूर्व सैनिक इसी कोटे से सरकारी Civil नौकरी पा चुके हैं, उन्हें यह छूट नहीं है। किस तारीख के बीच जन्म होना चाहिए, यह नीचे की Table में है।"
+  },
+  "tables": [
+    {
+      "title": "जन्मतिथि इन तारीखों के बीच हो (दोनों तारीखें शामिल)",
+      "head": [
+        "वर्ग",
+        "इस तारीख से",
+        "इस तारीख तक"
+      ],
+      "rows": [
+        [
+          "General (UR) और EWS",
+          "24 जनवरी 2003",
+          "23 जनवरी 2012"
+        ],
+        [
+          "OBC",
+          "24 जनवरी 2000",
+          "23 जनवरी 2012"
+        ],
+        [
+          "SC और ST",
+          "24 जनवरी 1998",
+          "23 जनवरी 2012"
+        ],
+        [
+          "PwBD: General और EWS",
+          "24 जनवरी 1993",
+          "23 जनवरी 2012"
+        ],
+        [
+          "PwBD: OBC",
+          "24 जनवरी 1990",
+          "23 जनवरी 2012"
+        ],
+        [
+          "PwBD: SC और ST",
+          "24 जनवरी 1988",
+          "23 जनवरी 2012"
+        ]
+      ]
+    },
+    {
+      "title": "किस Division या Workshop में कितने पद (Training Seat)",
+      "head": [
+        "Division / Workshop",
+        "कुल पद",
+        "General (UR)",
+        "SC",
+        "ST",
+        "OBC",
+        "EWS"
+      ],
+      "rows": [
+        [
+          "Mumbai Central Division (BCT)",
+          "1,514",
+          "606",
+          "229",
+          "114",
+          "407",
+          "158"
+        ],
+        [
+          "Ahmedabad Division (ADI)",
+          "1,272",
+          "514",
+          "197",
+          "89",
+          "340",
+          "132"
+        ],
+        [
+          "Vadodara Division (BRC)",
+          "715",
+          "292",
+          "108",
+          "52",
+          "186",
+          "77"
+        ],
+        [
+          "Ratlam Division (RTM)",
+          "651",
+          "270",
+          "103",
+          "42",
+          "171",
+          "65"
+        ],
+        [
+          "Bhavnagar Division (BVP)",
+          "342",
+          "146",
+          "49",
+          "22",
+          "90",
+          "35"
+        ],
+        [
+          "Rajkot Division (RJT)",
+          "330",
+          "140",
+          "48",
+          "19",
+          "89",
+          "34"
+        ],
+        [
+          "Lower Parel Workshop (PL)",
+          "626",
+          "253",
+          "95",
+          "49",
+          "167",
+          "62"
+        ],
+        [
+          "Dahod Workshop (DHD)",
+          "428",
+          "173",
+          "65",
+          "31",
+          "115",
+          "44"
+        ],
+        [
+          "Bhavnagar Workshop (BVP)",
+          "181",
+          "73",
+          "26",
+          "15",
+          "48",
+          "19"
+        ],
+        [
+          "Mahalaxmi Workshop (MX)",
+          "162",
+          "65",
+          "24",
+          "12",
+          "43",
+          "18"
+        ],
+        [
+          "Sabarmati Engineering Workshop (SBI)",
+          "100",
+          "40",
+          "16",
+          "8",
+          "24",
+          "12"
+        ],
+        [
+          "Pratapnagar Workshop (PRTN)",
+          "79",
+          "32",
+          "12",
+          "6",
+          "21",
+          "8"
+        ],
+        [
+          "Head Quarter Office, Mumbai",
+          "48",
+          "19",
+          "8",
+          "3",
+          "13",
+          "5"
+        ],
+        [
+          "Sabarmati Signal Workshop (SBI)",
+          "25",
+          "8",
+          "4",
+          "3",
+          "7",
+          "3"
+        ],
+        [
+          "कुल",
+          "6,473",
+          "2,631",
+          "984",
+          "465",
+          "1,721",
+          "672"
+        ]
+      ]
+    },
+    {
+      "title": "किस Trade में कितने पद, कौन सा ITI चाहिए और Seat कहाँ हैं (W/S मतलब Workshop, बाकी नाम Division के हैं)",
+      "head": [
+        "Trade",
+        "कुल पद",
+        "ITI इस Trade में हो",
+        "कहाँ कितनी Seat"
+      ],
+      "rows": [
+        [
+          "Fitter",
+          "1,858",
+          "Fitter",
+          "Mumbai 363, Ahmedabad 350, Vadodara 151, Ratlam 126, Rajkot 83, Bhavnagar 74, Lower Parel W/S 290, Dahod W/S 259, Bhavnagar W/S 63, Pratapnagar W/S 54, Sabarmati Engg W/S 35, Sabarmati Signal W/S 10"
+        ],
+        [
+          "Electrician",
+          "1,377",
+          "Electrician",
+          "Mumbai 492, Ahmedabad 226, Vadodara 151, Ratlam 139, Rajkot 44, Bhavnagar 38, Mahalaxmi W/S 130, Bhavnagar W/S 65, Dahod W/S 48, Lower Parel W/S 44"
+        ],
+        [
+          "Welder",
+          "554",
+          "Welder",
+          "Mumbai 78, Ahmedabad 71, Vadodara 50, Ratlam 33, Bhavnagar 24, Rajkot 19, Lower Parel W/S 112, Dahod W/S 80, Bhavnagar W/S 29, Sabarmati Engg W/S 25, Pratapnagar W/S 20, Sabarmati Signal W/S 7, Mahalaxmi W/S 6"
+        ],
+        [
+          "Electronics Mechanic",
+          "319",
+          "Electronics Mechanic",
+          "Mumbai 112, Ahmedabad 74, Vadodara 45, Ratlam 42, Bhavnagar 27, Rajkot 19"
+        ],
+        [
+          "PASAA (Programming & System Administration Assistant)",
+          "315",
+          "Computer Operator and Programming Assistant (COPA)",
+          "Ahmedabad 46, Mumbai 36, Ratlam 36, Vadodara 33, Bhavnagar 23, Rajkot 21, Head Quarter 30, Dahod W/S 30, Lower Parel W/S 28, Mahalaxmi W/S 16, Bhavnagar W/S 16"
+        ],
+        [
+          "Painter (General)",
+          "298",
+          "Painter (General)",
+          "Vadodara 67, Mumbai 57, Ahmedabad 54, Ratlam 49, Bhavnagar 27, Rajkot 24, Lower Parel W/S 20"
+        ],
+        [
+          "Mechanic (Diesel)",
+          "259",
+          "Diesel Mechanic",
+          "Ahmedabad 156, Mumbai 60, Ratlam 15, Bhavnagar 7, Rajkot 6, Vadodara 5, Sabarmati Engg W/S 10"
+        ],
+        [
+          "Carpenter",
+          "245",
+          "Carpenter",
+          "Mumbai 51, Ahmedabad 45, Vadodara 39, Ratlam 39, Rajkot 21, Bhavnagar 20, Lower Parel W/S 30"
+        ],
+        [
+          "Wireman",
+          "234",
+          "Wireman या Electrician",
+          "Mumbai 68, Ahmedabad 50, Vadodara 45, Ratlam 41, Rajkot 15, Bhavnagar 15"
+        ],
+        [
+          "Pipe Fitter",
+          "204",
+          "Plumber या Pipe Fitter",
+          "Ahmedabad 40, Ratlam 39, Mumbai 35, Vadodara 35, Rajkot 16, Bhavnagar 15, Lower Parel W/S 24"
+        ],
+        [
+          "Mechanic Refrigeration & AC",
+          "196",
+          "Mechanic Refrigeration & AC",
+          "Mumbai 48, Ahmedabad 33, Ratlam 15, Vadodara 14, Rajkot 13, Bhavnagar 11, Lower Parel W/S 62"
+        ],
+        [
+          "Plumber",
+          "136",
+          "Plumber",
+          "Mumbai 35, Vadodara 30, Ahmedabad 25, Ratlam 25, Bhavnagar 11, Rajkot 10"
+        ],
+        [
+          "COPA",
+          "105",
+          "Trade की सूची में COPA अलग से नहीं है, नीचे \"Table के बारे में\" पढ़ें",
+          "Ahmedabad 24, Ratlam 22, Mumbai 17, Vadodara 16, Bhavnagar 16, Rajkot 10"
+        ],
+        [
+          "Forger & Heat Treater",
+          "93",
+          "Forger and Heat Treater",
+          "Ahmedabad 24, Mumbai 21, Bhavnagar 15, Ratlam 12, Rajkot 12, Vadodara 9"
+        ],
+        [
+          "Draftsman (Civil)",
+          "86",
+          "Draftsman (Civil)",
+          "Mumbai 16, Ahmedabad 16, Rajkot 16, Bhavnagar 16, Vadodara 11, Ratlam 11"
+        ],
+        [
+          "Turner",
+          "82",
+          "Turner",
+          "Ahmedabad 30, Mumbai 7, Mahalaxmi W/S 10, Lower Parel W/S 8, Bhavnagar W/S 8, Sabarmati Signal W/S 8, Dahod W/S 6, Pratapnagar W/S 5"
+        ],
+        [
+          "Stenographer",
+          "40",
+          "Stenography (English)",
+          "Mumbai 7, Vadodara 5, Ahmedabad 3, Ratlam 3, Bhavnagar 3, Rajkot 1, Head Quarter 18"
+        ],
+        [
+          "Machinist",
+          "27",
+          "Machinist",
+          "Ahmedabad 5, Vadodara 4, Lower Parel W/S 8, Dahod W/S 5, Sabarmati Engg W/S 5"
+        ],
+        [
+          "Machinist (Grinder)",
+          "25",
+          "Turner, Machinist या Machinist (Grinder)",
+          "Sabarmati Engg W/S 25"
+        ],
+        [
+          "Mechanic (Motor Vehicle)",
+          "14",
+          "Mechanic (Motor Vehicle)",
+          "Mumbai 5, Vadodara 5, Ratlam 4"
+        ],
+        [
+          "Mechanic Auto Electrical and Electronics",
+          "6",
+          "Mechanic Auto Electrical and Electronics",
+          "Mumbai 6"
+        ],
+        [
+          "कुल",
+          "6,473",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "कोई लिखित Exam या Interview नहीं है। चयन सिर्फ Merit List से होगा।",
+    "Merit ऐसे बनेगी: 10वीं का प्रतिशत और ITI का प्रतिशत जोड़कर आधा किया जाएगा। दोनों का वज़न बराबर है। समझने के लिए हमारा उदाहरण: 10वीं में 60% और ITI में 80% हो तो Merit 70% बनेगी।",
+    "10वीं का प्रतिशत Marksheet के सभी विषयों के अंक जोड़कर निकालना है, Optional और Additional विषय भी। \"Best of Five\" नहीं चलेगा। CGPA मिला है तो उसे अंकों में बदलकर प्रतिशत भरें।",
+    "ITI का प्रतिशत उसी Trade के सभी Semester की Consolidated Marksheet या Provisional National Trade Certificate से लिया जाएगा।",
+    "दो लोगों के अंक बराबर हों तो ज़्यादा उम्र वाले को पहले रखेंगे। जन्मतिथि भी एक हो तो जिसने 10वीं पहले पास की, उसे।",
+    "आपने जो Division या Workshop चुना, वही अपनी Trade और वर्ग के हिसाब से Merit List बनाकर बुलाएगा। किसी जगह लोग कम पड़े तो Western Railway उम्मीदवारों को दूसरे Division या Workshop में भेज सकता है।",
+    "ज़रूरी सूचनाएँ RRC की Website पर आएँगी। Email और SMS सिर्फ चुने गए उम्मीदवारों को जाएगा, इसलिए Website भी देखते रहें।",
+    "Document Verification: असली कागज़ और Medical Certificate के साथ उसी Division या Workshop में जाना होगा। Standby List वालों को तभी बुलाया जाएगा जब ऊपर के लोग न आएँ, Medical में Unfit हों या उनका Form रद्द हो।",
+    "चुने जाने पर Training से पहले Apprenticeship Contract पर दस्तखत होंगे। उम्र 18 साल से कम है तो Contract Guardian करेंगे।"
+  ],
+  "howTo": [
+    "rrc-wr.com खोलें। \"Notification for Engagement of Apprentices for the year 2026-27\" के नीचे \"Click here to Apply Online\" दबाएँ।",
+    "नए हैं तो \"Are you a New Applicant?\" के सामने \"Click here to Register\" दबाएँ। State, पहचान पत्र, नाम, पिता का नाम, वर्ग, Email, Mobile Number और जन्मतिथि भरें। नाम, पिता का नाम और जन्मतिथि ठीक वैसे ही लिखें जैसे 10वीं के Certificate में हैं।",
+    "Aadhaar Number (12 अंक) तैयार रखें। Aadhaar Card नहीं आया है तो Enrolment Slip वाली 28 अंकों की ID चलेगी।",
+    "उसी Page पर \"Application for Designated Trade\" और \"ITI Pass Trade\" चुनें, सारी जानकारी दोबारा पढ़ें, फिर \"Next\" दबाएँ। COPA का ITI है तो List में \"Programming & System Administration Assistant (PASSA)\" चुनें, COPA नाम की अलग Trade वहाँ नहीं है। आपका ITI Trade List में नहीं है तो आप इस भर्ती के योग्य नहीं हैं।",
+    "Email पर आए Registration ID और Password से Login करें। Email न मिले तो Spam Folder देखें, फिर Login Page पर \"Click here to get Registration Email\" दबाएँ।",
+    "Division या Workshop चुनें। सिर्फ एक चुन सकते हैं और बाद में बदल नहीं सकते, इसलिए पहले ऊपर की Table में देख लें कि आपके Trade और वर्ग की Seat वहाँ है। इसके बाद 10वीं और ITI के अंक Marksheet देखकर भरें।",
+    "Photo Upload करें: रंगीन, 3 महीने से पुरानी नहीं, 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB से 70 KB। सामने से चेहरा साफ हो, टोपी और धूप का चश्मा नहीं। Signature: 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB से 30 KB।",
+    "नीचे Documents वाली सूची के कागज़ Scan करके Upload करें। Scan से पहले हर कागज़ की Copy पर खुद दस्तखत करें (Self-attested)। ज़रूरी कागज़ Upload नहीं हुए तो Form रद्द होगा, और Document Verification के दिन नया कागज़ नहीं लिया जाएगा।",
+    "Fee भरने से पहले पूरा Form दोबारा पढ़ें। Notice के अनुसार इसके बाद बदलाव नहीं होगा। पैसा कट जाए पर Form Download न हो तो \"Verify Payment\" दबाएँ। Payment पूरा नहीं हुआ तो फिर Login करके Fee भरें।",
+    "Form की PDF Download करके Print रख लें। RRC को डाक से कुछ नहीं भेजना है। Form में दिक्कत आए तो Page के ऊपर \"Log Issue\" बटन है। Website पर Helpline Number 02267643649 लिखा है।"
+  ],
+  "documents": [
+    "10वीं की Marksheet",
+    "जन्मतिथि के लिए 10वीं का Certificate, या वह Marksheet जिसमें जन्मतिथि लिखी हो",
+    "ITI की सभी Semester वाली Consolidated Marksheet, या Provisional National Trade Certificate जिसमें अंक हों",
+    "NCVT या SCVT का National Trade Certificate, या Provisional National Trade Certificate। Provisional के लिए English Notice में सिर्फ NCVT लिखा है और हिंदी Notice में NCVT/SCVT दोनों। आपके पास SCVT का Provisional है तो पहले RRC से पूछ लें",
+    "SC/ST: Caste Certificate, केंद्र सरकार वाले Format में (Annexure B)",
+    "OBC: Caste Certificate और Non-Creamy Layer Certificate, केंद्र सरकार वाले Format में (Annexure C)। यह 1 अप्रैल 2026 या उसके बाद का बना हो और साल 2026-27 के लिए मान्य हो। साथ में Self-Declaration (Annexure D) भी भरकर Upload करना है",
+    "EWS: Income and Asset Certificate (Annexure H), जो 23 जनवरी 2027 तक आपके पास हो और Form में Upload हो। परिवार की सालाना आमदनी ₹8 लाख से कम होनी चाहिए",
+    "PwBD: Medical Board का Disability Certificate (Annexure E और F)",
+    "भूतपूर्व सैनिक का Discharge Certificate। सैनिक के बच्चों के लिए माता या पिता का Discharge या Serving Certificate",
+    "रंगीन Photo और Signature, ऊपर लिखे Size में। वही Photo 2 और बनवाकर रखें, Document Verification में लगेंगी",
+    "Document Verification के दिन: सभी असली कागज़, हर एक की 2 Self-attested Photocopy, असली Aadhaar Card और Medical Certificate (Annexure G)",
+    "कोई Certificate हिंदी या English में नहीं है तो उसका Attested अनुवाद भी लगाएँ"
+  ],
+  "body": "## पहले यह समझ लें\n- यह Apprentices Act, 1961 के तहत 1 साल की Training है। Notice के Para 10.4 में लिखा है कि रेलवे में Training लेने वाले का इस Training के आधार पर नौकरी का कोई दावा नहीं होगा। Notice के शब्द: \"shall have no claim for employment in Railways based on such training\"।\n- एक फायदा Notice में लिखा है: रेलवे की Level-1 की सीधी भर्ती में 20% तक पद उन्हें पहले दिए जाते हैं जिन्होंने रेलवे में Apprentice Training पूरी की हो और जिनके पास National Apprenticeship Certificate (NAC) हो। उस भर्ती की बाकी शर्तें फिर भी पूरी करनी होंगी।\n- Seat की संख्या अभी अंतिम नहीं है। Notice के अनुसार चयन के समय यह घट या बढ़ सकती है।\n- कुल 6,473 Seat के अंदर ही PwBD के लिए 256 और भूतपूर्व सैनिक कोटे के लिए 183 Seat हैं। ये अलग से नहीं जुड़तीं। भूतपूर्व सैनिक कोटे में सैनिकों के बच्चे भी आते हैं।\n\n## Qualification\n- 10वीं पास (10+2 System), कुल अंक कम से कम 50%, मान्यता वाले Board से।\n- साथ में उसी Trade का ITI Certificate, NCVT या SCVT से। किस Trade के लिए कौन सा ITI चलेगा, यह ऊपर की Table में है।\n- दोनों 23 दिसंबर 2026 तक पास हों।\n\n## कौन Form नहीं भर सकता\n- जिनका 10वीं या ITI का Result 23 दिसंबर 2026 तक नहीं आया था। ITI के आखिरी Semester वाले भी इसी में आते हैं।\n- जिनके 10वीं में कुल 50% से कम अंक हैं। इस शर्त में किसी वर्ग के लिए छूट Notice में नहीं लिखी है।\n- जो ITI में Fail हैं।\n- Diploma और Engineering Degree वाले। उनके लिए Apprentice की अलग योजना है।\n\n## Stipend और Training\n- Training 1 साल की है। Stipend Railway Board के नियम से मिलेगा, पर कितने रुपये, यह Notice में नहीं दिया गया।\n- Hostel नहीं मिलेगा, रहने का इंतज़ाम खुद करना है। Document Verification में आने-जाने का खर्च भी नहीं मिलता।\n- Training के दौरान और उसी की वजह से हुई दुर्घटना में चोट लगे तो इलाज मुफ्त है।\n- Contract की शर्तें तोड़कर Training बीच में छोड़ी तो 3 महीने के आखिरी Stipend जितनी रकम देनी पड़ सकती है। जान-बूझकर Training से गायब रहे तो Training का पूरा खर्च और मिला हुआ Stipend लौटाना पड़ सकता है।\n- चुने जाने के बाद Trade, Division या Workshop नहीं बदलेगा।\n- आखिर में Trade की जाँच परीक्षा पास करने पर National Council का Certificate मिलता है।\n\n## Medical में क्या देखेंगे\n- लंबाई कम से कम 137 cm, वज़न कम से कम 25.4 kg और सीने का फुलाव कम से कम 3.8 cm। इनमें कमी हो तब भी सरकारी डॉक्टर उस Trade के लिए लिखकर Fit बता दे तो लिया जा सकता है।\n- Medical Certificate Annexure G के Format में सरकारी अस्पताल के Gazetted डॉक्टर से बनेगा, जो Assistant Surgeon से नीचे के पद का न हो।\n- PwBD उम्मीदवार Notice का Page 5 और 6 देखें। वहाँ लिखा है कि किस Trade में कौन सी दिव्यांगता मान्य है। उससे अलग दिव्यांगता पर PwBD का लाभ नहीं मिलेगा।\n\n## वर्ग और Certificate\n- SC, ST, OBC या EWS का सही Certificate नहीं लगाया तो उस वर्ग का लाभ नहीं मिलेगा। General की सभी शर्तें पूरी हों तो Form General में गिना जाएगा।\n- SC की Seat खाली रहे तो ST से और ST की खाली रहे तो SC से भरेंगे। उसके बाद भी बची Seat, और OBC व EWS की खाली Seat, General में जाएँगी।\n\n## Table के बारे में\n- Division और Trade के जोड़ हमने Notice के Annexure A से खुद मिलाए। कुल 6,473 ठीक बैठता है। Rajkot Division की 4 पंक्तियों में (Carpenter, Pipe Fitter, Wireman, Forger) Notice की अपनी दो संख्याओं में 1 का फर्क है। हमने \"Slots Allotted\" वाली संख्या ली है।\n- COPA की 105 Seat Annexure A में P. Way विभाग के नीचे छपी हैं। पर Notice की Trade सूची में और Form की List में COPA नाम की अलग Trade नहीं है। COPA का ITI वहाँ \"Programming & System Administration Assistant\" के लिए माँगा गया है। Annexure A और Form में इसे PASSA लिखा है। 105 Seat किस Trade में गिनी जाएँगी, यह Notice में साफ नहीं है।\n- Notice में Division और Workshop के छोटे नाम (BCT, PL, DHD) छपे हैं। पूरे नाम Western Railway की Website से लिए हैं।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: Registration और Login",
+      "url": "https://www.rrc-wr.com/tradeapp/Login/index",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice, English (PDF, 27 Page, Seat की Table इसी में है)",
+      "url": "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice हिंदी में (PDF, 15 Page, Seat की Table इसमें नहीं है)",
+      "url": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "RRC Western Railway की Website",
+      "url": "https://www.rrc-wr.com/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "क्या Apprentice बनने पर रेलवे में पक्की नौकरी मिल जाती है?",
+      "a": "नहीं। यह 1 साल की Training है और Notice साफ कहता है कि इससे रेलवे में नौकरी का दावा नहीं बनता। Training पूरी करके NAC पाने वालों को Level-1 की सीधी भर्ती में 20% तक पदों पर पहले मौका मिलता है, पर उस भर्ती की शर्तें पूरी करनी होती हैं।"
+    },
+    {
+      "q": "मेरा ITI का Result अभी नहीं आया है, क्या Form भर सकता हूँ?",
+      "a": "नहीं। 10वीं और ITI दोनों 23 दिसंबर 2026 तक पास होने चाहिए। जिनका Result उस दिन तक नहीं आया था, वे योग्य नहीं हैं।"
+    },
+    {
+      "q": "क्या बिहार और UP के लोग भर सकते हैं?",
+      "a": "Notice में किसी राज्य का निवासी होने की शर्त नहीं है। Registration Form में State की List में बिहार और उत्तर प्रदेश दोनों हैं। ध्यान रखें कि Training पश्चिम रेलवे की जगहों पर होगी, जैसे मुंबई, अहमदाबाद, वडोदरा, रतलाम, और Hostel नहीं मिलेगा।"
+    },
+    {
+      "q": "क्या एक से ज़्यादा Form भर सकते हैं?",
+      "a": "एक Trade के लिए एक ही Form और उसमें एक ही Division या Workshop। दो Trade में ITI है तो हर Trade का अलग Form भर सकते हैं। एक ही Trade में जानकारी बदलकर दो Form भरे तो सभी रद्द होंगे। Mumbai Division और Head Quarter Office के Stenographer और PASAA के लिए एक ही Form काफी है।"
+    },
+    {
+      "q": "Form जमा करने के बाद गलती सुधार सकते हैं?",
+      "a": "Notice में लिखा है कि Fee भरने के बाद बदलाव नहीं होगा। Website के Login Page पर \"Edit your Submitted Application\" का Link भी है। पिछले साल (2025-26) की FAQ में RRC ने लिखा था कि Form जमा करने के बाद इसी Link से जानकारी सुधार सकते हैं, पर इस साल के Notice में ऐसा नहीं लिखा है। इसलिए Fee भरने से पहले ही सब जाँच लें।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "RRC Western Railway का Notice RRC/WR/02/2026 (English)",
+      "url": "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
+      "date": "2026-12-23"
+    },
+    {
+      "name": "वही Notice हिंदी में",
+      "url": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
+      "date": "2026-12-23"
+    },
+    {
+      "name": "Online Form का Login और Registration Page",
+      "url": "https://www.rrc-wr.com/tradeapp/Login/index",
+      "date": ""
+    },
+    {
+      "name": "Western Railway की Website: Division और Workshop के पूरे नाम",
+      "url": "https://oldwr.indianrailways.gov.in/view_section.jsp?lang=0&id=0,1,569",
+      "date": ""
+    },
+    {
+      "name": "RRC Western Railway की FAQ, साल 2025-26 (Registration Email और सुधार वाले Link के लिए)",
+      "url": "https://www.rrc-wr.com/rrwc/Files/2698.pdf",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": ""
+}

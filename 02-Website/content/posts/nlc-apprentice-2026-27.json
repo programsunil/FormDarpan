@@ -1,0 +1,316 @@
+{
+  "slug": "nlc-apprentice-2026-27",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "title": "NLC Apprentice 2026-27: 544 पद, Last Date 6 जनवरी",
+  "titleHi": "NLC India में B.E./B.Tech और Diploma वालों की Training, सिर्फ दक्षिण के 5 राज्यों और पुडुचेरी के लिए",
+  "shortTitle": "NLC Apprentice 2026-27 (544 पद)",
+  "org": "NLC India Limited (NLC)",
+  "advtNo": "L&DC/05/2026",
+  "state": "all-india",
+  "quals": [
+    "diploma",
+    "btech"
+  ],
+  "exam": "nlc-apprentice-2026",
+  "totalPosts": 544,
+  "summary": "यह Form सिर्फ तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक, केरल और पुडुचेरी के उम्मीदवार भर सकते हैं, बिहार और UP के नहीं। NLC India में Engineering Degree वालों के लिए 394 और Diploma वालों के लिए 150, कुल 544 Apprentice Seat हैं। Online Form 6 जनवरी 2027 को शाम 5 बजे तक भरा जाएगा; यह 1 साल की Training है, पक्की नौकरी नहीं।",
+  "dates": {
+    "applyStart": "2026-12-23",
+    "applyEnd": "2027-01-06",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": "2027-01-27"
+  },
+  "tentative": [
+    "resultDate"
+  ],
+  "otherDates": [
+    {
+      "label": "Form शुरू होने का समय",
+      "text": "23 दिसंबर 2026, सुबह 10:00 बजे"
+    },
+    {
+      "label": "Form बंद होने का समय",
+      "text": "6 जनवरी 2027, शाम 5:00 बजे"
+    },
+    {
+      "label": "चुने गए लोगों की List",
+      "text": "27 जनवरी 2027 (Notice में Tentative लिखा है)"
+    },
+    {
+      "label": "Joining",
+      "text": "2 फरवरी 2027 (यह भी Tentative है)"
+    }
+  ],
+  "fees": [
+    {
+      "label": "सभी वर्ग",
+      "amount": "Notice में Fee का ज़िक्र नहीं है"
+    }
+  ],
+  "feeNote": "Notice के 5 Page में कहीं नहीं लिखा कि Fee लगेगी या नहीं लगेगी। Form भरते समय पैसा माँगा जाए तो पहले देख लें कि आप nlcindia.in पर ही हैं, और शक हो तो NLC के फोन नंबर 04142-215062 पर पूछ लें।",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": "Notice में उम्र की कोई संख्या नहीं दी गई। उसमें सिर्फ इतना लिखा है कि Age Limit Apprenticeship Rules के अनुसार होगी। उम्र किस दिन गिनी जाएगी और किस वर्ग को कितनी छूट मिलेगी, यह भी Notice में नहीं दिया गया। जन्मतिथि 10वीं की Marksheet से देखी जाएगी।"
+  },
+  "tables": [
+    {
+      "title": "किस Branch में कितनी Seat",
+      "head": [
+        "Branch",
+        "Graduate Apprentice (Degree)",
+        "Technician Apprentice (Diploma)",
+        "कुल"
+      ],
+      "rows": [
+        [
+          "Mechanical Engineering",
+          "88",
+          "47",
+          "135"
+        ],
+        [
+          "Electrical Engineering",
+          "86",
+          "44",
+          "130"
+        ],
+        [
+          "Civil Engineering",
+          "30",
+          "10",
+          "40"
+        ],
+        [
+          "Instrumentation Engineering",
+          "15",
+          "10",
+          "25"
+        ],
+        [
+          "Chemical Engineering",
+          "20",
+          "-",
+          "20"
+        ],
+        [
+          "Mining Engineering",
+          "46",
+          "16",
+          "62"
+        ],
+        [
+          "Computer Science Engineering",
+          "59",
+          "9",
+          "68"
+        ],
+        [
+          "Electronics & Communication Engineering",
+          "26",
+          "10",
+          "36"
+        ],
+        [
+          "Information Technology",
+          "24",
+          "-",
+          "24"
+        ],
+        [
+          "Pharmacist",
+          "-",
+          "4",
+          "4"
+        ],
+        [
+          "कुल",
+          "394",
+          "150",
+          "544"
+        ]
+      ]
+    },
+    {
+      "title": "Stipend और Training",
+      "head": [
+        "किसके लिए",
+        "हर महीने Stipend",
+        "इसमें सरकार का हिस्सा (DBT से)",
+        "समय"
+      ],
+      "rows": [
+        [
+          "Graduate Apprentice",
+          "₹16,678",
+          "₹6,150",
+          "1 साल"
+        ],
+        [
+          "Technician Apprentice",
+          "₹13,974",
+          "₹5,450",
+          "1 साल"
+        ]
+      ]
+    },
+    {
+      "title": "Upload करने वाली File और उनका Size",
+      "head": [
+        "Document",
+        "File",
+        "Size"
+      ],
+      "rows": [
+        [
+          "Passport साइज़ रंगीन Photo (3.5 cm चौड़ी, 4.5 cm ऊँची)",
+          "JPEG",
+          "50 KB"
+        ],
+        [
+          "Signature",
+          "JPEG",
+          "50 KB"
+        ],
+        [
+          "Transfer Certificate (TC)",
+          "PDF या JPEG",
+          "50 KB"
+        ],
+        [
+          "Aadhaar Card",
+          "PDF या JPEG",
+          "250 KB"
+        ],
+        [
+          "10वीं और 12वीं की Marksheet",
+          "PDF या JPEG",
+          "250 KB"
+        ],
+        [
+          "Degree, Diploma या Provisional Certificate और सभी Marksheet",
+          "एक ही PDF में जोड़कर",
+          "250 KB"
+        ],
+        [
+          "CGPA/OGPA को प्रतिशत में बदलने का Certificate",
+          "PDF या JPEG",
+          "250 KB"
+        ],
+        [
+          "SC, ST, OBC या EWS का Certificate",
+          "PDF या JPEG",
+          "250 KB"
+        ],
+        [
+          "Disability Certificate (जिस पर लागू हो)",
+          "PDF या JPEG",
+          "250 KB"
+        ],
+        [
+          "Ex-Servicemen Certificate (जिस पर लागू हो)",
+          "PDF या JPEG",
+          "250 KB"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "चयन Degree या Diploma में मिले अंकों के प्रतिशत से होगा। लिखित Exam या Interview का ज़िक्र Notice में नहीं है।",
+    "प्रतिशत उसी तरीके से निकलेगा जो आपकी University या Institute अपनाती है। CGPA या Grade मिला है तो उसे भी आपकी University के नियम से बदला जाएगा।",
+    "University का अपना कोई नियम न हो तभी यह तरीका लगेगा: CGPA या Grade को 10 से गुणा। अंक Semester या साल के हिसाब से मिले हों तो दूसरे साल से आखिरी साल तक के प्रतिशत का औसत।",
+    "Cut Off पर दो लोगों का प्रतिशत बराबर हो तो ज़्यादा उम्र वाले को पहले रखा जाएगा।",
+    "चुने गए लोगों की List 27 जनवरी 2027 को और Joining 2 फरवरी 2027 को रखी गई है। दोनों तारीखें Tentative हैं, यानी बदल सकती हैं।"
+  ],
+  "howTo": [
+    "पहले तीन बातें पक्की करें: आप ऊपर लिखे 5 राज्यों या पुडुचेरी से हैं, Degree या Diploma 2022 से 2026 के बीच पास किया है, और NAPS, NATS या PM Internship Scheme में न पहले Training की है, न अभी कर रहे हैं।",
+    "www.nlcindia.in खोलें। Careers में जाकर \"Trainees & Apprentices\" दबाएँ।",
+    "Advt.No. L&DC/05/2026 के नीचे \"Apply Online (Graduate & Technician Apprentices)\" वाला Link दबाएँ।",
+    "Photo तैयार रखें: हाल की, रंगीन, Passport साइज़, 3.5 cm चौड़ी और 4.5 cm ऊँची, JPEG, 50 KB। Signature की Scan कॉपी भी JPEG में, 50 KB।",
+    "TC की File 50 KB की और बाकी Document 250 KB के बनाएँ। पूरी List ऊपर की Table में है। Scan असली कागज़ का करें, Photocopy का नहीं।",
+    "Degree या Diploma Certificate और सभी Semester की Marksheet जोड़कर एक ही PDF बनाएँ। पूरी PDF 250 KB की हो।",
+    "अंक CGPA या OGPA में हैं तो अपनी University या Institute से प्रतिशत वाला Certificate बनवाकर Upload करें।",
+    "आरक्षण चाहिए तो सही Certificate लगाएँ। Certificate नहीं लगाया तो Form General में गिना जाएगा।",
+    "सब कुछ मिलाकर Form 6 जनवरी 2027 को शाम 5 बजे से पहले Submit करें। हमारी सलाह: जमा किए Form की कॉपी अपने पास रखें। Form के अंदर के बाकी चरण Notice में नहीं दिए गए।",
+    "Registration में दिक्कत हो तो Notice में दिया नंबर 04142-215062 है।"
+  ],
+  "documents": [
+    "10वीं (SSLC) की Marksheet, जन्मतिथि के लिए",
+    "12वीं (HSC) की Marksheet। Diploma 10वीं के बाद किया हो और 12वीं न की हो तो क्या लगाना है, यह Notice में नहीं दिया गया",
+    "Degree या Diploma की सभी Semester की Marksheet, या एक Consolidated Marksheet",
+    "Degree, Diploma या Provisional Certificate",
+    "2026 में Course पूरा किया पर Provisional Certificate नहीं मिला: Temporary Provisional Certificate। इसका Format Notice के Page 5 पर है। यह College के Letterhead पर हो और Principal के Signature और मुहर हों",
+    "CGPA/OGPA को प्रतिशत में बदलने का Certificate, University या Institute से",
+    "Transfer Certificate (TC)",
+    "Aadhaar Card",
+    "SC, ST या EWS का Certificate, सरकार के तय Format में",
+    "OBC (Non-Creamy Layer) का Certificate, जो 1 अप्रैल 2026 से 31 मार्च 2027 तक मान्य हो",
+    "PwBD के लिए Disability Certificate",
+    "Ex-Servicemen कोटे का दावा हो तो उसका Certificate (Notice में Wards of Ex-Servicemen लिखा है, यानी भूतपूर्व सैनिक के बच्चे)",
+    "रंगीन Photo और Signature"
+  ],
+  "body": "## पहले यह समझ लें\n- यह भर्ती पूरे देश के लिए खुली नहीं है। Notice में दो जगह लिखा है कि उम्मीदवार तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक, केरल या पुडुचेरी से होने चाहिए।\n- यह 1 साल की Apprentice Training है। Notice साफ कहता है कि Training पूरी करने से NLC में पक्की या अस्थायी, किसी नौकरी का हक नहीं बनता।\n\n- Notice की Table में जोड़ अलग-अलग छपा है: Degree वालों की 394 और Diploma वालों की 150 Seat। कुल 544 हमने जोड़कर लिखा है।\n\n## Qualification\n- Graduate Apprentice: अपनी Branch में Engineering या Technology की Bachelor Degree, Regular और Full-time।\n- Technician Apprentice: अपनी Branch में Engineering या Technology का Diploma, Regular और Full-time।\n- Exam 2022, 2023, 2024, 2025 या 2026 में पास किया हो।\n- कम से कम कितने अंक चाहिए, यह Notice में नहीं दिया गया। चयन अंकों से होना है, इसलिए ज़्यादा प्रतिशत वाले पहले आएँगे।\n- Pharmacist की 4 Seat Diploma वालों में हैं, पर Pharmacy की पढ़ाई की शर्त Notice में अलग से नहीं लिखी है।\n\n## कौन Form नहीं भर सकता\n- इन 5 राज्यों और पुडुचेरी से बाहर के उम्मीदवार।\n- जिन्होंने 2022 से पहले Degree या Diploma पास किया।\n- जिनकी पढ़ाई Regular और Full-time नहीं थी।\n- जो NAPS, NATS या PM Internship Scheme में Training कर चुके हैं या अभी कर रहे हैं, चाहे NLC में या कहीं और।\n\n## वर्ग और आरक्षण\n- SC, ST, OBC, EWS, PwBD और Ex-Servicemen को आरक्षण Apprentices Act के अनुसार मिलेगा।\n- किस वर्ग की कितनी Seat है, यह Notice में नहीं दिया गया।\n\n## Notice में ये बातें नहीं हैं\n- Training किस शहर या किस खदान में होगी।\n- रहने की जगह या Hostel मिलेगा या नहीं।\n- Form जमा होने के बाद सुधार का मौका मिलेगा या नहीं।",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: NLC की Website, Careers में \"Trainees & Apprentices\"",
+      "url": "https://www.nlcindia.in/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "पूरा Notice, English (PDF, 5 Page)",
+      "url": "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/100925",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "NLC India की Website",
+      "url": "https://www.nlcindia.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "क्या बिहार या UP के लोग NLC Apprentice का Form भर सकते हैं?",
+      "a": "नहीं। Notice के अनुसार उम्मीदवार तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक, केरल या पुडुचेरी से होने चाहिए।"
+    },
+    {
+      "q": "मैं बिहार से हूँ पर B.Tech तमिलनाडु से किया है। क्या मैं भर सकता हूँ?",
+      "a": "Notice में सिर्फ इतना लिखा है कि उम्मीदवार इन राज्यों से हों। सिर्फ वहाँ पढ़ाई करना काफी है या नहीं, यह नहीं दिया गया। Form भरने से पहले NLC से 04142-215062 पर पूछ लें।"
+    },
+    {
+      "q": "Apprentice के बाद NLC में नौकरी मिलेगी?",
+      "a": "Notice में इसका कोई वादा नहीं है। उसमें लिखा है कि Training पूरी करने से पक्की या अस्थायी नौकरी का हक नहीं बनता।"
+    },
+    {
+      "q": "2026 में पास किया है पर Certificate नहीं मिला। क्या करूँ?",
+      "a": "College से Temporary Provisional Certificate बनवाकर लगा सकते हैं। Format Notice के Page 5 पर है। यह College के Letterhead पर हो और Principal के Signature और मुहर हों। जो अभी आखिरी Semester में हैं और पास नहीं हुए, उनके लिए यह छूट नहीं लिखी है।"
+    },
+    {
+      "q": "चयन कैसे होगा, Exam देना पड़ेगा?",
+      "a": "चयन Degree या Diploma के प्रतिशत से होगा। Exam या Interview का ज़िक्र Notice में नहीं है। दो लोगों का प्रतिशत बराबर हो तो ज़्यादा उम्र वाला पहले आएगा।"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NLC India का Notice L&DC/05/2026 (English)",
+      "url": "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/100925",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2026-12-28",
+  "checkedBy": "",
+  "createdOn": "2026-12-28",
+  "updatedOn": "2026-12-28",
+  "changes": [],
+  "publishedOn": ""
+}
