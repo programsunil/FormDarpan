@@ -14,7 +14,7 @@ import { strip, notices, listsOf, languages, isList, saysEmpty, saysGone, keysOf
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), UA = 'Mozilla/5.0 (compatible; notice-list-reader/1.0)';
 export const FILE = 'notices.json', LOCK = 'notices.lock';
-const MAX_BYTES = 3e6, WEEK = 7, KEEP = 45, PAGES = 10, MAX_ITEMS = 4000, AT_ONCE = 150, PER_SITE = 300, MAX_SEEN = 8000, SITE_TIME = 100e3, HOUR = 36e5;
+const MAX_BYTES = 3e6, WEEK = 7, KEEP = 45, PAGES = 25, MAX_ITEMS = 4000, AT_ONCE = 150, PER_SITE = 300, MAX_SEEN = 8000, SITE_TIME = 200e3, HOUR = 36e5;
 /** Why a site could not be read, in the words of the panel. */
 export const WHY = { time: 'समय पर जवाब नहीं दिया', net: 'साइट का पता इंटरनेट पर नहीं मिला', certificate: 'सुरक्षा प्रमाणपत्र में गड़बड़ी', refused: 'प्रोग्राम को पढ़ने से मना करती है', gone: 'सूची वाला पेज अब नहीं है', more: 'सूची के आगे के पन्ने पूरे नहीं पढ़े जा सके', server: 'साइट में अंदर की गड़बड़ी', moved: 'किसी अनजान या असुरक्षित पते पर भेज रही है', odd: 'पेज खुला, पर उसकी सूची समझ नहीं आई', spam: 'पेज पर सट्टे जैसे शब्द मिले', many: 'एक साथ बहुत ज़्यादा नए नोटिस, साइट में गड़बड़ी हो सकती है; सब नहीं लिए गए' };
 /** Raise this when the reading of pages changes: every site then begins a new comparison, or old links it now understands would all come up as new. */

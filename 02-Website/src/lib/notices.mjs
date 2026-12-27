@@ -58,14 +58,14 @@ export const JOB = /recruit|vacanc|walk.?in|engagement|appointment|empanel|\bpos
 export const LIST = /recruit|vacanc|career|employment[-_ ]?(?:news|notice)|teacher[-_ ]?appointment|(?:^|[\s/_-])jobs?(?:$|[\s/_-])|भर्ती|भरती|शिक्षक[\s-]*नियोजन|ભરતી|নিয়োগ|নিযুক্তি|ನೇಮಕ|నియామక|ఉద్యోగ|നിയമന|നിയമിക്ക|റിക്രൂട്ട്|ஆட்சேர்ப்பு|வேலைவாய்ப்பு|ਭਰਤੀ|ନିଯୁକ୍ତି/i;
 /** Lists where a vacancy may stand between other notices. */
 const MIXED = /announce|notice[-_ ]?board|public[-_ ]?notice|general[-_ ]?notice|notifications?|advertis|whats?-?new|updates|(?:^|[/_-])notices?(?:$|[/_-])|घोषणा|सूचना|अधिसूचना|विज्ञप्ति|नोटिस|जाहीर|ಪ್ರಕಟಣೆ|പ്രഖ്യാപന|அறிவிப்பு|ਐਲਾਨ|ਨੋਟਿਸ|જાહેરાત|বিজ্ঞপ্তি|বিজ্ঞাপন|জাননী|ବିଜ୍ଞାପନ|ବିଜ୍ଞପ୍ତି|ప్రకటన/i;
-const NEVER = /wp-admin|press|प्रेस|પ્રેસ|పత్రికా|ಪತ್ರಿಕಾ|document-category|admission|सूचना-(?:विज्ञान|केंद्र|का)|informatics|\/quicktabs\/|wp-login|\/login|seniority|holiday|guarantee|employment[-_ ]exchange|right[-_ ]to|अधिकार|अवकाश|tender|निविदा|auction|नीलामी|लिलाव|election|निर्वाचन|निवडणूक|land-?acqu|भूसंपादन|भू-अर्जन|census|quotation|court|tour|feed|archive|gallery|transfer|gazette|events?(?:$|[/_-])|results?(?:$|[/_-])|ଟେଣ୍ଡର|ਟੈਂਡਰ|ટેન્ડર|ಟೆಂಡರ್|ദര്/i;
+const NEVER = /wp-admin|service-category|\/services\/|job-chart|answer-key|press|प्रेस|પ્રેસ|పత్రికా|ಪತ್ರಿಕಾ|document-category|admission|सूचना-(?:विज्ञान|केंद्र|का)|informatics|\/quicktabs\/|wp-login|\/login|seniority|holiday|guarantee|employment[-_ ]exchange|right[-_ ]to|अधिकार|अवकाश|tender|निविदा|auction|नीलामी|लिलाव|election|निर्वाचन|निवडणूक|land-?acqu|भूसंपादन|भू-अर्जन|census|quotation|court|tour|feed|archive|gallery|transfer|gazette|events?(?:$|[/_-])|results?(?:$|[/_-])|ଟେଣ୍ଡର|ਟੈਂਡਰ|ટેન્ડર|ಟೆಂಡರ್|ദര്/i;
 const FILE = /\.(pdf|docx?|xlsx?|zip|jpe?g|png|rtf)$/i;
 const clear = (u) => { try { return decodeURIComponent(u); } catch { return u; } };
 const pathOf = (u) => { try { return clear(new URL(u).pathname); } catch { return ''; } }, hostname = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 export const isList = (u) => /\/notice[-_]category\//i.test(pathOf(u));
 
 /** Which lists of this site to read: [{ url, jobs }], those with vacancies only first. `pages` are the start pages in every language: [{ url, html }]. */
-export function listsOf(pages, most = 10) {
+export function listsOf(pages, most = 16) {
   const out = new Map(), store = pages.some((p) => /\/notice[-_]category\//i.test(p.html)); // where such lists exist, /notice/<name>/ is one single notice
   for (const p of pages) for (const l of links(p.html, p.url)) {
     const path = pathOf(l.url), name = path.split(/\/notice[-_]category\//i)[1] ?? path; if (hostname(l.url) !== hostname(p.url) || FILE.test(path) || path.length < 2 || !l.url.startsWith('https:') || l.url.includes('?') || (store && /^(\/[a-z]{2})?\/notices\/$/i.test(path)) || (!isList(l.url) && ((path.split('/').filter(Boolean).at(-1) ?? '').length > 34 || path.split('-').length > 4)) || /^\/[a-z]{2}\/?$/i.test(path) || /^(\/[a-z]{2})?\/notice\/[^/]{25,}/i.test(path) || (store && /^(\/[a-z]{2})?\/notice\//i.test(path))) continue; // an address with a question may do something; it is never opened
@@ -112,7 +112,7 @@ export function notices(html, url, jobs) {
   const all = links(page, url); return { list: out, rows: table.length, table, bad, files: all.filter((l) => FILE.test(pathOf(l.url))).length, last: all.reduce((n, l) => Math.max(n, Number(/\/page\/(\d{1,4})\/?$/.exec(pathOf(l.url))?.[1] ?? 1)), 1) };
 }
 /** Does a page without a single row say so itself, or did the reader not understand it? The sentence of the district sites, in their languages; a site with another one is named as "not understood". */
-export const saysEmpty = (html) => /no notice matched|जुळली नाही|મેળ ખાતી નથી|ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ|సరిపోలలేదు|പൊരുത്തപ്പെടുന്നില്ല|ਮੇਲ ਨਹੀਂ ਖਾਂਦ|மன்னிக்கவும்|no (?:posts|notices?) matched|no information is available|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
+export const saysEmpty = (html) => /no notice matched|जुळली नाही|મેળ ખાતી નથી|ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ|సరిపోలలేదు|പൊരുത്തപ്പെടുന്നില്ല|ਮੇਲ ਨਹੀਂ ਖਾਂਦ|மன்னிக்கவும்|মেলেনি|no content available|no (?:posts|notices?) matched|no information is available|no (?:record|result|data|notice)s? (?:found|available)|nothing found|कोई (?:सूचना|परिणाम|रिकॉर्ड)|क्षमा करें|माफ करा/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' '));
 
 /** The "not found" page of the district sites comes with the code for "all is well". */
 export const saysGone = (html) => /We couldn.t find what you searched for|404 page not found/i.test(strip(html).replace(/<[^<>]*>/g, ' ').replace(/&#8217;|&rsquo;/g, "'").replace(/\s+/g, ' '));
