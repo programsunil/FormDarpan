@@ -29,12 +29,12 @@ export function createNotices({ root, listed, rows, find, log }) {
 const waits = (x) => !x.done && (!x.row || x.again) && !x.over && x.kind === 'job';
   const api = {
     list() {
-      if (!there()) return { off: true, items: [] }; const conf = readSites(root), mem = memory(), groups = {}, name = (s) => `${s.hi}${s.body ? ` ${s.body}` : ''} (${STATES[s.state] ?? s.state})`; let read = 0, never = 0;
-      for (const s of conf.sites) { const m = mem.sites[s.host], part = !s.skip && !m?.why && m?.lost, why = s.skip ? 'certificate' : m?.why || (part ? 'part ' + m.lost : ''); if (why) (groups[why] ??= []).push(name(s)); if (!why || part || why === 'spam') m?.on ? read++ : never++; }
-      return { on: mem.last?.at ?? mem.on ?? '', notes: (Array.isArray(mem.last?.notes) ? mem.last.notes : []).filter((x) => typeof x === 'string').slice(0, 5), broken: mem.broken, last, running: now(), auto: marks().auto, all: conf.sites.length, read, never, missing: conf.missing.map(name), trouble: Object.entries(groups).map(([k, names]) => ({ why: (k.startsWith('part ') ? 'पढ़ी गई, पर अधूरी: ' : '') + (WHY[k.replace('part ', '')] ?? 'वजह पता नहीं'), names })).sort((a, b) => b.names.length - a.names.length), items: items(mem, conf) };
+      if (!there()) return { off: true, items: [] }; const conf = readSites(root), mem = memory(), groups = {}, name = (s) => `${s.hi}${s.body ? ` ${s.body}` : ''} (${STATES[s.state] ?? s.state})`; let read = 0, never = 0, partly = 0;
+      for (const s of conf.sites) { const m = mem.sites[s.host], part = !s.skip && !m?.why && m?.lost, why = s.skip ? 'certificate' : m?.why || (part ? 'part ' + m.lost : ''); if (why) (groups[why] ??= []).push(name(s)); if (part) partly++; if (!why || part || why === 'spam') m?.on ? read++ : never++; }
+      return { on: mem.last?.at ?? mem.on ?? '', notes: (Array.isArray(mem.last?.notes) ? mem.last.notes : []).filter((x) => typeof x === 'string').slice(0, 5), broken: mem.broken, last, running: now(), auto: marks().auto, all: conf.sites.length, read, never, partly, missing: conf.missing.map(name), trouble: Object.entries(groups).map(([k, names]) => ({ why: (k.startsWith('part ') ? 'पढ़ी गई, पर अधूरी: ' : '') + (WHY[k.replace('part ', '')] ?? 'वजह पता नहीं'), names })).sort((a, b) => b.names.length - a.names.length), items: items(mem, conf) };
     },
     /** For the first page of the day. */
-    brief() { if (!there()) return null; const l = api.list(), w = l.items.filter(waits); return { n: w.length, today: w.filter((x) => x.found === todayIST()).length, on: l.on, running: l.running, all: l.all, unread: l.all - l.read, last: l.last, broken: l.broken }; },
+    brief() { if (!there()) return null; const l = api.list(), w = l.items.filter(waits); return { n: w.length, today: w.filter((x) => x.found === todayIST()).length, on: l.on, running: l.running, all: l.all, unread: l.all - l.read, partly: l.partly, last: l.last, broken: l.broken }; },
     /** Put aside, or taken back. Marks of notices that are no longer kept go with them. */
     mark(ids, done) {
       const all = new Set(memory().items.map((x) => x.id)), want = Array.isArray(ids) ? [...new Set(ids)].filter((x) => typeof x === 'string' && all.has(x)) : []; if (!want.length) throw Object.assign(new Error('यह नोटिस अब सूची में नहीं है। पन्ना दोबारा खोलें'), { code: 409 });

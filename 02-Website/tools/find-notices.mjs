@@ -65,7 +65,7 @@ async function readSite(site, was, ctx) {
       if (twin && twin.lang !== lang) { x.urls.forEach((u, i) => { if (!has(k.files[i])) twin.it.urls.push(u); }); keep(); continue; } // the same notice in another language, read a moment ago
       let isNew; if (!x.start) isNew = known && unseen.length > 0 && !(start && has(k.name)); // no day beside it: only against an earlier reading of the same page
       else if (!unseen.length && (has(k.day) || (k.pair && has(k.pair)))) isNew = false; // a shared form or application page alone makes no two notices one
-      else isNew = known ? x.start >= back(today, KEEP) || !!x.down : x.start >= since;
+      else isNew = known ? x.start >= back(today, KEEP) || !!x.down || k.files.some((y) => has(y) && !now.has(y)) : x.start >= since;
       if (isNew && fresh.length >= ctx.room) { fault = 'many'; continue; } // one site must not push the others out; what is left stays unseen and comes next time
       if (isNew) {
         const older = k.files.filter((y) => has(y) && !now.has(y)), again = older.length > 0 && ((has(k.day) && !now.has(k.day)) || (has(k.name) && !now.has(k.name))), part = again && unseen.length > 0;
@@ -78,22 +78,26 @@ async function readSite(site, was, ctx) {
     const all = [homePage], lost = []; s.listsOn = today; for (const u of languages(home.html, home.url)) { if (!may(u)) continue; try { const p = await get(u); all.push({ url: p.url, html: strip(p.html) }); } catch (e) { if (e.why === 'refused' || !e.why) throw e; if (e.why !== 'gone') { fault ||= e.why; lost.push(new URL(u).pathname); s.listsOn = ''; } } }
     const l = listsOf(all); s.left = l.left; if (!l.some((x) => x.jobs) && /s3waas/i.test(home.html)) l.unshift({ url: root + 'notice_category/recruitment/', jobs: true, guess: true });
     for (const x of s.lists) if (lost.some((p) => new URL(x.url).pathname.startsWith(p)) && !l.some((y) => y.url === x.url)) l.push(x); // the page of that language did not open: its lists are kept as they were
+    // A list that was there and is missing from the menu today: the page may be incomplete. If it is really gone, it says so itself when it is asked.
+    for (const x of was.reader === READER ? s.lists : []) if (!x.guess && !l.some((y) => y.url === x.url) && l.length < 40) { l.push(x); s.listsOn = ''; }
     s.lists = [...l];
   }
   if (s.left) fault ||= 'more';
-  for (const l of s.lists) {
+  // Where the time ran out last time this reading begins, so that the last lists of a slow site get their turn.
+  const from = s.lists.findIndex((l) => l.url === s.from), order = from > 0 ? [...s.lists.slice(from), ...s.lists.slice(0, from)] : s.lists; delete s.from;
+  for (const l of order) {
     if (!may(l.url)) { if (!l.guess) fault ||= 'refused'; continue; } let at = 1, whole = true;
     try {
       let p = await get(l.url); if (isList(l.url) && !isList(p.url)) { if (!l.guess && !/\/notice\//.test(p.url)) fault ||= 'gone'; continue; } // forwarded to one single notice: that is no list
       if (done.has(p.url)) continue; done.add(p.url); const first = p.url, name = nameOf(first), known = !!s.pages[name]; if (saysGone(p.html)) throw new Stop('gone'); okPaths.add(bare(l.url)); read++; let n = take(p, l.jobs, first, known);
       if (!n.rows && !n.list.length && !saysEmpty(p.html) && (isList(l.url) || (l.jobs && !n.files))) { odd++; whole = false; fault ||= 'odd'; }
       // On to the end, or until a whole page holds only rows that are long past.
-      for (at = 2; n.rows && n.last >= at && n.table.some((x) => (x.down ? x.down >= today : x.start >= back(today, 60))); at++) {
+      for (at = 2; n.rows && n.last >= at && n.table.some((x) => x.down >= today || x.start >= back(today, 60)); at++) {
         if (at > PAGES) { fault ||= 'more'; whole = false; break; } const u = first.replace(/\/(page\/\d+\/)?$/, `/page/${at}/`); if (!may(u)) { fault ||= 'refused'; whole = false; break; }
         p = await get(u); n = take(p, l.jobs, first, known); if (!n.rows && !saysEmpty(p.html)) { fault ||= 'more'; whole = false; }
       }
-      if (whole) s.pages[name] ||= today;
-    } catch (e) { if (e.why === 'refused' || !e.why) throw e; if (at === 1 && e.why === 'gone') dead.add(l); else fault ||= e.why === 'gone' ? 'more' : e.why; }
+      if (n.asks) fault ||= 'more'; if (whole) s.pages[name] ||= today;
+    } catch (e) { if (e.why === 'refused' || !e.why) throw e; if (at === 1 && e.why === 'gone') dead.add(l); else fault ||= e.why === 'gone' ? 'more' : e.why; if (signal.aborted) { s.from = l.url; break; } }
   }
   // A list that is gone is named and not asked again; the start page is searched anew next time. One that lives on in the main language is no loss.
   for (const l of dead) if (!l.guess && !okPaths.has(bare(l.url))) { fault ||= 'gone'; s.listsOn = ''; } s.lists = s.lists.filter((l) => l.guess || !dead.has(l));
@@ -127,7 +131,7 @@ export async function findNotices({ root = ROOT, data = join(root, 'data'), only
     let aside = {}; try { aside = JSON.parse(readFileSync(join(data, 'notices-seen.json'), 'utf8')).done ?? {}; } catch { /* nothing put aside yet */ }
     const ids = new Set(mem.items.map((x) => x.id)), lock = () => write(lockFile, { pid: process.pid, at: new Date().toISOString(), done, all: total, found });
     const save = (last) => {
-      const keep = (x) => x.found >= back(today, 60) && !(x.down && x.down < back(today, 30)), gone = mem.items.filter((x) => !keep(x)); let items = mem.items.filter(keep).sort((a, b) => b.found.localeCompare(a.found)), cutOff = []; if (items.length > MAX_ITEMS) { cutOff = items.slice(MAX_ITEMS); items = items.slice(0, MAX_ITEMS); }
+      const keep = (x) => (x.down ? x.down >= back(today, 30) : x.found >= back(today, 60)), gone = mem.items.filter((x) => !keep(x)); let items = mem.items.filter(keep).sort((a, b) => b.found.localeCompare(a.found)), cutOff = []; if (items.length > MAX_ITEMS) { cutOff = items.slice(MAX_ITEMS); items = items.slice(0, MAX_ITEMS); }
       dropped += [...gone, ...cutOff].filter((x) => !Object.hasOwn(aside, x.id) && x.kind === 'job').length; for (const x of gone) if (mem.sites[x.host]?.seen) for (const y of [x.day, x.pair]) delete mem.sites[x.host].seen[y]; /* if the district extends it after all, it is new once more */ mem.items = items; if (last && dropped) tell(`${dropped} नोटिस बिना देखे पुराने होकर सूची से हटे।`); if (last) mem.last = last(); write(file, mem); saved = Date.now(); };
     lock();
     const dark = (site, why) => { // is the fault here and not there?
@@ -137,8 +141,10 @@ export async function findNotices({ root = ROOT, data = join(root, 'data'), only
         const site = list[i++], second = went.has(site.host), was = mem.sites[site.host] ?? {}, since = [site.since ?? conf.since, back(today, 30)].filter(isDate).sort().at(-1);
         try {
           const { s, fresh, met } = await readSite(site, was, { fetchFn, listed, today, at, since, pause, siteTime, room: Math.max(0, Math.min(AT_ONCE, PER_SITE - mem.items.filter((x) => x.host === site.host && !Object.hasOwn(aside, x.id)).length)) }); answered++; mute = 0; s.tried = at; mem.sites[site.host] = s;
-          for (const x of fresh) if (!ids.has(x.id)) { ids.add(x.id); mem.items.push(x); found++; }
-          for (const x of mem.items) if (x.host === site.host) { const day = met.filter((r) => r.down && (r.own === x.own || (x.pair && r.pair === x.pair && r.lang !== x.lang))).map((r) => r.down).sort().at(-1); if (day && day !== x.down) { if (x.down && day > x.down) x.longer = today; x.down = day; } } // one row in one language may lag behind: the latest day counts
+          for (const x of fresh) if (!ids.has(x.id)) {
+            const bare = x.start && mem.items.find((y) => y.host === site.host && !y.start && y.urls[0] === x.urls[0]); if (bare) { Object.assign(bare, { start: x.start, down: x.down, own: x.own, day: x.day, pair: x.pair, lang: x.lang, page: x.page, title: x.title, more: x.more, kind: x.kind }); continue; } // first met as a bare link, now with its days
+            ids.add(x.id); mem.items.push(x); found++; }
+          for (const x of mem.items) if (x.host === site.host) { const same = met.filter((r) => r.own === x.own || (x.pair && r.pair === x.pair && new Set(met.filter((q) => q.pair === x.pair && q.lang === r.lang).map((q) => q.own)).size === 1)), day = same.map((r) => r.down).sort().at(-1); if (same.length && day !== x.down) { if (x.down && (!day || day > x.down)) x.longer = today; x.down = day; } } // one row in one language may lag behind: the latest day counts. A first file stands for the notice only where it is not shared by several
         } catch (e) { if (!e.why) console.error(site.host, e); const why = e.why || 'odd'; if (PASSING.includes(why)) { if (!second) dark(site, why); if (!second && !only) { went.add(site.host); again.push(site); continue; } } else { answered++; mute = 0; } if (cut) continue; failed++; mem.sites[site.host] = { ...was, tried: at, why, fails: (was.fails || 0) + 1 }; }
         done++; lock(); if (answered && Date.now() - saved > 15e3) save();
       }
@@ -146,7 +152,7 @@ export async function findNotices({ root = ROOT, data = join(root, 'data'), only
     await work(); if (!cut && again.length) { i = 0; list.splice(0, list.length, ...again); await work(); } // those that gave no answer are asked once more at the end
     if (cut) { if (answered) save(() => ({ ...mem.last, notes, carry: notes })); return { code: 1, text: answered ? `${done} साइटों के बाद इंटरनेट कट गया लगता है। जो पढ़ा गया वह रखा है; जोड़कर "अभी ढूँढें" दबाएँ।` : `${lost} साइटें खोलीं, एक भी नहीं खुली। शायद इंटरनेट बंद है। जोड़कर दोबारा चलाएँ।`, done, found }; } // nothing of this is written down as a fault of the sites
     if (!only && open.every((s) => mem.sites[s.host]?.tried && todayIST(new Date(mem.sites[s.host].tried)) === today)) mem.on = at; // a round over a few sites is not the round of the day
-    save(() => ({ at, done, found, failed, notes })); return { code: 0, text: `${done} साइटें देखीं, ${failed} पढ़ी नहीं जा सकीं। नए नोटिस: ${found}।`, done, found, failed };
+    save(() => (only ? { ...mem.last, notes } : { at, done, found, failed, notes })); return { code: 0, text: `${done} साइटें देखीं, ${failed} पढ़ी नहीं जा सकीं। नए नोटिस: ${found}।`, done, found, failed };
   } finally { rmSync(lockFile, { force: true }); }
 }
 
