@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 import { officialKind, unsafe } from './taxonomy.mjs';
 import { strictFiles } from './strict.mjs';
 import { sharedHost } from './content.mjs';
-import { plainHosts } from './util.mjs';
 
 const ADS = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=', CF = 'https://static.cloudflareinsights.com/beacon.min.js';
 const KNOWN_HOSTS = ['adssettings.google.com', 'policies.google.com', 'schema.org', 'www.w3.org'];
@@ -45,7 +44,7 @@ export function scanFiles(files, { site, base, listed = [] }) {
           if (u.host === own) continue;
           if (tag !== 'a' && f !== 'feed.xml') { bad(f, `<${tag}> बाहर की साइट से चीज़ ला रहा है: ${u.host}`); continue; }
           if (/^https:\/\/wa\.me\/\?text=/.test(v)) continue; // our own share button; a wa.me link to a phone number is reported
-          if (!ownLinks.has(u.href)) hosts.add(sharedHost(u.hostname) ? u.hostname + u.pathname : u.hostname); // where anybody can open a page, the page counts and not the site
+          if (!ownLinks.has(u.href)) hosts.add(sharedHost(u.hostname) ? u.hostname + u.pathname + u.search : u.hostname); // where anybody can open a page, the page counts and not the site
         }
       }
     } else if (/^assets\/bharti\..*\.json$/.test(f)) { try { for (const v of JSON.parse(body.toString('utf8'))) for (const u of [v.u, v.a]) if (u) hosts.add(new URL(u).hostname); } catch { bad(f, 'भर्तियों की सूची टूटी है'); }
@@ -57,6 +56,6 @@ export function scanFiles(files, { site, base, listed = [] }) {
   strictFiles(files, { site, base, listed }).forEach((m) => { if (problems.length < 60) problems.push(m); });
   const mine = new Set([...KNOWN_HOSTS, ...LINK_HOSTS]);
   for (const h of hosts) if (unsafe(h.split('/')[0])) problems.push(unsafe(h.split('/')[0])); // wherever the link stands: in a post, a source, the text or the list
-  return { problems, pages, hosts: [...hosts].filter((h) => !mine.has(h) && !officialKind(h.replace(/^www\./, ''), listed)).sort() };
+  return { problems, pages, hosts: [...hosts].filter((h) => !mine.has(h) && (h.includes('/') || !officialKind(h.replace(/^www\./, ''), listed))).sort() };
 }
 export const sha256 = (b) => createHash('sha256').update(b).digest('hex');

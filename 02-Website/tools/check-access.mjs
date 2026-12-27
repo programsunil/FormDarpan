@@ -12,7 +12,7 @@ import { previewServer } from '../preview.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 const PAGES = ['/', '/sabhi-bharti/', '/bpsc-aedo-bharti-2026/', '/ssc-je-2026-paper-1-answer-key/', '/result/', '/mere-liye/', '/search/?q=police', '/tools/photo-resize/', '/asli-site/', '/privacy-policy/', '/404.html'];
-const VIEWS = [{ name: '320', w: 320, h: 640 }, { name: '375', w: 375, h: 812, deep: true }, { name: '375-bade-akshar', w: 375, h: 812, font: 32 }, { name: 'aada-phone', w: 812, h: 375 }, { name: '768', w: 768, h: 1024 }, { name: '1280-bade-akshar', w: 1280, h: 900, font: 32 }, { name: '1920', w: 1920, h: 1080 }, { name: '375-gahra', w: 375, h: 812, dark: true, deep: true }];
+const VIEWS = [{ name: '320', w: 320, h: 640 }, { name: '375', w: 375, h: 812, deep: true }, { name: '375-bade-akshar', w: 375, h: 812, font: 32 }, { name: 'aada-phone', w: 812, h: 375 }, { name: '768', w: 768, h: 1024 }, { name: '960', w: 960, h: 800 }, { name: '1280-bade-akshar', w: 1280, h: 900, font: 32 }, { name: '1920', w: 1920, h: 1080 }, { name: '375-gahra', w: 375, h: 812, dark: true, deep: true }];
 
 /** Runs inside the page. */
 const wide = () => {

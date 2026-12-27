@@ -2,7 +2,7 @@
 // files we scanned and starts no other program.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { plain } from '../src/lib/util.mjs';
 
@@ -22,6 +22,7 @@ export const blob = (b) => createHash('sha1').update(`blob ${b.length}\0`).updat
 // All that "git clone", the two "git config user..." lines of our guide and our own sending write into live/.git/config. Anything else is reported:
 // a list of known bad settings had holes, for example two section names on one line. A push rule does no harm: we always name the branch ourselves.
 const OURS = { core: /^(repositoryformatversion|filemode|bare|logallrefupdates|symlinks|ignorecase|autocrlf|safecrlf|precomposeunicode)$/, remote: /^(url|fetch|push)$/, push: /^(autosetupremote|default)$/, commit: /^gpgsign$/, branch: /^(remote|merge)$/, user: /^(name|email)$/ };
+const FIXED = { gpgsign: ['false'], remote: ['origin'], fetch: ['+refs/heads/*:refs/remotes/origin/*'] };
 /** Lines in live/.git that our own setup never writes: they could make git start another program or talk to another address. */
 export function plantedIn(cwd) {
   const read = (f) => { try { return readFileSync(join(cwd, '.git', f), 'utf8'); } catch { return ''; } }, out = [];
@@ -30,17 +31,19 @@ export function plantedIn(cwd) {
     if (/^\s*([#;].*)?$/.test(l)) continue;
     const head = /^\s*\[(core|user|push|commit|remote "origin"|branch "[\w./-]+")\]\s*$/.exec(l), pair = /^\s*([a-z]+)\s*=(.*)$/i.exec(l); if (head) { part = head[1].split(' ')[0]; continue; }
     const key = pair?.[1].toLowerCase() ?? ''; if (key === 'url') urls++;
-    if (!part || !OURS[part].test(key) || /\\$/.test(l) || urls > 1 || (key === 'gpgsign' && pair[2].trim() !== 'false')) out.push('.git/config: ' + l.trim().slice(0, 80)); // a line ending in \ goes on in the next one
+    if (!part || !OURS[part].test(key) || /\\$/.test(l) || urls > 1 || (FIXED[key] && !FIXED[key].includes(pair[2].trim()) && !(key === 'remote' && part !== 'branch'))) out.push('.git/config: ' + l.trim().slice(0, 80)); // a line ending in \ goes on in the next one
   }
   // .git has to be a real folder of its own: as a file, a link or with a commondir it takes its settings from somewhere we do not look.
   if (existsSync(join(cwd, '.git')) && !lstatSync(join(cwd, '.git')).isDirectory()) out.push('.git');
   for (const f of ['config.worktree', 'commondir']) if (existsSync(join(cwd, '.git', f))) out.push('.git/' + f);
+  // Old ways to name another address, still honoured by git when the settings hold none.
+  for (const d of ['remotes', 'branches']) { const at = join(cwd, '.git', d); if (existsSync(at)) for (const f of readdirSync(at)) out.push(`.git/${d}/${f}`); }
   if (read('info/attributes').split(/\r?\n/).some((l) => l.trim() && !l.trim().startsWith('#'))) out.push('.git/info/attributes');
   return out.map(plain);
 }
 
 /** The address live/ is sent to; publish.mjs asks when it is another one than last time. */
-export const originOf = (cwd) => { try { return /^\s*url\s*=\s*(.+?)\s*$/m.exec(readFileSync(join(cwd, '.git', 'config'), 'utf8'))?.[1] ?? ''; } catch { return ''; } };
+export const originOf = (cwd) => { try { return /^\s*url\s*=\s*(.+?)\s*$/im.exec(readFileSync(join(cwd, '.git', 'config'), 'utf8'))?.[1] ?? ''; } catch { return ''; } };
 
 /** Compares what git really holds at `ref` with our files (Map of path -> Buffer, or -> git's fingerprint of it), byte for byte. Returns null if git cannot tell. */
 export function compareTree(git, cwd, ref, files) {

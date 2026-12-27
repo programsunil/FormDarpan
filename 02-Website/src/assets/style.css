@@ -427,6 +427,7 @@ th:first-child,td:first-child{padding-left:12px}
 .panel .btn{width:auto;justify-self:start;padding-inline:34px}
 }
 @starting-style{#one[open]:modal{transform:translate(0,100%)}}
+@media (min-width:60em) and (max-width:67.99em){.cols{grid-template-columns:minmax(0,1fr)}.cols>*{grid-column:1;grid-row:auto}}
 @media (min-width:60em){@starting-style{#one[open]:modal{transform:translateX(100%)}}}
 
 ::view-transition-old(root),::view-transition-new(root){animation-duration:140ms}

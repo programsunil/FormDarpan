@@ -72,6 +72,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
   if (seen.settings) { const d = differs(seen.settings, now.settings); if (d.length) ask.push(`ये सेटिंग पिछली बार से बदली हैं। क्या आपने बदली हैं?\n${d.map((k) => `   ${k}: ${JSON.stringify(now.settings[k] ?? '') || '(खाली)'}`).join('\n')}`); }
   if (seen.code) { const d = differs(seen.code, now.code); if (d.length) ask.push(`वेबसाइट का प्रोग्राम या नीति वाले पेज बदले हैं: ${few(d)}\nआपने खुद या किसी जानकार से नहीं बदलवाया तो "रुकें" दबाएँ और 06-Security की गाइड देखें।`); }
   if (send && seen.origin && origin !== seen.origin) ask.push(`भेजने का पता बदला है। पहले: ${plain(seen.origin)}\nअब: ${plain(origin)}\nआपने खुद नहीं बदला तो आगे न बढ़ें।`);
+  if (send && first && origin) ask.push(`साइट यहाँ भेजी जाएगी: ${plain(origin)}\nयह आपका अपना GitHub पता होना चाहिए।`);
   if (send && first) ask.push('पहली बार ऑनलाइन जाने से पहले ये तीन काम हो चुके हों: नाम की ट्रेडमार्क खोज (03-Hosting/01), वकील से बात (05-Legal/01), Windows के अपडेट और फोल्डर पर ताला (06-Security/01)। एक भी बाकी हो तो रुकें।');
   if (untested) ask.push(testWord);
   const key = sha256(JSON.stringify([ask, now, listed])).slice(0, 12);
@@ -84,6 +85,7 @@ export function publish({ root = ROOT, send = false, accept = '', today, git = r
 
   if (!existsSync(join(out, '.git'))) return stop('live फोल्डर अभी GitHub से नहीं जुड़ा है। 03-Hosting फोल्डर की गाइड देखें।');
   const planted = plantedIn(out); if (planted.length) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया: live फोल्डर की git सेटिंग में ऐसी चीज़ है जो हमने नहीं डाली:', ...planted, '06-Security की "हैक हो जाए तो" गाइड देखें।');
+  if (git === runGit && !origin) return stop('रोका गया, कुछ भी ऑनलाइन नहीं गया: भेजने का पता नहीं मिला। 03-Hosting की गाइड का clone वाला कदम दोहराएँ।');
   createStore(root).backup(json(join(root, 'data', 'prefs.json'), {}).backupDir); // what is about to go out can be brought back, also when it was changed outside the panel
   if (git(['rev-parse', '-q', '--verify', 'HEAD'], out).code) git(['symbolic-ref', 'HEAD', 'refs/heads/main'], out); // a fresh clone may start on another name, but the host listens to main
   const add = git(['add', '-A'], out); if (add.code) return stop(show(add.out));
