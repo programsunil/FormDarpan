@@ -13,7 +13,7 @@ import { restore } from '../tools/restore.mjs';
 import { createStore, restoreBackup } from '../admin/store.mjs';
 import { headersFor } from '../src/lib/headers.mjs';
 import { spawnSync } from 'node:child_process';
-import { fullCopy, openCopy, seal, unseal } from '../tools/full-copy.mjs';
+import { fullCopy, openCopy, openerMark, seal, unseal } from '../tools/full-copy.mjs';
 import { tmpdir } from 'node:os';
 import { todayIST } from '../src/lib/util.mjs';
 import * as crypto from 'node:crypto';
@@ -149,6 +149,21 @@ test('the search folder itself cannot be read: the copy is made all the same and
   const real = { readdirSync: fs.readdirSync, lstatSync: fs.lstatSync }, back = () => { Object.assign(fs, real); syncBuiltinESMExports(); }; t.after(back);
   for (const k of Object.keys(real)) { fs[k] = (p, ...a) => { if (resolve(String(p)) === khoj) throw Object.assign(new Error('EPERM: operation not permitted'), { code: 'EPERM' }); return real[k](p, ...a); }; syncBuiltinESMExports(); let r; try { r = fullCopy({ root, to: usb, password, cost, day: '2027-01-05' }); } finally { back(); }
     assert.ok(r.say.some((x) => /08-Khoj फोल्डर खुल नहीं रहा \(EPERM\)/.test(x)), k); assert.ok(!r.names.some((x) => x.startsWith('08-Khoj'))); assert.ok(openCopy({ file: r.file, to: join(home, 'khuli-' + k), password }).names.some((x) => x.startsWith('backup-')), k + ', the rest is in the copy'); }
+});
+test('the program that opens the copy has a fingerprint; swapped on the stick or with a stranger beside it, the next copy says so', (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(base, { recursive: true, force: true }));
+  const root = join(base, 'ghar/02-Website'), usb = join(base, 'usb'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 };
+  mkdirSync(join(root, 'content/posts'), { recursive: true }); mkdirSync(usb);
+  const make = (day) => fullCopy({ root, to: usb, password, cost, day }), said = (r, word) => r.say.some((x) => word.test(x)), changed = /वैसा नहीं मिला/, stranger = /जो हमने नहीं रखा/;
+  const first = make('2027-01-05'); assert.match(first.mark, /^([0-9a-f]{4}-){4}[0-9a-f]{4}$/); assert.equal(first.mark, openerMark(first.opener));
+  const calm = make('2027-01-06'); assert.equal(calm.mark, first.mark); assert.ok(!said(calm, changed) && !said(calm, stranger), 'nothing was touched');
+  for (const harm of [(d) => writeFileSync(join(d, 'tools/full-copy.mjs'), 'x'), (d) => writeFileSync(join(d, 'src/lib/naya.mjs'), 'x'), (d) => rmSync(join(d, 'src/lib/util.mjs'))]) {
+    harm(first.opener); assert.notEqual(openerMark(first.opener), first.mark); const r = make('2027-01-07'); assert.ok(said(r, changed)); assert.equal(r.mark, first.mark, 'and the honest one is back');
+  }
+  mkdirSync(join(first.opener, 'node_modules')); const r = make('2027-01-08'); assert.ok(said(r, stranger)); assert.ok(!said(r, changed)); assert.ok(existsSync(join(first.opener, 'node_modules')), 'not ours, so it is named and not deleted');
+  // The guide has the same sum in PowerShell for a new computer: both must give one answer.
+  const line = /```powershell\r?\n(.*Get-FileHash.*)\r?\n```/.exec(readFileSync(join(ROOT, '../06-Security/04-backup-aur-wapsi.md'), 'utf8'))[1];
+  if (process.platform === 'win32') assert.equal(spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', line], { cwd: usb, encoding: 'utf8' }).stdout.trim(), first.mark);
 });
 test('a finished full copy is noted at once for the reminder about the second place; a note that cannot be written does not spoil the copy', (t) => {
   const base = mkdtempSync(join(tmpdir(), 'home-')); t.after(() => rmSync(base, { recursive: true, force: true })); const root = join(base, 'ghar/02-Website'), usb = join(base, 'usb'), memo = join(root, 'data/backup-last.json'), password = 'neela hathi udta patang', cost = { m: 64, t: 1, p: 1 }, day = todayIST(), old = JSON.stringify({ dir: usb, since: '2020-01-01' });

@@ -39,7 +39,32 @@ export function unseal(b, password) {
 }
 
 /** Folder beside the copies with the program that can open them. */
-const OPENER = 'kholne-wala';
+const OPENER = 'kholne-wala', PARTS = ['admin', 'src', 'tools'], NOTED = 'opener.json';
+/**
+ * Fingerprint of that program, for the paper that holds the password: it lies unlocked on the stick, and somebody who had the stick could
+ * swap it to learn the password. SHA-256 over "<sha256 of the file>  <its path>" per line, sorted; 06-Security/04 has the same in PowerShell.
+ */
+export function openerMark(tool) {
+  const lines = [];
+  const walk = (rel) => {
+    for (const e of readdirSync(join(tool, rel), { withFileTypes: true })) {
+      const n = `${rel}/${e.name}`;
+      if (e.isDirectory()) walk(n); else lines.push(`${e.isFile() ? sha(readFileSync(join(tool, n))) : 'link'.padEnd(64)}  ${n}`);
+    }
+  };
+  for (const d of PARTS) if (lstatSync(join(tool, d), { throwIfNoEntry: false })?.isDirectory()) walk(d);
+  return lines.length ? sha(Buffer.from(lines.sort((a, b) => (a.slice(66) < b.slice(66) ? -1 : 1)).join('\n'))).slice(0, 20).replace(/.{4}(?=.)/g, '$&-') : '';
+}
+/** Was the program on the stick changed since we put it there? Our own note of it lies on the computer, not on the stick. */
+function openerChanged(root, tool) {
+  const f = join(root, 'data', NOTED), now = openerMark(tool);
+  let was = ''; try { was = JSON.parse(readFileSync(f, 'utf8')).mark; } catch { /* the first copy */ }
+  const more = existsSync(tool) ? readdirSync(tool).filter((x) => !PARTS.includes(x)) : [];
+  return [
+    ...(was && now && was !== now ? ['पेन ड्राइव पर रखा खोलने वाला प्रोग्राम वैसा नहीं मिला जैसा पिछली बार रखा था। किसी ने उसे बदला हो सकता है। अब नया रख दिया है। बीच में पेन ड्राइव वाले प्रोग्राम से कॉपी खोली थी तो इस कॉपी का पासवर्ड बदल दें।'] : []),
+    ...(more.length ? [`${OPENER} फोल्डर में कुछ ऐसा रखा है जो हमने नहीं रखा: ${more.slice(0, 3).join(', ')}। उसे न खोलें, देखकर हटा दें।`] : []),
+  ];
+}
 const README = `यह फॉर्म दर्पण की पूरी कॉपी है।
 
 code.bundle        पूरा कोड, पोस्ट, गाइड और उनके पुराने रूप (git)
@@ -88,17 +113,19 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
   if (/^\s*[\\/]{2}/.test(to)) throw new Error('नेटवर्क वाला फोल्डर नहीं चलता'); if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('यह फोल्डर नहीं मिला: ' + to); const bad = passwordProblem(password); if (bad) throw new Error(bad);
   const f = join(to, `formdarpan-${day}.copy`), tool = join(to, OPENER);
   // A link in the place of our folder would lead the clearing below into somebody's other files.
-  for (const x of [f, f + '.tmp', tool, ...['admin', 'src', 'tools'].map((d) => join(tool, d))]) if (lstatSync(x, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error(`इस जगह पर हमारी फाइल नहीं, किसी और फोल्डर का रास्ता (link) रखा है: ${x}\nउसे हटाएँ, फिर दोबारा चलाएँ। कुछ नहीं मिटाया गया।`);
+  for (const x of [f, f + '.tmp', tool, ...PARTS.map((d) => join(tool, d))]) if (lstatSync(x, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error(`इस जगह पर हमारी फाइल नहीं, किसी और फोल्डर का रास्ता (link) रखा है: ${x}\nउसे हटाएँ, फिर दोबारा चलाएँ। कुछ नहीं मिटाया गया।`);
   const { files, say } = collect(root, git), b = seal(files, password, cost); rmSync(f + '.tmp', { force: true }); writeFileSync(f + '.tmp', b, { flush: true });
   // Read back from the stick before it gets its name: a copy that cannot be opened must never lie there looking finished.
   try { if (unseal(readFileSync(f + '.tmp'), password).files.size !== files.size) throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली'); } catch (e) { rmSync(f + '.tmp', { force: true }); throw e; } renameSync(f + '.tmp', f);
   // The program that opens the lock goes along: on a new computer nothing else would be there to do it. Only code, nothing secret.
-  for (const d of ['admin', 'src', 'tools']) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
+  say.push(...openerChanged(root, tool));
+  for (const d of PARTS) { rmSync(join(tool, d), { recursive: true, force: true }); cpSync(join(ROOT, d), join(tool, d), { recursive: true, filter: (x) => statSync(x).isDirectory() || /\.(mjs|js|css|html)$/.test(x) }); }
+  const mark = openerMark(tool); try { writeFileSync(join(root, 'data', NOTED), JSON.stringify({ mark, on: day })); } catch { /* then the next copy cannot compare, nothing else */ }
   const old = readdirSync(to).filter((x) => /^formdarpan-\d{4}-\d\d-\d\d\.copy$/.test(x)).filter((x) => x.slice(11, 21) < day && lstatSync(join(to, x)).isFile()).sort().slice(0, -7); // the copy just made always stays; files with a later date in their name are left alone and do not count
   for (const x of old) rmSync(join(to, x));
   // The first page of the panel asks for a new copy after some days. The day is noted now, while the stick is still in; a note that fails does not spoil the copy.
   try { const { backupDir } = JSON.parse(readFileSync(join(root, 'data', 'prefs.json'), 'utf8')); if (backupDir) createStore(root).backupTrouble(backupDir); } catch { /* no second place set, or nothing can be written: the panel looks by itself when it is open */ }
-  return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length, opener: tool };
+  return { file: f, size: b.length, names: [...files.keys()], say, gone: old.length, opener: tool, mark };
 }
 export function openCopy({ file, to, password }) {
   needArgon();
@@ -117,7 +144,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else {
       const prefs = join(ROOT, 'data', 'prefs.json'), to = clean(a[0]) || (existsSync(prefs) ? JSON.parse(readFileSync(prefs, 'utf8')).backupDir : ''); if (!to) throw new Error('पेन ड्राइव का फोल्डर नहीं बताया, जैसे E:\\backup');
       console.log('इस कॉपी के लिए एक पासवर्ड बनाएँ: चार-पाँच बेमेल शब्द। इसे कागज़ पर लिखकर घर में रखें।\nपासवर्ड भूल गए तो यह कॉपी कोई नहीं खोल सकता, मैं भी नहीं।'); const p = await ask('पासवर्ड (लिखते समय दिखेगा नहीं): '); if (p !== (await ask('वही पासवर्ड दोबारा: '))) throw new Error('दोनों पासवर्ड अलग हैं');
-      const r = fullCopy({ to, password: p }); r.say.forEach((x) => console.log('ध्यान दें: ' + x)); console.log(`बन गई और दोबारा पढ़कर देख ली: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nजगह: ${r.file}\nइसे खोलने वाला प्रोग्राम भी साथ रख दिया: ${r.opener}${r.gone ? `\nसबसे पुरानी ${r.gone} कॉपी हटा दी; आखिरी 8 रहती हैं।` : ''}`);
+      const r = fullCopy({ to, password: p }); r.say.forEach((x) => console.log('ध्यान दें: ' + x)); console.log(`बन गई और दोबारा पढ़कर देख ली: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nजगह: ${r.file}\nइसे खोलने वाला प्रोग्राम भी साथ रख दिया: ${r.opener}\nउसकी पहचान: ${r.mark}  (इसे पासवर्ड वाले कागज़ पर लिख लें)${r.gone ? `\nसबसे पुरानी ${r.gone} कॉपी हटा दी; आखिरी 8 रहती हैं।` : ''}`);
     }
   } catch (e) { console.error('नहीं हुआ: ' + e.message); process.exitCode = 1; }
 }
