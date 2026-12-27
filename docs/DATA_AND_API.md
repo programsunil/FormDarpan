@@ -399,7 +399,7 @@ No automatic deletion exists for history, trash or the log.
 
 ## 9. Exam calendar
 
-`content/exams.json` is `{ "v": 1, "items": [row] }`, up to 500 rows (`MAX_EXAMS` in `src/lib/exams.mjs`). Dates of coming exams that have no full post, or whose post does not say everything. No file is an empty list. `v` has its own count (`EXAMS_SHAPE`), apart from `SHAPE` in section 1; a file without it counts as 1, any other number is refused. Written by hand; the panel cannot edit it. Fields: `cleanExam()`. Checks: `checkExam()`.
+`content/exams.json` is `{ "v": 1, "items": [row] }`, up to 500 rows (`MAX_EXAMS` in `src/lib/exams.mjs`). Dates of coming exams that have no full post, or whose post does not say everything. No file is an empty list. `v` has its own count (`EXAMS_SHAPE`), apart from `SHAPE` in section 1; a file without it counts as 1, any other number is refused. Written by hand; the panel cannot edit it, but it refuses to take a listed site away that a coming exam needs (`needs`). Steps for the owner: [04-Updates/06](../04-Updates/06-exam-calendar.md). Fields: `cleanExam()`. Checks: `checkExam()`.
 
 | Field | Type and limit | Rule |
 |---|---|---|
@@ -408,7 +408,7 @@ No automatic deletion exists for history, trash or the log.
 | `examHi` | text, 120 | Required, with Hindi letters. Shown smaller below |
 | `org` | text, 120 | Required, Hindi name of the body |
 | `state` | key of `STATES` | Required |
-| `from` | date, or month `YYYY-MM` | Required. A month only when the official calendar names no day; the page then always says "महीना तय, तारीख बाकी" |
+| `from` | date, or month `YYYY-MM` | Required. A month only when the official calendar names no day; the page then says "महीना तय, तारीख बाकी", or "महीना संभावित" where the notice is tentative |
 | `to` | the same kind as `from`, or empty | Last day, or last month ("May-June"). Not before `from`, not over 200 days after it |
 | `tentative` | `true` or `false` | Required, anything else is an error. Shown as "(संभावित)" |
 | `notice` | address, 900 | Required. The same rules as `notice` of a vacancy: `https://`, official or listed host, not on `UNSAFE`, no short link, no dead old address |
@@ -420,7 +420,7 @@ No automatic deletion exists for history, trash or the log.
 Differences to the vacancies: **a wrong row stops the build**, and all wrong rows are named with their `id`; a wrong vacancy is only left out. Too long text is an error, it is never cut. `from` more than two years ahead is an error.
 
 - **Over.** `openExams()` drops a row at the build after its last day, or after its last month. A row that is over is still checked, except for its link. An exam that runs today stands under the present month.
-- **One line per exam.** `examLines()` joins the rows with the exams of our published posts (`dates.examDate`). A row belongs to a post when `post` names it, or when `id` is the slug or the `exam` of the post. The link then leads to the post; names, last day and note come from the row. If the days differ, the page shows the day of the post and the build warns. If a post stands for two stages (Tier 1 and Tier 2), give each stage a row with the same `post`. The exam of a cancelled post is not shown, with a warning.
+- **One line per exam.** `examLines()` joins the rows with the exams of our published posts (`dates.examDate`). A row belongs to a post when `post` names it, when `id` is the slug or the `exam` of the post, or when the post it names is about the same `exam`. Each post gives its day to the one row nearest in time, whatever the order of the file. Same day, or a day inside the month of the row: one line, linked to the post. Up to 30 days apart (`ONE_EXAM`): one of the two is out of date; the page shows the day of the post without the note of the row, or nothing when the post says that the exam is over, and the build warns every time. Farther apart: another stage (Mains, Tier 2); the row keeps its own day and the post has its own line. A row that names a post in force stays although an older post of the same exam was cancelled.
 - **Sites that want to be asked first** (`askFirst()`): their rows stay off the live site as vacancies do, with a warning.
 - `build()` makes the list once (`ctx.exams`), because the menu of every page asks whether it is empty. Page: `examPage()` in `src/templates/pages.mjs`. Hidden from search engines below three exams. `lastmod` in the site map is the newest `checkedOn`.
 

@@ -18,6 +18,7 @@ import { cleanPost, checkPost, lost, sharedHost } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr } from '../src/lib/util.mjs';
+import { loadExams, isOver } from '../src/lib/exams.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_SHORT } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -212,8 +213,11 @@ export function createAdmin({ root = join(HERE, '..'), port = 4700, now, cost, r
   const needs = (d) => {
     const all = listed(), rest = all.filter((x) => x !== d), lean = (urls) => urls.some((u) => { const h = hostOf(u); return officialKind(h, all) === 'listed' && !officialKind(h, rest); }), today = todayIST();
     return [...store.list().filter((p) => p.status === 'published' && lean([...p.links, ...p.sources].map((x) => x.url).concat(bodyLinks(p.body)))).map((p) => `पोस्ट "${p.shortTitle || p.title}"`),
-      ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`)];
+      ...store.vacancies(today).rows.map((x) => x.row).filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply])).map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`),
+      ...exams().filter((e) => !isOver(e, today) && lean([e.notice])).map((e) => `Exam Calendar "${e.exam}"`)];
   };
+  /** The rows of the exam calendar; a damaged file is told by the build, not here. */
+  const exams = () => { try { return loadExams(join(root, 'content', 'exams.json')); } catch { return []; } };
   /** Tries while the lock is on: the first is written down at once, the number at 10, 100, 1000 and so on, and once more when the lock is over. A closed window or a power cut leaves no time for a last line, so the steps are what is sure to be there; ten times as many tries make only one line more, so nobody can fill the log with them. */
   const held = { until: 0, n: 0, timer: null };
   const heldEnd = () => { clearTimeout(held.timer); if (held.n > 1) log('ताले के दौरान कोशिशें', `कुल ${held.n}`); held.n = held.until = 0; };

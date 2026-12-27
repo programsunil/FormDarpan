@@ -6,7 +6,8 @@ import { connect } from 'node:net';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStore, readBackup, restoreBackup, LISTS } from '../admin/store.mjs';
-import { plain } from '../src/lib/util.mjs';
+import { plain, todayIST } from '../src/lib/util.mjs';
+import { checkExam, isOver, loadExams } from '../src/lib/exams.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** An open panel holds posts and the log in memory and would write the old ones back. */
@@ -21,13 +22,15 @@ export function restore({ root = ROOT, file, apply = false }) {
   // A backup from before the list of vacancies or the exam calendar existed must not take them away.
   const stays = (f) => { const has = !names.includes(`content/${f}`) && existsSync(join(old, 'content', f)); if (has) cpSync(join(old, 'content', f), join(root, 'content', f)); return has; };
   const kept = stays('vacancies.json'), keptExams = stays('exams.json');
-  renameSync(trial, join(old, 'copy-of-backup')); createStore(root).log('बैकअप वापस लगाया', basename(file)); return { ...r, to: root, old, kept, keptExams };
+  let lost = [];
+  if (keptExams) { const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8')), listed = existsSync(join(root, 'official-domains.json')) ? read('official-domains.json').domains.map((d) => d.domain) : [], today = todayIST(); try { lost = loadExams(join(root, 'content', 'exams.json')).filter((e) => !isOver(e, today) && checkExam(e, { today, listed }).errors.length).map((e) => e.exam); } catch { lost = ['exams.json']; } }
+  renameSync(trial, join(old, 'copy-of-backup')); createStore(root).log('बैकअप वापस लगाया', basename(file)); return { ...r, to: root, old, kept, keptExams, lost };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), dir = join(ROOT, 'data', 'backups'), name = a.find((x) => !x.startsWith('--'));
   try {
     if (!name) { const l = existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')).sort().reverse() : []; console.log(l.length ? 'बैकअप (नया ऊपर):\n' + l.slice(0, 20).join('\n') : 'अभी कोई बैकअप नहीं है।'); }
     else if (a.includes('--apply') && await panelOpen()) { console.log('पहले एडमिन पैनल की काली खिड़की बंद करें, फिर यह दोबारा चलाएँ। खुला पैनल पुरानी चीज़ें वापस लिख देता।'); process.exitCode = 1; }
-    else { const file = existsSync(name) ? name : join(dir, basename(name)); const r = restore({ file, apply: a.includes('--apply') }); console.log(`${r.files} फाइलें वापस आईं (बैकअप ${plain(new Date(Date.parse(r.made) + 198e5).toISOString().slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}${r.keptExams ? '\nबैकअप में Exam Calendar नहीं था, इसलिए अभी वाला रहने दिया।' : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`); }
+    else { const file = existsSync(name) ? name : join(dir, basename(name)); const r = restore({ file, apply: a.includes('--apply') }); console.log(`${r.files} फाइलें वापस आईं (बैकअप ${plain(new Date(Date.parse(r.made) + 198e5).toISOString().slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}${r.keptExams ? '\nबैकअप में Exam Calendar नहीं था, इसलिए अभी वाला रहने दिया।' : ''}${r.lost?.length ? `\nध्यान दें: Exam Calendar की ${r.lost.length} लाइनें पुरानी साइट-सूची से मेल नहीं खातीं, इसलिए साइट नहीं बनेगी: ${r.lost.slice(0, 5).join(', ')}। कदम: 04-Updates\\06-exam-calendar.md` : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`); }
   } catch (e) { console.error('नहीं हुआ: ' + plain(e.message)); process.exitCode = 1; }
 }

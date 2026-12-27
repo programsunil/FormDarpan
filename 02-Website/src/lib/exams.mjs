@@ -85,40 +85,75 @@ export function openExams(all, { today, listed = [], warn = () => {} }) {
     if (over) continue;
     for (const w of warnings) warn(`Exam Calendar, ${e.id}: ${w}`); open.push(e);
   }
-  if (wrong.length) throw new Error(`exams.json में गलत लाइनें (${wrong.length}):\n${wrong.slice(0, 20).join('\n')}`);
+  if (wrong.length) throw new Error(`exams.json में गलत लाइनें (${wrong.length}), इसलिए साइट नहीं बनी:\n${wrong.slice(0, 20).join('\n')}\nफाइल: 02-Website\\content\\exams.json। गलत लाइन ठीक करें या हटाएँ; खुद न हो तो 5-backup-wapas-layen.bat से कल का बैकअप लगाएँ। कदम: 04-Updates\\06-exam-calendar.md`);
   return open;
 }
 
 /** The month a line stands under. An exam that began earlier and still runs stands under the present month. */
 export const monthOf = (l, today) => (l.from.slice(0, 7) > today.slice(0, 7) ? l.from.slice(0, 7) : today.slice(0, 7));
 
+/** Up to this many days apart, a row and a post that belong together speak about one exam, and one of them is out of date. Farther apart they are two stages. */
+const ONE_EXAM = 30;
+const monthEnd = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5), 0)).toISOString().slice(0, 10);
+/** Days between a day and the time of a row, 0 inside it. */
+const apart = (r, d) => {
+  const start = isMonth(r.from) ? `${r.from}-01` : r.from, end = isMonth(last(r)) ? monthEnd(last(r)) : last(r);
+  return d < start ? daysBetween(d, start) : d > end ? daysBetween(end, d) : 0;
+};
+
 /**
- * The calendar as readers see it: exams of our own posts and rows of the file, each exam once, in order of time; inside a month
- * those with only a month come last. A row belongs to a post when it names it (post), or when its id is the slug or the `exam` of the post.
+ * The calendar as readers see it: rows of the file and exams of our own posts, each exam once, in order of time; inside a month those
+ * with only a month come last. A row belongs to a post when it names it (post), when its id is the slug or the `exam` of the post, or
+ * when the post it names is about the same exam. Each post gives its day to the one row that is nearest in time:
+ * - the same day, or a day inside the month of the row: one line, with the link to the post;
+ * - another day, up to ONE_EXAM days away: the day of the post, because the reader goes on to it, without the note of the row, and a
+ *   warning. If the day of the post is over, the exam is over: the row is not shown, and the warning stays;
+ * - farther away: another stage. The row keeps its own day, the post stands on a line of its own.
  */
 export function examLines(rows, posts, today, warn = () => {}) {
   const bySlug = new Map(posts.map((p) => [p.slug, p])), group = (p) => p.exam || p.slug, mod = (p) => p.updatedOn || p.createdOn || '';
+  const off = new Map(posts.filter((p) => p.cancelled).flatMap((p) => [[p.slug, p], ...(p.exam ? [[p.exam, p]] : [])]));
   // Two posts about the same exam on the same day are one line; posts come newest first, so the newer one stays.
-  const own = new Map(); for (const p of posts) { const d = p.dates.examDate, k = `${group(p)} ${d}`; if (!p.cancelled && isDate(d) && d >= today && !own.has(k)) own.set(k, p); }
-  const byGroup = Map.groupBy(own.values(), group), named = new Map([...own.values()].map((p) => [p.slug, p])), off = new Map(posts.filter((p) => p.cancelled).flatMap((p) => [[p.slug, p], ...(p.exam ? [[p.exam, p]] : [])])), used = new Set(), lines = [];
-  const near = (r) => [...new Set([named.get(r.post), named.get(r.id), ...(byGroup.get(r.id) ?? []), ...(bySlug.has(r.post) ? byGroup.get(group(bySlug.get(r.post))) ?? [] : [])])].filter((p) => p && !used.has(p));
-  const put = (r, p) => {
-    const link = p ?? bySlug.get(r.post); if (p) used.add(p); if (r.post && !link) warn(`Exam Calendar, ${r.id}: पोस्ट "${r.post}" छपी हुई नहीं है; लाइन में सरकारी नोटिस का लिंक रहेगा`);
-    const l = { id: r.id, name: r.exam, nameHi: r.examHi, org: r.org, state: r.state, from: r.from, to: r.to, tentative: r.tentative, note: r.note, page: link ? `/${link.slug}/` : '', notice: r.notice, checkedOn: r.checkedOn };
-    if (!p) return lines.push(l);
-    const d = p.dates.examDate, guess = p.tentative.includes('examDate'), fits = isMonth(r.from) ? d.slice(0, 7) >= r.from && d.slice(0, 7) <= last(r) : d === r.from;
-    // The reader goes on to the post, so the calendar never names another day than the post does.
-    if (!fits) warn(`Exam Calendar, ${r.id}: exams.json में ${say(r.from)} है, पोस्ट "${p.slug}" में ${say(d)}। Calendar में पोस्ट वाली तारीख गई है; जो गलत है उसे ठीक करें। दोनों अलग परीक्षाएँ हों (जैसे Tier 1 और Tier 2), तो exams.json में दोनों की लाइन रखें`);
-    else if (d === r.from && guess !== r.tentative) warn(`Exam Calendar, ${r.id}: एक जगह तारीख "संभावित" है और दूसरी जगह पक्की (exams.json और पोस्ट "${p.slug}"); Calendar में "संभावित" लिखा है`);
-    return lines.push({ ...l, checkedOn: mod(p) > l.checkedOn ? mod(p) : l.checkedOn, ...(d === r.from ? { tentative: r.tentative || guess } : { from: d, to: '', tentative: guess }) });
-  };
-  const wait = []; // the same day decides first: one post may stand for several stages of an exam
+  const dated = new Map();
+  for (const p of posts) { const k = `${group(p)} ${p.dates.examDate}`; if (!p.cancelled && isDate(p.dates.examDate) && !dated.has(k)) dated.set(k, p); }
+  const closeness = (r, p) => (p.slug === r.post ? 1 : p.slug === r.id || group(p) === r.id ? 2 : bySlug.has(r.post) && group(p) === group(bySlug.get(r.post)) ? 3 : 0);
+
+  const alive = [];
   for (const r of rows) {
-    const dead = off.get(r.post) ?? off.get(r.id); if (dead) { warn(`Exam Calendar, ${r.id}: पोस्ट "${dead.slug}" में यह भर्ती रद्द है, इसलिए लाइन नहीं दिखेगी। exams.json से हटाएँ`); continue; }
-    const p = near(r).find((x) => x.dates.examDate === r.from); if (p) put(r, p); else wait.push(r);
+    // An exam that was cancelled may be held again under a new post: a row that names a post in force follows that one.
+    const named = bySlug.get(r.post), dead = named ? named.cancelled && named : off.get(r.id);
+    if (dead) warn(`Exam Calendar, ${r.id}: पोस्ट "${dead.slug}" में यह भर्ती रद्द है, इसलिए लाइन नहीं दिखेगी। exams.json से हटाएँ`); else alive.push(r);
   }
-  for (const r of wait) { const l = near(r); put(r, l.find((p) => p.slug === r.post) ?? l.find((p) => p.slug === r.id || p.exam === r.id) ?? l.find((p) => p.dates.examDate === bySlug.get(r.post)?.dates.examDate)); }
-  for (const p of own.values()) if (!used.has(p)) lines.push({ id: p.slug, name: p.shortTitle || p.title, nameHi: p.titleHi, org: p.org, state: p.state, from: p.dates.examDate, to: '', tentative: p.tentative.includes('examDate'), note: '', page: `/${p.slug}/`, notice: '', checkedOn: mod(p) });
+  const pairs = alive.flatMap((r) => [...dated.values()].map((p) => ({ r, p, near: closeness(r, p), gap: apart(r, p.dates.examDate) })));
+  const mate = new Map(), used = new Set();
+  for (const { r, p } of pairs.filter((x) => x.near && x.gap <= ONE_EXAM).sort((a, b) => a.gap - b.gap || a.near - b.near)) {
+    if (!mate.has(r) && !used.has(p)) { mate.set(r, p); used.add(p); }
+  }
+
+  const lines = [];
+  for (const r of alive) {
+    const p = mate.get(r), link = p ?? bySlug.get(r.post), at = `Exam Calendar, ${r.id}: `;
+    const line = { id: r.id, name: r.exam, nameHi: r.examHi, org: r.org, state: r.state, from: r.from, to: r.to, tentative: r.tentative, note: r.note, page: link ? `/${link.slug}/` : '', notice: r.notice, checkedOn: r.checkedOn };
+    if (r.post && !link) warn(`${at}पोस्ट "${r.post}" छपी हुई नहीं है; लाइन में सरकारी नोटिस का लिंक रहेगा`);
+    if (!p) {
+      const d = link?.dates.examDate; // told only when nobody else has taken care of that day
+      if (isDate(d) && d >= today && !used.has(link)) warn(`${at}exams.json में ${say(r.from)} है, पोस्ट "${link.slug}" में ${say(d)}। इतना फर्क है कि दोनों को अलग परीक्षा माना गया; ऐसा न हो तो गलत तारीख ठीक करें`);
+      lines.push(line); continue;
+    }
+    const d = p.dates.examDate, guess = p.tentative.includes('examDate'), checkedOn = mod(p) > r.checkedOn ? mod(p) : r.checkedOn;
+    if (d === r.from) {
+      if (guess !== r.tentative) warn(`${at}एक जगह तारीख "संभावित" है और दूसरी जगह पक्की (exams.json और पोस्ट "${p.slug}"); Calendar में "संभावित" लिखा है`);
+      lines.push({ ...line, checkedOn, tentative: r.tentative || guess }); continue;
+    }
+    if (!isMonth(r.from) || apart(r, d)) {
+      warn(`${at}exams.json में ${say(r.from)} है, पोस्ट "${p.slug}" में ${say(d)}। ${d < today ? 'पोस्ट के हिसाब से यह परीक्षा हो चुकी है, इसलिए लाइन नहीं दिखेगी' : 'Calendar में पोस्ट वाली तारीख गई है'}; जो गलत है उसे ठीक करें। दोनों अलग परीक्षाएँ हों, तो लाइन से post हटाएँ`);
+    } else if (r.note && d >= today) warn(`${at}दिन पोस्ट "${p.slug}" से आया है, इसलिए लाइन की बात (note) नहीं दिखेगी। exams.json में दिन लिखकर note दोबारा पढ़ें`);
+    if (d >= today) lines.push({ ...line, checkedOn, from: d, to: '', tentative: guess, note: '' });
+  }
+  for (const p of dated.values()) {
+    if (used.has(p) || p.dates.examDate < today) continue;
+    lines.push({ id: p.slug, name: p.shortTitle || p.title, nameHi: p.titleHi, org: p.org, state: p.state, from: p.dates.examDate, to: '', tentative: p.tentative.includes('examDate'), note: '', page: `/${p.slug}/`, notice: '', checkedOn: mod(p) });
+  }
   const rank = (l) => `${monthOf(l, today)} ${isMonth(l.from) ? 1 : 0} ${l.from} ${last(l)}`;
   return lines.map((l) => [rank(l), l]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, l]) => l);
 }
