@@ -35,7 +35,7 @@
       // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.
       const sum = $('.ph .count'); if (sum) { if ($('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
       for (const a of $$('a.more')) a.textContent = a.textContent.replace(/\d[\d,]* /, '');
-      for (const n of $$('.omr span,.steps5 b,.states b')) n.hidden = true;
+      for (const n of $$('.omr span,.steps5 a b,.states a b')) n.hidden = true;
       const head = $('.hero h1'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own
       if (head) $('span', head).replaceChildren('Jobs खुली थीं', make('br'), new Date(made).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + ' को');
       if (sub) sub.hidden = true; if (soon && !$('.rows li', soon)) $('h2', soon).hidden = true;
@@ -86,7 +86,7 @@
     h.id = 'one-h'; shut.type = 'button'; shut.setAttribute('aria-label', 'बंद करें'); shut.addEventListener('click', () => sheet.close());
     const start = d.b && new Date(d.b).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     for (const [k, v] of [['State', d.s], ['विभाग', $('.o span', li).textContent], ['Total Posts', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'Notice में देखें'], ['Qualification', $('.f span', li).textContent], ['Job Type', $('.k', li)?.textContent], ['Apply', $('.l span', li)?.textContent || 'Online'], ['Form शुरू', start], ['Advt No', d.a], ['Notice से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (d.h ? '' : ', कंप्यूटर से')]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
-    const keep = make('button', 'mini'), share = make('button', 'mini', 'दोस्त को Share करें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'List में है, हटाएँ' : 'मेरी List में रखें'; }; keep.type = share.type = 'button';
+    const keep = make('button', 'mini'), share = make('button', 'mini', 'Share करें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'List में है, हटाएँ' : 'मेरी List में रखें'; }; keep.type = share.type = 'button';
     keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'इस ब्राउज़र में Save नहीं हो सका'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'List से हटा दिया' : 'मेरी List में रख दिया'); }); paint();
     share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
     const told = make('p', 'vh'); told.setAttribute('role', 'status');
@@ -115,7 +115,7 @@
       const fold = (s) => { let out = '', n = 0; for (const c of s) { const b = c < '\x80' ? 1 : c < '\u0800' ? 2 : c.length > 1 ? 4 : 3; if (n + b > 75) { out += '\r\n '; n = 1; } out += c; n += b; } return out; };
       const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//HI', 'BEGIN:VEVENT', 'UID:' + post.dataset.slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
       const a = make('a');
-      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); say('Calendar की फाइल बन गई'); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर Save करें'; setTimeout(() => { ics.textContent = was; }, 4000);
+      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); say('Reminder की फाइल बन गई'); const was = ics.textContent; ics.textContent = 'फाइल बन गई, उसे खोलकर Save करें'; setTimeout(() => { ics.textContent = was; }, 4000);
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
   }

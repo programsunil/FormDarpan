@@ -10,7 +10,7 @@ const Lookup = (() => {
   const left = (d) => Math.round((Date.parse(d) - Date.parse(now())) / 864e5);
   const STATE = { 'all-india': 'पूरा भारत', bihar: 'बिहार', 'uttar-pradesh': 'उत्तर प्रदेश', jharkhand: 'झारखंड', 'madhya-pradesh': 'मध्य प्रदेश', rajasthan: 'राजस्थान', delhi: 'दिल्ली', haryana: 'हरियाणा', uttarakhand: 'उत्तराखंड', chhattisgarh: 'छत्तीसगढ़', 'west-bengal': 'पश्चिम बंगाल', punjab: 'पंजाब', 'himachal-pradesh': 'हिमाचल प्रदेश', gujarat: 'गुजरात', maharashtra: 'महाराष्ट्र', odisha: 'ओडिशा', assam: 'असम', 'andhra-pradesh': 'आंध्र प्रदेश', telangana: 'तेलंगाना', karnataka: 'कर्नाटक', kerala: 'केरल', 'tamil-nadu': 'तमिलनाडु', goa: 'गोवा', 'jammu-kashmir': 'जम्मू-कश्मीर', ladakh: 'लद्दाख', chandigarh: 'चंडीगढ़', puducherry: 'पुदुचेरी', sikkim: 'सिक्किम', tripura: 'त्रिपुरा', manipur: 'मणिपुर', meghalaya: 'मेघालय', mizoram: 'मिजोरम', nagaland: 'नागालैंड', 'arunachal-pradesh': 'अरुणाचल प्रदेश', 'andaman-nicobar': 'अंडमान-निकोबार', 'dadra-daman-diu': 'दादरा-नगर हवेली और दमन-दीव', lakshadweep: 'लक्षद्वीप' };
   const both = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') + ' ' + STATE[s]; // "Uttar Pradesh उत्तर प्रदेश", as stateText() in parts.mjs
-  const QUAL = { any: 'Qualification Notice में', none: 'पढ़ाई की शर्त नहीं', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
+  const QUAL = { any: 'योग्यता Notice में', none: 'पढ़ाई की शर्त नहीं', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
   const KIND = { regular: '', contract: 'Contract', apprentice: 'Apprentice', walkin: 'Walk-in', exam: 'Exam का Form', admission: 'Admission' };
   // How far each pass reaches, as in canApply() of taxonomy.mjs.
   const RANK = { '4th': 0.5, '8th': 1, '10th': 2, '12th': 3, graduate: 4, pg: 5, phd: 6 }, HAS = { ...RANK, iti: 2, diploma: 2, medical: 3, btech: 4, bed: 4, law: 4 };
@@ -76,7 +76,7 @@ const Lookup = (() => {
     const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g))), hi = v.x.split('|')[1]; if (hi) text.append(make('p', v.t.length > 28 ? 'hi' : 'hi two', hi)); text.append(who); const name = text.firstChild.firstChild; if (!v.g) name.setAttribute('aria-haspopup', 'dialog'); if (/[a-z]{3}/i.test(v.t) && !/[\u0900-\u097f]/.test(v.t)) name.lang = 'en'; if (v.w) text.append(make('p', 'n', v.w));
     const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', v.n === 1 ? 'Post' : 'Posts')) : many.append(make('i', '', 'Posts Notice में'));
     const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'Notice'));
-    acts.append(v.a && !soon ? link(v.a, 'Apply करें') : make('span', '', soon ? 'Form ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे Interview' : v.m === 'offline' ? 'Offline Form' : 'Online'));
+    acts.append(v.a && !soon ? link(v.a, 'Apply') : make('span', '', soon ? 'Form ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे Interview' : v.m === 'offline' ? 'Offline' : 'Online'));
     li.append(cell, text, make('p', 'f', many, make('span', '', QUAL[qs[0]] + (qs[1] ? ' / ' + QUAL[qs[1]] : '') + (qs.length > 2 ? ' +' + (qs.length - 2) : ''))), acts);
     return li;
   }

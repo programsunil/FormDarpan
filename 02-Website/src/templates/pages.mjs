@@ -16,13 +16,13 @@ const noscript = html`<noscript><p class="warn">यह हिस्सा JavaSc
 
 export function searchPage(ctx) {
   return layout(ctx, { cls: 'find', title: 'Search: भर्ती, Admit Card, Result खोजें', desc: 'भर्ती, Admit Card या Result नाम से खोजें।', path: '/search/', noindex: true, scripts: ['lookup.js', 'search.js'], ads: false, crumbs: [['/search/', 'Search']],
-    body: inner(duo('Search', 'नाम से खोजें'), '', [['/search/', 'Search']], html`<form class="ask big-ask" action="/search/" method="get" role="search"><label class="vh" for="q">क्या खोजना है</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला या Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
+    body: inner(duo('Search', 'नाम से खोजें'), '', [['/search/', 'Search']], html`<form class="ask big-ask" action="/search/" method="get" role="search"><label class="vh" for="q">क्या खोजना है</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
 ${noscript}<p class="note">यहाँ अपना नाम या Roll Number न लिखें।</p><p id="found" class="lead" role="status">Post, जिला, विभाग या Exam का नाम लिखें।</p><section class="news"><ul id="hits"></ul></section><h2 class="vh">Jobs की List</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी Jobs देखें</a></p>`) });
 }
 
 export function finderPage(ctx) {
   const states = Object.keys(STATES).filter((s) => s !== 'all-india');
-  return layout(ctx, { title: 'Job Finder: Age, Qualification और State से सरकारी भर्ती', desc: 'अपनी जन्मतिथि, Qualification और State चुनें और देखें कि अभी कौन-से सरकारी Form आप भर सकते हैं।', path: '/mere-liye/', scripts: ['lookup.js', 'finder.js'], ads: false, crumbs: [['/mere-liye/', 'मेरे लिए Jobs']],
+  return layout(ctx, { title: 'Job Finder: Age और Qualification से सरकारी भर्ती', desc: 'अपनी जन्मतिथि, Qualification और State चुनें और देखें कि अभी कौन-से सरकारी Form आप भर सकते हैं।', path: '/mere-liye/', scripts: ['lookup.js', 'finder.js'], ads: false, crumbs: [['/mere-liye/', 'मेरे लिए Jobs']],
     body: inner(duo('Job Finder', 'मेरे लिए कौन-सी भर्ती है?'), 'तीन बातें चुनें। यह हिसाब आपके फोन में ही होता है; आपकी जन्मतिथि हमारे पास नहीं आती।', [['/mere-liye/', 'मेरे लिए Jobs']], html`${noscript}
 <form id="finder" class="panel" autocomplete="off">
 <p><label for="dob">${duo('Date of Birth', 'जन्मतिथि')}</label><input id="dob" type="date" min="1950-01-01" max="${ctx.today}"></p>
@@ -61,7 +61,7 @@ export function photoPage(ctx) {
 export function realSitePage(ctx) {
   const crumbs = [['/asli-site/', 'असली सरकारी Website पहचानें']];
   return layout(ctx, { title: 'Official Website असली है या नकली? ऐसे पहचानें', desc: 'सरकारी Website का पता जाँचें: .gov.in और .nic.in का मतलब, नकली पते की चालें, बदले हुए पुराने पते और जाँची हुई दूसरी Websites।', path: '/asli-site/', ads: false, scripts: ['check.js'], crumbs,
-    body: inner(duo('Official Website Check', 'असली सरकारी साइट पहचानें'), 'Form या Fee भरने से पहले Website का पता जाँच लें। जो आप यहाँ लिखते हैं, वह आपके फोन में ही रहता है।', crumbs, html`${noscript}
+    body: inner(duo('Website Check', 'असली सरकारी साइट पहचानें'), 'Form या Fee भरने से पहले Website का पता जाँच लें। जो आप यहाँ लिखते हैं, वह आपके फोन में ही रहता है।', crumbs, html`${noscript}
 <form id="check" class="panel" autocomplete="off"><p><label for="addr">${duo('Website', 'का पता यहाँ डालें')}</label><input id="addr" type="text" inputmode="url" spellcheck="false" autocomplete="off" maxlength="600" placeholder="जैसे ssc.gov.in" required></p><p><button class="btn">Check करें</button></p></form><p id="out" class="answer" role="status"></p>
 <article class="prose page"><h2>${duo('Fake Website', 'से बचने के लिए तीन बातें देखें')}</h2><ol>
 <li><strong>पते का आखिरी हिस्सा पढ़ें।</strong> पहले / से ठीक पहले .gov.in या .nic.in हो, तो पता सरकारी है। यह नाम सिर्फ सरकारी संस्थाओं को मिलता है।</li>

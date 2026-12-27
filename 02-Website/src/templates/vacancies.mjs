@@ -48,7 +48,7 @@ export function vacancyPages(ctx) {
     const i = k + 1, part = all.slice(k * PAGE, i * PAGE);
     const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
 <div class="w lp">
-<form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>Home</span></a><div class="ask"><label class="vh" for="q">Post, विभाग, जिला या State Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, विभाग या जिला" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>Filter</span></button></form>
+<form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>Home</span></a><div class="ask"><label class="vh" for="q">Post, विभाग, जिला या State Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>Filter</span></button></form>
 ${dayStrip(ctx, all)}
 ${filters(ctx, all)}
 <div class="lv" id="lv" hidden>${[['', 'सभी Jobs', all.length], ...Object.keys(LEVELS).reverse().map((k) => [k, LEVEL_NAME[k][0], levels.get(k) || 0])].filter((x) => x[2]).map(([k, t, c]) => html`<button type="button" data-l="${k}" aria-pressed="${k ? 'false' : 'true'}">${t} <i>${inr(c)}</i></button>`)}</div>
@@ -61,7 +61,7 @@ ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.ma
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="Pages">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला Page</a>` : ''}<span>Page ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला Page</a>` : ''}</nav>` : ''}
 <p class="note">हर भर्ती उसके सरकारी Notice से मिलाई गई है। यह List ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>।</p>
 </div>`;
-    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `All Sarkari Jobs: सभी सरकारी भर्तियाँ (Page ${i})` : `All Sarkari Jobs ${ctx.year}: ${inr(all.length)} भर्तियाँ, Last Date के साथ`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली और जल्द खुलने वाली Sarkari Jobs, Last Date के क्रम में, सीधे सरकारी Notice के Link के साथ।`, path: url(i), body, crumbs: [[LIST, 'सभी Jobs']], scripts: ['lookup.js', 'list.js'], ads: false, noindex: !all.length || i > 1 }) };
+    return { path: url(i), html: layout(ctx, { cls: 'list', title: i > 1 ? `All Sarkari Jobs: सभी सरकारी भर्तियाँ (Page ${i})` : `All Sarkari Jobs ${ctx.year}: ${inr(all.length)} भर्तियाँ और Last Date`, desc: `पंचायत, नगर निगम, जिला, राज्य और केंद्र की ${inr(all.length)} खुली और जल्द खुलने वाली Sarkari Jobs, Last Date के क्रम में, सीधे सरकारी Notice के Link के साथ।`, path: url(i), body, crumbs: [[LIST, 'सभी Jobs']], scripts: ['lookup.js', 'list.js'], ads: false, noindex: !all.length || i > 1 }) };
   });
 }
 

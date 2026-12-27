@@ -28,7 +28,7 @@ export function homePage(ctx) {
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${stateName(s)}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
 <h1><b>${inr(now)}</b> <span>सरकारी Jobs<br>अभी खुली हैं</span></h1>
-<form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">Post, विभाग, जिला या Exam Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला या Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
+<form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">Post, विभाग, जिला या Exam Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
 <div class="when"><h2>${duo('Last Date', 'किस दिन कितने Form बंद होंगे')}</h2>${skyline(ctx)}</div>
 </div></section>
 <div class="w cols">

@@ -53,7 +53,7 @@ export const rowNames = (r) => { const hi = shortName(r.titleHi); return HINDI.t
 /** The state is said once: not again when the name of the body begins with it. */
 export const sameState = (r) => r.state !== 'all-india' && r.orgHi.startsWith(STATES[r.state]) && !(r.place && !r.orgHi.includes(r.place));
 export const whoText = (r) => (r.place && !r.orgHi.includes(r.place) ? `${r.place}, ${r.orgHi}` : r.orgHi);
-export const wayText = (ctx, r) => (r.applyStart > ctx.today ? `Form ${shortDay(r.applyStart)} से` : r.mode === 'walkin' || r.kind === 'walkin' ? 'सीधे Interview' : r.mode === 'offline' ? 'Offline Form' : 'Online');
+export const wayText = (ctx, r) => (r.applyStart > ctx.today ? `Form ${shortDay(r.applyStart)} से` : r.mode === 'walkin' || r.kind === 'walkin' ? 'सीधे Interview' : r.mode === 'offline' ? 'Offline' : 'Online');
 
 /** A vacancy. The same line is drawn in the browser by lookup.js: change both. "two": the English name is short enough for one line of a phone, so the Hindi one may take two. */
 export function row(ctx, r) {
@@ -62,7 +62,7 @@ export function row(ctx, r) {
 ${daysCell(ctx, r)}
 <div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
-<p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">Apply करें</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
+<p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">Apply</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;
 }
 export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;

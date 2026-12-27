@@ -44,7 +44,7 @@ export const QUALS = {
 };
 
 /** Schooling as readers see it: short in a row, and "10th Pass" where there is room. QUALS.hi and QUAL_SHORT below are the words of the panel and of its Excel table; they stay, so that a table saved earlier can still be read. */
-export const QUAL_NAME = { any: 'Qualification Notice में', none: 'पढ़ाई की शर्त नहीं', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
+export const QUAL_NAME = { any: 'योग्यता Notice में', none: 'पढ़ाई की शर्त नहीं', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
 export const qualFull = (q) => ({ '4th': '4th Pass', '8th': '8th Pass', '10th': '10th Pass', '12th': '12th Pass', btech: 'B.Tech / BE', bed: 'B.Ed / D.El.Ed', medical: 'Medical / Nursing', law: 'Law (LLB)', pg: 'Post Graduate (PG)' })[q] ?? QUAL_NAME[q];
 /** Short names for the panel, and the general schooling that a special course includes (an ITI pass has also passed class 10). */
 export const QUAL_SHORT = { any: 'योग्यता नोटिस में', none: 'पढ़ाई की शर्त नहीं', '4th': 'चौथी', '8th': '8वीं', '10th': '10वीं', '12th': '12वीं', iti: 'ITI', diploma: 'डिप्लोमा', graduate: 'ग्रेजुएट', btech: 'B.Tech', bed: 'B.Ed', medical: 'मेडिकल', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
