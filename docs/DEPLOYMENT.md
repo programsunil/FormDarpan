@@ -59,6 +59,7 @@ A pass is a sample, not every page. Then open the changed post on a phone with m
 | Gate | Where |
 |---|---|
 | Settings still hold `CHANGE-ME`, or a name, city or e-mail field is empty | `build()` |
+| Sending while the domain of `site.url` is not registered or has lapsed (asked of the name server system); an unclear answer becomes a question | `domainState()`, `publish()` |
 | Site name or address uses a barred word; address is not https | `build()`, `nameProblem()` |
 | Any npm package or `node_modules` | `build()` |
 | A published post fails its checks (for example, no source) | `checkPost()` in `02-Website/src/lib/content.mjs` |

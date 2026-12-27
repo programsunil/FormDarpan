@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from '../build.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
-import { publish } from '../tools/publish.mjs';
+import { publish, domainState } from '../tools/publish.mjs';
 import { checkLive } from '../tools/check-live.mjs';
 import { compareTree } from '../tools/git.mjs';
 import { restore } from '../tools/restore.mjs';
@@ -141,4 +141,13 @@ test('a finished full copy is noted at once for the reminder about the second pl
   writeFileSync(memo, old); rmSync(usb, { recursive: true }); assert.match(late(), /एक भी कॉपी नहीं/); mkdirSync(usb);
   fullCopy({ root, to: usb, password, cost, day }); renameSync(usb, usb + '-drawer'); assert.equal(JSON.parse(readFileSync(memo, 'utf8')).reached, day); assert.equal(late(), '', 'the stick is out again and the panel was never open'); renameSync(usb + '-drawer', usb);
   mkdirSync(memo + '.tmp'); assert.ok(existsSync(fullCopy({ root, to: usb, password, cost, day }).file)); rmSync(memo + '.tmp', { recursive: true }); for (const bad of ['{half', 'null', '{"backupDir":5}']) { writeFileSync(join(root, 'data/prefs.json'), bad); assert.ok(existsSync(fullCopy({ root, to: usb, password, cost, day }).file), bad); }
+});
+test('sending: nothing goes out while the domain of the site is not registered, and nobody guesses when the answer is unclear', (t) => {
+  const dir = sandbox(t, { posts: [post()] }), ran = [], hosts = []; let state = 'no';
+  const go = (o) => publish({ root: dir, today: TODAY, git: (a, cwd) => { if (a[0] === 'ls-tree') return fakeTree(cwd); ran.push(a[0]); return { code: a[0] === 'diff' ? 1 : 0, out: '' }; }, domain: (u) => { hosts.push(u); return state; }, ...o });
+  assert.equal(firstYes(go).code, 0); assert.equal(hosts.length, 0, 'preparing asks nobody'); mkdirSync(join(dir, 'live/.git')); tested(dir);
+  const no = go({ send: true }); assert.equal(no.code, 1); assert.match(no.text, /test-portal\.in इंटरनेट पर दर्ज नहीं है/); assert.deepEqual(hosts, ['https://test-portal.in']); assert.equal(ran.length, 0);
+  state = 'unsure'; const ask = go({ send: true }); assert.equal(ask.code, 2); assert.match(ask.text, /अभी पता नहीं चला/); assert.equal(ran.length, 0); state = 'yes'; assert.equal(go({ send: true, accept: ask.key }).code, 2, 'a yes to other questions does not count'); assert.equal(sendYes(go, dir).code, 0); assert.ok(ran.includes('push'));
+  const said = (stdout) => (cmd, args) => { hosts.push(args.at(-1)); return { stdout }; }; hosts.length = 0; assert.equal(domainState('https://www.x.in/a', said('no')), 'no'); assert.equal(domainState('https://x.in', said('yes')), 'yes'); for (const x of ['', undefined, 'yes no', 'unsure']) assert.equal(domainState('https://x.in', said(x)), 'unsure'); assert.equal(hosts[0], 'x.in');
+  assert.match(readFileSync(join(ROOT, 'tools/publish.mjs'), 'utf8'), /publish\(\{ domain: domainState, send:/, 'the command that sends really asks');
 });

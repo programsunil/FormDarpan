@@ -2,6 +2,13 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-27, owner's data and the first login
+
+- Name, city, site address and contact address are filled in. Nothing can be sent while the domain is not registered: publishing asks the name server system.
+- The panel makes a strong password by button, fills the set-up code in by itself, does not send the same wrong code twice, and ends the setup with a page that says the login is made.
+- Importing a table shows the site of both addresses of every new line. A draft that was thrown away is really gone. The draft look checks that port 4702 is our own. `ask-first.json` is in the daily backup.
+- Vacancies: 448 notes about where the form is were compared with the notices, 24 rows got a direct link.
+
 ## 2026-12-27, search data in columns
 
 - The file that search and filters load holds one column per field now: 357 KB instead of 477 KB for 2,180 vacancies, with the same facts. A test on the real list compares the rows the browser gets with the rows the scan checked, and stops above 450 KB.

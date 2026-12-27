@@ -38,7 +38,6 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 | A changed number of posts, qualification or link in the short list leaves no line for readers; the policy page now says so | 12-17 |
 | The locked copy leaves out `08-Khoj` (collecting tools and proofs) | 13-05 |
 | No test for the recount in the browser on later days; old totals on the list page; a phone clock that is behind | 07-13 |
-| Addresses in an imported table are not shown before importing; `ask-first.json` is not in the daily backup; preview opens a foreign program on port 4702; unsaved draft stays in the browser after "discard" | 11 |
 | Fixed bar covers up to 29% of a small phone on 9 posts; calendar button stays on a closed form | 04, 07 |
 | Date of the notice into the published posts, when the owner compares them; a request with a wrong Host into the log; the 3,000 most common passwords; asking before a published post becomes a draft | 09-16, 11-I2, 11-B2, 09-31 |
 | Matched exam dates into posts, so that the exam calendar holds more than one | 02-C2, 16-C1 |
