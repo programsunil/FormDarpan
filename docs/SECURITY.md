@@ -163,9 +163,20 @@ Only items found in the code or already written in our guides. No CVE is recorde
 
 Rule from the requirement source: an open critical or high item that can be exploited blocks launch. V-09 blocked the launch until 27 December 2026; it is closed. Record a new item with evidence, severity, mitigation, milestone and status; do not delete closed ones.
 
+### Outside scanners
+
+Run on 27 December 2026 on this computer, after the owner's yes to the downloads. Both programs lie outside the project; nothing was sent to a service (Semgrep with `--metrics=off`; only its rules were fetched).
+
+| Scanner | On what | Result |
+|---|---|---|
+| Gitleaks 8.30.1 (checksum compared) | All 129 commits of all branches, 8.2 MB | 5 hints, all false: twice the words "Auth.js/managed auth, S3-compatible" in the master prompt, a made-up test value (`0123456789ab`), twice a public notice address of a Kerala court whose `token` is only the file name in base64 |
+| Semgrep 1.190.0, rules `javascript`, `nodejs`, `xss`, `security-audit`, `owasp-top-ten`, `secrets` | `src`, `admin`, `tools`, `build.mjs`, `preview.mjs` at `fe305e3`, 65 files | 6 hints, all false: five times "starts another program" (`spawn` in `admin/server.mjs` and four checking tools: `shell: false`, a list of arguments, programs named in the code), once "value next to a script tag" (`layout.mjs`: the name of the site, escaped by `html`) |
+
+Repeat both before a release that changes `admin/` or `src/lib/`.
+
 ### Scans not done
 
-Semgrep, Gitleaks, OWASP ZAP, SSL Labs, SecurityHeaders: no run is recorded in the repository. SSL Labs and SecurityHeaders need the live site. Dependency and container scanners have nothing to scan. The project's own scan (`scanFiles`, `strictFiles`) checks finished pages; it is not a source-code scanner. The test `safety`: "no key, password file or dangerous call" looks for keys and dangerous calls in tracked files and for secret file names in the git history; since 27 December 2026 it also searches the contents of all old versions (142 commits, 12 MB, 0 findings) for private keys, tokens of the usual companies, bot tokens, sealed passwords and one-time-code secrets. The owner's own e-mail address and phone number are not in the history (looked for by hand on that day).
+OWASP ZAP, SSL Labs, SecurityHeaders: no run is recorded in the repository. ZAP needs Java and a download of its own; the panel answers only on 127.0.0.1 and the site has no server program. SSL Labs and SecurityHeaders need the live site. Dependency and container scanners have nothing to scan. The project's own scan (`scanFiles`, `strictFiles`) checks finished pages; it is not a source-code scanner. The test `safety`: "no key, password file or dangerous call" looks for keys and dangerous calls in tracked files and for secret file names in the git history; since 27 December 2026 it also searches the contents of all old versions (142 commits, 12 MB, 0 findings) for private keys, tokens of the usual companies, bot tokens, sealed passwords and one-time-code secrets. The owner's own e-mail address and phone number are not in the history (looked for by hand on that day).
 
 ## 5. Privacy and legal
 
