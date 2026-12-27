@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
-import { TYPES, STATES, QUALS, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
+import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
 import { loadExams, openExams, examLines } from './src/lib/exams.mjs';
@@ -15,7 +15,7 @@ import { homePage, lastDatePage } from './src/templates/home.mjs';
 import { postPage } from './src/templates/post.mjs';
 import { listPages } from './src/templates/list.mjs';
 import { vacancyPages, eligible, EDU } from './src/templates/vacancies.mjs';
-import { packed } from './src/templates/parts.mjs';
+import { packed, duo, stateText, stateOf } from './src/templates/parts.mjs';
 import * as pages from './src/templates/pages.mjs';
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -108,12 +108,25 @@ export function build({ root = ROOT, out = join(root, 'dist'), production = fals
   const newest = fresh(posts, rows);
   page('/', homePage(ctx), { mod: newest });
   for (const p of posts) { let body; try { body = postPage(ctx, p); } catch (e) { throw new Error(`${p.slug}: ${e.message}`); } page(`/${p.slug}/`, body, { mod: p.updatedOn || p.createdOn }); }
+  // What each kind of post is called: [title for search engines after the year, the Hindi half of the heading, description].
+  const KIND_WORDS = {
+    job: ['नई सरकारी भर्ती और Online Form', 'नई सरकारी भर्ती', 'नई सरकारी भर्ती की List: Total Posts, Qualification और Last Date, सीधे सरकारी Notice के Link के साथ।'],
+    'admit-card': ['एडमिट कार्ड Download और Exam Date', 'और परीक्षा की तारीख', 'नए Admit Card, Exam Date और Download का सरकारी Link, हर सूचना Notice से मिलाई हुई।'],
+    result: ['सरकारी परीक्षा का रिजल्ट और Cut Off', 'रिजल्ट और कटऑफ', 'सरकारी परीक्षाओं के नए Result, Cut Off और आगे का तरीका, सरकारी Link के साथ।'],
+    'answer-key': ['आंसर की और आपत्ति की Last Date', 'आंसर की और आपत्ति', 'नई Answer Key, आपत्ति की Last Date और Fee, सरकारी Link के साथ।'],
+    syllabus: ['सिलेबस, Exam Pattern और Model Paper', 'सिलेबस और परीक्षा का तरीका', 'सरकारी परीक्षाओं का Syllabus, Exam Pattern और Model Paper, सरकारी Notice से।'],
+    admission: ['एडमिशन Form और Last Date', 'एडमिशन के Form', 'चालू Admission Form, Fee और Last Date, सरकारी Notice के Link के साथ।'],
+    yojana: ['Online Form और ज़रूरी कागज़', 'किसे मिलेगी, Form कैसे भरें', 'सरकारी योजना: किसे मिलेगी, कौन-से Documents लगेंगे और Form कहाँ भरें।'],
+    service: ['Online कैसे बनवाएँ', 'Online कैसे करें', 'Certificate, OTR और दूसरी सरकारी सेवाएँ Online कैसे करें, एक-एक Step में।'],
+  };
+  /** "Bihar Sarkari Jobs 2027: बिहार सरकारी भर्ती"; where both names are long, the Hindi one stays in the heading only. */
+  const stateTitle = (s) => { const t = `${STATES_EN[s]} Sarkari Jobs ${ctx.year}: `, long = t + (s === 'all-india' ? 'पूरे भारत की भर्ती' : `${STATES[s]} सरकारी भर्ती`); return [...long].length > 65 ? `${t}सरकारी भर्ती और Result` : long; };
   const lists = [
-    ...Object.entries(TYPES).map(([k, T]) => ({ base: `/${T.path}/`, title: `${T.hi} (${T.en}) ${ctx.year}`, desc: `${T.hi} की ताज़ा सूची, आखिरी तारीख और आधिकारिक लिंक के साथ।`, intro: k === 'job' ? 'आखिरी तारीख के क्रम में। पंचायत से केंद्र तक सभी भर्तियाँ "भर्तियाँ" पेज पर हैं।' : 'सबसे नई सूचना सबसे ऊपर है। हर पेज पर आधिकारिक स्रोत और मिलान की तारीख लिखी है।', posts: ['result', 'answer-key'].includes(k) ? posts.filter((p) => p.type === k).sort((a, b) => (b.dates.resultDate || b.updatedOn || b.createdOn).localeCompare(a.dates.resultDate || a.updatedOn || a.createdOn)) : posts.filter((p) => p.type === k), rows: k === 'job' ? rows.filter((r) => r.page && r.kind !== 'admission') : [], thin: k !== 'job' && posts.filter((p) => p.type === k).length < 3 })),
-    ...Object.keys(groups.state).map((s) => ({ base: `/state/${s}/`, title: `${STATES[s]}: सरकारी भर्ती और रिजल्ट`, desc: `${STATES[s]} की खुली सरकारी भर्तियाँ, पंचायत और जिले से लेकर राज्य तक, आखिरी तारीख के साथ। एडमिट कार्ड और रिजल्ट भी।`, intro: near.state[s] ? html`<span class="count">${inr(near.state[s].length)}</span> खुली भर्तियाँ, सबसे छोटे स्तर से ऊपर की ओर।` : `${STATES[s]} से जुड़ी सभी सूचनाएँ, नई सबसे ऊपर।`, posts: groups.state[s], rows: near.state[s] || [], grouped: true, query: `#state=${s}`, thin: entries(groups.state[s], near.state[s]) < 5 })),
-    ...Object.keys(groups.qual).map((q) => ({ base: `/yogyata/${q}/`, title: `${QUALS[q].hi} के लिए सरकारी भर्ती`, desc: `${QUALS[q].hi} उम्मीदवारों के लिए सरकारी भर्ती की सूची।`, intro: `जो भर्तियाँ ${QUALS[q].hi} वाले भर सकते हैं, आखिरी तारीख के क्रम में।`, posts: groups.qual[q], rows: near.qual[q], query: `#edu=${q}`, thin: true })), // for readers; search engines would see twelve pages that are nearly the same
+    ...Object.entries(TYPES).map(([k, T]) => ({ base: `/${T.path}/`, title: `${T.name} ${ctx.year}: ${KIND_WORDS[k][0]}`, h1: /^[A-Z][a-zA-Z ]+$/.test(T.name) ? duo(`${T.name} ${ctx.year}`, KIND_WORDS[k][1]) : `${T.name} ${ctx.year}`, crumb: T.name, desc: KIND_WORDS[k][2], intro: k === 'job' ? 'Last Date के क्रम में। पंचायत से केंद्र तक सभी भर्तियाँ "Jobs" वाले Page पर हैं।' : 'सबसे नई Update सबसे ऊपर है। हर Page पर सरकारी Notice का Link और मिलान की तारीख लिखी है।', posts: ['result', 'answer-key'].includes(k) ? posts.filter((p) => p.type === k).sort((a, b) => (b.dates.resultDate || b.updatedOn || b.createdOn).localeCompare(a.dates.resultDate || a.updatedOn || a.createdOn)) : posts.filter((p) => p.type === k), rows: k === 'job' ? rows.filter((r) => r.page && r.kind !== 'admission') : [], thin: k !== 'job' && posts.filter((p) => p.type === k).length < 3 })),
+    ...Object.keys(groups.state).map((s) => ({ base: `/state/${s}/`, title: stateTitle(s), h1: duo(`${STATES_EN[s]} Jobs`, `${stateOf(s)} की सरकारी भर्तियाँ`), crumb: stateText(s), desc: `${STATES_EN[s]} Sarkari Jobs: ${stateOf(s)} की खुली सरकारी भर्तियाँ, पंचायत और जिले से लेकर राज्य तक, Last Date के साथ। Admit Card और Result भी।`, intro: near.state[s] ? html`<span class="count">${inr(near.state[s].length)}</span> Jobs खुली हैं, पंचायत से ऊपर की ओर।` : `${stateOf(s)} से जुड़ी सभी Updates, नई सबसे ऊपर।`, posts: groups.state[s], rows: near.state[s] || [], grouped: true, query: `#state=${s}`, thin: entries(groups.state[s], near.state[s]) < 5 })),
+    ...Object.keys(groups.qual).map((q) => ({ base: `/yogyata/${q}/`, title: `${qualFull(q)} Sarkari Jobs ${ctx.year}: ${QUALS[q].hi} के लिए भर्ती`, h1: duo(`${QUAL_NAME[q]} Jobs`, `${QUALS[q].hi} के लिए सरकारी भर्ती`), crumb: qualFull(q), desc: `${qualFull(q)} उम्मीदवारों के लिए Sarkari Jobs की List, Last Date के साथ।`, intro: `जो Form ${qualFull(q)} वाले भर सकते हैं, Last Date के क्रम में।`, posts: groups.qual[q], rows: near.qual[q], query: `#edu=${q}`, thin: true })), // for readers; search engines would see twelve pages that are nearly the same
     // One lasting address per exam, whatever the year: links and trust collect here instead of starting again each time.
-    ...Object.keys(groups.exam).map((k) => ({ base: `/pariksha/${k}/`, title: `${examName(k)}: भर्ती, एडमिट कार्ड, रिजल्ट और सिलेबस`, desc: `${examName(k)} की सभी सूचनाएँ एक जगह: आवेदन, परीक्षा की तारीख, एडमिट कार्ड, आंसर की और रिजल्ट।`, intro: `${examName(k)} से जुड़ी हर सूचना यहीं जुड़ती रहेगी, नई सबसे ऊपर। पुराने साल की सूचनाएँ भी यहीं मिलेंगी।`, posts: groups.exam[k], thin: groups.exam[k].length < 3 })),
+    ...Object.keys(groups.exam).map((k) => ({ base: `/pariksha/${k}/`, title: `${examName(k)}: Vacancy, Admit Card, Result और Syllabus`, h1: duo(examName(k), 'की सभी सूचनाएँ'), crumb: examName(k), desc: `${examName(k)} की सभी सूचनाएँ एक जगह: Apply Online, Exam Date, Admit Card, Answer Key और Result।`, intro: `${examName(k)} से जुड़ी हर Update यहीं जुड़ती रहेगी, नई सबसे ऊपर। पुराने साल की Updates भी यहीं मिलेंगी।`, posts: groups.exam[k], thin: groups.exam[k].length < 3 })),
   ];
   for (const l of lists) for (const x of listPages(ctx, l)) page(x.path, x.html, { mod: fresh(l.posts, l.rows) });
   for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: fresh([], rows) });

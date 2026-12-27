@@ -12,7 +12,7 @@
   // What is chosen stands behind #: that part of an address stays in the phone and is never sent to a server.
   const url = new URLSearchParams(location.search || location.hash.slice(1)); addEventListener('hashchange', () => location.reload());
   if (url.get('q')) q.value = url.get('q').slice(0, 60);
-  const from = url.get('state'); if (Object.hasOwn(Lookup.STATE, from ?? '')) { if (![...f.state.options].some((o) => o.value === from)) f.state.add(new Option(Lookup.STATE[from], from)); f.state.value = from; }
+  const from = url.get('state'); if (Object.hasOwn(Lookup.STATE, from ?? '')) { if (![...f.state.options].some((o) => o.value === from)) f.state.add(new Option(Lookup.both(from), from)); f.state.value = from; }
   if (url.get('all') === '0') f.all.checked = false;
   if (/^[a-z0-9-]{1,90}$/.test(url.get('id') || '')) one = url.get('id');
   for (const k of ['edu', 'work', 'within', 'sort', 'kind', 'level']) for (const v of url.getAll(k)) { const box = $$(`[name=${k}]`, f).find((x) => x.value === v); if (box) box.checked = true; }
@@ -28,7 +28,7 @@
     const over = per.filter((x) => x.d < Lookup.today); if (!over.length) return;
     const n = over.reduce((s, x) => s - x.n, first.n), posts = over.reduce((s, x) => s - x.posts, first.posts);
     for (const x of over) x.li.hidden = true; months();
-    $('#total').textContent = num(n); $('#posts').textContent = num(posts); show.textContent = num(n) + ' भर्तियाँ देखें'; document.title = document.title.replace(/: [\d,]+ भर्तियाँ/, '');
+    $('#total').textContent = num(n); $('#posts').textContent = num(posts); show.textContent = num(n) + ' Jobs देखें'; document.title = document.title.replace(/: [\d,]+ भर्तियाँ/, '');
     for (const b of tabs) b.querySelector('i').hidden = true; for (const i of $$('label i', f)) i.remove(); for (const o of f.state.options) o.textContent = o.textContent.replace(/ \([\d,]+\)$/, '');
   }
 
@@ -38,7 +38,7 @@
     list.append(...shown.slice(drawn, drawn + STEP).map(row)); drawn = Math.min(shown.length, drawn + STEP);
   }
   async function run(write) {
-    const me = ++turn, found = $('#found'), slow = setTimeout(() => { found.className = 'note'; found.textContent = 'सूची आ रही है…'; }, 350);
+    const me = ++turn, found = $('#found'), slow = setTimeout(() => { found.className = 'note'; found.textContent = 'List आ रही है…'; }, 350);
     let all; try { all = await Lookup.vacancies(list.dataset.src); } finally { clearTimeout(slow); } if (me !== turn) return; // a newer key press is on its way
     found.className = 'vh';
     const want = words(q.value); let fits = want.length ? new Set(all.filter((v) => hits(v.text, want))) : null; if (fits && !fits.size) { const near = loose(q.value); fits = new Set(all.filter((v) => hits(v.names, near))); } // every row is searched once; a loose match looks at names only, not at the remarks
@@ -49,13 +49,13 @@
     draw(); if (pages) pages.hidden = true;
     const n = shown.length, posts = shown.reduce((s, v) => s + v.n, 0), days = new Map(), levels = new Map(); let sum = 0;
     for (const v of all) { if (v.e && but(v, 'day')) days.set(v.e, (days.get(v.e) || 0) + 1); if (but(v, 'level')) { sum++; levels.set(v.l, (levels.get(v.l) || 0) + 1); } }
-    for (const a of $$('a', strip)) { const c = days.get(a.dataset.d) || 0; a.parentNode.hidden = !c; a.querySelector('i').textContent = c + ' फॉर्म'; const is = a.dataset.d === day; a.classList.toggle('on', is); is ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
+    for (const a of $$('a', strip)) { const c = days.get(a.dataset.d) || 0; a.parentNode.hidden = !c; a.querySelector('i').textContent = c + ' Form'; const is = a.dataset.d === day; a.classList.toggle('on', is); is ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
     months(); ran = true;
     for (const b of tabs) { const c = b.dataset.l ? levels.get(b.dataset.l) || 0 : sum, i = b.querySelector('i'); i.hidden = false; i.textContent = num(c); b.setAttribute('aria-pressed', String(b.dataset.l ? level.length === 1 && level[0] === b.dataset.l : !level.length)); b.disabled = !c; }
-    $('#total').textContent = num(n); $('#posts').textContent = num(posts); const none = $('#none'), g = !n && want.length ? Lookup.guess(q.value, all.map((v) => v.text)) : ''; none.hidden = n > 0; none.querySelector('.guess')?.remove(); if (g) { const b = Lookup.make('button', 'mini guess', g + ' खोजें'); b.type = 'button'; b.addEventListener('click', () => { q.value = g; go(true); }); none.append(' ', b); }
-    $('#found').textContent = n ? num(n) + (n === 1 ? ' भर्ती मिली' : ' भर्तियाँ मिलीं') : 'कोई भर्ती नहीं मिली'; show.textContent = n ? num(n) + (n === 1 ? ' भर्ती देखें' : ' भर्तियाँ देखें') : 'कोई भर्ती नहीं मिली';
-    const open = edu && !vague ? all.filter((v) => { return v.q.join() === 'any' && but(v, 'edu'); }).length : 0, more = $('#more'); more.hidden = !open; more.querySelector('span').textContent = open === 1 ? '1 और भर्ती की योग्यता सिर्फ नोटिस में लिखी है।' : num(open) + ' और भर्तियों की योग्यता सिर्फ नोटिस में लिखी है।';
-    const said = [one && 'एक चुनी हुई भर्ती', mine && 'मेरी सूची', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और पूरा भारत' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'योग्यता नोटिस में', job && label($('[name=work]:checked')), within && within + ' दिन के अंदर', q.value.trim() && `"${q.value.trim().slice(0, 30)}"`].filter(Boolean);
+    $('#total').textContent = num(n); $('#posts').textContent = num(posts); const none = $('#none'), g = !n && want.length ? Lookup.guess(q.value, all.map((v) => v.text)) : ''; none.hidden = n > 0; none.querySelector('.guess')?.remove(); if (g) { const b = Lookup.make('button', 'mini guess', g + ' Search करें'); b.type = 'button'; b.addEventListener('click', () => { q.value = g; go(true); }); none.append(' ', b); }
+    $('#found').textContent = n ? num(n) + (n === 1 ? ' Job मिली' : ' Jobs मिलीं') : 'कोई Job नहीं मिली'; show.textContent = n ? num(n) + (n === 1 ? ' Job देखें' : ' Jobs देखें') : 'कोई Job नहीं मिली';
+    const open = edu && !vague ? all.filter((v) => { return v.q.join() === 'any' && but(v, 'edu'); }).length : 0, more = $('#more'); more.hidden = !open; more.querySelector('span').textContent = open === 1 ? '1 और Job की Qualification सिर्फ Notice में लिखी है।' : num(open) + ' और Jobs की Qualification सिर्फ Notice में लिखी है।';
+    const said = [one && 'एक चुनी हुई Job', mine && 'मेरी List', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और All India' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'योग्यता Notice में', job && label($('[name=work]:checked')), within && within + ' दिन के अंदर', q.value.trim() && `"${q.value.trim().slice(0, 30)}"`].filter(Boolean);
     on.hidden = !said.length; on.querySelector('span').textContent = said.join(', '); said.length ? opener.dataset.n = said.length : delete opener.dataset.n;
     $$('[name=edu],[name=work]', f).forEach((y) => { y.dataset.was = y.checked ? '1' : ''; });
     if (!write) return;
@@ -65,7 +65,7 @@
     if (list.getBoundingClientRect().top < 0) scrollTo({ top: $('.strip').offsetTop, behavior: 'instant' });
   }
   // Rows that do not fit what was chosen must not stand there as if they were the answer.
-  const go = (write) => run(write).catch(() => { $('#found').className = 'note'; Lookup.failed($('#found'), () => go(write)); if (wide || write) { list.replaceChildren(); show.textContent = 'सूची नहीं आई'; } });
+  const go = (write) => run(write).catch(() => { $('#found').className = 'note'; Lookup.failed($('#found'), () => go(write)); if (wide || write) { list.replaceChildren(); show.textContent = 'List नहीं आई'; } });
   const clear = () => { f.reset(); f.state.value = ''; f.all.checked = true; $$('input', f).forEach((x) => { if (x.name !== 'all') x.checked = !x.value; }); mine = false; day = one = ''; vague = false; q.value = ''; go(true); };
 
   let wait; q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => go(true), 200); });

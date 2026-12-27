@@ -21,7 +21,7 @@ function make(t, items, { posts = [], today = TODAY, production = true, config =
   const root = sandbox(t, { posts, config }); if (items) writeFileSync(join(root, 'content/exams.json'), JSON.stringify({ v: 1, items })); if (ask) writeFileSync(join(root, 'ask-first.json'), JSON.stringify({ hosts: ask }));
   const { files, warnings } = build({ root, write: false, production, today }), s = files.get('exam-calendar/index.html').toString(), main = s.slice(s.indexOf('<main'), s.indexOf('</main>')), said = warnings.filter((w) => /Exam Calendar/.test(w));
   const lines = [...main.matchAll(/<li id="v-([a-z0-9-]+)"><b>([^<]*)<\/b>([\s\S]*?)<\/li>/g)].map(([, id, when, rest]) => ({ id, when, rest }));
-  return { files, s, main, said, lines, ids: lines.map((l) => l.id), when: Object.fromEntries(lines.map((l) => [l.id, l.when])), heads: [...main.matchAll(/<h2>([^<]*) <i>([^<]*)<\/i><\/h2>/g)].map((m) => `${m[1]} ${m[2]}`), root };
+  return { files, s, main, said, lines, ids: lines.map((l) => l.id), when: Object.fromEntries(lines.map((l) => [l.id, l.when])), heads: [...main.matchAll(/<h2><b lang="en">([^<]*)<\/b> <small>([^<]*)<\/small><\/h2>/g)].map((m) => `${m[1]} ${m[2]}`), root };
 }
 
 test('exams.json: no file is an empty list, a damaged one is named, unknown fields go', (t) => {
@@ -55,7 +55,7 @@ test('months in order; inside a month the days first, then the exams with only a
   const r = make(t, [row({ id: 'may', from: '2027-05', to: '2027-06', tentative: true }), row({ id: 'feb-month', from: '2027-02' }), row({ id: 'feb-20', from: '2027-02-20' }), row(), row({ id: 'next-year', from: '2028-01-09' }), row({ id: 'jan', from: '2027-01-09' })]);
   assert.deepEqual(r.ids, ['jan', 'ssc-cgl-tier-2', 'feb-20', 'feb-month', 'may', 'next-year']); assert.deepEqual(r.heads, ['January 2027 जनवरी', 'February 2027 फरवरी', 'May 2027 मई', 'January 2028 जनवरी']);
   assert.equal(r.when['feb-month'], 'महीना तय, तारीख बाकी'); assert.equal(r.when.may, 'मई से जून, महीना संभावित, तारीख बाकी'); assert.equal(r.when['ssc-cgl-tier-2'], '10 फरवरी, बुध'); assert.equal(r.when['next-year'], '9 जनवरी, रवि');
-  assert.match(r.s, /<h1>Exam Calendar\u00a02027 <span>\(परीक्षा कैलेंडर\)<\/span><\/h1>/); assert.match(r.main, /<h3 lang="en">SSC CGL Tier 2<\/h3><p class="n">संयुक्त स्नातक/); assert.match(r.main, /Admit Card पर देखें/);
+  assert.match(r.s, /<h1><b lang="en">Exam Calendar 2027<\/b> <small>परीक्षा कैलेंडर<\/small><\/h1>/); assert.match(r.main, /<h3 lang="en">SSC CGL Tier 2<\/h3><p class="n">संयुक्त स्नातक/); assert.match(r.main, /Admit Card पर देखें/);
 });
 test('several days: one month, two months, two years, weeks; tentative is said', (t) => {
   const r = make(t, [row({ id: 'a', from: '2027-02-02', to: '2027-02-06' }), row({ id: 'b', from: '2027-02-27', to: '2027-03-02', tentative: true }), row({ id: 'c', from: '2027-02-02', to: '2027-02-27' }), row({ id: 'd', from: '2027-12-30', to: '2028-01-02' }), row({ id: 'e', from: '2027-02-03', to: '2027-02-03' }), row({ id: 'f', from: '2027-11', to: '2028-01' })]);
@@ -99,7 +99,7 @@ test('an empty calendar shows a way on and stands in no menu; rows bring the men
 });
 test('by state: a plain list that opens without a script and jumps to the line', (t) => {
   const r = make(t, [row(), row({ id: 'bpsc', exam: 'BPSC CCE', org: 'बिहार लोक सेवा आयोग (BPSC)', state: 'bihar', from: '2027-03' }), row({ id: 'esb', org: 'कर्मचारी चयन मंडल', state: 'madhya-pradesh' })]);
-  assert.deepEqual([...r.main.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ['बिहार', 'मध्य प्रदेश', 'पूरा भारत']); assert.match(r.main, /<dd><a href="#v-bpsc"><i lang="en">BPSC CCE<\/i><b>मार्च<\/b><\/a><\/dd>/); for (const [, id] of r.main.matchAll(/href="#v-([^"]+)"/g)) assert.ok(r.ids.includes(id), id);
+  assert.deepEqual([...r.main.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ['Bihar बिहार', 'Madhya Pradesh मध्य प्रदेश', 'All India पूरा भारत']); assert.match(r.main, /<dd><a href="#v-bpsc"><i lang="en">BPSC CCE<\/i><b>मार्च<\/b><\/a><\/dd>/); for (const [, id] of r.main.matchAll(/href="#v-([^"]+)"/g)) assert.ok(r.ids.includes(id), id);
   assert.match(r.main, /<p>मध्य प्रदेश, कर्मचारी चयन मंडल<\/p>/); assert.match(r.main, /<p>बिहार लोक सेवा आयोग \(BPSC\)<\/p>/); assert.ok(!make(t, [row()]).main.includes('<details>'), 'one state needs no list');
 });
 test('a full calendar passes the scan before publishing, and hostile text stays text', (t) => {

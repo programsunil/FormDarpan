@@ -144,7 +144,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   for (const [v, n] of [[min, 'न्यूनतम'], [max, 'अधिकतम']]) if (v !== null && (v < 5 || v > 80)) warnings.push(`${n} उम्र ${v} अजीब लग रही है`);
   if ((asOn && !isDate(asOn)) || (maxOn && !isDate(maxOn))) errors.push('उम्र की गणना की तारीख सही नहीं है');
   if (isDate(asOn) && isDate(maxOn) && maxOn > asOn) warnings.push('अधिकतम उम्र वाली तारीख न्यूनतम उम्र वाली तारीख के बाद की है; नोटिस दोबारा देखें');
-  if (['job', 'admission'].includes(p.type) && !p.quals.length) warnings.push('योग्यता नहीं चुनी; "मेरे लिए भर्ती" में यह पोस्ट नहीं दिखेगी');
+  if (['job', 'admission'].includes(p.type) && !p.quals.length) warnings.push('योग्यता नहीं चुनी; "मेरे लिए Jobs" में यह पोस्ट नहीं दिखेगी');
 
   const old = (h, what) => { const m = movedTo(h); if (m) (m.dead ? errors : warnings).push(`${what}: ${h} पुराना पता है${m.dead ? ' और अब बंद है या किसी और के पास है' : ''}। नया पता ${m.to} है; वहीं से लिंक लें`); };
   for (const l of p.links) {

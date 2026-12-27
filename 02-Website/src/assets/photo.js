@@ -24,7 +24,7 @@
       if (!best) { say('इतने कम KB में यह साइज़ नहीं बन रहा। चौड़ाई-ऊँचाई घटाएँ या KB बढ़ाएँ।'); return; }
       if (last) URL.revokeObjectURL(last);
       last = URL.createObjectURL(best); prev.src = last; dl.href = last; prev.hidden = dl.hidden = false;
-      say(`तैयार: ${w} × ${h} पिक्सेल, ${(best.size / 1024).toFixed(1)} KB`, false);
+      say(`Photo तैयार: ${w} × ${h} Pixel, ${(best.size / 1024).toFixed(1)} KB`, false);
     } catch { say('यह फोटो नहीं खुली। JPG या PNG फोटो चुनें।'); }
   });
 })();

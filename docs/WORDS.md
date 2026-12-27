@@ -1,0 +1,53 @@
+# Words of the site
+
+How readers' pages speak: Hindi sentences, everyday job words in English letters. The owner asked for it on 27 December 2026. It holds for templates, browser scripts and page titles. It does not hold for the texts of posts, notes of vacancies, policy pages and the panel.
+
+## Rules
+
+1. The sentence is Hindi: verbs, warnings, help, errors, names of months and days. No English sentence.
+2. The words in the table are written in English letters, always the same way.
+3. A heading of a section has both halves in one form, English first: `duo('Important Dates', 'ज़रूरी तारीखें')` in `src/templates/parts.mjs`. The Hindi half explains, it need not translate.
+4. A button or label is one short mixed phrase, never two languages side by side: "Notice पढ़ें".
+5. A state is written in both: `stateText('bihar')` gives "Bihar बिहार".
+6. A row of a vacancy has the English name as heading and the Hindi name below it (`rowNames()`); the state and the body stay Hindi.
+7. "निजी वेबसाइट, सरकारी नहीं" and every other warning that we are no government site stay in Hindi as they are.
+8. A page title for search engines begins with the English search words, has the Hindi ones behind them and stays near 65 characters.
+
+## Words
+
+| We write | Not |
+|---|---|
+| Home, Jobs, Result, Admit Card, Answer Key, Syllabus, Admission | होम, भर्तियाँ (as a menu word), रिजल्ट, एडमिट कार्ड |
+| Form, Form शुरू, Form बंद | फॉर्म, आवेदन |
+| Apply Online, in a row only Apply | ऑनलाइन आवेदन, फॉर्म भरें |
+| Last Date, 4 दिन बाकी | आखिरी तारीख, 4 days left |
+| Notice, Official Notice | नोटिस, अधिसूचना, Notification |
+| Official Website, Website, Link, Page | सरकारी साइट, लिंक, पेज |
+| Total Posts, in a row "935 Posts" | कुल पद, Vacancies |
+| Qualification; 8th, 10th, 12th, ITI, Diploma, Graduate, B.Tech, B.Ed, Medical, PG | योग्यता, 10वीं, ग्रेजुएट |
+| Age Limit, Age Calculator | उम्र सीमा (alone) |
+| Fee, Application Fee | फीस, शुल्क |
+| Exam, Exam Date | परीक्षा (alone) |
+| Selection Process, Documents, Important Links, FAQ, Source | चयन प्रक्रिया, दस्तावेज़ |
+| Contract, Apprentice, Walk-in, सीधे Interview, Online, Offline | संविदा (alone), वॉक-इन |
+| Panchayat, Nagar Nigam, District, State Govt, Central Govt | Village level, Urban body |
+| Search, Filter, Share, Save, Download, Resize, Update, List | खोजें, छाँटें, सूची, Bookmark |
+| मेरी List, मेरे लिए Jobs, सभी Jobs | My saved items, Recommended |
+| Photo, Signature, Size, Pixel | हस्ताक्षर, पिक्सेल |
+
+Hindi letters stay for: फोन, कंप्यूटर, इंटरनेट, ब्राउज़र, मोबाइल नंबर, ईमेल, विज्ञापन, विभाग, जिला, आँगनवाड़ी, कोतवाल, संभावित, जारी, रद्द, छूट, सरकारी.
+
+Not used, because candidates do not say them every day: Verified, Criteria, Eligibility, Deadline, Submit, Bookmark, Dashboard.
+
+## Where the words live
+
+| What | Place |
+|---|---|
+| Kinds of post, states in English, schooling, links, dates | `TYPES.name`, `STATES_EN`, `QUAL_NAME`, `qualFull()`, `LINK_KINDS`, `DATE_FIELDS` in `src/lib/taxonomy.mjs` |
+| Levels, kinds of job, fields of work | `LEVEL_NAME`, `KIND_NAME`, `WORK` in `src/templates/vacancies.mjs` |
+| Titles, headings and descriptions of the lists | `KIND_WORDS`, `stateTitle()` in `build.mjs` |
+| The same words again for rows drawn in the browser | `QUAL`, `KIND` in `src/assets/lookup.js` |
+
+`QUALS.hi`, `QUAL_SHORT` and the names in `src/lib/vacancies.mjs` stay Hindi: the panel, its Excel table and old remarks are read by them.
+
+A Hindi word that leaves the pages must still be found by the search: add the pair to `SAME` in `lookup.js`.

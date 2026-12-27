@@ -38,13 +38,13 @@ test('calendar: lines end with CR LF and never with one of them alone', async ()
 });
 test('calendar: comma, semicolon and backslash in a Hindi title come back as they were', async () => {
   const title = 'क्लर्क, सिपाही; पद\\श्रेणी \\n नई, भर्ती'; const l = lines(await calendar(title));
-  for (const k of ['SUMMARY', 'DESCRIPTION']) { const v = value(l, k); assert.doesNotMatch(v.replace(/\\[\\;,nN]/g, ''), /[\\;,]/, v); assert.equal(plain(v), 'आखिरी तारीख: ' + title); }
+  for (const k of ['SUMMARY', 'DESCRIPTION']) { const v = value(l, k); assert.doesNotMatch(v.replace(/\\[\\;,nN]/g, ''), /[\\;,]/, v); assert.equal(plain(v), 'Last Date: ' + title); }
 });
 test('calendar: a line break in a title does not start a line of its own', async () => {
-  for (const br of ['\n', '\r\n']) { const l = lines(await calendar(`पहली${br}ATTACH:दूसरी`)); assert.equal(l.some((s) => /^\n?ATTACH/.test(s)), false); for (const k of ['SUMMARY', 'DESCRIPTION']) assert.match(plain(value(l, k)), /^आखिरी तारीख: पहली[\n ]ATTACH:दूसरी$/); }
+  for (const br of ['\n', '\r\n']) { const l = lines(await calendar(`पहली${br}ATTACH:दूसरी`)); assert.equal(l.some((s) => /^\n?ATTACH/.test(s)), false); for (const k of ['SUMMARY', 'DESCRIPTION']) assert.match(plain(value(l, k)), /^Last Date: पहली[\n ]ATTACH:दूसरी$/); }
 });
 test('calendar: no line is longer than 75 bytes, and folding cuts no letter in two', async () => {
   const title = 'बिहार कर्मचारी चयन आयोग, द्वितीय इंटर स्तरीय संयुक्त प्रतियोगिता परीक्षा 😀 '.repeat(4).trim(), b = await calendar(title);
   for (let at = 0, end; at < b.length; at = end + 2) { end = b.indexOf('\r\n', at); if (end < 0) end = b.length; const one = b.subarray(at, end); assert.ok(one.length <= 75, `${one.length} bytes: ${one.toString().slice(0, 40)}`); assert.doesNotThrow(() => new TextDecoder('utf-8', { fatal: true }).decode(one), 'a letter was cut in two'); }
-  assert.equal(plain(value(lines(b), 'SUMMARY')), 'आखिरी तारीख: ' + title);
+  assert.equal(plain(value(lines(b), 'SUMMARY')), 'Last Date: ' + title);
 });
