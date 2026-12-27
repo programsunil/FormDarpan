@@ -23,8 +23,8 @@
 | पढ़ाई | `/yogyata/पढ़ाई/`, जैसे `/yogyata/10th/` | `list.mjs` |
 | एक परीक्षा का पक्का पेज (दो सूचनाएँ होने पर) | `/pariksha/कोड/`, जैसे `/pariksha/bpsc-aedo/` | `list.mjs` |
 | खोज | `/search/` | `pages.mjs` |
-| मेरे लिए भर्ती | `/mere-liye/` | `pages.mjs` |
-| मेरी सूची और टूल | `/tools/` `/tools/umar-calculator/` `/tools/photo-resize/` | `pages.mjs` |
+| मेरे लिए Jobs | `/mere-liye/` | `pages.mjs` |
+| मेरी List और Tools | `/tools/` `/tools/umar-calculator/` `/tools/photo-resize/` | `pages.mjs` |
 | असली सरकारी साइट पहचानें | `/asli-site/` | `pages.mjs`, `assets/check.js` |
 | Exam Calendar | `/exam-calendar/` | `pages.mjs`; तारीखें `content/exams.json` और पोस्ट की परीक्षा वाली तारीख से |
 | नीति और जानकारी वाले 11 पेज | `/about/` `/contact/` `/privacy-policy/` `/cookies-and-ads/` `/disclaimer/` `/terms/` `/copyright/` `/correction-policy/` `/editorial-policy/` `/advertise/` `/accessibility/` | `content/pages/*.md` |

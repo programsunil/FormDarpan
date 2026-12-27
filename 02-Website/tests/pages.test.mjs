@@ -153,3 +153,10 @@ test('a post about an answer key, a result or an admit card names the day only w
     const known = box(page(type, { [key]: type === 'admit-card' ? '2026-12-30' : '2027-01-04' })); assert.ok(known.includes(`>${word}<`), type); assert.match(known, type === 'admit-card' ? /30 दिसंबर 2026/ : /4 जनवरी 2027/);
   }
 });
+test('a paper form is never called "Apply Online": the row says "Form", in the page and in the list the browser draws, and a closed or cancelled post says "How to Apply"', async (t) => {
+  const row = (id, mode) => ({ id, org: 'Test', orgHi: 'जाँच बोर्ड', title: `Clerk ${id}`, titleHi: `क्लर्क ${id}`, posts: 5, state: 'bihar', quals: ['12th'], kind: 'regular', level: 'state', mode, applyEnd: '2027-02-01', notice: `https://ssc.gov.in/${id}.pdf`, apply: `https://ssc.gov.in/${id}`, checkedOn: '2027-01-02' });
+  const files = build({ root: sandbox(t, { posts: [post({ cancelled: true, howTo: ['एक'] })] }), vacancies: [row('kagaz', 'offline'), row('net', 'online')], write: false, today: TODAY }).files, page = 'sabhi-bharti/index.html', words = (d, id) => d.querySelectorAll('.rows>li').find((l) => l.id === 'v-' + id).querySelectorAll('.l a').map((a) => a.textContent);
+  for (const hash of ['', '#state=bihar']) { const d = await visit(files, page, TODAY, hash, LISTS); assert.deepEqual(words(d, 'kagaz'), ['Notice', 'Form'], hash); assert.deepEqual(words(d, 'net'), ['Notice', 'Apply'], hash); }
+  const own = files.get('test-board-clerk/index.html').toString(); assert.match(own, /<b lang="en">How to Apply<\/b>/); assert.doesNotMatch(own.slice(own.indexOf('<main')), /Apply Online/);
+  const app = readFileSync(join(ROOT, 'src/assets/app.js'), 'utf8'); assert.match(app, /Form: 'Form देखें'/); assert.match(app, /'Form'\) \? 'Offline' : 'Online'/);
+});

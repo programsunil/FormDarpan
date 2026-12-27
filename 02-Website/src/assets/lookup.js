@@ -76,7 +76,7 @@ const Lookup = (() => {
     const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g))), hi = v.x.split('|')[1]; if (hi) text.append(make('p', v.t.length > 28 ? 'hi' : 'hi two', hi)); text.append(who); const name = text.firstChild.firstChild; if (!v.g) name.setAttribute('aria-haspopup', 'dialog'); if (/[a-z]{3}/i.test(v.t) && !/[\u0900-\u097f]/.test(v.t)) name.lang = 'en'; if (v.w) text.append(make('p', 'n', v.w));
     const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', v.n === 1 ? 'Post' : 'Posts')) : many.append(make('i', '', 'Posts Notice में'));
     const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'Notice'));
-    acts.append(v.a && !soon ? link(v.a, 'Apply') : make('span', '', soon ? 'Form ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे Interview' : v.m === 'offline' ? 'Offline' : 'Online'));
+    acts.append(v.a && !soon ? link(v.a, v.m === 'offline' ? 'Form' : 'Apply') : make('span', '', soon ? 'Form ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे Interview' : v.m === 'offline' ? 'Offline' : 'Online'));
     li.append(cell, text, make('p', 'f', many, make('span', '', QUAL[qs[0]] + (qs[1] ? ' / ' + QUAL[qs[1]] : '') + (qs.length > 2 ? ' +' + (qs.length - 2) : ''))), acts);
     return li;
   }

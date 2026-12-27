@@ -28,7 +28,7 @@ export function finderPage(ctx) {
 <form id="finder" class="panel" autocomplete="off">
 <p><label for="dob">${duo('Date of Birth', 'जन्मतिथि')}</label><input id="dob" type="date" min="1950-01-01" max="${ctx.today}"></p>
 <fieldset><legend>${duo('Qualification', 'जो-जो पास किया है, वे गोले भरिए')}</legend><p id="qual-err" class="bad" role="alert" hidden></p><div class="omrs">${EDU.map((k) => html`<label><input type="checkbox" value="${k}" aria-describedby="qual-err"><span>${qualFull(k)}</span></label>`)}</div></fieldset>
-<p><label for="st">${duo('State', 'राज्य')}</label><select id="st"><option value="">All India पूरा देश</option>${states.map((s) => html`<option value="${s}">${stateText(s)}</option>`)}</select></p>
+<p><label for="st">${duo('State', 'राज्य')}</label><select id="st"><option value="">सभी States</option>${states.map((s) => html`<option value="${s}">${stateText(s)}</option>`)}</select></p>
 <p><label class="inline"><input type="checkbox" id="relax"> मुझे आरक्षण या Age में दूसरी छूट मिलती है (ज़्यादा उम्र वाली Jobs भी दिखाएँ)</label></p>
 <p><button class="btn" type="submit">मेरे लिए Jobs दिखाएँ</button></p></form>
 <p id="found" class="lead" role="status"></p><section class="news"><ul id="hits"></ul></section><h2 class="vh">Jobs की List</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी Jobs देखें</a></p>

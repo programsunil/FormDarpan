@@ -37,7 +37,7 @@
       hits.replaceChildren(...list.map((p) => {
         const li = Lookup.item(p), on = p.m || p.o;
         // "37 years at most" can mean that 37 years and one month is too old, so the edge is pointed out, never decided here.
-        if (dob && on && p.a[1] !== null && ageOn(dob, on) >= p.a[1]) li.append(make('small', 'edge', ageOn(dob, on) > p.a[1] ? 'आपकी उम्र General की Age Limit से ऊपर है। छूट मिलती है या नहीं, Notice में देखें।' : 'आप Age Limit के आखिरी किनारे पर हैं। Notice में जन्मतिथि की शर्त ज़रूर देखें।'));
+        if (dob && on && p.a[1] !== null && ageOn(dob, on) >= p.a[1]) li.append(make('small', 'edge', ageOn(dob, on) > p.a[1] ? 'आपकी उम्र बिना छूट वाली Age Limit से ऊपर है। छूट मिलती है या नहीं, Notice में देखें।' : 'आप Age Limit के आखिरी किनारे पर हैं। Notice में जन्मतिथि की शर्त ज़रूर देखें।'));
         return li;
       }));
       rows.replaceChildren(...others.slice(0, 40).map(Lookup.row)); more.hidden = others.length <= 40;
