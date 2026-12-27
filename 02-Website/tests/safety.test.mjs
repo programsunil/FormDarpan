@@ -25,10 +25,15 @@ test('every program file can be read by Node', () => {
 test('no key, password file or dangerous call among the files that are kept in history', () => {
   const names = runGit(['log', '--all', '--pretty=format:', '--name-only', '--diff-filter=A'], HOME).text.split('\n'); assert.ok(tracked.length > 40 && names.length > 40, 'git named no files, so nothing was looked at');
   assert.deepEqual(names.filter((f) => /(^|\/)(data|live)\/|admin\.json$|\.(key|pem|p12|pfx)$|(^|\/)\.env(?!\.example)/.test(f)), []);
-  const KEY = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36}\b|\bAIza[\w-]{35}\b|\bsk-[A-Za-z0-9_-]{32,}\b|\bxox[bp]-[\w-]{20,}/;
+  const KEY = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36}\b|\bAIza[\w-]{35}\b|\bgithub_pat_\w{50,}|\bsk-[A-Za-z0-9_-]{32,}\b|\bxox[bp]-[\w-]{20,}|\b\d{8,10}:[A-Za-z0-9_-]{35}\b|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}\.|\$argon2id?\$|otpauth:\/\/totp\/\S+secret=[A-Z2-7]{16}/;
   const CALL = /\binnerHTML\b|\bouterHTML\s*=|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(/, bad = [];
   for (const f of tracked) { if (/\.(png|csv)$/.test(f) || !existsSync(join(ROOT, f))) continue; const s = readFileSync(join(ROOT, f), 'utf8'); if (KEY.test(s)) bad.push('चाबी: ' + f); if (/^(src\/assets|admin\/ui)\//.test(f) && CALL.test(s)) bad.push('खतरनाक कोड: ' + f); }
   assert.deepEqual(bad, []);
+  // The contents of all old versions too: what was once committed stays readable for everybody who gets the history.
+  const old = spawnSync('git', ['log', '-p', '--all', '--no-color', '--no-textconv', '--format=commit %h'], { cwd: HOME, encoding: 'latin1', maxBuffer: 4e8, windowsHide: true });
+  assert.equal(old.status, 0, old.stderr); assert.ok(old.stdout.length > 1e6, 'the history was read');
+  let at = ''; const found = []; for (const line of old.stdout.split('\n')) { if (line.startsWith('commit ')) at = line; else if (KEY.test(line)) found.push(`${at}: ${line.slice(0, 60)}`); }
+  assert.deepEqual(found, []);
 });
 test('the first part of every page address of our own is reserved, so that no post can stop the build', (t) => {
   const { files } = build({ root: sandbox(t, { posts: [post()] }), write: false, production: true, today: TODAY }), own = new Set([...files.keys()].filter((f) => f.endsWith('/index.html')).map((f) => f.split('/')[0])); own.delete('test-board-clerk');

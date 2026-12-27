@@ -165,7 +165,7 @@ Rule from the requirement source: an open critical or high item that can be expl
 
 ### Scans not done
 
-Semgrep, Gitleaks, OWASP ZAP, SSL Labs, SecurityHeaders: no run is recorded in the repository. SSL Labs and SecurityHeaders need the live site. Dependency and container scanners have nothing to scan. The project's own scan (`scanFiles`, `strictFiles`) checks finished pages; it is not a source-code scanner. The test `safety`: "no key, password file or dangerous call" looks for keys and dangerous calls in tracked files and for secret file names in the git history; it does not search the contents of old versions.
+Semgrep, Gitleaks, OWASP ZAP, SSL Labs, SecurityHeaders: no run is recorded in the repository. SSL Labs and SecurityHeaders need the live site. Dependency and container scanners have nothing to scan. The project's own scan (`scanFiles`, `strictFiles`) checks finished pages; it is not a source-code scanner. The test `safety`: "no key, password file or dangerous call" looks for keys and dangerous calls in tracked files and for secret file names in the git history; since 27 December 2026 it also searches the contents of all old versions (142 commits, 12 MB, 0 findings) for private keys, tokens of the usual companies, bot tokens, sealed passwords and one-time-code secrets. The owner's own e-mail address and phone number are not in the history (looked for by hand on that day).
 
 ## 5. Privacy and legal
 
