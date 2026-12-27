@@ -8,7 +8,7 @@
 
 | कहाँ | नाम (जो दिखेगा) | पता (username) | 27 दिसंबर को नाम |
 |---|---|---|---|
-| Telegram चैनल | फॉर्म दर्पण | `formdarpan` | किसी का चैनल नहीं दिखा |
+| Telegram चैनल | फॉर्म दर्पण | `formdarpan_com` | `formdarpan` Telegram ने नहीं दिया, इसलिए साइट के पते जैसा यह नाम चुना |
 | Telegram बॉट | FormDarpan Post | `formdarpan_post_bot` | किसी का बॉट नहीं दिखा |
 | YouTube | फॉर्म दर्पण | `@formdarpan` | ऐसा कोई चैनल नहीं खुला |
 | Instagram | फॉर्म दर्पण | `formdarpan` | बिना लॉगिन पता नहीं चला |
@@ -25,14 +25,14 @@
 **चैनल**
 
 1. [ ] Telegram में **New Channel** चुनें। नाम `फॉर्म दर्पण`, परिचय ऊपर वाला।
-2. [ ] **Public** चुनें और पते में `formdarpan` लिखें।
+2. [ ] **Public** चुनें और पते में `formdarpan_com` लिखें।
 
 **बॉट** (पैनल से एक बटन दबाकर चैनल पर पोस्ट भेजने के लिए)
 
 3. [ ] Telegram में **@BotFather** खोलें (नीले निशान वाला असली) और `/newbot` भेजें।
 4. [ ] नाम पूछे तो `FormDarpan Post`, username पूछे तो `formdarpan_post_bot` भेजें।
 5. [ ] BotFather एक लंबा **token** देगा। **यह चाबी है: किसी को न भेजें, मुझे भी नहीं, और तस्वीर न लें।**
-6. [ ] पैनल → **सेटिंग**: "Telegram चैनल" में `@formdarpan` लिखें और "Telegram bot token" में वह token चिपकाएँ, फिर सेव करें।
+6. [ ] पैनल → **सेटिंग**: "Telegram चैनल" में `@formdarpan_com` लिखें और "Telegram bot token" में वह token चिपकाएँ, फिर सेव करें।
 7. [ ] चैनल → **Administrators → Add Admin** → `formdarpan_post_bot`, और सिर्फ **Post Messages** का अधिकार दें।
 
 ## 3. WhatsApp चैनल
