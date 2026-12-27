@@ -3,7 +3,7 @@
 //   node tools/publish.mjs --send     the same, then send live/ to GitHub, from where the host picks it up
 //   --accept <code>                   go on after reading the questions; the code belongs to exactly those questions
 // Exit codes: 0 done, 1 stopped by a problem, 2 needs the owner's confirmation.
-import { readFileSync, writeFileSync, appendFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
