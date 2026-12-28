@@ -60,9 +60,15 @@ export function dayStrip(ctx, list) {
         (r) => r.applyEnd,
       ),
     ].slice(0, 60),
-    posts = new Map();
+    posts = new Map(),
+    late = new Map(); // of these forms so many go on with a late fee, with so many posts: they stay in the totals
+  for (const r of list)
+    if (r.lateEnd) {
+      const [n, p] = late.get(r.applyEnd) ?? [0, 0];
+      late.set(r.applyEnd, [n + 1, p + (r.posts || 0)]);
+    }
   for (const r of list) posts.set(r.applyEnd, (posts.get(r.applyEnd) || 0) + (r.posts || 0)); // data-n: list.js takes the days that are over off the totals
-  return html`<nav class="strip" aria-label="Last Date चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>Jobs</span></a><ol>${days.map(([d, n], i) => html`<li data-n="${posts.get(d)}"${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} Form</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
+  return html`<nav class="strip" aria-label="Last Date चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>Jobs</span></a><ol>${days.map(([d, n], i) => html`<li data-n="${posts.get(d)}"${late.has(d) ? raw(` data-late="${late.get(d).join(' ')}"`) : ''}${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} Form</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
 }
 
 function filters(ctx, list) {

@@ -1,8 +1,8 @@
-import { html, raw, dateHi, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween, brief } from '../lib/util.mjs';
+import { html, raw, dateHi, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween, brief, isLate, lastDay, isShut } from '../lib/util.mjs';
 import { TYPES, STATES_EN, QUAL_NAME, LINK_KINDS, DATE_FIELDS, officialKind } from '../lib/taxonomy.mjs';
 import { md } from '../lib/markdown.mjs';
 import { layout, band, adSlot } from './layout.mjs';
-import { icon, chip, newsItem, rows, shortDay, weekday, longDay, duo, stateText, stateOf } from './parts.mjs';
+import { icon, chip, newsItem, rows, shortDay, weekday, longDay, duo, stateText, stateOf, LATE } from './parts.mjs';
 import { postLd } from '../lib/seo.mjs';
 
 /** On the two big buttons there is room for a short name only. */
@@ -101,17 +101,24 @@ export function adSpots(p) {
 
 /** The yellow box: how many days are left to fill in the form. */
 /** The form of this post can no longer be filled in. */
-const over = (ctx, p) => ['job', 'admission'].includes(p.type) && isDate(p.dates.applyEnd) && p.dates.applyEnd < ctx.today;
+const over = (ctx, p) => ['job', 'admission'].includes(p.type) && isShut(p.dates, ctx.today);
 function clock(ctx, p) {
-  const { applyStart: a, applyEnd: e } = p.dates;
+  const { applyStart: a, lateEnd } = p.dates,
+    late = isLate(p.dates, ctx.today),
+    e = lastDay(p.dates, ctx.today),
+    day = (d) => `${weekday(d)}वार, ${longDay(ctx, d)}`;
   if (!p.cancelled && over(ctx, p))
-    return html`<div class="big done"><p><b>बंद</b><span>हो चुका</span></p><p class="til">Last Date थी<br><strong>${dateHi(e)}</strong></p></div>`;
+    return html`<div class="big done"><p><b>बंद</b><span>हो चुका</span></p><p class="til">Last Date थी<br><strong>${dateHi(lateEnd || e)}</strong></p></div>`;
   if (p.cancelled || !['job', 'admission'].includes(p.type) || !isDate(e) || e < ctx.today) return '';
   if (a > ctx.today)
     return html`<div class="big soon"><p><b>${+a.slice(8)}</b><span>${dateHi(a).split(' ')[1]} से शुरू${p.tentative.includes('applyStart') ? ' (संभावित)' : ''}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${longDay(ctx, e)}</strong></p></div>`;
+  if (late) {
+    const n = daysBetween(ctx.today, e);
+    return html`<div class="big${n ? '' : ' now'}" data-big="${e}"><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">${LATE}<br><strong>${day(e)}</strong></p></div>`;
+  }
   const n = daysBetween(ctx.today, e),
     all = isDate(a) ? daysBetween(a, e) : 0;
-  return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${weekday(e)}वार, ${longDay(ctx, e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="Form भरने का कितना समय निकल गया"></progress><p class="ends"><span>Form शुरू ${shortDay(a)}</span><span>${shortDay(e)} को बंद</span></p>` : ''}</div>`;
+  return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"${lateEnd ? raw(` data-late="${lateEnd}" data-then="${day(lateEnd)}"`) : ''}><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${day(e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="Form भरने का कितना समय निकल गया"></progress><p class="ends"><span>Form शुरू ${shortDay(a)}</span><span>${shortDay(e)} ${lateEnd ? 'तक बिना Late Fee' : 'को बंद'}</span></p>` : ''}</div>`;
 }
 const table = (t, i) =>
   html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details', 'पदों का विवरण')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details, पदों का विवरण'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(कुल|योग|total)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
@@ -141,7 +148,7 @@ export function postPage(ctx, p) {
         ? html`${age.min} से ${age.max} <i>साल</i>`
         : age.max !== null
           ? html`${age.max} <i>साल तक</i>`
-          : html`${age.min} <i>साल से${age.note ? '; ऊपर की सीमा नीचे लिखी है' : ''}</i>`;
+          : html`${age.min} <i>साल से${age.note ? '; पूरी बात नीचे पढ़ें' : ''}</i>`;
   // For a result or an admit card the first question is since when it is out. A day we do not know is left out: it does not mean "not yet".
   const day = (k) => html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>`,
     out =
@@ -173,7 +180,7 @@ export function postPage(ctx, p) {
         !x.cancelled &&
         !siblings.includes(x) &&
         (x.state === p.state || x.type === p.type) &&
-        !(x.dates.applyEnd && x.dates.applyEnd < ctx.today),
+        !isShut(x.dates, ctx.today),
     )
     .slice(0, 6);
   const more = ['job', 'admission'].includes(p.type)
@@ -230,10 +237,10 @@ ${p.cancelled ? html`<p class="warn"><b>यह भर्ती रद्द ह�
 ${unsure.length ? html`<p class="note">इन बातों की पुष्टि नहीं हो पाई: ${unsure.join(', ')}। Official Notice में देखें।</p>` : ''}
 <p class="lead">${p.summary}</p>
 <p class="stamp">${chip(ctx, p)} <span>Update: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>Notice से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time>${p.checkedBy === 'owner' ? '' : ', कंप्यूटर से'}</span></p>
-<p class="pair"><button class="mini" type="button" data-save hidden>मेरी List में रखें</button>${!p.cancelled && isDate(p.dates.applyEnd) && p.dates.applyEnd >= ctx.today ? html` <button class="mini" type="button" data-ics="${p.dates.applyEnd}" hidden>Reminder लगाएँ</button>` : ''}</p>
+<p class="pair"><button class="mini" type="button" data-save hidden>मेरी List में रखें</button>${!p.cancelled && isDate(p.dates.applyEnd) && !isShut(p.dates, ctx.today) ? html` <button class="mini" type="button" data-ics="${lastDay(p.dates, ctx.today)}"${p.dates.lateEnd && !isLate(p.dates, ctx.today) ? raw(` data-late="${p.dates.lateEnd}"`) : ''} hidden>Reminder लगाएँ</button>` : ''}</p>
 ${toc.length > 2 ? html`<nav class="toc" aria-label="इस Page में"><ol>${toc.map(([, id, t]) => html`<li><a href="#${id}">${t}</a></li>`)}</ol></nav>` : ''}
 ${route(ctx, p, siblings)}
-${dated ? html`<section aria-labelledby="h-dates"><h2 id="h-dates">${duo('Important Dates', 'ज़रूरी तारीखें')}</h2><ol class="line">${dates.map(([k, n]) => html`<li${p.dates[k] < ctx.today ? raw(' class="past"') : ''}><b>${dateHi(p.dates[k])}${maybe(k)}</b><span>${n}${!p.cancelled && ['applyEnd', 'feeEnd'].includes(k) && p.dates[k] >= ctx.today ? html` <strong data-left="${p.dates[k]}">${daysBetween(ctx.today, p.dates[k]) || 'आज तक ही'}${p.dates[k] > ctx.today ? ' दिन बाकी' : ''}</strong>` : ''}</span></li>`)}${p.otherDates.map((d) => html`<li><b>${d.text}</b><span>${d.label}</span></li>`)}</ol></section>` : ''}
+${dated ? html`<section aria-labelledby="h-dates"><h2 id="h-dates">${duo('Important Dates', 'ज़रूरी तारीखें')}</h2><ol class="line">${dates.map(([k, n]) => html`<li${p.dates[k] < ctx.today ? raw(' class="past"') : ''}><b>${dateHi(p.dates[k])}${maybe(k)}</b><span>${n}${!p.cancelled && ['applyEnd', 'lateEnd', 'feeEnd'].includes(k) && p.dates[k] >= ctx.today ? html` <strong data-left="${p.dates[k]}">${daysBetween(ctx.today, p.dates[k]) || 'आज तक ही'}${p.dates[k] > ctx.today ? ' दिन बाकी' : ''}</strong>` : ''}</span></li>`)}${p.otherDates.map((d) => html`<li><b>${d.text}</b><span>${d.label}</span></li>`)}</ol></section>` : ''}
 ${p.fees.length || p.feeNote ? html`<section aria-labelledby="h-fee"><h2 id="h-fee">${duo('Application Fee', 'कितने पैसे लगेंगे')}</h2>${p.fees.length ? html`<dl class="pay">${p.fees.map((f) => html`<div><dt>${f.label}</dt><dd>${f.amount}</dd></div>`)}</dl>` : ''}${p.feeNote ? html`<p>${p.feeNote}</p>` : ''}</section>` : ''}
 ${ad('postTop')}
 ${ageShown ? html`<section aria-labelledby="h-age"><h2 id="h-age">${duo('Age Limit', `उम्र सीमा${isDate(age.asOn) ? ` (${dateHi(age.asOn)} को)` : ''}`)}</h2>${age.min !== null || age.max !== null ? html`<p class="fig">${age.min !== null ? html`<b>${age.min}</b> साल से` : ''} ${age.max !== null ? html`<b>${age.max}</b> साल तक${isDate(age.maxOn) && age.maxOn !== age.asOn ? ` (यह उम्र ${dateHi(age.maxOn)} को गिनी जाती है)` : ''}` : ''}</p>` : ''}${age.note ? html`<p>${age.note}</p>` : ''}${isDate(age.maxOn) && isDate(age.asOn) && age.maxOn !== age.asOn ? html`<p><a href="/tools/umar-calculator/?on=${age.maxOn}">देखें कि Age ज़्यादा तो नहीं (${dateHi(age.maxOn)} को)</a></p><p><a href="/tools/umar-calculator/?on=${age.asOn}">देखें कि Age कम तो नहीं (${dateHi(age.asOn)} को)</a></p>` : html`<p><a href="/tools/umar-calculator/${isDate(age.maxOn) || isDate(age.asOn) ? `?on=${isDate(age.asOn) ? age.asOn : age.maxOn}` : ''}">Age Calculator: इसी तारीख पर अपनी उम्र निकालें</a></p>`}</section>` : ''}
@@ -262,7 +269,7 @@ ${related.length ? html`<section class="news"><h2>${duo('Latest Updates', 'य�
   return layout(ctx, {
     cls: buttons.length ? 'one bar' : 'one',
     title: name,
-    desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : ''}${p.summary}`),
+    desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : isLate(p.dates, ctx.today) ? `अब Form ${LATE} ${dateHi(p.dates.lateEnd)} तक। ` : ''}${p.summary}`),
     path: `/${p.slug}/`,
     body,
     ogType: 'article',

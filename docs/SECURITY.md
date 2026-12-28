@@ -139,7 +139,7 @@ Beyond Level 1: changing the password asks for the old password and the one-time
 
 ## 4. Vulnerability register
 
-Only items found in the code or already written in our guides. No CVE is recorded because no scanner run is recorded in the repository. "Reproduced" means shown with a small script in a temporary folder on 27 December 2026.
+Only items found in the code or already written in our guides. No CVE is recorded: Gitleaks and Semgrep ran on 27 December 2026 ("Outside scanners") and named none, and there are no packages that could carry one. "Reproduced" means shown with a small script in a temporary folder on 27 December 2026.
 
 **Fix by** names a milestone, not a date: the milestones are proposals, and the owner has not set dates.
 
@@ -214,7 +214,7 @@ What is copied, how much can be lost, and how to restore: [06-Security/04](../06
 ## 8. Reporting a weakness
 
 - The [contact page source](../02-Website/content/pages/contact.md) has a security section that asks for private reporting before publication.
-- `build` writes `security.txt` once `securityEmail` in `site.config.json` is set. It is still a placeholder, so **no working security contact exists yet**. The live build refuses to run until it is filled.
+- `build` writes `security.txt` once `securityEmail` in `site.config.json` is set. The address (contact@formdarpan.com) is filled in since 27 December 2026, but the mailbox works only when the domain exists, so **no working security contact exists yet**. What stops a sending before that is the question to the name servers (`tools/publish.mjs`).
 - No bug bounty and no promised reply time for security reports. The owner should decide one before launch.
 - Handling a report: record it in section 4, reproduce it on a copy, fix it, add a test that fails without the fix, publish, run the live check, then tell the reporter.
 

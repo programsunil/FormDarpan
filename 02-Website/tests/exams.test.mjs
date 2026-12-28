@@ -5,7 +5,7 @@ import { checkLinks } from '../tools/check-links.mjs';
 import { identity } from '../tools/publish.mjs';
 import { createStore } from '../admin/store.mjs';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from '../build.mjs';
@@ -157,4 +157,9 @@ test('the calendar file is no stranger: publishing asks about it by name, a lost
   const b = createStore(d).backup(); assert.equal(b.second, '', 'no stranger for the backup'); assert.ok(JSON.parse(readFileSync(join(d, 'data/backups', b.name), 'utf8')).files['content/exams.json']);
   const now = readFileSync(f, 'utf8'); rmSync(f); const old = createStore(d).backup().name, file = join(d, 'data/backups', old); writeFileSync(f, now); // as a backup from before the calendar existed
   const back = restore({ root: d, file, apply: true }); assert.equal(back.keptExams, true); assert.deepEqual(back.sites, [], 'no site was missing'); assert.equal(loadExams(f)[0].to, '2027-02-11');
+});
+test('an old backup without the calendar: the site a kept row needs stays on the list, and a damaged list of today stops nothing', (t) => {
+  const start = () => { const d = make(t, [row()], { posts: [post()], production: false }).root, list = join(d, 'official-domains.json'), f = join(d, 'content/exams.json'), now = JSON.parse(readFileSync(list, 'utf8')), file = join(d, 'data/backups', (() => { rmSync(f); const n = createStore(d).backup().name; writeFileSync(f, JSON.stringify({ v: 1, items: [row({ notice: 'https://exam.example-board.org/n.pdf', checkedOn: '2026-12-20' })] })); return n; })()); now.domains.push({ domain: 'example-board.org', note: 'नोटिस में छपा है', addedOn: TODAY }, { domain: 'nobody-asks.org', note: 'x', addedOn: TODAY }); writeFileSync(list, JSON.stringify(now)); return { d, list, file }; };
+  const a = start(), back = restore({ root: a.d, file: a.file, apply: true }); assert.deepEqual([back.sites, back.lost, back.noList], [['example-board.org'], [], false]); assert.ok(readFileSync(a.list, 'utf8').includes('example-board.org')); assert.ok(!readFileSync(a.list, 'utf8').includes('nobody-asks'), 'only what is needed'); assert.equal(build({ root: a.d, today: TODAY, write: false }).warnings.filter((w) => /example-board/.test(w)).length, 0);
+  for (const torn of ['{"domains":[', '{}']) { const b = start(); writeFileSync(b.list, torn); const r = restore({ root: b.d, file: b.file, apply: true }); assert.deepEqual([r.noList, r.sites, r.keptExams], [true, [], true], torn); assert.match(readFileSync(join(b.d, 'data/audit.jsonl'), 'utf8'), /बैकअप वापस लगाया/); assert.deepEqual(readdirSync(join(b.d, 'data')).filter((x) => x.startsWith('trial-')), [], 'nothing is left lying about'); }
 });

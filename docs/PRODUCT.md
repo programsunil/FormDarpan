@@ -39,7 +39,7 @@ All are free. Nothing is sold. "Built" means that the code exists; nothing has b
 | Search with Hindi in Roman letters and one-letter help | built | `assets/search.js`, `assets/lookup.js`, `lib/roman.mjs` | `realsite`: "search: Hindi words in Roman letters" |
 | Finder by age, schooling, state | built | `assets/finder.js` | `links`: "the finder counts only forms that can be filled today" |
 | My list, kept in the browser, with a button that removes it | built | `assets/app.js`, `assets/saved.js` | none for the behaviour; `pages` compares the stored names with the cookie page |
-| Age calculator, photo and signature resizing | built | `assets/age.js`, `assets/photo.js` | none for the calculation; `pages` tests only the finished page |
+| Age calculator, photo and signature resizing | built | `assets/age.js`, `assets/photo.js` | `photo` for the photo tool in a real browser; none for the calculation of the age, `pages` tests its finished page |
 | Calendar reminder, share button | built | `assets/app.js` | `calendar`; `pages`: "the share button is hidden until app.js runs" |
 | Real-site check, exam calendar | built | `assets/check.js`, `realSitePage()`, `examPage()` | `realsite` |
 | Reading without internet, `/offline/` page | built | `assets/sw.js` | `realsite`: "offline page" |
@@ -72,7 +72,7 @@ All are free. Nothing is sold. "Built" means that the code exists; nothing has b
 |---|---|
 | Ads (AdSense), only in posts | code built, off. Tests `build`, `strict`. The consent banner is **not built**: [GROWTH_AND_MONEY, section 5](GROWTH_AND_MONEY.md) |
 | Visitor counting (Cloudflare Web Analytics) | code built, off |
-| Channels, uptime alert, Search Console | needs the owner's accounts |
-| Showing new district notices in the panel each day | planned, not built: [plan](../00-Yojana/01-kya-bana-rahe-hain.md) |
+| Six channels | opened and linked since 27 December 2026, nothing posted before the launch |
+| Uptime alert, Search Console | needs the owner's accounts |
 | Web push, mock tests, Android app | later, only on demand |
 | Reader login, payment, comments, chatbot | deliberately not built, reasons in the plan |

@@ -30,7 +30,7 @@
 
 1. [ ] Windows अपडेट और खातों की सुरक्षा: [06-Security](06-Security/01-shuruaati-suraksha.md)
 2. [ ] नाम पक्का करें (ट्रेडमार्क वकील से भी जँचवाएँ), फिर डोमेन लें: [03-Hosting कदम 1](03-Hosting/01-naam-aur-domain.md)
-3. [ ] एडमिन में अपना नाम, शहर और ईमेल भरें
+3. [x] एडमिन में अपना नाम, शहर और ईमेल भरें (27 दिसंबर 2026 को भर गए; ईमेल डोमेन मिलने पर चालू होगा)
 4. [ ] वकील से "लॉन्च से पहले" वाली बातें पूछें, सूची यहाँ है: [05-Legal](05-Legal/01-launch-se-pehle.md)
 5. [ ] साइट लाइव करें: [03-Hosting कदम 2](03-Hosting/02-site-live-karne-ke-kadam.md)
 6. [ ] Google में जोड़ें: [03-Hosting कदम 3](03-Hosting/03-live-hone-ke-baad.md)

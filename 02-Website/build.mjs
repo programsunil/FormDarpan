@@ -5,7 +5,7 @@ import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
-import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks } from './src/lib/util.mjs';
+import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay } from './src/lib/util.mjs';
 import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
@@ -84,7 +84,8 @@ export function build({
   // A sentence that would be cut off on the page may hold a condition: better no page than half a rule.
   const all =
     source ??
-    loadPosts(join(root, 'content', 'posts'), null, (slug, gone) => {
+    loadPosts(join(root, 'content', 'posts'), null, (slug, gone, draft) => {
+      if (draft) return warnings.push(`ड्राफ्ट ${slug}: छापने से पहले ठीक करें: ${gone.join('; ')}`);
       throw new Error(`${slug}: यह पोस्ट में पूरा नहीं दिखेगा, इसलिए साइट नहीं बनी। पैनल में छोटा करें: ${gone.join('; ')}`);
     });
   const posts = [];
@@ -376,9 +377,11 @@ export function build({
           c: p.type,
           r: p.state,
           q: p.quals,
-          e: p.dates.applyEnd,
+          e: lastDay(p.dates, today),
+          z: (!isLate(p.dates, today) && p.dates.lateEnd) || undefined,
+          j: isLate(p.dates, today) || undefined,
           a: [p.age.min, p.age.max],
-          y: (p.age.max === null && !!p.age.note) || undefined, // the upper limit stands in words only
+          y: (p.age.max === null && !!p.age.note) || undefined, // what the notice says about the upper limit, or that there is none, stands in words only
           o: p.age.asOn,
           m: p.age.maxOn || undefined,
           b: p.dates.applyStart || undefined,

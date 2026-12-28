@@ -53,7 +53,7 @@
     }
   ],
   "fees": [],
-  "feeNote": "Notice में Fee के बारे में कुछ नहीं दिया गया: न रकम, न Payment का तरीका, न किसी वर्ग की छूट। Form 1 जनवरी 2027 को खुलेगा, तब Form के Page पर देख लें। कोई अलग से पैसा माँगे तो पहले Navy की Helpline 011 2405 1240 पर पूछें।",
+  "feeNote": "Notice में Fee के बारे में कुछ नहीं दिया गया: न रकम, न Payment का तरीका, न किसी वर्ग की छूट। Form खुलने की तारीख 1 जनवरी 2027 है, Fee की बात उसी दिन से Form के Page पर देख लें। कोई अलग से पैसा माँगे तो पहले Navy की Helpline 011 2405 1240 पर पूछें।",
   "age": {
     "asOn": "2028-01-01",
     "maxOn": "",
@@ -250,7 +250,7 @@
     "Indian Naval Academy पहुँचने पर एक Medical और होगा। उसमें पास होने पर ही Sub Lieutenant बनाया जाएगा।"
   ],
   "howTo": [
-    "नया Registration और अपनी जानकारी अभी भर सकते हैं। Notice के अनुसार समय बचाने के लिए जानकारी और कागज़ Form खुलने से पहले भी डाल सकते हैं। भर्ती का Form 1 जनवरी 2027 से खुलेगा।",
+    "नया Registration और अपनी जानकारी पहले से भरकर रख सकते हैं। Notice के अनुसार समय बचाने के लिए जानकारी और कागज़ Form खुलने से पहले भी डाल सकते हैं। भर्ती का Form 1 जनवरी से 4 फरवरी 2027 तक है।",
     "joinindiannavy.gov.in पर Registration में \"Officer\" चुनें। Photo ID (Voter ID, Driving License, PAN Card, 10th/12th Passing Certificate या Passport) चुनकर उसका नंबर और स्क्रीन वाला कोड भरें, फिर \"Save\" दबाएँ। Certificate चुनें तो Board भी चुनना होगा।",
     "Login में \"Officer\" चुनें, अपना राज्य (वही जो Profile में है) चुनें, स्क्रीन वाला कोड भरकर \"Next\" दबाएँ, फिर ईमेल और Password से Login करें।",
     "Education और Communication की जानकारी पूरी भरें और मोबाइल नंबर की पुष्टि करें। Website के FAQ के अनुसार यह अधूरा हो तो Login के बाद भर्ती नहीं दिखती।",
@@ -385,6 +385,7 @@
     }
   ],
   "checkedOn": "2026-12-28",
+  "reviseOn": "2027-01-01",
   "checkedBy": "",
   "createdOn": "2026-12-28",
   "publishedOn": "2026-12-28",

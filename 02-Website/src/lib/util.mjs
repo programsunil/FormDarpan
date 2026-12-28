@@ -63,6 +63,12 @@ export function isDate(s) {
   const d = new Date(s + 'T00:00:00Z');
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
+/** Many offices take the form some days longer with a late fee. "late": the usual last date is over, that of the late fee is not. */
+export const isLate = (x, today) => isDate(x.lateEnd) && isDate(x.applyEnd) && x.applyEnd < today && x.lateEnd >= today;
+/** The day that counts today: the usual last date, after it the one with late fee. */
+export const lastDay = (x, today) => (isLate(x, today) ? x.lateEnd : x.applyEnd);
+/** The form can no longer be filled in, not even with a late fee. */
+export const isShut = (x, today) => isDate(x.applyEnd) && lastDay(x, today) < today;
 export function dateHi(s) {
   if (!isDate(s)) return String(s ?? '');
   const [y, m, d] = s.split('-').map(Number);

@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts, wholePost } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
-import { isSlug, isDate, todayIST, dateHi } from '../src/lib/util.mjs';
+import { isSlug, isDate, todayIST, dateHi, isShut } from '../src/lib/util.mjs';
 import { EMPTY, movesKnown } from '../tools/mark.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
@@ -257,7 +257,8 @@ export function createStore(root) {
       if (!TRASH_RE.test(file)) throw new Error('गलत नाम');
       const f = join(kind === 'vacancies' ? join(trash, '_vacancies') : trash, file);
       if (!existsSync(f)) throw moved('यह कचरे में अब नहीं है। पन्ना दोबारा खोलें');
-      const j = JSON.parse(readFileSync(f, 'utf8'));
+      const was = readFileSync(f, 'utf8'),
+        j = JSON.parse(was);
       if (kind === 'vacancies') {
         const list = vacRead(),
           ids = new Set(list.items.map((x) => x.id)),
@@ -275,11 +276,10 @@ export function createStore(root) {
       if (existsSync(to)) throw moved(`इसी पते (${p.slug}) की पोस्ट पहले से है। पहले उसे देखें`);
       const old = Date.now() - Date.parse(file.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')) > 864e5,
         draft = p.status === 'published' && old;
-      if (draft) {
-        p.status = 'draft';
-        p.publishedOn ||= p.createdOn || todayIST(); // it was online: its address may lead on and is not renamed
-      }
-      const text = JSON.stringify(p, null, 2) + '\n';
+      // The file comes back as it was, not in the short form of cleanPost(): nothing that is too long may get lost on the way.
+      const text = draft
+        ? JSON.stringify({ ...j, status: 'draft', publishedOn: p.publishedOn || p.createdOn || todayIST() }, null, 2) + '\n' // it was online: its address may lead on and is not renamed
+        : was;
       writeSafe(to, text);
       mark(p.slug, text);
       rmSync(f);
@@ -356,7 +356,7 @@ export function createStore(root) {
     version(slug, name) {
       if (!VERSION_RE.test(name)) throw new Error('गलत नाम');
       fileOf(slug);
-      return cleanPost(JSON.parse(readFileSync(join(hist, slug, name), 'utf8')));
+      return wholePost(JSON.parse(readFileSync(join(hist, slug, name), 'utf8'))); // uncut: saving names what is too long
     },
     /** Every row with `rev`, the fingerprint of what the browser is shown; `over` is the same for all rows whose last date has passed, '' when there are none. */
     vacancies(today) {
@@ -641,7 +641,7 @@ export function createStore(root) {
     return i;
   }
   function vacOver(rows, today) {
-    const at = rows.flatMap(({ row }, i) => (isDate(row.applyEnd) && row.applyEnd < today ? [i] : []));
+    const at = rows.flatMap(({ row }, i) => (isShut(row, today) ? [i] : []));
     return { at, rev: at.length ? sha(at.map((i) => rows[i].row.id + rows[i].rev).join()).slice(0, 16) : '' };
   }
   function vacAside(dir, id, items, after) {

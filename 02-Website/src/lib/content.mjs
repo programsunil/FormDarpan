@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { raise, SHAPE } from './shape.mjs';
-import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts } from './util.mjs';
+import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts, isLate, lastDay } from './util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
 const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
@@ -46,7 +46,7 @@ const intOrNull = (v) =>
 export function cleanPost(p) {
   p = raise('post', p && typeof p === 'object' ? p : {});
   const dates = {};
-  for (const k of Object.keys(DATE_FIELDS)) dates[k] = str(p.dates?.[k], 10);
+  for (const k of Object.keys(DATE_FIELDS)) dates[k] = str(p.dates?.[k], 10).slice(0, 10); // a day is ten letters, also for the editor: a date field shows nothing else
   return {
     v: SHAPE,
     slug: str(p.slug, 80),
@@ -123,6 +123,7 @@ export function cleanPost(p) {
       .map((s) => ({ name: str(s?.name, 160), url: str(s?.url, 900), date: str(s?.date, 10) }))
       .filter((s) => s.name || s.url || s.date),
     checkedOn: str(p.checkedOn, 10),
+    reviseOn: str(p.reviseOn, 10), // the day on which sentences of this post grow old; said on the page "आज" and by the build
     checkedBy: p.checkedBy === 'owner' ? 'owner' : '',
     createdOn: str(p.createdOn, 10),
     publishedOn: str(p.publishedOn, 10),
@@ -137,10 +138,28 @@ export function cleanPost(p) {
 export function wholePost(p) {
   whole = true;
   try {
-    return cleanPost(p);
+    const odd = oddNames(p);
+    return { ...cleanPost(p), ...(odd.length ? { odd } : {}) };
   } finally {
     whole = false;
   }
+}
+
+/** Names in a file that we do not know: a spelling mistake there would make a tentative day look certain. The editor shows them (`odd`) and saving waits until the owner has looked. */
+export function oddNames(p) {
+  const list = (v) => (Array.isArray(v) ? v : []),
+    few = (v) => str(String(v ?? ''), 200).slice(0, 50),
+    names = (l, map, what) => l.filter((x) => x && !(typeof x === 'string' && Object.hasOwn(map, x))).map((x) => `${what}: "${few(x)}" हम नहीं जानते`);
+  return [
+    ...names(list(p?.tentative), DATE_FIELDS, 'संभावित तारीख'),
+    ...names(list(p?.quals), QUALS, 'योग्यता'),
+    ...names(Object.keys(p?.dates && typeof p.dates === 'object' ? p.dates : {}), DATE_FIELDS, 'तारीख का नाम'),
+    ...names(
+      list(p?.links).map((l) => l?.kind),
+      LINK_KINDS,
+      'लिंक का प्रकार',
+    ),
+  ];
 }
 
 /** What cleanPost() would drop. The panel refuses to save then: saving reloads the editor, and the typed text would be gone without a word. */
@@ -171,16 +190,8 @@ export function lost(p) {
     long(p?.[k], max, what);
   long(p?.age?.note, LIM.age, 'उम्र में छूट की बात');
   long(p?.exam, 60, 'भर्ती का कोड');
-  // Names we do not know: a spelling mistake in a file written by hand would make a tentative day look certain.
-  const names = (l, map, what) => l.filter((x) => t(x) && !(typeof x === 'string' && Object.hasOwn(map, x))).forEach((x) => out.push(`${what}: "${few(x)}" हम नहीं जानते`));
-  names(list(p?.tentative), DATE_FIELDS, 'संभावित तारीख');
-  names(list(p?.quals), QUALS, 'योग्यता');
-  names(Object.keys(p?.dates ?? {}), DATE_FIELDS, 'तारीख का नाम');
-  names(
-    list(p?.links).map((l) => l?.kind),
-    LINK_KINDS,
-    'लिंक का प्रकार',
-  );
+  out.push(...oddNames(p), ...list(p?.odd).map((x) => `${t(x).slice(0, 120)}। सही चीज़ चुनें, फिर ऊपर "देख लिया" पर निशान लगाएँ`));
+  for (const [k, what] of Object.entries(DATE_FIELDS)) if (t(p?.dates?.[k]).length > 10) out.push(`${what}: "${few(p.dates[k])}" में तारीख के बाद कुछ और भी लिखा है`);
   list(p?.changes).forEach((c) => long(c?.text, 300, 'बदलाव की लाइन'));
   for (const [v, what] of [
     [p?.age?.min, 'न्यूनतम उम्र'],
@@ -361,7 +372,11 @@ export function checkPost(p, { today, listed = [] } = {}) {
       );
   };
   order('applyStart', 'applyEnd', true);
+  if (D.lateEnd && !D.applyEnd) errors.push('"Late Fee के साथ Form की Last Date" लिखी है, पर बिना Late Fee वाली Last Date खाली है');
+  if (ok('applyEnd') && ok('lateEnd') && D.lateEnd <= D.applyEnd)
+    errors.push(`Late Fee वाली Last Date (${dateHi(D.lateEnd)}) आम Last Date (${dateHi(D.applyEnd)}) के बाद की होनी चाहिए`);
   order('applyStart', 'feeEnd', true);
+  order('lateEnd', 'examDate', false);
   order('applyStart', 'examDate', true);
   order('applyEnd', 'examDate', false);
   order('admitDate', 'examDate', true);
@@ -371,7 +386,12 @@ export function checkPost(p, { today, listed = [] } = {}) {
     for (const [k, label] of Object.entries(DATE_FIELDS))
       if (ok(k) && Math.abs(daysBetween(today, D[k])) > 730)
         warnings.push(`"${label}" आज से 2 साल से ज़्यादा दूर है (${dateHi(D[k])}); साल जाँचें`);
+  if (p.type === 'job' && !p.noExam && !D.examDate && /apprentic|अप्रेंटिस|शिक्षु/i.test(`${p.title} ${p.titleHi}`))
+    warnings.push('यह Apprentice की पोस्ट है। लिखित परीक्षा न हो तो "इस भर्ती में लिखित परीक्षा नहीं है" पर निशान लगाएँ, वरना पाठक Admit Card का इंतज़ार करेंगे');
   if (p.type === 'job' && !D.applyEnd) warnings.push('आवेदन की आखिरी तारीख खाली है');
+  if (p.reviseOn && !isDate(p.reviseOn)) errors.push(`"लेख दोबारा देखने का दिन" सही नहीं है: ${p.reviseOn}`);
+  else if (today && p.reviseOn && p.reviseOn <= today)
+    warnings.push(`लेख दोबारा देखने का दिन आ गया (${dateHi(p.reviseOn)}): जो वाक्य अब पुराने हैं उन्हें बदलें, फिर अगला दिन लिखें या खाना खाली करें`);
 
   const { min, max, asOn, maxOn } = p.age;
   if (min !== null && max !== null && min > max) errors.push('न्यूनतम उम्र अधिकतम उम्र से ज़्यादा है');
@@ -470,7 +490,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
 }
 
 /** Damaged files stop the build. With a `broken` list they are named there and skipped, so the panel still opens. */
-/** `cut` is told of every published post whose file holds more than the site would show. The panel says the same when a post is saved; a file written by hand passes only here. */
+/** `cut` is told of every post whose file holds more than the site would show, with a third word when it is only a draft. The panel says the same when a post is saved; a file written by hand passes only here. */
 export function loadPosts(dir, broken = null, cut = null) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -486,8 +506,8 @@ export function loadPosts(dir, broken = null, cut = null) {
         }
         const p = cleanPost(data);
         if (p.slug + '.json' !== f) throw new Error(`${f}: फाइल का नाम और slug (${p.slug}) अलग हैं`);
-        const gone = cut && p.status === 'published' ? lost(data) : [];
-        if (gone.length) cut(p.slug, gone);
+        const gone = cut ? lost(data) : [];
+        if (gone.length) cut(p.slug, gone, p.status !== 'published');
         return [p];
       } catch (e) {
         if (!broken) throw e;
@@ -500,16 +520,18 @@ export function loadPosts(dir, broken = null, cut = null) {
 /** Where a post stands today. The browser repeats this with app.js, so an old build still shows the truth. */
 export function stage(p, today) {
   if (p.cancelled) return { key: 'closed', text: 'भर्ती रद्द' };
-  const { applyStart: a, applyEnd: e } = p.dates;
+  const { applyStart: a } = p.dates,
+    e = lastDay(p.dates, today),
+    fee = isLate(p.dates, today) ? 'Late Fee: ' : '';
   if (!['job', 'admission', 'yojana'].includes(p.type) || (!a && !e)) return null;
   if (isDate(a) && today < a)
     return { key: 'soon', text: `${dateHi(a)}${p.tentative?.includes('applyStart') ? ' (संभावित)' : ''} से शुरू` };
   if (isDate(e)) {
     const n = daysBetween(today, e);
     if (n < 0) return { key: 'closed', text: 'आवेदन बंद' };
-    if (n === 0) return { key: 'last', text: 'आज आखिरी दिन' };
-    if (n <= 5) return { key: 'last', text: `${n} दिन बाकी` };
-    return { key: 'open', text: `${n} दिन बाकी` };
+    if (n === 0) return { key: 'last', text: fee + 'आज आखिरी दिन' };
+    if (n <= 5) return { key: 'last', text: `${fee}${n} दिन बाकी` };
+    return { key: 'open', text: `${fee}${n} दिन बाकी` };
   }
   return { key: 'open', text: 'आवेदन चालू' };
 }

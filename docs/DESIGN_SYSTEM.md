@@ -249,7 +249,7 @@ node tools/check-access.mjs <scratch folder> [--shots <folder>] [page/ ...]
 ```
 
 - `tools/check-screen.mjs`: at 360, 768 and 1280px, tries links and buttons: covered, off screen, too low for a thumb (phone only), page moving sideways, script errors. On long pages it takes a sample. Without page names it opens every page.
-- `tools/check-access.mjs`: 7 views (`VIEWS`): 320, 375, 768 and 1920px, landscape phone, double letters, dark. All 7 test for sideways movement. Heading order, names and text contrast are tested only at 375px, light and dark; the keyboard only at 375px light, first 45 stops. It sees a missing focus ring but not a weak one, and no edges of controls, so it does not report defect 1. It asks the browser for less motion, so growing chart bars no longer give a false alarm.
+- `tools/check-access.mjs`: 9 views (`VIEWS`): 320, 375, 768 and 1920px, landscape phone, double letters (also at 960 and 1280px), dark. All 9 test for sideways movement. Heading order, names and text contrast are tested only at 375px, light and dark; the keyboard only at 375px light, first 45 stops. It sees a missing focus ring but not a weak one, and no edges of controls, so it does not report defect 1. It asks the browser for less motion, so growing chart bars no longer give a false alarm.
 - Name pages without a slash in front: Git Bash turns `/` into a Windows path. For the home page in `check-screen` give an empty name, `""`.
 
 Run for this document on 27 December 2026, on a scratch build of the code that became commit `fc7e9d4`. Not repeated for `cf12b7b`, which changed the height of the chart, buttons without JavaScript and language marks:

@@ -182,6 +182,7 @@ export const MUST_BE_OFFICIAL = new Set(['apply', 'login', 'admit', 'result', 'k
 export const DATE_FIELDS = {
   applyStart: 'Form शुरू',
   applyEnd: 'Form की Last Date',
+  lateEnd: 'Late Fee के साथ Form की Last Date',
   feeEnd: 'Fee जमा की Last Date',
   correctionEnd: 'Form सुधार की Last Date',
   admitDate: 'Admit Card',

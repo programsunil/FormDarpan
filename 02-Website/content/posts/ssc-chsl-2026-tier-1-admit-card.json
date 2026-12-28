@@ -5,7 +5,7 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "SSC CHSL 2026 Tier-1 Admit Card: परीक्षा 31 दिसंबर तक, ऐसे निकालें",
+  "title": "SSC CHSL 2026 Tier-1 Admit Card: परीक्षा 3 से 31 दिसंबर 2026",
   "titleHi": "संयुक्त उच्चतर माध्यमिक (10+2) स्तर परीक्षा 2026",
   "shortTitle": "SSC CHSL 2026 Admit Card",
   "org": "कर्मचारी चयन आयोग (SSC)",
@@ -14,7 +14,7 @@
   "quals": [],
   "exam": "ssc-chsl-2026",
   "totalPosts": null,
-  "summary": "SSC CHSL 2026 की टियर-1 परीक्षा 3 से 31 दिसंबर 2026 तक चल रही है। Admit Card आपकी परीक्षा से लगभग 2-3 दिन पहले SSC के Login में आता है। परीक्षा का शहर पहले से दिख रहा है।",
+  "summary": "SSC CHSL 2026 की टियर-1 परीक्षा की तारीख: 3 से 31 दिसंबर 2026। Admit Card आपकी परीक्षा से लगभग 2-3 दिन पहले SSC के Login में आता है। परीक्षा का शहर पहले से दिख रहा है।",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -91,6 +91,7 @@
     }
   ],
   "checkedOn": "2026-12-27",
+  "reviseOn": "2027-01-01",
   "createdOn": "2026-12-26",
   "updatedOn": "2026-12-26",
   "changes": []

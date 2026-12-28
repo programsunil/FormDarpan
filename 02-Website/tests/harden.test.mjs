@@ -16,7 +16,7 @@ import { restore } from '../tools/restore.mjs';
 import { previewServer } from '../preview.mjs';
 import { cleanPost, checkPost } from '../src/lib/content.mjs';
 import { build } from '../build.mjs';
-import { sandbox, post, TODAY } from './helpers.mjs';
+import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
 
 const cost = { N: 1024, r: 8, p: 1 }, PW = 'neela-hathi-udta-patang', step = () => Math.floor(Date.now() / 30000); let port = 48200 + (process.pid % 700);
 const ask = (p, { method = 'GET', path = '/', headers = {}, body, host = '127.0.0.1' } = {}) => new Promise((ok, no) => { const r = http.request({ host, port: p, method, path, headers }, (res) => { let s = ''; res.on('data', (d) => { s += d; }); res.on('end', () => ok({ code: res.statusCode, headers: res.headers, text: s })); }); r.on('error', no); if (body) r.write(body); r.end(); });
@@ -85,6 +85,19 @@ test('a post that is too long opens in the panel uncut and is not saved until a 
   const dir = sandbox(t, { posts: [post()] }), f = join(dir, 'content/posts/test-board-clerk.json'), x = await login(t, dir), j = JSON.parse(readFileSync(f, 'utf8')), long = 'क'.repeat(1050) + ' आखिरी शर्त।'; writeFileSync(f, JSON.stringify({ ...j, age: { ...j.age, note: long } })); const before = readFileSync(f, 'utf8');
   const open = JSON.parse((await x.post('get', { slug: 'test-board-clerk' }, x.auth)).text).post; assert.equal(open.age.note, long); const no = await x.post('save', { post: open, was: 'test-board-clerk' }, x.auth); assert.equal(no.code, 400); assert.match(no.text, /उम्र में छूट की बात: 10\d\d/); assert.equal(readFileSync(f, 'utf8'), before, 'nothing was written');
   assert.equal(cleanPost({ ...j, age: { ...j.age, note: long } }).age.note.length, 1000, 'everybody else gets the short form as before');
+});
+test('a text that is too long comes back whole from the trash and from an older form, and is refused when it is saved', async (t) => {
+  const dir = sandbox(t, { posts: [post({ checkedOn: '2026-12-20', createdOn: '2026-12-20', updatedOn: '2026-12-20' })] }), slug = 'test-board-clerk', f = join(dir, 'content/posts', slug + '.json'), x = await login(t, dir), j = JSON.parse(readFileSync(f, 'utf8')), note = 'क'.repeat(1050) + ' आखिरी शर्त।', call = async (a, o) => { const r = await x.post(a, o, x.auth); return { code: r.code, ...JSON.parse(r.text) }; };
+  writeFileSync(f, JSON.stringify({ ...j, tentative: ['applyend'], age: { ...j.age, note } })); const before = readFileSync(f, 'utf8'), { file } = await call('trash', { slug }); assert.ok(!existsSync(f)); assert.equal((await call('trash-restore', { kind: 'posts', file })).slug, slug); assert.equal(readFileSync(f, 'utf8'), before, 'the file is the same, letter by letter');
+  const now = await call('get', { slug }), ok = await call('save', { post: { ...now.post, odd: [], age: { ...now.post.age, note: 'छोटी बात' } }, was: slug, rev: now.rev, change: 'छोटा किया' }); assert.equal(ok.code, 200, ok.error); const [name] = ok.versions, old = await call('version', { slug, name }); assert.equal(old.post.age.note, note, 'the older form is not cut either');
+  const no = await call('save', { post: old.post, was: slug, rev: ok.rev, change: 'x' }); assert.equal(no.code, 400); assert.match(no.error, /उम्र में छूट की बात/);
+});
+test('a name in a file that nobody knows is shown when the post is opened, and it cannot be saved or printed before a person has looked', async (t) => {
+  const slug = 'test-board-clerk', dir = sandbox(t, { posts: [post({ status: 'draft' })] }), f = join(dir, 'content/posts', slug + '.json'), x = await login(t, dir), j = JSON.parse(readFileSync(f, 'utf8')), call = async (a, o) => { const r = await x.post(a, o, x.auth); return { code: r.code, ...JSON.parse(r.text) }; };
+  writeFileSync(f, JSON.stringify({ ...j, tentative: ['applyend'], quals: ['12th', 'graduation'] })); assert.match(build({ root: dir, write: false, today: TODAY }).warnings.join(), /ड्राफ्ट test-board-clerk: छापने से पहले ठीक करें: .*"applyend" हम नहीं जानते.*"graduation"/);
+  const { post: p, rev } = await call('get', { slug }); assert.equal(p.odd.length, 2); for (const status of ['draft', 'published']) { const no = await call('save', { post: { ...p, status }, was: slug, rev }); assert.equal(no.code, 400); assert.match(no.error, /applyend.*देख लिया/s); } assert.ok((await call('check', { post: p, was: slug })).errors.some((e) => /applyend/.test(e)));
+  const ok = await call('save', { post: { ...p, odd: [], tentative: ['applyEnd'] }, was: slug, rev }); assert.equal(ok.code, 200, ok.error); assert.deepEqual([ok.post.tentative, 'odd' in ok.post], [['applyEnd'], false]); assert.ok(!('odd' in (await call('get', { slug })).post)); assert.match(readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8'), /odd: F\.odd\?\.checked \? \[\] : p\.odd/);
+  assert.equal(cleanPost({ ...j, dates: { applyEnd: '2027-01-20T23:59' } }).dates.applyEnd, '2027-01-20'); writeFileSync(f, JSON.stringify({ ...j, dates: { applyStart: '2027-01-01', applyEnd: '2027-01-20T23:59' } })); assert.equal((await call('get', { slug })).post.dates.applyEnd, '2027-01-20', 'a date field shows only a day'); assert.match(build({ root: dir, write: false, today: TODAY }).warnings.join(), /तारीख के बाद कुछ और/);
 });
 test('nothing typed is thrown away silently: too long, half filled or too wide input is refused also for a draft', async (t) => {
   const dir = sandbox(t), x = await login(t, dir), save = async (o) => { const r = await x.post('save', { post: { ...post(o), status: 'draft' }, was: '' }, x.auth); return [r.code, JSON.parse(r.text).error ?? '']; }, many = (n, v) => Array.from({ length: n }, () => v);

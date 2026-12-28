@@ -108,3 +108,11 @@ test('a site that hangs up on programs is one to look at, not a broken link, how
   const dir = sandbox(t, { posts: [post({ links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }] })] }), cut = (u) => { if (u.endsWith('/apply')) throw Object.assign(new Error('fetch failed'), { cause: { code: 'ECONNRESET' } }); return new Response(''); };
   for (const d of ['2027-01-05', '2027-01-06', '2027-01-07']) { const r = await checkLinks({ root: dir, today: d + 'T05:00:00.000Z', fetchFn: async (u) => cut(u), curl: async () => ({ exit: 56, code: 0 }) }); assert.equal(r.bad.length, 0); assert.match(r.note.find((x) => x.url.endsWith('/apply')).m, /ब्राउज़र में खुद/); }
 });
+
+test('the posts are looked at in every run, links left for lack of time are not blamed on their sites, and a certificate that is over is named', async (t) => {
+  const v = (i) => ({ id: 'v-' + i, org: 'Test Office', orgHi: 'विभाग', title: 'Clerk', titleHi: 'क्लर्क ' + i, posts: 1, state: 'bihar', quals: ['12th'], kind: 'regular', applyEnd: '2027-02-01', notice: `https://zila${i}.gov.in/n`, mode: 'offline', checkedOn: '2027-01-01' }), dir = sandbox(t, { posts: [post({ links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }], sources: [] })] });
+  mkdirSync(join(dir, 'content'), { recursive: true }); writeFileSync(join(dir, 'content', 'vacancies.json'), JSON.stringify({ items: Array.from({ length: 30 }, (_, i) => v(i)) }));
+  for (const d of ['2027-01-05', '2027-01-06', '2027-01-07']) { const seen = [], r = await run(dir, async (u) => { seen.push(u); await new Promise((f) => setTimeout(f, 30)); return page('x'); }, { today: d + 'T05:00:00.000Z', limit: 45 }); assert.ok(seen.slice(0, 8).includes('https://bpsc.bihar.gov.in/apply'), d); assert.ok(r.late > 0 && r.late === r.skipped, 'time was over'); assert.deepEqual(r.slow, []); }
+  const old = (u) => { if (u.endsWith('/apply')) throw Object.assign(new Error('fetch failed'), { cause: { code: 'CERT_HAS_EXPIRED' } }); return page('x'); };
+  const c = await run(dir, old, { curl: async () => ({ exit: 35, code: 0 }) }); assert.match(c.bad.find((x) => x.url.endsWith('/apply')).m, /प्रमाणपत्र/); const fine = await run(dir, old, { curl: async () => ({ exit: 0, code: 200, final: 'https://bpsc.bihar.gov.in/apply' }) }); assert.equal(fine.bad.length, 0, 'curl opened it'); assert.equal(fine.late, 0);
+});

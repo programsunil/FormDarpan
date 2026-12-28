@@ -22,11 +22,11 @@
   /** The name of a month stands at its first day in sight. */
   const months = () => { let month = ''; for (const li of strip.children) if (!li.hidden) { const m = li.firstElementChild.dataset.d.slice(0, 7); li.classList.toggle('m', m !== month); if (m !== month) li.dataset.m = new Date(m + '-01').toLocaleDateString('hi-IN', { month: 'long', timeZone: 'UTC' }); month = m; } };
   // What the page said on the day it was made: the totals, and how many forms and posts end on each day.
-  const whole = (s) => Number(s.replace(/[^\d]/g, '')), first = { n: whole($('#total').textContent), posts: whole($('#posts').textContent) }, per = $$('a[data-d]', strip).map((a) => ({ li: a.parentNode, d: a.dataset.d, n: whole(a.querySelector('i').textContent), posts: Number(a.parentNode.dataset.n) }));
+  const whole = (s) => Number(s.replace(/[^\d]/g, '')), first = { n: whole($('#total').textContent), posts: whole($('#posts').textContent) }, per = $$('a[data-d]', strip).map((a) => ({ li: a.parentNode, d: a.dataset.d, n: whole(a.querySelector('i').textContent), posts: Number(a.parentNode.dataset.n), late: (a.parentNode.dataset.late || '0 0').split(' ').map(Number) }));
   /** On a later day the forms that are over leave the day strip and the totals. Numbers that need the whole list go; run() brings those of the levels back. */
   function late() {
     const over = per.filter((x) => x.d < Lookup.today); if (!over.length) return;
-    const n = over.reduce((s, x) => s - x.n, first.n), posts = over.reduce((s, x) => s - x.posts, first.posts);
+    const n = over.reduce((s, x) => s - x.n + x.late[0], first.n), posts = over.reduce((s, x) => s - x.posts + x.late[1], first.posts); // a form with a late fee goes on
     for (const x of over) x.li.hidden = true; months();
     $('#total').textContent = num(n); $('#posts').textContent = num(posts); show.textContent = num(n) + ' Jobs देखें'; document.title = document.title.replace(/: [\d,]+ भर्तियाँ/, '');
     for (const b of tabs) b.querySelector('i').hidden = true; for (const i of $$('label i', f)) i.remove(); for (const o of f.state.options) o.textContent = o.textContent.replace(/ \([\d,]+\)$/, '');

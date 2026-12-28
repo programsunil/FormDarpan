@@ -17,7 +17,7 @@ import { identity } from '../tools/publish.mjs';
 import { cleanPost, checkPost, lost, sharedHost, RESERVED } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
-import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr } from '../src/lib/util.mjs';
+import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, lastDay } from '../src/lib/util.mjs';
 import { loadExams, isOver } from '../src/lib/exams.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_SHORT } from '../src/lib/taxonomy.mjs';
 
@@ -44,6 +44,7 @@ const FACTS = {
   quals: 'योग्यता',
   links: 'लिंक',
   cancelled: 'रद्द होना',
+  noExam: '"लिखित परीक्षा नहीं है" का निशान',
   otherDates: 'दूसरी तारीखें',
   tentative: '"संभावित" का निशान',
   tables: 'टेबल',
@@ -75,6 +76,7 @@ const VAC_TEXT = {
   advt: 'विज्ञापन संख्या',
   applyStart: 'शुरू होने की तारीख',
   applyEnd: 'आखिरी तारीख',
+  lateEnd: 'Late Fee के साथ आखिरी तारीख',
   notice: 'नोटिस का पता',
   apply: 'आवेदन का पता',
   note: 'ध्यान दें',
@@ -693,7 +695,7 @@ export function createAdmin({
       ...store
         .vacancies(today)
         .rows.map((x) => x.row)
-        .filter((r) => !r.hidden && !(isDate(r.applyEnd) && r.applyEnd < today) && lean([r.notice, r.apply]))
+        .filter((r) => !r.hidden && !isShut(r, today) && lean([r.notice, r.apply]))
         .map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`),
       ...exams()
         .filter((e) => !isOver(e, today) && lean([e.notice]))
@@ -883,22 +885,22 @@ export function createAdmin({
       const today = todayIST(),
         { rows, known } = snapshot(),
         far = (d) => (Date.parse(d) - Date.parse(today)) / 864e5,
-        live = rows.filter((x) => !x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)),
-        ends = (n) => live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) === n).length,
+        live = rows.filter((x) => !x.row.hidden && !isShut(x.row, today)),
+        ends = (n) => live.filter((x) => isDate(x.row.applyEnd) && far(lastDay(x.row, today)) === n).length,
         ok = (x) => !checkVacancy(x.row, { today, listed: known }).errors.length;
       const all = store.list(),
         pub = all.filter((p) => p.status === 'published' && !p.sample),
-        brief = (p) => ({ slug: p.slug, title: p.shortTitle || p.title, end: p.dates.applyEnd, checked: p.checkedOn });
+        brief = (p) => ({ slug: p.slug, title: p.shortTitle || p.title, end: lastDay(p.dates, today), checked: p.checkedOn, revise: p.reviseOn });
       const links = json(join(root, 'data', 'links-last.json'), null),
         old = (d) => !isDate(d) || far(d) < -14;
       return {
         today,
         open: live.length,
-        ends: [ends(0), ends(1), live.filter((x) => isDate(x.row.applyEnd) && far(x.row.applyEnd) <= 7).length],
+        ends: [ends(0), ends(1), live.filter((x) => isDate(x.row.applyEnd) && far(lastDay(x.row, today)) <= 7).length],
         stale: live.filter((x) => old(x.row.checkedOn)).length,
         wrong: live.filter((x) => !ok(x)).length,
         hidden: rows.filter((x) => x.row.hidden).length,
-        over: rows.length - live.length - rows.filter((x) => x.row.hidden && !(isDate(x.row.applyEnd) && x.row.applyEnd < today)).length,
+        over: rows.length - live.length - rows.filter((x) => x.row.hidden && !isShut(x.row, today)).length,
         added: {
           posts: all.filter((p) => p.createdOn === today).length,
           checked: rows.filter((x) => x.row.checkedOn === today).length,
@@ -907,9 +909,10 @@ export function createAdmin({
         fresh: pub.filter((p) => (p.publishedOn || p.createdOn) === today).map(brief),
         drafts: all.filter((p) => p.status !== 'published' && !p.sample).map(brief),
         closing: pub
-          .filter((p) => !p.cancelled && isDate(p.dates.applyEnd) && far(p.dates.applyEnd) >= 0 && far(p.dates.applyEnd) <= 3)
+          .filter((p) => !p.cancelled && isDate(p.dates.applyEnd) && far(lastDay(p.dates, today)) >= 0 && far(lastDay(p.dates, today)) <= 3)
           .map(brief),
-        recheck: pub.filter((p) => !p.cancelled && (!p.dates.applyEnd || p.dates.applyEnd >= today) && old(p.checkedOn)).map(brief),
+        recheck: pub.filter((p) => !p.cancelled && !isShut(p.dates, today) && old(p.checkedOn)).map(brief),
+        revise: pub.filter((p) => isDate(p.reviseOn) && p.reviseOn <= today).map(brief),
         links: links && {
           on: istDay(links.on),
           total: links.total,

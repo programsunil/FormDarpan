@@ -770,6 +770,7 @@ async function today() {
       list('3 दिन में बंद होने वाली पोस्ट', T.closing, 'आखिरी दिनों में तारीख अक्सर बढ़ती है। नोटिस पेज एक बार खोल लें।', (p) =>
         days(p.end),
       ),
+      T.revise?.length > 0 && list('वाक्य बदलने वाली पोस्ट', T.revise, 'इनमें कोई वाक्य आज से पुराना हो गया है। बदलें, फिर अगला दिन लिखें या खाना खाली करें।', (p) => nice(p.revise)),
       list('दोबारा मिलाने वाली पोस्ट', T.recheck, 'इन्हें 14 दिन से नोटिस से नहीं मिलाया।', (p) =>
         p.checked ? 'पिछली बार ' + nice(p.checked) : 'कभी नहीं मिलाई',
       ),
@@ -1636,6 +1637,7 @@ function editor(p, versions, was, rev = '') {
     featured: F.featured.checked,
     cancelled: F.cancelled.checked,
     noExam: F.noExam.checked,
+    odd: F.odd?.checked ? [] : p.odd,
     sample: p.sample,
     status: p.status,
     quals: quals.filter(([c]) => c.checked).map(([c]) => c.value),
@@ -1655,6 +1657,7 @@ function editor(p, versions, was, rev = '') {
     practice: rows.practice.map((r) => r.get()),
     tables: rows.tables.map((r) => r.get()),
     checkedOn: F.checkedOn.value,
+    reviseOn: F.reviseOn.value,
     createdOn: p.createdOn,
     changes: p.changes || [],
   });
@@ -1710,6 +1713,18 @@ function editor(p, versions, was, rev = '') {
     step(
       1,
       'बुनियादी बातें',
+      p.odd?.length > 0 &&
+        h(
+          'div',
+          { className: 'err' },
+          h('p', {}, 'इस पोस्ट की फाइल में ये नाम हैं, जिन्हें पैनल नहीं जानता। नीचे सही चीज़ खुद चुनें (जैसे "संभावित" का निशान), वरना वह बात पाठकों को नहीं दिखेगी:'),
+          h(
+            'ul',
+            {},
+            p.odd.map((x) => h('li', {}, x)),
+          ),
+          h('label', { className: 'ck' }, (F.odd = h('input', { type: 'checkbox' })), 'देख लिया, सही चीज़ चुन दी'),
+        ),
       h(
         'div',
         { className: 'g' },
@@ -1879,6 +1894,11 @@ function editor(p, versions, was, rev = '') {
           },
         },
         'आज मिलाया',
+      ),
+      field(
+        'लेख दोबारा देखने का दिन',
+        inp('reviseOn', p.reviseOn, { type: 'date' }),
+        'जिस दिन से लेख का कोई वाक्य पुराना हो जाएगा, जैसे "Form 1 जनवरी से खुलेगा"। उस दिन यह पोस्ट "आज" वाले पन्ने पर दिखेगी। ज़रूरत न हो तो खाली छोड़ें',
       ),
     ),
   );
@@ -2138,11 +2158,12 @@ async function vacancies() {
         draw();
       },
     });
-  const over = (r) => !!r.applyEnd && r.applyEnd < S.today,
+  const last = (r) => (r.lateEnd && r.applyEnd < S.today ? r.lateEnd : r.applyEnd), // after the usual last date the one with late fee
+    over = (r) => !!r.applyEnd && last(r) < S.today,
     stale = (r) => !r.checkedOn || until(r.checkedOn) < -14;
   const VIEW = {
     open: (x) => !over(x.row),
-    soon: (x) => !over(x.row) && !!x.row.applyEnd && until(x.row.applyEnd) <= 7,
+    soon: (x) => !over(x.row) && !!x.row.applyEnd && until(last(x.row)) <= 7,
     bad: (x) => x.errors.length > 0,
     old: (x) => !over(x.row) && stale(x.row),
     unseen: (x) => !over(x.row) && x.row.checkedBy !== 'owner',
@@ -2153,7 +2174,7 @@ async function vacancies() {
   const text = ({ row: r }) =>
     plain([r.org, r.orgHi, r.title, r.titleHi, r.advt, r.id, L.STATES[r.state] ?? '', r.state.replaceAll('-', ' ')].join(' '));
   const when = (r) => {
-    const n = until(r.applyEnd);
+    const n = until(last(r));
     return !r.applyEnd
       ? r.applyStart > S.today
         ? `शुरू होगी ${nice(r.applyStart)}`
@@ -2164,7 +2185,7 @@ async function vacancies() {
           ? `${-n} दिन पहले निकल गई`
           : n === 0
             ? 'आज आखिरी दिन'
-            : `${n} दिन बाकी`;
+            : `${n} दिन बाकी${last(r) === r.applyEnd ? '' : ', Late Fee के साथ'}`;
   };
   const bring = (file) =>
     file
@@ -2852,6 +2873,7 @@ function vacancy(r, id = '', rev = '') {
         { className: 'g' },
         field('आखिरी तारीख', inp('applyEnd', { type: 'date' })),
         field('आवेदन शुरू', inp('applyStart', { type: 'date' })),
+        field('Late Fee के साथ आखिरी तारीख', inp('lateEnd', { type: 'date' }), 'सिर्फ तब, जब नोटिस में Late Fee देकर बाद में भी फॉर्म भरने की छूट हो'),
         h(
           'div',
           {},
