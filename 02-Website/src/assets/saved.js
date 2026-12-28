@@ -16,8 +16,8 @@
   run();
   // For a shared phone: everything this site keeps here is removed, nothing else.
   const wipe = document.getElementById('wipe'); wipe.hidden = false; wipe.addEventListener('click', async (e) => {
-    if (!confirm('इस फोन से "मेरी List" और Offline पढ़ने के लिए रखे Page मिट जाएँगे। मिटाएँ?')) return;
-    try { localStorage.removeItem('saved'); localStorage.removeItem('fd-list'); if ('caches' in window) for (const k of await caches.keys()) if (k !== 'help-v1') await caches.delete(k); /* that one holds only our page "no internet" */ e.target.textContent = 'मिटा दिया'; } catch { e.target.textContent = 'नहीं मिटा। ब्राउज़र की Settings से इस Website का Data मिटाएँ'; }
+    if (!confirm('इस फोन से "मेरी List" और Offline पढ़ने के लिए रखे Page मिट जाएँगे। मिटाएँ?\n\nDelete "My List" and the pages kept for offline reading from this phone?')) return;
+    try { localStorage.removeItem('saved'); localStorage.removeItem('fd-list'); if ('caches' in window) for (const k of await caches.keys()) if (k !== 'help-v1') await caches.delete(k); /* that one holds only our page "no internet" */ e.target.textContent = 'मिटा दिया, Deleted'; } catch { e.target.textContent = 'नहीं मिटा। ब्राउज़र की Settings से इस Website का Data मिटाएँ। Not deleted: clear the data of this website in your browser settings'; }
     document.getElementById('said').textContent = e.target.textContent; rows.replaceChildren(); run();
   });
 })();

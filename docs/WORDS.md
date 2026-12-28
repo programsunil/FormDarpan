@@ -33,7 +33,7 @@ The English of a post is written from the Hindi post, never from memory and neve
 | Home, Jobs, Result, Admit Card, Answer Key, Syllabus, Admission | होम, भर्तियाँ (as a menu word), रिजल्ट, एडमिट कार्ड |
 | Form, Form शुरू, Form बंद | फॉर्म, आवेदन |
 | Apply Online, in a row only Apply | ऑनलाइन आवेदन, फॉर्म भरें |
-| Last Date, 4 दिन बाकी; in the yellow cell of a row "4 दिन days", "आज Last Day", "Open", "Soon" | आखिरी तारीख, 4 days left |
+| Last Date, 4 दिन बाकी; in the yellow cell of a row "4 दिन days", "आज तक ही Last Day", "Open", "Soon" | आखिरी तारीख, 4 days left |
 | Notice, Official Notice | नोटिस, अधिसूचना, Notification |
 | Official Website, Website, Link, Page | सरकारी साइट, लिंक, पेज |
 | Total Posts, in a row "935 Posts" | कुल पद, Vacancies |

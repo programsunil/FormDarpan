@@ -15,4 +15,4 @@
 
 ## In English
 
-{{nameEn}} is a private information service. It is not affiliated with, endorsed by or acting for any government, commission, board or department. Always check the official notification before applying or paying a fee. Dates can change after the day on which we last compared a page with its notice; that day stands on the page. A listing here is no promise of a job. We never collect application fees, OTPs or identity documents.
+{{nameEn}} is a private information service. It is not affiliated with, endorsed by or acting for any government, commission, board or department. Always check the official notification before applying or paying a fee. Dates can change. Posts, the short list and the exam calendar say when we last compared them with the notice; a later change may not show here. A listing here is no promise of a job. We never collect application fees, OTPs, bank details or identity documents.

@@ -98,7 +98,7 @@ function filters(ctx, list) {
     ['new', 'New Form'],
   ].map(([v, t]) => opt('radio', 'sort', v, t, null, !v))}</div></fieldset>
 </div>
-<div class="sf"><button type="button" class="b2" id="clear">Clear Filter</button><button class="b1" id="show">${inr(list.length)} Jobs देखें</button></div>
+<div class="sf"><button type="button" class="b2" id="clear">Filter हटाएँ, Clear</button><button class="b1" id="show">${inr(list.length)} Jobs देखें</button></div>
 </form></dialog>`;
 }
 

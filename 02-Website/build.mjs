@@ -307,7 +307,7 @@ export function build({
         : `${stateOf(s)} से जुड़ी सभी Updates, नई सबसे ऊपर।`,
       introEn: near.state[s]
         ? s === 'all-india'
-          ? 'Government jobs open to candidates from all over India.'
+          ? 'Government jobs that do not belong to one state. A few still ask for residence in certain states, so read the notice.'
           : `Government jobs in ${STATES_EN[s]}, from panchayat level upwards.`
         : `All updates for ${STATES_EN[s]}, the newest first.`,
       posts: groups.state[s],
