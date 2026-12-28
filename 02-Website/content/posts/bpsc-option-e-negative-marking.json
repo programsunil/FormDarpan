@@ -71,6 +71,21 @@
   "howTo": [],
   "documents": [],
   "body": "## पहले और अब\nपहले चार विकल्प होते थे और सवाल खाली छोड़ सकते थे। 1 मई 2026 के Notice से आयोग ने पाँचवाँ विकल्प E जोड़ा, जिसका मतलब है \"प्रयास नहीं किया गया\"। यह नियम उसके बाद की परीक्षाओं पर लागू है।\n\n## परीक्षा में क्या करें\n- हर सवाल में एक गोला ज़रूर भरें। जवाब नहीं आता तो E।\n- आखिरी 5 मिनट सिर्फ यह देखने के लिए रखें कि कोई सवाल पूरा खाली तो नहीं छूटा।\n- घर पर मॉक टेस्ट भी पाँच विकल्प वाली OMR पर दें, ताकि आदत बने।\n\n## एक उदाहरण\n150 सवालों के Paper में 15 सवाल पूरे खाली रह गए तो 5 अंक कट जाएँगे। E भरने पर अंक कटने की बात Notice में नहीं है, इसलिए ऐसे सवालों में E भरना ही ठीक है।\n\nहर परीक्षा के विज्ञापन में अंक काटने का नियम अलग से लिखा होता है। अपना विज्ञापन भी देख लें।",
+  "en": {
+    "title": "BPSC Option E rule: 1/3 mark is cut even if you leave a question blank",
+    "org": "Bihar Public Service Commission (BPSC)",
+    "lead": "In the objective exams of BPSC, every question now has five options, from A to E. If you do not want to answer, you must fill E. If you leave all five circles blank, 1/3 mark is cut as well.",
+    "points": [
+      "Earlier there were four options and you could leave a question blank. With its notice of 1 May 2026 the commission added a fifth option, E, which means \"not attempted\". The rule applies to the exams after that.",
+      "If you fill the right circle from A, B, C or D, you get the full mark. If you fill a wrong one from A, B, C or D, marks are cut by the rule of that exam.",
+      "If you fill E, it means you did not answer. The notice does not say that marks are cut for this. It speaks of cutting marks only when none of the five circles is filled.",
+      "If all five circles are blank, the question counts as \"unanswered\" and 1/3 mark is cut.",
+      "Example: if 15 questions stay completely blank in a paper of 150 questions, you lose 5 marks. The notice does not speak of cutting marks for E, so it is better to fill E in such questions.",
+      "In the exam, fill one circle for every question. If you do not know the answer, fill E. Keep the last 5 minutes only to check that no question is completely blank.",
+      "At home, take mock tests on an OMR sheet with five options too, so that it becomes a habit.",
+      "The advertisements of TRE 4.0 and AEDO also have this same rule written separately. Every exam has its own rule for cutting marks in its advertisement, so read yours too."
+    ]
+  },
   "links": [
     {
       "kind": "notification",

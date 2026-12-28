@@ -46,6 +46,7 @@ const VIEWS = [
 
 /** Every page of the site is opened once in these, only to see whether it moves sideways: what stands in a list changes daily, and a long date in it can push a page nobody has on a list. */
 const EVERY = [
+  { name: 'हर पेज, 320', w: 320, h: 640 },
   { name: 'हर पेज, 360', w: 360, h: 740 },
   { name: 'हर पेज, 390-kuchh-bade', w: 390, h: 844, font: 24 },
 ];
@@ -54,20 +55,30 @@ const EVERY = [
 export const wide = () => {
   const d = document.documentElement,
     shut = [...document.querySelectorAll('details:not([open])')],
+    // The parts of a post are drawn only near the screen (content-visibility), and such a part hides what sticks out of it: for the measuring they are plain again.
+    parts = document.querySelectorAll('.post>section'),
     fold = (open) => {
       for (const x of shut) x.open = open;
+      for (const x of parts) x.style.contentVisibility = open ? 'visible' : '';
     };
   fold(true);
   if (d.scrollWidth <= d.clientWidth) {
     fold(false);
     return [];
   }
-  // the fixed bars grow with a page that is too wide: they are the last to be named, not the first
-  const far = [...document.querySelectorAll('body *')].filter(
-      (e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh'),
-    ),
-    own = far.filter((e) => !e.closest('.tabs,.dock,.act')),
-    out = (own.length ? own : far).slice(0, 3).map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} "${e.textContent.trim().slice(0, 24)}"`);
+  // Named are the culprits: not what its own box cuts off, and the fixed bars last, for they only grow with a page that is too wide.
+  const edge = d.clientWidth + 1,
+    cut = (e) => {
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement)
+        if (getComputedStyle(p).overflowX !== 'visible' && p.getBoundingClientRect().right <= edge) return true;
+      return false;
+    },
+    bar = (e) => !!e.closest('.tabs,.dock,.act'),
+    out = [...document.querySelectorAll('body *')]
+      .filter((e) => e.getBoundingClientRect().right > edge && !e.closest('.vh') && !cut(e))
+      .sort((a, b) => bar(a) - bar(b))
+      .slice(0, 3)
+      .map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} "${e.textContent.trim().slice(0, 24)}"`);
   const px = d.scrollWidth - d.clientWidth;
   fold(false);
   return [`पेज ${px}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];

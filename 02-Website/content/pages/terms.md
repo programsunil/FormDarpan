@@ -34,3 +34,9 @@
 ## बदलाव
 
 शर्तें बदलने पर ऊपर की तारीख बदलेगी। सवाल हो तो {{email}} पर लिखें।
+
+## In English (summary)
+
+{{nameEn}} is a free information service. By using it you accept these terms and the [Disclaimer](/disclaimer/). You may read, print and share links to our pages, and quote a few lines with a link. You may not copy whole pages or lists to another website, app or channel, imitate our name or logo, attack or overload the website, or click on advertisements falsely.
+
+We try hard to be correct, but we cannot promise that all information is complete and right at all times or that the website is never down. As far as the law allows, we are not liable for loss caused by decisions based on this information. Rights that the law does not let you give up stay with you. We do not control the content of other websites we link to. The law of India applies, and the courts at {{cityEn}} have jurisdiction. If this summary and the Hindi text differ, the Hindi text counts.

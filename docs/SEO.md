@@ -143,6 +143,7 @@ Enforced by a test (`seo`: "weight: pages stay light"), compressed with gzip, on
 |---|---|
 | Home, HTML | 15 KB |
 | Vacancy list, state, schooling, last date, latest jobs, real-site check, HTML | 40 KB |
+| A post in Hindi and English, HTML | 22 KB (since 29 December 2026; the heaviest has 19.7 KB. Its parts are drawn only near the screen, so on a slow phone it shows after 2.0 s, before the English part and that change it was 2.7 s; `tools/speed.mjs` always opens the heaviest post) |
 | Every other page, HTML | 18 KB |
 | All CSS and JS files together | under 40 KB (34 KB in this build) |
 

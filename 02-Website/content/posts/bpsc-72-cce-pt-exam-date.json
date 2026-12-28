@@ -47,6 +47,19 @@
   "howTo": [],
   "documents": [],
   "body": "## अभी क्या करें\n- [BPSC के Login Page](https://bpsconline.bihar.gov.in/candidate/login) पर अपना पासवर्ड अभी जाँच लें, ताकि Admit Card वाले दिन दिक्कत न हो।\n- Form की कॉपी और अपना Photo वाला पहचान पत्र ढूँढकर रखें।\n- Admit Card सिर्फ आयोग की साइट से निकालें। WhatsApp पर आई PDF या \"एडमिट कार्ड ऐप\" पर भरोसा मत करें।\n\nAdmit Card आते ही इसी Page पर सीधा Link लगेगा। यह Page सेव कर लें।",
+  "en": {
+    "title": "BPSC 72nd PT on 17 January 2027, 12 noon to 2 pm: admit card not out yet",
+    "org": "Bihar Public Service Commission (BPSC)",
+    "lead": "The Integrated 72nd Combined Preliminary Exam of BPSC will be held on 17 January 2027, from 12 noon to 2 pm. In this notice the commission has not given the link or the date of the admit card.",
+    "points": [
+      "The admit card has not come yet, and its date has not been announced. When it comes, the direct link will be put on this page, so save this page.",
+      "The notice says that the exam will be held in the districts of the state. You will find your own centre on the admit card.",
+      "Check your password on the BPSC Login page now, so that you have no trouble on the day the admit card comes.",
+      "Find the copy of your form and your photo identity card and keep them ready.",
+      "Take the admit card only from the website of the commission. Do not trust a PDF that comes on WhatsApp or an \"admit card app\".",
+      "This page is about the preliminary exam (PT), whose full name is the Integrated 72nd Combined (Preliminary) Competitive Examination."
+    ]
+  },
   "links": [
     {
       "kind": "login",

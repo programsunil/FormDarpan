@@ -22,3 +22,12 @@ Website में कोई सुरक्षा की कमी दिखे 
 ## भर्ती या Result से जुड़ा सवाल
 
 आपका Form, Fee, Admit Card या Result हमारे पास नहीं होता। इसके लिए उसी विभाग की Helpline पर बात करें। उसका Link पोस्ट में दिया रहता है।
+
+## In English
+
+- General questions and mistakes: {{email}}
+- Run by: {{ownerNameEn}}, {{cityEn}}
+- Grievance officer: {{ownerNameEn}}, {{grievanceEmail}}. We confirm a complaint within 24 hours and decide it within 15 days. Please give the page link, the full matter and your email address.
+- Security problems: {{securityEmail}}. Please do not make them public before they are repaired.
+
+Never send us your Aadhaar, roll number, OTP or password. We do not have your form, fee, admit card or result: for these please ask the helpline of the department. Its link is in the post.

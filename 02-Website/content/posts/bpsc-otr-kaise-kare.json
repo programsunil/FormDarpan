@@ -86,6 +86,22 @@
     "हिंदी और अंग्रेज़ी Signature की अलग-अलग फाइल"
   ],
   "body": "## पहले यह जान लें\n- OTR किसी परीक्षा का Form नहीं है। यह सिर्फ आपका खाता है। हर भर्ती का Form अलग से भरना होगा।\n- एक बार किया हुआ OTR आगे की सभी भर्तियों में चलेगा।\n- पहले पुराने पोर्टल पर Registration कर चुके हैं तो भी नए पोर्टल पर फिर से करना है।\n- **एक से ज़्यादा OTR मत बनाएँ।** इससे Form रद्द हो सकता है।\n\n## जो बाद में नहीं बदलेगा\nनाम, पिता और माता का नाम, जन्मतिथि, लिंग, आधार, पैन, ड्राइविंग लाइसेंस, मोबाइल नंबर और ईमेल। नाम, माता-पिता का नाम और जन्मतिथि 10वीं के अंकपत्र से मिलाकर भरें।",
+  "en": {
+    "title": "How to do BPSC OTR: registration on the new portal and the 6 steps of the profile",
+    "org": "Bihar Public Service Commission (BPSC)",
+    "lead": "Before you fill in any BPSC form, you must do the One Time Registration (OTR) once on bpsconline.bihar.gov.in. This page explains the full method, the 6 steps of the profile, DigiLocker and the mistakes that get a form cancelled.",
+    "points": [
+      "OTR is not the form of any exam. It is only your account, and you have to fill in a separate form for every recruitment. An OTR done once works for all later recruitments.",
+      "Even if you had registered on the old portal, you must register again on the new one. Do not make more than one OTR, because your form can be cancelled for this.",
+      "Open bpsconline.bihar.gov.in and press \"New user Registration\". Fill in your details and enter the OTP that comes by email; if you do not see it, look in the Spam folder. Make a password and remember it, because every later form needs it.",
+      "Then the DigiLocker page opens. If you have an account, log in and give permission; if not, you can make a new one. If you do not want to use DigiLocker, press the Back button of the browser and the application portal opens.",
+      "Log in and complete the six steps of the profile, pressing Save at each step: 1. name, caste and category, disability, sports, ex-serviceman, NCC and government job; 2. permanent and postal address (choose \"Same as Above\" if both are the same); 3. any criminal case or punishment; 4. education, at least 10th, 12th and what came after, with board, year, marks and percentage; 5. work experience; 6. photo and signature.",
+      "In step 6 the photo is taken by webcam at that moment, so use a computer or laptop with a webcam. Upload your signature in Hindi and in English as separate files, each up to 20 KB. Then press Submit and Lock Profile.",
+      "Keep ready: a working email and mobile number, the 10th certificate, your marksheets, both signature files and one identity paper, which can be the Aadhaar card, PAN card or driving licence.",
+      "These cannot be changed later: name, father's and mother's names, date of birth, gender, Aadhaar, PAN, driving licence, mobile number and email. Match your name, your parents' names and the date of birth with the 10th marksheet while you fill them in.",
+      "The advertisements that describe this method do not mention a separate fee for the OTR. The fee is taken when you fill in the form of a recruitment. In advertisement 22/2026 a biometric fee of ₹200 is added if you do not give your Aadhaar number in the form."
+    ]
+  },
   "links": [
     {
       "kind": "login",

@@ -56,3 +56,23 @@ Cookie रोकने के लिए ब्राउज़र की से�
 ## खराब विज्ञापन दिखे तो
 
 उसका Screenshot और समय {{email}} पर भेजें। विज्ञापन के कोने में दिए निशान से Google को भी शिकायत कर सकते हैं।
+
+## In English
+
+We set no cookies of our own. Your saved list, the pages you have opened (at most 60, for reading without internet) and our own "no internet" page are kept in your browser and are not sent to us. The button under [My List](/tools/) deletes the saved list and the opened pages.
+
+{{#analytics}}
+Cloudflare Web Analytics counts how often a page is opened. It uses no cookie for this.
+{{/analytics}}
+{{^analytics}}
+At present no counting tool is used.
+{{/analytics}}
+
+{{#ads}}
+Google AdSense shows the advertisements. Google and its partners use cookies, web beacons and IP addresses, and may choose advertisements by your earlier visits to this and other websites. We ask Google not to show personalised advertisements and to show only those fit for readers under 18. You can switch personalised advertising off in [Google's ad settings](https://adssettings.google.com/) or at [aboutads.info](https://www.aboutads.info/), or block third-party cookies in your browser. The website works all the same.
+{{/ads}}
+{{^ads}}
+At present no advertising company is connected with the website, so there are no advertising cookies.
+{{/ads}}
+
+Advertisements are always marked and never look like an apply, download or admit card button. Report a bad advertisement with a screenshot and the time to {{email}}.

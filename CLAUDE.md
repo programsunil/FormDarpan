@@ -39,7 +39,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 
 ## Always
 
-- Texts of the site mix Hindi and English: Hindi sentences, everyday job words in English letters, headings in both ([WORDS](docs/WORDS.md)). The owner asked for it.
+- Every page speaks Hindi and English: Hindi sentences with the everyday job words in English letters, headings in both, and an English part on every page; a post is finished only with its `en` ([WORDS](docs/WORDS.md)). The owner asked for it.
 - `main` takes a changed program only after `node tools/run-tests.mjs` has passed for it (a git hook asks; [TESTING](docs/TESTING.md)).
 - Work with several agents follows [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md): one lead, at most three or four workers, and who writes which file. Roles are in `.claude/agents/`, starting commands in `.claude/skills/`. Start sessions in the project root, never in `02-Website`.
 - One writer per file. Check `git status`, `git worktree list` and other running sessions first; for parallel work use a worktree under `.claude/worktrees/`.

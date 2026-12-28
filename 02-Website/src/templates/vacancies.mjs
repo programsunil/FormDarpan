@@ -113,7 +113,7 @@ export function vacancyPages(ctx) {
   return Array.from({ length: n }, (_, k) => {
     const i = k + 1,
       part = all.slice(k * PAGE, i * PAGE);
-    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर। जिनके Form आगे शुरू होंगे, वे Jobs भी इसमें हैं।</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
+    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर। जिनके Form आगे शुरू होंगे, वे Jobs भी इसमें हैं।</p><p lang="en">All open government jobs, those with the nearest last date first, from panchayat to central government.</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
 <div class="w lp">
 <form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>Home</span></a><div class="ask"><label class="vh" for="q">Post, विभाग, जिला या State Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>Filter</span></button></form>
 ${dayStrip(ctx, all)}
@@ -135,7 +135,7 @@ ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.ma
 <p class="none" id="none" hidden><b>इस Filter में अभी कोई Job खुली नहीं है।</b> कोई एक शर्त हटाकर देखें। <button type="button" class="mini">Filter हटाएँ, सभी Jobs देखें</button></p>
 <p class="note" id="more" hidden><span></span> <button type="button">उन्हें देखें</button></p>
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="Pages">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला Page</a>` : ''}<span>Page ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला Page</a>` : ''}</nav>` : ''}
-<p class="note">हर भर्ती उसके सरकारी Notice से मिलाई गई है। यह List ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>।</p>
+<p class="note">हर भर्ती उसके सरकारी Notice से मिलाई गई है। यह List ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>। <i lang="en">Every entry has been compared with its official notice. Read the notice before you apply.</i></p>
 </div>`;
     return {
       path: url(i),

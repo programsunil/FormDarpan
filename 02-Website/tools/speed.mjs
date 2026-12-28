@@ -66,18 +66,22 @@ export function packedServer(dir) {
 
 export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = EDGE, pages = null } = {}) {
   if (!browser) throw new Error('Edge या Chrome नहीं मिला');
-  const post = readdirSync(dir, { withFileTypes: true }).find(
-    (d) =>
-      d.isDirectory() &&
-      existsSync(join(dir, d.name, 'index.html')) &&
-      /data-slug="/.test(readFileSync(join(dir, d.name, 'index.html'), 'utf8')),
-  )?.name;
+  // Of the posts the heaviest one is opened: if that is quick enough, all are.
+  const size = (d) => statSync(join(dir, d.name, 'index.html')).size,
+    post = readdirSync(dir, { withFileTypes: true })
+      .filter(
+        (d) =>
+          d.isDirectory() &&
+          existsSync(join(dir, d.name, 'index.html')) &&
+          /data-slug="/.test(readFileSync(join(dir, d.name, 'index.html'), 'utf8')),
+      )
+      .sort((a, b) => size(b) - size(a))[0]?.name;
   const list =
     pages ??
     [
       ['होम', '/'],
       ['सभी भर्तियाँ', '/sabhi-bharti/'],
-      ...(post ? [['एक पोस्ट', `/${post}/`]] : []),
+      ...(post ? [['सबसे भारी पोस्ट', `/${post}/`]] : []),
       ['राज्य का पेज', '/state/bihar/'],
     ].filter(([, p]) => existsSync(join(dir, p, 'index.html')));
   const srv = packedServer(dir);

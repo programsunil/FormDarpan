@@ -98,6 +98,21 @@
     "Form में दिया हुआ मोबाइल नंबर वाला फोन (आधार OTP के लिए)"
   ],
   "body": "## क्या करना है\n- आपका रोल नंबर चुनी हुई सूची में है तो SSC की साइट पर Login करके जगह, तारीख और समय खुद चुनें।\n- स्लॉट पक्का होने के बाद बदला नहीं जाएगा, इसलिए सोचकर चुनें।\n- जाँच आपके क्षेत्रीय कार्यालय वाले शहर में होगी। पता स्लॉट चुनते समय दिखेगा।\n\n## FIX और FLOAT में फर्क\nयह विकल्प पहचान जाँच के दिन केंद्र पर देना है, Online नहीं।\n- **FIX:** जो पद मिला है वही पक्का। आगे कोई बदलाव नहीं होगा।\n- **FLOAT:** आपकी पसंद का बेहतर पद खाली हुआ तो मिल सकता है। पर मिल गया तो वही लेना होगा। न लेने पर पुराना और नया, दोनों पद चले जाएँगे।\n\n## सावधान\nजो उम्मीदवार खुद जाकर पहचान जाँच नहीं कराएगा, उसे अनुपस्थित माना जाएगा और अंतिम परिणाम में उसका नाम नहीं आएगा। जगह या तारीख बदलने की अर्ज़ी नहीं मानी जाएगी।",
+  "en": {
+    "title": "SSC MTS 2025: identity verification from 4 to 9 January 2027, choose your slot by 2 January",
+    "org": "Staff Selection Commission (SSC)",
+    "lead": "Candidates selected in the first allotment of SSC MTS and Havaldar 2025 must choose a slot for identity verification; the time for this is 25 December 2026 to 2 January 2027. The identity verification is held from 4 to 9 January 2027. If you do not go, your selection ends.",
+    "points": [
+      "This is for candidates whose roll number is in the list of the first tentative allotment (FRTA). It has 6,588 names for MTS (18-25 years), 977 for MTS (18-27 years) and 988 for Havaldar.",
+      "How to choose a slot: log in on ssc.gov.in and press View next to \"Identity Verification / Sliding Venue Details\" on the dashboard. Choose the city, date and time, and print the confirmation slip.",
+      "Think before you choose, because a slot cannot be changed once it is confirmed. A request to change the place or the date is not accepted. The verification will be in the city of your regional office, and you see the address while choosing the slot.",
+      "Go yourself on the day you chose and take these with you: your original and valid Aadhaar card, the print of the slot confirmation slip, and the phone with the mobile number given in your form (for the Aadhaar OTP).",
+      "You choose FIX or FLOAT at the centre on the day of verification, not online. FIX means that the post you have got is final and there will be no change later.",
+      "FLOAT means that you may get a better post from your choices if one falls vacant. But if you get it, you have to take it. If you refuse, you lose both the old and the new post.",
+      "A candidate who does not come in person for the identity verification is treated as absent and will not be named in the final result.",
+      "This is not the final result, only the first tentative allotment. The final result comes after the identity verification and FIX/FLOAT. According to SSC, the marks and the answer key will be shown after the final result."
+    ]
+  },
   "links": [
     {
       "kind": "login",

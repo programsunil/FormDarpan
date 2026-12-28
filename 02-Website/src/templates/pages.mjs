@@ -7,7 +7,8 @@ import { icon, comingExams, shortDay, weekday, duo, stateText } from './parts.mj
 import { EDU } from './vacancies.mjs';
 
 /** An inner page: the band with its name, then the text. */
-const inner = (h1, sub, crumbs, body) => html`${band(h1, sub, crumbs)}<div class="w">${body}</div>`;
+/** `sub`: one line about the page, or the same line in Hindi and in English. */
+const inner = (h1, sub, crumbs, body) => html`${band(h1, [sub].flat()[0], crumbs, [sub].flat()[1])}<div class="w">${body}</div>`;
 
 export function textPage(ctx, { slug, name, hi, desc, text }) {
   const crumbs = [[`/${slug}/`, name]];
@@ -35,7 +36,10 @@ export function searchPage(ctx) {
     crumbs: [['/search/', 'Search']],
     body: inner(
       duo('Search', 'नाम से खोजें'),
-      '',
+      [
+        'Post, जिला, विभाग या Exam का नाम हिंदी या English में लिखें।',
+        'Type the name of a post, district, department or exam, in Hindi or English.',
+      ],
       [['/search/', 'Search']],
       html`<form class="ask big-ask" action="/search/" method="get" role="search"><label class="vh" for="q">क्या खोजना है</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
 ${noscript}<p class="note">यहाँ अपना नाम या Roll Number न लिखें।</p><p id="found" class="lead" role="status">Post, जिला, विभाग या Exam का नाम लिखें।</p><section class="news"><ul id="hits"></ul></section><h2 class="vh">Jobs की List</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी Jobs देखें</a></p>`,
@@ -54,7 +58,10 @@ export function finderPage(ctx) {
     crumbs: [['/mere-liye/', 'मेरे लिए Jobs']],
     body: inner(
       duo('Job Finder', 'मेरे लिए कौन-सी भर्ती है?'),
-      'तीन बातें चुनें। यह हिसाब आपके फोन में ही होता है; आपकी जन्मतिथि हमारे पास नहीं आती।',
+      [
+        'तीन बातें चुनें। यह हिसाब आपके फोन में ही होता है; आपकी जन्मतिथि हमारे पास नहीं आती।',
+        'Choose three things to see the jobs open to you. It is worked out on your phone; your date of birth is not sent to us.',
+      ],
       [['/mere-liye/', 'मेरे लिए Jobs']],
       html`${noscript}
 <form id="finder" class="panel" autocomplete="off">
@@ -80,7 +87,7 @@ export function toolsPage(ctx) {
     scripts: ['lookup.js', 'saved.js'],
     body: inner(
       duo('My List', 'मेरी रखी हुई भर्तियाँ'),
-      'यह List सिर्फ इसी फोन या कंप्यूटर में रहती है।',
+      ['यह List सिर्फ इसी फोन या कंप्यूटर में रहती है।', 'This list is kept only on this phone or computer.'],
       [['/tools/', 'मेरी List']],
       html`<ol class="rows" id="rows" data-src="${ctx.data}"></ol><section class="news"><ul id="saved"></ul></section><p id="saved-none" class="empty">अभी कुछ Save नहीं है। किसी भी Job को खोलकर "मेरी List में रखें" दबाएँ।</p>
 <section class="links2"><h2>${duo('Tools', 'Form भरने में मदद')}</h2><ul><li><a href="/mere-liye/">मेरे लिए कौन-सी Job है</a></li><li><a href="/tools/umar-calculator/">Age Calculator</a></li><li><a href="/tools/photo-resize/">Photo और Signature Resize करें</a></li><li><a href="/last-date/">Last Date की List</a></li></ul></section>
@@ -102,7 +109,10 @@ export function agePage(ctx) {
     ],
     body: inner(
       duo('Age Calculator', 'अपनी उम्र निकालें'),
-      'Notice में लिखा होता है कि उम्र किस तारीख को गिनी जाएगी। वही तारीख दूसरे खाने में डालें। यह हिसाब आपके फोन में ही होता है; जन्मतिथि हमारे पास नहीं आती।',
+      [
+        'Notice में लिखा होता है कि उम्र किस तारीख को गिनी जाएगी। वही तारीख दूसरे खाने में डालें। यह हिसाब आपके फोन में ही होता है; जन्मतिथि हमारे पास नहीं आती।',
+        'The notice says on which day your age is counted. Enter that day in the second field. It is worked out on your phone; your date of birth is not sent to us.',
+      ],
       [
         ['/tools/', 'मेरी List और Tools'],
         ['/tools/umar-calculator/', 'Age Calculator'],
@@ -126,7 +136,10 @@ export function photoPage(ctx) {
     ],
     body: inner(
       duo('Photo Resize', 'फोटो और Signature छोटे करें'),
-      'फोटो आपके फोन या कंप्यूटर में ही बदलती है। वह इंटरनेट पर नहीं भेजी जाती।',
+      [
+        'फोटो आपके फोन या कंप्यूटर में ही बदलती है। वह इंटरनेट पर नहीं भेजी जाती।',
+        'The photo is changed on your own phone or computer. It is not sent over the internet.',
+      ],
       [
         ['/tools/', 'मेरी List और Tools'],
         ['/tools/photo-resize/', 'Photo Resize'],
@@ -152,7 +165,10 @@ export function realSitePage(ctx) {
     crumbs,
     body: inner(
       duo('Website Check', 'असली सरकारी साइट पहचानें'),
-      'Form या Fee भरने से पहले Website का पता जाँच लें। जो आप यहाँ लिखते हैं, वह आपके फोन में ही रहता है।',
+      [
+        'Form या Fee भरने से पहले Website का पता जाँच लें। जो आप यहाँ लिखते हैं, वह आपके फोन में ही रहता है।',
+        'Check the address of a website before you fill in a form or pay a fee. What you type here stays on your phone.',
+      ],
       crumbs,
       html`${noscript}
 <form id="check" class="panel" autocomplete="off"><p><label for="addr">${duo('Website', 'का पता यहाँ डालें')}</label><input id="addr" type="text" inputmode="url" spellcheck="false" autocomplete="off" maxlength="600" placeholder="जैसे ssc.gov.in" required></p><p><button class="btn">Check करें</button></p></form><p id="out" class="answer" role="status"></p>
@@ -223,7 +239,10 @@ export function examPage(ctx) {
     noindex: list.length < 3,
     body: inner(
       duo(name, 'परीक्षा कैलेंडर'),
-      'यहाँ सिर्फ वे परीक्षाएँ हैं, जिनकी Exam Date या महीना सरकारी Notice में आ चुका है।',
+      [
+        'यहाँ सिर्फ वे परीक्षाएँ हैं, जिनकी Exam Date या महीना सरकारी Notice में आ चुका है।',
+        'Only exams whose date or month has appeared in an official notice are listed here.',
+      ],
       crumbs,
       html`${
         list.length
@@ -246,7 +265,10 @@ export function offlinePage(ctx) {
     ads: false,
     body: inner(
       duo('Offline', 'इंटरनेट नहीं चल रहा'),
-      'यह Page आपने पहले नहीं खोला था, इसलिए इसकी Copy फोन में नहीं है। इंटरनेट चालू करके दोबारा खोलें।',
+      [
+        'यह Page आपने पहले नहीं खोला था, इसलिए इसकी Copy फोन में नहीं है। इंटरनेट चालू करके दोबारा खोलें।',
+        'You have not opened this page before, so there is no copy of it on your phone. Switch the internet on and open it again.',
+      ],
       [],
       html`<p class="note">जो Page आप पहले देख चुके हैं, वे Offline भी खुल सकते हैं। उनमें Last Date पुरानी हो सकती है।</p><section class="links2"><ul><li><a href="/">Home Page</a></li><li><a href="/sabhi-bharti/">सभी Jobs की List</a></li></ul></section>`,
     ),
@@ -262,7 +284,10 @@ export function notFoundPage(ctx) {
     ads: false,
     body: inner(
       duo('Page Not Found', 'यह Page नहीं मिला'),
-      'पता गलत हो सकता है या यह Update हटाई जा चुकी है।',
+      [
+        'पता गलत हो सकता है या यह Update हटाई जा चुकी है।',
+        'The address may be wrong, or this update has been removed.',
+      ],
       [],
       html`<section class="links2"><ul><li><a href="/">Home Page पर जाएँ</a></li><li><a href="/sabhi-bharti/">सभी Jobs देखें</a></li><li><a href="/search/">नाम से Search करें</a></li></ul></section>`,
     ),

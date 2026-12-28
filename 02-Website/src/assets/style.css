@@ -40,7 +40,7 @@ button{cursor:pointer}
 .top>.w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
 .brand{display:flex;align-items:center;gap:9px;min-height:44px;color:inherit;font-size:1.25rem;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap}
 .mark{width:30px;height:30px}
-.notgov{color:var(--onjam2);font-size:.875rem;line-height:1.5}
+.notgov{color:var(--onjam2);font-size:.875rem;line-height:1.35;text-align:right}.notgov i{display:block;font-style:normal;font-size:.75rem}
 .top :focus-visible,.hero :focus-visible,.ph :focus-visible{outline-color:var(--yel)}.hero .ask button:focus-visible{outline-color:var(--jam3)}
 
 /* the bar at the thumb */
@@ -266,12 +266,14 @@ select{width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border
 .nums dt{color:var(--mute);line-height:1.5}
 .nums dd{font:700 1.375rem/1.45 var(--num),var(--font)}
 .nums i{font:600 1rem/1.4 var(--font)}
-.lead{padding-top:var(--s5);font-size:1.125rem;line-height:1.65}
+.lead{padding-top:var(--s5);font-size:1.125rem;line-height:1.65}.lead.en{padding-top:var(--s3);font-size:1.0625rem}
 .toc{position:sticky;top:0;z-index:var(--z-toc);margin:var(--s5) -16px 0;background:var(--paper);border-block:1px solid var(--line)}
 .toc ol{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:8px}
 .toc a{display:flex;align-items:center;min-height:50px;padding:0 11px;color:var(--mute);font-weight:600;text-decoration:none;white-space:nowrap}
 .toc a.on{color:var(--jam3);box-shadow:inset 0 -4px var(--jam3)}
-article section{padding-top:30px;max-width:46em}article h2{scroll-margin-top:64px}
+article section{padding-top:30px;max-width:46em}
+/* A post in two languages is long: a cheap phone draws only the parts near the screen. Such a part cuts off what sticks out of it, so it reaches to the edge, as the tables do. */
+.post>section{content-visibility:auto;contain-intrinsic-size:auto 600px;margin-inline:-16px;padding-inline:16px;max-width:calc(46em + 32px)}article h2{scroll-margin-top:64px}
 article section>p{margin-top:8px}
 article h2{margin-bottom:6px}
 article h3{margin:20px 0 4px;font-size:1.125rem}
@@ -340,7 +342,7 @@ details p{padding:0 0 14px}
 
 /* text pages, forms and tools */
 article .prose ul{list-style:none;padding:0}article .prose ol{padding-left:22px}
-.prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}
+.prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}article .en .prose ul{list-style:disc;padding-left:20px}.en .prose li{margin-top:9px}article .en dd{flex:0 1 auto;min-width:0}
 .panel{display:grid;gap:18px;margin-top:18px;max-width:640px}.panel label,.panel legend{font-weight:700}.panel p>label{display:block;margin-bottom:6px}
 .panel input:not([type=checkbox]){width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border-radius:var(--r);background:var(--paper)}.panel input[type=file]{height:auto;padding:12px}
 .panel .inline{min-height:44px;display:flex;gap:10px;align-items:flex-start;font-weight:400}.inline input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--jam3)}

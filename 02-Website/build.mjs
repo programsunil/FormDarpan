@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay, lastKey } from './src/lib/util.mjs';
-import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
+import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, QUAL_EN, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
 import { loadExams, openExams, examLines } from './src/lib/exams.mjs';
@@ -158,7 +158,9 @@ export function build({
   const names = {};
   for (const f of readdirSync(join(root, 'src', 'assets'))) {
     if (!/^[a-z-]+\.(js|css)$/.test(f)) throw new Error(`src/assets/${f}: इस फोल्डर की हर फाइल सबको दिखती है। यहाँ सिर्फ .js और .css रखें`);
-    const body = readFileSync(join(root, 'src', 'assets', f));
+    // the remarks between the lines of the style file are for us, not for a reader's phone: 1 KB less
+    const raw = readFileSync(join(root, 'src', 'assets', f)),
+      body = f.endsWith('.css') ? Buffer.from(raw.toString('utf8').replace(/^\/\*[\s\S]*?\*\/\r?\n/gm, '')) : raw;
     if (f === 'sw.js') {
       put('sw.js', body);
       continue;
@@ -274,6 +276,10 @@ export function build({
         k === 'job'
           ? 'Last Date के क्रम में। पंचायत से केंद्र तक सभी भर्तियाँ "Jobs" वाले Page पर हैं।'
           : 'सबसे नई Update सबसे ऊपर है। हर Page पर सरकारी Source का Link और मिलान की तारीख लिखी है।',
+      introEn:
+        k === 'job'
+          ? 'In order of the last date. All vacancies, from panchayat to central government, are on the Jobs page.'
+          : 'The newest update comes first. Every page links to the official source and names the day it was compared with it.',
       posts: ['result', 'answer-key'].includes(k)
         ? posts
             .filter((p) => p.type === k)
@@ -293,6 +299,7 @@ export function build({
       intro: near.state[s]
         ? html`<span class="count">${inr(near.state[s].length)}</span> Jobs खुली हैं, पंचायत से ऊपर की ओर।`
         : `${stateOf(s)} से जुड़ी सभी Updates, नई सबसे ऊपर।`,
+      introEn: near.state[s] ? `Open government jobs in ${STATES_EN[s]}, from panchayat level upwards.` : `All updates for ${STATES_EN[s]}, the newest first.`,
       posts: groups.state[s],
       rows: near.state[s] || [],
       grouped: true,
@@ -306,6 +313,7 @@ export function build({
       crumb: qualFull(q),
       desc: `${qualFull(q)} उम्मीदवारों के लिए Sarkari Jobs की List, Last Date के साथ।`,
       intro: `जो Form ${qualFull(q)} वाले भर सकते हैं, Last Date के क्रम में।`,
+      introEn: q === 'none' ? 'Forms without a condition on schooling, in order of the last date.' : `Forms open to candidates with ${QUAL_EN[q]}, in order of the last date.`,
       posts: groups.qual[q],
       rows: near.qual[q],
       query: `#edu=${q}`,
@@ -319,6 +327,7 @@ export function build({
       crumb: examName(k),
       desc: `${examName(k)} की सभी सूचनाएँ एक जगह: Apply Online, Exam Date, Admit Card, Answer Key और Result।`,
       intro: `${examName(k)} से जुड़ी हर Update यहीं जुड़ती रहेगी, नई सबसे ऊपर। पुराने साल की Updates भी यहीं मिलेंगी।`,
+      introEn: `Every update about ${examName(k)} is collected here, the newest first, earlier years included.`,
       posts: groups.exam[k],
       thin: groups.exam[k].length < 3,
     })),
@@ -352,7 +361,8 @@ export function build({
         return flags[k] === (how === '#') ? body : '';
       })
       .replace(/\{\{(\w+)\}\}/g, (m, k) => {
-        const v = k === 'host' ? new URL(base).host : site[k];
+        // the name and the town in English letters are optional; without them the English text takes the ones it has
+        const v = k === 'host' ? new URL(base).host : k === 'ownerNameEn' ? site[k] || site.ownerName : k === 'cityEn' ? site[k] || site.city : site[k];
         if (typeof v !== 'string' && typeof v !== 'number') throw new Error(`${f}: ${m} site.config.json में नहीं है`);
         return String(v).includes('CHANGE-ME') ? '(यहाँ आपकी जानकारी आएगी)' : v;
       });

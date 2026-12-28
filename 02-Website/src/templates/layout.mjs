@@ -68,9 +68,9 @@ export function adSlot(ctx, id) {
   return html`<aside class="ad" aria-label="विज्ञापन"><small>विज्ञापन</small><ins class="adsbygoogle" data-ad-client="${ads.client}" data-ad-slot="${ads.slots[id]}" data-tag-for-age-treatment="2"></ins></aside>`;
 }
 
-/** The dark band on top of an inner page: the way back, the name of the page, one line about it. */
-export const band = (h1, sub = '', crumbs = []) =>
-  html`<div class="ph"><div class="w">${crumbs.length ? trail(crumbs) : ''}<h1${langOf(String(h1))}>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
+/** The dark band on top of an inner page: the way back, the name of the page, one line about it in Hindi and the same in English. */
+export const band = (h1, sub = '', crumbs = [], en = '') =>
+  html`<div class="ph"><div class="w">${crumbs.length ? trail(crumbs) : ''}<h1${langOf(String(h1))}>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}${en ? html`<p lang="en">${en}</p>` : ''}</div></div>`;
 
 export function layout(
   ctx,
@@ -155,7 +155,7 @@ ${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(j
 <header class="top"><div class="w">
 <a class="brand" href="/">${mark}<span>${site.name}</span></a>
 <nav class="tabs" aria-label="मुख्य मेनू">${TABS.map(([h, i, t]) => html`<a href="${h}"${(h === '/' ? path === '/' : h === '/tools/' ? path === h : path.startsWith(h)) ? raw(' aria-current="page"') : ''}>${icon(i)}<span>${t}</span></a>`)}</nav>
-<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b></p>
+<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b> <i lang="en">Private, not government</i></p>
 </div></header>
 <main id="main">
 ${body}
