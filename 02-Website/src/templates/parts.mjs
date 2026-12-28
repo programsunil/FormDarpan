@@ -1,10 +1,11 @@
-import { html, raw, dateHi, inr, isDate, daysBetween, langOf, isLate, lastDay } from '../lib/util.mjs';
+import { html, raw, dateHi, inr, isDate, daysBetween, langOf, isLate, lastDay, EN_MONTHS } from '../lib/util.mjs';
 import { STATES, STATES_EN, QUAL_NAME, QUALS } from '../lib/taxonomy.mjs';
 import { stage } from '../lib/content.mjs';
 
-const MON = ['जन', 'फर', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुल', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'],
-  WEEK = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
-export const shortDay = (s) => `${+s.slice(8)} ${MON[+s.slice(5, 7) - 1]}`;
+const WEEK = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+/** "Dec": in a cell, a day strip or a chart the month stands in English letters, which both kinds of readers know from every form. Sentences keep the Hindi name. */
+export const shortMonth = (s) => EN_MONTHS[+s.slice(5, 7) - 1].slice(0, 3);
+export const shortDay = (s) => `${+s.slice(8)} ${shortMonth(s)}`;
 export const weekday = (s) => WEEK[new Date(s + 'T00:00:00Z').getUTCDay()];
 /** "31 दिसंबर", with the year only when it is another one. */
 export const longDay = (ctx, s) => dateHi(s).replace(` ${ctx.year}`, '');
@@ -42,7 +43,7 @@ export function chip(ctx, p) {
 export function newsItem(ctx, p) {
   const [, ...rest] = p.title.split(':'),
     when = p.dates.resultDate || p.dates.examDate;
-  return html`<li><a href="/${p.slug}/"><b${langOf(p.shortTitle || p.title)}>${p.shortTitle || p.title}</b><span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `Exam ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
+  return html`<li><a href="/${p.slug}/"><b${langOf(p.shortTitle || p.title)}>${p.shortTitle || p.title}</b>${p.en.title && HINDI.test(p.shortTitle || p.title) ? html`<span lang="en">${p.en.title}</span>` : ''}<span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `Exam ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
 }
 
 /** Said beside a form that is only taken with a late fee by now; app.js and lookup.js use the same words. */
@@ -50,9 +51,9 @@ export const LATE = 'Late Fee के साथ';
 /** The yellow cell says how long there is still time. app.js says the same thing again with the day on the phone. */
 export function daysCell(ctx, r) {
   if (!isDate(r.applyEnd))
-    return html`<p class="d far open"><b>${r.applyStart > ctx.today ? 'जल्द' : 'खुली'}</b><i>तारीख Notice में</i></p>`;
+    return html`<p class="d far open"><b>${r.applyStart > ctx.today ? 'Soon' : 'Open'}</b><i>Date Notice में</i></p>`;
   const n = daysBetween(ctx.today, r.applyEnd);
-  return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"${r.lateEnd ? raw(` data-late="${r.lateEnd}" data-then="${shortDay(r.lateEnd)}"${r.lateGuess ? ' data-guess' : ''}`) : ''}><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'तक ही' : 'दिन'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
+  return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"${r.lateEnd ? raw(` data-late="${r.lateEnd}" data-then="${shortDay(r.lateEnd)}"${r.lateGuess ? ' data-guess' : ''}`) : ''}><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'Last Day' : 'दिन days'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
 }
 export const KIND_SHORT = {
   regular: '',
@@ -82,31 +83,19 @@ export const rowNames = (r) => {
   return HINDI.test(r.title) || !HINDI.test(hi) ? [hi, ''] : [shortEn(r.title), hi];
 };
 /** Where: the place first, then the body, without saying the same word twice. */
-/** The state is said once: not again when the name of the body begins with it. */
+/** The Hindi name of the state is said once: not again when the name of the body begins with it. */
 export const sameState = (r) => r.state !== 'all-india' && r.orgHi.startsWith(STATES[r.state]) && !(r.place && !r.orgHi.includes(r.place));
 export const whoText = (r) => (r.place && !r.orgHi.includes(r.place) ? `${r.place}, ${r.orgHi}` : r.orgHi);
 export const wayText = (ctx, r) =>
   r.applyStart > ctx.today
     ? `Form ${shortDay(r.applyStart)} से`
     : r.mode === 'walkin' || r.kind === 'walkin'
-      ? 'सीधे Interview'
+      ? 'Direct Interview'
       : r.mode === 'offline'
         ? 'Offline'
         : 'Online';
 
-/** A vacancy. The same line is drawn in the browser by lookup.js: change both. "two": the English name is short enough for one line of a phone, so the Hindi one may take two. */
-export function row(ctx, r) {
-  const to = r.page || r.notice || r.apply,
-    [name, hi] = rowNames(r);
-  return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
-${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
-<p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
-<p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">${r.mode === 'offline' ? 'Form' : 'Apply'}</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
-</li>`;
-}
-export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
-/** The same facts for the browser, with short names because there are many of them. `x`: the body in English, unless the name says it already, then "|" and the Hindi name for the second line. */
+/** Does the name of the vacancy hold the name of the body already? */
 const says = (name, org) => {
   const w = (s) =>
     ` ${s
@@ -115,6 +104,20 @@ const says = (name, org) => {
       .trim()} `;
   return w(name).includes(w(org));
 };
+/** A vacancy. The same line is drawn in the browser by lookup.js: change both. "two": the English name is short enough for one line of a phone, so the Hindi one may take two. */
+export function row(ctx, r) {
+  const to = r.page || r.notice || r.apply,
+    [name, hi] = rowNames(r),
+    body = hi && !says(name, r.org) ? r.org : ''; // the office in English for the sheet, where the heading does not name it
+  return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${stateText(r.state)}"${body ? html` data-o="${body}"` : ''} data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
+${daysCell(ctx, r)}
+<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o"><b>${sameState(r) || hi.includes(STATES[r.state]) ? STATES_EN[r.state] : stateText(r.state)}</b>${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
+<p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">${r.mode === 'offline' ? 'Form' : 'Apply'}</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
+</li>`;
+}
+export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
+/** The same facts for the browser, with short names because there are many of them. `x`: the body in English, unless the name says it already, then "|" and the Hindi name for the second line. */
 export const packed = (r) => {
   const [name, hi] = rowNames(r),
     o = {

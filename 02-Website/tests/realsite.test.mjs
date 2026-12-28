@@ -13,12 +13,12 @@ import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
 const listed = JSON.parse(readFileSync(join(ROOT, 'official-domains.json'), 'utf8')).domains;
 /** Runs the real check.js with only as much of a page as it touches. */
 function checker() {
-  let go; const out = { textContent: '' }, addr = { value: '' };
+  let go; const out = { textContent: '' }, en = { textContent: '' }, addr = { value: '' };
   const li = (dataset, name) => ({ dataset, firstElementChild: { textContent: name } });
   const lists = { moved: MOVED_LIST.map(([h, now, dead]) => li({ h, now, ...(dead ? { dead: 'true' } : {}) }, h)), hosts: listed.map((d) => li({ h: d.domain }, d.note)) };
-  const document = { getElementById: (id) => (id === 'check' ? { addr, addEventListener: (_, f) => { go = f; } } : out), querySelectorAll: (q) => lists[/^#(\w+)/.exec(q)[1]] };
+  const document = { getElementById: (id) => (id === 'check' ? { addr, addEventListener: (_, f) => { go = f; } } : id === 'out-en' ? en : out), querySelectorAll: (q) => lists[/^#(\w+)/.exec(q)[1]] };
   vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'check.js'), 'utf8'), { document, URL });
-  return (v) => { addr.value = v; go({ preventDefault() {} }); return out.textContent; };
+  const say = (v) => { addr.value = v; go({ preventDefault() {} }); return out.textContent; }; return Object.assign(say, { en: (v) => { say(v); return en.textContent; } });
 }
 
 test('real-site check: government, listed, moved, and every common trick', () => {
@@ -31,6 +31,8 @@ test('real-site check: government, listed, moved, and every common trick', () =>
   assert.match(say('ssc.nic.in'), /पुराना पता.*ssc\.gov\.in/); assert.match(say('rrbpatna.gov.in'), /rrb\.indianrailways\.gov\.in/);
   assert.match(say('ibps.in'), /^जाँचा हुआ/); assert.match(say('notibps.in'), /सूची में नहीं/);
   for (const junk of ['', 'hello', 'javascript:alert(1)', 'ftp://ssc.gov.in', '<b>']) assert.match(say(junk), /पता नहीं लगता/, junk);
+  // every answer is there in English too, and a warning says so with its first word
+  for (const [q, want] of [['ssc.gov.in', /^This is a government address/], ['ssc.gov.in.example.com', /^Warning: .*NOT a government address\. Its real name is example\.com\.$/], ['https://ssc.gov.in@evil.example/', /^Warning: .*evil\.example/], ['ssc.nic.in', /old address.*ssc\.gov\.in/], ['rrbpatna.gov.in', /old address.*rrb\.indianrailways\.gov\.in/], ['ibps.in', /on our checked list: ibps\.in/], ['notibps.in', /not on our checked list/], ['hello', /does not look like the address/], ['mspcl.in', /^Wait: /], ['rrcer.com', /^Warning: |old address/]]) { assert.match(say.en(q), want, q); assert.doesNotMatch(say.en(q), /[\u0900-\u097f]/, q); assert.match(say(q), /[\u0900-\u097f]/, q); }
 });
 test('real-site check in the browser agrees with the rule used for publishing', () => {
   const say = checker(), hosts = listed.map((d) => d.domain);
@@ -84,6 +86,8 @@ test('search: a Hindi word that left the pages still finds what is now written i
 test('search: what candidates in Bihar type finds our own posts, in Hindi and in English letters', () => {
   const L = vm.runInNewContext(readFileSync(join(ROOT, 'src', 'assets', 'lookup.js'), 'utf8') + ';Lookup', { document: {}, URL, Intl }), files = build({ root: ROOT, write: false, today: TODAY }).files, posts = JSON.parse(files.get('search-index.json')).map((p) => L.plain(p.t + ' ' + p.k));
   for (const q of ['बिहार बोर्ड', 'बिहार बोर्ड मॉडल पेपर', 'bpsc 72', '72nd bpsc', '72वीं bpsc', 'बीपीएससी 72वीं', 'एसएससी जीडी', 'एसएससी सीजीएल', 'एसएससी सीएचएसएल', 'एसएससी एमटीएस', 'एसएससी जेई', 'बीएसएससी', 'बीपीएससी टीआरई 4']) assert.ok(posts.some((t) => L.hits(t, L.words(q))), q);
+  // a question as an English reader types it finds what the bare words find
+  for (const [q, bare] of [['jobs in Tamil Nadu', 'Tamil Nadu'], ['latest government jobs in Bihar', 'Bihar'], ['nurses', 'nurse'], ['teachers for Bihar', 'teacher Bihar'], ['police vacancies', 'police'], ['lecturers', 'lecturer']]) { assert.equal(JSON.stringify(L.words(q).map((w) => w.filter((x) => !/^(lecturers)$/.test(x)))), JSON.stringify(L.words(bare)), q); } assert.equal(L.words('government jobs').length, 0, 'the whole list'); assert.equal(JSON.stringify(L.words('department of posts')), JSON.stringify(L.words('india post')), 'the body, not the word for jobs'); assert.equal(JSON.stringify(L.words('gds')), '[["gds"]]', 'a short name is no plural'); for (const w of ['physics', 'glass', 'campus', 'mts']) assert.ok(!L.words(w)[0].includes(w.slice(0, -1)), w);
   assert.equal(L.plain('8वीं 10th 12वीं 72nd'), '8वीं 10th 12वीं 72', 'a class stays a class'); assert.equal(L.plain('12 वीं पास, 72 वीं'), '12वीं पास 72'); assert.ok(posts.some((t) => L.hits(t, L.words('bpsc 72 cce')))); assert.ok(!L.hits(L.plain('Effluent Treatment Plant'), L.words('टीआरई'))); assert.ok(L.hits(L.plain('Application Fee नहीं है'), L.words('आवेदन शुल्क नहीं')));
 });
 test('search: a vacancy with a full post is found among the open jobs by every name it has, the names of its short row too', async () => {

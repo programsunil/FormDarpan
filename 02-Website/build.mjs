@@ -158,9 +158,9 @@ export function build({
   const names = {};
   for (const f of readdirSync(join(root, 'src', 'assets'))) {
     if (!/^[a-z-]+\.(js|css)$/.test(f)) throw new Error(`src/assets/${f}: इस फोल्डर की हर फाइल सबको दिखती है। यहाँ सिर्फ .js और .css रखें`);
-    // the remarks between the lines of the style file are for us, not for a reader's phone: 1 KB less
+    // Remarks on lines of their own are for us, not for a reader's phone: 2 KB less. A remark with something behind it on its line stays.
     const raw = readFileSync(join(root, 'src', 'assets', f)),
-      body = f.endsWith('.css') ? Buffer.from(raw.toString('utf8').replace(/^\/\*[\s\S]*?\*\/\r?\n/gm, '')) : raw;
+      body = Buffer.from(raw.toString('utf8').replace(f.endsWith('.css') ? /^\/\*(?:(?!\*\/)[\s\S])*\*\/[ \t]*\r?\n/gm : /^[ \t]*(?:\/\/[^\r\n]*|\/\*\*(?:(?!\*\/)[^\r\n])*\*\/)[ \t]*\r?\n/gm, ''));
     if (f === 'sw.js') {
       put('sw.js', body);
       continue;
@@ -299,7 +299,11 @@ export function build({
       intro: near.state[s]
         ? html`<span class="count">${inr(near.state[s].length)}</span> Jobs खुली हैं, पंचायत से ऊपर की ओर।`
         : `${stateOf(s)} से जुड़ी सभी Updates, नई सबसे ऊपर।`,
-      introEn: near.state[s] ? `Open government jobs in ${STATES_EN[s]}, from panchayat level upwards.` : `All updates for ${STATES_EN[s]}, the newest first.`,
+      introEn: near.state[s]
+        ? s === 'all-india'
+          ? 'Government jobs open to candidates from all over India.'
+          : `Government jobs in ${STATES_EN[s]}, from panchayat level upwards.`
+        : `All updates for ${STATES_EN[s]}, the newest first.`,
       posts: groups.state[s],
       rows: near.state[s] || [],
       grouped: true,
@@ -313,7 +317,7 @@ export function build({
       crumb: qualFull(q),
       desc: `${qualFull(q)} उम्मीदवारों के लिए Sarkari Jobs की List, Last Date के साथ।`,
       intro: `जो Form ${qualFull(q)} वाले भर सकते हैं, Last Date के क्रम में।`,
-      introEn: q === 'none' ? 'Forms without a condition on schooling, in order of the last date.' : `Forms open to candidates with ${QUAL_EN[q]}, in order of the last date.`,
+      introEn: q === 'none' ? 'Forms without a condition on schooling, in order of the last date.' : `Jobs that ask for this qualification (${QUAL_EN[q]}) or for less, in order of the last date.`,
       posts: groups.qual[q],
       rows: near.qual[q],
       query: `#edu=${q}`,
@@ -382,6 +386,7 @@ export function build({
         .map((p) => ({
           s: p.slug,
           t: p.title,
+          n: (/[\u0900-\u097f]/.test(p.title) && p.en.title) || undefined, // the English name, where the other one has Hindi in it
           o2: p.org,
           k: [p.titleHi, p.shortTitle, p.org, p.advtNo, STATES[p.state], TYPES[p.type].hi, TYPES[p.type].en].filter(Boolean).join(' '),
           c: p.type,

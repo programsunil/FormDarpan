@@ -503,7 +503,7 @@
     },
     {
       "kind": "notification",
-      "label": "यही Notice हिंदी में (PDF)",
+      "label": "यही Notice हिंदी (Hindi) में (PDF)",
       "url": "https://asrb.gov.in/UserDocs/__/__46c0c7e8-43cf-4431-95a6-3e3ff4002efa_Addendum%20Notice%20ASRB%2023%2012%202026%20(6)%20Hindi.pdf",
       "from": ""
     },
@@ -521,19 +521,19 @@
     },
     {
       "kind": "syllabus",
-      "label": "Syllabus हिंदी में (PDF)",
+      "label": "Syllabus हिंदी (Hindi) में (PDF)",
       "url": "https://asrb.gov.in/asset/pdf/netSyllabus/Syllabus%20Hindi%20T3T4.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "Syllabus अंग्रेज़ी में (PDF)",
+      "label": "Syllabus English में (PDF)",
       "url": "https://asrb.gov.in/asset/pdf/netSyllabus/T3T4%20Syllabus.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Form भरने का User Manual, अंग्रेज़ी में (PDF)",
+      "label": "Form भरने का User Manual, English में (PDF)",
       "url": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Content/docs/ASRB_T3_T4_2026_Candidate_User_Manual.pdf",
       "from": ""
     },

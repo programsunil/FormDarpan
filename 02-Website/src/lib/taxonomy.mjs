@@ -114,8 +114,8 @@ export const QUALS = {
 
 /** Schooling as readers see it: short in a row, and "10th Pass" where there is room. QUALS.hi and QUAL_SHORT below are the words of the panel and of its Excel table; they stay, so that a table saved earlier can still be read. */
 export const QUAL_NAME = {
-  any: 'योग्यता Notice में',
-  none: 'पढ़ाई की शर्त नहीं',
+  any: 'Qualification Notice में',
+  none: 'पढ़ाई की शर्त नहीं (No condition)',
   '4th': '4th',
   '8th': '8th',
   '10th': '10th',

@@ -8,18 +8,21 @@ How readers' pages speak: Hindi and English beside each other; in the Hindi sent
 |---|---|
 | Post | `en` in the post: a lead below the Hindi one and the part "In English" (`english()` in `src/templates/post.mjs`). Days, posts, age, qualification and state are printed from the same fields as in Hindi |
 | List, tool, search, 404 | one line under the heading: `introEn`, the second half of `sub`, `band(…, en)` |
+| A line of news whose name has Hindi in it | the English title of the post below it (`newsItem()`, `n` in the search index) |
+| Messages: nothing found, the list did not load, website check, Job Finder, empty lists | Hindi first, below it the same in English (`Lookup.tell()`, `<i lang="en">`). A warning never stands in one language only |
+| Sheet of a vacancy | state and office in both languages; under a Hindi remark the sentence that it can say who may apply |
 | Text pages | a part "In English" at the end, name and town from `ownerNameEn` and `cityEn` |
 
-The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number or day that the Hindi post does not have, Hindi letters and an empty lead; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. Not translated: the remarks of the short vacancy rows; their names stand in both languages.
+The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number, day or month that the Hindi post does not have, in every usual way of writing it, a last date that is none of the post's days (it was moved, the sentence was not), Hindi letters and an empty lead; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. Not translated: the remarks of the short vacancy rows; their names stand in both languages.
 
 ## Rules
 
-1. The sentence of the Hindi text is Hindi: verbs, warnings, help, errors, names of months and days. English sentences stand apart, marked `lang="en"`.
+1. The sentence of the Hindi text is Hindi: verbs, warnings, help, errors, names of months and days. English sentences stand apart, marked `lang="en"`. In a cell, a chart, the day strip and the sheet the month is short and in English letters, "18 Jan", because both kinds of readers know it from every form (`shortDay()`).
 2. The words in the table are written in English letters, always the same way.
 3. A heading of a section has both halves in one form, English first: `duo('Important Dates', 'ज़रूरी तारीखें')` in `src/templates/parts.mjs`. The Hindi half explains, it need not translate.
 4. A button or label is one short mixed phrase, never two languages side by side: "Notice पढ़ें".
 5. A state is written in both: `stateText('bihar')` gives "Bihar बिहार".
-6. A row of a vacancy has the English name as heading and the Hindi name below it (`rowNames()`); the state and the body stay Hindi.
+6. A row of a vacancy has the English name as heading and the Hindi name below it (`rowNames()`). The state stands in both, "Tamil Nadu तमिलनाडु"; only in English where the Hindi line above or the office behind it has the Hindi name already. The office stays Hindi in the row; the sheet adds it in English.
 7. "निजी वेबसाइट, सरकारी नहीं" and every other warning that we are no government site stay in Hindi as they are; the English "Private, not government" stands below it at the top of every page, and the publishing scan asks for both.
 8. A page title for search engines begins with the English search words, has the Hindi ones behind them and stays near 65 characters.
 
@@ -30,7 +33,7 @@ The English of a post is written from the Hindi post, never from memory and neve
 | Home, Jobs, Result, Admit Card, Answer Key, Syllabus, Admission | होम, भर्तियाँ (as a menu word), रिजल्ट, एडमिट कार्ड |
 | Form, Form शुरू, Form बंद | फॉर्म, आवेदन |
 | Apply Online, in a row only Apply | ऑनलाइन आवेदन, फॉर्म भरें |
-| Last Date, 4 दिन बाकी | आखिरी तारीख, 4 days left |
+| Last Date, 4 दिन बाकी; in the yellow cell of a row "4 दिन days", "आज Last Day", "Open", "Soon" | आखिरी तारीख, 4 days left |
 | Notice, Official Notice | नोटिस, अधिसूचना, Notification |
 | Official Website, Website, Link, Page | सरकारी साइट, लिंक, पेज |
 | Total Posts, in a row "935 Posts" | कुल पद, Vacancies |
@@ -39,10 +42,10 @@ The English of a post is written from the Hindi post, never from memory and neve
 | Fee, Application Fee | फीस, शुल्क |
 | Exam, Exam Date | परीक्षा (alone) |
 | Selection Process, Documents, Important Links, FAQ, Source | चयन प्रक्रिया, दस्तावेज़ |
-| Contract, Apprentice, Walk-in, सीधे Interview, Online, Offline | संविदा (alone), वॉक-इन |
+| Contract, Apprentice, Walk-in, Direct Interview, Permanent (पक्की), Online, Offline | संविदा (alone), वॉक-इन, सीधे Interview |
 | Panchayat, Nagar Nigam, District, State Govt, Central Govt | Village level, Urban body |
 | Search, Filter, Share, Save, Download, Resize, Update, List | खोजें, छाँटें, सूची, Bookmark |
-| मेरी List, मेरे लिए Jobs, सभी Jobs | My saved items, Recommended |
+| मेरी List, मेरे लिए Jobs, सभी Jobs; at the foot with the English name before it: "Job Finder, मेरे लिए Jobs" | My saved items, Recommended |
 | Photo, Signature, Size, Pixel | हस्ताक्षर, पिक्सेल |
 
 Hindi letters stay for: फोन, कंप्यूटर, इंटरनेट, ब्राउज़र, मोबाइल नंबर, ईमेल, विज्ञापन, विभाग, जिला, आँगनवाड़ी, कोतवाल, संभावित, जारी, रद्द, छूट, सरकारी.

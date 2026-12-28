@@ -2,7 +2,7 @@ import { html, raw, inr, dateHi } from '../lib/util.mjs';
 import { QUALS, QUAL_NAME, canApply } from '../lib/taxonomy.mjs';
 import { KINDS, LEVELS } from '../lib/vacancies.mjs'; // their Hindi words belong to the panel and its Excel table; readers get the names below
 import { layout, trail } from './layout.mjs';
-import { icon, row, weekday, longDay, duo, stateText } from './parts.mjs';
+import { icon, row, weekday, longDay, shortMonth, duo, stateText } from './parts.mjs';
 
 export const PAGE = 100;
 export const EDU = ['8th', '10th', '12th', 'iti', 'diploma', 'graduate', 'btech', 'bed', 'medical', 'law', 'pg', 'phd'];
@@ -14,13 +14,13 @@ export const WORK = [
   ['railway', 'Railway'],
   ['bank', 'Bank'],
   ['nurse', 'Nurse'],
-  ['anganwadi', 'आँगनवाड़ी'],
+  ['anganwadi', 'Anganwadi आँगनवाड़ी'],
   ['clerk', 'Clerk'],
   ['engineer', 'Engineer'],
   ['driver', 'Driver'],
   ['doctor', 'Doctor'],
   ['apprentice', 'Apprentice'],
-  ['kotwal', 'कोतवाल'],
+  ['kotwal', 'Kotwal कोतवाल'],
 ];
 /** Level of a job: [the everyday name, what belongs to it]. */
 export const LEVEL_NAME = {
@@ -31,14 +31,13 @@ export const LEVEL_NAME = {
   village: ['Panchayat', 'पंचायत, वार्ड, आँगनवाड़ी'],
 };
 const KIND_NAME = {
-  regular: 'पक्की Job',
+  regular: 'Permanent (पक्की)',
   contract: 'Contract (संविदा)',
   apprentice: 'Apprentice',
   walkin: 'Walk-in Interview',
-  exam: 'पात्रता Exam',
+  exam: 'Exam Form (पात्रता)',
   admission: 'Admission',
 };
-const MONTH = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 export const countBy = (list, f) => {
   const m = new Map();
   for (const x of list) {
@@ -64,7 +63,7 @@ export function dayStrip(ctx, list) {
     late = new Map(); // forms of this day that go on with a late fee, each as "last day, posts": list.js keeps them in the totals until then
   for (const r of list) if (r.lateEnd) late.set(r.applyEnd, [...(late.get(r.applyEnd) ?? []), `${r.lateEnd} ${r.posts || 0}`]);
   for (const r of list) posts.set(r.applyEnd, (posts.get(r.applyEnd) || 0) + (r.posts || 0)); // data-n: list.js takes the days that are over off the totals
-  return html`<nav class="strip" aria-label="Last Date चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>Jobs</span></a><ol>${days.map(([d, n], i) => html`<li data-n="${posts.get(d)}"${late.has(d) ? raw(` data-late="${late.get(d).join(',')}"`) : ''}${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${MONTH[+d.slice(5, 7) - 1]}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} Form</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
+  return html`<nav class="strip" aria-label="Last Date चुनें"><a class="all" href="${LIST}"><b id="total">${inr(list.length)}</b><span>Jobs</span></a><ol>${days.map(([d, n], i) => html`<li data-n="${posts.get(d)}"${late.has(d) ? raw(` data-late="${late.get(d).join(',')}"`) : ''}${!i || days[i - 1][0].slice(0, 7) !== d.slice(0, 7) ? html` class="m" data-m="${shortMonth(d)}"` : ''}><a href="${LIST}#on=${d}" data-d="${d}"><span>${weekday(d)}</span><b>${+d.slice(8)}</b><i>${n} Form</i><span class="vh">, ${longDay(ctx, d)} को बंद होंगे</span></a></li>`)}</ol></nav>`;
 }
 
 function filters(ctx, list) {
@@ -73,7 +72,7 @@ function filters(ctx, list) {
   return html`<dialog id="sift" aria-labelledby="sift-h"><form method="dialog" id="f">
 <div class="sh"><h2 id="sift-h">${duo('Filter', 'अपने लायक Jobs छाँटें')}</h2><button class="x" aria-label="बंद करें">${icon('x')}</button></div>
 <div class="sb">
-<fieldset><legend>${duo('State', 'राज्य')}</legend><select name="state" aria-label="State"><option value="">सभी States</option>${stateCounts(
+<fieldset><legend>${duo('State', 'राज्य')}</legend><select name="state" aria-label="State"><option value="">All States, सभी</option>${stateCounts(
     list,
   )
     .filter(([s]) => s !== 'all-india')
@@ -87,19 +86,19 @@ function filters(ctx, list) {
     .filter((k) => levels.get(k))
     .map((k) => opt('checkbox', 'level', k, LEVEL_NAME[k][0], levels.get(k)))}</div></fieldset>
 <fieldset><legend>${duo('Last Date', 'आखिरी तारीख')}</legend><div class="keys two">${[
-    ['', 'कभी भी'],
-    ['3', '3 दिन के अंदर'],
-    ['7', '7 दिन के अंदर'],
-    ['30', '30 दिन के अंदर'],
+    ['', 'Any Day, कभी भी'],
+    ['3', '3 Days के अंदर'],
+    ['7', '7 Days के अंदर'],
+    ['30', '30 Days के अंदर'],
   ].map(([v, t]) => opt('radio', 'within', v, t, null, !v))}</div></fieldset>
 <fieldset><legend>${duo('Job Type', 'नौकरी का प्रकार')}</legend><div class="keys two">${[...Object.keys(KINDS), 'admission'].filter((k) => kinds.get(k)).map((k) => opt('checkbox', 'kind', k, KIND_NAME[k], kinds.get(k)))}</div></fieldset>
 <fieldset><legend>${duo('Sort', 'पहले क्या दिखे')}</legend><div class="keys two">${[
     ['', 'Last Date पास वाली'],
     ['posts', 'ज़्यादा Posts वाली'],
-    ['new', 'नए Form'],
+    ['new', 'New Form'],
   ].map(([v, t]) => opt('radio', 'sort', v, t, null, !v))}</div></fieldset>
 </div>
-<div class="sf"><button type="button" class="b2" id="clear">Filter हटाएँ</button><button class="b1" id="show">${inr(list.length)} Jobs देखें</button></div>
+<div class="sf"><button type="button" class="b2" id="clear">Clear Filter</button><button class="b1" id="show">${inr(list.length)} Jobs देखें</button></div>
 </form></dialog>`;
 }
 
@@ -113,7 +112,7 @@ export function vacancyPages(ctx) {
   return Array.from({ length: n }, (_, k) => {
     const i = k + 1,
       part = all.slice(k * PAGE, i * PAGE);
-    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर। जिनके Form आगे शुरू होंगे, वे Jobs भी इसमें हैं।</p><p lang="en">All open government jobs, those with the nearest last date first, from panchayat to central government.</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
+    const body = html`<div class="ph lh"><div class="w">${trail([[LIST, 'सभी Jobs']])}<h1>${duo('All Jobs', 'सभी सरकारी भर्तियाँ')}</h1><p>कुल <b id="posts">${inr(posts)}</b> Posts। Last Date पास वाली ऊपर। जिनके Form आगे शुरू होंगे, वे Jobs भी इसमें हैं।</p><p lang="en">Government jobs that are open now or open soon, from panchayat to central government. The nearest last date comes first.</p><p id="on" hidden><span></span> <button type="button">हटाएँ</button></p></div></div>
 <div class="w lp">
 <form class="dock" role="search" action="/search/" method="get"><a class="hm" href="/">${icon('home')}<span>Home</span></a><div class="ask"><label class="vh" for="q">Post, विभाग, जिला या State Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"></div><button type="button" class="hm" id="open" aria-haspopup="dialog">${icon('sift')}<span>Filter</span></button></form>
 ${dayStrip(ctx, all)}
@@ -132,8 +131,8 @@ ${filters(ctx, all)}
 <p id="found" class="vh" role="status"></p>
 <h2 class="vh">Jobs की List</h2>
 ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.map((r) => row(ctx, r))}</ol>` : html`<p class="empty">अभी List में कोई खुली भर्ती नहीं है।</p>`}
-<p class="none" id="none" hidden><b>इस Filter में अभी कोई Job खुली नहीं है।</b> कोई एक शर्त हटाकर देखें। <button type="button" class="mini">Filter हटाएँ, सभी Jobs देखें</button></p>
-<p class="note" id="more" hidden><span></span> <button type="button">उन्हें देखें</button></p>
+<p class="none" id="none" hidden><b>इस Filter में अभी कोई Job खुली नहीं है।</b> कोई एक शर्त हटाकर देखें। <i lang="en">No open job fits this filter. Remove one condition.</i> <button type="button" class="mini">Filter हटाएँ, सभी Jobs देखें</button></p>
+<p class="note" id="more" hidden><span></span> <i lang="en">Some more jobs name the qualification only in the notice.</i> <button type="button">उन्हें देखें, Show</button></p>
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="Pages">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला Page</a>` : ''}<span>Page ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला Page</a>` : ''}</nav>` : ''}
 <p class="note">हर भर्ती उसके सरकारी Notice से मिलाई गई है। यह List ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>। <i lang="en">Every entry has been compared with its official notice. Read the notice before you apply.</i></p>
 </div>`;
@@ -166,7 +165,7 @@ export function byLevel(ctx, list, all = list) {
     .filter(([, l]) => l.length)
     .map(
       ([k, l]) =>
-        html`<section class="lvl${has.get(k) > l.length ? ' cut' : ''}"><h2>${duo(...LEVEL_NAME[k], inr(has.get(k)))}</h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol>${has.get(k) > l.length ? html`<p class="note rest">जिनकी Last Date पहले है, वे यहाँ हैं। बाकी Jobs पूरी List में हैं।</p>` : ''}</section>`,
+        html`<section class="lvl${has.get(k) > l.length ? ' cut' : ''}"><h2>${duo(...LEVEL_NAME[k], inr(has.get(k)))}</h2><ol class="rows">${l.map((r) => row(ctx, r))}</ol>${has.get(k) > l.length ? html`<p class="note rest">जिनकी Last Date पहले है, वे यहाँ हैं। बाकी Jobs पूरी List में हैं। <i lang="en">The rest is in the full list.</i></p>` : ''}</section>`,
     );
 }
 export const eligible = (list, q) => list.filter((r) => canApply(q, r.quals));

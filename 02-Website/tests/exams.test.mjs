@@ -71,7 +71,7 @@ test('an exam goes when its last day is over; one that is running stays, under t
 test('an exam whose last day is not known stays until its month is over and says when it begins; the month is never shown as an end', (t) => {
   const items = [row({ id: 'pg', from: '2027-02-10', to: '2027-02', tentative: true }), row({ id: 'two', state: 'bihar', from: '2027-02-20', to: '2027-03' })], at = (today) => make(t, items, { today });
   const before = at('2027-02-01'); assert.deepEqual(before.when, { pg: '10 फरवरी, बुध से शुरू (संभावित)', two: '20 फरवरी, शनि से शुरू' }); assert.match(before.main, /"से शुरू" का मतलब/);
-  const running = at('2027-02-25'); assert.deepEqual(running.ids, ['pg', 'two']); assert.match(running.main, /<b>10 फर[^<]* से \(संभावित\)<\/b>/, 'the short list by state says since when, and that it is not certain');
+  const running = at('2027-02-25'); assert.deepEqual(running.ids, ['pg', 'two']); assert.match(running.main, /<b>10 Feb से \(संभावित\)<\/b>/, 'the short list by state says since when, and that it is not certain');
   assert.deepEqual(at('2027-03-01').ids, ['two']); assert.deepEqual(at('2027-04-01').ids, []);
 });
 test('a row of months whose post knows the day shows that day and goes after it; the owner is told, for two months beforehand', (t) => {
@@ -138,8 +138,8 @@ test('an empty calendar shows a way on and stands in no menu; rows bring the men
 });
 test('by state: a plain list that opens without a script and jumps to the line', (t) => {
   const r = make(t, [row(), row({ id: 'bpsc', exam: 'BPSC CCE', org: 'बिहार लोक सेवा आयोग (BPSC)', state: 'bihar', from: '2027-03' }), row({ id: 'esb', org: 'कर्मचारी चयन मंडल', state: 'madhya-pradesh' })]);
-  assert.deepEqual([...r.main.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ['Bihar बिहार', 'Madhya Pradesh मध्य प्रदेश', 'All India पूरा भारत']); assert.match(r.main, /<dd><a href="#v-bpsc"><i lang="en">BPSC CCE<\/i><b>मार्च<\/b><\/a><\/dd>/); const short = (o, today) => /<a href="#v-ek"><i[^>]*>[^<]*<\/i><b>([^<]*)<\/b>/.exec(make(t, [row({ id: 'ek', state: 'bihar', ...o }), row({ id: 'do', from: '2028-05-05', checkedOn: '2026-12-26' })], { today }).main)[1];
-  for (const [o, today, want] of [[{ from: '2027-05-23', tentative: true }, '2026-12-27', '23 मई 2027 (संभावित)'], [{ from: '2027-12-04' }, '2027-01-05', '4 दिसं'], [{ from: '2027-01-03', to: '2027-01-31' }, '2027-01-05', '31 जन तक'], [{ from: '2028-01', tentative: true }, '2027-01-05', 'जनवरी 2028 (संभावित)']]) assert.equal(short({ checkedOn: '2026-12-26', ...o }, today), want); for (const [, id] of r.main.matchAll(/href="#v-([^"]+)"/g)) assert.ok(r.ids.includes(id), id);
+  assert.deepEqual([...r.main.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ['Bihar बिहार', 'Madhya Pradesh मध्य प्रदेश', 'All India पूरा भारत']); assert.match(r.main, /<dd><a href="#v-bpsc"><i lang="en">BPSC CCE<\/i><b>Mar<\/b><\/a><\/dd>/); const short = (o, today) => /<a href="#v-ek"><i[^>]*>[^<]*<\/i><b>([^<]*)<\/b>/.exec(make(t, [row({ id: 'ek', state: 'bihar', ...o }), row({ id: 'do', from: '2028-05-05', checkedOn: '2026-12-26' })], { today }).main)[1];
+  for (const [o, today, want] of [[{ from: '2027-05-23', tentative: true }, '2026-12-27', '23 May 2027 (संभावित)'], [{ from: '2027-12-04' }, '2027-01-05', '4 Dec'], [{ from: '2027-01-03', to: '2027-01-31' }, '2027-01-05', '31 Jan तक'], [{ from: '2028-01', tentative: true }, '2027-01-05', 'Jan 2028 (संभावित)']]) assert.equal(short({ checkedOn: '2026-12-26', ...o }, today), want); for (const [, id] of r.main.matchAll(/href="#v-([^"]+)"/g)) assert.ok(r.ids.includes(id), id);
   assert.match(r.main, /<p>मध्य प्रदेश, कर्मचारी चयन मंडल<\/p>/); assert.match(r.main, /<p>बिहार लोक सेवा आयोग \(BPSC\)<\/p>/); assert.ok(!make(t, [row()]).main.includes('<details>'), 'one state needs no list');
 });
 test('a full calendar passes the scan before publishing, and hostile text stays text', (t) => {

@@ -553,13 +553,13 @@
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice अंग्रेज़ी में (PDF)",
+      "label": "पूरा Notice English में (PDF)",
       "url": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice हिंदी में (PDF)",
+      "label": "पूरा Notice हिंदी (Hindi) में (PDF)",
       "url": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20uiic-assistant-notification-2026-Hindi.pdf",
       "from": ""
     },
