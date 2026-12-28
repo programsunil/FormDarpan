@@ -77,6 +77,9 @@
   /** The bar at the bottom of a phone never covers what the keyboard has reached. */
   document.addEventListener('focusin', (e) => { const bar = $$('.act,.dock,.tabs').find((b) => getComputedStyle(b).position === 'fixed' && b.offsetHeight && !b.contains(e.target)); if (!bar || !e.target.matches(':focus-visible') || e.target.closest('dialog,.act,.dock,.tabs')) return; requestAnimationFrame(() => { const over = e.target.getBoundingClientRect().bottom + 6 - bar.getBoundingClientRect().top; if (over > 0) scrollBy({ top: over, behavior: 'instant' }); }); });
 
+  /** A row that moves sideways follows the keyboard: a browser leaves a thing alone that is half in sight. */
+  document.addEventListener('focusin', (e) => { const l = e.target.closest('.strip ol,.toc ol,.lv,.sky'); if (!l || !e.target.matches(':focus-visible')) return; const a = e.target.getBoundingClientRect(), b = l.getBoundingClientRect(), left = a.right > b.right ? a.right - b.right + 8 : a.left < b.left ? a.left - b.left - 8 : 0; if (left) l.scrollBy({ left, behavior: 'instant' }); });
+
   /** The share sheet of the phone; a computer without one copies the text instead. */
   const send = async (title, url, b) => {
     try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'Copy हो गया'; say('Copy हो गया'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
