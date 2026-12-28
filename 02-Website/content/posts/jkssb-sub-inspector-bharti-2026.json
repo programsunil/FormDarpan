@@ -1,7 +1,7 @@
 {
   "slug": "jkssb-sub-inspector-bharti-2026",
   "type": "job",
-  "status": "draft",
+  "status": "published",
   "sample": false,
   "featured": false,
   "cancelled": false,
@@ -415,7 +415,7 @@
   "checkedOn": "2026-12-28",
   "checkedBy": "",
   "createdOn": "2026-12-28",
-  "publishedOn": "",
+  "publishedOn": "2026-12-28",
   "updatedOn": "2026-12-28",
   "changes": [],
   "reviseOn": "2027-01-22"

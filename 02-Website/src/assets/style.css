@@ -303,7 +303,7 @@ thead th{background:var(--ground);font-weight:600;font-size:.9375rem;vertical-al
 .golist b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .golist small{color:var(--mute);font-size:.9375rem}
 details{border-bottom:1px solid var(--line)}
-summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);min-height:54px;padding:8px 0;font-weight:600;cursor:pointer;list-style:none}
+summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);min-height:54px;padding:8px 0;font-weight:600;cursor:pointer;list-style:none;overflow-wrap:anywhere}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--jam3);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 details[open] summary::after{transform:rotate(225deg)}
@@ -335,6 +335,8 @@ details p{padding:0 0 14px}
 .cal p{color:var(--mute);font-size:.9375rem;line-height:1.5}.cal .n{color:var(--ink)}
 .cal li>a{grid-area:1/2;display:flex;align-items:center;min-height:44px;margin:-9px 0;font-size:.9375rem;font-weight:700}
 .by{columns:20em;column-gap:40px}.by dt{padding-top:14px;font-weight:700;break-after:avoid}.by dd{break-inside:avoid}.by b{white-space:nowrap}
+/* On the smallest phones, and with letters twice as big, a date with "(संभावित)" may take two lines. */
+@media (max-width:22em){.chip,.by b{white-space:normal}}
 
 /* text pages, forms and tools */
 article .prose ul{list-style:none;padding:0}article .prose ol{padding-left:22px}

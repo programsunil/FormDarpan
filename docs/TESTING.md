@@ -64,7 +64,7 @@ Do not run two full test runs at once: they compete for ports and time.
 | 2026-12-28 | main at 006cb8a and 9054946 | all tests, three files at a time | 357 passed, 0 failed |
 | 2026-12-28 | the same | the scan before publishing, in memory: 135 pages, 162 files | no problem |
 | 2026-12-28 | the same | `check-access`, four of the new posts in 9 views each; content of 21 earlier commits through backup, restore, build and publish by an independent reader | no problem; five of the oldest stopped, repaired the same night |
-| 2026-12-28 | the versions with 39, 40, 46 and 47 posts | all tests; `check-panel`, 48 views | all passed; no problem |
+| 2026-12-28 | the versions with 39, 40, 46, 47 and 49 posts | all tests; `check-panel`, 48 views | all passed; no problem |
 
 ## Measured speed
 
