@@ -39,7 +39,7 @@
       "text": "4 से 7 जनवरी 2027, शाम 5 बजे तक"
     },
     {
-      "label": "तीसरा (आखिरी) राउंड: Registration और पसंद भरना",
+      "label": "तीसरा (आखिरी) राउंड: Registration और पसंद भरना (आखिरी दिन का समय Notice में नहीं लिखा)",
       "text": "18 से 21 जनवरी 2027"
     }
   ],
@@ -124,7 +124,7 @@
     "points": [
       "To see the result, open the \"Download\" page of the JCECEB website. At the top there are separate PDF files for the Inter level and the Matric level. Open the PDF of your level and search for your roll number. The notice speaks of the \"Result\" section, but till the morning of 27 December this exam was not listed there.",
       "Second round: the list of vacant seats comes on 4 January 2027. Registration and choice filling run from 4 January to 5 pm on 7 January 2027. Choices can be corrected on 7 January from 5:01 pm to 11:59 pm. The provisional seat letter comes from 8 to 16 January 2027, and document checking and admission are from 9 to 16 January 2027.",
-      "Third and last round: the list of vacant seats comes on 18 January 2027. Registration and choice filling run from 18 to 21 January 2027, and choices can be corrected on 22 January 2027. The provisional seat letter comes from 24 to 31 January 2027, and document checking and admission are from 25 to 31 January 2027.",
+      "Third and last round: the list of vacant seats comes on 18 January 2027. Registration and choice filling run from 18 to 21 January 2027 (the notice gives no closing time for the last day), and choices can be corrected on 22 January 2027. The provisional seat letter comes from 24 to 31 January 2027, and document checking and admission are from 25 to 31 January 2027.",
       "First round: registration is closed. The provisional seat letter is given from 28 December to 2 January 2027, and document checking and admission are from 29 December to 2 January 2027. If you missed this round, you can take part in the second or third round, where the remaining seats are given.",
       "The counselling fee is ₹400 for General, EWS, BC-I and BC-II, and ₹250 for SC, ST and women of all categories. It is paid by credit card, debit card, net banking or UPI and is not returned.",
       "On the JCECEB home page open the link \"Click Here for All Online Counselling - 2026\", press \"Click Here\" next to Para-Medical and register. Then fill the colleges and courses in the order of your choice and pay the fee online.",
@@ -189,6 +189,11 @@
   "checkedBy": "",
   "createdOn": "2026-12-26",
   "publishedOn": "2026-12-27",
-  "updatedOn": "2026-12-27",
-  "changes": []
+  "updatedOn": "2026-12-29",
+  "changes": [
+    {
+      "on": "2026-12-29",
+      "text": "तीसरे राउंड के आखिरी दिन का समय Notice में नहीं लिखा है, यह जोड़ा।"
+    }
+  ]
 }

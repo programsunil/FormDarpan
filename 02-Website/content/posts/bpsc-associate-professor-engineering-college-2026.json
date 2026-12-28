@@ -120,15 +120,15 @@
     "हाल की 4 पासपोर्ट साइज़ Photo",
     "सभी प्रमाणपत्र 22 जनवरी 2027 तक के बने होने चाहिए। Form की तारीख बढ़े तब भी यह तारीख नहीं बढ़ेगी"
   ],
-  "body": "## Qualification\n- अपने विषय में Ph.D. और Graduation या PG में प्रथम श्रेणी (या बराबर)।\n- SCI, UGC या AICTE की मानी हुई सूची के जर्नल में कम से कम 6 शोध-पत्र।\n- पढ़ाने, शोध या उद्योग का कम से कम 8 साल का अनुभव, जिसमें 2 साल Ph.D. के बाद का हो। अनुभव सहायक प्राध्यापक के वेतन स्तर 10 वाले पद का ही माना जाएगा।\n\n## वेतन\nस्तर 13A1, शुरुआती वेतन ₹1,31,400।\n\n## ध्यान दें\nआयोग के Notice की \"कुल\" वाली लाइन में अनारक्षित पद 3 लिखे हैं, जबकि विषयों को जोड़ने पर 4 आते हैं। ऊपर की तालिका में हमने विषय वाली लाइनें जैसी हैं वैसी दी हैं। Form भरने से पहले आयोग की साइट पर शुद्धि-पत्र देख लें।",
+  "body": "## Qualification\n- अपने विषय में Ph.D. और Graduation या PG में प्रथम श्रेणी (या बराबर)।\n- कुल कम से कम 6 शोध-पत्र, जो SCI जर्नल में या UGC/AICTE की मंज़ूर सूची वाले जर्नल में छपे हों।\n- पढ़ाने, शोध या उद्योग का कम से कम 8 साल का अनुभव, जिसमें 2 साल Ph.D. के बाद का हो। Notice के नोट के अनुसार पढ़ाने, शोध या उद्योग में सहायक प्राध्यापक के वेतन स्तर 10 वाले पद का अनुभव मान्य होगा। पहले की नौकरी और अनुभव पर AICTE के 2019 के नियम (Regulations) की कंडिका 2.25 की शर्तें भी लागू होंगी।\n\n## वेतन\nस्तर 13A1, शुरुआती वेतन ₹1,31,400।\n\n## ध्यान दें\nआयोग के Notice की \"कुल\" वाली लाइन में अनारक्षित पद 3 लिखे हैं, जबकि विषयों को जोड़ने पर 4 आते हैं। ऊपर की तालिका में हमने विषय वाली लाइनें जैसी हैं वैसी दी हैं। Form भरने से पहले आयोग की साइट पर शुद्धि-पत्र देख लें।",
   "en": {
     "title": "BPSC Associate Professor Recruitment 2026: 12 posts in Engineering Colleges, last date 22 January 2027",
     "org": "Bihar Public Service Commission (BPSC)",
     "lead": "The government engineering colleges of Bihar have 12 posts of Associate Professor in Physics, Chemistry and Mathematics. You need a Ph.D., at least 6 research papers and 8 years of experience. The form can be filled until 22 January 2027.",
     "points": [
       "Physics (Advt. 23/2026) has 5 posts: 2 unreserved, 1 SC, 1 EBC and 1 EWS. Chemistry (Advt. 24/2026) has 4: 1 unreserved, 1 SC, 1 EBC and 1 BC. Mathematics (Advt. 25/2026) has 3: 1 unreserved, 1 SC and 1 EBC. The SC, EBC and BC posts in Chemistry and Mathematics are backlog posts.",
-      "You need a Ph.D. in your own subject and a first class (or equivalent) at graduation or PG level. You also need at least 6 research papers in journals from an SCI, UGC or AICTE approved list.",
-      "You need at least 8 years of experience in teaching, research or industry, and 2 of these years must be after the Ph.D. Only experience on a post at the Assistant Professor pay level 10 is counted.",
+      "You need a Ph.D. in your own subject and a first class (or equivalent) at graduation or PG level. You also need at least 6 research papers in total, in SCI journals or in journals on the UGC or AICTE approved list.",
+      "You need at least 8 years of experience in teaching, research or industry, and 2 of these years must be after the Ph.D. A note in the notice says that experience in teaching, research or industry on a post at the Assistant Professor pay level (Level 10) will be valid. The conditions of clause 2.25 of the AICTE Regulations, 2019 also apply to earlier service and experience.",
       "You must be at least 30 years old on 1 August 2026. There is no maximum age limit. The retirement age is 65 years.",
       "The fee is ₹100 plus bank charge for candidates of every category. If you do not give an Aadhaar number, there is a separate biometric fee of ₹200. The fee is accepted only until 21 January 2027, one day before the last date of the form.",
       "Education has 20 marks: M.Sc 10, B.Sc (Hons) 5 and Ph.D. 5. Research work has 60 marks: research papers 20, and 10 each for seminars, a sponsored research project, guiding M.Phil/M.E./M.Tech and guiding Ph.D. The interview has 20 marks, and five times as many candidates as posts are called for it.",
@@ -182,6 +182,11 @@
   ],
   "checkedOn": "2026-12-27",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-26",
-  "changes": []
+  "updatedOn": "2026-12-29",
+  "changes": [
+    {
+      "on": "2026-12-29",
+      "text": "शोध-पत्र और अनुभव की शर्त Notice के शब्दों के हिसाब से साफ की।"
+    }
+  ]
 }

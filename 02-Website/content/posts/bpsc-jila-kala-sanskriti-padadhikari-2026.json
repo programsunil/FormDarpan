@@ -95,7 +95,7 @@
   "selection": [
     "प्रारंभिक परीक्षा: सामान्य अध्ययन, 150 अंक, 2 घंटे। सिर्फ छँटनी के लिए है, इसके अंक आगे नहीं जुड़ेंगे। पदों के दस गुना उम्मीदवार मुख्य परीक्षा में जाएँगे।",
     "प्रारंभिक परीक्षा में कम से कम इतने अंक लाना ज़रूरी है: सामान्य 40%, BC 36.5%, EBC 34%, SC/ST, महिला और दिव्यांग 32% (महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी होने पर)",
-    "मुख्य परीक्षा (ऊपर की तालिका)। इसमें भी वही कम से कम अंक ज़रूरी हैं जो प्रारंभिक परीक्षा में: सामान्य 40%, BC 36.5%, EBC 34%, SC/ST, महिला और दिव्यांग 32%।",
+    "मुख्य परीक्षा (ऊपर की तालिका)। इसमें भी वही कम से कम अंक ज़रूरी हैं जो प्रारंभिक परीक्षा में: सामान्य 40%, BC 36.5%, EBC 34%, SC/ST, महिला और दिव्यांग 32%। यहाँ भी महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी होने पर मिलेगा।",
     "साक्षात्कार: 100 अंक। मुख्य परीक्षा के अंकों से, पदों के ढाई गुना उम्मीदवार बुलाए जाएँगे।"
   ],
   "howTo": [
@@ -129,9 +129,9 @@
       "You can apply if you were within the age limit at any time between 1 August 2021 and 1 August 2026 and meet all other conditions. The limit is 21 to 37 years; the upper limit is 40 for BC, EBC and unreserved women, and 42 for SC/ST. Forms of people who will reach retirement age during the appointment process itself will not be considered.",
       "Persons with disabilities get 10 years of relaxation, and ex-servicemen get 3 years plus their period of service (real age not more than 57). Regular employees of the Bihar government get 5 years, but only if they have not used up 5 chances in all BPSC exams together after joining the job, counted after 12 December 2022. A certificate from the competent officer is needed for relaxation.",
       "The fee is ₹100 plus bank charge for candidates of every category. If you do not give your Aadhaar number, ₹200 is added as a biometric fee. The fee can be paid only up to 21 January 2027, one day before the last date of the form.",
-      "Preliminary exam: General Studies, 150 marks, 2 hours. It is only for shortlisting and its marks are not added later. Ten times as many candidates as posts will go to the main exam. Every question has five options; if you do not want to answer you must fill E, and leaving all five blank cuts 1/3 mark.",
+      "Preliminary exam: General Studies, 150 marks, 2 hours. It is only for shortlisting and its marks are not added later. Ten times as many candidates as posts will go to the main exam. Every question has five options; if you do not want to answer you must fill E, and leaving all five blank cuts 1/3 mark. The notice does not say whether marks are cut for a wrong answer.",
       "The main exam has five papers of 100 marks each: General Hindi (only to be passed, with 30%), General Studies 1, General Studies 2, History of Art and the Art Tradition of Bihar, and Art Management. The notice calls it a written-answer exam, but the two art papers will have four kinds of questions: objective, short answer, long answer and one essay.",
-      "Minimum marks in the preliminary exam: General 40%, BC 36.5%, EBC 34%, and SC/ST, women and persons with disabilities 32%. Women and persons with disabilities get the 32% only if they are original residents of Bihar. The main exam needs the same minimum marks. By main exam marks, two and a half times as many candidates as posts are called to an interview of 100 marks.",
+      "Minimum marks in the preliminary exam: General 40%, BC 36.5%, EBC 34%, and SC/ST, women and persons with disabilities 32%. Women and persons with disabilities get the 32% only if they are original residents of Bihar. The main exam needs the same minimum marks, and there too the 32% for women and persons with disabilities is only for original residents of Bihar. By main exam marks, two and a half times as many candidates as posts are called to an interview of 100 marks.",
       "On bpsconline.bihar.gov.in do the One Time Registration (OTR), even if you had registered on the old portal; a working e-mail and mobile number are both needed. Make only one OTR, or the form can be cancelled. Complete the six steps of the profile, press Submit and Lock Profile, then choose your advertisement, pay the fee and submit the form. No paper has to be sent to the Commission by post.",
       "The photo is taken by webcam at the last step of the profile. You must upload your signature in both Hindi and English, each file up to 20 KB, 150 to 220 pixels wide and 250 to 320 pixels high.",
       "Keep ready: the 10th certificate, study certificates and marksheets, the photo identity card written in the form and 4 recent passport-size photos. Where they apply: caste, residence, non-creamy layer and disability certificates, and an NOC if you are in a government job. For married women the caste, residence and non-creamy layer papers must be in the father's name and address.",
@@ -173,7 +173,7 @@
   "faq": [
     {
       "q": "प्रारंभिक परीक्षा में सवाल खाली छोड़ सकते हैं?",
-      "a": "हर सवाल में पाँच विकल्प होंगे। जवाब नहीं देना है तो E भरना ज़रूरी है। पाँचों खाली छोड़ने पर 1/3 अंक कटेगा।"
+      "a": "हर सवाल में पाँच विकल्प होंगे। जवाब नहीं देना है तो E भरना ज़रूरी है। पाँचों खाली छोड़ने पर 1/3 अंक कटेगा। गलत जवाब पर अंक कटेगा या नहीं, यह इस Notice में नहीं लिखा है।"
     },
     {
       "q": "मुख्य परीक्षा में सवाल कैसे होंगे?",
@@ -194,6 +194,11 @@
   ],
   "checkedOn": "2026-12-27",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-27",
-  "changes": []
+  "updatedOn": "2026-12-29",
+  "changes": [
+    {
+      "on": "2026-12-29",
+      "text": "मुख्य परीक्षा में भी महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी को मिलेगा, यह जोड़ा।"
+    }
+  ]
 }

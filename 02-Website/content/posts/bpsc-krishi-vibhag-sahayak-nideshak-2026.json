@@ -65,7 +65,7 @@
           "18/2026",
           "सहायक निदेशक (सांख्यिकी)",
           "36",
-          "सांख्यिकी या गणित में Graduate, या कृषि विज्ञान में कृषि सांख्यिकी की डिग्री (मान्यता प्राप्त कृषि विश्वविद्यालय/संस्थान या केंद्रीय विश्वविद्यालय से)"
+          "सांख्यिकी या गणित में Graduate, या कृषि विज्ञान में कृषि सांख्यिकी की डिग्री। Notice के अनुसार तीनों में डिग्री मान्यता प्राप्त कृषि विश्वविद्यालय/संस्थान या केंद्रीय विश्वविद्यालय की होनी चाहिए"
         ],
         [
           "19/2026",
@@ -212,7 +212,7 @@
     "points": [
       "The posts are Assistant Director (Agricultural Engineering) 50 under Advt No. 17/2026, Assistant Director (Statistics) 36 under 18/2026, Assistant Controller (Weights and Measures) 26 under 19/2026, Assistant Director (Chemistry) 21 under 20/2026 and Assistant Director (Plant Protection) 14 under 21/2026. All posts are at pay Level 9.",
       "17/2026 needs graduation in Agricultural Engineering. 21/2026 needs graduation in Agriculture with Plant Protection as the elective subject. For both, the degree must be from a recognised agricultural university or institute, or from the agriculture faculty of a central university. 20/2026 needs graduation in Agricultural Science, or in Science with Chemistry; a degree from any recognised university will do.",
-      "18/2026 needs graduation in Statistics or Mathematics, or a degree in Agricultural Statistics in agricultural science. It also has a condition on where the degree is from (recognised agricultural university or institute, or central university), so read page 1 of the notice. 19/2026 needs graduation in Science with Physics, or in Engineering or Technology; a degree from any recognised university will do.",
+      "18/2026 needs graduation in Statistics or Mathematics, or a degree in Agricultural Statistics in agricultural science. In the notice all three degrees must be from a recognised agricultural university/institute or a central university, so read page 1 of the notice before you apply. 19/2026 needs graduation in Science with Physics, or in Engineering or Technology; a degree from any recognised university will do.",
       "Age is counted on 1 August 2026 and must be at least 21 years. The upper limit is 37 years for general men; 40 years for unreserved women, and for Backward Class (BC) and Extremely Backward Class (EBC); and 42 years for SC and ST. Persons with disability (PwD) get 10 years more. Ex-servicemen get 3 years plus their period of service, but the actual age must not be above 57.",
       "There is also a relaxation for old years: it is enough if you were within the upper age limit at any time in a fixed period. This is 1 August 2024 to 1 August 2026 for 17/2026 and 21/2026, 1 August 1992 to 1 August 2026 for 18/2026 and 19/2026, and 1 August 2015 to 1 August 2026 for 20/2026. All other conditions must be met.",
       "Regular Bihar government employees get 5 years more, only if they have not used up 5 chances in all BPSC exams together after joining the job (counted after 12 December 2022). A certificate from the competent officer is needed for the relaxation. Contract workers on the same kind of post in the Bihar government, properly engaged and still working, get as many more years as they have worked, but must not be above 60 on 1 August 2026.",
@@ -312,6 +312,11 @@
   ],
   "checkedOn": "2026-12-27",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-27",
-  "changes": []
+  "updatedOn": "2026-12-29",
+  "changes": [
+    {
+      "on": "2026-12-29",
+      "text": "विज्ञापन 18/2026 में डिग्री किस संस्थान की हो, यह शर्त तीनों डिग्रियों पर है, यह साफ किया।"
+    }
+  ]
 }

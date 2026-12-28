@@ -26,7 +26,7 @@
   "otherDates": [
     {
       "label": "चयन पर आपत्ति",
-      "text": "Result के एक महीने के अंदर SSC को"
+      "text": "20 जनवरी 2027 तक SSC को (Result के 30 दिन के अंदर)"
     },
     {
       "label": "मेडिकल जाँच",
@@ -141,7 +141,7 @@
   "selection": [],
   "howTo": [],
   "documents": [],
-  "body": "## आगे क्या होगा\n- चुने गए उम्मीदवारों की विस्तृत मेडिकल जाँच दिल्ली पुलिस कराएगी। इसमें SSC की कोई भूमिका नहीं है, इसलिए दिल्ली पुलिस की साइट देखते रहें।\n- 231 उम्मीदवारों का Result रोका गया है और 45 का सीलबंद है।\n- 15% उम्मीदवारों की आरक्षित सूची दिल्ली पुलिस के पास रहेगी।\n- सबके नंबर बाद में SSC की साइट पर आएँगे।\n\n## SSC का स्पष्टीकरण\nResult पर उठे सवालों (मिलते-जुलते माता-पिता के नाम, एक जैसे रोल नंबर और बढ़ा हुआ Cut Off) पर SSC ने 23 दिसंबर को जवाब जारी किया है। उसका Link नीचे है। परिणाम पत्र में चुने गए उम्मीदवार 6,907 लिखे हैं, लेकिन SSC की जारी सूची में 6,657 नाम हैं, और इस जवाब में भी 6,657 ही लिखा है। 250 के इस फर्क की वजह SSC ने इन नोटिसों में नहीं बताई है।\n\nResult पर शिकायत करनी हो तो SSC के अनुसार Result के 30 दिन के अंदर, यानी 20 जनवरी 2027 तक।",
+  "body": "## आगे क्या होगा\n- चुने गए उम्मीदवारों की विस्तृत मेडिकल जाँच दिल्ली पुलिस कराएगी। इसमें SSC की कोई भूमिका नहीं है, इसलिए दिल्ली पुलिस की साइट देखते रहें।\n- 231 उम्मीदवारों का Result रोका गया है और 45 का सीलबंद है।\n- 15% उम्मीदवारों की आरक्षित सूची दिल्ली पुलिस के पास रहेगी।\n- सबके नंबर बाद में SSC की साइट पर आएँगे।\n\n## SSC का स्पष्टीकरण\nResult पर उठे सवालों (मिलते-जुलते माता-पिता के नाम, एक जैसे रोल नंबर और बढ़ा हुआ Cut Off) पर SSC ने 23 दिसंबर को जवाब जारी किया है। उसका Link नीचे है। परिणाम पत्र में चुने गए उम्मीदवार 6,907 लिखे हैं, लेकिन SSC की जारी सूची में 6,657 नाम हैं, और इस जवाब में भी 6,657 ही लिखा है। 250 के इस फर्क की वजह SSC ने इन नोटिसों में नहीं बताई है।\n\nResult पर शिकायत करनी हो तो 20 जनवरी 2027 तक SSC को भेज दें। परिणाम पत्र में एक महीने के अंदर लिखा है और 23 दिसंबर के जवाब में Result से 30 दिन। समय के बाद आई शिकायत नहीं मानी जाएगी।",
   "en": {
     "title": "Delhi Police Constable (Executive) 2025 Final Result and Cut Off",
     "org": "Staff Selection Commission (SSC)",
@@ -157,7 +157,7 @@
       "A reserve list of 15% of the candidates will stay with Delhi Police.",
       "The marks of all candidates will come later on the SSC website.",
       "On 23 December SSC published a reply to questions raised about the result: similar names of parents, roll numbers that are alike and the higher cut off. The link to the reply is on this page.",
-      "If you want to complain about the result, SSC says this must be done within 30 days of the result, that is, up to 20 January 2027."
+      "If you want to complain about the result, send your complaint to SSC by 20 January 2027. The result letter says within one month, and the SSC clarification of 23 December says 30 days from the result. Complaints that come after the time are not accepted."
     ]
   },
   "links": [
@@ -201,6 +201,11 @@
   ],
   "checkedOn": "2026-12-27",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-27",
-  "changes": []
+  "updatedOn": "2026-12-29",
+  "changes": [
+    {
+      "on": "2026-12-29",
+      "text": "Result पर शिकायत की आखिरी तारीख दोनों जगह एक जैसी लिखी: 20 जनवरी 2027।"
+    }
+  ]
 }
