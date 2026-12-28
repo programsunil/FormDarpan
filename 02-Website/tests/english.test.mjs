@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from '../build.mjs';
-import { checkPost, cleanPost, enFaults, lost, staleDays } from '../src/lib/content.mjs';
+import { checkPost, cleanPost, enFaults, lost, oldDays, staleDays } from '../src/lib/content.mjs';
 import { dateEn } from '../src/lib/util.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
 import { ROOT, sandbox, post, TODAY } from './helpers.mjs';
@@ -36,6 +36,11 @@ test('a last date that was moved does not stay behind in English, and months are
   for (const s of ['The last date was moved from 15 January to 20 January 2027.', 'The notice of 15 January 2027 is out.', 'The last date is 20 Jan 2027.', 'You may apply until 20 January.', 'It opens on 1 January 2027 and closes on 20 January 2027.', 'The exam is in March 2027.', 'The exam is in March.', 'You may apply. May I ask? You must.']) assert.equal(says(s, moved), '', s);
   for (const s of ['The exam is in May 2027.', 'The exam is in May.', 'The exam is on 10 Apr 2027.', 'The 20th of February is the day.', 'The day is January 20, 2026.', 'It began in Sept 2026.', 'Send it by April.']) assert.match(says(s), /हिंदी पोस्ट में यह (तारीख|महीना) नहीं/, s); assert.match(says('It costs 777 rupees.', { links: [{ kind: 'notification', url: 'https://bpsc.bihar.gov.in/777.pdf', label: '' }] }), /777/, 'a number in an address proves nothing');
   assert.deepEqual(staleDays(cleanPost(post({ title: 'Test Board Clerk: Last Date 5 फरवरी' }))), ['5 फरवरी']); assert.deepEqual(staleDays(cleanPost(post({ title: 'Test Board Clerk: Last Date 20 जनवरी' }))), []); assert.match(checkPost(cleanPost(post({ title: 'Test Board Clerk: Last Date 5 फरवरी' })), { today: TODAY }).warnings.join(), /वहाँ भी नई तारीख लिखें/);
+});
+test('a day changed in the panel: every heading and short text that still names only the old day is named, in both languages', () => {
+  const had = cleanPost(post({ en: EN, title: 'Test Board Clerk: Last Date 20 जनवरी', dates: { applyStart: '2027-01-01', applyEnd: '2027-01-20', feeEnd: '2027-01-20' } })), now = (o = {}) => cleanPost({ ...structuredClone(had), ...o, dates: { ...had.dates, applyEnd: '2027-02-05' } });
+  const all = oldDays(had, now()).join('\n'); assert.match(all, /"शीर्षक" में अभी पुरानी तारीख 20 जनवरी.*अब 5 फरवरी 2027/); assert.match(all, /"English की छोटी जानकारी" में अभी पुरानी तारीख 20 January/); assert.deepEqual(oldDays(had, had), []); assert.deepEqual(oldDays(null, now()), []);
+  assert.deepEqual(oldDays(had, now({ title: 'Test Board Clerk: Last Date 5 फरवरी', en: { ...EN, lead: 'The last date was moved from 20 January to 5 February 2027.' } })), [], 'both days named');
 });
 test('what a reader who knows only English meets in the lists: months, state, office, choices, and messages', (t) => {
   const root = sandbox(t, { posts: [post({ en: { ...EN, lead: 'The result of the Test Board is out.', points: [] }, title: 'Test Board क्लर्क भर्ती', shortTitle: '', slug: 'natija', type: 'result', dates: { resultDate: '2027-01-04' } })] }), { files } = build({ root, write: false, today: TODAY }), at = (f) => files.get(f).toString();
