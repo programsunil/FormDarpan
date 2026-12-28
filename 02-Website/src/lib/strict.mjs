@@ -21,7 +21,7 @@ const TAGS = {
   head: {},
   title: {},
   body: { class: /^[a-z -]{1,40}$/ },
-  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|h\d\d?)$/ },
+  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|k late|h\d\d?)$/ },
   strong: { 'data-left': date },
   em: {},
   br: {},
@@ -293,6 +293,9 @@ const ROW = {
   h: 'number',
   x: 'string',
   f: 'string',
+  z: 'string', // last day with a late fee
+  j: 'number', // that day is the one that counts already
+  r: 'number', // and it is a guess
 };
 /** The list of vacancies for the browser: only known fields with known values, and links that lead to official sites or to our own pages. */
 function vacancyFile(f, s, files, listed, bad) {
@@ -317,8 +320,9 @@ function vacancyFile(f, s, files, listed, bad) {
       !Array.isArray(v.q) ||
       !v.q.length ||
       v.q.some((q) => !Object.hasOwn(QUALS, q)) ||
-      (v.h !== undefined && v.h !== 1) ||
-      [v.b, v.e, v.c].some((d) => d && !isDate(d)) ||
+      [v.h, v.j, v.r].some((x) => x !== undefined && x !== 1) ||
+      [v.b, v.e, v.c, v.z].some((d) => d && !isDate(d)) ||
+      (v.z && !(v.z > v.e)) ||
       /[<>]/.test(v.t);
     if (wrong) {
       bad(f, `अनजान या गलत चीज़ वाली भर्ती: ${id}`);

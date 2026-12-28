@@ -8,8 +8,9 @@ import { build } from '../build.mjs';
 import { createStore } from '../admin/store.mjs';
 import { isLate, isShut, lastDay } from '../src/lib/util.mjs';
 import { checkPost, cleanPost, stage } from '../src/lib/content.mjs';
-import { checkVacancy, cleanVacancy, openVacancies } from '../src/lib/vacancies.mjs';
+import { checkVacancy, cleanVacancy, fromColumns, openVacancies, toColumns } from '../src/lib/vacancies.mjs';
 import { readTable, toCsv } from '../src/lib/table.mjs';
+import { scanFiles } from '../src/lib/scan.mjs';
 import { checkLinks } from '../tools/check-links.mjs';
 import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
 import { visit, LISTS } from './phone.mjs';
@@ -79,4 +80,10 @@ test('a page that carries only the first rows does not go on naming a total when
 test('the weekly link check still opens the links of a form that is taken with a late fee', async (t) => {
   const dir = sandbox(t, { posts: [] }), seen = []; writeFileSync(join(dir, 'content/vacancies.json'), JSON.stringify({ items: [row()] })); const run = async (day) => { seen.length = 0; await checkLinks({ root: dir, today: day + 'T05:00:00.000Z', fetchFn: async (u) => { seen.push(u); return new Response('x'); }, curl: async () => ({ exit: 1, code: 0 }) }); return seen.length; };
   assert.equal(await run('2027-01-08'), 2); assert.equal(await run('2027-01-11'), 0);
+});
+test('the scan before publishing knows the new marks, before and during the late days, and refuses crafted ones', (t) => {
+  for (const today of [TODAY, '2027-01-08']) {
+    const root = sandbox(t, { posts: [post({ slug: 'test-late', title: 'Test Board Late', dates: D, tentative: ['lateEnd'] })] }), { files } = build({ root, vacancies: [row()], production: true, write: false, today }), site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8')), scan = (f) => scanFiles(f, { site, base: site.url, listed: ['ibps.in'] }).problems; assert.deepEqual(scan(files), [], today);
+    const name = [...files.keys()].find((f) => /^assets\/bharti\./.test(f)), l = fromColumns(JSON.parse(files.get(name).toString())); for (const bad of [{ z: 'kal' }, { z: '2020-01-01' }, { j: 2 }, { r: 'x' }]) assert.ok(scan(new Map([...files, [name, Buffer.from(JSON.stringify(toColumns(l.map((r, i) => (i ? r : { ...r, ...bad })))))]])).some((x) => x.includes('गलत चीज़ वाली भर्ती')), JSON.stringify(bad));
+  }
 });
