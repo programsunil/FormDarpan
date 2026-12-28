@@ -21,7 +21,7 @@
       el.className = 'chip ' + key; el.textContent = (el.dataset.fee !== undefined && key !== 'closed' ? 'Late Fee: ' : '') + text;
     }
     for (const c of $$('.d[data-end]')) {
-      if (turn(c, 'end')) { const t = $('time', c), who = $('.o', c.closest('li')); if (t) { t.dateTime = c.dataset.end; t.textContent = c.dataset.then; } if (who && !$('.late', who)) $('span', who).before(make('b', 'k late', LATE + (c.dataset.guess === undefined ? '' : ' (संभावित)')), ' '); turned.add(c.closest('li')); }
+      if (turn(c, 'end')) { const t = $('time', c), who = $('.o', c.closest('li')); if (t) { t.dateTime = c.dataset.end; t.textContent = c.dataset.then; } if (who && !$('.late', who)) $('span', who).before(make('b', 'k late', LATE + (c.dataset.guess === undefined ? '' : ' (संभावित)')), ' '); turned.add(c.closest('li')); const n = $('.n', c.closest('li')); if (n?.textContent === 'Last Date संभावित') n.remove(); }
       const n = days(c.dataset.end); if (n < 0) { const s = c.closest('.lvl'); lost.set(s, (lost.get(s) || 0) + 1); c.closest('li')?.remove(); gone++; continue; }
       c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही' : 'दिन';
     }

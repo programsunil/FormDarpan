@@ -3149,10 +3149,15 @@ function poster(p) {
   f.forEach(([a, b], i) => {
     const m = y + i * 120 + 62;
     g.fillStyle = '#4a4f57';
-    g.font = font(36, 400);
+    // The value begins at 420: a long label gets smaller letters instead of running under it.
+    let s = 36;
+    do {
+      g.font = font(s, 400);
+      s -= 1;
+    } while (g.measureText(a).width > 320 && s > 16);
     g.fillText(a, 85, m);
     g.fillStyle = K;
-    let s = 50;
+    s = 50;
     do {
       g.font = font(s, 800);
       s -= 2;

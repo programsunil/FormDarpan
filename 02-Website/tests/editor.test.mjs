@@ -80,3 +80,7 @@ test('share text and poster name the last date that counts today, and nothing is
 test('the day for looking again and the late-fee day go through the editor; a follow-up post starts without the first', async () => {
   const p = cleanPost(post({ exam: 'x-2027', reviseOn: '2027-01-09', dates: { applyStart: '2027-01-01', applyEnd: '2027-01-20', lateEnd: '2027-01-24' } })), e = open(p), now = e.T.now(); assert.deepEqual([now.reviseOn, now.dates.lateEnd], ['2027-01-09', '2027-01-24']); await e.press('इसी का रिजल्ट'); assert.equal(e.T.now().reviseOn, '');
 });
+test('the poster: a long label gets smaller letters and never runs under the value beside it', () => {
+  const p = cleanPost(post({ dates: { applyStart: '2026-12-26', applyEnd: '2027-01-03', lateEnd: '2027-01-07' } })), e = open(p), drawn = [], g = { font: '', fillText(x, at) { drawn.push([x, at, Number(/(\d+)px/.exec(this.font)?.[1] ?? 0)]); }, measureText(x) { return { width: [...x].length * Number(/(\d+)px/.exec(this.font)?.[1] ?? 0) * 0.55 }; }, fillRect() {}, strokeRect() {} }; El.prototype.getContext = () => g; e.T.poster(p);
+  const labels = drawn.filter(([, at]) => at === 85); assert.ok(labels.some(([x]) => x === 'Late Fee के साथ आखिरी तारीख')); for (const [x, at, size] of labels) { assert.ok(size > 16, x); assert.ok(at + [...x].length * size * 0.55 < 420, x + ' ends before the value'); } assert.equal(labels.find(([x]) => x === 'कुल पद')?.[2] ?? 36, 36, 'a short one stays as it was');
+});

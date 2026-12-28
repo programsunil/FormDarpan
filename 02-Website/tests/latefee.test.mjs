@@ -8,7 +8,7 @@ import { build } from '../build.mjs';
 import { createStore } from '../admin/store.mjs';
 import { isLate, isShut, lastDay } from '../src/lib/util.mjs';
 import { checkPost, cleanPost, stage } from '../src/lib/content.mjs';
-import { checkVacancy, cleanVacancy, fromColumns, openVacancies, toColumns } from '../src/lib/vacancies.mjs';
+import { checkVacancy, cleanVacancy, fromColumns, openVacancies, toColumns, withPosts } from '../src/lib/vacancies.mjs';
 import { readTable, toCsv } from '../src/lib/table.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
 import { checkLinks } from '../tools/check-links.mjs';
@@ -60,7 +60,7 @@ test('a later day that is a guess says so everywhere, and a certain one does not
   }
   assert.match(make(['lateEnd'], '2027-01-08').get(page).toString(), /content="अब Form Late Fee के साथ 10 जनवरी 2027 \(संभावित\) तक।/);
   for (const [name, files] of [['new', make(['applyEnd'], '2027-01-08')], ['old', make(['applyEnd'], TODAY)]]) { assert.ok(!words((await visit(files, page, '2027-01-08')).querySelector('.big')).includes(G), name); assert.equal(await line(files, '2027-01-08'), 'Late Fee के साथ 10 जन', name); }
-  assert.ok(!words((await visit(make(['applyEnd'], '2027-01-08'), list, '2027-01-08', '', LISTS)).querySelector('.rows>li')).includes('संभावित')); assert.equal(await line(make(['applyEnd'], TODAY), TODAY), 'Last Date 6 जन (संभावित)');
+  for (const built of ['2027-01-08', TODAY]) for (const hash of ['', '#state=bihar']) assert.ok(!words((await visit(make(['applyEnd'], built), list, '2027-01-08', hash, LISTS)).querySelector('.rows>li')).includes('संभावित'), built + hash); assert.ok(words((await visit(make(['applyEnd'], TODAY), list, TODAY, '', LISTS)).querySelector('.rows>li')).includes('Last Date संभावित')); assert.equal(await line(make(['applyEnd'], TODAY), TODAY), 'Last Date 6 जन (संभावित)');
 });
 /** What the search page says beside our post on that day: the file of the build, read by lookup.js as on the phone. */
 async function line(files, day) {
@@ -86,4 +86,11 @@ test('the scan before publishing knows the new marks, before and during the late
     const root = sandbox(t, { posts: [post({ slug: 'test-late', title: 'Test Board Late', dates: D, tentative: ['lateEnd'] })] }), { files } = build({ root, vacancies: [row()], production: true, write: false, today }), site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8')), scan = (f) => scanFiles(f, { site, base: site.url, listed: ['ibps.in'] }).problems; assert.deepEqual(scan(files), [], today);
     const name = [...files.keys()].find((f) => /^assets\/bharti\./.test(f)), l = fromColumns(JSON.parse(files.get(name).toString())); for (const bad of [{ z: 'kal' }, { z: '2020-01-01' }, { j: 2 }, { r: 'x' }]) assert.ok(scan(new Map([...files, [name, Buffer.from(JSON.stringify(toColumns(l.map((r, i) => (i ? r : { ...r, ...bad })))))]])).some((x) => x.includes('गलत चीज़ वाली भर्ती')), JSON.stringify(bad));
   }
+});
+test('a fee that ends earlier is told beside the row, but not when the form goes on with a late fee', (t) => {
+  const note = (dates) => { const { files } = build({ root: sandbox(t, { posts: [post({ slug: 'test-late', title: 'Test Board Late', dates })] }), write: false, today: TODAY }); return words({ textContent: files.get('sabhi-bharti/index.html').toString() }); }, F = { ...D, feeEnd: '2027-01-05' }; assert.doesNotMatch(note(F), /तक ही जमा होगी/); assert.match(note({ ...F, lateEnd: '' }), /Fee 5 जनवरी 2027 तक ही जमा होगी/);
+});
+test('a post takes the place of the short row whose id is its code, also when three rows share one address', () => {
+  const rows = ['ek', 'do', 'teen'].map((i) => cleanVacancy(row({ id: 'row-' + i, posts: 20, lateEnd: '', applyEnd: '2027-01-20' }))), p = cleanPost(post({ slug: 'meri-post', title: 'Test Board Meri', exam: 'row-do', totalPosts: 20, links: [{ kind: 'notification', url: 'https://ssc.gov.in/n.pdf' }] })), out = withPosts(rows, [p], TODAY);
+  assert.deepEqual(out.map((r) => r.id).sort(), ['meri-post', 'row-ek', 'row-teen']); assert.equal(out.find((r) => r.id === 'meri-post').was, 'row-do'); assert.equal(withPosts(rows, [{ ...p, exam: 'aur-kuchh' }], TODAY).length, 4, 'another code replaces nothing');
 });

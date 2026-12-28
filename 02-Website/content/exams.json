@@ -4323,7 +4323,7 @@
   },
   {
    "id": "jkssb-constable-2027",
-   "exam": "JKSSB Police Constable Written Exam 2027",
+   "exam": "JKSSB Police Constable Written Exam 2027 (Advt 15, 16 and 17 of 2026)",
    "examHi": "जम्मू-कश्मीर पुलिस कांस्टेबल लिखित परीक्षा 2027",
    "org": "जम्मू-कश्मीर सेवा चयन बोर्ड (JKSSB)",
    "state": "jammu-kashmir",
@@ -4332,9 +4332,9 @@
    "tentative": true,
    "notice": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
    "noticeDate": "2026-12-24",
-   "checkedOn": "2026-12-27",
+   "checkedOn": "2026-12-28",
    "post": "",
-   "note": "भर्ती का विज्ञापन अभी आना बाकी है; शारीरिक परीक्षा अक्टूबर-नवंबर 2027 में बताई गई है।"
+   "note": "Form 30 जनवरी से 16 मार्च 2027 के बीच, हर विज्ञापन की Last Date अलग है। शारीरिक परीक्षा अक्टूबर-नवंबर 2027 में बताई गई है।"
   },
   {
    "id": "jkssb-multiple-posts-12-2026",
@@ -4363,7 +4363,7 @@
    "notice": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
    "noticeDate": "2026-12-24",
    "checkedOn": "2026-12-27",
-   "post": "",
+   "post": "jkssb-sub-inspector-bharti-2026",
    "note": "शारीरिक परीक्षा अक्टूबर-नवंबर 2027 में बताई गई है।"
   },
   {
