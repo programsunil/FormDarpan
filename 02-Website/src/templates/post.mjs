@@ -143,7 +143,7 @@ function english(ctx, p, unsure) {
       ? `${age.min !== null ? `at least ${age.min} years${isDate(age.asOn) ? ` on ${dateEn(age.asOn)}` : ''}, ` : ''}at most ${age.max} years on ${dateEn(age.maxOn)}`
       : range && range + (isDate(age.asOn) ? `, counted on ${dateEn(age.asOn)}` : ''),
     has = (...kinds) => p.links.some((l) => kinds.includes(l.kind)),
-    form = !p.cancelled && !over(ctx, p) && has('apply', 'login'),
+    form = !p.cancelled && !over(ctx, p) && (has('apply') || (['job', 'admission'].includes(p.type) && has('login'))), // on a page about a result the login leads to an account, not to a form
     where = form && has('notification') ? 'The links to the form and to the official notice are' : has('notification') ? 'The link to the official notice is' : form ? 'The link to the form is' : p.links.length ? 'The official links are' : '';
   const facts = [
     p.en.org && ['Organisation', p.en.org],

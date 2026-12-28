@@ -13,7 +13,7 @@ How readers' pages speak: Hindi and English beside each other; in the Hindi sent
 | Sheet of a vacancy | state and office in both languages; under a Hindi remark the sentence that it can say who may apply |
 | Text pages | a part "In English" at the end, name and town from `ownerNameEn` and `cityEn` |
 
-The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number, day or month that the Hindi post does not have, in every usual way of writing it, a last date that is none of the post's days (it was moved, the sentence was not), Hindi letters and an empty lead; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. Not translated: the remarks of the short vacancy rows; their names stand in both languages.
+The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number, day or month that the Hindi post does not have, in every usual way of writing it, a last date that is none of the post's days (it was moved, the sentence was not), Hindi letters and an empty lead. When a day of a stored post is changed in the panel, `oldDays()` asks for the new day in every heading and short text of both languages. Numbers written as words ("two posts") are not checked, the second reader has to; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. Not translated: the remarks of the short vacancy rows; their names stand in both languages.
 
 ## Rules
 

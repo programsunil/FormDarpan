@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { raise, SHAPE } from './shape.mjs';
-import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts, isLate, lastDay, HI_MONTHS } from './util.mjs';
+import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, dateEn, daysBetween, bodyLinks, plainHosts, isLate, lastDay, HI_MONTHS } from './util.mjs';
 import { daysIn, strangers } from './english.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
@@ -390,6 +390,30 @@ export function staleDays(p, en = '') {
       const l = [...s.matchAll(hiDays)];
       return l.length && !l.some((m) => fits(Number(m[1]), HI_MONTHS.indexOf(m[2]))) ? [l[0][0]] : [];
     });
+}
+
+/** A day was moved in its field, and a heading or short text still names only the old one, in Hindi or in English. `old`: the post as it was stored. Quiet when a text names both days ("moved from 23 December to 7 January"). */
+export function oldDays(old, p) {
+  const out = [],
+    texts = [
+      ['शीर्षक', p.title, dateHi],
+      ['हिंदी शीर्षक', p.titleHi, dateHi],
+      ['छोटा नाम', p.shortTitle, dateHi],
+      ['छोटी जानकारी', p.summary, dateHi],
+      ['English शीर्षक', p.en.title, dateEn],
+      ['English की छोटी जानकारी', p.en.lead, dateEn],
+    ];
+  for (const k of old ? Object.keys(DATE_FIELDS) : []) {
+    const was = old.dates?.[k],
+      now = p.dates[k];
+    if (!isDate(was) || !isDate(now) || was === now) continue;
+    for (const [name, text, say] of texts) {
+      const bare = (d) => say(d).replace(/ \d{4}$/, ''),
+        has = (d) => new RegExp(`(?<!\\d)${bare(d)}`).test(text || '');
+      if (has(was) && !has(now)) out.push(`"${name}" में अभी पुरानी तारीख ${bare(was)} लिखी है; "${DATE_FIELDS[k]}" अब ${dateHi(now)} है। वहाँ नई तारीख भी लिखें, और English की लाइनें भी देख लें`);
+    }
+  }
+  return [...new Set(out)];
 }
 
 /** @returns {{errors: string[], warnings: string[]}} errors block publishing, warnings are shown to the editor */

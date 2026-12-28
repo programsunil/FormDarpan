@@ -14,7 +14,7 @@ import { otpauth } from './totp.mjs';
 import { build } from '../build.mjs';
 import { previewServer } from '../preview.mjs';
 import { identity } from '../tools/publish.mjs';
-import { cleanPost, checkPost, lost, sharedHost, RESERVED } from '../src/lib/content.mjs';
+import { cleanPost, checkPost, oldDays, lost, sharedHost, RESERVED } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
@@ -795,7 +795,7 @@ export function createAdmin({
     'POST check': ({ post, was = '' }) => {
       const p = cleanPost(post),
         r = checkPost(p, { today: todayIST(), listed: listed() });
-      r.errors.push(...lost(post));
+      r.errors.push(...lost(post), ...oldDays(was ? store.get(was) : null, p));
       r.warnings.push(...twins(p, was));
       return { ...r, hosts: hostKinds(p.links.concat(p.sources).map((l) => l.url)) };
     },
@@ -831,6 +831,7 @@ export function createAdmin({
       if ((old?.status === 'published' || old?.publishedOn) && was !== p.slug)
         throw new Bad('छपी हुई पोस्ट का पता नहीं बदलता, वरना Google और लोगों के पुराने लिंक टूट जाएँगे');
       const r = checkPost(p, { today, listed: listed() });
+      r.errors.push(...oldDays(old, p));
       if (p.status === 'published' && r.errors.length) throw new Bad('पहले ये गलतियाँ ठीक करें:\n' + r.errors.join('\n'));
       const note = String(change).trim(),
         facts =
