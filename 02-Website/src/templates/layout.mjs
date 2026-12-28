@@ -160,7 +160,7 @@ ${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(j
 <main id="main">
 ${body}
 </main>
-<p class="vh" id="said" role="status"></p>
+<p class="vh" id="said" role="status"${ctx.remarks && String(body).includes('class="rows"') ? raw(` data-en="${ctx.remarks}"`) : ''}></p>
 <footer class="foot"><div class="w">
 <div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी Notice पढ़कर Last Date, Posts और Qualification लिखते हैं और उसी Notice का Link देते हैं।</p>
 <p lang="en">${site.nameEn} is a private website, not a government website. Check the official notice before you apply. Dates can change: fill in the form and pay the fee only on the official website.</p>

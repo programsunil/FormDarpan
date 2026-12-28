@@ -80,6 +80,7 @@ const VAC_TEXT = {
   notice: 'नोटिस का पता',
   apply: 'आवेदन का पता',
   note: 'ध्यान दें',
+  noteEn: 'ध्यान दें (English)',
   post: 'पूरी पोस्ट',
   checkedOn: 'मिलान की तारीख',
   proof: 'कहाँ लिखा है',

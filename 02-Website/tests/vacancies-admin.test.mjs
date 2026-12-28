@@ -16,7 +16,7 @@ import { ROOT, sandbox, post } from './helpers.mjs';
 
 let port = 46100 + (process.pid % 700); // below 49152: Windows hands out the ports above it to every program that opens a connection
 const today = todayIST(), add = (n) => new Date(Date.parse(today) + n * 864e5).toISOString().slice(0, 10);
-const row = (o = {}) => ({ id: 'test-body-clerk', org: 'Test Body', orgHi: 'जाँच विभाग', title: 'Clerk', titleHi: 'क्लर्क', posts: 12, state: 'bihar', level: 'state', place: '', quals: ['12th'], kind: 'regular', advt: '1/2026', applyStart: add(-5), applyEnd: add(20), lateEnd: '', notice: 'https://test.bihar.gov.in/n.pdf', apply: 'https://test.bihar.gov.in/', mode: 'online', note: '', post: '', checkedOn: add(-2), proof: 'p. 1', hidden: false, ...o });
+const row = (o = {}) => ({ id: 'test-body-clerk', org: 'Test Body', orgHi: 'जाँच विभाग', title: 'Clerk', titleHi: 'क्लर्क', posts: 12, state: 'bihar', level: 'state', place: '', quals: ['12th'], kind: 'regular', advt: '1/2026', applyStart: add(-5), applyEnd: add(20), lateEnd: '', notice: 'https://test.bihar.gov.in/n.pdf', apply: 'https://test.bihar.gov.in/', mode: 'online', note: '', noteEn: '', post: '', checkedOn: add(-2), proof: 'p. 1', hidden: false, ...o });
 async function panel(t, items, extra = {}) {
   const root = sandbox(t), file = join(root, 'content/vacancies.json'), p = ++port; if (items) writeFileSync(file, JSON.stringify({ updatedOn: '2026-12-01', items }));
   const a = createAdmin({ root, port: p, cost: { N: 1024, r: 8, p: 1 }, runBuild: async () => ({ code: 0, out: 'ok' }), ...extra }), origin = await a.start(); t.after(() => { for (const x of [a.server, a.server6]) { x.closeAllConnections(); x.close(); } });

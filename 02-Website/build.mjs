@@ -172,6 +172,11 @@ export function build({
   const pack = Buffer.from(JSON.stringify(toColumns(rows.map(packed))), 'utf8'),
     data = `/assets/bharti.${createHash('sha256').update(pack).digest('hex').slice(0, 10)}.json`;
   put(data.slice(1), pack);
+  // The remarks in English, by the id of the row: fetched only when somebody opens a vacancy, so the lists do not get heavier.
+  const said = Object.fromEntries(rows.filter((r) => r.note && r.noteEn && !r.page).map((r) => [r.id, r.noteEn])),
+    sentences = Buffer.from(JSON.stringify(said), 'utf8'),
+    remarks = Object.keys(said).length ? `/assets/shart.${createHash('sha256').update(sentences).digest('hex').slice(0, 10)}.json` : '';
+  if (remarks) put(remarks.slice(1), sentences);
   const groups = { state: {}, qual: {}, exam: {} };
   for (const p of posts) {
     (groups.state[p.state] ??= []).push(p);
@@ -195,6 +200,7 @@ export function build({
     rows,
     exams: calendar,
     data,
+    remarks,
     biggest,
     groups,
     today,

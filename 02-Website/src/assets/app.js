@@ -88,6 +88,8 @@
 
   // Vacancies kept on this phone, and the sheet that opens when a row is touched.
   const KEY = 'fd-list', kept = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, 500) : []; } catch { return []; } };
+  // The remarks in English come in one file of their own, when the first vacancy is opened.
+  let remarks; const inEnglish = (id) => { const url = $('#said')?.dataset.en; if (!url) return Promise.resolve(''); remarks ||= fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); }); return remarks.then((l) => (Object.hasOwn(l, id) ? l[id] : ''), () => { remarks = undefined; return ''; }); };
   let sheet;
   function open(li) {
     if (!sheet) { sheet = make('dialog'); sheet.id = 'one'; sheet.setAttribute('aria-labelledby', 'one-h'); document.body.append(sheet); sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); }
@@ -99,7 +101,7 @@
     keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'इस ब्राउज़र में Save नहीं हो सका'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'List से हटा दिया' : 'मेरी List में रख दिया'); }); paint();
     share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
     const told = make('p', 'vh'); told.setAttribute('role', 'status');
-    const body = make('div', 'sb', cell, dl); if (hi) cell.before(make('p', 'hi', hi.textContent)); if (note) { const m = make('p', 'note', 'The conditions above are in Hindi. They can say who may apply, so read the notice before you apply.'); m.lang = 'en'; body.append(make('p', 'n', note.textContent), m); } const wrong = make('a', '', 'गलती बताएँ'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('गलती: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share), make('p', 'note', 'Form भरने से पहले Notice ज़रूर पढ़ें। कुछ गलत दिखे तो ', wrong, '।' + (note ? '' : ' Read the notice before you apply.')), told);
+    const body = make('div', 'sb', cell, dl); if (hi) cell.before(make('p', 'hi', hi.textContent)); if (note) { const m = make('p', 'note', 'The conditions above are in Hindi. They can say who may apply, so read the notice before you apply.'); m.lang = 'en'; body.append(make('p', 'n', note.textContent), m); inEnglish(id).then((t) => { if (t) { m.className = 'n en'; m.textContent = t; } }); } const wrong = make('a', '', 'गलती बताएँ'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('गलती: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share), make('p', 'note', 'Form भरने से पहले Notice ज़रूर पढ़ें। कुछ गलत दिखे तो ', wrong, '।' + (note ? '' : ' Read the notice before you apply.')), told);
     const foot = make('div', 'sf', ...links.map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'Notice' ? 'btn alt' : 'btn'; b.textContent = { Notice: 'Notice पढ़ें', Form: 'Form देखें' }[a.textContent] || 'Apply Online'; return b; }));
     sheet.replaceChildren(make('div', 'sh', h, shut), body, foot); sheet.showModal(); body.scrollTop = 0;
   }

@@ -1,5 +1,6 @@
 // The list of every open government vacancy: short rows, one file (content/vacancies.json), no page of their own.
 // The same check runs in the panel and in the build. A row with a mistake is left out and named; it never stops the site.
+import { strangers } from './english.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { raise } from './shape.mjs';
 import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi, isLate, isShut, lastKey } from './util.mjs';
@@ -23,7 +24,7 @@ export const LEVELS = {
   village: 'पंचायत, वार्ड, आँगनवाड़ी',
 };
 export const MAX_ROWS = 3000;
-export const LIM = { place: 80, id: 80, org: 120, orgHi: 120, title: 130, titleHi: 130, advt: 80, note: 220, proof: 400, url: 900 };
+export const LIM = { place: 80, id: 80, org: 120, orgHi: 120, title: 130, titleHi: 130, advt: 80, note: 220, noteEn: 330, proof: 400, url: 900 };
 
 const str = (v, max) =>
   typeof v === 'string'
@@ -88,6 +89,7 @@ export function cleanVacancy(v) {
     level: pick(LEVELS, v.level, v.state === 'all-india' ? 'central' : 'state'),
     place: str(v.place, LIM.place),
     note: str(v.note, LIM.note),
+    noteEn: str(v.noteEn, LIM.noteEn),
     post: str(v.post, 80),
     checkedOn: str(v.checkedOn, 10),
     checkedBy: v.checkedBy === 'owner' ? 'owner' : '',
@@ -97,6 +99,15 @@ export function cleanVacancy(v) {
   };
 }
 
+/** What is wrong with the remark in English: it may say nothing that the Hindi remark or the days of the row do not say. A row with such a fault stays in the list, its English remark does not. */
+export function noteFaults(v) {
+  if (!v.noteEn) return [];
+  if (!v.note) return ['English टिप्पणी है, पर हिंदी वाली खाली है'];
+  const out = [];
+  if (/[\u0900-\u097f]/.test(v.noteEn)) out.push('English टिप्पणी में हिंदी के अक्षर हैं');
+  if (/[<>]/.test(v.noteEn)) out.push('English टिप्पणी में < या > नहीं चलता');
+  return [...out, ...strangers(v.noteEn, v.note).map((x) => `English टिप्पणी में ${x}`)];
+}
 const far = '9999-12-31';
 /** @returns {{errors:string[], warnings:string[]}} errors keep the row off the site */
 export function checkVacancy(v, { today, listed = [] } = {}) {
@@ -111,7 +122,7 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
   ])
     if (v[k].length < 2) errors.push(`${n} लिखें`);
   if (/[<>]/.test(v.title + v.titleHi)) errors.push('भर्ती के नाम में < या > नहीं चलता; "से कम" या "से ज़्यादा" लिखें');
-  const spam = SPAM.exec([v.org, v.orgHi, v.title, v.titleHi, v.note, v.notice, v.apply].join(' '));
+  const spam = SPAM.exec([v.org, v.orgHi, v.title, v.titleHi, v.note, v.noteEn, v.notice, v.apply].join(' '));
   if (spam) errors.push(`"${spam[0]}" मिला। हैक हुई साइटों में यही भरा जाता है`);
   if (!v.state) errors.push('राज्य चुनें');
   if (!v.kind) errors.push('भर्ती का प्रकार चुनें');
@@ -153,6 +164,7 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
   }
   if (v.mode === 'online' && !v.apply) warnings.push('ऑनलाइन आवेदन का पता नहीं है; पाठक को नोटिस से ढूँढ़ना पड़ेगा');
   if (today && isShut(v, today)) warnings.push('आखिरी तारीख निकल गई; साइट पर नहीं दिखेगी');
+  warnings.push(...noteFaults(v).map((x) => x + '; साइट पर English टिप्पणी नहीं दिखेगी'));
   return { errors, warnings };
 }
 
@@ -161,7 +173,7 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
 export function lostRow(v) {
   const out = [],
     t = (x) => String(x ?? '').trim();
-  for (const k of ['id', 'org', 'orgHi', 'title', 'titleHi', 'advt', 'place', 'note'])
+  for (const k of ['id', 'org', 'orgHi', 'title', 'titleHi', 'advt', 'place', 'note', 'noteEn'])
     if (t(v?.[k]).length > LIM[k]) out.push(`${k}: ${t(v[k]).length} अक्षर हैं, ${LIM[k]} से ज़्यादा नहीं दिखते`);
   if (t(v?.posts) && cleanVacancy(v).posts === null) out.push(`posts: "${t(v.posts).slice(0, 30)}" पूरा अंक नहीं है`);
   if (t(v?.level) && !Object.hasOwn(LEVELS, t(v.level))) out.push(`level: "${t(v.level).slice(0, 30)}" हम नहीं जानते`);
@@ -205,7 +217,9 @@ export function openVacancies(all, { today, listed = [], warn = () => {} }) {
     if (!v.applyEnd && daysBetween(v.checkedOn, today) > 21)
       warn(`भर्ती सूची, ${v.id}: आखिरी तारीख नहीं है और ${dateHi(v.checkedOn)} के बाद नहीं मिलाई गई`);
     seen.add(v.id);
-    out.push(asOf(v, today));
+    const odd = noteFaults(v);
+    if (odd.length) warn(`भर्ती सूची, ${v.id}: ${odd.join('; ')}`);
+    out.push(asOf(odd.length ? { ...v, noteEn: '' } : v, today));
   }
   return sortRows(out);
 }

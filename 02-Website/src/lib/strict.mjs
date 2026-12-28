@@ -158,6 +158,7 @@ const TAGS = {
     'data-guess': empty,
     'data-late': date,
     'data-then': any,
+    'data-en': /^\/assets\/shart\.[0-9a-f]{10}\.json$/,
   },
   h1: heading,
   h2: heading,
@@ -174,7 +175,7 @@ const TOKEN = new RegExp(
   'y',
 );
 const FILE =
-  /^(?:(?:[a-z0-9-]+\/)*index\.html|404\.html|assets\/[a-z-]+\.[0-9a-f]{10}\.(?:js|css)|sw\.js|assets\/bharti\.[0-9a-f]{10}\.json|search-index\.json|speculation\.json|feed\.xml|sitemap(?:-\d+)?\.xml|robots\.txt|ads\.txt|\.well-known\/security\.txt|_headers|_redirects|\.htaccess|site\.webmanifest|icon-(?:192|512)\.png|og\.png|favicon\.svg)$/;
+  /^(?:(?:[a-z0-9-]+\/)*index\.html|404\.html|assets\/[a-z-]+\.[0-9a-f]{10}\.(?:js|css)|sw\.js|assets\/(?:bharti|shart)\.[0-9a-f]{10}\.json|search-index\.json|speculation\.json|feed\.xml|sitemap(?:-\d+)?\.xml|robots\.txt|ads\.txt|\.well-known\/security\.txt|_headers|_redirects|\.htaccess|site\.webmanifest|icon-(?:192|512)\.png|og\.png|favicon\.svg)$/;
 const plain = (v) => v.replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
 /** One of our own pages, a full web address without a user name, an e-mail link, or a jump inside the page. */
 function address(v) {
@@ -336,6 +337,19 @@ function vacancyFile(f, s, files, listed, bad) {
   }
 }
 
+/** The remarks in English: one plain sentence for the id of a vacancy, without an address in it. */
+function remarkFile(f, s, bad) {
+  let l;
+  try {
+    l = JSON.parse(s);
+  } catch {
+    l = null;
+  }
+  if (!l || typeof l !== 'object' || Array.isArray(l)) return bad(f, 'English टिप्पणियों की फाइल टूटी है');
+  for (const [id, t] of Object.entries(l))
+    if (!/^[a-z0-9-]+$/.test(id) || typeof t !== 'string' || t.length > 330 || /[<>\u0900-\u097f]|https?:|www\./i.test(t)) bad(f, `अनजान या गलत टिप्पणी: ${id.slice(0, 60)}`);
+}
+
 /** @returns {string[]} everything in the finished site that our own generator would not have written */
 export function strictFiles(files, { site, base, listed = [] }) {
   const out = [],
@@ -373,6 +387,7 @@ export function strictFiles(files, { site, base, listed = [] }) {
       for (const m of s.matchAll(/\bhref="([^"]*)"/g)) if (!m[1].startsWith(base + '/')) bad(f, `बाहर का पता: ${m[1].slice(0, 80)}`);
     }
     if (/^assets\/bharti\./.test(f)) vacancyFile(f, s, files, listed, bad);
+    if (/^assets\/shart\./.test(f)) remarkFile(f, s, bad);
     if (f === 'favicon.svg' && /href|script|<style|<image|\son\w+=/i.test(s)) bad(f, 'आइकन में अनजान चीज़');
   }
   for (const u of open) if (!mapped.has(u)) bad('sitemap.xml', `यह पेज सूची में नहीं है: ${u}`);
