@@ -65,9 +65,9 @@ const look = async () => {
 /** Where a part stands after the page has come to rest; -1 when it is not there. "At the very end of the page" counts as right, because nothing can go further up. */
 const settled = async (id) => {
   let was = -1;
-  for (let i = 0, same = 0; i < 40 && same < 4; i++) {
+  for (let i = 0, same = 0; i < 60 && same < 3; i++) {
     await new Promise((r) => {
-      setTimeout(r, 80);
+      setTimeout(r, 50);
     });
     same = document.readyState === 'complete' && scrollY === was ? same + 1 : 0;
     was = scrollY;
@@ -190,7 +190,7 @@ export async function checkScreen({
         if (bad.length) out.push({ page: p, width: w, bad });
       }
     }
-    // An address with # has to open at its part. Parts of a long post are drawn only near the screen, so a browser could guess their height wrong: the five heaviest posts are opened that way.
+    // An address with # has to open at its part. Parts of a long post are drawn only near the screen, so a browser could guess their height wrong: the five heaviest posts are opened that way, and in the heaviest one the entries of the small menu are tapped.
     const file = (p) => join(resolve(dir), p.replace(/[?#].*$/, ''), 'index.html'),
       long = all
         .filter((p) => existsSync(file(p)))
@@ -203,10 +203,14 @@ export async function checkScreen({
       for (const id of ['h-links', 'h-en', 'h-faq'].filter((x) => h.includes(`id="${x}"`))) {
         await go('Page.navigate', { url: 'about:blank' });
         await go('Page.navigate', { url: `http://127.0.0.1:${port}${p.replace(/[?#].*$/, '')}#${id}` });
-        const r = await go('Runtime.evaluate', { expression: `(${settled})('${id}')`, awaitPromise: true, returnByValue: true }),
-          top = r.result?.result?.value;
+        const land = async (first = '') =>
+            (await go('Runtime.evaluate', { expression: `(async () => { ${first} return (${settled})('${id}'); })()`, awaitPromise: true, returnByValue: true })).result?.result?.value,
+          right = (top) => top >= 0 && top < 260,
+          opened = await land(),
+          tapped = p !== long[0][0] ? 0 : await land(`history.replaceState(null, '', location.pathname); scrollTo({ top: 0, behavior: 'instant' }); await new Promise((r) => { setTimeout(r, 100); }); document.querySelector('.toc a[href="#${id}"]')?.click();`);
         n++;
-        if (!(top >= 0 && top < 260)) out.push({ page: p, width: 390, bad: [`#${id} वाला पता गलत जगह खुलता है (${top}px)`] });
+        if (!right(opened)) out.push({ page: p, width: 390, bad: [`#${id} वाला पता गलत जगह खुलता है (${opened}px)`] });
+        if (h.includes(`href="#${id}"`) && !right(tapped)) out.push({ page: p, width: 390, bad: [`मेनू का #${id} गलत जगह पहुँचाता है (${tapped}px)`] });
       }
     c.close();
     return { pages: all.length, touched: n, out };
