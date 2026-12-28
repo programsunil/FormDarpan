@@ -366,7 +366,7 @@ export function enFaults(p) {
   if (/[\u0900-\u097f]/.test(en)) out.push('English हिस्से में हिंदी के अक्षर हैं');
   if (/[<>]/.test(en)) out.push('English हिस्से में < या > नहीं चलता; "below" या "more than" लिखें');
   out.push(...strangers(en, hi).map((x) => `English हिस्से में ${x}`));
-  for (const x of staleDays(p, `${p.en.title}. ${p.en.lead}`)) out.push(`English में Last Date की जगह "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; Last Date बदली हो तो English भी बदलें`);
+  for (const x of staleDays(p, `${p.en.title}. ${p.en.lead}`)) out.push(`English में Last Date की जगह "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; Last Date बदली हो तो English भी बदलें; किसी और काम की आखिरी तारीख हो तो उसे "दूसरी तारीखें" में भी लिखें`);
   return [...new Set(out)];
 }
 /** A last date was moved in its field, and a sentence still names the old one. Of the days in a sentence about the end of the form one has to be a day of the post ("moved from 22 January to 5 February" is fine). */
@@ -378,9 +378,10 @@ export function staleDays(p, en = '') {
   if (en)
     return en
       .split(/(?<=[.;]) /)
-      .filter((s) => /\b(?:last date|closes?|closing date|(?:open|filled?|apply|form|forms) [^.;]{0,40}\b(?:until|till|up to))\b/i.test(s))
       .flatMap((s) => {
-        const l = daysIn(s).filter((x) => x[1]);
+        // only the days behind the word: "between 1 April 2026 and the last date" says nothing about the last date
+        const at = s.search(/\b(?:last date|deadline|apply by|closes?|closing date|(?:open|filled?|apply|accepted|form|forms) [^.;]{0,40}\b(?:until|till|up to))\b/i),
+          l = at < 0 ? [] : daysIn(s.slice(at)).filter((x) => x[1]);
         return l.length && !l.some((x) => fits(x[1], x[2])) ? [l[0][0]] : [];
       });
   return `${p.title}। ${p.shortTitle}। ${p.titleHi}। ${p.summary}`

@@ -34,7 +34,7 @@ const Lookup = (() => {
   const LAT = [[/ksh|x/g, 'ks'], [/chh?/g, 'c'], [/sh/g, 's'], [/ph/g, 'f'], [/([kgjtdb])h/g, '$1'], [/w/g, 'v'], [/z/g, 'j'], [/q/g, 'k'], [/[aeiou]/g, ''], [/m(?=[kgcjtdnbpf])/g, 'n'], [/(.)\1+/g, '$1']], DEV = Object.fromEntries(['क ख k', 'ग घ g', 'च छ c', 'ज झ j', 'ट ठ त थ t', 'ड ढ द ध d', 'ण न ङ ञ ं n', 'प p', 'फ f', 'ब भ b', 'म m', 'य y', 'र ऋ ृ r', 'ल l', 'व v', 'श ष स s', 'ह h'].flatMap((l) => { const w = l.split(' '); return w.slice(0, -1).map((c) => [c, w.at(-1)]); }));
   const bones = (w) => (/[a-z]/.test(w) ? LAT.reduce((s, [a, b]) => s.replace(a, b), w) : [...w].map((c) => DEV[c] ?? '').join('').replace(/m(?=[kgcjtdnbpf])/g, 'n').replace(/(.)\1+/g, '$1'));
   /** Only asked when the plain search finds nothing. */
-  const loose = (q) => words(q).map((w) => (w.length === 1 && /^(?=.*[aeiou])[a-z]{4,}$/.test(w[0]) && bones(w[0]).length > 1 ? { bones: bones(w[0]) } : w));
+  const loose = (q) => words(q).map((w) => (!SAME.includes(w) && /^(?=.*[aeiou])[a-z]{4,}$/.test(w[0]) && bones(w[0]).length > 1 ? { bones: bones(w[0]) } : w));
   const ALSO = { 'uttar-pradesh': 'up यूपी', 'madhya-pradesh': 'mp एमपी', 'himachal-pradesh': 'hp हिमाचल', 'andhra-pradesh': 'ap', 'tamil-nadu': 'tn', 'west-bengal': 'wb बंगाल', 'jammu-kashmir': 'jk', uttarakhand: 'uk', delhi: 'ncr' };
   const WHOLE = new Set(['inter', 'इंटर', 'tre', 'cce', 'aedo', 'bssc', 'chsl', 'cgl', 'mts', 'cpo']);
   const hits = (text, want) => want.every((w) => (w.bones ? text.split(' ').some((x) => /[\u0900-\u097f]/.test(x) && bones(x) === w.bones) : w.some((x) => (x.length < 3 || WHOLE.has(x) ? (' ' + text + ' ').includes(' ' + x + ' ') : (' ' + text).includes(' ' + x))))); // short words whole, longer ones from the beginning of a word
