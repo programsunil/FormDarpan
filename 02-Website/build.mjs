@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay, lastKey } from './src/lib/util.mjs';
-import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
+import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, QUAL_EN, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
 import { loadExams, openExams, examLines } from './src/lib/exams.mjs';
@@ -311,7 +311,7 @@ export function build({
       crumb: qualFull(q),
       desc: `${qualFull(q)} उम्मीदवारों के लिए Sarkari Jobs की List, Last Date के साथ।`,
       intro: `जो Form ${qualFull(q)} वाले भर सकते हैं, Last Date के क्रम में।`,
-      introEn: `Forms open to candidates with ${QUAL_NAME[q]}, in order of the last date.`,
+      introEn: q === 'none' ? 'Forms without a condition on schooling, in order of the last date.' : `Forms open to candidates with ${QUAL_EN[q]}, in order of the last date.`,
       posts: groups.qual[q],
       rows: near.qual[q],
       query: `#edu=${q}`,

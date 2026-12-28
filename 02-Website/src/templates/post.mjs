@@ -1,5 +1,5 @@
 import { html, raw, dateHi, dateEn, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween, brief, isLate, lastDay, isShut } from '../lib/util.mjs';
-import { TYPES, STATES_EN, QUAL_NAME, LINK_KINDS, DATE_FIELDS, officialKind } from '../lib/taxonomy.mjs';
+import { TYPES, STATES_EN, QUAL_NAME, QUAL_EN, LINK_KINDS, DATE_FIELDS, officialKind } from '../lib/taxonomy.mjs';
 import { md } from '../lib/markdown.mjs';
 import { layout, band, adSlot } from './layout.mjs';
 import { icon, chip, newsItem, rows, shortDay, weekday, longDay, duo, stateText, stateOf, LATE } from './parts.mjs';
@@ -145,7 +145,7 @@ function english(ctx, p) {
     ...Object.entries(DAY_EN)
       .filter(([k]) => isDate(p.dates[k]))
       .map(([k, n]) => [k === 'resultDate' && p.type === 'answer-key' ? 'Answer key' : n, dateEn(p.dates[k]) + guess(k)]),
-    p.quals.length && ['Qualification', p.quals.map((q) => QUAL_NAME[q]).join(', ')],
+    p.quals.length && ['Qualification', p.quals.map((q) => QUAL_EN[q]).join(', ')],
     years && ['Age limit before relaxation', years + (isDate(age.asOn) ? `, counted on ${dateEn(age.asOn)}` : '')],
     ['State', STATES_EN[p.state]],
   ].filter(Boolean);

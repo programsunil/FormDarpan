@@ -130,6 +130,8 @@ export const QUAL_NAME = {
   pg: 'PG',
   phd: 'Ph.D.',
 };
+/** For English sentences: two of the names above are Hindi words. */
+export const QUAL_EN = { ...QUAL_NAME, any: 'the qualification stated in the notice', none: 'no condition on schooling' };
 export const qualFull = (q) =>
   ({
     '4th': '4th Pass',

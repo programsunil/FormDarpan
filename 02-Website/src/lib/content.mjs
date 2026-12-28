@@ -376,7 +376,7 @@ export function enFaults(p) {
       y = m[3],
       two = (n) => String(n).padStart(2, '0');
     // a span such as "5 से 9 जनवरी 2027" names the month once
-    const near = new RegExp(`(?<!\\d)0?${d}(?!\\d)(?:[^\\n"]{0,24}?)${HI_MONTHS[i]}${y ? `(?:[^\\n"]{0,24}?)${y}` : ''}|${y || '\\d{4}'}-${two(i + 1)}-${two(d)}|(?<!\\d)${two(d)}[./-]${two(i + 1)}[./-]${y || '\\d{4}'}`);
+    const near = new RegExp(`(?<!\\d)0?${d}(?!\\d)(?:[^\\n"]{0,24}?)${HI_MONTHS[i]}${y ? `(?:[^\\n"]{0,24}?)${y}` : ''}|${y || '\\d{4}'}-${two(i + 1)}-${two(d)}|(?<!\\d)0?${d}[./-]0?${i + 1}[./-]${y || '\\d{4}'}`);
     if (!near.test(hi)) out.push(`English हिस्से में "${m[0]}" लिखा है, पर हिंदी पोस्ट में यह तारीख नहीं मिली`);
   }
   return [...new Set(out)];
