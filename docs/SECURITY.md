@@ -54,7 +54,7 @@ Not repeated here:
 | Outgoing: weekly link check | Opens addresses found in content: `checkLinks` in `tools/check-links.mjs` |
 | Outgoing: daily round over the district sites | Hosts from `district-sites.json` only, government endings only: `findNotices` in `tools/find-notices.mjs`. Says a true program name and nothing about the owner or this project |
 | Outgoing: Telegram | One fixed host: route `POST telegram` in `admin/server.mjs` |
-| Outgoing: comparing the live site | Our own address, or a `pages.dev` trial address: `checkLive` in `tools/check-live.mjs` |
+| Outgoing: comparing the live site | Our own address with its `www` name, over http and https, or a trial address on `pages.dev` or `hostingersite.com`: `checkLive` in `tools/check-live.mjs` |
 | Outgoing: git push and fetch in `live/` | `publish` in `tools/publish.mjs`, `checkLive` |
 
 ### Trust boundaries

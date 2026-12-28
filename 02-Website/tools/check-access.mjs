@@ -3,7 +3,7 @@
 //   node tools/check-access.mjs [folder] [--shots folder] [page/ ...]
 // It finds what a program can find. Listening with a real screen reader stays a job for a person.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,7 @@ const PAGES = [
   '/ssc-je-2026-paper-1-answer-key/',
   '/result/',
   '/exam-calendar/',
+  '/yogyata/graduate/',
   '/mere-liye/',
   '/search/?q=police',
   '/tools/photo-resize/',
@@ -43,6 +44,12 @@ const VIEWS = [
   { name: '375-gahra', w: 375, h: 812, dark: true, deep: true },
 ];
 
+/** Every page of the site is opened once in these, only to see whether it moves sideways: what stands in a list changes daily, and a long date in it can push a page nobody has on a list. */
+const EVERY = [
+  { name: 'हर पेज, 360', w: 360, h: 740 },
+  { name: 'हर पेज, 390-kuchh-bade', w: 390, h: 844, font: 24 },
+];
+
 /** Runs inside the page. What is folded away is opened for the measuring: a reader opens it too. */
 export const wide = () => {
   const d = document.documentElement,
@@ -55,13 +62,15 @@ export const wide = () => {
     fold(false);
     return [];
   }
-  const out = [...document.querySelectorAll('body *')]
-    .filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh'))
-    .slice(0, 3)
-    .map((e) => e.tagName.toLowerCase() + '.' + e.className);
-  const far = d.scrollWidth - d.clientWidth;
+  // the fixed bars grow with a page that is too wide: they are the last to be named, not the first
+  const far = [...document.querySelectorAll('body *')].filter(
+      (e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh'),
+    ),
+    own = far.filter((e) => !e.closest('.tabs,.dock,.act')),
+    out = (own.length ? own : far).slice(0, 3).map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} "${e.textContent.trim().slice(0, 24)}"`);
+  const px = d.scrollWidth - d.clientWidth;
   fold(false);
-  return [`पेज ${far}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
+  return [`पेज ${px}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
 };
 /** A name squeezed to nothing makes no page wider, so the check above does not see it. */
 const squeezed = () => {
@@ -162,6 +171,7 @@ export async function checkAccess({
   browser = EDGE,
   keys = 45,
   views = VIEWS,
+  every = pages === PAGES,
 } = {}) {
   if (!browser) throw new Error('Edge या Chrome नहीं मिला');
   const site = previewServer({ dir, port }),
@@ -219,9 +229,7 @@ export async function checkAccess({
       run = async (f) =>
         (await go('Runtime.evaluate', { expression: `(${f})()`, awaitPromise: true, returnByValue: true })).result?.result?.value;
     await go('Page.enable');
-    const out = [];
-    let looked = 0;
-    for (const v of views) {
+    const screen = async (v) => {
       await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 });
       await go('Page.setFontSizes', { fontSizes: { standard: v.font || 16, fixed: 13 } });
       await go('Emulation.setEmulatedMedia', {
@@ -230,16 +238,24 @@ export async function checkAccess({
           { name: 'prefers-reduced-motion', value: 'reduce' },
         ],
       });
+    };
+    const visit = async (p) => {
+      const ready = new Promise((r) => {
+        loaded = r;
+        setTimeout(r, 8000);
+      });
+      await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` });
+      await ready;
+      await new Promise((r) => {
+        setTimeout(r, p.includes('?') ? 500 : 80);
+      });
+    };
+    const out = [];
+    let looked = 0;
+    for (const v of views) {
+      await screen(v);
       for (const p of pages) {
-        const ready = new Promise((r) => {
-          loaded = r;
-          setTimeout(r, 8000);
-        });
-        await go('Page.navigate', { url: `http://127.0.0.1:${port}${p}` });
-        await ready;
-        await new Promise((r) => {
-          setTimeout(r, p.includes('?') ? 500 : 80);
-        });
+        await visit(p);
         const want = new URL(p, `http://127.0.0.1:${port}`),
           is = await run(opened),
           at = is && new URL(is.at),
@@ -280,6 +296,23 @@ export async function checkAccess({
             if (r.plain) bad.push(`कीबोर्ड का घेरा नहीं दिखता: ${r.id}`);
           }
         if (bad.length) out.push({ page: p, view: v.name, bad: [...new Set(bad)] });
+      }
+    }
+    const all = every
+      ? readdirSync(dir, { recursive: true })
+          .map((f) => String(f).replaceAll('\\', '/'))
+          .filter((f) => f === 'index.html' || f.endsWith('/index.html'))
+          .map((f) => '/' + f.slice(0, -10))
+          .sort()
+      : [];
+    for (const v of all.length ? EVERY : []) {
+      await screen(v);
+      for (const p of all) {
+        await visit(p);
+        const is = await run(opened),
+          bad = is?.status === 200 ? ((await run(wide)) ?? ['जाँच नहीं चली']) : [`पेज नहीं खुला (${is?.status})`];
+        looked++;
+        if (bad.length) out.push({ page: p, view: v.name, bad });
       }
     }
     c.close();

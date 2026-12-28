@@ -140,7 +140,7 @@ Text gets smaller than that in two layouts only: 0.7rem when the reader's letter
 | width up to 959px | Room kept above the bottom bar. With ads on, the bar stops floating (`.has-ads`) |
 | width from 480px | Bigger ad space |
 | width from 960px | Menu on top, two columns, filters beside the list |
-| width up to 16em | Reader has made letters much bigger: things stack |
+| width under 20em | Reader has made letters much bigger: things stack |
 | height up to 480px, width up to 959px | Phone held sideways or far zoomed in: bars no longer float |
 | `forced-colors` | Chosen circles and keys stay visible in the system's own colours |
 
@@ -249,7 +249,7 @@ node tools/check-access.mjs <scratch folder> [--shots <folder>] [page/ ...]
 ```
 
 - `tools/check-screen.mjs`: at 360, 768 and 1280px, tries links and buttons: covered, off screen, too low for a thumb (phone only), page moving sideways, script errors. On long pages it takes a sample. Without page names it opens every page.
-- `tools/check-access.mjs`: 9 views (`VIEWS`): 320, 375, 768 and 1920px, landscape phone, double letters (also at 960 and 1280px), dark. All 9 test for sideways movement. Heading order, names and text contrast are tested only at 375px, light and dark; the keyboard only at 375px light, first 45 stops. It sees a missing focus ring but not a weak one, and no edges of controls, so it does not report defect 1. It asks the browser for less motion, so growing chart bars no longer give a false alarm.
+- `tools/check-access.mjs`: 10 views (`VIEWS`): 320, 375, 768 and 1920px, landscape phone, letters one and a half times (390px) and twice as big (375 and 1280px), dark. All 10 test for sideways movement, with folded lists opened. Without page names on the command line every page of the site is also opened at 360px and at 390px with bigger letters (`EVERY`), only for that. Heading order, names and text contrast are tested only at 375px, light and dark; the keyboard only at 375px light, first 45 stops. It sees a missing focus ring but not a weak one, and no edges of controls, so it does not report defect 1. It asks the browser for less motion, so growing chart bars no longer give a false alarm.
 - Name pages without a slash in front: Git Bash turns `/` into a Windows path. For the home page in `check-screen` give an empty name, `""`.
 
 Run for this document on 27 December 2026, on a scratch build of the code that became commit `fc7e9d4`. Not repeated for `cf12b7b`, which changed the height of the chart, buttons without JavaScript and language marks:

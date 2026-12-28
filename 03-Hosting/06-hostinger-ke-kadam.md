@@ -34,11 +34,12 @@
 12. **आप:** Hostinger में खाली साइट बनाएँ: *Set up manually → Create a new site → Upload your PHP or HTML → Use temporary domain → Start empty*। AI Builder, WordPress और Node.js न चुनें।
 13. **आप:** *Advanced → Git → Connect with GitHub*। GitHub पूछे तो **Only select repositories** और सिर्फ `site-live` दें, क्योंकि यह ऐप बहुत बड़े अधिकार माँगता है। Branch `main`, Source `./`, फोल्डर `public_html`।
 14. **Claude:** परीक्षण वाले पते (`...hostingersite.com`) की पूरी जाँच, और एक बार पिछला रूप वापस लाने का अभ्यास।
-15. **आप:** *Performance → CDN* में **Opt out of automatic CDN** या **Disable**, और *Advanced → Cache Manager* में Automatic cache बंद। CDN पाठक को "Checking your browser" पन्ना दिखाकर Cookie रख सकता है, जबकि हमारी साइट कहती है कि वह कोई Cookie नहीं रखती।
-16. **आप:** असली डोमेन जोड़ें: *Websites → साइट → Domains → Connect domain*।
+15. **आप:** *Advanced → Cache Manager* में Automatic cache बंद। *Performance → CDN* में **Opt out of automatic CDN** दिखे तो उसमें भी अपनी साइट चुनकर **Save changes** दबाएँ; न दिखे तो आगे बढ़ें।
+16. **आप:** असली डोमेन जोड़ें: *Websites → साइट → Domains → Connect domain*। जुड़ते ही *Performance → CDN* में `formdarpan.com` के आगे **Disable** दबाएँ। हर पते का बटन अलग है, और Hostinger CDN खुद चालू कर देता है। CDN पाठक को "Checking your browser" पन्ना दिखाकर Cookie रख सकता है, जबकि हमारी साइट कहती है कि वह कोई Cookie नहीं रखती।
 17. **रुकें** जब तक *Security → SSL* में मुख्य पता और `www`, दोनों Active न दिखें। इसमें एक-दो दिन लग सकते हैं। तब तक पता किसी को न बताएँ।
-18. **Claude:** देखना कि GitHub वाला जोड़ अब भी बना है, फिर असली पते की पूरी जाँच। सब ठीक आने पर ही साइट "लाइव" मानी जाए।
+18. **आप:** *Performance → CDN* फिर खोलें; `formdarpan.com` के आगे CDN बंद ही दिखे। **Claude:** देखना कि GitHub वाला जोड़ अब भी बना है, फिर असली पते की पूरी जाँच। सब ठीक आने पर ही साइट "लाइव" मानी जाए।
 19. **आप:** मोबाइल डेटा पर होम पेज और एक पोस्ट पढ़ें। उसके बाद ही Google Search Console और चैनल।
+20. **आप:** मेल वाले हिस्से में डोमेन की *Domain settings* खोलें: MX, SPF, DKIM और DMARC, चारों ठीक दिखें। फिर [साइट बंद होने की घंटी](03-live-hone-ke-baad.md) लगाएँ। DMARC क्यों चाहिए: [ईमेल की सुरक्षा](05-email-dns-aur-nigrani.md)।
 
 डोमेन जुड़ जाने के बाद **हर "लाइव भेजें" तुरंत सबको दिखता है**, बीच में कोई परीक्षण नहीं रहता।
 
