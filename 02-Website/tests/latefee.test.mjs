@@ -35,7 +35,7 @@ test('the post keeps its button and says "late fee" as long as that is open, on 
 test('the lists keep it too: drawn by the build, by the phone, and counted again days later', async (t) => {
   const old = site(t, TODAY), fresh = site(t, '2027-01-08'), page = 'sabhi-bharti/index.html', mine = (d, id) => d.querySelectorAll('.rows>li').find((l) => l.id === 'v-' + id);
   for (const [name, files] of [['new', fresh], ['old', old]]) for (const hash of ['', '#state=bihar']) for (const id of ['test-late', 'late-row']) {
-    const li = mine(await visit(files, page, '2027-01-08', hash, LISTS), id), at = [name, hash, id].join(' '); assert.ok(li, at); assert.equal(words(li.querySelector('.d')).replace(/ /g, ''), '2दिन10जन', at); assert.equal(li.querySelectorAll('.k.late').length, 1, at); assert.equal(li.querySelector('.k.late').textContent, 'Late Fee के साथ', at);
+    const li = mine(await visit(files, page, '2027-01-08', hash, LISTS), id), at = [name, hash, id].join(' '); assert.ok(li, at); assert.equal(words(li.querySelector('.d')).replace(/ /g, ''), '2दिनdays10Jan', at); assert.equal(li.querySelectorAll('.k.late').length, 1, at); assert.equal(li.querySelector('.k.late').textContent, 'Late Fee के साथ', at);
   }
   const d = await visit(old, page, '2027-01-08', '', LISTS), n = (q) => Number(d.querySelector(q).textContent.replace(/\D/g, '')); assert.deepEqual([n('#total'), n('#posts')], [3, 1305], 'a form with late fee is not taken off the totals');
   const after = await visit(old, page, '2027-01-11', '', LISTS), m = (q) => Number(after.querySelector(q).textContent.replace(/\D/g, '')); assert.deepEqual([m('#total'), m('#posts')], [1, 1200], 'after the last day with late fee it is');
@@ -56,12 +56,12 @@ test('a post can name the day on which its sentences grow old: from that day the
 test('a later day that is a guess says so everywhere, and a certain one does not take over the mark of the usual day', async (t) => {
   const make = (tentative, today) => build({ root: sandbox(t, { posts: [post({ slug: 'test-late', title: 'Test Board Late', dates: D, tentative })] }), write: false, today }).files, page = 'test-late/index.html', list = 'sabhi-bharti/index.html', G = '(संभावित)';
   for (const [name, files] of [['new', make(['lateEnd'], '2027-01-08')], ['old', make(['lateEnd'], TODAY)]]) {
-    assert.ok(words((await visit(files, page, '2027-01-08')).querySelector('.big')).includes(G), name); for (const hash of ['', '#state=bihar']) assert.equal((await visit(files, list, '2027-01-08', hash, LISTS)).querySelector('.k.late').textContent, `Late Fee के साथ ${G}`, name + hash); assert.match(await line(files, '2027-01-08'), /^Late Fee के साथ 10 जन \(संभावित\)$/, name);
+    assert.ok(words((await visit(files, page, '2027-01-08')).querySelector('.big')).includes(G), name); for (const hash of ['', '#state=bihar']) assert.equal((await visit(files, list, '2027-01-08', hash, LISTS)).querySelector('.k.late').textContent, `Late Fee के साथ ${G}`, name + hash); assert.match(await line(files, '2027-01-08'), /^Late Fee के साथ 10 Jan \(संभावित\)$/, name);
   }
   assert.match(make(['lateEnd'], '2027-01-08').get(page).toString(), /content="अब Form Late Fee के साथ 10 जनवरी 2027 \(संभावित\) तक।/);
-  for (const [name, files] of [['new', make(['applyEnd'], '2027-01-08')], ['old', make(['applyEnd'], TODAY)]]) { assert.ok(!words((await visit(files, page, '2027-01-08')).querySelector('.big')).includes(G), name); assert.equal(await line(files, '2027-01-08'), 'Late Fee के साथ 10 जन', name); }
+  for (const [name, files] of [['new', make(['applyEnd'], '2027-01-08')], ['old', make(['applyEnd'], TODAY)]]) { assert.ok(!words((await visit(files, page, '2027-01-08')).querySelector('.big')).includes(G), name); assert.equal(await line(files, '2027-01-08'), 'Late Fee के साथ 10 Jan', name); }
   for (const built of ['2027-01-08', TODAY]) for (const hash of ['', '#state=bihar']) assert.ok(!words((await visit(make(['applyEnd'], built), list, '2027-01-08', hash, LISTS)).querySelector('.rows>li')).includes('संभावित'), built + hash); assert.ok(words((await visit(make(['applyEnd'], TODAY), list, TODAY, '', LISTS)).querySelector('.rows>li')).includes('Last Date संभावित'));
-  for (const [file, hash] of [['index.html', ''], [list, ''], [list, '#state=bihar']]) for (const built of ['2027-01-08', TODAY]) { const t = words((await visit(make(['applyStart', 'applyEnd'], built), file, '2027-01-08', hash, LISTS)).querySelector('.rows>li')); assert.ok(t.includes('Form शुरू होने की तारीख संभावित') && !t.includes('Last Date संभावित'), file + hash + built + ': ' + t); } assert.equal(await line(make(['applyEnd'], TODAY), TODAY), 'Last Date 6 जन (संभावित)');
+  for (const [file, hash] of [['index.html', ''], [list, ''], [list, '#state=bihar']]) for (const built of ['2027-01-08', TODAY]) { const t = words((await visit(make(['applyStart', 'applyEnd'], built), file, '2027-01-08', hash, LISTS)).querySelector('.rows>li')); assert.ok(t.includes('Form शुरू होने की तारीख संभावित') && !t.includes('Last Date संभावित'), file + hash + built + ': ' + t); } assert.equal(await line(make(['applyEnd'], TODAY), TODAY), 'Last Date 6 Jan (संभावित)');
 });
 /** What the search page says beside our post on that day: the file of the build, read by lookup.js as on the phone. */
 async function line(files, day) {
@@ -70,7 +70,7 @@ async function line(files, day) {
   const p = (await box.L.load()).find((x) => x.s === 'test-late'); box.found = p; return box.L.item(p).kids[1]?.textContent ?? '';
 }
 test('search and "my jobs" keep the form as long as it is taken with a late fee, also from an old file', async (t) => {
-  const old = site(t, TODAY); assert.equal(await line(old, TODAY), 'Last Date 6 जन'); for (const files of [old, site(t, '2027-01-08')]) assert.equal(await line(files, '2027-01-08'), 'Late Fee के साथ 10 जन'); assert.equal(await line(old, '2027-01-11'), 'Form बंद');
+  const old = site(t, TODAY); assert.equal(await line(old, TODAY), 'Last Date 6 Jan'); for (const files of [old, site(t, '2027-01-08')]) assert.equal(await line(files, '2027-01-08'), 'Late Fee के साथ 10 Jan'); assert.equal(await line(old, '2027-01-11'), 'Form बंद');
   assert.match(readFileSync(join(ROOT, 'src/assets/finder.js'), 'utf8'), /p\.e && p\.e < Lookup\.today\)\) return false/, 'the finder asks for the same field'); assert.match(readFileSync(join(ROOT, 'src/assets/finder.js'), 'utf8'), /Lookup\.load\(\)/);
 });
 test('a page that carries only the first rows does not go on naming a total when only a late form is left on it', async (t) => {

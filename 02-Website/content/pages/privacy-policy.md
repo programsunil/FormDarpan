@@ -84,4 +84,13 @@ Website पर Google AdSense के विज्ञापन दिखते �
 
 ## In English (summary)
 
-{{nameEn}} is a private information website and not a government website. It has no accounts or comments, and no form that sends your details to us. The tools that use a date of birth or a photo work inside your browser and send nothing. Our hosting provider ({{hostName}}) processes IP addresses, browser details and the address of the page opened (including pages fetched shortly before you open them, and words typed into the search box) to deliver and protect the site. {{#ads}}Google AdSense and its partners use cookies or similar technology to show and measure ads; we ask for non-personalised ads. {{/ads}}{{#analytics}}We count page views with Cloudflare Web Analytics, without cookies. {{/analytics}}For any privacy request write to {{grievanceEmail}}.
+{{nameEn}} is a private information website and not a government website. It has no accounts or comments, and no form that sends your details to us. The tools that use a date of birth or a photo work inside your browser and send nothing. Our hosting provider ({{hostName}}) processes IP addresses, browser details and the address of the page opened (including pages fetched shortly before you open them, and words typed into the search box) to deliver and protect the site. {{#ads}}Google AdSense and its partners use cookies or similar technology to show and measure ads; we ask for non-personalised ads. {{/ads}}{{#analytics}}We count page views with Cloudflare Web Analytics, without cookies. {{/analytics}}
+
+- **Who runs it:** {{ownerNameEn}}, {{cityEn}}. E-mail: {{email}}
+- **On a shared phone** the next person can see your list and the pages you opened. The button "Delete from this phone" at the bottom of [My List](/tools/) removes both.
+- **Records of the hosting company:** we keep none of them ourselves. {{hostName}} decides how long it keeps them and shows us only totals. They can also be stored on servers outside India.
+- **If you write to us,** your address and message are used only to answer you and to settle a complaint. The mail passes through {{hostName}} and our e-mail company. We delete it 12 months after the matter is closed, unless a law asks us to keep it longer. We never ask for money, an OTP, Aadhaar or a password.
+- **Your rights:** you can ask what we hold about you, have it corrected or deleted, and take back your consent. Write to {{grievanceEmail}}. We confirm within 24 hours and answer within 15 days. If the answer does not satisfy you, you can go to the Data Protection Board of India once the law is in force.
+- **If a leak affects you,** we tell you and the authority concerned without delay what happened, what the risk is and what you should do.
+
+If this summary and the Hindi text differ, the Hindi text counts.

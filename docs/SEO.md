@@ -85,7 +85,7 @@ These must not change after launch. A change breaks links unless the old address
 
 ## 6. Language
 
-One language: Hindi, with exam names in Latin letters because people search that way. No `hreflang` and no English copies: nobody could check them by hand, and bulk machine translation is a spam risk. Reasons: [research, 5.6](../01-Research/02-seo-aur-growth.md). If a second language comes, it needs its own addresses, a self-referring canonical, `hreflang` in both directions, and an extended allow-list in `strict.mjs` (`html lang` accepts only `hi`, `TAGS`).
+Two languages on one page since 29 December 2026: Hindi, with exam names in Latin letters because people search that way, and the English of each page beside it, marked `lang="en"` ([WORDS](WORDS.md)). The page itself stays `hi`. No `hreflang` and no second address per page: there is only one page, and hundreds of thin copies would be a spam risk. Reasons: [research, 5.6](../01-Research/02-seo-aur-growth.md). If one day each language gets pages of its own, they need their own addresses, a self-referring canonical, `hreflang` in both directions, and an extended allow-list in `strict.mjs` (`html lang` accepts only `hi`, `TAGS`).
 
 ## 7. Content rules
 
@@ -145,7 +145,7 @@ Enforced by a test (`seo`: "weight: pages stay light"), compressed with gzip, on
 | Vacancy list, state, schooling, last date, latest jobs, real-site check, HTML | 40 KB |
 | A post in Hindi and English, HTML | 22 KB (since 29 December 2026; the heaviest has 19.7 KB. Its parts are drawn only near the screen, so on a slow phone it shows after 2.0 s, before the English part and that change it was 2.7 s; `tools/speed.mjs` always opens the heaviest post) |
 | Every other page, HTML | 18 KB |
-| All CSS and JS files together | under 40 KB (34 KB in this build) |
+| All CSS and JS files together | under 40 KB (37 KB in this build; remarks on lines of their own are left out when the site is built) |
 
 Two more checks: publishing warns, without stopping, when the vacancy data is over 450 KB gzip (`heavy` in `02-Website/tools/publish.mjs`), and a test with 5000 posts demands that page 1 of the vacancy list stays under 200,000 bytes unpacked (`load`).
 

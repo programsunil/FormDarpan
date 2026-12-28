@@ -44,14 +44,14 @@ export function homePage(ctx) {
       : '';
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${stateName(s)}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
-<h1><b>${inr(now)}</b> <span>सरकारी Jobs<br>अभी खुली हैं</span></h1>
+<h1><b>${inr(now)}</b> <span>सरकारी Jobs<br>अभी खुली हैं</span> <small lang="en">Government jobs open now</small></h1>
 <form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">Post, विभाग, जिला या Exam Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
 <div class="when"><h2>${duo('Last Date', 'किस दिन कितने Form बंद होंगे')}</h2>${skyline(ctx)}</div>
 </div></section>
 <div class="w cols">
 ${
   all.length
-    ? html`<section class="edu"><h2>${duo('Qualification', 'आपने कहाँ तक पढ़ा है?')}</h2><p class="sub">गोला भरिए, आपके लायक Jobs खुल जाएँगी। <i lang="en">Tap your qualification to see the jobs open to you.</i></p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><i></i><b>${QUAL_NAME[q]}</b><span>${inr(eligible(all, q).length)}</span></a></li>`)}</ul></section>
+    ? html`<section class="edu"><h2>${duo('Qualification', 'आपने कहाँ तक पढ़ा है?')}</h2><p class="sub">गोला भरिए, आपके लायक Jobs खुल जाएँगी। <i lang="en">Tap your qualification to see matching jobs.</i></p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><i></i><b>${QUAL_NAME[q]}</b><span>${inr(eligible(all, q).length)}</span></a></li>`)}</ul></section>
 <section class="soon"><h2>${duo('Last Date Alert', 'पहले ये भर लें')}</h2><p class="sub">${inr(week.length)} Form 7 दिन के अंदर बंद हो रहे हैं।</p>${rows(ctx, soon)}<a class="more" href="${LIST}">सभी ${forms(all.length)} देखें</a></section>
 <div class="side2"><section class="steps5"><h2>${duo('Job Level', 'पंचायत से केंद्र तक')}</h2><ul>${Object.keys(LEVELS)
         .reverse()
@@ -62,7 +62,7 @@ ${
         )}</ul></section>
 <section class="states"><h2>${duo('State Wise Jobs', 'अपना राज्य चुनें')}</h2><ul>${states.slice(0, 12).map(st)}</ul>${states.length > 12 ? html`<details><summary>बाकी ${states.length - 12} States देखें</summary><ul>${states.slice(12).map(st)}</ul></details>` : ''}</section></div>
 ${fresh.length ? html`<section class="fresh"><h2>${duo('New Form', 'अभी-अभी शुरू हुए')}</h2>${rows(ctx, fresh)}</section>` : ''}`
-    : html`<p class="empty">अभी कोई Form खुला नहीं है। नई Update आते ही यहीं दिखेगी।</p>`
+    : html`<p class="empty">अभी कोई Form खुला नहीं है। नई Update आते ही यहीं दिखेगी। <i lang="en">No form is open at the moment.</i></p>`
 }
 <div class="side3">
 ${news('top', ['Important Update', 'अभी सबसे ज़रूरी'], top, ['/', '', false], 5)}
@@ -91,7 +91,8 @@ ${news(
 )}
 </div>
 <section class="about"><h2>${duo('About Us', `${ctx.site.name} पर भरोसा क्यों करें`)}</h2>
-<p>हर भर्ती उसके सरकारी Notice से मिलाकर लिखी जाती है और Notice का सीधा Link साथ में रहता है। हम Form नहीं भरवाते, Fee नहीं लेते और आपसे मोबाइल नंबर या ईमेल नहीं माँगते। कोई हमारे नाम से पैसे माँगे तो <a href="/contact/">हमें बताएँ</a>।</p></section>
+<p>हर भर्ती उसके सरकारी Notice से मिलाकर लिखी जाती है और Notice का सीधा Link साथ में रहता है। हम Form नहीं भरवाते, Fee नहीं लेते और आपसे मोबाइल नंबर या ईमेल नहीं माँगते। कोई हमारे नाम से पैसे माँगे तो <a href="/contact/">हमें बताएँ</a>।</p>
+<p lang="en">${ctx.site.nameEn} is a private website. Every job is compared with its official notice, and the notice is linked beside it. We do not fill in forms, take no fee and do not ask for your mobile number or e-mail address. If somebody asks for money in our name, <a href="/contact/">tell us</a>.</p></section>
 </div>`;
   return layout(ctx, {
     cls: 'home',
@@ -111,7 +112,7 @@ export function lastDatePage(ctx) {
   const cut = (all, l) => (all.length > l.length ? ' cut' : ''),
     rest = (all, l, t) => (all.length > l.length ? html`<p class="note rest">${t} <a href="${LIST}">पूरी List देखें</a></p>` : ''); // "cut": the full list holds more of them; the number in the heading counts them all
   const body = html`${band(duo('Last Date', 'के हिसाब से चालू Form'), 'आखिरी दिन सरकारी Website धीमी हो जाती है, इसलिए Form 2 से 3 दिन पहले भरें।', [['/last-date/', 'Last Date']], 'Official websites are slow on the last day, so fill in the form two or three days earlier.')}
-<div class="w">${now.length ? html`<section class="lvl${cut(begun, now)}"><h2>${duo('Last Date Alert', 'सबसे पहले बंद होने वाले', inr(begun.length))}</h2>${rows(ctx, now)}${rest(begun, now, 'जिनकी Last Date पहले है, वे यहाँ हैं।')}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई Form चालू नहीं है।</p>`}
+<div class="w">${now.length ? html`<section class="lvl${cut(begun, now)}"><h2>${duo('Last Date Alert', 'सबसे पहले बंद होने वाले', inr(begun.length))}</h2>${rows(ctx, now)}${rest(begun, now, 'जिनकी Last Date पहले है, वे यहाँ हैं।')}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई Form चालू नहीं है। <i lang="en">No form is open at the moment.</i></p>`}
 ${later.length ? html`<section class="lvl${cut(coming, later)}"><h2>${duo('Coming Soon', 'जल्द शुरू होने वाले Form', inr(coming.length))}</h2>${rows(ctx, later)}${rest(coming, later, 'जो पहले शुरू होंगे, वे यहाँ हैं।')}</section>` : ''}</div>`;
   return layout(ctx, {
     title: 'Last Date: चालू सरकारी Form और उनकी आखिरी तारीख',

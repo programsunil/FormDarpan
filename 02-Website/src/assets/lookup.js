@@ -5,12 +5,12 @@ const Lookup = (() => {
   const made = document.querySelector?.('.foot time')?.getAttribute('datetime') || '', now = () => { const d = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); return d < made ? made : d; };
   const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
   const num = (n) => Number(n).toLocaleString('en-IN');
-  const MON = ['जन', 'फर', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुल', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'];
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = (s) => Number(s.slice(8)) + ' ' + MON[Number(s.slice(5, 7)) - 1];
   const left = (d) => Math.round((Date.parse(d) - Date.parse(now())) / 864e5);
   const STATE = { 'all-india': 'पूरा भारत', bihar: 'बिहार', 'uttar-pradesh': 'उत्तर प्रदेश', jharkhand: 'झारखंड', 'madhya-pradesh': 'मध्य प्रदेश', rajasthan: 'राजस्थान', delhi: 'दिल्ली', haryana: 'हरियाणा', uttarakhand: 'उत्तराखंड', chhattisgarh: 'छत्तीसगढ़', 'west-bengal': 'पश्चिम बंगाल', punjab: 'पंजाब', 'himachal-pradesh': 'हिमाचल प्रदेश', gujarat: 'गुजरात', maharashtra: 'महाराष्ट्र', odisha: 'ओडिशा', assam: 'असम', 'andhra-pradesh': 'आंध्र प्रदेश', telangana: 'तेलंगाना', karnataka: 'कर्नाटक', kerala: 'केरल', 'tamil-nadu': 'तमिलनाडु', goa: 'गोवा', 'jammu-kashmir': 'जम्मू-कश्मीर', ladakh: 'लद्दाख', chandigarh: 'चंडीगढ़', puducherry: 'पुदुचेरी', sikkim: 'सिक्किम', tripura: 'त्रिपुरा', manipur: 'मणिपुर', meghalaya: 'मेघालय', mizoram: 'मिजोरम', nagaland: 'नागालैंड', 'arunachal-pradesh': 'अरुणाचल प्रदेश', 'andaman-nicobar': 'अंडमान-निकोबार', 'dadra-daman-diu': 'दादरा-नगर हवेली और दमन-दीव', lakshadweep: 'लक्षद्वीप' };
-  const both = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') + ' ' + STATE[s]; // "Uttar Pradesh उत्तर प्रदेश", as stateText() in parts.mjs
-  const QUAL = { any: 'योग्यता Notice में', none: 'पढ़ाई की शर्त नहीं', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
+  const en = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' '), both = (s) => en(s) + ' ' + STATE[s]; // "Uttar Pradesh उत्तर प्रदेश", as stateText() in parts.mjs
+  const QUAL = { any: 'Qualification Notice में', none: 'पढ़ाई की शर्त नहीं (No condition)', '4th': '4th', '8th': '8th', '10th': '10th', iti: 'ITI', '12th': '12th', diploma: 'Diploma', graduate: 'Graduate', btech: 'B.Tech', bed: 'B.Ed', medical: 'Medical', law: 'LLB', pg: 'PG', phd: 'Ph.D.' };
   const KIND = { regular: '', contract: 'Contract', apprentice: 'Apprentice', walkin: 'Walk-in', exam: 'Exam का Form', admission: 'Admission' };
   // How far each pass reaches, as in canApply() of taxonomy.mjs.
   const RANK = { '4th': 0.5, '8th': 1, '10th': 2, '12th': 3, graduate: 4, pg: 5, phd: 6 }, HAS = { ...RANK, iti: 2, diploma: 2, medical: 3, btech: 4, bed: 4, law: 4 };
@@ -26,9 +26,10 @@ const Lookup = (() => {
   const plain = (s, typed = false) => { let t = (' ' + tidy(s) + ' ').replace(/ (\d{1,3}) (nd|rd|th|वीं|वें|वां|(?:वी|वे|वा)(?! \S ))(?= )/g, ' $1$2'); t = typed ? t.replace(/ ((?:\d*[02-9])?1) st(?= )/g, ' $1st') : t.replace(CCE, '$& cce');
     for (const [a, b] of PHRASE) t = t.replaceAll(' ' + a + ' ', ' ' + b + ' '); return t.replace(/ (1[3-9]|[2-9]\d|\d{3,})(?:st|nd|rd|th|वीं|वें|वां|वी|वे|वा)(?= )/g, ' $1').trim(); }; // 72वीं and 72nd are 72; 8th, 10th and 12th mean a class
   const SAME = 'registration रजिस्ट्रेशन|page पेज|google गूगल|signature हस्ताक्षर|upload अपलोड|download डाउनलोड|login लॉगिन|fee फीस शुल्क|interview इंटरव्यू साक्षात्कार|online ऑनलाइन|offline ऑफलाइन|website वेबसाइट|certificate सर्टिफिकेट प्रमाणपत्र|trade ट्रेड|paper पेपर|apply application आवेदन|board बोर्ड|bssc बीएसएससी|gd जीडी|cgl सीजीएल|chsl सीएचएसएल|mts एमटीएस|cpo सीपीओ|je जेई|tre टीआरई|aedo एईडीओ|cce सीसीई|link लिंक|merit मेरिट|photo फोटो|print प्रिंट|police पुलिस|teacher शिक्षक टीचर अध्यापक शिक्षिका shikshak adhyapak|constable सिपाही कांस्टेबल आरक्षी sipahi|si दरोगा दारोगा|clerk क्लर्क लिपिक|bank बैंक|railway रेलवे रेल|apprentice अप्रेंटिस अपरेंटिस प्रशिक्षु|nurse नर्स नर्सिंग|engineer इंजीनियर अभियंता|driver ड्राइवर चालक|army सेना आर्मी|court कोर्ट न्यायालय अदालत|doctor डॉक्टर चिकित्सक|professor प्रोफेसर प्राध्यापक|officer अधिकारी पदाधिकारी|anganwadi आंगनबाडी आंगनवाडी aanganwadi aanganbadi anganbadi|panchayat पंचायत|computer कंप्यूटर कम्प्यूटर|graduate ग्रेजुएट स्नातक graduation ग्रेजुएशन|agriculture कृषि krishi|supervisor सुपरवाइजर पर्यवेक्षक|accountant लेखाकार लेखापाल अकाउंटेंट|stenographer steno स्टेनो स्टेनोग्राफर आशुलिपिक|health स्वास्थ्य|forest वन|kotwal कोतवाल|municipal नगरनिगम नगरपालिका नगरपरिषद नगरपंचायत महानगरपालिका|ssc एसएससी|bpsc बीपीएससी|upsc यूपीएससी|rrb आरआरबी|nhm एनएचएम|ibps आईबीपीएस|worker कार्यकर्ता कार्यकत्री सेविका sevika|helper सहायिका|peon चपरासी परिचारी भृत्य अनुसेवक|sweeper सफाईकर्मी सफाई स्वीपर|guard गार्ड रक्षक|result रिजल्ट परिणाम|admit एडमिट प्रवेशपत्र|answer आंसर आंसरकी|syllabus सिलेबस पाठ्यक्रम|scholarship स्कॉलरशिप छात्रवृत्ति|admission एडमिशन प्रवेश|yojana योजना|bihar बिहार|up यूपी|jharkhand झारखंड|lekhpal लेखपाल|post डाक|card कार्ड|contract संविदा|walk वॉक|diploma डिप्लोमा|medical मेडिकल|exam परीक्षा|notice नोटिस|qualification योग्यता|4th चौथी|8th 8वीं आठवीं|10th 10वीं दसवीं matric मैट्रिक|12th 12वीं बारहवीं inter इंटर intermediate इंटरमीडिएट'.split('|').map((l) => l.split(' ').map(plain));
-  const SKIP = /^(भर्ती|भर्तियां|फॉर्म|नौकरी|नौकरियां|पास|pass|naukri|वैकेंसी|वेकेंसी|सरकारी|की|के|का|में|bharti|vacancy|recru[a-z]*|form|job|jobs|sarkari|20\d\d)$/;
+  const SKIP = /^(भर्ती|भर्तियां|फॉर्म|नौकरी|नौकरियां|पास|pass|naukri|वैकेंसी|वेकेंसी|सरकारी|की|के|का|में|bharti|vacanc(?:y|ies)|recru[a-z]*|forms?|jobs?|posts|sarkari|govt|government|in|of|for|the|and|latest|20\d\d)$/;
+  const known = (w) => SAME.find((s) => s.includes(w)), one = (w) => (/^[a-z]{4,}s$/.test(w) && !/(?:ss|us|is|ics)$/.test(w) ? w.replace(/ies$/, 'y').replace(/s$/, '') : ''); // "nurses" finds what "nurse" finds
   /** What was typed, as a list of words; each word is a list of spellings that all count. */
-  const words = (q) => plain(q, true).split(' ').filter((w) => w && !SKIP.test(w)).map((w) => SAME.find((s) => s.includes(w)) || [w]);
+  const words = (q) => plain(q, true).split(' ').filter((w) => w && !SKIP.test(w)).map((w) => known(w) || known(one(w)) || (one(w) ? [w, one(w)] : [w]));
   // Hindi typed in English letters: both are brought down to their consonants, so that sipahi meets सिपाही and muzaffarpur meets मुजफ्फरपुर.
   const LAT = [[/ksh|x/g, 'ks'], [/chh?/g, 'c'], [/sh/g, 's'], [/ph/g, 'f'], [/([kgjtdb])h/g, '$1'], [/w/g, 'v'], [/z/g, 'j'], [/q/g, 'k'], [/[aeiou]/g, ''], [/m(?=[kgcjtdnbpf])/g, 'n'], [/(.)\1+/g, '$1']], DEV = Object.fromEntries(['क ख k', 'ग घ g', 'च छ c', 'ज झ j', 'ट ठ त थ t', 'ड ढ द ध d', 'ण न ङ ञ ं n', 'प p', 'फ f', 'ब भ b', 'म m', 'य y', 'र ऋ ृ r', 'ल l', 'व v', 'श ष स s', 'ह h'].flatMap((l) => { const w = l.split(' '); return w.slice(0, -1).map((c) => [c, w.at(-1)]); }));
   const bones = (w) => (/[a-z]/.test(w) ? LAT.reduce((s, [a, b]) => s.replace(a, b), w) : [...w].map((c) => DEV[c] ?? '').join('').replace(/m(?=[kgcjtdnbpf])/g, 'n').replace(/(.)\1+/g, '$1'));
@@ -51,11 +52,13 @@ const Lookup = (() => {
     return changed && texts.some((t) => hits(t, words(out))) ? out : '';
   };
 
+  /** A message in Hindi and below it the same in English. */
+  const tell = (el, hi, eng) => { const n = make('i', '', eng); n.lang = 'en'; el.replaceChildren(hi, ' ', n); };
   const read = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(url); return r.json(); };
   /** Says why a list did not come and offers to try once more, without losing what was typed or chosen. */
   const failed = (el, again) => {
-    const b = make('button', 'mini', 'फिर कोशिश करें'); b.type = 'button'; b.addEventListener('click', () => { el.textContent = 'List फिर से मँगा रहे हैं…'; again(); });
-    el.classList.add('bad'); el.replaceChildren(navigator.onLine ? 'List नहीं आई, इंटरनेट धीमा या रुका हुआ है। ' : 'इंटरनेट बंद है, इसलिए List नहीं आई। ', b);
+    const b = make('button', 'mini', 'फिर कोशिश करें, Try again'); b.type = 'button'; b.addEventListener('click', () => { el.textContent = 'List फिर से मँगा रहे हैं…'; again(); });
+    el.classList.add('bad'); tell(el, navigator.onLine ? 'List नहीं आई, इंटरनेट धीमा या रुका हुआ है।' : 'इंटरनेट बंद है, इसलिए List नहीं आई।', navigator.onLine ? 'The list did not load, the internet is slow or interrupted.' : 'The internet is off, so the list did not load.'); el.append(' ', b);
   };
   /** The words of a row are worked out when they are first asked for: choosing a state needs none of them. */
   const ready = (v) => {
@@ -76,21 +79,21 @@ const Lookup = (() => {
   const link = (href, text, out = true) => { const a = make('a', '', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
   /** One vacancy, the same line as row() in parts.mjs. */
   function row(v) {
-    const li = make('li'), n = v.e ? left(v.e) : 0, soon = v.b && v.b > now(); li.id = 'v-' + v.i; Object.assign(li.dataset, { n: v.n, b: v.b || '', a: v.d || '', s: STATE[v.s], c: v.c || '' }); if (v.h) li.dataset.h = 1;
-    const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'जल्द' : 'खुली') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'तारीख Notice में' : n < 2 ? 'तक ही' : 'दिन'));
+    const li = make('li'), n = v.e ? left(v.e) : 0, soon = v.b && v.b > now(); li.id = 'v-' + v.i; Object.assign(li.dataset, { n: v.n, b: v.b || '', a: v.d || '', s: both(v.s), c: v.c || '' }); if (v.h) li.dataset.h = 1; const [body, hi] = v.x.includes('|') ? v.x.split('|') : []; if (body) li.dataset.o = body;
+    const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'Soon' : 'Open') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'Date Notice में' : n < 2 ? 'Last Day' : 'दिन days'));
     if (v.e) { cell.dataset.end = v.e; if (v.z) { cell.dataset.late = v.z; cell.dataset.then = day(v.z); if (v.r) cell.dataset.guess = ''; } const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
-    const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); if (v.j) who.append(make('b', 'k late', 'Late Fee के साथ' + (v.r ? ' (संभावित)' : ''))); who.append(' ', make('span', '', v.o));
-    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g))), hi = v.x.split('|')[1]; if (hi) text.append(make('p', v.t.length > 28 ? 'hi' : 'hi two', hi)); text.append(who); const name = text.firstChild.firstChild; if (!v.g) name.setAttribute('aria-haspopup', 'dialog'); if (/[a-z]{3}/i.test(v.t) && !/[\u0900-\u097f]/.test(v.t)) name.lang = 'en'; if (v.w) text.append(make('p', 'n', v.w));
+    const who = make('p', 'o'); who.append(make('b', '', (v.s !== 'all-india' && v.o.startsWith(STATE[v.s])) || hi?.includes(STATE[v.s]) ? en(v.s) : both(v.s))); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); if (v.j) who.append(make('b', 'k late', 'Late Fee के साथ' + (v.r ? ' (संभावित)' : ''))); who.append(' ', make('span', '', v.o));
+    const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g))); if (hi) text.append(make('p', v.t.length > 28 ? 'hi' : 'hi two', hi)); text.append(who); const name = text.firstChild.firstChild; if (!v.g) name.setAttribute('aria-haspopup', 'dialog'); if (/[a-z]{3}/i.test(v.t) && !/[\u0900-\u097f]/.test(v.t)) name.lang = 'en'; if (v.w) text.append(make('p', 'n', v.w));
     const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', v.n === 1 ? 'Post' : 'Posts')) : many.append(make('i', '', 'Posts Notice में'));
     const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'Notice'));
-    acts.append(v.a && !soon ? link(v.a, v.m === 'offline' ? 'Form' : 'Apply') : make('span', '', soon ? 'Form ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'सीधे Interview' : v.m === 'offline' ? 'Offline' : 'Online'));
+    acts.append(v.a && !soon ? link(v.a, v.m === 'offline' ? 'Form' : 'Apply') : make('span', '', soon ? 'Form ' + day(v.b) + ' से' : v.m === 'walkin' || v.k === 'walkin' ? 'Direct Interview' : v.m === 'offline' ? 'Offline' : 'Online'));
     li.append(cell, text, make('p', 'f', many, make('span', '', QUAL[qs[0]] + (qs[1] ? ' / ' + QUAL[qs[1]] : '') + (qs.length > 2 ? ' +' + (qs.length - 2) : ''))), acts);
     return li;
   }
   /** One of our posts, as a line of news. */
   function item(p) {
     const a = link('/' + encodeURIComponent(p.s) + '/', '', false), note = p.x ? 'भर्ती रद्द' : p.b && p.b > now() ? 'Form ' + day(p.b) + (p.bt ? ' (संभावित)' : '') + ' से' : p.e ? (p.e < now() ? 'Form बंद' : (p.j ? 'Late Fee के साथ ' : 'Last Date ') + day(p.e) + (p.l ? ' (संभावित)' : '')) : '';
-    const b = make('b', '', p.t); if (!/[\u0900-\u097f]/.test(p.t)) b.lang = 'en'; a.append(b, make('span', '', p.o2 || '')); const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
+    const b = make('b', '', p.t); if (!/[\u0900-\u097f]/.test(p.t)) b.lang = 'en'; a.append(b); if (p.n) { const n = make('span', '', p.n); n.lang = 'en'; a.append(n); } a.append(make('span', '', p.o2 || '')); const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
   }
-  return { get today() { return now(); }, make, num, day, left, STATE, both, QUAL, canApply, plain, words, loose, hits, guess, warm, vacancies, load, failed, row, item };
+  return { get today() { return now(); }, make, tell, num, day, left, STATE, both, QUAL, canApply, plain, words, loose, hits, guess, warm, vacancies, load, failed, row, item };
 })();

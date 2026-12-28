@@ -2,7 +2,7 @@
 // is anything lying on top of it, is it big enough for a thumb, does the page move sideways, does a script complain?
 //   node tools/check-screen.mjs [folder] [page ...]      for example: node tools/check-screen.mjs dist result/ state/bihar/
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -61,6 +61,21 @@ const look = async () => {
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('पेज दाएँ-बाएँ हिलता है');
   for (const x of parts) x.style.contentVisibility = '';
   return { n, bad, at: location.href };
+};
+/** Where a part stands after the page has come to rest; -1 when it is not there. "At the very end of the page" counts as right, because nothing can go further up. */
+const settled = async (id) => {
+  let was = -1;
+  for (let i = 0, same = 0; i < 40 && same < 4; i++) {
+    await new Promise((r) => {
+      setTimeout(r, 80);
+    });
+    same = document.readyState === 'complete' && scrollY === was ? same + 1 : 0;
+    was = scrollY;
+  }
+  const el = document.getElementById(id);
+  if (!el) return -1;
+  const top = Math.round(el.getBoundingClientRect().top);
+  return scrollY + innerHeight >= document.documentElement.scrollHeight - 2 ? Math.min(top, 200) : top;
 };
 const walk = (d) =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) =>
@@ -175,6 +190,24 @@ export async function checkScreen({
         if (bad.length) out.push({ page: p, width: w, bad });
       }
     }
+    // An address with # has to open at its part. Parts of a long post are drawn only near the screen, so a browser could guess their height wrong: the five heaviest posts are opened that way.
+    const file = (p) => join(resolve(dir), p.replace(/[?#].*$/, ''), 'index.html'),
+      long = all
+        .filter((p) => existsSync(file(p)))
+        .map((p) => [p, readFileSync(file(p), 'utf8')])
+        .filter(([, h]) => h.includes('id="h-links"'))
+        .sort((x, y) => y[1].length - x[1].length)
+        .slice(0, 5);
+    await go('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
+    for (const [p, h] of long)
+      for (const id of ['h-links', 'h-en', 'h-faq'].filter((x) => h.includes(`id="${x}"`))) {
+        await go('Page.navigate', { url: 'about:blank' });
+        await go('Page.navigate', { url: `http://127.0.0.1:${port}${p.replace(/[?#].*$/, '')}#${id}` });
+        const r = await go('Runtime.evaluate', { expression: `(${settled})('${id}')`, awaitPromise: true, returnByValue: true }),
+          top = r.result?.result?.value;
+        n++;
+        if (!(top >= 0 && top < 260)) out.push({ page: p, width: 390, bad: [`#${id} वाला पता गलत जगह खुलता है (${top}px)`] });
+      }
     c.close();
     return { pages: all.length, touched: n, out };
   } finally {

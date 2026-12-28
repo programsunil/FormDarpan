@@ -77,7 +77,7 @@ Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
 | `tables` | up to 8 of `title` 160, `head` 12 x 120, `rows` 300 x 12 x 400 | |
 | `selection`, `howTo`, `documents` | up to 15, 20, 25 lines of 600 | |
 | `body` | small Markdown, 12000 | No e-mail, WhatsApp or short links |
-| `en` | the post in English: `title` 140, `org` 160, `lead` 800, `points` 14 lines of 500 | Lead needed when anything is filled; no Hindi letters; every number and day must stand in the Hindi post too (`enFaults()`). Empty in a published post: warning |
+| `en` | the post in English: `title` 140, `org` 160, `lead` 800, `points` 14 lines of 500 | Lead needed when anything is filled; no Hindi letters; every number, day and month must stand in the Hindi post too (addresses of links do not count), and a last date named in title or lead must be one of `applyEnd`, `lateEnd`, `feeEnd`, `correctionEnd` or stand in the other dates (`enFaults()`, `staleDays()`; for the Hindi title and short text the same is a warning). Empty in a published post: warning |
 | `links` | up to 25 of `kind`, `label` 140, `url` 900, `from` date | `url` may be empty only with `from` (link not open yet). All kinds except `syllabus` and `other` must go to an official host. Warning for `http://` and for a second `http(s)://` inside the address |
 | `faq` | up to 12 of `q` 240, `a` 900 | Both parts needed |
 | `practice` | up to 20 of `q` 400, `options` 2 to 5 of 200, `answer`, `why` 600 | Our own questions. `answer` counts from 0 and must name an option; options must differ; warning without `why` |

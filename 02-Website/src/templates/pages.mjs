@@ -3,7 +3,7 @@ import { md } from '../lib/markdown.mjs';
 import { STATES, qualFull, MOVED_LIST } from '../lib/taxonomy.mjs';
 import { isMonth, monthOf, openEnd } from '../lib/exams.mjs';
 import { layout, band } from './layout.mjs';
-import { icon, comingExams, shortDay, weekday, duo, stateText } from './parts.mjs';
+import { icon, comingExams, shortDay, shortMonth, weekday, duo, stateText } from './parts.mjs';
 import { EDU } from './vacancies.mjs';
 
 /** An inner page: the band with its name, then the text. */
@@ -42,7 +42,7 @@ export function searchPage(ctx) {
       ],
       [['/search/', 'Search']],
       html`<form class="ask big-ask" action="/search/" method="get" role="search"><label class="vh" for="q">क्या खोजना है</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
-${noscript}<p class="note">यहाँ अपना नाम या Roll Number न लिखें।</p><p id="found" class="lead" role="status">Post, जिला, विभाग या Exam का नाम लिखें।</p><section class="news"><ul id="hits"></ul></section><h2 class="vh">Jobs की List</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी Jobs देखें</a></p>`,
+${noscript}<p class="note">यहाँ अपना नाम या Roll Number न लिखें। <i lang="en">Do not type your name or roll number here.</i></p><p id="found" class="lead" role="status">Post, जिला, विभाग या Exam का नाम लिखें।</p><section class="news"><ul id="hits"></ul></section><h2 class="vh">Jobs की List</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी Jobs देखें</a></p>`,
     ),
   });
 }
@@ -60,18 +60,18 @@ export function finderPage(ctx) {
       duo('Job Finder', 'मेरे लिए कौन-सी भर्ती है?'),
       [
         'तीन बातें चुनें। यह हिसाब आपके फोन में ही होता है; आपकी जन्मतिथि हमारे पास नहीं आती।',
-        'Choose three things to see the jobs open to you. It is worked out on your phone; your date of birth is not sent to us.',
+        'Choose three things to find jobs that match your qualification. The age limit is checked only for jobs that have a full page here; for the others see the notice. It is worked out on your phone; your date of birth is not sent to us.',
       ],
       [['/mere-liye/', 'मेरे लिए Jobs']],
       html`${noscript}
 <form id="finder" class="panel" autocomplete="off">
 <p><label for="dob">${duo('Date of Birth', 'जन्मतिथि')}</label><input id="dob" type="date" min="1950-01-01" max="${ctx.today}"></p>
 <fieldset><legend>${duo('Qualification', 'जो-जो पास किया है, वे गोले भरिए')}</legend><p id="qual-err" class="bad" role="alert" hidden></p><div class="omrs">${EDU.map((k) => html`<label><input type="checkbox" value="${k}" aria-describedby="qual-err"><span>${qualFull(k)}</span></label>`)}</div></fieldset>
-<p><label for="st">${duo('State', 'राज्य')}</label><select id="st"><option value="">सभी States</option>${states.map((s) => html`<option value="${s}">${stateText(s)}</option>`)}</select></p>
-<p><label class="inline"><input type="checkbox" id="relax"> मुझे आरक्षण या Age में दूसरी छूट मिलती है (ज़्यादा उम्र वाली Jobs भी दिखाएँ)</label></p>
-<p><button class="btn" type="submit">मेरे लिए Jobs दिखाएँ</button></p></form>
+<p><label for="st">${duo('State', 'राज्य')}</label><select id="st"><option value="">All States, सभी</option>${states.map((s) => html`<option value="${s}">${stateText(s)}</option>`)}</select></p>
+<p><label class="inline"><input type="checkbox" id="relax"> <span>मुझे आरक्षण या Age में दूसरी छूट मिलती है (ज़्यादा उम्र वाली Jobs भी दिखाएँ) <i lang="en">I get an age relaxation: show jobs above my age limit too</i></span></label></p>
+<p><button class="btn" type="submit">मेरे लिए Jobs दिखाएँ, Show</button></p></form>
 <p id="found" class="lead" role="status"></p><section class="news"><ul id="hits"></ul></section><h2 class="vh">Jobs की List</h2><ol class="rows" id="rows" data-src="${ctx.data}"></ol><p id="more" hidden><a class="more" href="/sabhi-bharti/">सभी Jobs देखें</a></p>
-<p class="note">यह सिर्फ मदद के लिए है। Form भर सकते हैं या नहीं, यह Official Notice से ही तय होगा।</p>
+<p class="note">यह सिर्फ मदद के लिए है। Form भर सकते हैं या नहीं, यह Official Notice से ही तय होगा। <i lang="en">This is only a help. Whether you may apply is decided by the official notice alone.</i></p>
 <section class="links2"><h2>${duo('Qualification Wise Jobs', 'पढ़ाई के हिसाब से List')}</h2><ul>${EDU.filter((q) => ctx.groups.qual[q]).map((q) => html`<li><a href="/yogyata/${q}/">${qualFull(q)}</a></li>`)}</ul></section>`,
     ),
   });
@@ -89,9 +89,9 @@ export function toolsPage(ctx) {
       duo('My List', 'मेरी रखी हुई भर्तियाँ'),
       ['यह List सिर्फ इसी फोन या कंप्यूटर में रहती है।', 'This list is kept only on this phone or computer.'],
       [['/tools/', 'मेरी List']],
-      html`<ol class="rows" id="rows" data-src="${ctx.data}"></ol><section class="news"><ul id="saved"></ul></section><p id="saved-none" class="empty">अभी कुछ Save नहीं है। किसी भी Job को खोलकर "मेरी List में रखें" दबाएँ।</p>
-<section class="links2"><h2>${duo('Tools', 'Form भरने में मदद')}</h2><ul><li><a href="/mere-liye/">मेरे लिए कौन-सी Job है</a></li><li><a href="/tools/umar-calculator/">Age Calculator</a></li><li><a href="/tools/photo-resize/">Photo और Signature Resize करें</a></li><li><a href="/last-date/">Last Date की List</a></li></ul></section>
-<p class="note">फोन किसी और का है या साइबर कैफे में हैं? <button type="button" class="mini" id="wipe" hidden>इस फोन से मेरी List और देखे हुए Page मिटाएँ</button></p>`,
+      html`<ol class="rows" id="rows" data-src="${ctx.data}"></ol><section class="news"><ul id="saved"></ul></section><p id="saved-none" class="empty">अभी कुछ Save नहीं है। किसी भी Job को खोलकर "मेरी List में रखें" दबाएँ। <i lang="en">Nothing saved yet. Open a job and press the button "मेरी List में रखें".</i></p>
+<section class="links2"><h2>${duo('Tools', 'Form भरने में मदद')}</h2><ul><li><a href="/mere-liye/">Job Finder, मेरे लिए कौन-सी Job है</a></li><li><a href="/tools/umar-calculator/">Age Calculator</a></li><li><a href="/tools/photo-resize/">Photo और Signature Resize करें</a></li><li><a href="/last-date/">Last Date की List</a></li></ul></section>
+<p class="note">फोन किसी और का है या साइबर कैफे में हैं? <button type="button" class="mini" id="wipe" hidden>इस फोन से मेरी List और देखे हुए Page मिटाएँ, Delete from this phone</button> <i lang="en">Is it somebody else's phone? The button deletes your list and the pages you opened.</i></p>`,
     ),
   });
 }
@@ -146,8 +146,8 @@ export function photoPage(ctx) {
       ],
       html`${noscript}
 <form id="photo" class="panel" autocomplete="off"><p><label for="file">${duo('Photo', 'फोटो चुनें (JPG, PNG या WebP)')}</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" required></p>
-<p class="row"><span><label for="w">चौड़ाई (Pixel)</label><input id="w" type="number" min="20" max="4000" value="200" required></span><span><label for="h">ऊँचाई (Pixel)</label><input id="h" type="number" min="20" max="4000" value="230" required></span><span><label for="kb">ज़्यादा से ज़्यादा KB</label><input id="kb" type="number" min="3" max="5000" value="50" required></span></p>
-<p class="note">ऊपर के नंबर सिर्फ शुरुआत के लिए हैं। अपने Form के Notice में लिखा Size डालें।</p><p><button class="btn">Resize करें</button></p></form>
+<p class="row"><span><label for="w">Width चौड़ाई (Pixel)</label><input id="w" type="number" min="20" max="4000" value="200" required></span><span><label for="h">Height ऊँचाई (Pixel)</label><input id="h" type="number" min="20" max="4000" value="230" required></span><span><label for="kb">Maximum ज़्यादा से ज़्यादा KB</label><input id="kb" type="number" min="3" max="5000" value="50" required></span></p>
+<p class="note">ऊपर के नंबर सिर्फ शुरुआत के लिए हैं। अपने Form के Notice में लिखा Size डालें। <i lang="en">The numbers above are only a start. Enter the size that your notice asks for.</i></p><p><button class="btn">Resize करें</button></p></form>
 <p id="out" class="lead" role="status"></p><p><img id="prev" alt="बदली हुई फोटो" hidden></p><p><a id="dl" class="btn" download="photo.jpg" hidden>Download करें</a></p>`,
     ),
   });
@@ -171,13 +171,18 @@ export function realSitePage(ctx) {
       ],
       crumbs,
       html`${noscript}
-<form id="check" class="panel" autocomplete="off"><p><label for="addr">${duo('Website', 'का पता यहाँ डालें')}</label><input id="addr" type="text" inputmode="url" spellcheck="false" autocomplete="off" maxlength="600" placeholder="जैसे ssc.gov.in" required></p><p><button class="btn">Check करें</button></p></form><p id="out" class="answer" role="status"></p>
+<form id="check" class="panel" autocomplete="off"><p><label for="addr">${duo('Website', 'का पता यहाँ डालें')}</label><input id="addr" type="text" inputmode="url" spellcheck="false" autocomplete="off" maxlength="600" placeholder="जैसे ssc.gov.in" required></p><p><button class="btn">Check करें</button></p></form><p id="out" class="answer" role="status"></p><p id="out-en" class="lead" lang="en" role="status"></p>
 <article class="prose page"><h2>${duo('Fake Website', 'से बचने के लिए तीन बातें देखें')}</h2><ol>
 <li><strong>पते का आखिरी हिस्सा पढ़ें।</strong> पहले / से ठीक पहले .gov.in या .nic.in हो, तो पता सरकारी है। यह नाम सिर्फ सरकारी संस्थाओं को मिलता है।</li>
 <li><strong>बीच में लिखा gov.in कुछ साबित नहीं करता।</strong> ssc.gov.in.example.com सरकारी नहीं है, क्योंकि उसका मालिक example.com है।</li>
 <li><strong>ताले का निशान काफी नहीं है।</strong> वह सिर्फ बताता है कि रास्ता सुरक्षित है। नकली Website पर भी ताला होता है।</li></ol>
-<p>OTP, UPI PIN या Form का Password फोन पर किसी को न बताएँ। पैसे कट जाएँ तो तुरंत 1930 पर फोन करें।</p></article>
-<section class="lvl"><h2>${duo('New Address', 'जिनके पते बदल गए', MOVED_LIST.length)}</h2><p class="sub">पुराने Notice और Message में ये पते अब भी मिलते हैं।</p><ul class="line" id="moved">${MOVED_LIST.map(([h, to, dead]) => html`<li data-h="${h}" data-now="${to}"${dead ? raw(' data-dead="true"') : ''}><span>${h}${dead ? ' (अब इस्तेमाल न करें)' : ''}</span><b>${to}</b></li>`)}</ul></section>
+<p>OTP, UPI PIN या Form का Password फोन पर किसी को न बताएँ। पैसे कट जाएँ तो तुरंत 1930 पर फोन करें।</p>
+<h3 lang="en">Three checks against a fake website</h3><ol lang="en">
+<li><strong>Read the last part of the address.</strong> If .gov.in or .nic.in stands right before the first /, the address belongs to the government. Only government bodies get this name.</li>
+<li><strong>gov.in in the middle proves nothing.</strong> ssc.gov.in.example.com is not a government website, because it belongs to example.com.</li>
+<li><strong>The lock sign is not enough.</strong> It only says that the connection is safe. Fake websites have a lock too.</li></ol>
+<p lang="en">Tell nobody your OTP, UPI PIN or form password on the phone. If money has been taken, call 1930 at once.</p></article>
+<section class="lvl"><h2>${duo('New Address', 'जिनके पते बदल गए', MOVED_LIST.length)}</h2><p class="sub">पुराने Notice और Message में ये पते अब भी मिलते हैं। <i lang="en">Old address on the left, new one beside it.</i></p><ul class="line" id="moved">${MOVED_LIST.map(([h, to, dead]) => html`<li data-h="${h}" data-now="${to}"${dead ? raw(' data-dead="true"') : ''}><span>${h}${dead ? ' (अब इस्तेमाल न करें)' : ''}</span><b>${to}</b></li>`)}</ul></section>
 <section class="lvl"><h2>${duo('Checked Websites', '.gov.in के बाहर की, हमारी जाँची हुई', ctx.sites.length)}</h2><p class="sub">कई बैंक, बोर्ड और विश्वविद्यालय दूसरे नाम से चलते हैं। इनका पता हमने किसी सरकारी Page या छपे Notice से मिलाया है।</p><details><summary>पूरी List देखें</summary><ul class="line" id="hosts">${ctx.sites.map((s) => html`<li data-h="${s.domain}"><span>${s.name}</span><b>${s.domain}</b></li>`)}</ul></details></section>`,
     ),
   });
@@ -209,10 +214,10 @@ function examWhen(l, month) {
   const span = `${l.from.slice(0, 7) === to.slice(0, 7) ? +l.from.slice(8) : day(l.from)} से ${day(to)}`;
   return `${span}${daysBetween(l.from, to) < 7 ? `, ${weekday(l.from)} से ${weekday(to)}` : ''}${guess}`; // over several weeks "Tuesday to Saturday" would say something else
 }
-/** The same in few letters for the list by state: "23 मई 2027 (संभावित)", "मार्च 2027", and for an exam that has begun "31 दिसं तक". */
+/** The same in few letters for the list by state: "23 May 2027 (संभावित)", "Mar 2027", and for an exam that has begun "31 Dec तक". */
 function examShort(ctx, l) {
   const year = (s) => (s.slice(0, 4) === ctx.today.slice(0, 4) ? '' : ` ${s.slice(0, 4)}`),
-    day = (s) => (isMonth(s) ? HI_MONTHS[+s.slice(5) - 1] : shortDay(s)) + year(s);
+    day = (s) => (isMonth(s) ? shortMonth(s) : shortDay(s)) + year(s);
   if (openEnd(l) && l.from < ctx.today) return `${day(l.from)} से${l.tentative ? ' (संभावित)' : ''}`;
   return `${l.from < ctx.today.slice(0, l.from.length) && l.to ? `${day(l.to)} तक` : day(l.from)}${l.tentative ? ' (संभावित)' : ''}`;
 }
@@ -250,7 +255,7 @@ export function examPage(ctx) {
 ${[...months].map(([m, own]) => html`<section class="lvl"><h2>${duo(`${EN_MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`, HI_MONTHS[+m.slice(5) - 1])}</h2><ul class="cal">${own.map((l) => line(l, m))}</ul></section>`)}`
           : html`<p class="empty">अभी किसी आने वाली परीक्षा की Exam Date हमारे पास नहीं है। सरकारी Notice आते ही यहीं दिखेगी। तब तक <a href="/sabhi-bharti/">खुली भर्तियाँ</a> देखें।</p>`
       }
-<p class="note">"संभावित" का मतलब: Notice में यह तारीख पक्की नहीं है, बदल सकती है। "से शुरू" का मतलब: परीक्षा कई दिन चलेगी, आखिरी दिन अभी Notice में नहीं है। कई दिन की परीक्षा में एक ही दिन लिखा हो, तो वह पहला दिन है। अपना दिन, समय और Exam Centre अपने Admit Card पर देखें। ${list.length ? `हर लाइन सरकारी Notice से मिलाई हुई है; सबसे पुराना मिलान ${dateHi(list.reduce((a, l) => (l.seen < a ? l.seen : a), list[0].seen))} का है। उसके बाद तारीख बदली हो सकती है, इसलिए Notice एक बार खोलकर देख लें।` : ''}</p>`,
+<p class="note">"संभावित" का मतलब: Notice में यह तारीख पक्की नहीं है, बदल सकती है। "से शुरू" का मतलब: परीक्षा कई दिन चलेगी, आखिरी दिन अभी Notice में नहीं है। कई दिन की परीक्षा में एक ही दिन लिखा हो, तो वह पहला दिन है। अपना दिन, समय और Exam Centre अपने Admit Card पर देखें। <i lang="en">"संभावित" means tentative: the notice does not call this date final. "से शुरू" means that the exam begins on this day and its last day is not in the notice yet. See your own day, time and exam centre on your admit card.</i> ${list.length ? `हर लाइन सरकारी Notice से मिलाई हुई है; सबसे पुराना मिलान ${dateHi(list.reduce((a, l) => (l.seen < a ? l.seen : a), list[0].seen))} का है। उसके बाद तारीख बदली हो सकती है, इसलिए Notice एक बार खोलकर देख लें।` : ''}</p>`,
     ),
   });
 }
@@ -270,7 +275,7 @@ export function offlinePage(ctx) {
         'You have not opened this page before, so there is no copy of it on your phone. Switch the internet on and open it again.',
       ],
       [],
-      html`<p class="note">जो Page आप पहले देख चुके हैं, वे Offline भी खुल सकते हैं। उनमें Last Date पुरानी हो सकती है।</p><section class="links2"><ul><li><a href="/">Home Page</a></li><li><a href="/sabhi-bharti/">सभी Jobs की List</a></li></ul></section>`,
+      html`<p class="note">जो Page आप पहले देख चुके हैं, वे Offline भी खुल सकते हैं। उनमें Last Date पुरानी हो सकती है। <i lang="en">Pages you have seen before can open offline too. A last date in them may be out of date.</i></p><section class="links2"><ul><li><a href="/">Home Page</a></li><li><a href="/sabhi-bharti/">सभी Jobs की List</a></li></ul></section>`,
     ),
   });
 }

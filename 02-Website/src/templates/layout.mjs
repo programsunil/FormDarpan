@@ -20,14 +20,14 @@ const MORE = [
   ['/admit-card/', 'Admit Card'],
   ['/result/', 'Result'],
   ['/search/', 'Search करें'],
-  ['/tools/', 'मेरी List और Tools'],
+  ['/tools/', 'My List, मेरी List और Tools'],
   ...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].name]),
   ['/last-date/', 'Last Date की List'],
   ['/exam-calendar/', 'Exam Calendar'],
-  ['/mere-liye/', 'मेरे लिए Jobs'],
+  ['/mere-liye/', 'Job Finder, मेरे लिए Jobs'],
   ['/tools/umar-calculator/', 'Age Calculator'],
   ['/tools/photo-resize/', 'Photo Resize करें'],
-  ['/asli-site/', 'असली सरकारी Website पहचानें'],
+  ['/asli-site/', 'Website Check, असली या नकली'],
 ];
 
 /** The way back: shown on every inner page. */
@@ -163,7 +163,7 @@ ${body}
 <p class="vh" id="said" role="status"></p>
 <footer class="foot"><div class="w">
 <div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी Notice पढ़कर Last Date, Posts और Qualification लिखते हैं और उसी Notice का Link देते हैं।</p>
-<p lang="en">Private website, not a government website. Check the official notice before you apply.</p>
+<p lang="en">${site.nameEn} is a private website, not a government website. Check the official notice before you apply. Dates can change: fill in the form and pay the fee only on the official website.</p>
 <p>तारीख बदल सकती है। Form और Fee हमेशा सरकारी Website पर ही भरें, और भरने से पहले Notice एक बार ज़रूर मिला लें।</p>
 ${
   Object.entries(site.social).some(([, u]) => u)
@@ -174,8 +174,8 @@ ${
 }</div>
 <nav aria-label="और Pages"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
 <nav aria-label="हमारे बारे में और नियम"><ul>
-<li><a href="/about/">About Us</a></li><li><a href="/editorial-policy/">जानकारी कैसे जाँचते हैं</a></li><li><a href="/correction-policy/">गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact और शिकायत</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookie और विज्ञापन नीति</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">Terms और शर्तें</a></li><li><a href="/copyright/">Copyright और हटाने का अनुरोध</a></li><li><a href="/accessibility/">सबके लिए आसान Website</a></li><li><a href="/advertise/">विज्ञापन दें</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
-<p class="end">© ${ctx.year} ${site.name}${counts ? html`. यह Page <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
+<li><a href="/about/">About Us</a></li><li><a href="/editorial-policy/">How We Check, जाँच का तरीका</a></li><li><a href="/correction-policy/">Corrections, गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact और शिकायत</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookie और विज्ञापन नीति</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">Terms और शर्तें</a></li><li><a href="/copyright/">Copyright, हटाने का अनुरोध</a></li><li><a href="/accessibility/">Accessibility, सबके लिए आसान</a></li><li><a href="/advertise/">Advertise, विज्ञापन दें</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
+<p class="end">© ${ctx.year} ${site.name} (${site.nameEn})${counts ? html`. यह Page <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
 </div></footer>
 </body>
 </html>`

@@ -2,15 +2,15 @@
 (() => {
   'use strict';
   const read = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
-  const rows = document.getElementById('rows'), none = document.getElementById('saved-none'), empty = none.textContent;
+  const rows = document.getElementById('rows'), none = document.getElementById('saved-none'), empty = [...none.childNodes];
   const news = (l) => document.getElementById('saved').replaceChildren(...l.map((x) => Lookup.item({ s: x.s, t: String(x.t).slice(0, 160) })));
   const run = async () => {
-    const posts = read('saved').filter((x) => x && /^[a-z0-9-]{1,90}$/.test(x.s)), keep = new Set(read('fd-list')); news(posts); none.className = 'empty'; none.textContent = empty;
+    const posts = read('saved').filter((x) => x && /^[a-z0-9-]{1,90}$/.test(x.s)), keep = new Set(read('fd-list')); news(posts); none.className = 'empty'; none.replaceChildren(...empty);
     if (!posts.length && !keep.size) { none.hidden = false; return; }
     none.hidden = false; none.textContent = 'List आ रही है…';
     try {
       const l = (await Lookup.vacancies(rows.dataset.src)).filter((v) => keep.has(v.i) || keep.has(v.p) || posts.some((x) => v.g === '/' + x.s + '/')); news(posts.filter((x) => !l.some((v) => v.g === '/' + x.s + '/')));
-      rows.replaceChildren(...l.map(Lookup.row)); none.hidden = posts.length + l.length > 0; none.textContent = posts.length + l.length ? empty : 'आपकी रखी हुई Jobs की Last Date निकल चुकी है।';
+      rows.replaceChildren(...l.map(Lookup.row)); none.hidden = posts.length + l.length > 0; if (posts.length + l.length) none.replaceChildren(...empty); else Lookup.tell(none, 'आपकी रखी हुई Jobs की Last Date निकल चुकी है।', 'The last date of the jobs you kept is over.');
     } catch { Lookup.failed(none, run); }
   };
   run();

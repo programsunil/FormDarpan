@@ -355,11 +355,25 @@ export const RESERVED = new Set([
 export const enText = (en) => [en?.title, en?.org, en?.lead, ...(en?.points ?? [])].filter(Boolean).join('\n');
 /** A translation may say nothing new: every number and every day of the English part has to stand in the Hindi post too. A wrong last date in one of two
     languages is worse than a missing one. */
+const EN_MON = `(${EN_MONTHS.map((m) => (m === 'May' ? m : `${m.slice(0, 3)}(?:${m === 'September' ? 't|' : ''}${m.slice(3)})?`)).join('|')})\\b\\.?`,
+  DAY_FIRST = new RegExp(`(?<![\\d.,])(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${EN_MON}(?:,? (\\d{4}))?`, 'g'),
+  MONTH_FIRST = new RegExp(`\\b${EN_MON} (\\d{1,2})(?:st|nd|rd|th)?\\b(?!,?\\d)(?:,? (\\d{4})\\b)?`, 'g'),
+  MONTH_ONLY = new RegExp(`(?<!\\d(?:st|nd|rd|th)?(?: of)? )\\b${EN_MON}(?! \\d{1,2}\\b)(?:,? (\\d{4}))?`, 'g'),
+  monthNo = (m) => EN_MONTHS.findIndex((x) => x.startsWith(m.slice(0, 3)));
+/** Every day named in an English text: [the words, day (0: only a month), month 0 to 11, year or '', place]. */
+export function daysIn(en) {
+  const out = [...en.matchAll(DAY_FIRST)].map((m) => [m[0], Number(m[1]), monthNo(m[2]), m[3] ?? '', m.index]);
+  for (const m of en.matchAll(MONTH_FIRST)) if (!out.some((x) => x[4] < m.index && m.index < x[4] + x[0].length)) out.push([m[0], Number(m[2]), monthNo(m[1]), m[3] ?? '', m.index]); // in "5 May 20 people" the day stands before
+  for (const m of en.matchAll(MONTH_ONLY))
+    if (m[2] || !/^May/.test(m[1]) || /\b(?:in|by|until|till|from|to|of|since|and) $/.test(en.slice(Math.max(0, m.index - 6), m.index))) out.push([m[0], 0, monthNo(m[1]), m[2] ?? '', m.index]); // "May" can be a verb
+  return out;
+}
 export function enFaults(p) {
   const out = [],
     en = enText(p.en),
     { en: _, changes, createdOn, updatedOn, publishedOn, checkedOn, reviseOn, ...rest } = p,
-    hi = JSON.stringify(rest),
+    // an address on the internet is full of numbers that say nothing about the post
+    hi = JSON.stringify({ ...rest, links: p.links.map(({ url, ...l }) => l), sources: p.sources.map(({ url, ...l }) => l) }),
     plain = (x) => x.replace(/(\d),(?=\d)/g, '$1'),
     numbers = (x) => plain(x).match(/\d+(?:\.\d+)?/g) ?? [],
     known = new Set(numbers(hi).flatMap((n) => [n, ...n.split('.')].flatMap((x) => [x, String(Number(x))]))); // "07.03.2027" also holds the day 7
@@ -368,18 +382,42 @@ export function enFaults(p) {
   if (/[<>]/.test(en)) out.push('English हिस्से में < या > नहीं चलता; "below" या "more than" लिखें');
   const strange = [...new Set(numbers(en).filter((n) => !known.has(n) && !known.has(String(Number(n)))))];
   if (strange.length) out.push(`English हिस्से में ${strange.slice(0, 6).join(', ')} लिखा है, जो हिंदी पोस्ट में कहीं नहीं है`);
-  // "18 January" needs "18 जनवरी", "18.01.2027" or 2027-01-18 in the post
-  const month = new RegExp(`(\\d{1,2})(?:st|nd|rd|th)? (${EN_MONTHS.join('|')})(?: (\\d{4}))?|(${EN_MONTHS.join('|')}) (\\d{1,2})\\b(?!\\d)`, 'g');
-  for (const m of en.matchAll(month)) {
-    const d = Number(m[1] ?? m[5]),
-      i = EN_MONTHS.indexOf(m[2] ?? m[4]),
-      y = m[3],
-      two = (n) => String(n).padStart(2, '0');
-    // a span such as "5 से 9 जनवरी 2027" names the month once
-    const near = new RegExp(`(?<!\\d)0?${d}(?!\\d)(?:[^\\n"]{0,24}?)${HI_MONTHS[i]}${y ? `(?:[^\\n"]{0,24}?)${y}` : ''}|${y || '\\d{4}'}-${two(i + 1)}-${two(d)}|(?<!\\d)0?${d}[./-]0?${i + 1}[./-]${y || '\\d{4}'}`);
-    if (!near.test(hi)) out.push(`English हिस्से में "${m[0]}" लिखा है, पर हिंदी पोस्ट में यह तारीख नहीं मिली`);
+  // "18 January" needs "18 जनवरी", "18.01.2027" or 2027-01-18 in the post; a span or a list ("5 से 9 जनवरी 2027", "5, 7 और 9 जनवरी") names the month once
+  const two = (n) => String(n).padStart(2, '0'),
+    GAP = `(?:[\\s,()–-]|\\d{1,2}(?!\\d)|से|और|या|तथा|व|एवं|को|तक|${HI_MONTHS.join('|')})`;
+  for (const [text, d, i, y] of daysIn(en)) {
+    const year = y || '\\d{4}',
+      near = new RegExp(
+        d
+          ? `(?<!\\d)0?${d}(?!\\d)${GAP}{0,12}?${HI_MONTHS[i]}${y ? `${GAP}{0,12}?${y}` : ''}|${year}-${two(i + 1)}-${two(d)}|(?<!\\d)0?${d}[./-]0?${i + 1}[./-]${year}`
+          : `${HI_MONTHS[i]}${y ? `${GAP}{0,12}?${y}` : ''}|${year}-${two(i + 1)}|\\d[./-]0?${i + 1}[./-]${year}`,
+      );
+    if (!near.test(hi)) out.push(`English हिस्से में "${text.replace(/[.,]$/, '')}" लिखा है, पर हिंदी पोस्ट में यह ${d ? 'तारीख' : 'महीना'} नहीं ${d ? 'मिली' : 'मिला'}`);
   }
+  for (const x of staleDays(p, `${p.en.title}. ${p.en.lead}`)) out.push(`English में Last Date की जगह "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; Last Date बदली हो तो English भी बदलें`);
   return [...new Set(out)];
+}
+/** A last date was moved in its field, and a sentence still names the old one. Of the days in a sentence about the end of the form one has to be a day of the post ("moved from 22 January to 5 February" is fine). */
+export function staleDays(p, en = '') {
+  const own = ['applyEnd', 'lateEnd', 'feeEnd', 'correctionEnd'].map((k) => p.dates[k]).filter(isDate).map((d) => d.slice(5)),
+    other = p.otherDates.map((d) => d.text).join('\n'),
+    fits = (d, i) => own.includes(`${String(i + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`) || new RegExp(`(?<!\\d)0?${d}(?!\\d)[^\\n]{0,24}?(?:${HI_MONTHS[i]}|[./-]0?${i + 1}[./-])`).test(other),
+    hiDays = new RegExp(`(?<!\\d)(\\d{1,2}) (${HI_MONTHS.join('|')})`, 'g');
+  if (en)
+    return en
+      .split(/(?<=[.;]) /)
+      .filter((s) => /\b(?:last date|closes?|closing date|(?:open|filled?|apply|form|forms) [^.;]{0,40}\b(?:until|till|up to))\b/i.test(s))
+      .flatMap((s) => {
+        const l = daysIn(s).filter((x) => x[1]);
+        return l.length && !l.some((x) => fits(x[1], x[2])) ? [l[0][0]] : [];
+      });
+  return `${p.title}। ${p.shortTitle}। ${p.titleHi}। ${p.summary}`
+    .split(/(?<=।) /)
+    .filter((s) => /Last Date/.test(s))
+    .flatMap((s) => {
+      const l = [...s.matchAll(hiDays)];
+      return l.length && !l.some((m) => fits(Number(m[1]), HI_MONTHS.indexOf(m[2]))) ? [l[0][0]] : [];
+    });
 }
 
 /** @returns {{errors: string[], warnings: string[]}} errors block publishing, warnings are shown to the editor */
@@ -402,6 +440,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (p.summary.length < 40) errors.push('छोटी जानकारी कम से कम 40 अक्षर की लिखें');
   if (enText(p.en)) errors.push(...enFaults(p));
   else if (p.status === 'published') warnings.push('English वाला हिस्सा खाली है; साइट हिंदी और English दोनों में है');
+  for (const x of staleDays(p)) warnings.push(`शीर्षक या छोटी जानकारी में Last Date के साथ "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; वहाँ भी नई तारीख लिखें`);
 
   p.practice.forEach((x, i) => {
     const n = `अभ्यास प्रश्न ${i + 1}`;
