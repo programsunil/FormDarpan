@@ -20,6 +20,7 @@ export const COLUMNS = [
   ['mode', 'आवेदन का तरीका'],
   ['applyStart', 'आवेदन शुरू'],
   ['applyEnd', 'आखिरी तारीख'],
+  ['lateEnd', 'Late Fee के साथ आखिरी तारीख'],
   ['notice', 'नोटिस का पता'],
   ['apply', 'आवेदन का पता'],
   ['advt', 'विज्ञापन संख्या'],
@@ -33,7 +34,7 @@ export const COLUMNS = [
 ];
 export const LABEL = Object.fromEntries(COLUMNS);
 const MAPS = { state: STATES, level: LEVELS, kind: KINDS, mode: MODES },
-  DATES = new Set(['applyStart', 'applyEnd', 'checkedOn', 'addedOn']);
+  DATES = new Set(['applyStart', 'applyEnd', 'lateEnd', 'checkedOn', 'addedOn']);
 const same = (s) =>
   String(s)
     .normalize('NFC')

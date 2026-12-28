@@ -55,6 +55,7 @@ Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
 | `status` | `draft` or `published` | Anything else becomes `draft` |
 | `sample` | boolean | Left out of the live site |
 | `featured` | boolean | |
+| `reviseOn` | date or empty | The day on which a sentence of this post grows old. From then on the build warns and the page "आज" of the panel names the post |
 | `noExam` | boolean | No written exam: chosen from marks or an interview. The status line then shows no "Admit Card" and "Exam" still to come and calls the last step Merit List |
 | `cancelled` | boolean | Recruitment cancelled; for `job` and `admission` it also hides the matching vacancy row |
 | `title` | text, 140 | At least 10; no `<` or `>`; warning above 75 |
@@ -67,7 +68,7 @@ Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
 | `exam` | text, 60 | Group key, for example `ssc-gd-2026` |
 | `totalPosts` | whole number or `null` | 0 or more, below 100 million |
 | `summary` | text, 600 | At least 40 |
-| `dates` | object: `applyStart`, `applyEnd`, `feeEnd`, `correctionEnd`, `admitDate`, `examDate`, `resultDate` | Valid and in order; most wrong orders are errors, two are warnings. Warning if over 730 days away |
+| `dates` | object: `applyStart`, `applyEnd`, `lateEnd` (last date with a late fee, after `applyEnd`), `feeEnd`, `correctionEnd`, `admitDate`, `examDate`, `resultDate` | Valid and in order; most wrong orders are errors, two are warnings. Warning if over 730 days away |
 | `tentative` | list of the date names above | Only for dates that are filled |
 | `otherDates` | up to 12 of `label` 120, `text` 160 | Both parts needed |
 | `fees` | up to 12 of `label` 160, `amount` 80 | Both parts needed. Text, not a number |
@@ -87,7 +88,7 @@ Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
 
 Errors block publishing, not saving a draft. Betting words and Japanese or Chinese text are errors (`SPAM` in `src/lib/util.mjs`); so are links to bare numbers or home-network names (`publicUrl()`).
 
-States: `draft` and `published`, in both directions; a post set back to `draft` leaves the site at the next publish. "Expired" is not stored: it is worked out from `applyEnd` (`stage()`). Not built: scheduled publishing, a separate review step, a reviewer name (there is one user).
+States: `draft` and `published`, in both directions; a post set back to `draft` leaves the site at the next publish. "Expired" is not stored: it is worked out from `applyEnd`, and after it from `lateEnd` (`stage()`; `lastDay()`, `isLate()`, `isShut()` in `src/lib/util.mjs`; the browser does the same in `app.js` and `lookup.js`). Not built: scheduled publishing, a separate review step, a reviewer name (there is one user).
 
 ## 3. Vacancies
 
@@ -108,6 +109,7 @@ States: `draft` and `published`, in both directions; a post set back to `draft` 
 | `advt` | text, 80 | Advertisement number |
 | `applyStart` | date | Not after `applyEnd` |
 | `applyEnd` | date | Needed unless `note` is filled; not over 400 days ahead |
+| `lateEnd` | date or empty | Last date with a late fee, after `applyEnd`. Until then the row stays, with this day and the words "Late Fee के साथ" |
 | `notice` | address, 900 | Required, `https://`, official host |
 | `apply` | address, 900 | Same rules if filled; warning if empty for `online` |
 | `note` | text, 220 | Shown to readers |

@@ -21,7 +21,7 @@ const TAGS = {
   head: {},
   title: {},
   body: { class: /^[a-z -]{1,40}$/ },
-  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|h\d\d?)$/ },
+  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|k late|h\d\d?)$/ },
   strong: { 'data-left': date },
   em: {},
   br: {},
@@ -80,6 +80,7 @@ const TAGS = {
     hidden: empty,
     'data-save': empty,
     'data-ics': date,
+    'data-late': date,
   },
   form: {
     class: any,
@@ -120,11 +121,12 @@ const TAGS = {
   header: { class: any },
   footer: { class: any },
   main: { id: /^main$/, class: any },
-  div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day },
+  div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day, 'data-late': date, 'data-then': any },
   dl: { class: any },
   ul: { class: any, id: /^(hits|saved|hosts|moved)$/ },
   li: {
     class: any,
+    'data-late': /^\d{4}-\d\d-\d\d \d{1,8}(,\d{4}-\d\d-\d\d \d{1,8})*$/,
     'data-h': /^(1|[a-z0-9.-]{4,80})$/,
     'data-now': /^[a-z0-9.-]{4,80}$/,
     'data-dead': yes,
@@ -142,7 +144,7 @@ const TAGS = {
   article: { class: any, 'data-slug': word, 'data-title': any },
   section: { class: any, id: /^(top|admit|result|help)$/, 'aria-label': any, 'aria-labelledby': word },
   nav: { class: any, id: /^pages$/, 'aria-label': any },
-  span: { class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day },
+  span: { class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day, 'data-late': date, 'data-fee': empty },
   time: { datetime: date },
   i: { lang: /^en$/ },
   p: {
@@ -152,6 +154,9 @@ const TAGS = {
     role: /^(status|alert)$/,
     hidden: empty,
     'data-end': date,
+    'data-guess': empty,
+    'data-late': date,
+    'data-then': any,
   },
   h1: heading,
   h2: heading,
@@ -288,6 +293,9 @@ const ROW = {
   h: 'number',
   x: 'string',
   f: 'string',
+  z: 'string', // last day with a late fee
+  j: 'number', // that day is the one that counts already
+  r: 'number', // and it is a guess
 };
 /** The list of vacancies for the browser: only known fields with known values, and links that lead to official sites or to our own pages. */
 function vacancyFile(f, s, files, listed, bad) {
@@ -312,8 +320,9 @@ function vacancyFile(f, s, files, listed, bad) {
       !Array.isArray(v.q) ||
       !v.q.length ||
       v.q.some((q) => !Object.hasOwn(QUALS, q)) ||
-      (v.h !== undefined && v.h !== 1) ||
-      [v.b, v.e, v.c].some((d) => d && !isDate(d)) ||
+      [v.h, v.j, v.r].some((x) => x !== undefined && x !== 1) ||
+      [v.b, v.e, v.c, v.z].some((d) => d && !isDate(d)) ||
+      (v.z && !(v.z > v.e)) ||
       /[<>]/.test(v.t);
     if (wrong) {
       bad(f, `अनजान या गलत चीज़ वाली भर्ती: ${id}`);

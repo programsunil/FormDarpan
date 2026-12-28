@@ -29,10 +29,12 @@ Do not run two full test runs at once: they compete for ports and time.
 | `realsite` | real-site check, exam calendar, search suggestions, offline page, channels |
 | `access` | reading aids, closed forms, keyboard, large letters |
 | `photo` | the photo tool in Edge without a window, through `tools/check-photo.mjs`; fails with a reason if there is no Edge or Chrome |
+| `exams` | file of the exam calendar, wrong days and addresses, old backups |
+| `latefee` | last date with late fee: post, lists, search, a page opened days later, Excel; the day for looking at a post again |
 | `calendar` | the calendar file that `app.js` makes: day, line ends, special signs, length of lines |
 | `vacancies`, `vacancies-admin` | list of vacancies on the site and in the panel, trash, Excel, bulk edit |
 | `auth`, `admin`, `editor` | login, panel routes, editor without loss |
-| `strict`, `harden`, `safety` | scan before publishing, headers, planted code and git settings, secrets, reserved addresses |
+| `strict`, `harden`, `safety`, `audit` | scan before publishing, headers, planted code and git settings, secrets, reserved addresses |
 | `publish`, `links` | sending, live check, restore, weekly link check |
 | `notices` | reading foreign lists, first and later rounds, refusals and faults, one round at a time, the panel part and its screen; with a stand-in for the internet |
 | `load`, `speed` | 5000 posts; 1,500 requests at once to a server on this computer |

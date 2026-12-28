@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { build } from '../build.mjs';
 import { sandbox, post, TODAY, ROOT } from './helpers.mjs';
 import { cleanPost, checkPost } from '../src/lib/content.mjs';
 import { scanFiles } from '../src/lib/scan.mjs';
+import { visit, LISTS } from './phone.mjs';
 
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const read = (d, f) => readFileSync(join(d, 'dist', f), 'utf8');
@@ -76,38 +77,7 @@ test('practice questions: checked, shown with the answer closed, marked as our o
   assert.match(s, /<details><summary>Answer देखें<\/summary><p><b>B: पटना<\/b>/); assert.ok(s.includes('ये 2 सवाल हमने अपने शब्दों में लिखे हैं। ये किसी आयोग के जारी किए हुए सवाल नहीं हैं।')); assert.doesNotMatch(s, /आने वाले पेपर/); assert.ok(!s.includes('<script>alert') && !/<details open/.test(s));
 });
 
-/** Just enough of a browser to open a finished page on another day: the page as a tree, the selectors our scripts use, a clock that can be set. */
-class El {
-  constructor(tag) { this.tag = tag; this.at = {}; this.kids = []; this.up = null; this.on = {}; this.dataset = new Proxy(this, { get: (e, k) => e.at['data-' + String(k)], set: (e, k, v) => { e.at['data-' + k] = String(v); return true; }, deleteProperty: (e, k) => delete e.at['data-' + k] }); }
-  get id() { return this.at.id ?? ''; } set id(v) { this.at.id = v; } get className() { return this.at.class ?? ''; } set className(v) { this.at.class = v; } get hidden() { return 'hidden' in this.at; } set hidden(v) { if (v) this.at.hidden = ''; else delete this.at.hidden; }
-  get checked() { return 'checked' in this.at; } set checked(v) { if (v) this.at.checked = ''; else delete this.at.checked; } get value() { return this.val ?? this.at.value ?? (this.tag === 'select' ? this.options[0]?.value : '') ?? ''; } set value(v) { this.val = v; } get name() { return this.at.name; }
-  get options() { return this.querySelectorAll('option'); } get selectedOptions() { return this.options.filter((o) => o.value === this.value); } get form() { return this.closest('form'); }
-  get classList() { const has = () => this.className.split(' ').filter(Boolean), set = (l) => { this.className = l.join(' '); }, add = (c) => set([...new Set([...has(), c])]), remove = (c) => set(has().filter((x) => x !== c)); return { add, remove, contains: (c) => has().includes(c), toggle: (c, w = !has().includes(c)) => { (w ? add : remove)(c); return w; } }; }
-  get children() { return this.kids.filter((k) => k instanceof El); } get firstElementChild() { return this.children[0] ?? null; } get lastElementChild() { return this.children.at(-1) ?? null; } get firstChild() { return this.kids[0] ?? null; } get parentNode() { return this.up; } get nextElementSibling() { const l = this.up?.children ?? []; return l[l.indexOf(this) + 1] ?? null; }
-  get textContent() { return this.kids.map((k) => (k instanceof El ? k.textContent : k)).join(''); } set textContent(t) { this.replaceChildren(String(t)); }
-  take(l) { return l.map((k) => { if (!(k instanceof El)) return String(k); k.remove(); k.up = this; return k; }); }
-  append(...l) { this.kids.push(...this.take(l)); } replaceChildren(...l) { for (const k of this.children) k.up = null; this.kids = []; this.append(...l); } remove() { if (this.up) { this.up.kids = this.up.kids.filter((k) => k !== this); this.up = null; } }
-  after(...l) { const p = this.up, n = p.take(l); p.kids.splice(p.kids.indexOf(this) + 1, 0, ...n); } replaceWith(...l) { this.after(...l); this.remove(); }
-  get text() { return this.textContent; } get hash() { return /#.*$/.exec(this.at.href ?? '')?.[0] ?? ''; } getAttribute(n) { return this.at[n] ?? null; } setAttribute(n, v) { this.at[n] = String(v); } removeAttribute(n) { delete this.at[n]; } addEventListener(n, f) { (this.on[n] ??= []).push(f); } getBoundingClientRect() { return { top: 0, bottom: 0 }; }
-  is(one) { return [...one.matchAll(/:not\(([^)]+)\)|(:checked)|\[([\w-]+)(?:=([^\]]*))?\]|\.([\w-]+)|#([\w-]+)|([\w]+)/g)].every(([, not, tick, a, v, c, id, tag]) => (not ? !this.is(not) : tick ? this.checked : a ? a in this.at && (v === undefined || this.at[a] === v) : c ? this.classList.contains(c) : id ? this.id === id : this.tag === tag)); }
-  matches(q) { return q.split(',').some((s) => { const parts = s.trim().replace(/\s*>\s*/g, ' >').split(' '); const go = (e, i) => { if (!e?.is || !e.is(parts[i].replace('>', ''))) return false; if (!i) return true; if (parts[i][0] === '>') return go(e.up, i - 1); for (let u = e.up; u; u = u.up) if (go(u, i - 1)) return true; return false; }; return go(this, parts.length - 1); }); }
-  closest(q) { let e = this; while (e && !e.matches(q)) e = e.up; return e; } under() { return this.children.flatMap((k) => [k, ...k.under()]); } querySelectorAll(q) { return this.under().filter((e) => e.matches(q)); } querySelector(q) { return this.querySelectorAll(q)[0] ?? null; }
-}
-const tree = (s) => {
-  const top = new El('#'), plain = (t) => t.replace(/&(quot|amp|lt|gt|#39);/g, (_, k) => ({ quot: '"', amp: '&', lt: '<', gt: '>', '#39': "'" })[k]); let here = top;
-  for (const [, shut, tag, at, text] of s.replace(/<!doctype[^>]*>|<script[\s\S]*?<\/script>/g, '').matchAll(/<(\/?)([a-z][a-z0-9]*)([^>]*)>|([^<]+)/g)) {
-    if (text) { here.kids.push(plain(text)); continue; } if (shut) { while (here.tag !== tag) here = here.up; here = here.up; continue; }
-    const e = new El(tag); for (const [, n, v = ''] of at.matchAll(/([\w:-]+)(?:="([^"]*)")?/g)) e.at[n] = plain(v); here.append(e); if (e.name && e.closest('form') && !(e.name in e.form)) e.form[e.name] = e; if (!/^(meta|link|input|br|img)$/.test(tag) && !at.endsWith('/')) here = e;
-  } return top;
-};
-/** Opens a page of the build on `day`, 9 o'clock in India, with what stands behind #, and lets its scripts run. */
-async function visit(files, page, day, hash = '', scripts = ['app.js']) {
-  const doc = tree(files.get(page).toString()), now = Date.parse(day + 'T03:30:00Z'), Clock = class extends Date { constructor(...a) { if (a.length) super(...a); else super(now); } static now() { return now; } };
-  Object.assign(doc, { createElement: (t) => new El(t), getElementById: (id) => doc.querySelector('#' + id), title: doc.querySelector('title').textContent });
-  const box = { document: doc, Date: Clock, URLSearchParams, URL, console, setTimeout: () => 0, clearTimeout() {}, addEventListener() {}, scrollTo() {}, navigator: { onLine: true, serviceWorker: { register: async (u) => { doc.worker = u; } } }, history: { replaceState() {} }, localStorage: { getItem: () => null }, location: { search: '', hash, hostname: 'test-portal.in', origin: 'https://test-portal.in', pathname: '/', protocol: 'https:' }, AbortSignal: { timeout: () => null }, IntersectionObserver: class { observe() {} disconnect() {} }, fetch: async (u) => ({ ok: true, json: async () => JSON.parse(files.get(u.slice(1)).toString()) }) }; box.window = box;
-  vm.createContext(box); for (const s of scripts) vm.runInContext(readFileSync(join(ROOT, 'src/assets', s), 'utf8'), box); await new Promise((r) => { setTimeout(r, 20); }); return doc;
-}
-const LISTS = ['app.js', 'lookup.js', 'list.js'], digits = (e) => Number(e.textContent.replace(/[^\d]/g, ''));
+const digits = (e) => Number(e.textContent.replace(/[^\d]/g, ''));
 /** Built on 5 January: two forms are over by the 8th, two are not. */
 const four = (t) => build({ root: sandbox(t, { posts: [['a', 'bihar', '2027-01-06', 100], ['b', 'uttar-pradesh', '2027-01-07', 200], ['c', 'bihar', '2027-01-20', 1200], ['d', 'bihar', '2027-02-20', 40]].map(([slug, state, applyEnd, totalPosts]) => post({ slug: 'test-' + slug, title: 'Test Board ' + slug, state, totalPosts, dates: { applyStart: '2027-01-01', applyEnd } })) }), write: false, today: TODAY }).files;
 const inSight = (e) => { for (let x = e; x; x = x.up) if (x.hidden) return false; return true; };
@@ -160,4 +130,18 @@ test('a paper form is never called "Apply Online": the row says "Form", in the p
   for (const hash of ['', '#state=bihar']) { const d = await visit(files, page, TODAY, hash, LISTS); assert.deepEqual(words(d, 'kagaz'), ['Notice', 'Form'], hash); assert.deepEqual(words(d, 'net'), ['Notice', 'Apply'], hash); }
   const own = files.get('test-board-clerk/index.html').toString(); assert.match(own, /<b lang="en">How to Apply<\/b>/); assert.doesNotMatch(own.slice(own.indexOf('<main')), /Apply Online/);
   const app = readFileSync(join(ROOT, 'src/assets/app.js'), 'utf8'); assert.match(app, /Form: 'Form देखें'/); assert.match(app, /'Form'\) \? 'Offline' : 'Online'/);
+});
+test('an age limit that stands in words, or that there is none: page and finder send the reader to the words and claim nothing', async (t) => {
+  const none = { min: 30, max: null, note: 'अधिकतम उम्र की कोई सीमा नहीं है।' }, { files } = build({ root: sandbox(t, { posts: [post({ age: none }), post({ slug: 'test-both', title: 'Test Board Both', age: { min: 18, max: 30, note: 'छूट नियम से।' } })] }), write: false, today: TODAY }), text = files.get('test-board-clerk/index.html').toString();
+  assert.match(text, /30 <i>साल से; पूरी बात नीचे पढ़ें<\/i>/); assert.doesNotMatch(text, /सीमा नीचे लिखी है/); const index = JSON.parse(files.get('search-index.json')); assert.deepEqual(index.map((p) => [p.s, !!p.y]).sort(), [['test-board-clerk', true], ['test-both', false]]);
+  const said = /p\.y\) li\.append\(make\('small', 'edge', '([^']+)'/.exec(readFileSync(join(ROOT, 'src/assets/finder.js'), 'utf8'))[1]; assert.equal(said, 'Age Limit की पूरी बात पोस्ट में लिखी है, Form भरने से पहले वहाँ पढ़ें।');
+});
+test('a row of the list that is too long is named by the build; an apprentice post without the mark is asked about', (t) => {
+  const row = { id: 'lamba', org: 'Test', orgHi: 'जाँच बोर्ड', title: 'Clerk', titleHi: 'क्लर्क', posts: 5, state: 'bihar', quals: ['12th'], kind: 'regular', level: 'state', mode: 'offline', applyEnd: '2027-02-01', notice: 'https://ssc.gov.in/n.pdf', checkedOn: '2027-01-02', note: 'क'.repeat(400) }, dir = sandbox(t, { posts: [] }); writeFileSync(join(dir, 'content/vacancies.json'), JSON.stringify({ items: [row] })); assert.match(build({ root: dir, write: false, today: TODAY }).warnings.join(), /भर्ती सूची, lamba: पूरा नहीं दिखेगा: note: 400/);
+  const asks = (o) => checkPost(cleanPost(post({ title: 'Railway Apprentice Online Form 2027', dates: { applyStart: '2027-01-01', applyEnd: '2027-01-20' }, ...o })), { today: TODAY }).warnings.filter((w) => /लिखित परीक्षा न हो/.test(w)).length; assert.deepEqual([asks({}), asks({ noExam: true }), asks({ dates: { applyStart: '2027-01-01', applyEnd: '2027-01-20', examDate: '2027-03-01' } }), asks({ title: 'Railway Group D Online Form 2027' })], [1, 0, 0, 0]);
+});
+test('search words: a short name is added to a page, not to what was typed; an ending belongs to its number, initials do not', () => {
+  const box = { document: {}, navigator: {}, Intl, URL, AbortSignal: { timeout: () => null } }; vm.createContext(box); vm.runInContext(readFileSync(join(ROOT, 'src/assets/lookup.js'), 'utf8') + ';this.L = Lookup;', box); const { plain, words, hits } = box.L, finds = (typed, text) => hits(plain(text), words(typed));
+  assert.ok(finds('bpsc cce', 'BPSC 72 वीं संयुक्त प्रतियोगिता परीक्षा')); assert.ok(finds('झारखंड संयुक्त प्रतियोगिता परीक्षा', 'झारखंड पारा-मेडिकल संयुक्त प्रवेश प्रतियोगिता परीक्षा')); assert.ok(finds('72 वीं bpsc', 'BPSC 72nd CCE')); assert.ok(finds('71 st bpsc', '71वीं BPSC')); assert.ok(finds('12 वीं पास', '12वीं पास'));
+  assert.ok(finds('svnit professor st', 'SVNIT Professor, 1 ST, 3 ST पद')); assert.ok(finds('तमिलनाडु वी ओ सी कृषि कॉलेज', 'तमिलनाडु 6-1-2027 वी.ओ.सी. कृषि कॉलेज')); assert.ok(!finds('cce', 'success rate'));
 });

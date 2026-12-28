@@ -16,10 +16,11 @@
   ],
   "exam": "mppsc-sse-2027",
   "totalPosts": 361,
-  "summary": "मध्य प्रदेश (MP) से बाहर के लोग भी Form भर सकते हैं, पर वे General माने जाएँगे: न आरक्षण, न उम्र की छूट, और Fee पूरी लगेगी। Deputy Collector, DSP और नायब तहसीलदार समेत 18 तरह के 361 पद हैं; Graduate और Final Year वाले भर सकते हैं। Form 8 जनवरी 2027 की रात 12 बजे तक है और Prelims 7 फरवरी 2027 को है।",
+  "summary": "मध्य प्रदेश (MP) से बाहर के लोग भी Form भर सकते हैं, पर वे General माने जाएँगे: न आरक्षण, न उम्र की छूट, और Fee पूरी लगेगी। Deputy Collector, DSP और नायब तहसीलदार समेत 18 तरह के 361 पद हैं; Graduate और Final Year वाले भर सकते हैं। Form 8 जनवरी 2027 की रात 12 बजे तक है (₹3,000 Late Fee के साथ 12 जनवरी तक) और Prelims 7 फरवरी 2027 को है।",
   "dates": {
     "applyStart": "2026-12-26",
     "applyEnd": "2027-01-08",
+    "lateEnd": "2027-01-12",
     "feeEnd": "2027-01-08",
     "correctionEnd": "2027-01-13",
     "admitDate": "2027-01-28",
@@ -548,6 +549,7 @@
     }
   ],
   "checkedOn": "2026-12-28",
+  "reviseOn": "2027-01-09",
   "checkedBy": "",
   "createdOn": "2026-12-28",
   "publishedOn": "2026-12-28",

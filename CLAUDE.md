@@ -23,7 +23,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 | Every link and button on phone and computer | `node tools/check-screen.mjs <folder> [page/ ...]` |
 | Small screens, big letters, keyboard, contrast | `node tools/check-access.mjs <folder> [--shots <folder>]` |
 | The panel itself, on a throwaway copy: phone, big letters, keyboard, contrast | `node tools/check-panel.mjs` |
-| Links in the posts | `node tools/check-links.mjs` |
+| Outside links: posts first, two minutes; with `--sab` every link of list and calendar too (about ten minutes, in the background) | `node tools/check-links.mjs [--sab]` |
 
 ## Never
 

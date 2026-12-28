@@ -1,4 +1,4 @@
-import { html, raw, dateHi, inr, isDate, daysBetween, langOf } from '../lib/util.mjs';
+import { html, raw, dateHi, inr, isDate, daysBetween, langOf, isLate, lastDay } from '../lib/util.mjs';
 import { STATES, STATES_EN, QUAL_NAME, QUALS } from '../lib/taxonomy.mjs';
 import { stage } from '../lib/content.mjs';
 
@@ -36,7 +36,7 @@ export function chip(ctx, p) {
   const s = stage(p, ctx.today);
   if (!s) return '';
   if (p.cancelled) return html`<span class="chip closed">${s.text}</span>`; // stays as it is, whatever the date
-  return html`<span class="chip ${s.key}" data-from="${p.dates.applyStart}" data-to="${p.dates.applyEnd}">${s.text.replace('आवेदन', 'Form')}</span>`;
+  return html`<span class="chip ${s.key}" data-from="${p.dates.applyStart}" data-to="${lastDay(p.dates, ctx.today)}"${isLate(p.dates, ctx.today) ? raw(' data-fee') : p.dates.lateEnd ? raw(` data-late="${p.dates.lateEnd}"`) : ''}>${s.text.replace('आवेदन', 'Form')}</span>`;
 }
 /** One line in a list of news: result, admit card, scheme ... */
 export function newsItem(ctx, p) {
@@ -45,12 +45,14 @@ export function newsItem(ctx, p) {
   return html`<li><a href="/${p.slug}/"><b${langOf(p.shortTitle || p.title)}>${p.shortTitle || p.title}</b><span>${rest.length && p.shortTitle ? rest.join(':').trim() : p.org}</span></a><p>${p.sample ? html`<span class="chip sample">नमूना</span> ` : ''}${chip(ctx, p) || (p.dates.resultDate && p.dates.resultDate <= ctx.today ? `जारी ${shortDay(p.dates.resultDate)}` : when >= ctx.today ? `Exam ${shortDay(when)}${p.tentative.includes('examDate') ? ' (संभावित)' : ''}` : '')}</p></li>`;
 }
 
+/** Said beside a form that is only taken with a late fee by now; app.js and lookup.js use the same words. */
+export const LATE = 'Late Fee के साथ';
 /** The yellow cell says how long there is still time. app.js says the same thing again with the day on the phone. */
 export function daysCell(ctx, r) {
   if (!isDate(r.applyEnd))
     return html`<p class="d far open"><b>${r.applyStart > ctx.today ? 'जल्द' : 'खुली'}</b><i>तारीख Notice में</i></p>`;
   const n = daysBetween(ctx.today, r.applyEnd);
-  return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'तक ही' : 'दिन'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
+  return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"${r.lateEnd ? raw(` data-late="${r.lateEnd}" data-then="${shortDay(r.lateEnd)}"${r.lateGuess ? ' data-guess' : ''}`) : ''}><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'तक ही' : 'दिन'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
 }
 export const KIND_SHORT = {
   regular: '',
@@ -98,7 +100,7 @@ export function row(ctx, r) {
     [name, hi] = rowNames(r);
   return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${STATES[r.state]}" data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
 ${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o">${sameState(r) ? '' : html`<b>${STATES[r.state]}</b>`}${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
 <p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">${r.mode === 'offline' ? 'Form' : 'Apply'}</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;
@@ -133,6 +135,9 @@ export const packed = (r) => {
       d: r.advt,
       g: r.page || '',
       p: r.was || '',
+      z: r.lateEnd || '',
+      j: r.late ? 1 : '',
+      r: r.lateGuess && (r.late || r.lateEnd) ? 1 : '',
       c: r.checkedOn || '',
       h: r.checkedBy === 'owner' ? 1 : '',
       f: r.find || '',

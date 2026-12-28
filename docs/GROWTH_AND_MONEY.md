@@ -2,7 +2,7 @@
 
 For the next developer or AI session. Covers requirement sections 16, 17 and 18, and the money side of 24. Domain and brand (03) and running costs in operation are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
-State on 27 December 2026: not online, no domain, no channel links set (`02-Website/site.config.json`, `social`), analytics off, ads off. So there is **no traffic, no follower and no income data**. Every number below is a project estimate, a price from a linked page, or arithmetic. None is a forecast.
+State on 27 December 2026: not online, no domain, six channels opened and linked on every page since 27 and 28 December (Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn; `02-Website/site.config.json`, `social`; Facebook left out), nothing posted in them yet, analytics off, ads off. So there is **no traffic, no follower and no income data**. Every number below is a project estimate, a price from a linked page, or arithmetic. None is a forecast.
 
 Checked on 27 December 2026 against branch `master-prompt`, commit `cf12b7b`. Places are named by file and function, because line numbers move.
 
@@ -13,7 +13,7 @@ Checked on 27 December 2026 against branch `master-prompt`, commit `cf12b7b`. Pl
 | Found | Google Search, channel messages, readers sharing a page | Pages built; Google and channels need the site online |
 | Useful | Vacancy list, posts, finder, age and photo tools, real-site check | Built: [PRODUCT](PRODUCT.md) |
 | Comes back | Saved list in the browser, calendar reminder, exam pages and exam calendar, plain links to the two channels under a post (`channels` in `02-Website/src/templates/post.mjs`) | Built; channel links appear only after they are filled in |
-| Opt-in subscriber | Following the Telegram or WhatsApp channel | Owner has to open the channels |
+| Opt-in subscriber | Following the Telegram or WhatsApp channel | Channels exist and are linked; the first messages come after the launch |
 | Paying customer | Nothing is sold | Not built, on purpose: [plan](../00-Yojana/01-kya-bana-rahe-hain.md) |
 
 ## 2. Channels: only three at first

@@ -1,5 +1,7 @@
 // Opens every outside link of the published posts, once a week. Government sites move, and a name they give up can end up
-// with somebody else, so a link that was right in one month can be wrong in the next.   node tools/check-links.mjs
+// with somebody else, so a link that was right in one month can be wrong in the next.
+//   node tools/check-links.mjs         as many as two minutes allow: the posts first, then those looked at longest ago
+//   node tools/check-links.mjs --sab   all of them, however long it takes
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { join, resolve, dirname } from 'node:path';
@@ -8,10 +10,12 @@ import { loadPosts } from '../src/lib/content.mjs';
 import { loadVacancies, checkVacancy } from '../src/lib/vacancies.mjs';
 import { checkExam, isOver, loadExams } from '../src/lib/exams.mjs';
 import { LINK_KINDS, officialKind, movedTo } from '../src/lib/taxonomy.mjs';
-import { hostOf, safeUrl, publicUrl, bodyLinks, plain } from '../src/lib/util.mjs';
+import { hostOf, safeUrl, publicUrl, bodyLinks, plain, isShut } from '../src/lib/util.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36';
+/** What our own reader says when a certificate is over, made for another name or signed by the site itself. A missing step in between is left to curl. */
+const EXPIRED = /^(CERT_HAS_EXPIRED|ERR_TLS_CERT_ALTNAME_INVALID|DEPTH_ZERO_SELF_SIGNED_CERT)$/;
 const titleOf = (b) => plain((/<title[^>]*>([^<]{1,300})/i.exec(b)?.[1] ?? '').replace(/\s+/g, ' ').trim()).slice(0, 120);
 
 /** First way: our own reader. Follows forwarding by hand and keeps cookies, because some sites loop without them.
@@ -122,6 +126,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
   const until = Date.now() + limit,
     skipped = new Map(),
     slow = new Map(); // the panel waits three minutes at most, so no new link is started after this
+  let late = 0; // left for the next run only because the time was over
   const domFile = join(root, 'official-domains.json'),
     listed = existsSync(domFile) ? JSON.parse(readFileSync(domFile, 'utf8')).domains.map((d) => d.domain) : [];
   const stateFile = join(root, 'data', 'links.json');
@@ -142,9 +147,10 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
     p.sources.forEach((s) => add(s.url, `स्रोत: ${s.name || hostOf(s.url)}`));
     for (const u of bodyLinks(p.body)) add(u, 'पोस्ट के अंदर');
   }
+  const first = new Set(where.keys()); // a post is read by most, so its links are looked at in every run
   for (const v of loadVacancies(join(root, 'content', 'vacancies.json'))) {
     // the open rows of the vacancy list; those that are over are not shown any more
-    if (v.hidden || (v.applyEnd && v.applyEnd < today.slice(0, 10)) || checkVacancy(v, { listed }).errors.length) continue; // a row with a mistake is not on the site, and its address may be anybody's
+    if (v.hidden || isShut(v, today.slice(0, 10)) || checkVacancy(v, { listed }).errors.length) continue; // a row with a mistake is not on the site, and its address may be anybody's
     for (const [u, n] of [
       [v.notice, 'नोटिस'],
       [v.apply, 'आवेदन'],
@@ -168,6 +174,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
       err = '';
     const site = new URL(url).host;
     if (Date.now() > until || slow.get(site) > 1) {
+      if (!(slow.get(site) > 1)) late++;
       skipped.set(site, (skipped.get(site) || 0) + 1);
       if (old[url]) state[url] = was;
       return;
@@ -181,7 +188,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
       const c = await curl(url, ok);
       if (c.exit === 28) slow.set(site, (slow.get(site) || 0) + 1);
       if (c.strange) r = { strange: c.strange };
-      else if (c.exit === 60) err = 'certificate';
+      else if (c.exit === 60 || (c.exit && EXPIRED.test(err))) err = 'certificate';
       else if (c.exit === 0 && c.code) {
         r = { title: '', ...c };
         err = '';
@@ -216,9 +223,9 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
     else if (was.title && r.html && !r.title) say(note, `पहले इस पेज का नाम "${was.title}" था, अब कोई नाम नहीं है। खोलकर देखें`);
     else if (was.title && r.title && was.title !== r.title) say(note, `पेज का नाम बदला है: "${was.title}" से "${r.title}"। खोलकर देखें`);
   };
-  // The links looked at longest ago come first, so none is left out for ever. One site gets at most two questions at a time; different sites are asked together.
+  // The posts come first, then the links looked at longest ago, so none is left out for ever. One site gets at most two questions at a time; different sites are asked together.
   const hosts = Map.groupBy(
-      [...where.keys()].sort((a, b) => (old[a]?.on ?? '').localeCompare(old[b]?.on ?? '')),
+      [...where.keys()].sort((a, b) => first.has(b) - first.has(a) || (old[a]?.on ?? '').localeCompare(old[b]?.on ?? '')),
       (u) => new URL(u).host,
     ),
     lanes = [...hosts.values()].flatMap((l) => [l.filter((_, i) => i % 2 === 0), l.filter((_, i) => i % 2)]).filter((l) => l.length);
@@ -243,15 +250,15 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
     join(root, 'data', 'links-last.json'),
     JSON.stringify({ on: today, total: where.size - left, skipped: left, never, all: where.size, bad: [...bad, ...still], note }, null, 1),
   );
-  return { ok: !bad.length, total: where.size - left, skipped: left, sites: [...skipped.keys()], bad, note };
+  return { ok: !bad.length, total: where.size - left, skipped: left, late, slow: [...slow].filter(([, n]) => n > 1).map(([h]) => h), sites: [...skipped.keys()], bad, note };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const r = await checkLinks(),
+    const r = await checkLinks(process.argv.includes('--sab') ? { limit: Infinity } : {}),
       show = (l) => l.map((x) => `- ${x.at}${x.more ? ` (और ${x.more} जगह)` : ''}\n  ${x.m}\n  ${x.url}`).join('\n');
     console.log(
-      `${r.total} लिंक खोले।${r.skipped ? ` ${r.skipped} लिंक छूट गए, क्योंकि साइट ने समय पर जवाब नहीं दिया: ${r.sites.join(', ')}। बाद में दोबारा जाँचें; जो छूटे हैं वे पहले देखे जाएँगे।` : ''}`,
+      `${r.total} लिंक खोले।${r.late ? ` एक बार में दो मिनट ही लगते हैं, इसलिए ${r.late} लिंक बचे। अगली बार पहले छपी पोस्ट के, फिर यही बचे हुए खुलेंगे। सारे एक साथ: node tools/check-links.mjs --sab` : ''}${r.slow.length ? ` इन साइटों ने समय पर जवाब नहीं दिया, कुछ घंटे बाद दोबारा जाँचें: ${r.slow.join(', ')}।` : ''}`,
     );
     if (r.bad.length) console.log(`\nठीक करें (${r.bad.length}):\n${show(r.bad)}`);
     if (r.note.length) console.log(`\nएक बार देख लें (${r.note.length}):\n${show(r.note)}`);

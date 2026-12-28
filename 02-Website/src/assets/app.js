@@ -6,34 +6,40 @@
   const made = $('.foot time')?.getAttribute('datetime') || ''; // the day this page was made
   let today; const days = (to) => Math.round((Date.parse(to) - Date.parse(today)) / 864e5);
 
+  const turned = new Set(); // rows that went on with the day of the late fee while this page was open
   /** Counts every "days left" again: the page may have been built days ago, or the reader comes back to it the next morning. */
   function count() {
     const phone = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), now = phone < made ? made : phone; if (now === today) return; today = now; let gone = 0; const lost = new Map(); // date in India; a clock that is behind the page is wrong
+    // After the usual last date the one with late fee counts, where there is one.
+    const turn = (el, k) => { const l = el.dataset.late; if (!l || days(el.dataset[k]) >= 0) return false; el.dataset[k] = l; delete el.dataset.late; return true; }, LATE = 'Late Fee के साथ';
     for (const el of $$('.chip[data-to]')) {
+      if (turn(el, 'to')) el.dataset.fee = '';
       const from = el.dataset.from, to = el.dataset.to;
       if (from && today < from) continue;
       let key = 'open', text = 'Form चालू';
       if (to) { const n = days(to); if (n < 0) { key = 'closed'; text = 'Form बंद'; } else { key = n <= 5 ? 'last' : 'open'; text = n === 0 ? 'आज आखिरी दिन' : n + ' दिन बाकी'; } }
-      el.className = 'chip ' + key; el.textContent = text;
+      el.className = 'chip ' + key; el.textContent = (el.dataset.fee !== undefined && key !== 'closed' ? 'Late Fee: ' : '') + text;
     }
     for (const c of $$('.d[data-end]')) {
+      if (turn(c, 'end')) { const t = $('time', c), who = $('.o', c.closest('li')); if (t) { t.dateTime = c.dataset.end; t.textContent = c.dataset.then; } if (who && !$('.late', who)) $('span', who).before(make('b', 'k late', LATE + (c.dataset.guess === undefined ? '' : ' (संभावित)')), ' '); turned.add(c.closest('li')); }
       const n = days(c.dataset.end); if (n < 0) { const s = c.closest('.lvl'); lost.set(s, (lost.get(s) || 0) + 1); c.closest('li')?.remove(); gone++; continue; }
       c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही' : 'दिन';
     }
     for (const s of $$('[data-left]')) { const n = days(s.dataset.left); s.textContent = n < 0 ? 'बंद हो गई' : n < 1 ? 'आज तक ही' : n + ' दिन बाकी'; }
-    for (const b of $$('[data-ics]')) if (days(b.dataset.ics) < 0) b.remove(); // nothing to be reminded of any more
+    for (const b of $$('[data-ics]')) { turn(b, 'ics'); if (days(b.dataset.ics) < 0) b.remove(); } // nothing to be reminded of any more
     // The chart of days on the home page: days that are over go, and the names "today" and "tomorrow" move on.
     for (const li of $$('.sky li[data-d]')) { const n = days(li.dataset.d); if (n < 0) li.remove(); else if (n < 2) $('span:not(.z)', li).textContent = n ? 'कल' : 'आज'; }
     // Numbers of an earlier day: the rows in sight are counted again, what cannot be counted here goes, and the big number says of which day it is.
     if (made && made < today) {
+      const first = (l) => l.some((li) => !turned.has(li)); // a row that only goes on with a late fee does not prove that those behind it are still there
       for (const s of $$('.lvl')) {
-        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length; if (!box) continue; if (i) { i.textContent = (s.classList.contains('cut') ? Number(i.textContent.replace(/\D/g, '')) - (lost.get(s) || 0) : n).toLocaleString('en-IN'); i.hidden = !n; }
+        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length, sure = s.classList.contains('cut') ? first($$('.rows>li', s)) : n; if (!box) continue; if (i) { i.textContent = (s.classList.contains('cut') ? Number(i.textContent.replace(/\D/g, '')) - (lost.get(s) || 0) : n).toLocaleString('en-IN'); i.hidden = !sure; }
         // "cut": the page carries only the first of them, the others stand in the full list behind a.more.
         if (!n) $('.rest', s)?.remove();
         if (!n) box.replaceWith(make('p', 'empty', s.classList.contains('cut') ? 'यहाँ दिखाई गई Jobs की Last Date निकल चुकी है। और खुली Jobs पूरी List में हैं।' : 'यहाँ की सब Jobs की Last Date निकल चुकी है।'));
       }
       // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.
-      const sum = $('.ph .count'); if (sum) { if ($('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
+      const sum = $('.ph .count'); if (sum) { if ($('.lvl.cut') ? first($$('.rows>li')) : $('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
       for (const a of $$('a.more')) a.textContent = a.textContent.replace(/\d[\d,]* /, '');
       for (const n of $$('.omr span,.steps5 a b,.states a b')) n.hidden = true;
       const head = $('.hero h1'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own
@@ -41,7 +47,7 @@
       if (sub) sub.hidden = true; if (soon && !$('.rows li', soon)) $('h2', soon).hidden = true;
     }
     const big = $('.big[data-big]');
-    if (big) { const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); if (n < 0) { big.classList.add('done'); for (const a of $$('.act [data-kind=apply]')) a.remove(); } }
+    if (big) { if (turn(big, 'big')) { $('.til', big).replaceChildren(LATE, make('br'), make('strong', '', big.dataset.then)); $('progress', big)?.remove(); $('.ends', big)?.remove(); } const n = days(big.dataset.big); big.classList.toggle('now', n < 1); $('b', big).textContent = n < 0 ? 'बंद' : n || 'आज'; $('p span', big).textContent = n < 0 ? 'हो चुका' : n < 1 ? 'आखिरी दिन' : 'दिन बाकी'; const bar = $('progress', big); if (bar) bar.value = Math.max(0, -days(big.dataset.from)); if (n < 0) { big.classList.add('done'); for (const a of $$('.act [data-kind=apply]')) a.remove(); } }
     for (const ol of $$('.route ol')) {
       let next = false;
       for (const li of $$('li[data-on]', ol)) { const past = li.dataset.on < today; li.className = past ? 'done' : next ? 'wait' : 'now'; if (!past) next = true; }
@@ -85,7 +91,7 @@
     const title = $('h3 a', li).textContent, id = li.id.slice(2), d = li.dataset, h = make('h2', '', title), shut = make('button', 'x', '\u00d7'), dl = make('dl'), cell = $('.d', li).cloneNode(true), note = $('.n', li), hi = $('.hi', li);
     h.id = 'one-h'; shut.type = 'button'; shut.setAttribute('aria-label', 'बंद करें'); shut.addEventListener('click', () => sheet.close());
     const links = $$('.l a', li), start = d.b && new Date(d.b).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-    for (const [k, v] of [['State', d.s], ['विभाग', $('.o span', li).textContent], ['Total Posts', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'Notice में देखें'], ['Qualification', $('.f span', li).textContent], ['Job Type', $('.k', li)?.textContent], ['Apply', $('.l span', li)?.textContent || (links.some((a) => a.textContent === 'Form') ? 'Offline' : 'Online')], ['Form शुरू', start], ['Advt No', d.a], ['Notice से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (d.h ? '' : ', कंप्यूटर से')]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
+    for (const [k, v] of [['State', d.s], ['विभाग', $('.o span', li).textContent], ['Total Posts', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'Notice में देखें'], ['Qualification', $('.f span', li).textContent], ['Job Type', $('.k:not(.late)', li)?.textContent], ['Late Fee', $('.k.late', li) && 'आम Last Date निकल चुकी है, अब Form Late Fee के साथ ही भरेगा'], ['Apply', $('.l span', li)?.textContent || (links.some((a) => a.textContent === 'Form') ? 'Offline' : 'Online')], ['Form शुरू', start], ['Advt No', d.a], ['Notice से मिलान', d.c && new Date(d.c).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (d.h ? '' : ', कंप्यूटर से')]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
     const keep = make('button', 'mini'), share = make('button', 'mini', 'Share करें'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'List में है, हटाएँ' : 'मेरी List में रखें'; }; keep.type = share.type = 'button';
     keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'इस ब्राउज़र में Save नहीं हो सका'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'List से हटा दिया' : 'मेरी List में रख दिया'); }); paint();
     share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));

@@ -2,7 +2,7 @@
 // The same check runs in the panel and in the build. A row with a mistake is left out and named; it never stops the site.
 import { readFileSync, existsSync } from 'node:fs';
 import { raise } from './shape.mjs';
-import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi } from './util.mjs';
+import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi, isLate, isShut, lastKey } from './util.mjs';
 import { STATES, QUALS, officialKind, unsafe, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 /** Kinds of vacancy, in the order they are shown. */
@@ -39,7 +39,7 @@ const str = (v, max) =>
 const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
 
 /** The search file holds one column per field, not one object per row: the names are not repeated 2,000 times and alike things stand side by side, so it packs a quarter smaller. An empty place is ''. */
-export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f'];
+export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f', 'z', 'j', 'r'];
 export function toColumns(list) {
   const odd = list.flatMap(Object.keys).find((k) => !COLUMNS.includes(k));
   if (odd) throw new Error(`toColumns: "${odd}" is missing in COLUMNS`); // a forgotten field must not get lost in silence
@@ -81,6 +81,7 @@ export function cleanVacancy(v) {
     advt: str(v.advt, LIM.advt),
     applyStart: str(v.applyStart, 10),
     applyEnd: str(v.applyEnd, 10),
+    lateEnd: str(v.lateEnd, 10),
     notice: str(v.notice, LIM.url),
     apply: str(v.apply, LIM.url),
     mode: pick(MODES, v.mode),
@@ -119,6 +120,7 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
   for (const [k, n] of [
     ['applyStart', 'शुरू होने की तारीख'],
     ['applyEnd', 'आखिरी तारीख'],
+    ['lateEnd', 'Late Fee के साथ आखिरी तारीख'],
     ['checkedOn', 'मिलान की तारीख'],
     ['addedOn', 'सूची में आने की तारीख'],
   ])
@@ -127,6 +129,10 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
   if (isDate(v.applyStart) && isDate(v.applyEnd) && v.applyStart > v.applyEnd) errors.push('आखिरी तारीख शुरू होने की तारीख से पहले की है');
   if (today && isDate(v.applyEnd) && daysBetween(today, v.applyEnd) > 400)
     errors.push(`आखिरी तारीख एक साल से ज़्यादा दूर है (${dateHi(v.applyEnd)}); साल जाँचें`);
+  if (v.lateEnd && !v.applyEnd) errors.push('Late Fee वाली आखिरी तारीख लिखी है, पर आम आखिरी तारीख खाली है');
+  if (isDate(v.lateEnd) && isDate(v.applyEnd) && v.lateEnd <= v.applyEnd) errors.push('Late Fee वाली आखिरी तारीख आम आखिरी तारीख के बाद की होनी चाहिए');
+  else if (isDate(v.lateEnd) && isDate(v.applyEnd) && daysBetween(v.applyEnd, v.lateEnd) > 200)
+    errors.push(`Late Fee वाली आखिरी तारीख आम आखिरी तारीख से बहुत दूर है (${dateHi(v.lateEnd)}); साल जाँचें`);
   if (!isDate(v.checkedOn)) errors.push('मिलान की तारीख लिखें');
   else if (today && v.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
   if (v.post && !isSlug(v.post)) errors.push('पूरी पोस्ट का पता सही नहीं है');
@@ -146,7 +152,7 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
     if (m) (m.dead ? errors : warnings).push(`${n}: ${host} पुराना पता है, नया ${m.to} है`);
   }
   if (v.mode === 'online' && !v.apply) warnings.push('ऑनलाइन आवेदन का पता नहीं है; पाठक को नोटिस से ढूँढ़ना पड़ेगा');
-  if (today && isDate(v.applyEnd) && v.applyEnd < today) warnings.push('आखिरी तारीख निकल गई; साइट पर नहीं दिखेगी');
+  if (today && isShut(v, today)) warnings.push('आखिरी तारीख निकल गई; साइट पर नहीं दिखेगी');
   return { errors, warnings };
 }
 
@@ -182,12 +188,14 @@ export function loadVacancies(file, cut = null) {
   return j.items.map(cleanVacancy);
 }
 
+/** After the usual last date a row goes on with the day of the late fee. `late` says so to the reader; lookup.js and app.js do the same on a later day. */
+const asOf = (v, today) => (isLate(v, today) ? { ...v, applyEnd: v.lateEnd, lateEnd: '', late: true } : v);
 /** Rows a reader may see today: checked, not hidden, not over. */
 export function openVacancies(all, { today, listed = [], warn = () => {} }) {
   const seen = new Set(),
     out = [];
   for (const v of all) {
-    if (v.hidden || (isDate(v.applyEnd) && v.applyEnd < today)) continue;
+    if (v.hidden || isShut(v, today)) continue;
     const { errors } = checkVacancy(v, { today, listed });
     if (seen.has(v.id)) errors.push('यही पहचान (id) दो बार है');
     if (errors.length) {
@@ -197,7 +205,7 @@ export function openVacancies(all, { today, listed = [], warn = () => {} }) {
     if (!v.applyEnd && daysBetween(v.checkedOn, today) > 21)
       warn(`भर्ती सूची, ${v.id}: आखिरी तारीख नहीं है और ${dateHi(v.checkedOn)} के बाद नहीं मिलाई गई`);
     seen.add(v.id);
-    out.push(v);
+    out.push(asOf(v, today));
   }
   return sortRows(out);
 }
@@ -229,7 +237,7 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       p.cancelled ||
       !['job', 'admission'].includes(p.type) ||
       (isDate(p.dates.applyEnd)
-        ? p.dates.applyEnd < today
+        ? isShut(p.dates, today)
         : !(p.dates.applyStart > today) && !(p.dates.applyStart && isDate(p.checkedOn) && daysBetween(p.checkedOn, today) <= 30))
     )
       continue;
@@ -240,15 +248,15 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       ['applyStart', 'Form शुरू होने की तारीख'],
       ['applyEnd', 'Last Date'],
     ]
-      .filter(([k]) => p.tentative.includes(k))
+      .filter(([k]) => p.tentative.includes(k) && !(k === 'applyEnd' && lastKey(p.dates, today) !== k)) // the usual day is over and no longer a guess
       .map(([, n]) => n)
       .join(' और ');
     const fee = guess
       ? `${guess} संभावित`
-      : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd
+      : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd && !p.dates.lateEnd // with a late fee there is a later day for paying too
         ? `Fee ${dateHi(p.dates.feeEnd)} तक ही जमा होगी`
         : '';
-    own.push({
+    const row = {
       id: p.slug,
       page: `/${p.slug}/`,
       org: p.org,
@@ -264,6 +272,8 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       advt: p.advtNo,
       applyStart: p.dates.applyStart,
       applyEnd: p.dates.applyEnd,
+      lateEnd: p.dates.lateEnd,
+      lateGuess: p.tentative.includes('lateEnd'),
       notice,
       apply: link(p, 'apply'),
       mode: twin?.mode || 'online',
@@ -273,7 +283,8 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       was: twin?.id || '',
       checkedOn: p.checkedOn,
       checkedBy: p.checkedBy,
-    });
+    };
+    own.push(asOf(row, today));
   }
   const slugs = new Set(posts.map((p) => p.slug));
   for (const v of vacancies)
