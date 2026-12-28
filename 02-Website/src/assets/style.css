@@ -340,7 +340,7 @@ details p{padding:0 0 14px}
 
 /* text pages, forms and tools */
 article .prose ul{list-style:none;padding:0}article .prose ol{padding-left:22px}
-.prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}article .en .prose ul{list-style:disc;padding-left:20px}.en .prose li{margin-top:9px}
+.prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}article .en .prose ul{list-style:disc;padding-left:20px}.en .prose li{margin-top:9px}article .en dd{flex:0 1 auto;min-width:0}
 .panel{display:grid;gap:18px;margin-top:18px;max-width:640px}.panel label,.panel legend{font-weight:700}.panel p>label{display:block;margin-bottom:6px}
 .panel input:not([type=checkbox]){width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border-radius:var(--r);background:var(--paper)}.panel input[type=file]{height:auto;padding:12px}
 .panel .inline{min-height:44px;display:flex;gap:10px;align-items:flex-start;font-weight:400}.inline input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--jam3)}

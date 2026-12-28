@@ -46,6 +46,7 @@ const VIEWS = [
 
 /** Every page of the site is opened once in these, only to see whether it moves sideways: what stands in a list changes daily, and a long date in it can push a page nobody has on a list. */
 const EVERY = [
+  { name: 'हर पेज, 320', w: 320, h: 640 },
   { name: 'हर पेज, 360', w: 360, h: 740 },
   { name: 'हर पेज, 390-kuchh-bade', w: 390, h: 844, font: 24 },
 ];
