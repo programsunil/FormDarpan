@@ -66,6 +66,14 @@
    "allowedOn": ""
   },
   {
+   "host": "ccmb.res.in",
+   "kind": "ask",
+   "words": "Links to the Centre for Cellular and Molecular Biology(CCMB) website by other websites/portals Prior permission is required before hyperlinks are directed from any website/portal to this site.",
+   "policy": "https://www.ccmb.res.in/website-policies/",
+   "readOn": "2026-12-28",
+   "allowedOn": ""
+  },
+  {
    "host": "chanda.nic.in",
    "kind": "ask",
    "words": "Prior permission is required before hyperlinks are directed from any website to this site.",
