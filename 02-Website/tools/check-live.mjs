@@ -29,6 +29,8 @@ const TRIAL_ROBOTS = 'User-agent: Googlebot|Disallow: /|User-agent: *|Allow: /';
 /** Seconds a browser may keep the answer without asking again. */
 const kept = (v) => (/no-store|no-cache/i.test(v) ? 0 : Number(/max-age=(\d+)/i.exec(v)?.[1] ?? 0));
 /** Read by the host itself and never served, or served only under another name. */
+/** Words of the waiting page a host can put before a site. Anyone can write them, so they are a hint and never an all-clear. */
+const WAITING = 'Checking your browser';
 const NOT_SERVED = new Set(['_headers', '_redirects', '.htaccess', '404.html']);
 
 export async function checkLive({
@@ -73,6 +75,22 @@ export async function checkLive({
         l.push(m);
       }
     };
+  // Faults that say "we got no answer" and not "the answer is wrong". If there is nothing else, the check is unfinished.
+  const soft = new Set(),
+    hold = (m) => {
+      soft.add(m);
+      tell(bad, m);
+    },
+    busy = () => hold('होस्टिंग ने एक साथ बहुत सारे सवाल रोक दिए (429)। यह अक्सर हैक नहीं होता; 15 मिनट बाद दोबारा जाँचें।'),
+    waiting = (where) => {
+      hold(`${where}: हमारे पेज की जगह "${WAITING}" लिखा पन्ना आया`);
+      hold(
+        'यह होस्टिंग का अपना पन्ना हो सकता है, या किसी हैकर का नकली पन्ना। ' +
+          (base.endsWith('.hostingersite.com')
+            ? 'इस परीक्षण वाले पते पर CDN बंद नहीं किया जा सकता; 15 मिनट बाद दोबारा जाँचें।'
+            : 'होस्टिंग के पैनल में देखें कि CDN बंद है, फिर दोबारा जाँचें। CDN बंद होने पर भी यही आए तो इसे हैक मानें।'),
+      );
+    };
   let asked = 0,
     looked = 0;
   try {
@@ -113,24 +131,26 @@ export async function checkLive({
       asked++;
       try {
         const r = await get(path, h);
+        const body = Buffer.from(await r.arrayBuffer());
         if (r.status === 429) {
-          tell(bad, 'होस्टिंग ने एक साथ बहुत सारे सवाल रोक दिए (429)। यह हैक नहीं है; 15 मिनट बाद दोबारा जाँचें।');
+          busy();
+          continue;
+        }
+        if (body.includes(WAITING) && sha256(body) !== want) {
+          waiting(`${path} (${way})`);
           continue;
         }
         if (r.status !== 200) {
           bad.push(`${path} (${way}): ${r.status} आया, पेज नहीं खुला`);
           continue;
         }
-        const body = Buffer.from(await r.arrayBuffer());
         if (sha256(body) !== want) {
           // The trial address of Hostinger packs pictures anew, and that cannot be switched off there.
           const known =
             !real &&
             base.endsWith('.hostingersite.com') &&
             (f.endsWith('.png') || (f === 'robots.txt' && body.toString().trim().split(/\s*\n\s*/).join('|') === TRIAL_ROBOTS));
-          if (body.includes('Checking your browser'))
-            tell(bad, 'होस्टिंग पेज की जगह अपना "Checking your browser" पन्ना दिखा रही है। यह हैक नहीं है; होस्टिंग के पैनल में CDN बंद करें।');
-          else (known ? note : bad).push(`${path} (${way}): हमारी बनाई फाइल से अलग है`);
+          (known ? note : bad).push(`${path} (${way}): हमारी बनाई फाइल से अलग है`);
         }
         headers(r.headers, path, isPage);
       } catch (e) {
@@ -148,34 +168,63 @@ export async function checkLive({
   try {
     const lost = markOf('404.html'),
       read = async (p) => {
-        const r = await get(p, WAYS['मोबाइल']);
-        return { code: r.status, same: sha256(Buffer.from(await r.arrayBuffer())) === lost };
+        const r = await get(p, WAYS['मोबाइल']),
+          body = Buffer.from(await r.arrayBuffer());
+        // Only this one answer is left out, never the whole check: else one false waiting page would hide the rest.
+        if (r.status === 429) return busy();
+        if (body.includes(WAITING) && sha256(body) !== lost) return waiting(p);
+        return { code: r.status, same: sha256(body) === lost };
       };
     const none = await read(`/aisa-koi-page-nahin-${Math.floor(pick() * 1e9)}/`);
-    if (none.code !== 404 || !none.same)
+    if (none && (none.code !== 404 || !none.same))
       bad.push(`जो पेज है ही नहीं उस पर भी कुछ और खुल रहा है (${none.code})। हैक हुई साइट में ऐसे ही नकली पेज दिखते हैं।`);
     const gone = await get('/assets/nahin.0123456789.css', WAYS['मोबाइल']);
     if (gone.status !== 200 && kept(gone.headers.get('cache-control') || '') > 3600)
       bad.push('जो फाइल है ही नहीं उसका जवाब भी ब्राउज़र लंबे समय तक रखेगा; भेजते समय पेज बिना डिज़ाइन के अटक सकते हैं');
     for (const p of PRIVATE) {
       const r = await read(p);
-      if (r.code === 200 && !r.same) bad.push(`${p}: यह पता खुलना नहीं चाहिए`);
+      if (r?.code === 200 && !r.same) bad.push(`${p}: यह पता खुलना नहीं चाहिए`);
     }
-    if (base.startsWith('https://')) {
-      const r = await fetchFn(base.replace('https:', 'http:') + '/', { redirect: 'manual', signal: AbortSignal.timeout(20000) });
-      if (!(r.status >= 301 && r.status <= 308 && (r.headers.get('location') || '').startsWith('https://')))
-        bad.push('http:// वाला पता https:// पर नहीं भेज रहा');
+    // Both side doors are tried in every way: a changed one is often shown to phones or to people from Google only.
+    const host = new URL(base).host,
+      ours = new Set([host, 'www.' + host, host.replace(/^www\./, ''), new URL(site.url).host]),
+      door = (u, h) => fetchFn(u, { headers: h, redirect: 'manual', signal: AbortSignal.timeout(20000) }),
+      goes = (r, from) => {
+        const to = r.headers.get('location');
+        return r.status >= 301 && r.status <= 308 && to && URL.canParse(to, from) ? new URL(to, from) : null;
+      };
+    for (const [way, h] of base.startsWith('https://') ? Object.entries(WAYS) : []) {
+      const from = base.replace('https:', 'http:') + '/',
+        r = await door(from, h),
+        to = goes(r, from);
+      if (r.status === 429) busy();
+      else if (to && !ours.has(to.host)) bad.push(`${from} (${way}): किसी और की साइट पर भेज रहा है: ${plain(to.host).slice(0, 80)}`);
+      else if (to?.protocol !== 'https:') tell(bad, 'http:// वाला पता https:// पर नहीं भेज रहा');
     }
-    if (real && !new URL(base).host.startsWith('www.')) {
+    if (real && !host.startsWith('www.')) {
       const www = base.replace('https://', 'https://www.'),
-        r = await fetchFn(www + '/privacy-policy/', { redirect: 'manual', signal: AbortSignal.timeout(20000) }).catch(() => null);
-      if (!r) note.push(`${www} नहीं खुला। जो लोग www लिखकर आएँगे वे साइट तक नहीं पहुँचेंगे।`);
-      else if (!(r.status >= 301 && r.status <= 308 && r.headers.get('location') === base + '/privacy-policy/'))
-        note.push(`${www} मुख्य पते पर नहीं भेज रहा, इसलिए साइट दो पतों पर दिखेगी।`);
+        from = www + '/privacy-policy/';
+      for (const [way, h] of Object.entries(WAYS)) {
+        const r = await door(from, h).catch(() => null),
+          to = r && goes(r, from),
+          body = r?.status === 200 ? Buffer.from(await r.arrayBuffer()) : null;
+        if (!r) tell(note, `${www} नहीं खुला। जो लोग www लिखकर आएँगे वे साइट तक नहीं पहुँचेंगे।`);
+        else if (r.status === 429) busy();
+        else if (to && !ours.has(to.host)) bad.push(`${www} (${way}): किसी और की साइट पर भेज रहा है: ${plain(to.host).slice(0, 80)}`);
+        else if (to?.href === base + '/privacy-policy/') continue;
+        else if (to || (body && sha256(body) === markOf('privacy-policy/index.html')))
+          tell(note, `${www} मुख्य पते पर नहीं भेज रहा, इसलिए साइट दो पतों पर दिखेगी।`);
+        else if (body?.includes(WAITING)) waiting(`${www} (${way})`);
+        else if (body) bad.push(`${www} (${way}): हमारा पेज नहीं, कुछ और खुल रहा है`);
+        else tell(note, `${www} नहीं खुला (${r.status})। जो लोग www लिखकर आएँगे वे साइट तक नहीं पहुँचेंगे।`);
+      }
     }
   } catch (e) {
     bad.push('बाकी जाँच पूरी नहीं हुई: ' + e.message);
   }
+
+  if (real && bad.length && bad.every((x) => /^\/\S+\.png \(/.test(x)))
+    note.push('सिर्फ तस्वीरें अलग हैं। पहले देखें कि होस्टिंग का CDN बंद है, क्योंकि वह तस्वीरें अपने-आप छोटी कर देता है।');
 
   // A stolen GitHub login shows up as files there that we never made.
   if (existsSync(join(dir, '.git'))) {
@@ -194,7 +243,7 @@ export async function checkLive({
         bad.push(`GitHub की कॉपी हमारी कॉपी से अलग है: ${[...t.changed, ...t.missing].slice(0, 10).join(', ')}`);
     }
   }
-  return { ok: !bad.length, asked, looked, bad, note };
+  return { ok: !bad.length, unfinished: bad.length > 0 && bad.every((x) => soft.has(x)), asked, looked, bad, note };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -221,7 +270,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(
       r.ok
         ? `जाँचे गए सभी ${r.looked} पेज और फाइलें ठीक हैं (${r.asked} बार देखा)। हर बार अलग पेज चुने जाते हैं।\nकिसी ने बिल्कुल नए पते पर पेज जोड़ा हो तो वह यहाँ नहीं दिखेगा; उसके लिए Google Search Console में "Pages" और "Security issues" भी देखें।`
-        : `गड़बड़ी मिली:\n${r.bad.slice(0, 30).join('\n')}\n\nअभी-अभी भेजा है तो 5 मिनट बाद दोबारा जाँचें। फिर भी यही आए तो 06-Security की "हैक हो जाए तो" गाइड खोलें।`,
+        : r.unfinished
+          ? `जाँच पूरी नहीं हुई, इसलिए अभी न ठीक कह सकते हैं न खराब:\n${r.bad.slice(0, 30).join('\n')}\n\n15 मिनट बाद दोबारा जाँचें। दूसरी बार भी यही आए तो Claude को दिखाएँ।`
+          : `गड़बड़ी मिली:\n${r.bad.slice(0, 30).join('\n')}\n\nअभी-अभी भेजा है तो 5 मिनट बाद दोबारा जाँचें। फिर भी यही आए तो 06-Security की "हैक हो जाए तो" गाइड खोलें।`,
     );
     process.exitCode = r.ok ? 0 : 1;
   } catch (e) {

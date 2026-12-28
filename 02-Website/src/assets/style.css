@@ -104,7 +104,7 @@ button{cursor:pointer}
 .news li a::after{content:"";position:absolute;inset:0}
 .news li a b{display:block;line-height:1.5}
 .news li a span{display:block;color:var(--mute);font-size:.9375rem;line-height:1.5}
-.news li>p{font-weight:600;font-size:.9375rem;text-align:right;max-width:9.5em}.news li>.edge{grid-column:1/3}
+.news .chip{white-space:normal}.news li>p{font-weight:600;font-size:.9375rem;text-align:right;max-width:9.5em}.news li>.edge{grid-column:1/3}
 
 /* the row: how many days, what, how many, who, where */
 .rows{margin:12px -16px 0;border-top:1px solid var(--line)}
@@ -335,7 +335,7 @@ details p{padding:0 0 14px}
 .cal p{color:var(--mute);font-size:.9375rem;line-height:1.5}.cal .n{color:var(--ink)}
 .cal li>a{grid-area:1/2;display:flex;align-items:center;min-height:44px;margin:-9px 0;font-size:.9375rem;font-weight:700}
 .by{columns:20em;column-gap:40px}.by dt{padding-top:14px;font-weight:700;break-after:avoid}.by dd{break-inside:avoid}.by b{white-space:nowrap}
-/* On the smallest phones, and with letters twice as big, a date with "(संभावित)" may take two lines. */
+/* On the smallest phones, and with letters twice as big, a date with "(संभावित)" may take two lines. In the narrow right column of our posts always. */
 @media (max-width:22em){.chip,.by b{white-space:normal}.by b{flex:none;max-width:45%}.by i{min-width:0;overflow-wrap:anywhere}}
 
 /* text pages, forms and tools */
@@ -368,9 +368,9 @@ html{scroll-padding-bottom:calc(var(--bar) + 12px)}
 @media (max-width:374px){.hero h1 b{font-size:4.25rem}.hero h1{font-size:1.25rem}.notgov{font-size:.8125rem}.l a,.l span{padding:0 6px}.rows>li{grid-template-columns:62px 1fr auto}
 .d{grid-row:1/4}.f{grid-column:2/4;padding-bottom:0}.l{grid-column:2/4;margin-top:-4px;padding-left:7px}.rows>li::after{left:62px}}
 /* The reader has made the letters of the browser much bigger (em here is that size): things go below each other instead of over each other. */
-@media (max-width:19.5em){.by b{flex:0 1 auto;max-width:none}.top>.w,.hero h1,.big,.stamp,.pair{flex-wrap:wrap}.hero h1 span,.brand,.o,.rows .hi,.rows .n,.f span,.crumbs{white-space:normal}.hero h1 b{font-size:min(5.25rem,24vw)}
+@media (max-width:19.99em){.by b{flex:0 1 auto;max-width:none}.top>.w,.hero h1,.big,.stamp,.pair{flex-wrap:wrap}.hero h1 span,.brand,.o,.rows .hi,.rows .n,.f span,.crumbs{white-space:normal}.hero h1 b{font-size:min(5.25rem,24vw)}
 .tabs a,.hm{font-size:min(.8125rem,3.5vw)}.sky li{width:3.2em}.sky b i{white-space:nowrap;inset-inline:-1em}.strip a{height:auto;min-height:64px}.ask input{height:auto;min-height:58px;min-width:0;padding-left:44px}.ask button{padding:0 10px;height:auto;min-height:46px}
-.d{grid-row:1/4;min-width:0}.d b,.d.now b{font-size:1.25rem}.d i,.d time{font-size:.7rem;white-space:normal}.f,.l{grid-column:2/4;flex-wrap:wrap;margin-top:0}.rows>li{grid-template-columns:70px minmax(0,1fr) auto}.t h3{-webkit-line-clamp:none;display:block}
+.d{grid-row:1/4;min-width:0}#one .d{flex-wrap:wrap}#one .d time{white-space:normal}.rows .d b{font-size:1.25rem}.rows .d i,.rows .d time{font-size:max(.7rem,min(.875rem,17.5px));white-space:normal}.f,.l{grid-column:2/4;flex-wrap:wrap;margin-top:0}.rows>li{grid-template-columns:70px minmax(0,1fr) auto}.t h3{-webkit-line-clamp:none;display:block}
 .omr,.omrs{grid-template-columns:repeat(3,minmax(0,1fr))}.states ul,.links2 ul,.foot ul,.nums,.line li,.big,.keys,.keys.two,.cal li{grid-template-columns:minmax(0,1fr)}.cal li>a{grid-area:auto;margin:0}.news li{grid-template-columns:minmax(0,1fr)}.news li>p{max-width:none;text-align:left}.big progress,.ends{grid-column:1}.act{position:static}.pay div{flex-wrap:wrap}.pay dd{flex:0 1 auto;text-align:left}.states a,.steps5 a,.links2 a{flex-wrap:wrap}}
 @media (max-width:11em){.omr,.omrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* far zoomed in, or a phone held sideways: the bars leave the room to the text */

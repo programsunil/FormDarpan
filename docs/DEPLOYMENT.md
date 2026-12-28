@@ -49,7 +49,11 @@ About two minutes after sending, run "live check" in the panel, or `node tools/c
 - home, privacy page, every file that is not HTML, and 10 other pages at random;
 - each page asked for in four ways: computer, phone, arriving from Google, Google itself (`WAYS`);
 - security headers, cookies, forced moves;
-- a missing address must give our 404 page, private addresses must not open, http must lead to https;
+- a missing address must give our 404 page, private addresses must not open;
+- http and `www`, asked in the same four ways, must lead to our own address; a move to a foreign one is a fault, a site that opens under two addresses a note;
+- pages, `sw.js` and the answer for a missing file must not be kept longer than an hour (`Cache-Control`); no ban for Google (`X-Robots-Tag`) at the real address;
+- at a trial address of Hostinger repacked PNG files and the host's own `robots.txt` are only a note;
+- when nothing came but "too many questions" (429) or a waiting page of the host, the check calls itself unfinished instead of naming the guide for a hacked site. Such words are never taken as an all-clear, because a hacker can write them too;
 - files on GitHub that we did not send, after a look for foreign git settings.
 
 A pass is a sample, not every page. Then open the changed post on a phone with mobile data.
