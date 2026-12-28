@@ -9,6 +9,8 @@ import { codeMark, identity, testMark } from './mark.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'),
   note = join(ROOT, 'data', 'tests.json');
 const SLOW = ['load', 'publish', 'strict', 'harden', 'pages', 'admin']; // the long ones first, so that they do not wait at the end
+/** A test that waits for ever is stopped after four minutes and named; the longest one needs about one. */
+const LIMIT = '--test-timeout=240000';
 const rank = (f) => {
   const i = SLOW.indexOf(f.split('.')[0]);
   return i < 0 ? 99 : i;
@@ -23,7 +25,7 @@ let pass = 0;
 const one = (f) =>
   new Promise((done) => {
     let out = '';
-    const p = spawn(process.execPath, ['--test', join('tests', f)], { cwd: ROOT, windowsHide: true });
+    const p = spawn(process.execPath, ['--test', LIMIT, join('tests', f)], { cwd: ROOT, windowsHide: true });
     for (const s of [p.stdout, p.stderr])
       s.on('data', (d) => {
         out += d;
