@@ -2,6 +2,10 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-29, 18 more vacancies
+
+- **List:** 18 new rows, each read twice (11 in Bihar, among them seven of IIT Patna; Damoh medical college 52 posts; NIT Arunachal, APCRDA, Daman, SGPGI, NPC, IIT Ropar), now 2,344 rows with 79,077 posts. 68 vacancies that closed on 28 and 29 December were looked at again: OCAC Software Engineer extended to 4 January, ILBS walk-in next on 7 January, six sites could not be read. New official addresses: iitp.ac.in, nalandauniv.edu.in (both in the government's list igod.gov.in).
+
 ## 2026-12-28, second independent reading, words in posts
 
 - **Words:** posts and the remarks of 1,641 vacancies use the everyday job words in English letters too (Form, Fee, Notice, Last Date). No number, date or address changed. Search takes both spellings of 13 more words (fee and फीस, interview and इंटरव्यू, last date and आखिरी तारीख).
