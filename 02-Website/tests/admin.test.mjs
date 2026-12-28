@@ -467,9 +467,10 @@ test('a free host that got into the list can always be taken out, and the panel 
   for (const d of ['google.co.in', 'docs.google.co.in', 'forms.microsoft.com', 'zfrmz.in', 'onedrive.com', 'bit.ly', 'in']) assert.ok(sharedHost(d), d);
 });
 test('a form that is taken with a late fee stays open in the list of posts and on the first page; a post whose day has come is named there; an unknown name stops preview and Telegram', async (t) => {
-  const { call, root, send, auth } = await panel(t), get = async (n) => (await send('GET', '/api/' + n, { headers: auth })).json, day = todayIST();
+  let asked = 0; const { call, root, send, auth } = await panel(t, { fetchFn: async () => { asked++; throw new Error('no net'); } }), get = async (n) => (await send('GET', '/api/' + n, { headers: auth })).json, day = todayIST();
   const a = (await call('save', { post: { ...good({ dates: { applyStart: add(-20), applyEnd: add(-2), lateEnd: add(3) } }), reviseOn: day, status: 'published' } })).json; assert.equal(a.post?.reviseOn, day, a.error); const mine = (await get('state')).posts.find((p) => p.slug === a.post.slug); assert.deepEqual([mine.end, mine.late], [add(3), true]);
   const T = await get('today'); assert.deepEqual(T.closing.map((p) => [p.slug, p.end]), [[a.post.slug, add(3)]]); assert.deepEqual(T.revise.map((p) => [p.slug, p.revise]), [[a.post.slug, day]]);
   const later = (await call('save', { post: { ...a.post, reviseOn: add(1) }, was: a.post.slug, rev: a.rev })).json; assert.equal(later.post?.reviseOn, add(1), later.error); assert.deepEqual((await get('today')).revise, []);
   const f = join(root, 'content/posts', a.post.slug + '.json'), j = JSON.parse(readFileSync(f, 'utf8')); writeFileSync(f, JSON.stringify({ ...j, tentative: ['applyend'] })); const odd = (await call('get', { slug: a.post.slug })).json.post; const no = await call('preview', { post: odd, was: a.post.slug }); assert.equal(no.code, 400); assert.match(no.json.error, /पैनल नहीं जानता/);
+  await call('settings', { prefs: { telegramChat: '@mychannel', backupDir: '' } }); assert.equal((await call('telegram-token', { token: '123456789:' + 'A'.repeat(35) })).code, 200); const sent = await call('telegram', { slug: a.post.slug, text: 'नमस्ते' }); assert.equal(sent.code, 400); assert.match(sent.json.error, /पैनल नहीं जानता/); assert.equal(asked, 0, 'nothing went out');
 });

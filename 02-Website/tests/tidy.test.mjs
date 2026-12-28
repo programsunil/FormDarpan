@@ -1,9 +1,10 @@
 // Small house rules a machine can check without a package: nothing imported in vain, nothing left over from searching for a fault.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT } from './helpers.mjs';
+import { ROOT, sandbox } from './helpers.mjs';
 
 const inside = (dir, ending) => readdirSync(join(ROOT, dir)).filter((f) => ending.test(f)).map((f) => `${dir}/${f}`);
 const programs = ['build.mjs', 'preview.mjs', ...['src/lib', 'src/templates', 'admin', 'tools', 'tests'].flatMap((d) => inside(d, /\.mjs$/))];
@@ -29,4 +30,11 @@ test('house rules: no program imports a name it does not use, and no debugger or
   assert.deepEqual(programs.flatMap((f) => idle(read(f)).map((n) => `${f}: ${n}`)), []);
   assert.deepEqual([...programs, ...screens].filter((f) => /^\s*debugger\b/m.test(read(f))), []);
   assert.deepEqual(screens.filter((f) => /\bconsole\.(log|debug|table)\(/.test(read(f))), [], 'nothing is printed in the browser of a reader');
+});
+test('the program that runs all tests names a file that fails or hangs, ends, and writes no note', (t) => {
+  const dir = sandbox(t); cpSync(join(ROOT, 'tools'), join(dir, 'tools'), { recursive: true }); mkdirSync(join(dir, 'tests')); const put = (n, x) => writeFileSync(join(dir, 'tests', n + '.test.mjs'), "import test from 'node:test';\n" + x);
+put('theek', "test('ok', () => {});"); put('galat', "test('no', () => { throw new Error('x'); });"); put('khula', "test('open', async () => { setInterval(() => {}, 1000); await new Promise(() => {}); });"); put('chakkar', "test('loop', () => { for (;;); });");
+  const env = { ...process.env, RUN_TESTS_LIMIT: '3000' }, run = (e) => spawnSync(process.execPath, [join(dir, 'tools', 'run-tests.mjs')], { encoding: 'utf8', timeout: 60e3, windowsHide: true, env: e }), none = () => assert.ok(!existsSync(join(dir, 'data', 'tests.json')), 'no note'); delete env.NODE_TEST_CONTEXT;
+  const r = run(env); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /ठीक: theek/); for (const n of ['galat', 'khula', 'chakkar']) assert.match(r.stdout, new RegExp('गड़बड़: ' + n), n); assert.match(r.stdout, /3 फाइलों में गड़बड़/); none();
+  const idle = run({ ...env, NODE_TEST_CONTEXT: 'child-v8' }); assert.equal(idle.status, 1, 'inside another run Node starts no test at all: that is no pass'); assert.match(idle.stdout, /theek\.test\.mjs: एक भी टेस्ट नहीं चला/); none();
 });

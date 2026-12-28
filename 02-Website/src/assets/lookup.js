@@ -67,7 +67,7 @@ const Lookup = (() => {
   /** The file holds one column per field, which is lighter to send; here it becomes rows again. An empty place is ''. */
   const rowsOf = (c) => c.i.map((_, n) => { const v = {}; for (const k in c) if (c[k][n] !== '') v[k] = c[k][n]; return v; });
   /** After the usual last date a form goes on with the day of the late fee, where there is one. */
-  const turn = (v) => { if (v.z && v.e < now()) { v.e = v.z; v.z = ''; v.j = 1; } return v; };
+  const turn = (v) => { if (v.z && v.e < now()) { v.e = v.z; v.z = ''; v.j = 1; if (v.w === 'Last Date संभावित') v.w = ''; } return v; };
   let all;
   /** Every open vacancy, without those whose last date is over by now. */
   const vacancies = (src) => (all ||= read(src).then((c) => rowsOf(c).map(ready)).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !turn(v).e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one

@@ -4,7 +4,7 @@ Run in `02-Website`. Needs Node.js 24.7 or newer; the screen tools also need Edg
 
 | What | How | Time here |
 |---|---|---|
-| Everything, noted for the release question | `3-sab-test-chalayen.bat` or `node tools/run-tests.mjs` | 1 to 3 minutes; a test that hangs is stopped after four and named |
+| Everything, noted for the release question | `3-sab-test-chalayen.bat` or `node tools/run-tests.mjs` | 1 to 3 minutes; a test that hangs is stopped after four, its file a minute later, and named; a file in which no test ran counts as failed |
 | Everything, without the note | `node --test --test-concurrency=3 tests/` | about 75 seconds on a quiet computer |
 | One file | `node --test tests/<name>.test.mjs` | seconds; `load` and `publish` up to a minute |
 | Every link and button at 360, 768 and 1280 px | `node tools/check-screen.mjs <built folder> [page/ ...]` | half a minute for ten pages |

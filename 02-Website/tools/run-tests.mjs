@@ -9,8 +9,9 @@ import { codeMark, identity, testMark } from './mark.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'),
   note = join(ROOT, 'data', 'tests.json');
 const SLOW = ['load', 'publish', 'strict', 'harden', 'pages', 'admin']; // the long ones first, so that they do not wait at the end
-/** A test that waits for ever is stopped after four minutes and named; the longest one needs about one. */
-const LIMIT = '--test-timeout=240000';
+/** A test that waits for ever is stopped after four minutes and named; the longest one needs about one. An open server or an endless loop keeps
+    the program alive even then, so the whole file is ended a minute later. RUN_TESTS_LIMIT (milliseconds) is for our own test of this. */
+const LIMIT = Number(process.env.RUN_TESTS_LIMIT) || 240e3;
 const rank = (f) => {
   const i = SLOW.indexOf(f.split('.')[0]);
   return i < 0 ? 99 : i;
@@ -25,15 +26,25 @@ let pass = 0;
 const one = (f) =>
   new Promise((done) => {
     let out = '';
-    const p = spawn(process.execPath, ['--test', LIMIT, join('tests', f)], { cwd: ROOT, windowsHide: true });
+    const p = spawn(process.execPath, ['--test', '--test-force-exit', `--test-timeout=${LIMIT}`, join('tests', f)], { cwd: ROOT, windowsHide: true });
+    const end = setTimeout(() => {
+      out += `\n${f}: ${Math.round((LIMIT * 1.25) / 1000)} सेकंड में पूरा नहीं हुआ, इसलिए रोक दिया। इसमें कोई टेस्ट अटका है।\n`;
+      // its children too: the tests themselves run in one of them
+      if (process.platform === 'win32') spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => p.kill());
+      else p.kill('SIGKILL');
+    }, LIMIT * 1.25);
     for (const s of [p.stdout, p.stderr])
       s.on('data', (d) => {
         out += d;
       });
     p.on('close', (code) => {
-      pass += Number(/^\D*pass (\d+)/m.exec(out)?.[1] || 0);
-      console.log(`${code ? 'गड़बड़' : 'ठीक'}: ${f.replace('.test.mjs', '')}`);
-      if (code) bad.push([f, out]);
+      clearTimeout(end);
+      const n = Number(/^\D*pass (\d+)/m.exec(out)?.[1] || 0),
+        ok = code === 0 && n > 0; // a file in which nothing ran has proved nothing
+      pass += n;
+      if (code === 0 && !n) out += `\n${f}: एक भी टेस्ट नहीं चला।\n`;
+      console.log(`${ok ? 'ठीक' : 'गड़बड़'}: ${f.replace('.test.mjs', '')}`);
+      if (!ok) bad.push([f, out]); // the code is null when the file was ended
       done();
     });
   });

@@ -222,13 +222,14 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
   const used = new Set(),
     own = [],
     byNotice = new Map(),
-    byPost = new Map(vacancies.filter((v) => v.post).map((v) => [v.post, v]));
+    byPost = new Map(vacancies.filter((v) => v.post).map((v) => [v.post, v])),
+    byId = new Map(vacancies.map((v) => [v.id, v])); // the code of a post (`exam`) is the id of its short row, also when one address carries several notices
   for (const v of vacancies) {
     const k = place(v.state, v.notice);
     byNotice.set(k, byNotice.has(k) ? null : v);
   } // one address for several vacancies proves nothing
   for (const p of posts) {
-    const seen = byPost.get(p.slug) || (link(p, 'notification') && byNotice.get(place(p.state, link(p, 'notification'))));
+    const seen = byPost.get(p.slug) || (p.exam && byId.get(p.exam)) || (link(p, 'notification') && byNotice.get(place(p.state, link(p, 'notification'))));
     if (p.cancelled && ['job', 'admission'].includes(p.type)) {
       if (seen) used.add(seen);
       else warn(`${p.slug}: यह भर्ती रद्द है। देखें कि "भर्ती सूची" में इसी की छोटी लाइन तो नहीं बची`);

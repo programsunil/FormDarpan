@@ -36,7 +36,7 @@ Six readers read commit `7baa202`; every finding was tried to be refuted by anot
 | What | Ledger |
 |---|---|
 | Data file per state: due when the packed file passes 450 KB (about 2,750 vacancies). Storing it in columns brought 477 KB down to 357 KB with 2,180 vacancies; 379 KB with 2,271 on 28 December | 14-13 |
-| The very commit that goes online needs its own independent reading before the first sending. On 28 December the changes were read six times: 18, 11, 10, 10, 21 (nine about the program, twelve about texts and papers) and 12 findings, all repaired; the repairs of the last reading have tests but no second reader yet | 01-B9 |
+| The very commit that goes online needs its own independent reading before the first sending. On 28 and 29 December the changes were read seven times: 18, 11, 10, 10, 21 (nine about the program, twelve about texts and papers), 12 and 7 findings, all repaired; the repairs of the last reading have tests but no second reader yet | 01-B9 |
 | Exam Calendar: AFCAT, Gujarat board (no government page names their sites), Bihar Board 2027 (not out yet) | 02-C2 |
 | A list of leaked passwords, only with the owner's yes to a download; DAST when the site is online | 11-B2, 11-K1 |
 
