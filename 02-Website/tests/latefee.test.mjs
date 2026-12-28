@@ -1,7 +1,10 @@
 // A form that is taken some days longer with a late fee: post, lists, search file, a page opened on a later day, panel table.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { build } from '../build.mjs';
+import { createStore } from '../admin/store.mjs';
 import { isLate, isShut, lastDay } from '../src/lib/util.mjs';
 import { checkPost, cleanPost, stage } from '../src/lib/content.mjs';
 import { checkVacancy, cleanVacancy, openVacancies } from '../src/lib/vacancies.mjs';
@@ -38,6 +41,9 @@ test('a wrong late-fee day is refused, in a post and in a row, and the table for
   const says = (o) => checkPost(cleanPost(post({ dates: { ...D, ...o } })), { today: TODAY }).errors.join(), line = (o) => checkVacancy(cleanVacancy(row(o)), { today: TODAY }).errors.join();
   assert.equal(says({}), ''); assert.match(says({ lateEnd: '2027-01-06' }), /बाद की होनी चाहिए/); assert.match(says({ applyEnd: '' }), /खाली है/); assert.match(says({ lateEnd: '2027-02-31' }), /सही नहीं/); assert.equal(line({}), ''); assert.match(line({ lateEnd: '2027-01-05' }), /बाद की होनी चाहिए/); assert.match(line({ applyEnd: '', note: 'x' }), /खाली है/); assert.match(line({ lateEnd: 'kal' }), /सही नहीं/);
   const back = readTable(toCsv([cleanVacancy(row())])).rows[0].row; assert.deepEqual([back.applyEnd, back.lateEnd], [D.applyEnd, D.lateEnd]);
+});
+test('the panel does not clear away a row whose form is still taken with a late fee', (t) => {
+  const dir = sandbox(t); writeFileSync(join(dir, 'content/vacancies.json'), JSON.stringify({ items: [row()] })); const over = (d) => createStore(dir).vacancies(d).over; assert.equal(over('2027-01-08'), ''); assert.notEqual(over('2027-01-11'), '');
 });
 test('a post can name the day on which its sentences grow old: from that day the build says so', (t) => {
   const says = (reviseOn, today = TODAY) => build({ root: sandbox(t, { posts: [post({ reviseOn })] }), write: false, today }).warnings.filter((w) => /दोबारा देखने का दिन/.test(w)); assert.equal(says('').length, 0); assert.equal(says('2027-01-06').length, 0); assert.match(says('2027-01-05')[0], /test-board-clerk: लेख दोबारा देखने का दिन आ गया \(5 जनवरी 2027\)/); assert.equal(says('2027-01-06', '2027-01-09').length, 1);
