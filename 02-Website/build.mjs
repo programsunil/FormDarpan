@@ -158,7 +158,9 @@ export function build({
   const names = {};
   for (const f of readdirSync(join(root, 'src', 'assets'))) {
     if (!/^[a-z-]+\.(js|css)$/.test(f)) throw new Error(`src/assets/${f}: इस फोल्डर की हर फाइल सबको दिखती है। यहाँ सिर्फ .js और .css रखें`);
-    const body = readFileSync(join(root, 'src', 'assets', f));
+    // the remarks between the lines of the style file are for us, not for a reader's phone: 1 KB less
+    const raw = readFileSync(join(root, 'src', 'assets', f)),
+      body = f.endsWith('.css') ? Buffer.from(raw.toString('utf8').replace(/^\/\*[\s\S]*?\*\/\r?\n/gm, '')) : raw;
     if (f === 'sw.js') {
       put('sw.js', body);
       continue;

@@ -55,7 +55,11 @@ const look = async () => {
       bad.push(`छोटा बटन (${Math.round(b.height)}): ${name(e)}`);
   }
   scrollTo(0, 0);
+  // a part drawn only near the screen hides what sticks out of it; for the measuring it is plain again
+  const parts = document.querySelectorAll('.post>section');
+  for (const x of parts) x.style.contentVisibility = 'visible';
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('पेज दाएँ-बाएँ हिलता है');
+  for (const x of parts) x.style.contentVisibility = '';
   return { n, bad, at: location.href };
 };
 const walk = (d) =>

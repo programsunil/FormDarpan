@@ -55,8 +55,11 @@ const EVERY = [
 export const wide = () => {
   const d = document.documentElement,
     shut = [...document.querySelectorAll('details:not([open])')],
+    // The parts of a post are drawn only near the screen (content-visibility), and such a part hides what sticks out of it: for the measuring they are plain again.
+    parts = document.querySelectorAll('.post>section'),
     fold = (open) => {
       for (const x of shut) x.open = open;
+      for (const x of parts) x.style.contentVisibility = open ? 'visible' : '';
     };
   fold(true);
   if (d.scrollWidth <= d.clientWidth) {

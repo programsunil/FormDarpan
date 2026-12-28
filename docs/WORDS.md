@@ -20,7 +20,7 @@ The English of a post is written from the Hindi post, never from memory and neve
 4. A button or label is one short mixed phrase, never two languages side by side: "Notice पढ़ें".
 5. A state is written in both: `stateText('bihar')` gives "Bihar बिहार".
 6. A row of a vacancy has the English name as heading and the Hindi name below it (`rowNames()`); the state and the body stay Hindi.
-7. "निजी वेबसाइट, सरकारी नहीं" and every other warning that we are no government site stay in Hindi as they are.
+7. "निजी वेबसाइट, सरकारी नहीं" and every other warning that we are no government site stay in Hindi as they are; the English "Private, not government" stands below it at the top of every page, and the publishing scan asks for both.
 8. A page title for search engines begins with the English search words, has the Hindi ones behind them and stays near 65 characters.
 
 ## Words

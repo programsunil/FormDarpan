@@ -155,7 +155,7 @@ ${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(j
 <header class="top"><div class="w">
 <a class="brand" href="/">${mark}<span>${site.name}</span></a>
 <nav class="tabs" aria-label="मुख्य मेनू">${TABS.map(([h, i, t]) => html`<a href="${h}"${(h === '/' ? path === '/' : h === '/tools/' ? path === h : path.startsWith(h)) ? raw(' aria-current="page"') : ''}>${icon(i)}<span>${t}</span></a>`)}</nav>
-<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b></p>
+<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b> <i lang="en">Private, not government</i></p>
 </div></header>
 <main id="main">
 ${body}
