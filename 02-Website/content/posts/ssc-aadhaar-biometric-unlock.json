@@ -46,6 +46,22 @@
   ],
   "documents": [],
   "body": "## यह क्यों ज़रूरी है\nकेंद्र पर पहचान एक बार नहीं, कई बार होती है: अंदर जाते समय, बायोमेट्रिक के समय, परीक्षा के बीच में और बाहर निकलते समय। 10 मिनट वाला अनलॉक बीच में ही बंद हो जाता है।\n\n## सुरक्षा का ध्यान\n- आधार का OTP किसी को न बताएँ। अनलॉक खुद करें, साइबर कैफे वाले के फोन पर नहीं।\n- \"SSC आधार अनलॉक\" नाम के किसी Link या ऐप पर भरोसा न करें। सिर्फ UIDAI की साइट या ऐप पर जाएँ।\n- परीक्षा पूरी होने के बाद चाहें तो बायोमेट्रिक दोबारा लॉक कर दें। इससे आपके आधार की जानकारी ज़्यादा सुरक्षित रहती है।\n\nआखिरी दिन की भागदौड़ से बचने के लिए यह काम परीक्षा से कई दिन पहले कर लें।",
+  "en": {
+    "title": "Aadhaar Biometric Unlock before an SSC exam: the 10-minute unlock is not enough",
+    "org": "Staff Selection Commission (SSC)",
+    "lead": "SSC has advised all candidates to keep their Aadhaar biometrics permanently unlocked for the whole time of the exam. The temporary unlock works for only 10 minutes and is not enough for the checks at the exam centre.",
+    "points": [
+      "At the centre your identity is checked not once but several times: when you go in, at the biometric step, during the exam and when you leave. A 10-minute unlock ends in the middle of this.",
+      "First see whether the name, date of birth and address in your Aadhaar are correct. If something is wrong, get it corrected first.",
+      "If the record of your fingers, eyes and face is old, go to an Aadhaar centre and get it updated.",
+      "Look on the UIDAI website or in its official Aadhaar app whether your biometrics are locked. If they are, choose the permanent unlock and not the temporary one.",
+      "Do this several days before the exam, so that you do not have to rush on the last day.",
+      "After the exam is properly over you can lock the biometrics again if you wish. This keeps your Aadhaar details safer.",
+      "Never tell your Aadhaar OTP to anyone. Do the unlock yourself, and not on the phone of a cyber cafe owner.",
+      "Do not trust any link or app with a name like \"SSC Aadhaar unlock\". Use only the UIDAI website or app.",
+      "The advice of 17 November 2026 does not name any one exam. It is for all SSC candidates."
+    ]
+  },
   "links": [
     {
       "kind": "official",
