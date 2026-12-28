@@ -22,6 +22,7 @@ const PAGES = [
   '/bpsc-aedo-bharti-2026/',
   '/ssc-je-2026-paper-1-answer-key/',
   '/result/',
+  '/exam-calendar/',
   '/mere-liye/',
   '/search/?q=police',
   '/tools/photo-resize/',
@@ -33,6 +34,7 @@ const VIEWS = [
   { name: '320', w: 320, h: 640 },
   { name: '375', w: 375, h: 812, deep: true },
   { name: '375-bade-akshar', w: 375, h: 812, font: 32 },
+  { name: '390-kuchh-bade', w: 390, h: 844, font: 24 },
   { name: 'aada-phone', w: 812, h: 375 },
   { name: '768', w: 768, h: 1024 },
   { name: '960', w: 960, h: 800 },
@@ -41,15 +43,25 @@ const VIEWS = [
   { name: '375-gahra', w: 375, h: 812, dark: true, deep: true },
 ];
 
-/** Runs inside the page. */
+/** Runs inside the page. What is folded away is opened for the measuring: a reader opens it too. */
 export const wide = () => {
-  const d = document.documentElement;
-  if (d.scrollWidth <= d.clientWidth) return [];
+  const d = document.documentElement,
+    shut = [...document.querySelectorAll('details:not([open])')],
+    fold = (open) => {
+      for (const x of shut) x.open = open;
+    };
+  fold(true);
+  if (d.scrollWidth <= d.clientWidth) {
+    fold(false);
+    return [];
+  }
   const out = [...document.querySelectorAll('body *')]
     .filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh'))
     .slice(0, 3)
     .map((e) => e.tagName.toLowerCase() + '.' + e.className);
-  return [`पेज ${d.scrollWidth - d.clientWidth}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
+  const far = d.scrollWidth - d.clientWidth;
+  fold(false);
+  return [`पेज ${far}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
 };
 /** A name squeezed to nothing makes no page wider, so the check above does not see it. */
 const squeezed = () => {
@@ -149,6 +161,7 @@ export async function checkAccess({
   port = 4720 + (process.pid % 900),
   browser = EDGE,
   keys = 45,
+  views = VIEWS,
 } = {}) {
   if (!browser) throw new Error('Edge या Chrome नहीं मिला');
   const site = previewServer({ dir, port }),
@@ -208,7 +221,7 @@ export async function checkAccess({
     await go('Page.enable');
     const out = [];
     let looked = 0;
-    for (const v of VIEWS) {
+    for (const v of views) {
       await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 });
       await go('Page.setFontSizes', { fontSizes: { standard: v.font || 16, fixed: 13 } });
       await go('Emulation.setEmulatedMedia', {
