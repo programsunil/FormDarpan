@@ -10,10 +10,10 @@ How readers' pages speak: Hindi and English beside each other; in the Hindi sent
 | List, tool, search, 404 | one line under the heading: `introEn`, the second half of `sub`, `band(…, en)` |
 | A line of news whose name has Hindi in it | the English title of the post below it (`newsItem()`, `n` in the search index) |
 | Messages: nothing found, the list did not load, website check, Job Finder, empty lists | Hindi first, below it the same in English (`Lookup.tell()`, `<i lang="en">`). A warning never stands in one language only |
-| Sheet of a vacancy | state and office in both languages; under a Hindi remark the sentence that it can say who may apply |
+| Sheet of a vacancy | state and office in both languages; below the Hindi remark the same in English (`noteEn`), or, where it is missing, the sentence that the conditions are in Hindi and can say who may apply |
 | Text pages | a part "In English" at the end, name and town from `ownerNameEn` and `cityEn` |
 
-The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number, day or month that the Hindi post does not have, in every usual way of writing it, a last date that is none of the post's days (it was moved, the sentence was not), Hindi letters and an empty lead; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. Not translated: the remarks of the short vacancy rows; their names stand in both languages.
+The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number, day or month that the Hindi post does not have, in every usual way of writing it, a last date that is none of the post's days (it was moved, the sentence was not), Hindi letters and an empty lead. When a day of a stored post is changed in the panel, `oldDays()` asks for the new day in every heading and short text of both languages. Numbers written as words ("two posts") are not checked, the second reader has to; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. The remark of a vacancy says who may apply, so its English follows stricter words: सिर्फ = only, ज़रूरी = required, चाहिए = needed, या and और never exchanged, days as "18 January"; it is compared by a second reader too. In the row itself only the Hindi remark stands, the English one comes with the sheet.
 
 ## Rules
 
@@ -33,7 +33,7 @@ The English of a post is written from the Hindi post, never from memory and neve
 | Home, Jobs, Result, Admit Card, Answer Key, Syllabus, Admission | होम, भर्तियाँ (as a menu word), रिजल्ट, एडमिट कार्ड |
 | Form, Form शुरू, Form बंद | फॉर्म, आवेदन |
 | Apply Online, in a row only Apply | ऑनलाइन आवेदन, फॉर्म भरें |
-| Last Date, 4 दिन बाकी; in the yellow cell of a row "4 दिन days", "आज Last Day", "Open", "Soon" | आखिरी तारीख, 4 days left |
+| Last Date, 4 दिन बाकी; in the yellow cell of a row "4 दिन days", "आज तक ही Last Day", "Open", "Soon" | आखिरी तारीख, 4 days left |
 | Notice, Official Notice | नोटिस, अधिसूचना, Notification |
 | Official Website, Website, Link, Page | सरकारी साइट, लिंक, पेज |
 | Total Posts, in a row "935 Posts" | कुल पद, Vacancies |

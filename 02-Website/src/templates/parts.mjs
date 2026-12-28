@@ -53,7 +53,7 @@ export function daysCell(ctx, r) {
   if (!isDate(r.applyEnd))
     return html`<p class="d far open"><b>${r.applyStart > ctx.today ? 'Soon' : 'Open'}</b><i>Date Notice में</i></p>`;
   const n = daysBetween(ctx.today, r.applyEnd);
-  return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"${r.lateEnd ? raw(` data-late="${r.lateEnd}" data-then="${shortDay(r.lateEnd)}"${r.lateGuess ? ' data-guess' : ''}`) : ''}><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'Last Day' : 'दिन days'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
+  return html`<p class="d ${n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far'}${n < 2 ? ' now' : ''}" data-end="${r.applyEnd}"${r.lateEnd ? raw(` data-late="${r.lateEnd}" data-then="${shortDay(r.lateEnd)}"${r.lateGuess ? ' data-guess' : ''}`) : ''}><b>${n < 1 ? 'आज' : n === 1 ? 'कल' : n}</b><i>${n < 2 ? 'तक ही Last Day' : 'दिन days'}</i><time datetime="${r.applyEnd}">${shortDay(r.applyEnd)}</time></p>`;
 }
 export const KIND_SHORT = {
   regular: '',

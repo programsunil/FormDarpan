@@ -143,7 +143,7 @@ function english(ctx, p, unsure) {
       ? `${age.min !== null ? `at least ${age.min} years${isDate(age.asOn) ? ` on ${dateEn(age.asOn)}` : ''}, ` : ''}at most ${age.max} years on ${dateEn(age.maxOn)}`
       : range && range + (isDate(age.asOn) ? `, counted on ${dateEn(age.asOn)}` : ''),
     has = (...kinds) => p.links.some((l) => kinds.includes(l.kind)),
-    form = !p.cancelled && !over(ctx, p) && has('apply', 'login'),
+    form = !p.cancelled && !over(ctx, p) && (has('apply') || (['job', 'admission'].includes(p.type) && has('login'))), // on a page about a result the login leads to an account, not to a form
     where = form && has('notification') ? 'The links to the form and to the official notice are' : has('notification') ? 'The link to the official notice is' : form ? 'The link to the form is' : p.links.length ? 'The official links are' : '';
   const facts = [
     p.en.org && ['Organisation', p.en.org],
@@ -163,7 +163,7 @@ ${p.cancelled ? html`<p lang="en"><b>This recruitment has been cancelled.</b> Do
 <dl class="pay" lang="en">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 ${unsure.length ? html`<p lang="en">We could not confirm: ${unsure.join(', ')}. See the official notice.</p>` : ''}
 ${p.en.points.length ? html`<div class="prose" lang="en"><ul>${p.en.points.map((s) => html`<li>${s}</li>`)}</ul></div>` : ''}
-<p class="note" lang="en">${where ? `${where} under Important Links. ` : ''}${ctx.site.nameEn} is a private website, not a government website. If this page and the official notice differ, the notice is right.</p></section>`;
+<p class="note" lang="en">${p.tables.length ? 'The tables stand only once on this page, in the part above. ' : ''}${where ? `${where} under Important Links. ` : ''}${ctx.site.nameEn} is a private website, not a government website. If this page and the official notice differ, the notice is right.</p></section>`;
 }
 const table = (t, i) =>
   html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details', 'पदों का विवरण')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details, पदों का विवरण'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(कुल|योग|total)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
@@ -282,7 +282,7 @@ ${p.cancelled ? html`<p class="warn"><b>यह भर्ती रद्द ह�
 <dl class="nums">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 ${unsure.length ? html`<p class="note">इन बातों की पुष्टि नहीं हो पाई: ${unsure.join(', ')}। Official Notice में देखें।</p>` : ''}
 <p class="lead">${p.summary}</p>
-${p.en.lead ? html`<p class="lead en" lang="en">${p.en.lead} <a href="#h-en">All details in English</a></p>` : ''}
+${p.en.lead ? html`<p class="lead en" lang="en">${p.en.lead} <a href="#h-en">More in English</a></p>` : ''}
 <p class="stamp">${chip(ctx, p)} <span>Update: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>Notice से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time>${p.checkedBy === 'owner' ? '' : ', कंप्यूटर से'}</span></p>
 <p class="pair"><button class="mini" type="button" data-save hidden>मेरी List में रखें</button>${!p.cancelled && isDate(p.dates.applyEnd) && !isShut(p.dates, ctx.today) ? html` <button class="mini" type="button" data-ics="${lastDay(p.dates, ctx.today)}"${p.dates.lateEnd && !isLate(p.dates, ctx.today) ? raw(` data-late="${p.dates.lateEnd}"`) : ''} hidden>Reminder लगाएँ</button>` : ''}</p>
 ${toc.length > 2 ? html`<nav class="toc" aria-label="इस Page में"><ol>${toc.map(([, id, t]) => html`<li><a href="#${id}">${t}</a></li>`)}</ol></nav>` : ''}

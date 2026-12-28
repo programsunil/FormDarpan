@@ -114,6 +114,7 @@ States: `draft` and `published`, in both directions; a post set back to `draft` 
 | `notice` | address, 900 | Required, `https://`, official host |
 | `apply` | address, 900 | Same rules if filled; warning if empty for `online` |
 | `note` | text, 220 | Shown to readers |
+| `noteEn` | text, 330 | The same in English, shown in the sheet of the vacancy. No Hindi letters, no number, day or month that `note` does not have (`noteFaults()`, `strangers()` in `src/lib/english.mjs`): such a remark is left out and named, the row stays. When `note` changes and `noteEn` does not, the store empties it (`noteOf()` in `admin/store.mjs`), also for the sentences the panel puts in front of `note` by itself |
 | `post` | slug | See section 1 |
 | `checkedOn` | date | Required, not in the future |
 | `checkedBy` | `owner` or empty | As for posts |
@@ -301,7 +302,7 @@ The open vacancies, one column per field: `{"i": [ids], "t": [titles], ...}`, ev
 | `i` | id | `u` | notice address |
 | `t` | short Hindi title | `a` | apply address |
 | `o` | who, in Hindi, with the place | `m` | mode |
-| `s` | state | `w` | note |
+| `s` | state | `w` | note, in Hindi |
 | `l` | level | `d` | advertisement number |
 | `k` | kind, or `admission` | `g` | our own page, if any |
 | `q` | qualifications, list | `p` | id of the row that a post replaced |
@@ -310,6 +311,10 @@ The open vacancies, one column per field: `{"i": [ids], "t": [titles], ...}`, ev
 | `h` | 1 if the owner compared it | | |
 
 A new key must also go into `COLUMNS` in `src/lib/vacancies.mjs` and `ROW` in `src/lib/strict.mjs`, or it does not reach the reader and publishing stops.
+
+### `/assets/shart.<hash>.json`
+
+The remarks in English: `{"<id>": "<text>"}`, only rows without a page of their own that have one. Kept apart so that the lists do not get heavier: `app.js` fetches it once, when the first vacancy is opened (`inEnglish()`); pages with rows name it in `data-en` of `#said`. Without the file, or for a row without English, the sheet says that the conditions are in Hindi. Checked by `remarkFile()` in `src/lib/strict.mjs`: plain text up to 330 letters, no address.
 
 ### `/search-index.json`
 

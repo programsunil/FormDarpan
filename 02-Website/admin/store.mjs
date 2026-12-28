@@ -26,6 +26,8 @@ const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
 const COPY_DAYS = 8;
 /** An address in the network. It is never opened, not even to look: Windows would send the login of this computer there. */
 const NET = /^\s*[\\/]{2}/;
+/** The Hindi remark of a vacancy was changed and the English one was not: then the English one says something old. Better none than a wrong one. */
+const noteOf = (old, row) => (row.noteEn && (old?.note ?? '') !== row.note && old?.noteEn === row.noteEn ? { ...row, noteEn: '' } : row);
 /** Why this folder cannot be the second place for backups, or ''. A copy inside the project is lost together with it, and a half address ("backup", "E:backup") means another folder each time. */
 export function badPlace(dir, root) {
   if (NET.test(dir)) return 'नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलता; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें'; // asked first: nothing below may touch the network
@@ -374,7 +376,7 @@ export function createStore(root) {
       if (id || rev) {
         const i = vacAt(j, id, rev);
         vacAside(join(hist, '_vacancies'), row.id, [j.items[i]]);
-        j.items[i] = row;
+        j.items[i] = row = noteOf(j.items[i], row);
       } else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`);
       else j.items.push((row = { ...row, addedOn: todayIST() }));
       vacWrite({ ...j, updatedOn: todayIST() });
@@ -395,7 +397,7 @@ export function createStore(root) {
           return i;
         };
       add = add.map((x) => ({ ...x, addedOn: todayIST() }));
-      const r = replace.map((x) => [where(x), x.row]),
+      const r = replace.map((x) => [where(x), noteOf(j.items[where(x)], x.row)]),
         d = new Set(drop.map(where));
       if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
       let was = '',
