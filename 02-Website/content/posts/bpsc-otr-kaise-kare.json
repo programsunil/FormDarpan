@@ -63,7 +63,7 @@
         ],
         [
           "6. Photo और Signature",
-          "वेबकैम से उसी समय Photo, हिंदी और अंग्रेज़ी दोनों Signature (हर फाइल 20 KB तक), फिर Submit और Lock Profile"
+          "वेबकैम से उसी समय Photo, हिंदी और अंग्रेज़ी दोनों Signature (हर फाइल 20 KB तक, चौड़ाई 150-220 और ऊँचाई 250-320 पिक्सल), फिर Submit और Lock Profile"
         ]
       ]
     }
@@ -96,7 +96,7 @@
       "Open bpsconline.bihar.gov.in and press \"New user Registration\". Fill in your details and enter the OTP that comes by email; if you do not see it, look in the Spam folder. Make a password and remember it, because every later form needs it.",
       "Then the DigiLocker page opens. If you have an account, log in and give permission; if not, you can make a new one. If you do not want to use DigiLocker, press the Back button of the browser and the application portal opens.",
       "Log in and complete the six steps of the profile, pressing Save at each step: 1. name, caste and category, disability, sports, ex-serviceman, NCC and government job; 2. permanent and postal address (choose \"Same as Above\" if both are the same); 3. any criminal case or punishment; 4. education, at least 10th, 12th and what came after, with board, year, marks and percentage; 5. work experience; 6. photo and signature.",
-      "In step 6 the photo is taken by webcam at that moment, so use a computer or laptop with a webcam. Upload your signature in Hindi and in English as separate files, each up to 20 KB. Then press Submit and Lock Profile.",
+      "In step 6 the photo is taken by webcam at that moment, so use a computer or laptop with a webcam. Upload your signature in Hindi and in English as separate files, each up to 20 KB, 150 to 220 pixels wide and 250 to 320 pixels high. Then press Submit and Lock Profile.",
       "Keep ready: a working email and mobile number, the 10th certificate, your marksheets, both signature files and one identity paper, which can be the Aadhaar card, PAN card or driving licence.",
       "These cannot be changed later: name, father's and mother's names, date of birth, gender, Aadhaar, PAN, driving licence, mobile number and email. Match your name, your parents' names and the date of birth with the 10th marksheet while you fill them in.",
       "The advertisements that describe this method do not mention a separate fee for the OTR. The fee is taken when you fill in the form of a recruitment. In advertisement 22/2026 a biometric fee of ₹200 is added if you do not give your Aadhaar number in the form."
@@ -135,6 +135,11 @@
   ],
   "checkedOn": "2026-12-27",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-27",
-  "changes": []
+  "updatedOn": "2026-12-29",
+  "changes": [
+    {
+      "on": "2026-12-29",
+      "text": "Signature की फाइल की चौड़ाई और ऊँचाई जोड़ी।"
+    }
+  ]
 }
