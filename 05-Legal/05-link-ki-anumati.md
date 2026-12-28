@@ -1,6 +1,6 @@
 # लिंक लगाने से पहले पूछने वाली सरकारी साइटें
 
-ज़्यादातर सरकारी साइटें लिखती हैं कि उनका लिंक कोई भी लगा सकता है। पर **48 साइटों की नीति में लिखा है: पहले हमसे पूछें।** 27 दिसंबर 2026 को इनके नीति वाले पन्ने पढ़कर यह सूची बनी।
+ज़्यादातर सरकारी साइटें लिखती हैं कि उनका लिंक कोई भी लगा सकता है। पर **49 साइटों की नीति में लिखा है: पहले हमसे पूछें।** 27 दिसंबर 2026 को इनके नीति वाले पन्ने पढ़कर यह सूची बनी।
 
 ## अभी क्या होता है
 
@@ -50,20 +50,20 @@ contact@formdarpan.com
 | tbse.tripura.gov.in | 2 परीक्षाएँ | [नीति](https://tbse.tripura.gov.in/hyperlink-policy) | | |
 | tpsc.tripura.gov.in | 2 परीक्षाएँ | [नीति](https://tpsc.tripura.gov.in/hyperlink-policy) | | |
 | keralapsc.gov.in | 30 | [नीति](https://keralapsc.gov.in/hyperlinking-policy) | | |
-| aiims.edu | 22 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
+| aiims.edu | 21 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
 | esic.gov.in | 9 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
 | rites.com | 6 | [नीति](https://rites.com/HyperlinkingPolicy) | | |
 | aiimsnagpur.edu.in | 5 | [नीति](https://aiimsnagpur.edu.in/hyperlinkingpolicy) | | |
 | lkouniv.ac.in | 5 | [नीति](https://lkouniv.ac.in/en/page/hyperlinking-policy) | | |
 | aiimsbhopal.edu.in | 3 | [नीति](https://www.aiimsbhopal.edu.in/index_controller/footerDetail?id=30) | | |
-| icar-crri.in | 3 | [नीति](https://icar-crri.in/linking-policies/) | | |
-| iiml.ac.in | 3 | [नीति](https://iiml.ac.in/hyperlinking-policy) | | |
+| icar-crri.in | 4 | [नीति](https://icar-crri.in/linking-policies/) | | |
+| iiml.ac.in | 4 | [नीति](https://iiml.ac.in/hyperlinking-policy) | | |
 | uppbpb.gov.in | 3 | [नीति](https://uppbpb.gov.in/Home/Hyperlink_Policy) | | |
 | upsrtc.up.gov.in | 3 | [नीति](https://upsrtc.up.gov.in/en/page/hyperlinking-policy) | | |
 | aiimsraipur.edu.in | 2 | [नीति](https://aiimsraipur.edu.in/user/hyperlinkingpolicy.php) | | |
 | clujammu.ac.in | 2 | [नीति](https://clujammu.ac.in/v1/hyperlinkpolicy.php) | | |
 | epi.gov.in | 2 | [नीति](https://epi.gov.in/hyperlinking-policy) | | |
-| ignca.gov.in | 2 | [नीति](https://ignca.gov.in/hyper-linking-policy/) | | |
+| ignca.gov.in | 3 | [नीति](https://ignca.gov.in/hyper-linking-policy/) | | |
 | iimkashipur.ac.in | 2 | [नीति](https://iimkashipur.ac.in/terms-and-conditions) | | |
 | kamdhenuuni.edu.in | 2 | [नीति](https://kamdhenuuni.edu.in/Hyperlinking-Policy) | | |
 | acsm.kerala.gov.in | 1 | [नीति](https://acsm.kerala.gov.in/index.php/hyperlink-policy) | | |
@@ -83,7 +83,7 @@ contact@formdarpan.com
 | kmclu.ac.in | 1 | [नीति](https://kmclu.ac.in/pages/hyperlinking-policy) | | |
 | mahapreit.in | 1 | [नीति](https://mahapreit.in/page/terms-and-conditions) | | |
 | nabi.res.in | 1 | [नीति](https://nabi.res.in/site/cms-page?slug=website-policies) | | |
-| ncpcr.gov.in | 1 | [नीति](https://ncpcr.gov.in/public/website-policies) | | |
+| ncpcr.gov.in | 2 | [नीति](https://ncpcr.gov.in/public/website-policies) | | |
 | niper.gov.in | 1 | [नीति](https://www.niper.gov.in/website-policy) | | |
 | niperahm.ac.in | 1 | [नीति](https://niperahm.ac.in/hyperlinking-policy/) | | |
 | nsic.co.in | 1 | [नीति](https://www.nsic.co.in/Info/HyperlinkPolicies) | | |
@@ -115,6 +115,7 @@ contact@formdarpan.com
 | vmmc-sjh.mohfw.gov.in | 1 | [नीति](https://vmmc-sjh.mohfw.gov.in/hyperlink-policy) | | |
 | wcd.delhi.gov.in | 1 | [नीति](https://wcd.delhi.gov.in/wcd/hyperlink-policy) | | |
 | crpf.mha.gov.in | 0 | [नीति](https://crpf.mha.gov.in/hi/Hyperlinking-Policy) | | |
+| ccmb.res.in | 1 | [नीति](https://www.ccmb.res.in/website-policies/) | | |
 
 ## इस सूची की सीमा
 
