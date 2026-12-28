@@ -6,6 +6,7 @@
   const made = $('.foot time')?.getAttribute('datetime') || ''; // the day this page was made
   let today; const days = (to) => Math.round((Date.parse(to) - Date.parse(today)) / 864e5);
 
+  const turned = new Set(); // rows that went on with the day of the late fee while this page was open
   /** Counts every "days left" again: the page may have been built days ago, or the reader comes back to it the next morning. */
   function count() {
     const phone = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), now = phone < made ? made : phone; if (now === today) return; today = now; let gone = 0; const lost = new Map(); // date in India; a clock that is behind the page is wrong
@@ -20,7 +21,7 @@
       el.className = 'chip ' + key; el.textContent = (el.dataset.fee !== undefined && key !== 'closed' ? 'Late Fee: ' : '') + text;
     }
     for (const c of $$('.d[data-end]')) {
-      if (turn(c, 'end')) { const t = $('time', c), who = $('.o', c.closest('li')); if (t) { t.dateTime = c.dataset.end; t.textContent = c.dataset.then; } if (who && !$('.late', who)) $('span', who).before(make('b', 'k late', LATE), ' '); }
+      if (turn(c, 'end')) { const t = $('time', c), who = $('.o', c.closest('li')); if (t) { t.dateTime = c.dataset.end; t.textContent = c.dataset.then; } if (who && !$('.late', who)) $('span', who).before(make('b', 'k late', LATE + (c.dataset.guess === undefined ? '' : ' (संभावित)')), ' '); turned.add(c.closest('li')); }
       const n = days(c.dataset.end); if (n < 0) { const s = c.closest('.lvl'); lost.set(s, (lost.get(s) || 0) + 1); c.closest('li')?.remove(); gone++; continue; }
       c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही' : 'दिन';
     }
@@ -30,14 +31,15 @@
     for (const li of $$('.sky li[data-d]')) { const n = days(li.dataset.d); if (n < 0) li.remove(); else if (n < 2) $('span:not(.z)', li).textContent = n ? 'कल' : 'आज'; }
     // Numbers of an earlier day: the rows in sight are counted again, what cannot be counted here goes, and the big number says of which day it is.
     if (made && made < today) {
+      const first = (l) => l.some((li) => !turned.has(li)); // a row that only goes on with a late fee does not prove that those behind it are still there
       for (const s of $$('.lvl')) {
-        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length; if (!box) continue; if (i) { i.textContent = (s.classList.contains('cut') ? Number(i.textContent.replace(/\D/g, '')) - (lost.get(s) || 0) : n).toLocaleString('en-IN'); i.hidden = !n; }
+        const box = $('.rows', s), i = $('h2 i', s), n = $$('.rows>li', s).length, sure = s.classList.contains('cut') ? first($$('.rows>li', s)) : n; if (!box) continue; if (i) { i.textContent = (s.classList.contains('cut') ? Number(i.textContent.replace(/\D/g, '')) - (lost.get(s) || 0) : n).toLocaleString('en-IN'); i.hidden = !sure; }
         // "cut": the page carries only the first of them, the others stand in the full list behind a.more.
         if (!n) $('.rest', s)?.remove();
         if (!n) box.replaceWith(make('p', 'empty', s.classList.contains('cut') ? 'यहाँ दिखाई गई Jobs की Last Date निकल चुकी है। और खुली Jobs पूरी List में हैं।' : 'यहाँ की सब Jobs की Last Date निकल चुकी है।'));
       }
       // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.
-      const sum = $('.ph .count'); if (sum) { if ($('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
+      const sum = $('.ph .count'); if (sum) { if ($('.lvl.cut') ? first($$('.rows>li')) : $('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
       for (const a of $$('a.more')) a.textContent = a.textContent.replace(/\d[\d,]* /, '');
       for (const n of $$('.omr span,.steps5 a b,.states a b')) n.hidden = true;
       const head = $('.hero h1'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own

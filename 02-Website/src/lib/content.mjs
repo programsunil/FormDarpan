@@ -375,6 +375,7 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (D.lateEnd && !D.applyEnd) errors.push('"Late Fee के साथ Form की Last Date" लिखी है, पर बिना Late Fee वाली Last Date खाली है');
   if (ok('applyEnd') && ok('lateEnd') && D.lateEnd <= D.applyEnd)
     errors.push(`Late Fee वाली Last Date (${dateHi(D.lateEnd)}) आम Last Date (${dateHi(D.applyEnd)}) के बाद की होनी चाहिए`);
+  else if (ok('applyEnd') && ok('lateEnd') && daysBetween(D.applyEnd, D.lateEnd) > 200) errors.push(`Late Fee वाली Last Date (${dateHi(D.lateEnd)}) आम Last Date से बहुत दूर है; साल जाँचें`);
   order('applyStart', 'feeEnd', true);
   order('lateEnd', 'examDate', false);
   order('applyStart', 'examDate', true);

@@ -5,7 +5,7 @@ import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
-import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay } from './src/lib/util.mjs';
+import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay, lastKey } from './src/lib/util.mjs';
 import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
@@ -387,7 +387,8 @@ export function build({
           b: p.dates.applyStart || undefined,
           bt: p.tentative.includes('applyStart') || undefined,
           x: p.cancelled || undefined,
-          l: p.tentative.includes('applyEnd') || undefined,
+          l: p.tentative.includes(lastKey(p.dates, today)) || undefined,
+          zt: (p.dates.lateEnd && p.tentative.includes('lateEnd')) || undefined, // that later day is a guess
           u: p.updatedOn || p.createdOn,
         })),
     ),

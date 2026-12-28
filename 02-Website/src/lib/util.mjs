@@ -67,6 +67,8 @@ export function isDate(s) {
 export const isLate = (x, today) => isDate(x.lateEnd) && isDate(x.applyEnd) && x.applyEnd < today && x.lateEnd >= today;
 /** The day that counts today: the usual last date, after it the one with late fee. */
 export const lastDay = (x, today) => (isLate(x, today) ? x.lateEnd : x.applyEnd);
+/** The name of that day, to ask whether it is marked as tentative. */
+export const lastKey = (x, today) => (isLate(x, today) ? 'lateEnd' : 'applyEnd');
 /** The form can no longer be filled in, not even with a late fee. */
 export const isShut = (x, today) => isDate(x.applyEnd) && lastDay(x, today) < today;
 export function dateHi(s) {

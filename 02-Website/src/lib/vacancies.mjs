@@ -2,7 +2,7 @@
 // The same check runs in the panel and in the build. A row with a mistake is left out and named; it never stops the site.
 import { readFileSync, existsSync } from 'node:fs';
 import { raise } from './shape.mjs';
-import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi, isLate, isShut } from './util.mjs';
+import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi, isLate, isShut, lastKey } from './util.mjs';
 import { STATES, QUALS, officialKind, unsafe, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 /** Kinds of vacancy, in the order they are shown. */
@@ -39,7 +39,7 @@ const str = (v, max) =>
 const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
 
 /** The search file holds one column per field, not one object per row: the names are not repeated 2,000 times and alike things stand side by side, so it packs a quarter smaller. An empty place is ''. */
-export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f', 'z', 'j'];
+export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f', 'z', 'j', 'r'];
 export function toColumns(list) {
   const odd = list.flatMap(Object.keys).find((k) => !COLUMNS.includes(k));
   if (odd) throw new Error(`toColumns: "${odd}" is missing in COLUMNS`); // a forgotten field must not get lost in silence
@@ -131,6 +131,8 @@ export function checkVacancy(v, { today, listed = [] } = {}) {
     errors.push(`आखिरी तारीख एक साल से ज़्यादा दूर है (${dateHi(v.applyEnd)}); साल जाँचें`);
   if (v.lateEnd && !v.applyEnd) errors.push('Late Fee वाली आखिरी तारीख लिखी है, पर आम आखिरी तारीख खाली है');
   if (isDate(v.lateEnd) && isDate(v.applyEnd) && v.lateEnd <= v.applyEnd) errors.push('Late Fee वाली आखिरी तारीख आम आखिरी तारीख के बाद की होनी चाहिए');
+  else if (isDate(v.lateEnd) && isDate(v.applyEnd) && daysBetween(v.applyEnd, v.lateEnd) > 200)
+    errors.push(`Late Fee वाली आखिरी तारीख आम आखिरी तारीख से बहुत दूर है (${dateHi(v.lateEnd)}); साल जाँचें`);
   if (!isDate(v.checkedOn)) errors.push('मिलान की तारीख लिखें');
   else if (today && v.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
   if (v.post && !isSlug(v.post)) errors.push('पूरी पोस्ट का पता सही नहीं है');
@@ -246,12 +248,12 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       ['applyStart', 'Form शुरू होने की तारीख'],
       ['applyEnd', 'Last Date'],
     ]
-      .filter(([k]) => p.tentative.includes(k))
+      .filter(([k]) => p.tentative.includes(k) && !(k === 'applyEnd' && lastKey(p.dates, today) !== k)) // the usual day is over and no longer a guess
       .map(([, n]) => n)
       .join(' और ');
     const fee = guess
       ? `${guess} संभावित`
-      : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd
+      : p.dates.feeEnd && p.dates.feeEnd < p.dates.applyEnd && !p.dates.lateEnd // with a late fee there is a later day for paying too
         ? `Fee ${dateHi(p.dates.feeEnd)} तक ही जमा होगी`
         : '';
     const row = {
@@ -271,6 +273,7 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       applyStart: p.dates.applyStart,
       applyEnd: p.dates.applyEnd,
       lateEnd: p.dates.lateEnd,
+      lateGuess: p.tentative.includes('lateEnd'),
       notice,
       apply: link(p, 'apply'),
       mode: twin?.mode || 'online',

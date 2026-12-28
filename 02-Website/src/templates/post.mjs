@@ -106,7 +106,8 @@ function clock(ctx, p) {
   const { applyStart: a, lateEnd } = p.dates,
     late = isLate(p.dates, ctx.today),
     e = lastDay(p.dates, ctx.today),
-    day = (d) => `${weekday(d)}वार, ${longDay(ctx, d)}`;
+    day = (d) => `${weekday(d)}वार, ${longDay(ctx, d)}`,
+    guess = p.tentative.includes('lateEnd') ? ' (संभावित)' : '';
   if (!p.cancelled && over(ctx, p))
     return html`<div class="big done"><p><b>बंद</b><span>हो चुका</span></p><p class="til">Last Date थी<br><strong>${dateHi(lateEnd || e)}</strong></p></div>`;
   if (p.cancelled || !['job', 'admission'].includes(p.type) || !isDate(e) || e < ctx.today) return '';
@@ -114,11 +115,11 @@ function clock(ctx, p) {
     return html`<div class="big soon"><p><b>${+a.slice(8)}</b><span>${dateHi(a).split(' ')[1]} से शुरू${p.tentative.includes('applyStart') ? ' (संभावित)' : ''}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${longDay(ctx, e)}</strong></p></div>`;
   if (late) {
     const n = daysBetween(ctx.today, e);
-    return html`<div class="big${n ? '' : ' now'}" data-big="${e}"><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">${LATE}<br><strong>${day(e)}</strong></p></div>`;
+    return html`<div class="big${n ? '' : ' now'}" data-big="${e}"><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">${LATE}${guess}<br><strong>${day(e)}</strong></p></div>`;
   }
   const n = daysBetween(ctx.today, e),
     all = isDate(a) ? daysBetween(a, e) : 0;
-  return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"${lateEnd ? raw(` data-late="${lateEnd}" data-then="${day(lateEnd)}"`) : ''}><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${day(e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="Form भरने का कितना समय निकल गया"></progress><p class="ends"><span>Form शुरू ${shortDay(a)}</span><span>${shortDay(e)} ${lateEnd ? 'तक बिना Late Fee' : 'को बंद'}</span></p>` : ''}</div>`;
+  return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"${lateEnd ? raw(` data-late="${lateEnd}" data-then="${day(lateEnd)}${guess}"`) : ''}><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${day(e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="Form भरने का कितना समय निकल गया"></progress><p class="ends"><span>Form शुरू ${shortDay(a)}</span><span>${shortDay(e)} ${lateEnd ? 'तक बिना Late Fee' : 'को बंद'}</span></p>` : ''}</div>`;
 }
 const table = (t, i) =>
   html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details', 'पदों का विवरण')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details, पदों का विवरण'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(कुल|योग|total)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
@@ -269,7 +270,7 @@ ${related.length ? html`<section class="news"><h2>${duo('Latest Updates', 'य�
   return layout(ctx, {
     cls: buttons.length ? 'one bar' : 'one',
     title: name,
-    desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : isLate(p.dates, ctx.today) ? `अब Form ${LATE} ${dateHi(p.dates.lateEnd)} तक। ` : ''}${p.summary}`),
+    desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : isLate(p.dates, ctx.today) ? `अब Form ${LATE} ${dateHi(p.dates.lateEnd)}${p.tentative.includes('lateEnd') ? ' (संभावित)' : ''} तक। ` : ''}${p.summary}`),
     path: `/${p.slug}/`,
     body,
     ogType: 'article',

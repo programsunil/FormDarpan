@@ -1310,7 +1310,7 @@ function posts() {
             p.status === 'published' ? 'छपी' : 'ड्राफ्ट',
             p.bad ? h('span', { className: 'hint' }, `${p.bad} गलती`) : '',
           ),
-          h('td', {}, p.end || '–', p.end && p.end < S.today ? h('span', { className: 'hint' }, 'बंद') : ''),
+          h('td', {}, p.end || '–', p.end && p.end < S.today ? h('span', { className: 'hint' }, 'बंद') : p.late ? h('span', { className: 'hint' }, 'Late Fee के साथ') : ''),
           h(
             'td',
             {},
@@ -1972,6 +1972,7 @@ function editor(p, versions, was, rev = '') {
                         practice: [],
                         changes: [],
                         checkedOn: '',
+                        reviseOn: '',
                         createdOn: '',
                         featured: false,
                         cancelled: false,
@@ -3007,7 +3008,15 @@ function vacancy(r, id = '', rev = '') {
 /* ---------- share text and poster ---------- */
 const maybe = (p, k) => ((p.tentative || []).includes(k) ? ' (संभावित)' : '');
 const nice = (d) => (d ? d.split('-').reverse().join('/') : '');
+/** Which last date counts today, in words for the share text and the poster: after the usual one the day with a late fee. */
+const lastLine = (p) => {
+  const { applyEnd: a, lateEnd: z } = p.dates,
+    late = !!z && a < S.today && z >= S.today;
+  return { late, name: late ? 'Late Fee के साथ आखिरी तारीख' : 'आखिरी तारीख', day: nice(late ? z : a) + maybe(p, late ? 'lateEnd' : 'applyEnd') };
+};
 function share(p) {
+  if (p.odd?.length) return toast('इस पोस्ट की फाइल में ऐसे नाम हैं जिन्हें पैनल नहीं जानता। पहले पोस्ट खोलकर सही चीज़ चुनें और सेव करें, फिर Share करें', true);
+  const last = lastLine(p);
   const url = S.site.url.replace(/\/$/, '') + '/' + p.slug + '/';
   const text = [
     p.cancelled ? `भर्ती रद्द: ${p.title}` : p.title,
@@ -3015,7 +3024,8 @@ function share(p) {
     p.totalPosts !== null && `कुल पद: ${Number(p.totalPosts).toLocaleString('en-IN')}`,
     p.quals.length && `योग्यता: ${p.quals.map((q) => S.lists.QUALS[q].hi).join(', ')}`,
     p.dates.applyStart && `आवेदन शुरू: ${nice(p.dates.applyStart)}${maybe(p, 'applyStart')}`,
-    p.dates.applyEnd && `आखिरी तारीख: ${nice(p.dates.applyEnd)}${maybe(p, 'applyEnd')}`,
+    p.dates.applyEnd && `${last.name}: ${last.day}`,
+    p.dates.lateEnd && !last.late && p.dates.lateEnd >= S.today && `Late Fee के साथ: ${nice(p.dates.lateEnd)}${maybe(p, 'lateEnd')} तक`,
     p.dates.examDate && `परीक्षा: ${nice(p.dates.examDate)}${maybe(p, 'examDate')}`,
     '',
     `पूरी जानकारी और आधिकारिक लिंक: ${url}`,
@@ -3125,7 +3135,7 @@ function poster(p) {
   const f = [
     p.totalPosts !== null && ['कुल पद', Number(p.totalPosts).toLocaleString('en-IN')],
     p.quals.length && ['योग्यता', p.quals.map((q) => S.lists.QUALS[q].hi).join(', ')],
-    p.cancelled ? ['हाल', 'भर्ती रद्द'] : p.dates.applyEnd && ['आखिरी तारीख', nice(p.dates.applyEnd) + maybe(p, 'applyEnd')],
+    p.cancelled ? ['हाल', 'भर्ती रद्द'] : p.dates.applyEnd && [lastLine(p).name, lastLine(p).day],
     p.dates.examDate && ['परीक्षा', nice(p.dates.examDate) + maybe(p, 'examDate')],
   ]
     .filter(Boolean)

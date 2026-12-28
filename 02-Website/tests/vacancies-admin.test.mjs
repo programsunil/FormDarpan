@@ -145,6 +145,7 @@ test('a corrected fact is said in the row itself: posts, schooling, date, form a
   assert.equal(await save({ posts: 5, note: 'पद घटे, नोटिस पेज 2 देखें' }), 'पद घटे, नोटिस पेज 2 देखें');
   const first = 'Qualification बदली है, पहले 10वीं पास और ITI दोनों की ज़रूरत थी।'; await save({ note: first }); assert.equal(await save({ posts: 6 }), `पद 5 से बदलकर 6 हुए। ${first}`, 'a sentence of the owner that begins like ours stays');
   for (const long of ['क'.repeat(205) + '।', 'डिप्लोमा चाहिए; '.repeat(13).trim()]) { await save({ note: long }); assert.equal(await save({ posts: now().posts + 1 }), long, 'no room: the note stays whole'); }
+  await save({ note: own, applyEnd: add(40) }); assert.equal(await save({ lateEnd: add(50) }), `Late Fee के साथ ${dateHi(add(50))} तक भी Form भरेगा। ${own}`); assert.equal(await save({ lateEnd: add(55) }), `Late Fee के साथ ${dateHi(add(55))} तक भी Form भरेगा। ${own}`, 'the new day takes the place of the old one'); assert.equal(await save({ lateEnd: '' }), own);
   // no date and no words left: the row would not be taken any more
   await save({ applyEnd: add(20), note: '' }); await save({ applyEnd: add(30) }); assert.match(now().note, /^Last Date/); assert.match(await save({ applyEnd: '' }), /^Last Date अभी नहीं आई/);
 });

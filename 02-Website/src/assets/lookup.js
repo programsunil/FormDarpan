@@ -71,15 +71,15 @@ const Lookup = (() => {
   let all;
   /** Every open vacancy, without those whose last date is over by now. */
   const vacancies = (src) => (all ||= read(src).then((c) => rowsOf(c).map(ready)).catch((e) => { all = undefined; throw e; })).then((l) => l.filter((v) => !turn(v).e || v.e >= now())); // a failed download is forgotten, so that the next try is a real one
-  const load = () => read('/search-index.json').then((l) => l.map(turn));
+  const load = () => read('/search-index.json').then((l) => l.map((p) => { const was = p.j; turn(p); if (p.j && !was) p.l = p.zt; return p; }));
 
   const link = (href, text, out = true) => { const a = make('a', '', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
   /** One vacancy, the same line as row() in parts.mjs. */
   function row(v) {
     const li = make('li'), n = v.e ? left(v.e) : 0, soon = v.b && v.b > now(); li.id = 'v-' + v.i; Object.assign(li.dataset, { n: v.n, b: v.b || '', a: v.d || '', s: STATE[v.s], c: v.c || '' }); if (v.h) li.dataset.h = 1;
     const cell = make('p', 'd ' + (!v.e ? 'far open' : (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : '')), make('b', '', !v.e ? (soon ? 'जल्द' : 'खुली') : n < 1 ? 'आज' : n === 1 ? 'कल' : String(n)), make('i', '', !v.e ? 'तारीख Notice में' : n < 2 ? 'तक ही' : 'दिन'));
-    if (v.e) { cell.dataset.end = v.e; if (v.z) { cell.dataset.late = v.z; cell.dataset.then = day(v.z); } const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
-    const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); if (v.j) who.append(make('b', 'k late', 'Late Fee के साथ')); who.append(' ', make('span', '', v.o));
+    if (v.e) { cell.dataset.end = v.e; if (v.z) { cell.dataset.late = v.z; cell.dataset.then = day(v.z); if (v.r) cell.dataset.guess = ''; } const t = make('time', '', day(v.e)); t.dateTime = v.e; cell.append(t); }
+    const who = make('p', 'o'); if (v.s === 'all-india' || !v.o.startsWith(STATE[v.s])) who.append(make('b', '', STATE[v.s])); if (KIND[v.k]) who.append(make('b', 'k', KIND[v.k])); if (v.j) who.append(make('b', 'k late', 'Late Fee के साथ' + (v.r ? ' (संभावित)' : ''))); who.append(' ', make('span', '', v.o));
     const text = make('div', 't', make('h3', '', link(v.g || v.u || v.a, v.t, !v.g))), hi = v.x.split('|')[1]; if (hi) text.append(make('p', v.t.length > 28 ? 'hi' : 'hi two', hi)); text.append(who); const name = text.firstChild.firstChild; if (!v.g) name.setAttribute('aria-haspopup', 'dialog'); if (/[a-z]{3}/i.test(v.t) && !/[\u0900-\u097f]/.test(v.t)) name.lang = 'en'; if (v.w) text.append(make('p', 'n', v.w));
     const many = make('b'); v.n ? many.append(num(v.n) + ' ', make('i', '', v.n === 1 ? 'Post' : 'Posts')) : many.append(make('i', '', 'Posts Notice में'));
     const qs = Object.keys(QUAL).filter((q) => v.q.includes(q) && (q !== 'any' || v.q.length === 1)), acts = make('p', 'l'); if (v.u) acts.append(link(v.u, 'Notice'));
@@ -90,7 +90,7 @@ const Lookup = (() => {
   /** One of our posts, as a line of news. */
   function item(p) {
     const a = link('/' + encodeURIComponent(p.s) + '/', '', false), note = p.x ? 'भर्ती रद्द' : p.b && p.b > now() ? 'Form ' + day(p.b) + (p.bt ? ' (संभावित)' : '') + ' से' : p.e ? (p.e < now() ? 'Form बंद' : (p.j ? 'Late Fee के साथ ' : 'Last Date ') + day(p.e) + (p.l ? ' (संभावित)' : '')) : '';
-    a.append(make('b', '', p.t), make('span', '', p.o2 || '')); if (!/[\u0900-\u097f]/.test(p.t)) a.firstChild.lang = 'en'; const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
+    const b = make('b', '', p.t); if (!/[\u0900-\u097f]/.test(p.t)) b.lang = 'en'; a.append(b, make('span', '', p.o2 || '')); const li = make('li', '', a); if (note) li.append(make('p', '', note)); return li;
   }
   return { get today() { return now(); }, make, num, day, left, STATE, both, QUAL, canApply, plain, words, loose, hits, guess, warm, vacancies, load, failed, row, item };
 })();

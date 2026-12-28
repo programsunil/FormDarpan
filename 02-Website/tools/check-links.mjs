@@ -258,7 +258,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const r = await checkLinks(process.argv.includes('--sab') ? { limit: Infinity } : {}),
       show = (l) => l.map((x) => `- ${x.at}${x.more ? ` (और ${x.more} जगह)` : ''}\n  ${x.m}\n  ${x.url}`).join('\n');
     console.log(
-      `${r.total} लिंक खोले।${r.late ? ` एक बार में दो मिनट ही लगते हैं, इसलिए ${r.late} लिंक अगली बार के लिए बचे; उन्हीं से शुरू होगा।` : ''}${r.slow.length ? ` इन साइटों ने समय पर जवाब नहीं दिया, कुछ घंटे बाद दोबारा जाँचें: ${r.slow.join(', ')}।` : ''}`,
+      `${r.total} लिंक खोले।${r.late ? ` एक बार में दो मिनट ही लगते हैं, इसलिए ${r.late} लिंक बचे। अगली बार पहले छपी पोस्ट के, फिर यही बचे हुए खुलेंगे। सारे एक साथ: node tools/check-links.mjs --sab` : ''}${r.slow.length ? ` इन साइटों ने समय पर जवाब नहीं दिया, कुछ घंटे बाद दोबारा जाँचें: ${r.slow.join(', ')}।` : ''}`,
     );
     if (r.bad.length) console.log(`\nठीक करें (${r.bad.length}):\n${show(r.bad)}`);
     if (r.note.length) console.log(`\nएक बार देख लें (${r.note.length}):\n${show(r.note)}`);

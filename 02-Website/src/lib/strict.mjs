@@ -126,7 +126,7 @@ const TAGS = {
   ul: { class: any, id: /^(hits|saved|hosts|moved)$/ },
   li: {
     class: any,
-    'data-late': /^\d{1,5} \d{1,8}$/,
+    'data-late': /^\d{4}-\d\d-\d\d \d{1,8}(,\d{4}-\d\d-\d\d \d{1,8})*$/,
     'data-h': /^(1|[a-z0-9.-]{4,80})$/,
     'data-now': /^[a-z0-9.-]{4,80}$/,
     'data-dead': yes,
@@ -154,6 +154,7 @@ const TAGS = {
     role: /^(status|alert)$/,
     hidden: empty,
     'data-end': date,
+    'data-guess': empty,
     'data-late': date,
     'data-then': any,
   },
