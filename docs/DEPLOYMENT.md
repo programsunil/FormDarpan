@@ -4,6 +4,8 @@ For the next developer or AI session. Covers requirement sections 03, 10, 20, 21
 
 State on 27 December 2026: **BLOCKED on the owner's steps. Nothing is online.** No domain, no GitHub link, no host project. Everything about Cloudflare and GitHub below comes from code and official pages and was **not tested on a real host**. No staging, release or live URL exists.
 
+Since 29 December 2026 there is a second way, not chosen yet: Hostinger shared hosting, because the owner thought of buying a plan there. Facts, order of steps and what is still to be built (a tested way back, privacy page, incident guide): [03-Hosting/06](../03-Hosting/06-hostinger-ke-kadam.md). The build writes `.htaccess` for it (`tests/hosting.test.mjs` tries its rules on the list of files; no real server has read it yet), and `tools/check-live.mjs --base` takes its trial addresses.
+
 Checked on 27 December 2026 against branch `master-prompt`, commit `cf12b7b`. Places are named by file and function, because line numbers move.
 
 ## 1. Environments

@@ -16,7 +16,18 @@ const WAYS = {
   'Google से आया': { 'User-Agent': PHONE, Referer: 'https://www.google.com/' },
   'Google खुद': { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
 };
-const PRIVATE = ['/.git/config', '/data/admin.json', '/site.config.json', '/admin/', '/wp-login.php', '/_worker.js'];
+const PRIVATE = ['/.git/config', '/data/admin.json', '/site.config.json', '/admin/', '/wp-login.php', '/_worker.js', '/_headers', '/default.php'];
+/** The trial addresses of the two hosts we have a guide for. */
+export const TRIAL = /^https:\/\/[a-z0-9.-]+\.(pages\.dev|hostingersite\.com)$/;
+/** A host may add this rule to ours; both then hold, so it takes nothing away. Anything else beside our rule is a fault. */
+const sameRule = (got, ours) => {
+  const parts = got.split(',').map((x) => x.trim());
+  return parts.includes(ours) && parts.every((x) => x === ours || x === 'upgrade-insecure-requests');
+};
+/** On its trial addresses Hostinger answers robots.txt itself and keeps Google away. At the real address this would be a fault. */
+const TRIAL_ROBOTS = 'User-agent: Googlebot|Disallow: /|User-agent: *|Allow: /';
+/** Seconds a browser may keep the answer without asking again. */
+const kept = (v) => (/no-store|no-cache/i.test(v) ? 0 : Number(/max-age=(\d+)/i.exec(v)?.[1] ?? 0));
 /** Read by the host itself and never served, or served only under another name. */
 const NOT_SERVED = new Set(['_headers', '_redirects', '.htaccess', '404.html']);
 
@@ -30,6 +41,7 @@ export async function checkLive({
   git = runGit,
 } = {}) {
   const site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
+  const real = !base; // a trial address may differ in the few things named below
   base ??= new URL(site.url).origin;
   const bad = [],
     note = [];
@@ -80,11 +92,16 @@ export async function checkLive({
       tell(bad, `${path}: सर्वर लोगों को अपने-आप कहीं और भेज रहा है (Refresh: ${plain(h.get('refresh')).slice(0, 80)})`);
     if (h.get('set-cookie'))
       tell(bad, `कुकी रखी जा रही है, हमारी साइट कोई कुकी नहीं रखती: ${plain(h.get('set-cookie').split('=')[0]).slice(0, 40)}`);
+    // A page kept for long goes on showing an old last date, and nothing we send later can call it back.
+    if ((isPage || path === '/sw.js') && kept(h.get('cache-control') || '') > 3600)
+      tell(bad, `पेज ब्राउज़र में बहुत देर तक रखा जाएगा, इसलिए नई तारीखें पाठक तक नहीं पहुँचेंगी (Cache-Control: ${plain(h.get('cache-control')).slice(0, 60)})`);
+    if (real && /noindex|none/i.test(h.get('x-robots-tag') || '')) tell(bad, 'सर्वर Google को साइट दिखाने से मना कर रहा है (X-Robots-Tag)');
     if (isPage)
       for (const [k, v] of Object.entries(headersFor(site, path))) {
         const got = h.get(k);
         if (!got) tell(bad, `सुरक्षा हेडर नहीं मिला: ${k}`);
-        else if (got.trim() !== v) tell(k === 'Content-Security-Policy' ? bad : note, `सुरक्षा हेडर अलग है: ${k}`);
+        else if (k === 'Content-Security-Policy' ? !sameRule(got, v) : got.trim() !== v)
+          tell(k === 'Content-Security-Policy' ? bad : note, `सुरक्षा हेडर अलग है: ${k}`);
       }
   };
   const check = async (f) => {
@@ -96,11 +113,25 @@ export async function checkLive({
       asked++;
       try {
         const r = await get(path, h);
+        if (r.status === 429) {
+          tell(bad, 'होस्टिंग ने एक साथ बहुत सारे सवाल रोक दिए (429)। यह हैक नहीं है; 15 मिनट बाद दोबारा जाँचें।');
+          continue;
+        }
         if (r.status !== 200) {
           bad.push(`${path} (${way}): ${r.status} आया, पेज नहीं खुला`);
           continue;
         }
-        if (sha256(Buffer.from(await r.arrayBuffer())) !== want) bad.push(`${path} (${way}): हमारी बनाई फाइल से अलग है`);
+        const body = Buffer.from(await r.arrayBuffer());
+        if (sha256(body) !== want) {
+          // The trial address of Hostinger packs pictures anew, and that cannot be switched off there.
+          const known =
+            !real &&
+            base.endsWith('.hostingersite.com') &&
+            (f.endsWith('.png') || (f === 'robots.txt' && body.toString().trim().split(/\s*\n\s*/).join('|') === TRIAL_ROBOTS));
+          if (body.includes('Checking your browser'))
+            tell(bad, 'होस्टिंग पेज की जगह अपना "Checking your browser" पन्ना दिखा रही है। यह हैक नहीं है; होस्टिंग के पैनल में CDN बंद करें।');
+          else (known ? note : bad).push(`${path} (${way}): हमारी बनाई फाइल से अलग है`);
+        }
         headers(r.headers, path, isPage);
       } catch (e) {
         bad.push(`${path} (${way}): नहीं खुला (${e.message})`);
@@ -123,6 +154,9 @@ export async function checkLive({
     const none = await read(`/aisa-koi-page-nahin-${Math.floor(pick() * 1e9)}/`);
     if (none.code !== 404 || !none.same)
       bad.push(`जो पेज है ही नहीं उस पर भी कुछ और खुल रहा है (${none.code})। हैक हुई साइट में ऐसे ही नकली पेज दिखते हैं।`);
+    const gone = await get('/assets/nahin.0123456789.css', WAYS['मोबाइल']);
+    if (gone.status !== 200 && kept(gone.headers.get('cache-control') || '') > 3600)
+      bad.push('जो फाइल है ही नहीं उसका जवाब भी ब्राउज़र लंबे समय तक रखेगा; भेजते समय पेज बिना डिज़ाइन के अटक सकते हैं');
     for (const p of PRIVATE) {
       const r = await read(p);
       if (r.code === 200 && !r.same) bad.push(`${p}: यह पता खुलना नहीं चाहिए`);
@@ -131,6 +165,13 @@ export async function checkLive({
       const r = await fetchFn(base.replace('https:', 'http:') + '/', { redirect: 'manual', signal: AbortSignal.timeout(20000) });
       if (!(r.status >= 301 && r.status <= 308 && (r.headers.get('location') || '').startsWith('https://')))
         bad.push('http:// वाला पता https:// पर नहीं भेज रहा');
+    }
+    if (real && !new URL(base).host.startsWith('www.')) {
+      const www = base.replace('https://', 'https://www.'),
+        r = await fetchFn(www + '/privacy-policy/', { redirect: 'manual', signal: AbortSignal.timeout(20000) }).catch(() => null);
+      if (!r) note.push(`${www} नहीं खुला। जो लोग www लिखकर आएँगे वे साइट तक नहीं पहुँचेंगे।`);
+      else if (!(r.status >= 301 && r.status <= 308 && r.headers.get('location') === base + '/privacy-policy/'))
+        note.push(`${www} मुख्य पते पर नहीं भेज रहा, इसलिए साइट दो पतों पर दिखेगी।`);
     }
   } catch (e) {
     bad.push('बाकी जाँच पूरी नहीं हुई: ' + e.message);
@@ -161,8 +202,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     // --base: the trial address of the host, before the real one is connected. Only such an address is taken.
     const i = process.argv.indexOf('--base'),
       base = i > 0 ? process.argv[i + 1] : undefined;
-    if (i > 0 && !/^https:\/\/[a-z0-9.-]+\.pages\.dev$/.test(base ?? ''))
-      throw new Error('--base में https://कुछ-नाम.pages.dev जैसा पता दें');
+    if (i > 0 && !TRIAL.test(base ?? '')) throw new Error('--base में https://कुछ-नाम.pages.dev या https://कुछ-नाम.hostingersite.com जैसा पता दें');
     const r = await checkLive({ base }),
       log = join(ROOT, 'data', 'releases.jsonl');
     if (existsSync(log))

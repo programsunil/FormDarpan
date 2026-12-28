@@ -522,6 +522,7 @@ function onlineWords(T) {
       'डोमेन (असली पता) अभी नहीं जुड़ा है तो परीक्षण वाला पता जाँचें। 02-Website फोल्डर में ऊपर पते वाली पट्टी में powershell लिखकर Enter दबाएँ और यह चलाएँ, "कुछ-नाम" की जगह अपना नाम डालकर (पूरा तरीका 03-Hosting की दूसरी गाइड में, "पूर्वाभ्यास"):',
     ),
     h('pre', {}, 'node --import ./src/lib/black-window.mjs tools/check-live.mjs --base https://कुछ-नाम.pages.dev'),
+    h('p', {}, 'होस्टिंग Hostinger की हो तो परीक्षण वाला पता .pages.dev की जगह .hostingersite.com पर खत्म होता है।'),
     h('p', {}, 'डोमेन जुड़ चुका है तो ' + ask),
   ];
   return [

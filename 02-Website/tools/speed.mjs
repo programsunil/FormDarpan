@@ -58,7 +58,7 @@ export function packedServer(dir) {
       'Content-Type': TYPE[e] || 'text/plain',
       'Content-Length': b.length,
       ...(png ? {} : { 'Content-Encoding': 'br' }),
-      'Cache-Control': f.includes(sep + 'assets' + sep) ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate',
+      'Cache-Control': f.includes(sep + 'assets' + sep) ? 'public, max-age=31536000, immutable' : 'no-cache',
     });
     r.end(b);
   });

@@ -23,7 +23,7 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 354 done with evidence,
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
 6. One look of the owner at the published posts, if wanted. On 27 December 2026 all 29 were compared with their notices fact by fact by one AI reader, and every difference by a second one; 13 posts were corrected. The mark "compared by the owner" is only set by the owner in the panel
 7. First locked copy on a USB stick, and one rehearsal on another computer: [06-Security/04](../06-Security/04-backup-aur-wapsi.md)
-8. Host, rehearsal on the trial address, then the real address: [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md)
+8. Host, rehearsal on the trial address, then the real address: [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) for Cloudflare, or [03-Hosting/06](../03-Hosting/06-hostinger-ke-kadam.md) for Hostinger. On 29 December 2026 the owner signed in at Hostinger but has not bought a plan; that account shows prices in dollars
 
 **Work of the AI before the launch:** Look again at the six institutions for which `/asli-site/` prints a security warning, on the day of the launch ([05-Legal/01](../05-Legal/01-launch-se-pehle.md)); write the date of the look for each.
 
