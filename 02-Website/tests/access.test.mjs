@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { build } from '../build.mjs';
 import { toColumns } from '../src/lib/vacancies.mjs';
+import { checkAccess } from '../tools/check-access.mjs';
 import { checkPanel, VIEWS } from '../tools/check-panel.mjs';
 import { sandbox, post, TODAY } from './helpers.mjs';
 
@@ -81,4 +82,11 @@ test('the bar at the foot of a post is one line high on a phone: short names, an
   // A phone gets either the two or the one, never all three; nothing in the bar is lower than 44 pixels, and the smallest screens leave out only the address.
   const phone = /@media \(max-width:47\.99em\)\{([^@]*)\}/.exec(CSS)[1], small = /@media \(max-width:22em\)\{(\.act\{[^@]*)\}/.exec(CSS)[1]; assert.match(CSS, /\.act \.jump\{display:none\}/); assert.match(phone, /\.act\.twins \.btn\{display:none\}\.act\.twins \.jump\{display:flex\}/); assert.ok(Number(/min-height:(\d+)px/.exec(small)[1]) >= 44); assert.match(small, /\.act \.host\{display:none\}/); assert.match(apart.bar, /<small class="host">bpsc\.bihar\.gov\.in<\/small>/);
   assert.match(of([{ kind: 'apply', url: url + 'x', from: '2027-02-01' }]).bar, /<small>1 फरवरी 2027 से चालू<\/small>/, 'a link that does not work yet says so on every screen');
+});
+test('Exam Calendar in a real browser: with bigger letters a long word in the folded State Wise list moves nothing sideways, and the check sees it when it does', { timeout: 120000 }, async (t) => {
+  const EXAM = { exam: 'JKSSB Sub Inspector (Home, Telecommunication) Written Exam 2027', examHi: 'सब इंस्पेक्टर (गृह, दूरसंचार) लिखित परीक्षा 2027', org: 'सेवा चयन बोर्ड (JKSSB)', state: 'jammu-kashmir', from: '2027-08', to: '2027-09', tentative: true, notice: 'https://jkssb.nic.in/a.pdf', noticeDate: '2026-12-24', checkedOn: TODAY, post: '', note: '' };
+  const root = sandbox(t, { posts: [post()] }), out = mkdtempSync(join(tmpdir(), 'cal-')); t.after(() => rmSync(out, { recursive: true, force: true, maxRetries: 9, retryDelay: 200 })); writeFileSync(join(root, 'content/exams.json'), JSON.stringify({ updatedOn: TODAY, items: ['a', 'b', 'c'].map((x) => ({ ...EXAM, id: 'jkssb-' + x, state: x === 'c' ? 'bihar' : EXAM.state })) }));
+  for (const [f, b] of build({ root, write: false, today: TODAY }).files) { mkdirSync(dirname(join(out, f)), { recursive: true }); writeFileSync(join(out, f), b); } const views = [[390, 24], [360, 22], [344, 20], [320, 32], [513, 32]].map(([w, font]) => ({ name: `${w}/${font}`, w, h: 800, font }));
+  assert.ok(readFileSync(join(out, 'exam-calendar/index.html'), 'utf8').includes('class="by"'), 'the list is there'); assert.deepEqual(await checkAccess({ dir: out, pages: ['/exam-calendar/'], views, port: 46100 + (process.pid % 900) }), { looked: 5, out: [] });
+  const css = readdirSync(join(out, 'assets')).find((f) => f.endsWith('.css')), at = join(out, 'assets', css), was = readFileSync(at, 'utf8'); assert.ok(was.includes('.by i{')); writeFileSync(at, was.replace(/\.by i\{[^}]*\}/, '')); const bad = await checkAccess({ dir: out, pages: ['/exam-calendar/'], views, port: 46100 + (process.pid % 900) }); assert.ok(bad.out.some((x) => /दाएँ-बाएँ हिलता/.test(x.bad.join())), JSON.stringify(bad));
 });

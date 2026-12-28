@@ -10,7 +10,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'),
   note = join(ROOT, 'data', 'tests.json');
 const SLOW = ['load', 'publish', 'strict', 'harden', 'pages', 'admin']; // the long ones first, so that they do not wait at the end
 /** A test that waits for ever is stopped after four minutes and named; the longest one needs about one. An open server or an endless loop keeps
-    the program alive even then, so the whole file is ended a minute later. RUN_TESTS_LIMIT (milliseconds) is for our own test of this. */
+    the program alive even then, so the whole file is ended a minute later. Never --test-force-exit: Node then leaves before a late failure is
+    seen, and the file would count as passed. RUN_TESTS_LIMIT (milliseconds) is for our own test of this. */
 const LIMIT = Number(process.env.RUN_TESTS_LIMIT) || 240e3;
 const rank = (f) => {
   const i = SLOW.indexOf(f.split('.')[0]);
@@ -26,7 +27,7 @@ let pass = 0;
 const one = (f) =>
   new Promise((done) => {
     let out = '';
-    const p = spawn(process.execPath, ['--test', '--test-force-exit', `--test-timeout=${LIMIT}`, join('tests', f)], { cwd: ROOT, windowsHide: true });
+    const p = spawn(process.execPath, ['--test', `--test-timeout=${LIMIT}`, join('tests', f)], { cwd: ROOT, windowsHide: true });
     const end = setTimeout(() => {
       out += `\n${f}: ${Math.round((LIMIT * 1.25) / 1000)} सेकंड में पूरा नहीं हुआ, इसलिए रोक दिया। इसमें कोई टेस्ट अटका है।\n`;
       // its children too: the tests themselves run in one of them
@@ -40,9 +41,11 @@ const one = (f) =>
     p.on('close', (code) => {
       clearTimeout(end);
       const n = Number(/^\D*pass (\d+)/m.exec(out)?.[1] || 0),
-        ok = code === 0 && n > 0; // a file in which nothing ran has proved nothing
+        // A file without any test is reported by Node as one passed test that bears the name of the file: that proves nothing either.
+        none = !n || out.split(/\r?\n/).some((l) => l.startsWith(`✔ ${join('tests', f)} (`)),
+        ok = code === 0 && !none;
       pass += n;
-      if (code === 0 && !n) out += `\n${f}: एक भी टेस्ट नहीं चला।\n`;
+      if (code === 0 && none) out += `\n${f}: एक भी टेस्ट नहीं चला।\n`;
       console.log(`${ok ? 'ठीक' : 'गड़बड़'}: ${f.replace('.test.mjs', '')}`);
       if (!ok) bad.push([f, out]); // the code is null when the file was ended
       done();
