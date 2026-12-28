@@ -113,6 +113,7 @@ Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-S
 | `src/templates/layout.mjs`, `src/templates/parts.mjs` | Page frame, menu, ad slots; rows and other shared pieces |
 | `src/templates/home.mjs`, `post.mjs`, `list.mjs`, `vacancies.mjs`, `pages.mjs` | Home and last-date, one post, archives, vacancy list, tools and text pages |
 | `src/assets/app.js` | Every page: day counts, saved items, share, calendar file, service worker start |
+| `src/lib/english.mjs` | Compares an English text with its Hindi one: days, months, numbers. Used by posts and vacancies |
 | `src/assets/lookup.js` | Shared browser search, eligibility rule, row drawing |
 | `src/assets/list.js`, `search.js`, `finder.js`, `saved.js` | Vacancy filters, search page, eligibility finder, saved list |
 | `src/assets/age.js`, `photo.js`, `check.js` | Age calculator, photo resize, official-site checker |
