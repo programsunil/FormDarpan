@@ -27,3 +27,12 @@
 - पैसे लेकर बनाई गई भर्ती की खबर
 
 गलती दिखे तो [गलती सुधार नीति](/correction-policy/) देखें।
+
+## In English
+
+- Every post is made from the official notice or the department's own website, never copied from another portal. The source and the day of the last comparison stand at the foot of every post.
+- Links to forms, notices and results lead straight to the official website. Shortened links are not used.
+- What the notice does not say is not guessed. An estimate is clearly called an estimate.
+- Before publishing we compare the opening and last dates with the year, the fee and its exemptions, the age limit and the day it is counted on, the number of posts, the qualification, and we open every link.
+- AI helps us to write, translate and read notices. The short list of all jobs and the exam calendar are compared with the official notices twice by a computer program and AI. Mistakes are still possible, so please read the official notice before you fill in a form. Where the day of comparison carries the words "कंप्यूटर से", the comparison was made by a program and AI; where they are missing, the owner looked at it himself.
+- We never publish leaked or "viral" papers, solutions during an examination, copies of lists with names, roll numbers or photos of candidates, or recruitment news that somebody paid for.

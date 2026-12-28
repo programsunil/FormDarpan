@@ -24,3 +24,14 @@
 ## दिक्कत हो तो बताएँ
 
 Page का Link, आपका फोन या कंप्यूटर और क्या नहीं हो पाया, यह लिखकर {{email}} पर भेजें। बाकी पते [संपर्क Page](/contact/) पर हैं।
+
+## In English
+
+We want people with low vision, people who use only a keyboard and people who listen with a screen reader to reach every piece of information here. Our own aim is level AA of WCAG 2.2; it is not a certificate from any body.
+
+- Every button and link can be reached with the Tab key, and a ring shows where you are.
+- Every page begins with a link that leads straight to the content, every field has a name, and days left are given in words and numbers, not only in colour.
+- The site turns dark when your phone or computer is set to dark. Nothing plays or flashes by itself.
+- Still open: a full test with real screen readers (NVDA and TalkBack). Many official PDF notices are scanned pictures that a screen reader cannot read, so we write the important points of larger notices on the page.
+
+If something does not work, send the page link, your device and what went wrong to {{email}}.

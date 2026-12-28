@@ -141,6 +141,7 @@ Text gets smaller than that in two layouts only: 0.7rem when the reader's letter
 | width from 480px | Bigger ad space |
 | width from 960px | Menu on top, two columns, filters beside the list |
 | width under 20em | Reader has made letters much bigger: things stack |
+| width up to 11em | Schooling circles in two columns |
 | height up to 480px, width up to 959px | Phone held sideways or far zoomed in: bars no longer float |
 | `forced-colors` | Chosen circles and keys stay visible in the system's own colours |
 

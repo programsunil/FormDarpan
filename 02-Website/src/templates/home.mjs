@@ -51,7 +51,7 @@ export function homePage(ctx) {
 <div class="w cols">
 ${
   all.length
-    ? html`<section class="edu"><h2>${duo('Qualification', 'आपने कहाँ तक पढ़ा है?')}</h2><p class="sub">गोला भरिए, आपके लायक Jobs खुल जाएँगी।</p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><i></i><b>${QUAL_NAME[q]}</b><span>${inr(eligible(all, q).length)}</span></a></li>`)}</ul></section>
+    ? html`<section class="edu"><h2>${duo('Qualification', 'आपने कहाँ तक पढ़ा है?')}</h2><p class="sub">गोला भरिए, आपके लायक Jobs खुल जाएँगी। <i lang="en">Tap your qualification to see the jobs open to you.</i></p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><i></i><b>${QUAL_NAME[q]}</b><span>${inr(eligible(all, q).length)}</span></a></li>`)}</ul></section>
 <section class="soon"><h2>${duo('Last Date Alert', 'पहले ये भर लें')}</h2><p class="sub">${inr(week.length)} Form 7 दिन के अंदर बंद हो रहे हैं।</p>${rows(ctx, soon)}<a class="more" href="${LIST}">सभी ${forms(all.length)} देखें</a></section>
 <div class="side2"><section class="steps5"><h2>${duo('Job Level', 'पंचायत से केंद्र तक')}</h2><ul>${Object.keys(LEVELS)
         .reverse()
@@ -110,7 +110,7 @@ export function lastDatePage(ctx) {
     later = coming.slice(0, 40);
   const cut = (all, l) => (all.length > l.length ? ' cut' : ''),
     rest = (all, l, t) => (all.length > l.length ? html`<p class="note rest">${t} <a href="${LIST}">पूरी List देखें</a></p>` : ''); // "cut": the full list holds more of them; the number in the heading counts them all
-  const body = html`${band(duo('Last Date', 'के हिसाब से चालू Form'), 'आखिरी दिन सरकारी Website धीमी हो जाती है, इसलिए Form 2 से 3 दिन पहले भरें।', [['/last-date/', 'Last Date']])}
+  const body = html`${band(duo('Last Date', 'के हिसाब से चालू Form'), 'आखिरी दिन सरकारी Website धीमी हो जाती है, इसलिए Form 2 से 3 दिन पहले भरें।', [['/last-date/', 'Last Date']], 'Official websites are slow on the last day, so fill in the form two or three days earlier.')}
 <div class="w">${now.length ? html`<section class="lvl${cut(begun, now)}"><h2>${duo('Last Date Alert', 'सबसे पहले बंद होने वाले', inr(begun.length))}</h2>${rows(ctx, now)}${rest(begun, now, 'जिनकी Last Date पहले है, वे यहाँ हैं।')}<a class="more" href="${LIST}">सभी ${forms(ctx.rows.length)} देखें</a></section>` : html`<p class="empty">अभी कोई Form चालू नहीं है।</p>`}
 ${later.length ? html`<section class="lvl${cut(coming, later)}"><h2>${duo('Coming Soon', 'जल्द शुरू होने वाले Form', inr(coming.length))}</h2>${rows(ctx, later)}${rest(coming, later, 'जो पहले शुरू होंगे, वे यहाँ हैं।')}</section>` : ''}</div>`;
   return layout(ctx, {

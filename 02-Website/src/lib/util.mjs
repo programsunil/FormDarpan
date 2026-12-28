@@ -76,6 +76,12 @@ export function dateHi(s) {
   const [y, m, d] = s.split('-').map(Number);
   return `${d} ${HI_MONTHS[m - 1]} ${y}`;
 }
+export const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export function dateEn(s) {
+  if (!isDate(s)) return String(s ?? '');
+  const [y, m, d] = s.split('-').map(Number);
+  return `${d} ${EN_MONTHS[m - 1]} ${y}`;
+}
 /** Today's date in India, whatever the clock zone of the computer that builds the site. */
 export const todayIST = (now = new Date()) => new Date(now.getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
 export const daysBetween = (from, to) => Math.round((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 864e5);

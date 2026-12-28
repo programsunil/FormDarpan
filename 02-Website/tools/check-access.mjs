@@ -62,12 +62,19 @@ export const wide = () => {
     fold(false);
     return [];
   }
-  // the fixed bars grow with a page that is too wide: they are the last to be named, not the first
-  const far = [...document.querySelectorAll('body *')].filter(
-      (e) => e.getBoundingClientRect().right > d.clientWidth + 1 && !e.closest('.sky,.strip,.lv,.toc,.route,.tw,.vh'),
-    ),
-    own = far.filter((e) => !e.closest('.tabs,.dock,.act')),
-    out = (own.length ? own : far).slice(0, 3).map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} "${e.textContent.trim().slice(0, 24)}"`);
+  // Named are the culprits: not what its own box cuts off, and the fixed bars last, for they only grow with a page that is too wide.
+  const edge = d.clientWidth + 1,
+    cut = (e) => {
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement)
+        if (getComputedStyle(p).overflowX !== 'visible' && p.getBoundingClientRect().right <= edge) return true;
+      return false;
+    },
+    bar = (e) => !!e.closest('.tabs,.dock,.act'),
+    out = [...document.querySelectorAll('body *')]
+      .filter((e) => e.getBoundingClientRect().right > edge && !e.closest('.vh') && !cut(e))
+      .sort((a, b) => bar(a) - bar(b))
+      .slice(0, 3)
+      .map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} "${e.textContent.trim().slice(0, 24)}"`);
   const px = d.scrollWidth - d.clientWidth;
   fold(false);
   return [`पेज ${px}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];

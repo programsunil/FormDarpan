@@ -3,10 +3,10 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { raise, SHAPE } from './shape.mjs';
-import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts, isLate, lastDay } from './util.mjs';
+import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, daysBetween, bodyLinks, plainHosts, isLate, lastDay, HI_MONTHS, EN_MONTHS } from './util.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
-const LIM = { title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
+const LIM = { enLead: 800, enPoint: 500, title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
 const MAX = {
   otherDates: 12,
   fees: 12,
@@ -20,6 +20,7 @@ const MAX = {
   links: 25,
   faq: 12,
   sources: 10,
+  enPoints: 14,
 };
 /** True only while wholePost() runs: the panel gets the text as it lies in the file, so that the owner shortens it himself. */
 let whole = false;
@@ -101,6 +102,15 @@ export function cleanPost(p) {
       .map((s) => str(s, LIM.line))
       .filter(Boolean),
     body: many(p.body, LIM.body),
+    // The same post in English. Days, posts, age and qualification are not written here: the page takes them from the fields above.
+    en: {
+      title: str(p.en?.title, LIM.title),
+      org: str(p.en?.org, LIM.org),
+      lead: str(p.en?.lead, LIM.enLead),
+      points: arr(p.en?.points, MAX.enPoints)
+        .map((s) => str(s, LIM.enPoint))
+        .filter(Boolean),
+    },
     links: arr(p.links, MAX.links)
       .map((l) => ({ kind: pick(LINK_KINDS, l?.kind, 'other'), label: str(l?.label, 140), url: str(l?.url, 900), from: str(l?.from, 10) }))
       .filter((l) => l.url || l.label || l.from),
@@ -189,6 +199,9 @@ export function lost(p) {
   ])
     long(p?.[k], max, what);
   long(p?.age?.note, LIM.age, 'उम्र में छूट की बात');
+  long(p?.en?.title, LIM.title, 'English शीर्षक');
+  long(p?.en?.org, LIM.org, 'English में विभाग');
+  long(p?.en?.lead, LIM.enLead, 'English में छोटी जानकारी');
   long(p?.exam, 60, 'भर्ती का कोड');
   out.push(...oddNames(p), ...list(p?.odd).map((x) => `${t(x).slice(0, 120)}। सही चीज़ चुनें, फिर ऊपर "देख लिया" पर निशान लगाएँ`));
   for (const [k, what] of Object.entries(DATE_FIELDS)) if (t(p?.dates?.[k]).length > 10) out.push(`${what}: "${few(p.dates[k])}" में तारीख के बाद कुछ और भी लिखा है`);
@@ -220,6 +233,9 @@ export function lost(p) {
     many(l, MAX[k], what);
     l.forEach((x) => long(x, LIM.line, `${what} ("${few(x)}")`));
   }
+  const points = list(p?.en?.points).filter((x) => t(x));
+  many(points, MAX.enPoints, 'English की लाइनें');
+  points.forEach((x) => long(x, LIM.enPoint, `English की लाइन ("${few(x)}")`));
   many(p?.links, MAX.links, 'लिंक');
   many(p?.sources, MAX.sources, 'स्रोत');
   many(p?.fees, MAX.fees, 'फीस की लाइनें');
@@ -335,6 +351,37 @@ export const RESERVED = new Set([
   'offline',
 ]); // tests/safety.test.mjs compares this with the pages that are really built
 
+/** Everything typed in English, as one text. */
+export const enText = (en) => [en?.title, en?.org, en?.lead, ...(en?.points ?? [])].filter(Boolean).join('\n');
+/** A translation may say nothing new: every number and every day of the English part has to stand in the Hindi post too. A wrong last date in one of two
+    languages is worse than a missing one. */
+export function enFaults(p) {
+  const out = [],
+    en = enText(p.en),
+    { en: _, changes, createdOn, updatedOn, publishedOn, checkedOn, reviseOn, ...rest } = p,
+    hi = JSON.stringify(rest),
+    plain = (x) => x.replace(/(\d),(?=\d)/g, '$1'),
+    numbers = (x) => plain(x).match(/\d+(?:\.\d+)?/g) ?? [],
+    known = new Set(numbers(hi).flatMap((n) => [n, ...n.split('.')].flatMap((x) => [x, String(Number(x))]))); // "07.03.2027" also holds the day 7
+  if (!p.en.lead) out.push('English हिस्से में छोटी जानकारी (Lead) लिखें');
+  if (/[\u0900-\u097f]/.test(en)) out.push('English हिस्से में हिंदी के अक्षर हैं');
+  if (/[<>]/.test(en)) out.push('English हिस्से में < या > नहीं चलता; "below" या "more than" लिखें');
+  const strange = [...new Set(numbers(en).filter((n) => !known.has(n) && !known.has(String(Number(n)))))];
+  if (strange.length) out.push(`English हिस्से में ${strange.slice(0, 6).join(', ')} लिखा है, जो हिंदी पोस्ट में कहीं नहीं है`);
+  // "18 January" needs "18 जनवरी", "18.01.2027" or 2027-01-18 in the post
+  const month = new RegExp(`(\\d{1,2})(?:st|nd|rd|th)? (${EN_MONTHS.join('|')})(?: (\\d{4}))?|(${EN_MONTHS.join('|')}) (\\d{1,2})\\b(?!\\d)`, 'g');
+  for (const m of en.matchAll(month)) {
+    const d = Number(m[1] ?? m[5]),
+      i = EN_MONTHS.indexOf(m[2] ?? m[4]),
+      y = m[3],
+      two = (n) => String(n).padStart(2, '0');
+    // a span such as "5 से 9 जनवरी 2027" names the month once
+    const near = new RegExp(`(?<!\\d)0?${d}(?!\\d)(?:[^\\n"]{0,24}?)${HI_MONTHS[i]}${y ? `(?:[^\\n"]{0,24}?)${y}` : ''}|${y || '\\d{4}'}-${two(i + 1)}-${two(d)}|(?<!\\d)${two(d)}[./-]${two(i + 1)}[./-]${y || '\\d{4}'}`);
+    if (!near.test(hi)) out.push(`English हिस्से में "${m[0]}" लिखा है, पर हिंदी पोस्ट में यह तारीख नहीं मिली`);
+  }
+  return [...new Set(out)];
+}
+
 /** @returns {{errors: string[], warnings: string[]}} errors block publishing, warnings are shown to the editor */
 export function checkPost(p, { today, listed = [] } = {}) {
   const errors = [],
@@ -353,6 +400,8 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (!p.org) errors.push('विभाग / बोर्ड का नाम लिखें');
   if (!p.state) errors.push('राज्य चुनें');
   if (p.summary.length < 40) errors.push('छोटी जानकारी कम से कम 40 अक्षर की लिखें');
+  if (enText(p.en)) errors.push(...enFaults(p));
+  else if (p.status === 'published') warnings.push('English वाला हिस्सा खाली है; साइट हिंदी और English दोनों में है');
 
   p.practice.forEach((x, i) => {
     const n = `अभ्यास प्रश्न ${i + 1}`;

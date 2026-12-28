@@ -1,10 +1,20 @@
 # Words of the site
 
-How readers' pages speak: Hindi sentences, everyday job words in English letters. The owner asked for it on 27 December 2026. It holds for templates, browser scripts and page titles. Since 28 December 2026 it also holds for the texts of posts and the remarks of vacancies (`08-Khoj/nayi-post/shabd-milao.py` changed the words and nothing else: every number, date and address was compared). योग्यता stays Hindi where it means aptitude (सामान्य योग्यता, मानसिक योग्यता: subjects of an exam) or a certificate of competency (योग्यता प्रमाणपत्र). Words between quotation marks that name a button of a government site stay as the site writes them. Policy pages follow the same words since that day; their first line is `# English name | Hindi name`. The sentence that we are no government site stays as it is.
+How readers' pages speak: Hindi and English beside each other; in the Hindi sentences the everyday job words stand in English letters. The owner asked for the mix on 27 December 2026 and for both languages on 29 December 2026. It holds for templates, browser scripts and page titles. Since 28 December 2026 it also holds for the texts of posts and the remarks of vacancies (`08-Khoj/nayi-post/shabd-milao.py` changed the words and nothing else: every number, date and address was compared). योग्यता stays Hindi where it means aptitude (सामान्य योग्यता, मानसिक योग्यता: subjects of an exam) or a certificate of competency (योग्यता प्रमाणपत्र). Words between quotation marks that name a button of a government site stay as the site writes them. Policy pages follow the same words since that day; their first line is `# English name | Hindi name`. The sentence that we are no government site stays as it is.
+
+**Since 29 December 2026 every page speaks both languages** ("इंग्लिश और हिंदी बाइलिंगुअल लैंग्वेज होना चाहिए, ओनली हिंदी ही नहीं"). The rules below stay for the Hindi text; beside it stands English:
+
+| Page | English |
+|---|---|
+| Post | `en` in the post: a lead below the Hindi one and the part "In English" (`english()` in `src/templates/post.mjs`). Days, posts, age, qualification and state are printed from the same fields as in Hindi |
+| List, tool, search, 404 | one line under the heading: `introEn`, the second half of `sub`, `band(…, en)` |
+| Text pages | a part "In English" at the end, name and town from `ownerNameEn` and `cityEn` |
+
+The English of a post is written from the Hindi post, never from memory and never from the notice alone, and read by a second reader. `enFaults()` in `src/lib/content.mjs` stops any number or day that the Hindi post does not have, Hindi letters and an empty lead; a published post without English is a warning. Plain words, days as "18 January 2027", no long dashes, no advertising. Not translated: the remarks of the short vacancy rows; their names stand in both languages.
 
 ## Rules
 
-1. The sentence is Hindi: verbs, warnings, help, errors, names of months and days. No English sentence.
+1. The sentence of the Hindi text is Hindi: verbs, warnings, help, errors, names of months and days. English sentences stand apart, marked `lang="en"`.
 2. The words in the table are written in English letters, always the same way.
 3. A heading of a section has both halves in one form, English first: `duo('Important Dates', 'ज़रूरी तारीखें')` in `src/templates/parts.mjs`. The Hindi half explains, it need not translate.
 4. A button or label is one short mixed phrase, never two languages side by side: "Notice पढ़ें".
