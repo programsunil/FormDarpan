@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { raise, SHAPE } from './shape.mjs';
 import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, dateEn, daysBetween, bodyLinks, plainHosts, isLate, lastDay, HI_MONTHS } from './util.mjs';
-import { daysIn, strangers } from './english.mjs';
+import { daysIn, strangers, EN_MON } from './english.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
 const LIM = { enLead: 800, enPoint: 500, title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
@@ -369,6 +369,11 @@ export function enFaults(p) {
   for (const x of staleDays(p, `${p.en.title}. ${p.en.lead}`)) out.push(`English में Last Date की जगह "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; Last Date बदली हो तो English भी बदलें; किसी और काम की आखिरी तारीख हो तो उसे "दूसरी तारीखें" में भी लिखें`);
   return [...new Set(out)];
 }
+/** Words that announce the end of a form. "closed" is missing on purpose: "It closed on 7 March" may speak of something else. */
+const END = new RegExp(
+  `\\b(?:last (?:date|day)|deadline|apply (?:by|before) (?=\\d|${EN_MON})|closes?|closing date|(?:open|filled?|apply|accepted|forms?) [^.;]{0,40}\\b(?:until|till|up to|from [^.;]{0,40} to))\\b`,
+  'i',
+);
 /** A last date was moved in its field, and a sentence still names the old one. Of the days in a sentence about the end of the form one has to be a day of the post ("moved from 22 January to 5 February" is fine). */
 export function staleDays(p, en = '') {
   const own = ['applyEnd', 'lateEnd', 'feeEnd', 'correctionEnd'].map((k) => p.dates[k]).filter(isDate).map((d) => d.slice(5)),
@@ -379,10 +384,10 @@ export function staleDays(p, en = '') {
     return en
       .split(/(?<=[.;]) /)
       .flatMap((s) => {
-        // only the days behind the word: "between 1 April 2026 and the last date" says nothing about the last date
-        const at = s.search(/\b(?:last date|deadline|apply by|closes?|closing date|(?:open|filled?|apply|accepted|form|forms) [^.;]{0,40}\b(?:until|till|up to))\b/i),
-          l = at < 0 ? [] : daysIn(s.slice(at)).filter((x) => x[1]);
-        return l.length && !l.some((x) => fits(x[1], x[2])) ? [l[0][0]] : [];
+        // the days behind the word, and one that "is the last date": "between 1 April 2026 and the last date" says nothing about the last date
+        const at = s.search(END),
+          l = at < 0 ? [] : daysIn(s).filter((x) => x[1] && (x[4] > at || /^ (?:is|was) (?:now )?the (?:last|closing) da/.test(s.slice(x[4] + x[0].length))));
+        return l.length && !l.some((x) => fits(x[1], x[2])) ? [l.map((x) => x[0]).join(', ')] : [];
       });
   return `${p.title}। ${p.shortTitle}। ${p.titleHi}। ${p.summary}`
     .split(/(?<=।) /)
