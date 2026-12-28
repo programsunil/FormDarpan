@@ -34,7 +34,7 @@
       const others = vac.filter((v) => !v.g && (!st || v.s === st || v.s === 'all-india') && can(v.q)), later = list.filter(soon).length, now = list.length - later;
       let hi = list.length ? [now === 1 ? 'आपके लिए 1 चालू Form मिला' : now ? `आपके लिए ${now} चालू Form मिले` : '', later ? `${now ? 'और ' : ''}${later} Form जल्द शुरू होंगे` : ''].filter(Boolean).join(', ') : 'अभी इस चुनाव पर कोई चालू Form नहीं है। State हटाकर या छूट वाला खाना चुनकर देखें।';
       let en = list.length ? [now && `${now} open ${now === 1 ? 'form fits' : 'forms fit'} what you chose`, later && `${later} ${later === 1 ? 'form opens' : 'forms open'} soon`].filter(Boolean).join(', ') + '.' : 'No open form fits this choice. Remove the state or tick the box for relaxation.';
-      if (others.length) { hi = (list.length ? hi + '। ' : '') + `${num(others.length)} ${list.length ? 'और ' : ''}Jobs आपकी Qualification से मिलती हैं; उनकी Age Limit Notice में देखें।`; en = (list.length ? en + ' ' : '') + `${num(others.length)} ${list.length ? 'more ' : ''}${others.length === 1 ? 'job matches' : 'jobs match'} your qualification. Their age limit was not checked here: see the notice.`; }
+      if (others.length) { hi = (list.length ? hi + '। ' : '') + `${num(others.length)} ${list.length ? 'और ' : ''}Jobs आपकी Qualification से मिलती हैं; उनकी Age Limit Notice में देखें।`; en = (list.length ? en + ' ' : '') + `${num(others.length)} ${list.length ? 'more ' : ''}${others.length === 1 ? 'job matches your qualification. Its' : 'jobs match your qualification. Their'} age limit was not checked here: see the notice.`; }
       tell(found, hi, en);
       hits.replaceChildren(...list.map((p) => {
         const li = Lookup.item(p), on = p.m || p.o;
