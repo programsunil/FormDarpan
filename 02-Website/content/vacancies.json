@@ -17514,11 +17514,11 @@
    "place": "पणजी",
    "note": "गोवा का 15 साल का निवास प्रमाणपत्र ज़रूरी; Form दफ्तर से लेकर खुद जमा करना है, डाक से नहीं; मरीन पद केवल तटीय मछुआरा समुदाय के 20-30 साल वालों के।",
    "post": "",
-   "checkedOn": "2026-12-28",
+   "checkedOn": "2026-12-29",
    "checkedBy": "",
    "addedOn": "",
    "proof": "p2: Application Forms ... shall be submitted in the Office of the Commandant General Home Guards ... on or before 31.12.2026.",
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "goa-home-guard-2026-2",
@@ -17539,14 +17539,15 @@
    "apply": "",
    "mode": "offline",
    "level": "state",
-   "place": "",
+   "place": "पणजी",
    "note": "गोवा में 15 साल का निवास ज़रूरी; उम्र 20 से 50 साल (मरीन: 20 से 30, सिर्फ मछुआरा समाज)। Form पणजी दफ्तर से लेकर वहीं खुद जमा करें, डाक से नहीं; काम 3 साल का।",
    "post": "",
-   "checkedOn": "2026-12-28",
+   "checkedOn": "2026-12-29",
    "checkedBy": "",
    "addedOn": "",
    "proof": "p.2: 'The Application Forms completed in all respects shall be submitted in the Office of the Commandant General Home Guards & Director, Civil Defence, Goa Reserve Police Camp, Altinho, Panaji-Goa on or before 31.12.2026.'; p.1: 176 (127 + 49 Marine), S.S.C.E. passed",
-   "hidden": false
+   "hidden": false,
+   "noteEn": "15 years of residence in Goa required. Age 20 to 50 years (marine: 20 to 30, only the fishing community). Take the Form from the Panaji office and hand it in there yourself, not by post. The work is for 3 years."
   },
   {
    "id": "appsc-diet-scert-lecturer-2026",
@@ -31694,13 +31695,13 @@
    "mode": "online",
    "level": "central",
    "place": "नई दिल्ली",
-   "note": "सिर्फ रिटायर अनुवादक या राजभाषा अधिकारी, 10 साल का अनुभव, उम्र 65 तक। आवेदन ईमेल से, पता Notice में है। Last Date Notice के दिन से गिनकर लिखी है।",
-   "noteEn": "Only retired translators or official language officers, 10 years of experience, age up to 65. Apply by e-mail, the address is in the Notice. The Last Date given is counted from the day of the Notice.",
+   "note": "सिर्फ रिटायर अनुवादक या राजभाषा अधिकारी, 10 साल का अनुभव, उम्र 65 तक। आवेदन ईमेल से, पता Notice में है। Last Date Notice के दिन से गिनी है; ICAR की Website पर 6 जनवरी लिखा है।",
+   "noteEn": "Only retired translators or official language officers, 10 years of experience, age up to 65. Apply by e-mail, the address is in the Notice. The Last Date is counted from the day of the Notice; the ICAR website says 6 January.",
    "post": "",
-   "checkedOn": "2026-12-26",
+   "checkedOn": "2026-12-29",
    "checkedBy": "",
    "addedOn": "",
-   "proof": "विज्ञापन प्रकाशित होने की तिथि से 15 दिन के अंदर; दिनांक 18 दिसम्बर, 2026; 03 हिन्दी अनुवादक (page 1); अधिकतम 65 वर्ष (page 5)",
+   "proof": "विज्ञापन प्रकाशित होने की तिथि से 15 दिन के अंदर; दिनांक 18 दिसम्बर, 2026; 03 हिन्दी अनुवादक (page 1); अधिकतम 65 वर्ष (page 5); ICAR vacancies page, read on 29 Dec 2026: End Date 06-01-2027",
    "hidden": false
   },
   {
