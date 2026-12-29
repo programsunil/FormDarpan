@@ -17413,7 +17413,6 @@
    "posts": 221,
    "state": "dadra-daman-diu",
    "quals": [
-    "12th",
     "bed"
    ],
    "kind": "contract",
@@ -17427,11 +17426,12 @@
    "place": "",
    "note": "12वीं के साथ D.El.Ed (उच्च प्राथमिक में स्नातक के साथ B.Ed भी) और CTET या TET पास ज़रूरी; उम्र 30 साल तक; Last Date 21 से बढ़ाकर 31 दिसंबर 2026।",
    "post": "",
-   "checkedOn": "2026-12-28",
+   "checkedOn": "2026-12-29",
    "checkedBy": "",
    "addedOn": "",
    "proof": "p1: \"The last date of submission of application is 21/12/2026 which is extended up to 31/12/2026.\"; योग्यता मूल विज्ञापन 07/12/2026 (uploads/2026/12/20261208338484894.pdf) p1-2 से: \"Senior Secondary (Class XII pass) with at least 50% marks and 2 years Diploma in Elementary Education ... CTET or Teacher Eligibility Test (TET)\"",
-   "hidden": false
+   "hidden": false,
+   "noteEn": "12th with D.El.Ed (for upper primary also a graduate degree with B.Ed) and a pass in CTET or TET are required. Age up to 30 years. The Last Date was extended from 21 to 31 December 2026."
   },
   {
    "id": "uksssc-sub-inspector-2026",
@@ -36239,35 +36239,6 @@
    "checkedBy": "",
    "addedOn": "2026-12-28",
    "proof": "NeGD careers page: '04/01/2027 Language Expert – Marathi, Delhi-NCR'; the advertisement (negd-marathi.pdf) of 21st December 2026 p1: 'Language Expert – Marathi 01', p3: 'Degree / Diploma in Marathi language, linguistics, literature, or a related field preferred'",
-   "hidden": false
-  },
-  {
-   "id": "drdo-medcos-consultant-2027",
-   "org": "DRDO",
-   "orgHi": "रक्षा अनुसंधान एवं विकास संगठन (DRDO)",
-   "title": "DRDO Timarpur Delhi Consultant (Administrative, Retired Officials) 2027",
-   "titleHi": "डीआरडीओ तिमारपुर दिल्ली कंसल्टेंट (प्रशासन, सेवानिवृत्त)",
-   "posts": 1,
-   "state": "delhi",
-   "quals": [
-    "graduate"
-   ],
-   "kind": "contract",
-   "advt": "DRDO/DGMCC/09/01/2026/363",
-   "applyStart": "2026-12-23",
-   "applyEnd": "2027-01-13",
-   "notice": "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/AdvtMCC_Consultant24122026.pdf",
-   "apply": "",
-   "mode": "offline",
-   "level": "central",
-   "place": "तिमारपुर, दिल्ली",
-   "note": "सिर्फ केंद्र/राज्य सरकार के लेवल 7 से 10 के रिटायर कर्मचारी (लेवल 7 में 5, 8 में 4, 9 में 2 साल ज़रूरी), उम्र 63 साल तक। DRDO के पन्ने पर Last Date 13 जनवरी है; Notice में \"छपने से 21 दिन\" लिखा है। Form डाक या ईमेल से।",
-   "noteEn": "Only retired employees of the central or a state government of level 7 to 10 (5 years in level 7, 4 in level 8 or 2 in level 9 required), age up to 63 years. The DRDO page gives the Last Date as 13 January, the Notice says \"21 days from publication\". Form by post or e-mail.",
-   "post": "",
-   "checkedOn": "2026-12-29",
-   "checkedBy": "",
-   "addedOn": "2026-12-27",
-   "proof": "DRDO list and page of advertisement DRDO/DGMCC/09/01/2026/363, read on 29 Dec 2026: 'Published Date 24-12-2026 ... End Date 13-01-2027'; notice p3: 'Last date for receipt of application is 21 Days from the date of publication of this advertisement in DRDO Website'; post code 2026/DG(MCC)/363: 01",
    "hidden": false
   },
   {
@@ -57396,6 +57367,35 @@
    "hidden": false
   },
   {
+   "id": "drdo-medcos-consultant-2027",
+   "org": "DRDO",
+   "orgHi": "रक्षा अनुसंधान एवं विकास संगठन (DRDO)",
+   "title": "DRDO Timarpur Delhi Consultant (Administrative, Retired Officials) 2027",
+   "titleHi": "डीआरडीओ तिमारपुर दिल्ली कंसल्टेंट (प्रशासन, सेवानिवृत्त)",
+   "posts": 1,
+   "state": "delhi",
+   "quals": [
+    "graduate"
+   ],
+   "kind": "contract",
+   "advt": "DRDO/DGMCC/09/01/2026/363",
+   "applyStart": "2026-12-23",
+   "applyEnd": "2027-01-13",
+   "notice": "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/AdvtMCC_Consultant24122026.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "central",
+   "place": "तिमारपुर, दिल्ली",
+   "note": "सिर्फ केंद्र/राज्य सरकार के लेवल 7 से 10 के रिटायर कर्मचारी (लेवल 7 में 5, 8 में 4, 9 में 2 साल ज़रूरी), उम्र 63 साल तक। DRDO के पन्ने पर Last Date 13 जनवरी है; Notice में \"छपने से 21 दिन\" लिखा है। Form डाक या ईमेल से।",
+   "noteEn": "Only retired employees of the central or a state government of level 7 to 10 (5 years in level 7, 4 in level 8 or 2 in level 9 required), age up to 63 years. The DRDO page gives the Last Date as 13 January, the Notice says \"21 days from publication\". Form by post or e-mail.",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "2026-12-27",
+   "proof": "DRDO list and page of advertisement DRDO/DGMCC/09/01/2026/363, read on 29 Dec 2026: 'Published Date 24-12-2026 ... End Date 13-01-2027'; notice p3: 'Last date for receipt of application is 21 Days from the date of publication of this advertisement in DRDO Website'; post code 2026/DG(MCC)/363: 01",
+   "hidden": false
+  },
+  {
    "id": "iit-bhu-jrf-nqm-qu-gen-2026",
    "org": "IIT (BHU) Varanasi",
    "orgHi": "आईआईटी (बीएचयू) वाराणसी",
@@ -61834,6 +61834,36 @@
    "hidden": false
   },
   {
+   "id": "karnataka-st-welfare-school-teacher-rpc-2026",
+   "org": "Karnataka Scheduled Tribes Welfare Department (KEA)",
+   "orgHi": "कर्नाटक अनुसूचित जनजाति कल्याण विभाग (KEA)",
+   "title": "Karnataka ST Welfare Residential School Teacher Recruitment 2026 (Residual Cadre)",
+   "titleHi": "कर्नाटक आदिवासी आवासीय स्कूल शिक्षक भर्ती 2026 (शेष कर्नाटक)",
+   "posts": 187,
+   "state": "karnataka",
+   "quals": [
+    "bed"
+   ],
+   "kind": "regular",
+   "advt": "ED/KEA/55/2026 (RPC)",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2027-01-20",
+   "lateEnd": "",
+   "notice": "https://cetonline.karnataka.gov.in/keawebentry456/stwdrstrrpc2026/20261220204326_rpckannada.pdf",
+   "apply": "https://cetonline.karnataka.gov.in/stwrt_2026/Account/Login",
+   "mode": "online",
+   "level": "state",
+   "place": "",
+   "note": "12वीं 50% (SC/ST/Cat-1/दिव्यांग 45%); D.El.Ed/B.El.Ed/Special Ed Diploma; KARTET Paper 1/CTET पास। 12वीं में 50%: Science-Maths पद PCM, भाषा पद वह भाषा और English। 10वीं या आगे कन्नड़ पढ़ी हो। उम्र 18-40, आरक्षित 43/45।",
+   "noteEn": "12th with 50% (SC/ST/Cat-1/disabled 45%). D.El.Ed, B.El.Ed or Special Ed Diploma, and a pass in KARTET Paper 1 or CTET. 50% in 12th also in: PCM for Science-Maths posts, that language and English for language posts. You must have studied Kannada in 10th or later. Age 18-40, reserved categories 43/45.",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "2026-12-29",
+   "proof": "Kannada scan dated 20.12.2026: p1 table 36 Kannada + 36 English + 115 Science and Maths = 187; p5 point 4: start 21-12-2026, last date 20-01-2027, fee till 21-01-2027; p1-p3 qualification; p4 age 40/43/45; p2: subject marks in 12th (PCM; language and English); p1-p2: 45% also for Category-1 and disabled; read twice on 29 Dec 2026",
+   "hidden": false
+  },
+  {
    "id": "aiims-patna-senior-resident-2026",
    "org": "AIIMS Patna",
    "orgHi": "एम्स पटना",
@@ -62154,6 +62184,36 @@
    "checkedBy": "",
    "addedOn": "",
    "proof": "पृष्ठ 1 (कृतिदेव फॉन्ट से बदला हुआ): \"ऑनलाईन आवेदन प्रारम्भ करने की तिथि दिनांक 31 दिसम्बर 2026 (बृहस्पतिवार)\"; \"ऑनलाईन आवेदन भरने की अन्तिम तिथि दिनांक 20 जनवरी 2027 (बुधवार) सायं 05:00 बजे तक\"; कुल 18 पद; पृष्ठ 2: एक्स-रे टेक्नीशियन का डिप्लोमा अथवा डिग्री",
+   "hidden": false
+  },
+  {
+   "id": "karnataka-st-welfare-school-teacher-kk-2026",
+   "org": "Karnataka Scheduled Tribes Welfare Department (KEA)",
+   "orgHi": "कर्नाटक अनुसूचित जनजाति कल्याण विभाग (KEA)",
+   "title": "Karnataka ST Welfare Residential School Teacher Recruitment 2026 (Kalyana Karnataka)",
+   "titleHi": "कर्नाटक आदिवासी आवासीय स्कूल शिक्षक भर्ती 2026 (कल्याण कर्नाटक)",
+   "posts": 13,
+   "state": "karnataka",
+   "quals": [
+    "bed"
+   ],
+   "kind": "regular",
+   "advt": "ED/KEA/56/2026 (KK)",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2027-01-20",
+   "lateEnd": "",
+   "notice": "https://cetonline.karnataka.gov.in/keawebentry456/stwdrstrkk2026/20261220203932_KKkannada.pdf",
+   "apply": "https://cetonline.karnataka.gov.in/stwrt_2026/Account/Login",
+   "mode": "online",
+   "level": "state",
+   "place": "",
+   "note": "12वीं 50% (SC/ST/Cat-1/दिव्यांग 45%); D.El.Ed/B.El.Ed/Special Ed Diploma; KARTET Paper 1/CTET पास। 12वीं में 50%: Science-Maths पद PCM, भाषा पद वह भाषा और English। 10वीं या आगे कन्नड़ पढ़ी हो। उम्र 18-40, आरक्षित 43/45।",
+   "noteEn": "12th with 50% (SC/ST/Cat-1/disabled 45%). D.El.Ed, B.El.Ed or Special Ed Diploma, and a pass in KARTET Paper 1 or CTET. 50% in 12th also in: PCM for Science-Maths posts, that language and English for language posts. You must have studied Kannada in 10th or later. Age 18-40, reserved categories 43/45.",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "2026-12-29",
+   "proof": "Kannada scan dated 20.12.2026: p1 table 4 + 4 + 5 = 13; p4 point 4: start 21-12-2026, last date 20-01-2027, fee till 21-01-2027; p4 age 40/43/45; p2: subject marks in 12th (PCM; language and English); p1-p2: 45% also for Category-1 and disabled; read twice on 29 Dec 2026",
    "hidden": false
   },
   {
