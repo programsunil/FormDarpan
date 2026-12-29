@@ -17064,6 +17064,36 @@
    "hidden": false
   },
   {
+   "id": "uptet-2026-advt-10",
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "orgHi": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC)",
+   "title": "UPTET 2026 (Uttar Pradesh Teacher Eligibility Test, Class 1 to 8)",
+   "titleHi": "यूपी टीईटी 2026 (शिक्षक पात्रता परीक्षा, कक्षा 1 से 8)",
+   "posts": null,
+   "state": "uttar-pradesh",
+   "quals": [
+    "bed"
+   ],
+   "kind": "exam",
+   "advt": "10/2026",
+   "applyStart": "2026-11-24",
+   "applyEnd": "2026-12-30",
+   "lateEnd": "",
+   "notice": "https://www.upessc.up.gov.in/Advertisment/52a659bd-63ae-4890-a78e-4f1378a21f3a.pdf",
+   "apply": "https://apply.upessc.org/",
+   "mode": "online",
+   "level": "state",
+   "place": "",
+   "note": "Notice में Last Date 23 दिसंबर छपी है, पर आवेदन पोर्टल पर 30 दिसंबर लिखा है (29 दिसंबर को देखा)। D.El.Ed, B.Ed जैसे कोर्स पास या पढ़ रहे लोग भरें। हर Paper की Fee ₹1000, SC/ST ₹500, दिव्यांग ₹300। पहले नया OTR बनाएँ।",
+   "noteEn": "The Notice prints 23 December as the Last Date, but the application portal says 30 December (seen on 29 December). People who have passed or are studying a course like D.El.Ed or B.Ed can apply. Fee for each paper ₹1000, SC/ST ₹500, persons with disabilities ₹300. First make a new OTR.",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "2026-12-29",
+   "proof": "https://apply.upessc.org/ read on 29 Dec 2026: 'Apply online from 24 November to 30 December 2026 through your One Time Registration; each paper is a separate application with its own fee. The examination is on 26 and 27 February 2027.' Notice p2 prints 23-12-2026 (fee) and 27-12-2026 (corrections); p5 fees; p5-p7 qualification",
+   "hidden": false
+  },
+  {
    "id": "vidisha-pocso-support-person-2026",
    "org": "District Child Protection Office (Women and Child Development), Vidisha",
    "orgHi": "जिला बाल संरक्षण कार्यालय (महिला एवं बाल विकास), विदिशा",
