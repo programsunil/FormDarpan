@@ -5,7 +5,7 @@
 ## अभी क्या होता है
 
 - इनमें से तीन साइटों (हरियाणा SSC, त्रिपुरा बोर्ड, त्रिपुरा PSC) की **16 परीक्षाएँ** Exam Calendar में हैं; वे भी इजाज़त तक लाइव साइट पर नहीं जाएँगी।
-- इन साइटों की **128 भर्तियाँ** पैनल में और इस कंप्यूटर वाली साइट में दिखती हैं, पर **लाइव साइट पर नहीं जाएँगी**, जब तक इजाज़त न मिले।
+- इन साइटों की **122 भर्तियाँ** (29 दिसंबर 2026 को खुली) पैनल में और इस कंप्यूटर वाली साइट में दिखती हैं, पर **लाइव साइट पर नहीं जाएँगी**, जब तक इजाज़त न मिले।
 - रेलवे (RRB) की पोस्ट भी इसी वजह से ड्राफ्ट हैं ([उनका ईमेल](03-rrb-anumati-email.md))।
 - यह सावधानी मैंने रखी है। दूसरी सूचना साइटें ऐसे लिंक बिना पूछे लगाती हैं, और सिर्फ लिंक लगाना कानूनन कितना मना है, यह **वकील से पूछने की बात है**।
 
@@ -50,19 +50,19 @@ contact@formdarpan.com
 | tbse.tripura.gov.in | 2 परीक्षाएँ | [नीति](https://tbse.tripura.gov.in/hyperlink-policy) | | |
 | tpsc.tripura.gov.in | 2 परीक्षाएँ | [नीति](https://tpsc.tripura.gov.in/hyperlink-policy) | | |
 | keralapsc.gov.in | 30 | [नीति](https://keralapsc.gov.in/hyperlinking-policy) | | |
-| aiims.edu | 21 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
-| esic.gov.in | 9 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
+| aiims.edu | 16 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
+| esic.gov.in | 11 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
 | rites.com | 6 | [नीति](https://rites.com/HyperlinkingPolicy) | | |
 | aiimsnagpur.edu.in | 5 | [नीति](https://aiimsnagpur.edu.in/hyperlinkingpolicy) | | |
 | lkouniv.ac.in | 5 | [नीति](https://lkouniv.ac.in/en/page/hyperlinking-policy) | | |
 | aiimsbhopal.edu.in | 3 | [नीति](https://www.aiimsbhopal.edu.in/index_controller/footerDetail?id=30) | | |
-| icar-crri.in | 4 | [नीति](https://icar-crri.in/linking-policies/) | | |
-| iiml.ac.in | 4 | [नीति](https://iiml.ac.in/hyperlinking-policy) | | |
+| icar-crri.in | 3 | [नीति](https://icar-crri.in/linking-policies/) | | |
+| iiml.ac.in | 3 | [नीति](https://iiml.ac.in/hyperlinking-policy) | | |
 | uppbpb.gov.in | 3 | [नीति](https://uppbpb.gov.in/Home/Hyperlink_Policy) | | |
-| upsrtc.up.gov.in | 3 | [नीति](https://upsrtc.up.gov.in/en/page/hyperlinking-policy) | | |
-| aiimsraipur.edu.in | 2 | [नीति](https://aiimsraipur.edu.in/user/hyperlinkingpolicy.php) | | |
-| clujammu.ac.in | 2 | [नीति](https://clujammu.ac.in/v1/hyperlinkpolicy.php) | | |
-| epi.gov.in | 2 | [नीति](https://epi.gov.in/hyperlinking-policy) | | |
+| upsrtc.up.gov.in | 2 | [नीति](https://upsrtc.up.gov.in/en/page/hyperlinking-policy) | | |
+| aiimsraipur.edu.in | 1 | [नीति](https://aiimsraipur.edu.in/user/hyperlinkingpolicy.php) | | |
+| clujammu.ac.in | 1 | [नीति](https://clujammu.ac.in/v1/hyperlinkpolicy.php) | | |
+| epi.gov.in | 1 | [नीति](https://epi.gov.in/hyperlinking-policy) | | |
 | ignca.gov.in | 3 | [नीति](https://ignca.gov.in/hyper-linking-policy/) | | |
 | iimkashipur.ac.in | 2 | [नीति](https://iimkashipur.ac.in/terms-and-conditions) | | |
 | kamdhenuuni.edu.in | 2 | [नीति](https://kamdhenuuni.edu.in/Hyperlinking-Policy) | | |
@@ -85,9 +85,9 @@ contact@formdarpan.com
 | nabi.res.in | 1 | [नीति](https://nabi.res.in/site/cms-page?slug=website-policies) | | |
 | ncpcr.gov.in | 2 | [नीति](https://ncpcr.gov.in/public/website-policies) | | |
 | niper.gov.in | 1 | [नीति](https://www.niper.gov.in/website-policy) | | |
-| niperahm.ac.in | 1 | [नीति](https://niperahm.ac.in/hyperlinking-policy/) | | |
-| nsic.co.in | 1 | [नीति](https://www.nsic.co.in/Info/HyperlinkPolicies) | | |
-| optcl.co.in | 1 | [नीति](https://optcl.co.in/hyper_policy.aspx) | | |
+| niperahm.ac.in | 0 | [नीति](https://niperahm.ac.in/hyperlinking-policy/) | | |
+| nsic.co.in | 0 | [नीति](https://www.nsic.co.in/Info/HyperlinkPolicies) | | |
+| optcl.co.in | 2 | [नीति](https://optcl.co.in/hyper_policy.aspx) | | |
 | orissahighcourt.nic.in | 1 | [नीति](https://orissahighcourt.nic.in/website-policy/) | | |
 | rgniyd.gov.in | 1 | [नीति](https://www.rgniyd.gov.in/content/website-policy/) | | |
 | chanda.nic.in | 0 | [नीति](https://chanda.nic.in/en/website-policies/) | | |
@@ -105,9 +105,9 @@ contact@formdarpan.com
 | cmfri.org.in | 2 | [नीति](https://cmfri.org.in/hyper-linking-policy) | | |
 | wii.gov.in | 2 | [नीति](https://wii.gov.in/hyperlinking-policy) | | |
 | colart.delhi.gov.in | 1 | [नीति](https://colart.delhi.gov.in/colart/hyperlink-policy) | | |
-| goashipyard.in | 1 | [नीति](https://goashipyard.in/website-policies) | | |
+| goashipyard.in | 0 | [नीति](https://goashipyard.in/website-policies) | | |
 | health.tripura.gov.in | 1 | [नीति](https://health.tripura.gov.in/hyperlink-policy) | | |
-| igrua.gov.in | 1 | [नीति](https://igrua.gov.in/hyperlink-policy) | | |
+| igrua.gov.in | 2 | [नीति](https://igrua.gov.in/hyperlink-policy) | | |
 | iiita.ac.in | 1 | [नीति](https://iiita.ac.in/hyperlink-policy) | | |
 | maids.delhi.gov.in | 1 | [नीति](https://maids.delhi.gov.in/maids/hyperlink-policy) | | |
 | py.gov.in | 1 | [नीति](https://py.gov.in/hyperlink-policy) | | |
