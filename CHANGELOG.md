@@ -2,6 +2,15 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-29, later in the morning: medical colleges, courts, half-read sites
+
+- **A gap found and closed:** the list had hardly any government medical college. Seven readers went through the colleges of all states and the national institutes (314 sites), two to the end what about 75 official sites had not shown in the morning, and new rounds read 782 district sites and the lists of 692 district courts. Every find was read by a second reader before it went in. 57 recruitments with 1,257 posts were added. Largest: UPUMS Saifai 207 (count of June), Goa Samagra Shiksha 100, Jagtial medical college 98, Gurugram court 94 (8th and 10th pass, no written exam), Sonbhadra 96, PGICH Noida 84, Sultanpur 76, Churu 57, Grid India 52, Udhampur 44.
+- **MRU recruitments on hold:** after an interim order of the Supreme Court of 16 December (WP(C) 1613/2026) and a directive of the Department of Health Research several colleges stopped them. The walk-in at Dibrugarh is marked as postponed, six other rows say "ask the college first".
+- **A government site with signs of tampering** (dmer.haryana.gov.in: links to evil.com, open upload folder): three rows that led there are hidden.
+- **Corrected by second readers:** Churu (the bar on Senior Residents counts on the day of the interview), Saifai Junior Residents (the seats may be filled), Sultanpur and Gurugram (the form must have arrived), Kollam (five years of experience instead of "first class"), and others. Two double rows removed (Goa Home Guard, India Optel).
+- **The check of later days** looked at an old copy for two joins; it now always reads the site that is about to be committed and prints the number of rows.
+- **Left out on purpose:** posts only for a company's own retired staff (India Optel), unpaid house staff (Jhargram), walk-ins "until filled" without a proven last day, colleges whose address no government page prints (Lalitpur, Ratnagiri).
+
 ## 2026-12-29, morning: every recruitment board compared with the list
 
 - **Completeness:** a recruitment of 200 teachers in Karnataka had stood on a sub-page of the board that nobody had opened. After that four readers went through the boards of the centre and of all states (98, 49, 56 and 68 boards) and compared what is open there with the list; every find was read by a second reader before it went in. 23 new rows (Karnataka 2; centre 9, south and west 4, north 4, east 4), one double row taken out, now 2,366 rows with 79,780 posts. Largest: OPTCL Odisha 229 (dates to come), Karnataka 200, Madras High Court 143, Tripura music teachers 125 (dates to come), AP Police SI Communications 60, NALCO 51, Goa PSC 47 (on hold).
