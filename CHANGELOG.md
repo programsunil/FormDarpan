@@ -2,6 +2,13 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-29, morning: every recruitment board compared with the list
+
+- **Completeness:** a recruitment of 200 teachers in Karnataka had stood on a sub-page of the board that nobody had opened. After that four readers went through the boards of the centre and of all states (98, 49, 56 and 68 boards) and compared what is open there with the list; every find was read by a second reader before it went in. 23 new rows (Karnataka 2; centre 9, south and west 4, north 4, east 4), one double row taken out, now 2,366 rows with 79,780 posts. Largest: OPTCL Odisha 229 (dates to come), Karnataka 200, Madras High Court 143, Tripura music teachers 125 (dates to come), AP Police SI Communications 60, NALCO 51, Goa PSC 47 (on hold).
+- **Corrected on the way:** UPTET says now that B.Ed holders can sit only the paper for Class 6 to 8 (first version named B.Ed without this); the interview of SKIMS on 29 December is postponed; the pay of the Himachal fireman is 12,120 rupees, not 21,500 (corrigendum); Goa Home Guard stood in the list twice; the ICAR translator row names both days.
+- **Left out on purpose:** deputation only for people already in service (India Post Payments Bank 285, Income Tax Delhi 151), and Tripura T-TET 2026, whose notice was cancelled on 24 December.
+- **Not readable for programs,** so something may be missing there: 64 places, among them RSSB Rajasthan (server error), HPSC and the Punjab and Haryana High Court (robots.txt says no), UPSC's list of advertisements, the RRB lists, NABARD, SEBI. Names and reasons: [all-India report](00-Yojana/07-pure-bharat-ki-report.md).
+
 ## 2026-12-29, both languages, 18 more vacancies
 
 - **Hindi and English on every page**, as the owner asked. Each post has a new field `en`: an English lead stands below the Hindi one, and a part "In English" gives the organisation, posts, days, age and qualification from the same fields as the Hindi page, then the conditions in words. Lists and tools have one English line, all eleven text pages an English part (policy date changed). The panel has a step for it. A number or a day in the English text that the Hindi post does not have stops the post (`tests/english.test.mjs`). All 64 posts were written, each read by a second reader against the Hindi text (about 280 corrections, no wrong number or day). The line "Private, not government" stands at the top of every page beside the Hindi one.
