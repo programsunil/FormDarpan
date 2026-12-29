@@ -29733,6 +29733,36 @@
    "hidden": false
   },
   {
+   "id": "asmc-sultanpur-faculty-regular-2027",
+   "org": "Autonomous State Medical College, Sultanpur",
+   "orgHi": "स्वशासी राज्य चिकित्सा महाविद्यालय, सुल्तानपुर",
+   "title": "ASMC Sultanpur Professor, Associate and Assistant Professor 2027 (76 Posts)",
+   "titleHi": "सुल्तानपुर मेडिकल कॉलेज प्रोफेसर, एसोसिएट और असिस्टेंट प्रोफेसर नियमित भर्ती",
+   "posts": 76,
+   "state": "uttar-pradesh",
+   "quals": [
+    "medical"
+   ],
+   "kind": "regular",
+   "advt": "1925",
+   "applyStart": "",
+   "applyEnd": "2027-01-01",
+   "lateEnd": "",
+   "notice": "https://asnmcsultanpur.in/wp-content/uploads/2026/11/%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BF%E0%A4%A4-%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%AA%E0%A4%A8-%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A4%BE%E0%A4%AF-%E0%A4%B8%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%AF.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "district",
+   "place": "सुल्तानपुर",
+   "note": "प्रोफेसर 18, एसोसिएट 27, असिस्टेंट प्रोफेसर 31 (33 बैकलॉग पद समेत)। MD/MS/DNB; उम्र 26 से 65। Fee ₹500 का Demand Draft। Form सिर्फ Speed Post या Registered डाक से। तारीख 22 दिसंबर से बढ़कर 1 जनवरी हुई।",
+   "noteEn": "Professor 18, Associate Professor 27, Assistant Professor 31 (including 33 backlog posts). MD/MS/DNB, age 26 to 65. Fee ₹500 as a Demand Draft. The form only by Speed Post or registered post. The date was extended from 22 December to 1 January.",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "2026-12-29",
+   "proof": "Letter 1925 of 07/11/2026 (scan): 08 + 13 + 22 and backlog 10 + 14 + 09 = 76; age 26 to 65 on 1 July; Rs.500 DD; 'only speed post/registered post' by 22/12/2026, 5 pm; letter 2515 of 22/12/2026: last date extended to 01/01/2027. Address asnmcsultanpur.in printed in a notice hosted on dgme.up.gov.in.",
+   "hidden": false
+  },
+  {
    "id": "drdo-arde-iti-apprentice-2027",
    "org": "DRDO-ARDE Pune",
    "orgHi": "रक्षा अनुसंधान एवं विकास संगठन (DRDO)",
@@ -38574,6 +38604,36 @@
    "checkedBy": "",
    "addedOn": "",
    "proof": "Apply between 22.12.2026 to 05.01.2027 (page 1); Total Seats 123 (page 1)",
+   "hidden": false
+  },
+  {
+   "id": "churu-medical-college-faculty-2027",
+   "org": "Pt. Deendayal Upadhyay Medical College, Churu",
+   "orgHi": "पं. दीनदयाल उपाध्याय मेडिकल कॉलेज, चूरू",
+   "title": "PDU Medical College Churu Professor, Associate and Assistant Professor 2027 (57 Posts)",
+   "titleHi": "चूरू मेडिकल कॉलेज प्रोफेसर, एसोसिएट और असिस्टेंट प्रोफेसर भर्ती",
+   "posts": 57,
+   "state": "rajasthan",
+   "quals": [
+    "medical"
+   ],
+   "kind": "contract",
+   "advt": "373",
+   "applyStart": "2027-01-01",
+   "applyEnd": "2027-01-05",
+   "lateEnd": "",
+   "notice": "https://jankalyanfile.rajasthan.gov.in/WebMyWayFiles/OrderEntry/MCChuru/2026/Recruitment_Related/O_221226_b589f26c-f277-4f8d-b260-8b97d48d08e2.pdf",
+   "apply": "",
+   "mode": "offline",
+   "level": "district",
+   "place": "चूरू",
+   "note": "प्रोफेसर 7, एसोसिएट 31, असिस्टेंट प्रोफेसर 19। NMC की तय योग्यता और मेडिकल काउंसिल का स्थायी पंजीयन ज़रूरी। Form 1 से 5 जनवरी, 10 से 5 बजे, कॉलेज दफ्तर में। Interview 7 और 8 जनवरी, 11 बजे। 3 महीने का काम।",
+   "noteEn": "Professor 7, Associate Professor 31, Assistant Professor 19. The qualification set by the NMC and a permanent registration with the medical council are required. Form from 1 to 5 January, 10 am to 5 pm, at the college office. Interview on 7 and 8 January at 11 am. Work for 3 months.",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "2026-12-29",
+   "proof": "No. 373 of 22.12.2026 (scan, Hindi): table of 21 departments, 57 posts added up (Professor 7, Associate 31, Assistant 19); applications offline 01.01.2027 to 05.01.2027, 10:00 to 05:00; interview 07.01.2027 and 08.01.2027, 11:00; 03 months or until filled regularly; posts may increase or decrease.",
    "hidden": false
   },
   {
