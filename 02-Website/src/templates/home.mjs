@@ -108,7 +108,7 @@ export function lastDatePage(ctx) {
   const begun = ctx.rows.filter((r) => r.applyEnd && !(r.applyStart > ctx.today)),
     coming = ctx.rows.filter((r) => r.applyStart > ctx.today).sort((a, b) => a.applyStart.localeCompare(b.applyStart)),
     now = begun.slice(0, 100),
-    later = coming.slice(0, 40);
+    later = coming.slice(0, 20); // 120 rows in all: with 140 the page grew over the 40 KB it may weigh on a slow phone
   const cut = (all, l) => (all.length > l.length ? ' cut' : ''),
     rest = (all, l, t) => (all.length > l.length ? html`<p class="note rest">${t} <a href="${LIST}">पूरी List देखें</a></p>` : ''); // "cut": the full list holds more of them; the number in the heading counts them all
   const body = html`${band(duo('Last Date', 'के हिसाब से चालू Form'), 'आखिरी दिन सरकारी Website धीमी हो जाती है, इसलिए Form 2 से 3 दिन पहले भरें।', [['/last-date/', 'Last Date']], 'Official websites are slow on the last day, so fill in the form two or three days earlier.')}

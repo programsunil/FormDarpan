@@ -9,6 +9,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 - **A government site with signs of tampering** (dmer.haryana.gov.in: links to evil.com, open upload folder): three rows that led there are hidden.
 - **Corrected by second readers:** Churu (the bar on Senior Residents counts on the day of the interview), Saifai Junior Residents (the seats may be filled), Sultanpur and Gurugram (the form must have arrived), Kollam (five years of experience instead of "first class"), and others. Two double rows removed (Goa Home Guard, India Optel).
 - **The check of later days** looked at an old copy for two joins; it now always reads the site that is about to be committed and prints the number of rows.
+- **The page of last dates is lighter:** with the longer remarks it had grown to 40.3 KB, over the limit of 40 for slow phones, and the test stopped the join. "Coming Soon" shows the next 20 forms there instead of 40; the number of all and the way to the full list stand beside it.
 - **Left out on purpose:** posts only for a company's own retired staff (India Optel), unpaid house staff (Jhargram), walk-ins "until filled" without a proven last day, colleges whose address no government page prints (Lalitpur, Ratnagiri).
 
 ## 2026-12-29, morning: every recruitment board compared with the list
