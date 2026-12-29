@@ -11117,34 +11117,6 @@
    "hidden": false
   },
   {
-   "id": "skims-senior-resident-walkin-2026",
-   "org": "SKIMS Soura, Srinagar",
-   "orgHi": "शेर-ए-कश्मीर आयुर्विज्ञान संस्थान (SKIMS), सौरा, श्रीनगर",
-   "title": "SKIMS Srinagar Senior Resident Walk-in Interview 2026",
-   "titleHi": "SKIMS श्रीनगर सीनियर रेजिडेंट वॉक-इन इंटरव्यू",
-   "posts": null,
-   "state": "jammu-kashmir",
-   "quals": [
-    "medical"
-   ],
-   "kind": "walkin",
-   "advt": "SIMS/ACAD/305-05 SR/2026/26-9014-15",
-   "applyStart": "2026-12-29",
-   "applyEnd": "2026-12-29",
-   "notice": "https://www.skims.ac.in/images/Notices/2026/NoticeforWalkInInterview.pdf",
-   "apply": "",
-   "mode": "walkin",
-   "level": "state",
-   "place": "श्रीनगर",
-   "note": "MD, MS, DNB, DM या MCh और जम्मू-कश्मीर का डोमिसाइल प्रमाणपत्र चाहिए; Fee 3000 रुपये। सुबह 10 बजे पहुंचें, 10:15 के बाद हाजिरी बंद हो जाएगी।",
-   "post": "",
-   "checkedOn": "2026-12-26",
-   "checkedBy": "",
-   "addedOn": "",
-   "proof": "Walk-in-Interview for engagement of Senior Residents, which was postponed earlier, shall now be conducted on 29.12.2026 at 11:00 A.M. (page 1); attendance ... shall be closed at 10:15 A.M. (page 3)",
-   "hidden": false
-  },
-  {
    "id": "wch-kozhikode-blood-centre-technician-walkin-2026",
    "org": "Government Women and Children Hospital, Kozhikode",
    "orgHi": "सरकारी महिला एवं बाल अस्पताल, कोझिकोड",
@@ -68131,6 +68103,35 @@
    "addedOn": "2026-12-27",
    "proof": "\"Commencement of Online Submission of Application to POWERGRID (Tentative) March/April 2027; Last date for Online submission of Application to POWERGRID (Tentative) April 2027\" (page 9); \"Closing Date of EXTENDED online registration ... 5th October 2026\" for GATE 2027 (page 9)",
    "hidden": false
+  },
+  {
+   "id": "skims-senior-resident-walkin-2026",
+   "org": "SKIMS Soura, Srinagar",
+   "orgHi": "शेर-ए-कश्मीर आयुर्विज्ञान संस्थान (SKIMS), सौरा, श्रीनगर",
+   "title": "SKIMS Srinagar Senior Resident Walk-in Interview 2026",
+   "titleHi": "SKIMS श्रीनगर सीनियर रेजिडेंट वॉक-इन इंटरव्यू",
+   "posts": null,
+   "state": "jammu-kashmir",
+   "quals": [
+    "medical"
+   ],
+   "kind": "walkin",
+   "advt": "SIMS/ACAD/305-05 SR/2026/26-9014-15",
+   "applyStart": "",
+   "applyEnd": "",
+   "notice": "https://skims.ac.in/images/Notices/2026/SR_INTERVIEWpost.pdf",
+   "apply": "",
+   "mode": "walkin",
+   "level": "state",
+   "place": "श्रीनगर",
+   "note": "अभी न जाएँ: 29 दिसंबर का Interview अगले आदेश तक टल गया है, नई तारीख SKIMS की Website पर आएगी। MD, MS, DNB, DM या MCh और जम्मू-कश्मीर का डोमिसाइल प्रमाणपत्र चाहिए; Fee 3000 रुपये।",
+   "post": "",
+   "checkedOn": "2026-12-29",
+   "checkedBy": "",
+   "addedOn": "",
+   "proof": "Postponement Notice No. SIMS/ACAD/305 05 SR/2026/9025-29 dated 28.12.2026: 'the Walk-in-Interview for engagement of Senior Residents, which was scheduled to be held on 29.12.2026 ... is hereby postponed until further orders. Fresh dates ... shall be conveyed'",
+   "hidden": false,
+   "noteEn": "Do not go now: the Interview of 29 December is postponed until further orders, the new date will be on the SKIMS website. MD, MS, DNB, DM or MCh and a domicile certificate of Jammu and Kashmir are needed. Fee ₹3000."
   }
  ]
 }
