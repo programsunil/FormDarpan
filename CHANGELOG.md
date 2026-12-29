@@ -2,6 +2,13 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-29, 10 o'clock: interviews without a last day, NPCIL form open
+
+- **Interviews held every week until the posts are filled** were left out so far, because their notice names no last day. They are in the list now when the notice is not older than October, still stands on the college's own page and the address is proven by a government page: 25 rows, 14 of them in Uttar Pradesh (Gorakhpur 110, Etah 78, Sultanpur 49, Bijnor 40), the others in Chhattisgarh (Kanker 135), Karnataka, Maharashtra, Gujarat and Rajasthan. The last date stays empty, the remark names the weekday and says "ask the college before you go whether a post is still open". The build names such a row after 21 days, so it has to be compared again.
+- **NPCIL Kalpakkam:** the form opened at 10 o'clock. From the registration page: the mobile number cannot be changed later either, rules for user name and password, NPCIL's advice to use a computer.
+- **Andhra police:** the age limits after the amendment of 16 December (two years more) and those for home guards stand in the remarks. Thirteen rows without a date were compared with their boards again; no new date.
+- **A test with a fixed day** (search for vacancies with a full post) failed as soon as a post had been compared after that day. It now builds for the real day, as the script in the browser counts it.
+
 ## 2026-12-29, later in the morning: medical colleges, courts, half-read sites
 
 - **A gap found and closed:** the list had hardly any government medical college. Seven readers went through the colleges of all states and the national institutes (314 sites), two to the end what about 75 official sites had not shown in the morning, and new rounds read 782 district sites and the lists of 692 district courts. Every find was read by a second reader before it went in. 57 recruitments with 1,257 posts were added. Largest: UPUMS Saifai 207 (count of June), Goa Samagra Shiksha 100, Jagtial medical college 98, Gurugram court 94 (8th and 10th pass, no written exam), Sonbhadra 96, PGICH Noida 84, Sultanpur 76, Churu 57, Grid India 52, Udhampur 44.

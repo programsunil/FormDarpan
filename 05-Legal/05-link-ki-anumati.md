@@ -5,7 +5,7 @@
 ## अभी क्या होता है
 
 - इनमें से तीन साइटों (हरियाणा SSC, त्रिपुरा बोर्ड, त्रिपुरा PSC) की **16 परीक्षाएँ** Exam Calendar में हैं; वे भी इजाज़त तक लाइव साइट पर नहीं जाएँगी।
-- इन साइटों की **122 भर्तियाँ** (29 दिसंबर 2026 को खुली) पैनल में और इस कंप्यूटर वाली साइट में दिखती हैं, पर **लाइव साइट पर नहीं जाएँगी**, जब तक इजाज़त न मिले।
+- इन साइटों की **123 भर्तियाँ** (29 दिसंबर 2026 को खुली) पैनल में और इस कंप्यूटर वाली साइट में दिखती हैं, पर **लाइव साइट पर नहीं जाएँगी**, जब तक इजाज़त न मिले।
 - रेलवे (RRB) की पोस्ट भी इसी वजह से ड्राफ्ट हैं ([उनका ईमेल](03-rrb-anumati-email.md))।
 - यह सावधानी मैंने रखी है। दूसरी सूचना साइटें ऐसे लिंक बिना पूछे लगाती हैं, और सिर्फ लिंक लगाना कानूनन कितना मना है, यह **वकील से पूछने की बात है**।
 
@@ -51,7 +51,7 @@ contact@formdarpan.com
 | tpsc.tripura.gov.in | 2 परीक्षाएँ | [नीति](https://tpsc.tripura.gov.in/hyperlink-policy) | | |
 | keralapsc.gov.in | 30 | [नीति](https://keralapsc.gov.in/hyperlinking-policy) | | |
 | aiims.edu | 16 | [नीति](https://aiims.edu/index.php/en/disclaimer?id=6921) | | |
-| esic.gov.in | 11 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
+| esic.gov.in | 12 | [नीति](https://esic.gov.in/hyperlinking-policy) | | |
 | rites.com | 6 | [नीति](https://rites.com/HyperlinkingPolicy) | | |
 | aiimsnagpur.edu.in | 5 | [नीति](https://aiimsnagpur.edu.in/hyperlinkingpolicy) | | |
 | lkouniv.ac.in | 5 | [नीति](https://lkouniv.ac.in/en/page/hyperlinking-policy) | | |
