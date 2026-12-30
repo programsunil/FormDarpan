@@ -2,6 +2,14 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2026-12-30: 100% bilingual vacancies, NTPC Advt. 20/26, modern bilingual admin & rolling numbers
+
+- **100% bilingual vacancy notes:** Added English `noteEn` to all 995 remaining rows (615 open, 380 closed) in `02-Website/content/vacancies.json` (`2,451 / 2,451` rows with notes now have `noteEn`, 0 `noteFaults()` errors). Reordered `vacancies.json` so running & newest rows appear first and expired rows sit at the bottom.
+- **NTPC & NLC drafts:** Updated `ntpc-assistant-officer-2026.json` (and `04-Updates/03-taiyar-draft.md`) from the full official Advt. No. 20/26 PDF on `careers.ntpc.co.in`; verified NLC India official PDF `L&DC/05/2026` (`200 OK`).
+- **Admin panel & login UI (`admin/ui/admin.css`, `admin/ui/admin.js`):** Redesigned login screen into a two-pane card with animated FormDarpan aurora backdrop, inline `Show`, and `Forgot password?` / `Lost phone?` recovery panel; upgraded topbar to dark-gold with centered bilingual tabs, aligned `.g` form inputs, colorful card accents across all 8 tabs, and animated count-up numbers on Today.
+- **Public site typography & rolling counters (`src/assets/style.css`, `src/assets/app.js`):** Separate premium Hindi (`Kohinoor Devanagari`, `Noto Sans Devanagari`, `Nirmala UI`) and English (`SF Pro`, `Inter`, `Segoe UI`, `Roboto`) font stacks, responsive `.omr` scaling at `320px`, and `IntersectionObserver` count-up animation for all positive numbers (`> 0`).
+- **Research saved:** Added `07-Suggestions/02-ux-and-admin-research.md`.
+
 ## 2026-12-29, 10 o'clock: interviews without a last day, NPCIL form open
 
 - **Interviews held every week until the posts are filled** were left out so far, because their notice names no last day. They are in the list now when the notice is not older than October, still stands on the college's own page and the address is proven by a government page: 25 rows, 14 of them in Uttar Pradesh (Gorakhpur 110, Etah 78, Sultanpur 49, Bijnor 40), the others in Chhattisgarh (Kanker 135), Karnataka, Maharashtra, Gujarat and Rajasthan. The last date stays empty, the remark names the weekday and says "ask the college before you go whether a post is still open". The build names such a row after 21 days, so it has to be compared again.

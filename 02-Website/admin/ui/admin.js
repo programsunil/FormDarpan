@@ -182,8 +182,96 @@ function maker(...inputs) {
   return box;
 }
 function gate(msg) {
-  const pw = h('input', { type: 'password', autocomplete: 'current-password', required: true, autofocus: true }),
-    code = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 20 });
+  const pw = h('input', { type: 'password', autocomplete: 'current-password', required: true, autofocus: true, placeholder: 'Enter your password', 'aria-label': 'Password पासवर्ड' }),
+    code = h('input', {
+      className: 'otp-input',
+      inputMode: 'numeric',
+      autocomplete: 'one-time-code',
+      required: true,
+      maxLength: 20,
+      placeholder: '000000 or recovery code',
+      'aria-label': 'Authenticator Code 6 अंकों का कोड',
+    });
+  const eye = h(
+    'button',
+    {
+      type: 'button',
+      className: 'pw-toggle',
+      'aria-label': 'Show password',
+      'aria-pressed': 'false',
+      tabIndex: -1,
+      onclick: () => {
+        const show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        eye.textContent = show ? 'Hide' : 'Show';
+        eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        eye.setAttribute('aria-pressed', String(show));
+      },
+    },
+    'Show',
+  );
+  const aside = () =>
+    h(
+      'div',
+      { className: 'gate-aside' },
+      h(
+        'div',
+        {},
+        h(
+          'div',
+          { className: 'gate-logo' },
+          h('div', { className: 'gate-mark', 'aria-hidden': 'true' }, 'FD'),
+          h('div', {}, h('div', { className: 'gate-name' }, 'FormDarpan'), h('div', { className: 'gate-name-hi' }, 'फॉर्म दर्पण · Admin Console')),
+        ),
+        h('div', { className: 'gate-pill' }, h('span', { className: 'gate-dot' }), 'Local Workstation Only'),
+        h(
+          'ul',
+          { className: 'gate-feats' },
+          h('li', {}, h('b', {}, 'Zero Cloud Exposure'), 'Runs strictly on 127.0.0.1 — never exposed online.'),
+          h('li', {}, h('b', {}, '2-Factor Authentication'), 'Argon2id passphrase + Google Authenticator TOTP.'),
+          h('li', {}, h('b', {}, 'Offline Recovery'), '10 single-use backup codes if your phone changes.'),
+        ),
+      ),
+      h('div', { className: 'gate-aside-foot' }, 'सरकारी भर्ती, एडमिट कार्ड और रिजल्ट पोर्टल'),
+    );
+  const showForgot = (focusTab = '') => {
+    app.replaceChildren(
+      h(
+        'div',
+        { className: 'gate' },
+        h(
+          'div',
+          { className: 'gate-shell' },
+          aside(),
+          h(
+            'div',
+            { className: 'gate-main' },
+            h('h1', {}, 'Account Recovery'),
+            h('p', { className: 'gate-sub' }, 'पासवर्ड या फोन रीसेट · No posts or data are lost'),
+            h(
+              'div',
+              { className: 'fp-box', style: focusTab === 'phone' ? 'border-color:var(--link)' : '' },
+              h('h2', {}, 'Lost or Changed Phone? · फोन खो गया या बदल गया?'),
+              h('p', {}, 'Enter any one of your 10 saved Recovery Codes directly in the Authenticator Code field on Sign In.'),
+            ),
+            h(
+              'div',
+              { className: 'fp-box', style: focusTab === 'pw' ? 'border-color:var(--link)' : '' },
+              h('h2', {}, 'Forgot Password? · पासवर्ड भूल गए?'),
+              h(
+                'ol',
+                {},
+                h('li', {}, 'Close this panel window and open the 02-Website folder.'),
+                h('li', {}, 'Double-click 6-password-bhool-gaye.bat and type RESET.'),
+                h('li', {}, 'Run 1-admin-kholen.bat to set a new password and scan a new QR code.'),
+              ),
+            ),
+            h('button', { type: 'button', className: 'main gate-btn', onclick: () => gate(msg) }, '← Back to Sign In · वापस लॉगिन पर जाएँ'),
+          ),
+        ),
+      ),
+    );
+  };
   app.replaceChildren(
     h(
       'div',
@@ -191,7 +279,7 @@ function gate(msg) {
       h(
         'form',
         {
-          className: 'box',
+          className: 'gate-shell',
           onsubmit: act(async () => {
             const r = await call('login', { password: pw.value, code: code.value });
             csrf = r.csrf;
@@ -199,11 +287,37 @@ function gate(msg) {
             await home();
           }),
         },
-        h('h1', {}, 'एडमिन लॉगिन'),
-        h('p', {}, msg || 'यह पैनल सिर्फ इसी कंप्यूटर पर चलता है।'),
-        field('पासवर्ड', pw),
-        field('फोन वाला 6 अंकों का कोड', code, 'फोन खो गया हो तो यहाँ रिकवरी कोड डालें'),
-        h('button', { className: 'main' }, 'लॉगिन करें'),
+        aside(),
+        h(
+          'div',
+          { className: 'gate-main' },
+          h('h1', {}, 'Sign In'),
+          h('p', { className: msg ? 'wrn' : 'gate-sub' }, msg || 'एडमिन पैनल में लॉगिन करें'),
+          h(
+            'div',
+            { className: 'gate-field' },
+            h(
+              'div',
+              { className: 'lbl-row' },
+              h('label', {}, 'Password', h('span', { className: 'lbl-hi' }, 'पासवर्ड')),
+              h('button', { type: 'button', className: 'link-btn', tabIndex: -1, onclick: () => showForgot('pw') }, 'Forgot password?'),
+            ),
+            h('div', { className: 'pw-box' }, pw, eye),
+          ),
+          h(
+            'div',
+            { className: 'gate-field' },
+            h(
+              'div',
+              { className: 'lbl-row' },
+              h('label', {}, 'Authenticator Code', h('span', { className: 'lbl-hi' }, '6 अंकों का कोड')),
+              h('button', { type: 'button', className: 'link-btn', tabIndex: -1, onclick: () => showForgot('phone') }, 'Lost phone?'),
+            ),
+            code,
+          ),
+          h('button', { className: 'main gate-btn' }, 'Sign In · लॉगिन करें'),
+          h('div', { className: 'gate-foot' }, 'Want to change your password? Update it inside the Security tab after signing in. · लॉगिन के बाद सुरक्षा टैब से पासवर्ड बदलें।'),
+        ),
       ),
     ),
   );
@@ -228,7 +342,7 @@ function setup(msg) {
       h(
         'form',
         {
-          className: 'box',
+          className: 'box gate-card',
           onsubmit: act(async () => {
             if (pw.value !== pw2.value) throw new Error('दोनों पासवर्ड अलग हैं');
             if (refused && sc.value === refused)
@@ -267,7 +381,7 @@ function setup2(r) {
       h(
         'form',
         {
-          className: 'box',
+          className: 'box gate-card',
           onsubmit: act(async () => {
             // After 30 minutes or too many wrong codes this page is dead; going back to the start is the only way on.
             const x = await call('setup-finish', { code: code.value }).catch((e) => {
@@ -336,14 +450,14 @@ function loginMade() {
 
 /* ---------- frame ---------- */
 const TABS = [
-  ['today', 'आज', today],
-  ['posts', 'पोस्ट', posts],
-  ['vacancies', 'भर्ती सूची', vacancies],
-  ['notices', 'नए नोटिस', notices],
-  ['trash', 'हटाई हुई', trash],
-  ['site', 'साइट बनाएँ और भेजें', sitePage],
-  ['settings', 'सेटिंग', settings],
-  ['safety', 'सुरक्षा और बैकअप', safety],
+  ['today', 'आज', 'Today', today],
+  ['posts', 'पोस्ट', 'Posts', posts],
+  ['vacancies', 'भर्ती सूची', 'Vacancies', vacancies],
+  ['notices', 'नए नोटिस', 'New Notices', notices],
+  ['trash', 'हटाई हुई', 'Trash', trash],
+  ['site', 'साइट बनाएँ और भेजें', 'Build & Publish', sitePage],
+  ['settings', 'सेटिंग', 'Settings', settings],
+  ['safety', 'सुरक्षा और बैकअप', 'Security & Backup', safety],
 ];
 let main;
 /** Leaving a form with "yes, throw it away" also empties its copy in the browser. Only a form with `current` has one; what a power cut left of another form stays. */
@@ -375,11 +489,16 @@ async function home() {
     h(
       'header',
       { className: 'bar' },
-      h('h1', {}, S.site.name),
+      h(
+        'div',
+        { className: 'bar-brand' },
+        h('div', { className: 'bar-mark', 'aria-hidden': 'true' }, 'FD'),
+        h('h1', {}, S.site.name, h('span', { className: 'bar-en' }, 'FormDarpan · Admin')),
+      ),
       h(
         'nav',
         { className: 'tabs' },
-        TABS.map(([id, t, fn]) =>
+        TABS.map(([id, t, en, fn]) =>
           h(
             'button',
             {
@@ -391,6 +510,7 @@ async function home() {
               }),
             },
             t,
+            h('span', { className: 'tab-en' }, en),
           ),
         ),
       ),
@@ -398,15 +518,17 @@ async function home() {
         'button',
         {
           type: 'button',
+          className: 'bar-out',
           onclick: act(async () => {
             if ((dirty || readDesk()) && !confirm('बदलाव सेव नहीं हुए हैं। छोड़ दें? जो लिखा था वह मिट जाएगा।')) return;
             dirty = false;
             clearDesk();
             await call('logout', {});
-            gate('लॉगआउट हो गया।');
+            gate('लॉगआउट हो गया। Signed out.');
           }),
         },
         'लॉगआउट',
+        h('span', { className: 'tab-en' }, 'Sign Out'),
       ),
     ),
     main,
@@ -432,7 +554,12 @@ const farewell = (p, title, after, yes) =>
     const was = S.moves?.[p.slug] ?? '',
       posts = S.posts
         .filter((x) => x.status === 'published' && !x.sample && x.slug !== p.slug)
-        .sort((a, b) => b.updated.localeCompare(a.updated)),
+        .sort((a, b) => {
+        const ae = a.end && a.end < S.today ? 1 : 0,
+          be = b.end && b.end < S.today ? 1 : 0;
+        if (ae !== be) return ae - be;
+        return b.updated.localeCompare(a.updated);
+      }),
       kin = (x) => !!p.exam && x.exam === p.exam;
     const list = (label, l) =>
         l.length > 0 &&
@@ -583,17 +710,32 @@ async function today() {
       V.n = 100;
       go('vacancies', vacancies);
     },
+    roll = (el, n) => {
+      if (n <= 0 || typeof requestAnimationFrame !== 'function') return el;
+      if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches) return el;
+      const t0 = performance.now(),
+        dur = 650;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur),
+          e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(n * e).toLocaleString('en-IN');
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = n.toLocaleString('en-IN');
+      };
+      requestAnimationFrame(step);
+      return el;
+    },
     count = (n, words, view, late) =>
       h(
         'button',
         { type: 'button', className: 'count' + (late && n ? ' late' : ''), onclick: see(view) },
-        h('b', {}, n.toLocaleString('en-IN')),
+        roll(h('b', {}, n.toLocaleString('en-IN')), n),
         words,
       );
-  const list = (title, l, hint, say) =>
+  const list = (title, l, hint, say, accent = 'accent-gold') =>
     h(
       'div',
-      { className: 'box' },
+      { className: `box ${accent}` },
       h('h2', {}, `${title} (${l.length})`),
       h('p', { className: 'hint' }, hint),
       l.length > 0 &&
@@ -716,20 +858,20 @@ async function today() {
         ),
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, `भर्ती सूची: ${T.open.toLocaleString('en-IN')} खुली`),
+        { className: 'box accent-blue' },
+        h('h2', {}, 'भर्ती सूची: ', roll(h('span', {}, T.open.toLocaleString('en-IN')), T.open), ' खुली', h('span', { className: 'sub-en' }, 'Open Vacancies')),
         h(
           'div',
           { className: 'counts' },
-          count(T.ends[0], 'आज बंद होंगी', 'soon', true),
-          count(T.ends[1], 'कल बंद होंगी', 'soon'),
-          count(T.ends[2], '7 दिन में बंद', 'soon'),
-          count(T.stale, '14 दिन से नहीं मिलाईं', 'old', true),
-          count(T.wrong, 'में गलती, साइट पर नहीं', 'bad', true),
-          count(T.hidden, 'छिपाई हुई', 'hidden'),
-          count(T.over, 'की तारीख निकल गई', 'over'),
+          count(T.ends[0], 'आज बंद होंगी · Closing Today', 'soon', true),
+          count(T.ends[1], 'कल बंद होंगी · Tomorrow', 'soon'),
+          count(T.ends[2], '7 दिन में बंद · In 7 Days', 'soon'),
+          count(T.stale, '14 दिन से नहीं मिलाईं · Unchecked 14d+', 'old', true),
+          count(T.wrong, 'में गलती, साइट पर नहीं · Errors', 'bad', true),
+          count(T.hidden, 'छिपाई हुई · Hidden', 'hidden'),
+          count(T.over, 'की तारीख निकल गई · Expired', 'over'),
         ),
-        h('p', { className: 'hint' }, `आज सूची में जुड़ीं: ${T.added.rows}। आज नोटिस से मिलाईं: ${T.added.checked}।`),
+        h('p', { className: 'hint' }, `आज सूची में जुड़ीं: ${T.added.rows}। आज नोटिस से मिलाईं: ${T.added.checked}। (Added / Checked today)`),
         h(
           'div',
           { className: 'acts' },
@@ -743,17 +885,17 @@ async function today() {
                 editor(null, [], '');
               },
             },
-            'नई पोस्ट',
+            'नई पोस्ट · New Post',
           ),
-          h('button', { type: 'button', onclick: () => vacancy({}) }, 'नई भर्ती जोड़ें'),
-          h('button', { type: 'button', onclick: () => excel() }, 'Excel से जोड़ें'),
+          h('button', { type: 'button', onclick: () => vacancy({}) }, 'नई भर्ती जोड़ें · Add Vacancy'),
+          h('button', { type: 'button', onclick: () => excel() }, 'Excel से जोड़ें · Import Excel'),
         ),
       ),
       findsBox(T.finds),
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, 'पाठकों को क्या नहीं दिख रहा'),
+        { className: 'box accent-purple' },
+        h('h2', {}, 'पाठकों को क्या नहीं दिख रहा', h('span', { className: 'sub-en' }, 'Pending Publish')),
         onlineWords(T),
         T.waiting.never
           ? ''
@@ -763,25 +905,26 @@ async function today() {
                 { className: T.waiting.gone ? 'err' : 'wrn' },
                 `${T.waiting.n} बदलाव भेजने बाकी हैं।${T.waiting.gone ? ` इनमें ${T.waiting.gone} पोस्ट आपने हटाई हैं, पर इंटरनेट पर अभी भी दिख रही हैं। तुरंत "लाइव भेजें" दबाएँ।` : ''}`,
               )
-            : h('p', { className: 'fine' }, 'सब भेजा जा चुका है।'),
-        h('button', { type: 'button', onclick: sendPage[1] }, 'भेजने वाला पन्ना'),
+            : h('p', { className: 'fine' }, 'सब भेजा जा चुका है। (All changes live)'),
+        h('button', { type: 'button', onclick: sendPage[1] }, 'भेजने वाला पन्ना · Publish Page'),
       ),
-      T.fresh.length > 0 && list('आज छपी पोस्ट', T.fresh, 'एक बार साइट पर खोलकर देख लें।'),
-      list('ड्राफ्ट, जो अभी छपे नहीं', T.drafts, 'नोटिस से मिलाकर छापें, या काम के न हों तो हटा दें।'),
-      list('3 दिन में बंद होने वाली पोस्ट', T.closing, 'आखिरी दिनों में तारीख अक्सर बढ़ती है। नोटिस पेज एक बार खोल लें।', (p) =>
-        days(p.end),
+      T.fresh.length > 0 && list('आज छपी पोस्ट · Published Today', T.fresh, 'एक बार साइट पर खोलकर देख लें।', null, 'accent-green'),
+      list('ड्राफ्ट, जो अभी छपे नहीं · Drafts', T.drafts, 'नोटिस से मिलाकर छापें, या काम के न हों तो हटा दें।', null, 'accent-gold'),
+      list('3 दिन में बंद होने वाली पोस्ट · Closing in 3 Days', T.closing, 'आखिरी दिनों में तारीख अक्सर बढ़ती है। नोटिस पेज एक बार खोल लें।', (p) =>
+        days(p.end), 'accent-red',
       ),
-      T.revise?.length > 0 && list('वाक्य बदलने वाली पोस्ट', T.revise, 'इनमें कोई वाक्य आज से पुराना हो गया है। बदलें, फिर अगला दिन लिखें या खाना खाली करें।', (p) => nice(p.revise)),
-      list('दोबारा मिलाने वाली पोस्ट', T.recheck, 'इन्हें 14 दिन से नोटिस से नहीं मिलाया।', (p) =>
-        p.checked ? 'पिछली बार ' + nice(p.checked) : 'कभी नहीं मिलाई',
+      T.revise?.length > 0 && list('वाक्य बदलने वाली पोस्ट · Needs Text Update', T.revise, 'इनमें कोई वाक्य आज से पुराना हो गया है। बदलें, फिर अगला दिन लिखें या खाना खाली करें।', (p) => nice(p.revise), 'accent-purple'),
+      list('दोबारा मिलाने वाली पोस्ट · Recheck Needed', T.recheck, 'इन्हें 14 दिन से नोटिस से नहीं मिलाया।', (p) =>
+        p.checked ? 'पिछली बार ' + nice(p.checked) : 'कभी नहीं मिलाई', 'accent-gold',
       ),
       h(
         'div',
-        { className: 'box' },
+        { className: 'box accent-red' },
         h(
           'h2',
           {},
           `टूटे हुए लिंक (${L ? L.bad.length : '?'}${L?.never ? `, और ${L.never.toLocaleString('en-IN')} अभी एक बार भी नहीं देखे` : ''})`,
+          h('span', { className: 'sub-en' }, 'Broken Links'),
         ),
         !L
           ? h('p', { className: 'wrn' }, 'लिंक की जाँच अभी एक बार भी नहीं हुई है।')
@@ -820,8 +963,8 @@ async function today() {
       ),
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, 'बैकअप'),
+        { className: 'box accent-green' },
+        h('h2', {}, 'बैकअप', h('span', { className: 'sub-en' }, 'Backup Status')),
         h(
           'p',
           !T.trouble?.own && T.backup >= T.today ? { className: 'fine' } : { className: 'wrn' },
@@ -851,8 +994,8 @@ function findsBox(f) {
   const old = f.on && Date.now() - Date.parse(f.on) > 2 * 864e5;
   return h(
     'div',
-    { className: 'box' },
-    h('h2', {}, `जिलों के नए नोटिस (${f.n})`),
+    { className: 'box accent-gold' },
+    h('h2', {}, `जिलों के नए नोटिस (${f.n})`, h('span', { className: 'sub-en' }, 'District Notices')),
     f.running
       ? h('p', { className: 'hint' }, findWords(f.running))
       : f.on
@@ -1179,8 +1322,8 @@ async function trash() {
   box.append(
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'हटाई हुई पोस्ट'),
+      { className: 'box accent-red' },
+      h('h2', {}, 'हटाई हुई पोस्ट', h('span', { className: 'sub-en' }, 'Deleted Posts')),
       h(
         'p',
         { className: 'hint' },
@@ -1215,8 +1358,8 @@ async function trash() {
     ),
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'सूची से हटाई हुई भर्तियाँ'),
+      { className: 'box accent-gold' },
+      h('h2', {}, 'सूची से हटाई हुई भर्तियाँ', h('span', { className: 'sub-en' }, 'Deleted Vacancies')),
       table(
         T.vacancies.map((x) =>
           h(
@@ -1253,17 +1396,17 @@ async function trash() {
 /* ---------- list ---------- */
 function posts() {
   const L = S.lists,
-    q = h('input', { type: 'search', placeholder: 'नाम से छाँटें', 'aria-label': 'नाम से छाँटें' }),
+    q = h('input', { type: 'search', placeholder: 'नाम से छाँटें · Filter by title or slug', 'aria-label': 'नाम से छाँटें' }),
     ty = h(
       'select',
       { 'aria-label': 'प्रकार' },
-      h('option', { value: '' }, 'सभी प्रकार'),
+      h('option', { value: '' }, 'सभी प्रकार · All Types'),
       Object.entries(L.TYPES).map(([k, t]) => h('option', { value: k }, t.hi)),
     );
   const how = h(
       'select',
       { 'aria-label': 'कौन सी पोस्ट' },
-      Object.entries({ '': 'सब', draft: 'ड्राफ्ट', published: 'छपी हुई', bad: 'गलती वाली', old: 'दोबारा मिलाने वाली' }).map(([k, t]) =>
+      Object.entries({ '': 'सब · All', draft: 'ड्राफ्ट · Draft', published: 'छपी हुई · Published', bad: 'गलती वाली · Errors', old: 'दोबारा मिलाने वाली · Recheck' }).map(([k, t]) =>
         h('option', { value: k }, t),
       ),
     ),
@@ -1295,7 +1438,12 @@ function posts() {
                 : p.status === how.value)) &&
           (!w || (p.title + ' ' + p.slug + ' ' + (p.find ?? '')).toLowerCase().includes(w)),
       )
-      .sort((a, b) => b.updated.localeCompare(a.updated))
+      .sort((a, b) => {
+        const ae = a.end && a.end < S.today ? 1 : 0,
+          be = b.end && b.end < S.today ? 1 : 0;
+        if (ae !== be) return ae - be;
+        return b.updated.localeCompare(a.updated);
+      })
       .slice(0, 300);
     tb.replaceChildren(
       ...rows.map((p) =>
@@ -3230,20 +3378,20 @@ function sitePage() {
   main.append(
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'पहला कदम: साइट बनाएँ'),
+      { className: 'box accent-blue' },
+      h('h2', {}, 'पहला कदम: साइट बनाएँ', h('span', { className: 'sub-en' }, 'Step 1: Build Site')),
       h('p', {}, 'छपी हुई सभी पोस्ट से वेबसाइट के पेज तैयार होते हैं (dist फोल्डर)।'),
       h(
         'div',
         { className: 'acts' },
-        h('button', { type: 'button', className: 'main', onclick: act(async () => show(await call('build', {}))) }, 'साइट बनाएँ'),
-        h('a', { className: 'b', href: 'http://127.0.0.1:4701/', target: '_blank', rel: 'noopener' }, 'बनी हुई साइट देखें'),
+        h('button', { type: 'button', className: 'main', onclick: act(async () => show(await call('build', {}))) }, 'साइट बनाएँ · Build Site'),
+        h('a', { className: 'b', href: 'http://127.0.0.1:4701/', target: '_blank', rel: 'noopener' }, 'बनी हुई साइट देखें · Open Preview'),
       ),
     ),
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'दूसरा कदम: इंटरनेट पर भेजें'),
+      { className: 'box accent-green' },
+      h('h2', {}, 'दूसरा कदम: इंटरनेट पर भेजें', h('span', { className: 'sub-en' }, 'Step 2: Publish Online')),
       h('p', {}, 'भेजने से पहले हर पेज अपने-आप स्कैन होता है। कोई अनजान स्क्रिप्ट या फाइल मिली तो काम वहीं रुक जाएगा।'),
       S.git
         ? h(
@@ -3270,22 +3418,22 @@ function sitePage() {
     ),
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'तीसरा कदम: लाइव साइट जाँचें'),
+      { className: 'box accent-gold' },
+      h('h2', {}, 'तीसरा कदम: लाइव साइट जाँचें', h('span', { className: 'sub-en' }, 'Step 3: Live Site Check')),
       h('p', {}, 'इंटरनेट पर दिख रही साइट को हमारी बनाई साइट से मिलाता है। भेजने के करीब दो मिनट बाद, और हफ्ते में एक बार ज़रूर करें।'),
-      h('button', { type: 'button', onclick: act(async () => show(await call('check-live', {}))) }, 'लाइव साइट जाँचें'),
+      h('button', { type: 'button', onclick: act(async () => show(await call('check-live', {}))) }, 'लाइव साइट जाँचें · Check Live Site'),
     ),
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'हफ्ते में एक बार: सरकारी लिंक जाँचें'),
+      h('h2', {}, 'हफ्ते में एक बार: सरकारी लिंक जाँचें', h('span', { className: 'sub-en' }, 'Weekly Official Link Check')),
       h('p', {}, 'पोस्ट में लगे हर लिंक को खोलकर देखता है: बंद तो नहीं, किसी और साइट पर तो नहीं जा रहा। एक-दो मिनट लगते हैं।'),
-      h('button', { type: 'button', onclick: act(async () => show(await call('check-links', {}))) }, 'सारे लिंक जाँचें'),
+      h('button', { type: 'button', onclick: act(async () => show(await call('check-links', {}))) }, 'सारे लिंक जाँचें · Check All Links'),
     ),
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'नतीजा'),
+      h('h2', {}, 'नतीजा', h('span', { className: 'sub-en' }, 'Console Output')),
       h('p', { className: 'hint' }, 'ऊपर कोई बटन दबाने पर नतीजा यहाँ लिखा आएगा।'),
       out,
       bar,
@@ -3298,7 +3446,7 @@ function settings() {
   const heads = h('h2'),
     sites = h('tbody'),
     drawSites = () => {
-      heads.textContent = `जाँची हुई साइटें (${S.domains.length})`;
+      heads.textContent = `जाँची हुई साइटें (${S.domains.length}) · Verified Domains`;
       sites.replaceChildren(
         ...S.domains.map((d) =>
           h(
@@ -3407,21 +3555,21 @@ function settings() {
       },
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, 'वेबसाइट'),
+        { className: 'box accent-blue' },
+        h('h2', {}, 'वेबसाइट', h('span', { className: 'sub-en' }, 'Website Info')),
         h(
           'div',
           { className: 'g' },
-          t('name', 'नाम (हिंदी)'),
-          t('nameEn', 'नाम (English)'),
-          t('url', 'पता', 'https:// के साथ, जैसे https://formdarpan.com'),
+          t('name', 'नाम (हिंदी) · Hindi Name'),
+          t('nameEn', 'नाम (English) · English Name'),
+          t('url', 'पता · Site URL', 'https:// के साथ, जैसे https://formdarpan.com'),
         ),
-        t('tagline', 'एक लाइन का परिचय'),
+        t('tagline', 'एक लाइन का परिचय · Tagline'),
       ),
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, 'संपर्क (नीति वाले पेजों में दिखेगा)'),
+        { className: 'box accent-purple' },
+        h('h2', {}, 'संपर्क (नीति वाले पेजों में दिखेगा)', h('span', { className: 'sub-en' }, 'Contact & Legal Info')),
         h(
           'div',
           { className: 'g' },
@@ -3444,7 +3592,7 @@ function settings() {
       h(
         'div',
         { className: 'box' },
-        h('h2', {}, 'सोशल मीडिया और Telegram'),
+        h('h2', {}, 'सोशल मीडिया और Telegram', h('span', { className: 'sub-en' }, 'Social & Telegram')),
         h(
           'div',
           { className: 'g' },
@@ -3454,8 +3602,8 @@ function settings() {
       ),
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, 'Google और विज्ञापन'),
+        { className: 'box accent-gold' },
+        h('h2', {}, 'Google और विज्ञापन', h('span', { className: 'sub-en' }, 'Search & AdSense')),
         h(
           'div',
           { className: 'g' },
@@ -3463,7 +3611,7 @@ function settings() {
           t('bingVerification', 'Bing कोड'),
           t('cloudflareAnalyticsToken', 'Cloudflare Analytics token'),
         ),
-        h('div', { className: 'g' }, field('विज्ञापन', mode), field('AdSense नंबर', client)),
+        h('div', { className: 'g' }, field('विज्ञापन · Ads Mode', mode), field('AdSense नंबर · Client ID', client)),
         h(
           'div',
           { className: 'g' },
@@ -3472,16 +3620,16 @@ function settings() {
       ),
       h(
         'div',
-        { className: 'box' },
-        h('h2', {}, 'सुरक्षा'),
+        { className: 'box accent-green' },
+        h('h2', {}, 'सुरक्षा', h('span', { className: 'sub-en' }, 'Backup & HTTPS')),
         field(
-          'दूसरी बैकअप जगह (फोल्डर)',
+          'दूसरी बैकअप जगह (फोल्डर) · Secondary Backup Folder',
           bd,
           'सिर्फ पेन ड्राइव का फोल्डर, जो पहले से बना हो। इस कॉपी पर ताला नहीं होता, ताले वाली पूरी कॉपी "8-poori-copy-USB.bat" से बनती है।',
         ),
-        field('ब्राउज़र को सिर्फ https पर रोककर रखना', step, 'साइट https पर एक हफ्ता ठीक चले तब अगला कदम चुनें। जल्दी न बढ़ाएँ।'),
+        field('ब्राउज़र को सिर्फ https पर रोककर रखना · HSTS Step', step, 'साइट https पर एक हफ्ता ठीक चले तब अगला कदम चुनें। जल्दी न बढ़ाएँ।'),
       ),
-      h('button', { className: 'main' }, 'सेटिंग सेव करें'),
+      h('button', { className: 'main' }, 'सेटिंग सेव करें · Save Settings'),
     ),
     h(
       'div',
@@ -3509,15 +3657,15 @@ async function safety() {
     c = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 20 }),
     list = h(
       'ul',
-      {},
+      { className: 'backup-list' },
       S.backups.map((b) => h('li', {}, b)),
     ),
     made = maker(n, n2);
   main.append(
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'बैकअप'),
+      { className: 'box accent-green' },
+      h('h2', {}, 'बैकअप', h('span', { className: 'sub-en' }, 'Backups')),
       h('p', {}, 'हर दिन पहले लॉगिन पर अपने-आप बनता है। वापस लाने का तरीका 06-Security फोल्डर की गाइड में है।'),
       h(
         'button',
@@ -3529,14 +3677,14 @@ async function safety() {
             list.replaceChildren(...S.backups.map((b) => h('li', {}, b)));
           }),
         },
-        'अभी बैकअप बनाएँ',
+        'अभी बैकअप बनाएँ · Create Backup Now',
       ),
       list,
     ),
     h(
       'form',
       {
-        className: 'box',
+        className: 'box accent-blue',
         onsubmit: act(async () => {
           if (n.value !== n2.value) throw new Error('नया पासवर्ड दोनों जगह एक जैसा नहीं है। कुछ नहीं बदला; दोनों खाने फिर से भरें।');
           const r = await call('password', { old: o.value, fresh: n.value, code: c.value });
@@ -3548,27 +3696,27 @@ async function safety() {
           toast('पासवर्ड बदल गया');
         }),
       },
-      h('h2', {}, 'पासवर्ड बदलें'),
+      h('h2', {}, 'पासवर्ड बदलें', h('span', { className: 'sub-en' }, 'Change Password')),
       made,
       h(
         'div',
         { className: 'g' },
-        field('पुराना पासवर्ड', o),
-        field('नया पासवर्ड', n, 'कम से कम 12 अक्षर। चार-पाँच बेमेल शब्द जोड़ें; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'),
-        field('वही नया पासवर्ड दोबारा', n2),
+        field('पुराना पासवर्ड · Current Password', o),
+        field('नया पासवर्ड · New Password', n, 'कम से कम 12 अक्षर। चार-पाँच बेमेल शब्द जोड़ें; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'),
+        field('वही नया पासवर्ड दोबारा · Confirm Password', n2),
         field(
-          'फोन वाला 6 अंकों का कोड',
+          'फोन वाला 6 अंकों का कोड · 6-Digit Code',
           c,
           'जिस कोड से अभी लॉगिन किया वह दोबारा नहीं चलता, नया आने तक रुकें। फोन खो गया हो तो रिकवरी कोड डालें।',
         ),
       ),
-      h('button', {}, 'पासवर्ड बदलें'),
+      h('button', { className: 'main' }, 'पासवर्ड बदलें · Update Password'),
       left,
     ),
     h(
       'div',
-      { className: 'box' },
-      h('h2', {}, 'किसने कब क्या किया'),
+      { className: 'box accent-gold' },
+      h('h2', {}, 'किसने कब क्या किया', h('span', { className: 'sub-en' }, 'Activity & Audit Log')),
       h(
         'p',
         a.cut || a.fresh ? { className: 'err' } : a.old ? { className: 'wrn' } : { className: warned ? 'err' : 'fine' },
