@@ -115,3 +115,9 @@ test('offline page: hidden from search engines and the site map, kept with its o
   for (const p of ['/never-seen/', '/search/?q=x']) assert.match(await ask(p), /इंटरनेट नहीं चल रहा/, p);
   await ask(/\/assets\/style\.[0-9a-f]{10}\.css/.exec(page)[0], 'no-cors'); await assert.rejects(ask('/assets/other.js', 'no-cors'));
 });
+
+test('no open vacancy stands in the list twice: same notice and same name', () => {
+  const seen = new Map(), twice = [];
+  for (const r of JSON.parse(readFileSync(join(ROOT, 'content/vacancies.json'), 'utf8')).items) { if (r.hidden) continue; const k = `${r.notice} ${r.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} ${r.posts} ${r.applyEnd}`; if (seen.has(k)) twice.push(`${r.id} = ${seen.get(k)}`); else seen.set(k, r.id); }
+  assert.deepEqual(twice, []);
+});
