@@ -5,14 +5,47 @@
 **सरकारी भर्ती, एडमिट कार्ड और रिजल्ट, असली नोटिस से मिलाकर, सरल हिंदी में।**
 A Hindi and English static portal for Indian government vacancies, checked against the official notices. Plain Node.js (24.7 or newer), zero packages, no reader login, no trackers.
 
-| शुरू यहाँ से · Start here | |
+**[डेवलपर यहाँ से शुरू करें · Developers start here](CONTRIBUTING.md)** · [Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Security](docs/SECURITY.md) · [Changes](CHANGELOG.md)
+
+## वेबसाइट · Website
+
+| Home | All jobs |
 |---|---|
-| अभी की हालत · Status | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) |
-| बनावट · Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| सुरक्षा · Security | [docs/SECURITY.md](docs/SECURITY.md) |
-| AI के नियम · Rules for AI sessions | [CLAUDE.md](CLAUDE.md) |
-| दूसरे AI औज़ारों के नियम · Other AI tools | [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md) |
-| बदलाव · Changes | [CHANGELOG.md](CHANGELOG.md) |
+| ![Home page with the number of open jobs and last dates](docs/screens/home.png) | ![List of all open jobs with filters](docs/screens/jobs.png) |
+
+| Phone | Phone, jobs | Phone, dark |
+|---|---|---|
+| ![Home page on a phone](docs/screens/phone-home.jpg) | ![Job list on a phone](docs/screens/phone-jobs.jpg) | ![Home page on a phone in dark colours](docs/screens/phone-dark.jpg) |
+
+## एडमिन पैनल · Admin panel
+
+सिर्फ अपने कंप्यूटर पर चलता है, इंटरनेट पर नहीं। Runs on the owner's computer only. The pictures show test data.
+
+| Sign in | Today | Posts |
+|---|---|---|
+| ![Sign-in page of the panel](docs/screens/admin-login.jpg) | ![Today page with counts](docs/screens/admin-today.jpg) | ![List of posts](docs/screens/admin-posts.jpg) |
+
+## चलाकर देखें · Run it
+
+Node.js 24.7 or newer. Nothing to install.
+
+```sh
+git clone https://github.com/programsunil/FormDarpan.git
+cd FormDarpan/02-Website
+node build.mjs
+node preview.mjs
+```
+
+Website: <http://127.0.0.1:4701>. Admin panel: `node admin/server.mjs`, then open the address it prints. All tests: `node tools/run-tests.mjs`.
+
+## क्या-क्या है · What is inside
+
+- **Frontend:** static pages in Hindi and English, search and filters in the browser, light and dark, visited pages open offline
+- **Backend:** site generator and local admin panel in plain Node.js, sign-in with password and phone code
+- **Data:** 2,455 vacancies and full posts, each with its official source
+- **Quality:** 403 tests, checks for accessibility, links and security headers
+
+AI औज़ारों के नियम · Rules for AI tools: [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md)
 
 ## सब कुछ कहाँ है
 
