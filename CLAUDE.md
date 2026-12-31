@@ -28,7 +28,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 ## Never
 
 - Add an npm package, a CDN file, a tracker or a login for readers.
-- Run `publish:send`, push, buy, or send a message without the owner's clear yes.
+- Run `publish:send`, push, buy, or send a message without the owner's clear yes. Standing yes since 1 January 2027, for the source repository only: `tools/github-daily.mjs` (started by Windows every evening) sends committed work and changed content to `programsunil/FormDarpan`. It never sends the website.
 - Publish a fact that was not matched with the official notice. News sites only tell that something came out.
 - Commit or print anything from `02-Website/data` (login, keys, backups).
 - Weaken a test, a scan rule or a header to get past it. A new tag, attribute or file type in a template must be allowed on purpose in `src/lib/strict.mjs`.

@@ -19,7 +19,7 @@ This workspace (`d:\Research Website`) contains the **FormDarpan** project repos
 1. **Read first on any task**: `Research Website/docs/PROJECT_STATUS.md`, `Research Website/00-Yojana/01-kya-bana-rahe-hain.md`, and the relevant `docs/*.md` file.
 2. **Never**:
    - Add an npm package, CDN file, tracker, or reader login.
-   - Run `publish:send`, `git push`, buy anything, or send external messages without the owner's explicit yes.
+   - Run `publish:send`, `git push`, buy anything, or send external messages without the owner's explicit yes. The daily `02-Website/tools/github-daily.mjs`, started by Windows, is allowed by the owner for the source repository only.
    - Publish any fact not matched with the official government notice.
    - Read, print, or commit anything from `02-Website/data/` (contains login, keys, backups) or `09-Niji/`.
    - Weaken a test, scan rule, or security header (`src/lib/strict.mjs`).
