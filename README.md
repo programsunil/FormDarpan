@@ -1,4 +1,19 @@
-# सरकारी सूचना वेबसाइट: सब कुछ कहाँ है
+![फॉर्म दर्पण: सरकारी भर्ती, एडमिट कार्ड, रिजल्ट](03-Hosting/brand/x-header-1500x500.png)
+
+# फॉर्म दर्पण · FormDarpan
+
+**सरकारी भर्ती, एडमिट कार्ड और रिजल्ट, असली नोटिस से मिलाकर, सरल हिंदी में।**
+A Hindi and English static portal for Indian government vacancies, checked against the official notices. Plain Node.js (24.7 or newer), zero packages, no reader login, no trackers.
+
+| शुरू यहाँ से · Start here | |
+|---|---|
+| अभी की हालत · Status | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) |
+| बनावट · Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| सुरक्षा · Security | [docs/SECURITY.md](docs/SECURITY.md) |
+| AI के नियम · Rules for AI sessions | [CLAUDE.md](CLAUDE.md) |
+| बदलाव · Changes | [CHANGELOG.md](CHANGELOG.md) |
+
+## सब कुछ कहाँ है
 
 इस फोल्डर में रिसर्च, पूरी वेबसाइट का कोड और हर काम की हिंदी गाइड है। वेबसाइट अभी **इसी कंप्यूटर पर चलती है, इंटरनेट पर नहीं है**।
 
