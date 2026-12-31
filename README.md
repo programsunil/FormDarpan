@@ -44,7 +44,7 @@ Website: <http://127.0.0.1:4701>. Admin panel: `node admin/server.mjs`, then ope
 
 - **Frontend:** static pages in Hindi and English, search and filters in the browser that remember the last choice, marks for new vacancies, light and dark, visited pages open offline
 - **Backend:** site generator and local admin panel in plain Node.js, sign-in with password and phone code
-- **Data:** 2,502 vacancies and full posts, each with its official source
+- **Data:** 2,538 vacancies and full posts, each with its official source
 - **Quality:** 410 tests, checks for accessibility, links and security headers
 
 AI औज़ारों के नियम · Rules for AI tools: [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md)
