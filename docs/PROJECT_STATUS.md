@@ -1,6 +1,6 @@
 # Project status
 
-**As of 30 December 2026.** Update this page at the end of every batch. Details: [ledger](REQUIREMENTS_TRACEABILITY.md), [release report](RELEASE_REPORT.md), [tests](TESTING.md).
+**As of 1 January 2027.** Update this page at the end of every batch. Details: [ledger](REQUIREMENTS_TRACEABILITY.md), [release report](RELEASE_REPORT.md), [tests](TESTING.md).
 
 ## In one line
 
@@ -17,7 +17,7 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 354 done with evidence,
 ## Waiting for the owner, in this order
 
 1. ~~Windows updates and the lock on the project folder~~ done on 27 December 2026 (rows 11-A4, 11-A5)
-2. Domain, set aside by the owner on 28 December 2026 until he takes it up again. The registry did not show the name that day at 00:18; none of the mailboxes looked at holds a letter from Cloudflare. Text in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
+2. Domain: the owner ordered it at Cloudflare and is clearing the order with their support (1 January 2027). Steps in [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md), text for the support in [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
 3. Trademark search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. ~~Panel login~~ made by the owner on 27 December 2026, 07:26 (line in the panel log). Name, city, site address and contact@formdarpan.com are filled in since 27 December 2026; the mailbox itself needs the domain
 5. One talk with a lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)

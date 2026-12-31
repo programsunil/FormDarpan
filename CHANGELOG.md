@@ -7,7 +7,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 - **Repository:** `main` is in `programsunil/FormDarpan`, which the owner decided to make public. The site itself is still not online.
 - **Added:** the 397 own programs and notes of `08-Khoj/` (without downloaded data and without scripts of other sites), and `AGENTS.md`, `HANDOFF.md`, `.agents/skills/` and the two ngrok files that lay outside the repository. `start-ngrok-preview.bat` finds its folder by itself now.
 - **README and `CONTRIBUTING.md`:** banner, pictures of the website and the panel (`docs/screens/`), how to run it, a guide for developers, and what is deliberately not on GitHub.
-- **Three vacancies added:** UKPSC Assistant Engineer (198), UKPSC Junior Engineer (289, schooling in Uttarakhand needed) and OICL Administrative Officer (596). The OICL notice itself could not be read by a program, so its row says "qualification in the notice".
+- **Five vacancies added:** UKPSC Assistant Engineer (198), Junior Engineer (289), RO/ARO (74), Review Officer of the State Election Commission (2) and OICL Administrative Officer (596). Junior Engineer and RO/ARO need schooling in Uttarakhand or registration at an employment office there; the first version of the Junior Engineer row wrongly asked for both. The OICL notice itself could not be read by a program, so its row says "qualification in the notice".
 
 ## 2026-12-30: 100% bilingual vacancies, NTPC Advt. 20/26, modern bilingual admin & rolling numbers
 
