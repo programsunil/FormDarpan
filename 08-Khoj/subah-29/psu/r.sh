@@ -1,0 +1,1 @@
+while read -r n u; do [ -z "$n" ] && continue; ( echo "$n: $(node "D:/Research Website/08-Khoj/render.mjs" "$u" "D:/Research Website/08-Khoj/subah-29/psu/$n" 2>&1 | tr '\n' ' ')" ) & done < "$1"; wait

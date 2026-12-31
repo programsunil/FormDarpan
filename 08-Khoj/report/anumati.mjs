@@ -1,0 +1,10 @@
+// node anumati.mjs <project folder> <YYYY-MM-DD> : puts the number of open vacancies per site into 05-Legal/05-link-ki-anumati.md; sites and policies stay as they are
+import { readFileSync, writeFileSync } from 'node:fs'; import { pathToFileURL } from 'node:url';
+const [P, today] = process.argv.slice(2), W = P + '/02-Website/', imp = (f) => import(pathToFileURL(W + f)), J = (f) => JSON.parse(readFileSync(W + f, 'utf8'));
+const { openVacancies } = await imp('src/lib/vacancies.mjs'), { askFirst } = await imp('src/lib/ask.mjs'), listed = J('official-domains.json').domains.map((d) => d.domain), ask = askFirst(W), F = P + '/05-Legal/05-link-ki-anumati.md';
+const { hostOf } = await imp('src/lib/util.mjs'), known = new Set(J('ask-first.json').hosts.map((h) => h.host)); // the second table (two opposite sentences in the policy) is counted too, but those rows do go online
+const n = {}; let all = 0; for (const v of openVacancies(J('content/vacancies.json').items, { today, listed })) { if (ask(v.notice, v.apply)) all++; const h = [v.notice, v.apply].map((u) => hostOf(u).replace(/^www\./, '')).find((x) => known.has(x)); if (h) n[h] = (n[h] || 0) + 1; }
+const D = 'जनवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर'.split(' '), day = `${+today.slice(8)} ${D[+today.slice(5, 7) - 1]} ${today.slice(0, 4)}`; let s = readFileSync(F, 'utf8'), ch = 0; const seen = new Set();
+s = s.replace(/^\| ([a-z0-9.-]+\.[a-z]+) \| (\d+) \|/gm, (m, h, k) => { seen.add(h); const x = n[h] || 0; if (x !== +k) { ch++; console.log(h, k, '->', x); } return `| ${h} | ${x} |`; });
+const miss = Object.keys(n).filter((h) => !seen.has(h)); if (miss.length) { console.log('not in the table', miss.map((h) => h + ' ' + n[h])); process.exitCode = 1; }
+const re = /इन साइटों की \*\*\d+ भर्तियाँ\*\*(?: \([^)]*को खुली\))?/; if (!re.test(s)) throw new Error('sentence not found'); s = s.replace(re, `इन साइटों की **${all} भर्तियाँ** (${day} को खुली)`); writeFileSync(F, s); console.log('all', all, 'changed', ch);

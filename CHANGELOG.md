@@ -2,6 +2,12 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2027-01-01: source code on GitHub, public
+
+- **Repository:** `main` is in `programsunil/FormDarpan`, which the owner decided to make public. The site itself is still not online.
+- **Added:** the 397 own programs and notes of `08-Khoj/` (without downloaded data and without scripts of other sites), and `AGENTS.md`, `HANDOFF.md`, `.agents/skills/` and the two ngrok files that lay outside the repository. `start-ngrok-preview.bat` finds its folder by itself now.
+- **README:** banner, short introduction in Hindi and English, and what is deliberately not on GitHub.
+
 ## 2026-12-30: 100% bilingual vacancies, NTPC Advt. 20/26, modern bilingual admin & rolling numbers
 
 - **100% bilingual vacancy notes:** Added English `noteEn` to all 995 remaining rows (615 open, 380 closed) in `02-Website/content/vacancies.json` (`2,451 / 2,451` rows with notes now have `noteEn`, 0 `noteFaults()` errors). Reordered `vacancies.json` so running & newest rows appear first and expired rows sit at the bottom.

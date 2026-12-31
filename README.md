@@ -11,11 +11,16 @@ A Hindi and English static portal for Indian government vacancies, checked again
 | बनावट · Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | सुरक्षा · Security | [docs/SECURITY.md](docs/SECURITY.md) |
 | AI के नियम · Rules for AI sessions | [CLAUDE.md](CLAUDE.md) |
+| दूसरे AI औज़ारों के नियम · Other AI tools | [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md) |
 | बदलाव · Changes | [CHANGELOG.md](CHANGELOG.md) |
 
 ## सब कुछ कहाँ है
 
 इस फोल्डर में रिसर्च, पूरी वेबसाइट का कोड और हर काम की हिंदी गाइड है। वेबसाइट अभी **इसी कंप्यूटर पर चलती है, इंटरनेट पर नहीं है**।
+
+## GitHub पर क्या नहीं है
+
+लॉगिन, चाबियाँ और बैकअप (`02-Website/data`), निजी नोट (`09-Niji`), और `08-Khoj` का उतारा हुआ कच्चा डेटा। इनकी कॉपी **8-poori-copy-USB.bat** और अलग बैकअप से रखें।
 
 ## अभी देखना हो तो
 

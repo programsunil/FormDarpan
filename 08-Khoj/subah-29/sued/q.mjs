@@ -1,0 +1,2 @@
+import{readFileSync}from'node:fs';const a=JSON.parse(readFileSync('D:/Research Website/08-Khoj/subah-29/list-short.json','utf8'));
+const re=new RegExp(process.argv[2],'i');const st=process.argv[3];let n=0;for(const r of a){if(st&&!new RegExp(st).test(r.state))continue;if(re.test([r.id,r.office,r.title,r.no].join(' '))){n++;console.log([r.last,r.id,r.office.slice(0,40),r.title.slice(0,70),r.posts,r.no.slice(0,40)].join(' | '))}}console.log(n);

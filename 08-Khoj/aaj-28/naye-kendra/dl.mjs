@@ -1,0 +1,7 @@
+// node dl.mjs id=url ...  : robots, curl to <id>.<ext> in this folder; prints http code, type, size
+import { allowed } from '../../robots.mjs'; import { spawnSync, spawn } from 'node:child_process'; import { openSync, readSync, closeSync, renameSync, existsSync, unlinkSync } from 'node:fs';
+const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+const run=(a)=>new Promise(r=>{let o='',e='';const p=spawn('curl',a);p.stdout.on('data',d=>o+=d);p.stderr.on('data',d=>e+=d);p.on('close',c=>r([c,o,e.trim().slice(0,170)]));});
+const by=new Map(); for(const s of process.argv.slice(2)){const i=s.indexOf('=');const id=s.slice(0,i),u=s.slice(i+1);const h=new URL(u).host;by.set(h,[...(by.get(h)||[]),[id,u]]);}
+await Promise.all([...by.values()].map(async(l)=>{const q=[...l];await Promise.all([0,1].map(async()=>{while(q.length){const [id,u]=q.shift(); if(!(await allowed(u))){console.log(id,'ROBOTS-NO',u);continue;} const t=`${id}.part`;const [c,o,e]=await run(['-sSL','-m','45','-A',UA,'-o',t,'-w','%{http_code} %{content_type} %{size_download}',u]);
+ if(c){console.log(id,'FAIL',c,e,o);if(existsSync(t))try{unlinkSync(t)}catch{};continue;} const b=Buffer.alloc(8);const f=openSync(t);readSync(f,b,0,8,0);closeSync(f);const h=b.toString('latin1');const x=h.startsWith('%PDF')?'pdf':h.startsWith('PK')?'docx':/^\xff\xd8/.test(h)?'jpg':h.startsWith('\x89PNG')?'png':'html';renameSync(t,`${id}.${x}`);console.log(id,x,o);}}));}));

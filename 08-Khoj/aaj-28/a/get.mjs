@@ -1,0 +1,8 @@
+// node get.mjs list.txt : each line "name<space>url"; robots first, curl, saved in t/<name>.(html|pdf|bin); 3 at a time per host
+import { allowed } from '../../robots.mjs'; import { readFileSync, renameSync, existsSync, statSync, openSync, readSync, closeSync } from 'node:fs'; import { spawn } from 'node:child_process';
+const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+const L=readFileSync(process.argv[2],'utf8').split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('#')).map(s=>{const i=s.indexOf(' ');return [s.slice(0,i),s.slice(i+1).trim()];});
+const by=new Map(); for(const x of L){const h=new URL(x[1]).host; if(!by.has(h)) by.set(h,[]); by.get(h).push(x);}
+const curl=(u,f)=>new Promise(r=>{const p=spawn('curl',['-sS','-L','--compressed','--max-time','28','-A',UA,'-H','Accept-Language: en-IN,en;q=0.9,hi;q=0.8','-o',f,'-w','%{http_code} %{size_download} %{content_type} %{url_effective}',u],{stdio:['ignore','pipe','pipe']});let o='',e='';p.stdout.on('data',d=>o+=d);p.stderr.on('data',d=>e+=d);p.on('close',c=>r([c,o,e.trim()]));});
+const one=async([n,u])=>{ if(!(await allowed(u))){console.log(n,'ROBOTS-NO',u);return;} const f=`t/${n}.tmp`; let [c,o,e]=await curl(u,f); let ext='html'; try{const b=Buffer.alloc(5);const fd=openSync(f,'r');readSync(fd,b,0,5,0);closeSync(fd);if(b.toString()==='%PDF-')ext='pdf';else if(b[0]===0xff&&b[1]===0xd8)ext='jpg';else if(b[0]===0x89)ext='png';else if(b[0]===0x50&&b[1]===0x4b)ext='zip';renameSync(f,`t/${n}.${ext}`);}catch(x){ext='nofile';} console.log(n,ext,o,c?`curl${c} ${e}`:''); };
+await Promise.all([...by.values()].map(async(q)=>{await Promise.all([0,1,2].map(async()=>{while(q.length)await one(q.shift());}));}));

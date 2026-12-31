@@ -1,0 +1,1 @@
+for c in "$@"; do timeout 28 node ../../hol.mjs "https://mcc.admissions.nic.in/Applicant/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140032621&InstituteId=$c" "p/mccp-$c.pdf" >/dev/null 2>&1; done

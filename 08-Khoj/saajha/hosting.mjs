@@ -1,0 +1,6 @@
+// node hosting.mjs <project> <new folder> : the finished website as it would be sent, scanned, into a folder that is still empty
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { pathToFileURL } from 'node:url';
+const [root, out] = process.argv.slice(2), W = join(root, '02-Website'), imp = (p) => import(pathToFileURL(join(W, p))); if (existsSync(out)) throw new Error('folder exists: ' + out);
+const { build } = await imp('build.mjs'), { scanFiles } = await imp('src/lib/scan.mjs'), site = JSON.parse(readFileSync(join(W, 'site.config.json'), 'utf8')), listed = JSON.parse(readFileSync(join(W, 'official-domains.json'), 'utf8')).domains.map((d) => d.domain);
+const r = build({ root: W, write: false, production: true }), s = scanFiles(r.files, { site, base: new URL(site.url).origin, listed }); if (s.problems.length || s.hosts.length) { console.error('SCAN', s.problems.slice(0, 10), s.hosts.slice(0, 10)); process.exit(1); }
+for (const [f, b] of r.files) { const p = join(out, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, b); } console.log(`${s.pages} pages, ${r.files.size} files, scan 0 problems`);

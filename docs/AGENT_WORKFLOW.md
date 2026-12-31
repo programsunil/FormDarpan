@@ -112,7 +112,7 @@ git worktree list
 git worktree add -b <branch> .claude/worktrees/<name> <commit>
 ```
 
-- `02-Website/data/`, `live/` and `08-Khoj/` are not in git and do not exist in a new worktree. Do not copy `data/` there: it holds the login and the keys. Tests make their own throwaway copies.
+- `02-Website/data/`, `live/` and the raw data of `08-Khoj/` are not in git and do not exist in a new worktree (the programs of `08-Khoj/` are in git since 1 January 2027; a new one needs `git add -f`). Do not copy `data/` there: it holds the login and the keys. Tests make their own throwaway copies.
 - The panel uses port 4700 and the preview 4701. Two worktrees cannot run them at the same time; build with `node build.mjs --out <scratch folder>` instead. `check-screen.mjs` runs once at a time on this PC, and whole test runs do not go side by side.
 - A new worktree starts without uncommitted work. Commit the foundation first, or the workers build on an old state.
 - Remove a worktree only after `git branch --contains <its last commit>` names the branch it was joined to, and `git status` in it is empty. Look with `git status --short --ignored` too: ignored files, such as research in `08-Khoj/`, are deleted without a question, so copy out what is needed. Then `git worktree remove <path>`, without `--force`.

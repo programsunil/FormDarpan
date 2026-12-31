@@ -1,0 +1,3 @@
+// nakli.mjs host ... : title of the first page of the named hosts, to see that the institution itself still speaks there
+const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36';
+await Promise.all(process.argv.slice(2).map(async(h)=>{for(const u of [`https://${h}/`,`https://www.${h}/`,`http://${h}/`])try{const r=await fetch(u,{headers:{'user-agent':UA},signal:AbortSignal.timeout(20000)}),s=await r.text();console.log(h,r.status,new URL(r.url).hostname,'|',(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(s)?.[1]??'-').replace(/\s+/g,' ').trim().slice(0,120),'|',(s.replace(/<script[\s\S]*?<\/script>|<[^>]+>/gi,' ').match(/casino|betting|togel|1xbet|aviator|jackpot/gi)??[]).length);return;}catch(e){var x=e}console.log(h,'no answer',x.cause?.code??x.name)}));

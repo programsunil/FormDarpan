@@ -2,7 +2,7 @@
 
 For the next developer or AI session. Covers requirement sections 03, 10, 20, 21 and 24.
 
-State on 27 December 2026: **BLOCKED on the owner's steps. Nothing is online.** No domain, no GitHub link, no host project. Everything about Cloudflare and GitHub below comes from code and official pages and was **not tested on a real host**. No staging, release or live URL exists.
+State on 27 December 2026: **BLOCKED on the owner's steps. Nothing is online.** No domain, no host project. The source code has been on GitHub since 31 December 2026, and the owner decided on 1 January 2027 to make it public; `live/` has no GitHub link. Everything about Cloudflare and GitHub below comes from code and official pages and was **not tested on a real host**. No staging, release or live URL exists.
 
 Since 29 December 2026 there is a second way, not chosen yet: Hostinger shared hosting, because the owner thought of buying a plan there. Facts, order of steps and what is still to be built (a tested way back, privacy page, incident guide): [03-Hosting/06](../03-Hosting/06-hostinger-ke-kadam.md). The build writes `.htaccess` for it (`tests/hosting.test.mjs` tries its rules on the list of files; no real server has read it yet), and `tools/check-live.mjs --base` takes its trial addresses.
 

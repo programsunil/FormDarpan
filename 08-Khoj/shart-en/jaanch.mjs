@@ -1,0 +1,5 @@
+// node jaanch.mjs <02-Website> <part>: checks out-<part>.json ({id: English}) against in-<part>.json
+import { readFileSync, existsSync } from 'node:fs';
+const [W, k] = process.argv.slice(2), { noteFaults, LIM } = await import('file:///' + W + '/src/lib/vacancies.mjs'), D = new URL('.', import.meta.url), inn = JSON.parse(readFileSync(new URL(`in-${k}.json`, D), 'utf8')), f = new URL(`out-${k}.json`, D), out = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
+let bad = 0, left = 0; for (const { id, hi } of inn) { const en = out[id]; if (!en) { left++; if (left < 4) console.log('missing', id); continue; } const x = [...noteFaults({ note: hi, noteEn: en }), en.length > LIM.noteEn && `${en.length} letters, at most ${LIM.noteEn}`, /[—–]/.test(en) && 'long dash', /https?:|www\./i.test(en) && 'address'].filter(Boolean); if (x.length) { bad++; console.log(id, '|', x.join('; '), '|', hi, '|', en); } }
+const strange = Object.keys(out).filter((id) => !inn.some((x) => x.id === id)); if (strange.length) console.log('unknown ids', strange.slice(0, 5)); console.log(`${inn.length} remarks, ${bad} with faults, ${left} missing, ${strange.length} unknown`);
