@@ -2046,6 +2046,11 @@
       "addedOn": "2026-12-26"
     },
     {
+      "domain": "neepco.co.in",
+      "note": "NEEPCO (बिजली मंत्रालय की कंपनी), शिलांग; gstcouncil.gov.in की PDF में कंपनी का संपर्क इसी डोमेन पर छपा है",
+      "addedOn": "2027-01-01"
+    },
+    {
       "domain": "neist.res.in",
       "note": "CSIR-NEIST जोरहाट; igod.gov.in (सरकारी वेबसाइट सूची) में दर्ज",
       "addedOn": "2026-12-26"
@@ -2594,6 +2599,11 @@
       "domain": "rrcrecruit.co.in",
       "note": "पूर्व रेलवे (RRC कोलकाता) का Online Form; rrcer.org के Notice Board पर इसका लिंक मिला",
       "addedOn": "2026-12-28"
+    },
+    {
+      "domain": "rrcser.co.in",
+      "note": "दक्षिण पूर्व रेलवे (RRC कोलकाता); www.pib.gov.in की रेल मंत्रालय वाली विज्ञप्ति में रेलवे भर्ती की असली साइटों की सूची में यही पता है",
+      "addedOn": "2027-01-01"
     },
     {
       "domain": "rri.res.in",
