@@ -52,9 +52,9 @@
       // The sentence under the heading of a state. The earliest dates come first: while a row is left, only the rows that went are missing from the total. Without a row nobody here knows it.
       const sum = $('.ph .count'); if (sum) { if ($('.lvl.cut') ? first($$('.rows>li')) : $('.rows>li')) sum.textContent = (Number(sum.textContent.replace(/\D/g, '')) - gone).toLocaleString('en-IN'); else sum.closest('p').hidden = true; }
       for (const a of $$('a.more')) a.textContent = a.textContent.replace(/\d[\d,]* /, '');
-      for (const n of $$('.omr span,.steps5 a b,.states a b')) n.hidden = true;
-      const head = $('.hero h1'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own
-      if (head) { const on = (l) => new Date(made).toLocaleDateString(l, { day: 'numeric', month: 'long', timeZone: 'UTC' }), en = $('small', head); $('span', head).replaceChildren('Jobs खुली थीं', make('br'), on('hi-IN') + ' को'); if (en) en.textContent = 'Government jobs open on ' + on('en-IN'); }
+      for (const n of $$('.omr span,.omr small,.steps5 a b,.states a b')) n.hidden = true;
+      const head = $('.hero .now'), soon = $('section.soon'), sub = soon && $('.sub', soon); // a post has a .big.soon of its own
+      if (head) { const on = (l) => new Date(made).toLocaleDateString(l, { day: 'numeric', month: 'long', timeZone: 'UTC' }), en = $('small', head); $('span', head).textContent = 'सरकारी Jobs ' + on('hi-IN') + ' को खुली थीं'; if (en) en.textContent = 'Government jobs open on ' + on('en-IN'); }
       if (sub) sub.hidden = true; if (soon && !$('.rows li', soon)) $('h2', soon).hidden = true;
     }
     const big = $('.big[data-big]');
@@ -152,7 +152,7 @@
       };
       requestAnimationFrame(step);
     };
-    const nums = $$('.hero h1 b,.sky b i,.omr span,.steps5 a b,.states a b,.fig b,.f b,.big b').map((el) => {
+    const nums = $$('.hero .now b,.sky b i,.omr span,.steps5 a b,.states a b,.fig b,.f b,.big b').map((el) => {
       const t = el.textContent.trim();
       const n = /^\d[\d,]*$/.test(t) ? Number(t.replaceAll(',', '')) : 0;
       return n > 0 ? [el, n] : null;

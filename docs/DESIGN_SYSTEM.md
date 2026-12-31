@@ -142,7 +142,7 @@ Text gets smaller than that in two layouts only: 0.7rem when the reader's letter
 | width from 480px | Bigger ad space |
 | width from 960px | Menu on top, two columns, filters beside the list |
 | width under 20em | Reader has made letters much bigger: things stack |
-| width up to 11em | Schooling circles in two columns |
+| width up to 11em | Schooling circles of a form in two columns |
 | height up to 480px, width up to 959px | Phone held sideways or far zoomed in: bars no longer float |
 | `forced-colors` | Chosen circles and keys stay visible in the system's own colours |
 
@@ -162,7 +162,8 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Exam calendar: months, lines, list by state in a `<details>` | `examPage()` in `pages.mjs` | `.cal`, `.by` |
 | Stage label | `chip()` in `parts.mjs`; recounted by `count()` in `app.js` | `.chip` |
 | Chart of closing days | `skyline()` in `home.mjs` | `.sky` |
-| Schooling circles as links / as form fields | `homePage()` in `home.mjs` / `filters()` in `vacancies.mjs`, `finderPage()` in `pages.mjs` | `.omr` / `.omrs` |
+| First question of the home page: ten buttons with schooling and number of jobs; three steps and the meaning of words (`howTo`) | `homePage()` in `home.mjs` | `.omr`, `.how` |
+| Schooling as buttons / as circles in a form | `homePage()` in `home.mjs` / `filters()` in `vacancies.mjs`, `finderPage()` in `pages.mjs` | `.omr` / `.omrs` |
 | Search field | `homePage()`, `vacancyPages()`, `searchPage()` | `.ask`, `.dock`, `.big-ask` |
 | Day strip, level buttons | `dayStrip()`, `vacancyPages()` in `vacancies.mjs` | `.strip`, `.lv` |
 | Filter sheet | `filters()` in `vacancies.mjs` | `#sift`, `.keys` |
@@ -185,7 +186,7 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 
 | State | How |
 |---|---|
-| Hover | Rows and links: background, from 960px only. Schooling circles: at any width (`.omr a:hover`) |
+| Hover | Rows and links: background, from 960px only. Schooling buttons: from 960px, touched ones at any width |
 | Touched | `--press` background or slight shrink |
 | Focus | 3px ring, shown for keyboard use (`:focus-visible`) |
 | Chosen | `aria-current`, `aria-pressed` or `:checked`, with an underline, tick, filled circle or icon, or another label besides colour |

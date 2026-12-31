@@ -1,5 +1,5 @@
 import { html, inr, isDate, daysBetween } from '../lib/util.mjs';
-import { QUAL_NAME } from '../lib/taxonomy.mjs';
+import { qualFull } from '../lib/taxonomy.mjs';
 import { LEVELS } from '../lib/vacancies.mjs';
 import { layout, band } from './layout.mjs';
 import { icon, rows, newsItem, shortDay, weekday, longDay, duo, stateName } from './parts.mjs';
@@ -19,6 +19,22 @@ function skyline(ctx) {
     return html`<li data-d="${d}">${n ? html`<a href="${LIST}#on=${d}">${bar}<span class="vh"> Form, ${longDay(ctx, d)} को बंद होंगे</span></a>` : html`<span class="z">${bar}</span>`}</li>`;
   })}</ol></nav>`;
 }
+
+/** For somebody who fills in a form for the first time: what to do, and what the words mean. */
+const STEPS = [
+  ['अपनी पढ़ाई चुनें', 'ऊपर वाला बटन दबाएँ। आपके लायक Jobs की List खुल जाएगी।', 'Choose your qualification above. The list of matching jobs opens.'],
+  ['Notice पढ़ें', 'Age Limit, Fee और Last Date वहीं पक्की लिखी होती है।', 'Read the notice for the age limit, the fee and the last date.'],
+  ['Apply दबाएँ', 'सरकारी Website खुलेगी। Form वहीं भरें और Fee भी सिर्फ वहीं दें।', 'Apply opens the official website. Fill in the form and pay only there.'],
+];
+const WORDS = [
+  ['Notice', 'सरकारी विभाग का कागज़, जिसमें भर्ती की हर शर्त लिखी होती है।', 'The official paper with all conditions of the recruitment.'],
+  ['Last Date', 'Form भरने का आखिरी दिन।', 'The last day to fill in the form.'],
+  ['Admit Card', 'परीक्षा में बैठने का पास। इसके बिना अंदर नहीं जाने देते।', 'The pass you need to enter the exam hall.'],
+  ['Answer Key', 'परीक्षा के सही जवाब, ताकि आप अपने नंबर जोड़ सकें।', 'The correct answers, to count your own marks.'],
+  ['Walk-in', 'पहले Form नहीं भरना, तय दिन पर सीधे Interview में जाना।', 'No form beforehand: go to the interview on the given day.'],
+];
+const howTo = html`<section class="how"><h2>${duo('How to Apply', 'पहली बार आए हैं? बस 3 कदम')}</h2><ol>${STEPS.map(([h, t, en]) => html`<li><b>${h}</b><p>${t} <i lang="en">${en}</i></p></li>`)}</ol>
+<details><summary>इन शब्दों का मतलब: Notice, Admit Card, Answer Key</summary><dl>${WORDS.map(([w, t, en]) => html`<dt>${w}</dt><dd>${t} <i lang="en">${en}</i></dd>`)}</dl></details></section>`;
 
 export function homePage(ctx) {
   const all = ctx.rows,
@@ -44,14 +60,19 @@ export function homePage(ctx) {
       : '';
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${stateName(s)}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
-<h1><b>${inr(now)}</b> <span>सरकारी Jobs<br>अभी खुली हैं</span> <small lang="en">Government jobs open now</small></h1>
+<div class="say"><h1>अपने लायक सरकारी Job ढूँढें <small lang="en">Find a government job you can apply for</small></h1>
+<p class="now"><b>${inr(now)}</b> <span>सरकारी Jobs अभी खुली हैं</span> <small lang="en">Government jobs open now</small></p></div>
+${
+  all.length
+    ? html`<section class="edu"><h2>${duo('Qualification', 'आपने कहाँ तक पढ़ा है?')}</h2><p class="sub">एक बटन दबाएँ। <i lang="en">Tap one.</i></p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><b>${qualFull(q)}</b><span>${inr(eligible(all, q).length)}</span> <small>Jobs</small></a></li>`)}</ul></section>`
+    : ''
+}
 <form class="ask" action="/search/" method="get" role="search"><label class="vh" for="q">Post, विभाग, जिला या Exam Search करें</label>${icon('find')}<input id="q" name="q" type="search" placeholder="Post, जिला, Exam" autocomplete="off" enterkeyhint="search" maxlength="60"><button>Search</button></form>
-<div class="when"><h2>${duo('Last Date', 'किस दिन कितने Form बंद होंगे')}</h2>${skyline(ctx)}</div>
 </div></section>
 <div class="w cols">
 ${
   all.length
-    ? html`<section class="edu"><h2>${duo('Qualification', 'आपने कहाँ तक पढ़ा है?')}</h2><p class="sub">गोला भरिए, आपके लायक Jobs खुल जाएँगी। <i lang="en">Tap your qualification to see matching jobs.</i></p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><i></i><b>${QUAL_NAME[q]}</b><span>${inr(eligible(all, q).length)}</span></a></li>`)}</ul></section>
+    ? html`${howTo}
 <section class="soon"><h2>${duo('Last Date Alert', 'पहले ये भर लें')}</h2><p class="sub">${inr(week.length)} Form 7 दिन के अंदर बंद हो रहे हैं।</p>${rows(ctx, soon)}<a class="more" href="${LIST}">सभी ${forms(all.length)} देखें</a></section>
 <div class="side2"><section class="steps5"><h2>${duo('Job Level', 'पंचायत से केंद्र तक')}</h2><ul>${Object.keys(LEVELS)
         .reverse()
@@ -61,6 +82,7 @@ ${
             html`<li><a href="${LIST}#level=${k}"><span>${LEVEL_NAME[k][0]} <small>${LEVEL_NAME[k][1]}</small></span><b>${inr(levels.get(k))}</b></a></li>`,
         )}</ul></section>
 <section class="states"><h2>${duo('State Wise Jobs', 'अपना राज्य चुनें')}</h2><ul>${states.slice(0, 12).map(st)}</ul>${states.length > 12 ? html`<details><summary>बाकी ${states.length - 12} States देखें</summary><ul>${states.slice(12).map(st)}</ul></details>` : ''}</section></div>
+<section class="when"><h2>${duo('Last Date', 'किस दिन कितने Form बंद होंगे')}</h2>${skyline(ctx)}</section>
 ${fresh.length ? html`<section class="fresh"><h2>${duo('New Form', 'अभी-अभी शुरू हुए')}</h2>${rows(ctx, fresh)}</section>` : ''}`
     : html`<p class="empty">अभी कोई Form खुला नहीं है। नई Update आते ही यहीं दिखेगी। <i lang="en">No form is open at the moment.</i></p>`
 }

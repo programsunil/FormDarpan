@@ -1,0 +1,62 @@
+// "आज का अपडेट": the whole daily round in one step. Windows starts it every evening; 11-aaj-ka-update.bat does the same by hand.
+//   1. read the district sites and note new notices (panel: "नए नोटिस")   2. build the site   3. check the real list and the real pages
+//   4. only if 2 and 3 are fine: content to GitHub (tools/github-daily.mjs)
+// It never adds a vacancy: a new notice is read by somebody first. It never puts the website online.
+//   node tools/aaj-ka-update.mjs             the whole round, up to an hour
+//   node tools/aaj-ka-update.mjs --jaldi     without step 1, about a minute
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, mkdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { daily } from './github-daily.mjs';
+import { readMemory } from './find-notices.mjs';
+import { todayIST } from '../src/lib/util.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const node = (args, minutes) => {
+  const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', windowsHide: true, timeout: minutes * 60e3, maxBuffer: 64e6 }),
+    out = ((r.stdout || '') + (r.stderr || '')).trim();
+  return { ok: r.status === 0, out, last: out.split('\n').filter(Boolean).at(-1) ?? '' };
+};
+
+/** The steps are handed in, so that a test can play them. A step with `must` stops the round when it fails. */
+export function round(steps) {
+  const say = [];
+  for (const [name, run, must] of steps) {
+    let r;
+    try {
+      r = run();
+    } catch (e) {
+      r = { ok: false, text: e.message };
+    }
+    say.push(`${r.ok ? 'ठीक' : 'गड़बड़'}: ${name}. ${r.text}`);
+    if (!r.ok && must) return { ok: false, say: [...say, 'यहीं रुका। GitHub पर कुछ नहीं भेजा। Claude से कहें: "आज का अपडेट देखो"।'] };
+  }
+  return { ok: say.every((s) => s.startsWith('ठीक')), say };
+}
+
+export const steps = ({ quick = false } = {}) => [
+  ...(quick
+    ? []
+    : [
+        [
+          'नए नोटिस',
+          () => {
+            const r = node(['tools/find-notices.mjs'], 90),
+              n = (readMemory(join(ROOT, 'data'))?.items ?? []).filter((x) => x.found === todayIST()).length;
+            return { ok: r.ok, text: r.ok ? `आज ${n} नए नोटिस मिले। पैनल में "नए नोटिस" देखें।` : r.last.slice(0, 200) };
+          },
+        ],
+      ]),
+  ['साइट बनाना', () => { const r = node(['build.mjs'], 10); return { ok: r.ok, text: (r.out.split('\n').find((l) => l.includes('पेज,')) ?? r.last).slice(0, 200) }; }, true],
+  ['असली सूची की जाँच', () => { const r = node(['--test', 'tests/realsite.test.mjs'], 10); return { ok: r.ok, text: r.ok ? 'सब पास।' : (/^✖ .*/m.exec(r.out)?.[0] ?? r.last).slice(0, 200) }; }, true],
+  ['GitHub', () => { const r = daily(); return { ok: r.ok, text: r.say.join(' ') }; }, true],
+];
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const r = round(steps({ quick: process.argv.includes('--jaldi') })), data = join(ROOT, 'data');
+  console.log(r.say.join('\n'));
+  mkdirSync(data, { recursive: true });
+  appendFileSync(join(data, 'aaj-ka-update.log'), `${new Date().toISOString()} ${r.ok ? 'ok' : 'STOP'}\n  ${r.say.join('\n  ')}\n`);
+  process.exitCode = r.ok ? 0 : 1;
+}

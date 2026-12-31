@@ -1,0 +1,17 @@
+// The daily round: what stops it and what does not.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { round, steps } from '../tools/aaj-ka-update.mjs';
+
+const step = (name, ok, must, seen) => [name, () => { seen.push(name); return { ok, text: 'x' }; }, must];
+
+test('a faulty site never reaches GitHub; a district site that does not answer does not stop the day', () => {
+  let seen = []; const bad = round([step('a', true, false, seen), step('jaanch', false, true, seen), step('GitHub', true, true, seen)]);
+  assert.equal(bad.ok, false); assert.deepEqual(seen, ['a', 'jaanch']); assert.match(bad.say.at(-1), /कुछ नहीं भेजा/);
+  seen = []; const soft = round([step('notice', false, false, seen), step('GitHub', true, true, seen)]); assert.deepEqual(seen, ['notice', 'GitHub']); assert.equal(soft.ok, false, 'but the day is not called fine');
+  assert.equal(round([['toota', () => { throw new Error('phat gaya'); }, true]]).ok, false);
+});
+
+test('building and checking stand before GitHub, and both can stop the round', () => {
+  for (const quick of [true, false]) { const s = steps({ quick }), names = s.map(([n]) => n); assert.equal(names.at(-1), 'GitHub'); assert.deepEqual(names.slice(-3, -1), ['साइट बनाना', 'असली सूची की जाँच']); assert.ok(s.slice(-3).every((x) => x[2] === true)); assert.equal(names.includes('नए नोटिस'), !quick); }
+});
