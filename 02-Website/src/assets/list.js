@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], { num, left, canApply, words, loose, hits, row } = Lookup;
   const list = $('#rows'); if (!list) return;
   const f = $('#f'), sift = $('#sift'), q = $('#q'), opener = $('#open'), show = $('#show'), on = $('#on'), strip = $('.strip ol'), tabs = $$('#lv button'), pages = $('#pages');
-  const STEP = 60; let shown = [], drawn = 0, day = '', one = '', vague = false, mine = false, wide = false, ran = false, turn = 0;
+  const STEP = 60; let shown = [], drawn = 0, day = '', one = '', vague = false, mine = false, fresh = false, wide = false, ran = false, turn = 0;
   const saved = () => { try { return new Set(JSON.parse(localStorage.getItem('fd-list') || '[]')); } catch { return new Set(); } };
   const picked = (name) => $$(`[name=${name}]:checked`, f).map((x) => x.value).filter(Boolean);
   const label = (x) => x.parentNode.textContent.replace(/\s*[\d,]+$/, '').trim();
@@ -12,12 +12,16 @@
   // What is chosen stands behind #: that part of an address stays in the phone and is never sent to a server.
   const url = new URLSearchParams(location.search || location.hash.slice(1)); addEventListener('hashchange', () => location.reload());
   if (url.get('q')) q.value = url.get('q').slice(0, 60);
-  const from = url.get('state'); if (Object.hasOwn(Lookup.STATE, from ?? '')) { if (![...f.state.options].some((o) => o.value === from)) f.state.add(new Option(Lookup.both(from), from)); f.state.value = from; }
+  const setState = (s) => { if (!Object.hasOwn(Lookup.STATE, s ?? '')) return; if (![...f.state.options].some((o) => o.value === s)) f.state.add(new Option(Lookup.both(s), s)); f.state.value = s; }; setState(url.get('state'));
   if (url.get('all') === '0') f.all.checked = false;
   if (/^[a-z0-9-]{1,90}$/.test(url.get('id') || '')) one = url.get('id');
   for (const k of ['edu', 'work', 'within', 'sort', 'kind', 'level']) for (const v of url.getAll(k)) { const box = $$(`[name=${k}]`, f).find((x) => x.value === v); if (box) box.checked = true; }
   const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d; if (real(url.get('on') || '')) day = url.get('on'); // 2026-02-31 is no day
-  mine = url.has('saved');
+  mine = url.has('saved'); if (url.get('anyone') === '1') f.anyone.checked = true;
+  // Coming back: what came since the last visit (app.js knows the day), and the state and the qualification chosen then. Both are offered, never set without being asked.
+  const since = $('body').dataset.since || '', news = $('#fresh'), again0 = $('#again'), KEY = 'fd-filter'; fresh = url.has('new') && !!since;
+  const last = (() => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return { s: Object.hasOwn(Lookup.STATE, v.s ?? '') ? v.s : '', e: $$('[name=edu]', f).find((x) => x.value === v.e), all: v.all !== 0 }; } catch { return {}; } })();
+  const remember = (s, e) => { try { if (s || e) localStorage.setItem(KEY, JSON.stringify({ s, e, all: f.all.checked ? 1 : 0 })); else localStorage.removeItem(KEY); } catch { /* the phone keeps nothing: then nothing is offered */ } };
 
   /** The name of a month stands at its first day in sight. */
   const months = () => { let month = ''; for (const li of strip.children) if (!li.hidden) { const m = li.firstElementChild.dataset.d.slice(0, 7); li.classList.toggle('m', m !== month); if (m !== month) li.dataset.m = Lookup.day(m + '-01').slice(2); month = m; } };
@@ -44,7 +48,7 @@
     found.className = 'vh';
     const want = words(q.value); let fits = want.length ? new Set(all.filter((v) => hits(v.text, want))) : null; if (fits && !fits.size) { const near = loose(q.value); fits = new Set(all.filter((v) => hits(v.names, near))); } // every row is searched once; a loose match looks at names only, not at the remarks
     const job = picked('work')[0] || '', field = job && words(job), state = f.state.value, edu = picked('edu')[0] || '', kind = picked('kind'), level = picked('level'), within = picked('within')[0] || '', sort = picked('sort')[0] || '', keep = mine && saved();
-    const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (no === 'edu' || (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q))) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!fits || fits.has(v)) && (!job || hits(v.head, field));
+    const but = (v, no) => (!one || v.i === one || v.p === one) && (!state || v.s === state || (f.all.checked && v.s === 'all-india')) && (no === 'edu' || (vague ? v.q.join() === 'any' : !edu || canApply(edu, v.q))) && (!kind.length || kind.includes(v.k)) && (no === 'level' || !level.length || level.includes(v.l)) && (!within || (v.e && left(v.e) <= +within)) && (no === 'day' || !day || v.e === day) && (!keep || keep.has(v.i) || keep.has(v.p)) && (!fresh || v.y >= since) && (!f.anyone.checked || !v.v) && (!fits || fits.has(v)) && (!job || hits(v.head, field));
     shown = all.filter((v) => but(v));
     if (sort === 'posts') shown.sort((a, b) => b.n - a.n); else if (sort === 'new') { const t = Lookup.today, begun = (v) => (v.b && v.b <= t ? v.b : ''); shown.sort((a, b) => begun(b).localeCompare(begun(a))); }
     draw(); if (pages) pages.hidden = true;
@@ -56,18 +60,19 @@
     $('#total').textContent = num(n); $('#posts').textContent = num(posts); const none = $('#none'), g = !n && want.length ? Lookup.guess(q.value, all.map((v) => v.text)) : ''; none.hidden = n > 0; none.querySelector('.guess')?.remove(); if (g) { const b = Lookup.make('button', 'mini guess', g + ' Search करें'); b.type = 'button'; b.addEventListener('click', () => { q.value = g; go(true); }); none.append(' ', b); }
     $('#found').textContent = n ? num(n) + (n === 1 ? ' Job मिली' : ' Jobs मिलीं') : 'कोई Job नहीं मिली'; show.textContent = n ? num(n) + (n === 1 ? ' Job देखें' : ' Jobs देखें') : 'कोई Job नहीं मिली';
     const open = edu && !vague ? all.filter((v) => { return v.q.join() === 'any' && but(v, 'edu'); }).length : 0, more = $('#more'); more.hidden = !open; more.querySelector('span').textContent = open === 1 ? '1 और Job की Qualification सिर्फ Notice में लिखी है।' : num(open) + ' और Jobs की Qualification सिर्फ Notice में लिखी है।';
-    const said = [one && 'एक चुनी हुई Job', mine && 'मेरी List', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और All India' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'Qualification Notice में', job && label($('[name=work]:checked')), within && within + ' Days के अंदर', q.value.trim() && `"${q.value.trim().slice(0, 30)}"`].filter(Boolean);
+    const said = [one && 'एक चुनी हुई Job', mine && 'मेरी List', fresh && 'नई Jobs', f.anyone.checked && 'राज्य की शर्त वाली नहीं', day && Lookup.day(day) + ' को बंद', state && f.state.selectedOptions[0].text.replace(/ \(.*/, '') + (f.all.checked && state !== 'all-india' ? ' और All India' : ''), ...$$('[name=edu]:checked,[name=level]:checked,[name=kind]:checked', f).filter((x) => !(vague && x.name === 'edu')).map((x) => label(x) + (x.name === 'edu' ? ' पास' : '')), vague && 'Qualification Notice में', job && label($('[name=work]:checked')), within && within + ' Days के अंदर', q.value.trim() && `"${q.value.trim().slice(0, 30)}"`].filter(Boolean);
     on.hidden = !said.length; on.querySelector('span').textContent = said.join(', '); said.length ? opener.dataset.n = said.length : delete opener.dataset.n;
     $$('[name=edu],[name=work]', f).forEach((y) => { y.dataset.was = y.checked ? '1' : ''; });
     if (!write) return;
-    const u = new URLSearchParams(); for (const [k, v] of [['id', one], ['q', q.value.trim()], ['state', state], ['all', state && !f.all.checked ? '0' : ''], ['edu', edu], ['work', job], ['within', within], ['sort', sort], ['on', day], ['saved', mine ? '1' : '']]) if (v) u.set(k, v);
+    if (state || edu) remember(state, edu); again0.hidden = true; if (news) news.hidden = true;
+    const u = new URLSearchParams(); for (const [k, v] of [['id', one], ['q', q.value.trim()], ['state', state], ['all', state && !f.all.checked ? '0' : ''], ['edu', edu], ['work', job], ['within', within], ['sort', sort], ['on', day], ['saved', mine ? '1' : ''], ['new', fresh ? '1' : ''], ['anyone', f.anyone.checked ? '1' : '']]) if (v) u.set(k, v);
     kind.forEach((v) => u.append('kind', v)); level.forEach((v) => u.append('level', v));
     history.replaceState(null, '', '/sabhi-bharti/' + (String(u) ? '#' + u : '')); wide = true;
     if (list.getBoundingClientRect().top < 0) scrollTo({ top: $('.strip').offsetTop, behavior: 'instant' });
   }
   // Rows that do not fit what was chosen must not stand there as if they were the answer.
   const go = (write) => run(write).catch(() => { $('#found').className = 'note'; Lookup.failed($('#found'), () => go(write)); if (wide || write) { list.replaceChildren(); show.textContent = 'List नहीं आई'; } });
-  const clear = () => { f.reset(); f.state.value = ''; f.all.checked = true; $$('input', f).forEach((x) => { if (x.name !== 'all') x.checked = !x.value; }); mine = false; day = one = ''; vague = false; q.value = ''; go(true); };
+  const clear = () => { f.reset(); f.state.value = ''; f.all.checked = true; $$('input', f).forEach((x) => { if (x.name !== 'all') x.checked = !x.value; }); mine = fresh = false; remember(); day = one = ''; vague = false; q.value = ''; go(true); };
 
   let wait; q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => go(true), 200); });
   // The whole list starts to come as soon as somebody turns to the search or the filters, not with the first letter.
@@ -94,5 +99,10 @@
   // A page made on an earlier day needs no download for this; the whole list is fetched when somebody searches, filters or reads on.
   late(); let asked = Lookup.today;
   const again = () => { if (document.hidden || Lookup.today === asked) return; asked = Lookup.today; late(); if (ran) go(false); }; document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); // the next morning
-  if ([...url.keys()].length) { wide = true; go(false); }
+  if ([...url.keys()].length) { wide = true; go(false); } else {
+    if (last.s || last.e) { again0.querySelector('span').textContent = 'पिछली बार का Filter: ' + [last.s && Lookup.both(last.s), last.e && label(last.e) + ' पास'].filter(Boolean).join(', '); again0.hidden = false; }
+    if (news && since && news.dataset.in >= since) { news.querySelector('span').textContent = 'पिछली बार (' + Lookup.day(since) + ') के बाद नई Jobs आई हैं।'; news.hidden = false; }
+  }
+  again0.querySelector('button').addEventListener('click', () => { setState(last.s); if (last.e) last.e.checked = true; f.all.checked = last.all; go(true); });
+  news?.querySelector('button').addEventListener('click', () => { fresh = true; go(true); });
 })();

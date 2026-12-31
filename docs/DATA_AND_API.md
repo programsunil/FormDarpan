@@ -119,6 +119,7 @@ States: `draft` and `published`, in both directions; a post set back to `draft` 
 | `checkedOn` | date | Required, not in the future |
 | `checkedBy` | `owner` or empty | As for posts |
 | `addedOn` | date | Day the row came into the list. Set by the panel |
+| `local` | true or false | The notice asks for residence, schooling or registration in the state or area. Not for posts that are only reserved or preferred for its people |
 | `proof` | text, 400 | Where the notice says so. Not published |
 | `hidden` | boolean | Kept but not shown |
 
@@ -350,7 +351,7 @@ Made by `build()` unless another file is named.
 | `_headers`, `.htaccess` | Read by the host, not meant for readers. `_headers` also keeps the host's trial addresses out of search engines |
 | `_redirects` | Only if `redirects.json` has entries. Read by the host (`redirectText()`) |
 
-Kept in the reader's own browser and never sent: `saved` (posts) and `fd-list` (vacancies) in local storage (`src/assets/app.js`), and the offline copies in the caches `pages-v5` and `help-v1` (`src/assets/sw.js`). Purpose and deletion: [data map](../05-Legal/04-data-ka-naksha.md).
+Kept in the reader's own browser and never sent: `saved` (posts), `fd-list` (vacancies) and `fd-seen` (the day of this visit and of the one before) in local storage (`src/assets/app.js`), `fd-filter` (state and qualification chosen last, `src/assets/list.js`), and the offline copies in the caches `pages-v5` and `help-v1` (`src/assets/sw.js`). Purpose and deletion: [data map](../05-Legal/04-data-ka-naksha.md).
 
 These files are not a promised public API: keys may change with any build.
 

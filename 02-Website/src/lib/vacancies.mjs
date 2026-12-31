@@ -40,7 +40,7 @@ const str = (v, max) =>
 const pick = (map, v, d = '') => (typeof v === 'string' && Object.hasOwn(map, v) ? v : d);
 
 /** The search file holds one column per field, not one object per row: the names are not repeated 2,000 times and alike things stand side by side, so it packs a quarter smaller. An empty place is ''. */
-export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f', 'z', 'j', 'r'];
+export const COLUMNS = ['i', 't', 'o', 's', 'l', 'k', 'q', 'n', 'b', 'e', 'u', 'a', 'm', 'w', 'd', 'g', 'p', 'c', 'h', 'x', 'f', 'z', 'j', 'r', 'y', 'v'];
 export function toColumns(list) {
   const odd = list.flatMap(Object.keys).find((k) => !COLUMNS.includes(k));
   if (odd) throw new Error(`toColumns: "${odd}" is missing in COLUMNS`); // a forgotten field must not get lost in silence
@@ -95,6 +95,7 @@ export function cleanVacancy(v) {
     checkedBy: v.checkedBy === 'owner' ? 'owner' : '',
     addedOn: str(v.addedOn, 10),
     proof: str(v.proof, LIM.proof),
+    local: v.local === true,
     hidden: v.hidden === true,
   };
 }
@@ -296,6 +297,8 @@ export function withPosts(vacancies, posts, today, warn = () => {}) {
       place: twin?.place || '',
       note: fee || twin?.note || (p.dates.applyEnd ? '' : 'Last Date अभी नहीं आई, Notice देखते रहें'),
       was: twin?.id || '',
+      local: twin?.local === true,
+      addedOn: p.publishedOn || twin?.addedOn || '',
       checkedOn: p.checkedOn,
       checkedBy: p.checkedBy,
     };

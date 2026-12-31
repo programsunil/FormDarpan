@@ -2,7 +2,7 @@ import { html, raw, inr, dateHi } from '../lib/util.mjs';
 import { QUALS, QUAL_NAME, canApply } from '../lib/taxonomy.mjs';
 import { KINDS, LEVELS } from '../lib/vacancies.mjs'; // their Hindi words belong to the panel and its Excel table; readers get the names below
 import { layout, trail } from './layout.mjs';
-import { icon, row, weekday, longDay, shortMonth, duo, stateText } from './parts.mjs';
+import { icon, row, weekday, longDay, shortMonth, duo, stateText, newSince, RULE } from './parts.mjs';
 
 export const PAGE = 100;
 export const EDU = ['8th', '10th', '12th', 'iti', 'diploma', 'graduate', 'btech', 'bed', 'medical', 'law', 'pg', 'phd'];
@@ -78,7 +78,7 @@ function filters(ctx, list) {
     .filter(([s]) => s !== 'all-india')
     .map(
       ([s, n]) => html`<option value="${s}">${stateText(s)} (${n})</option>`,
-    )}</select><label class="sw"><input type="checkbox" name="all" value="1" checked><span>All India वाली Jobs भी दिखाएँ</span></label></fieldset>
+    )}</select><label class="sw"><input type="checkbox" name="all" value="1" checked><span>All India वाली Jobs भी दिखाएँ</span></label><label class="sw"><input type="checkbox" name="anyone" value="1"><span>"${RULE}" वाली Jobs छिपाएँ</span></label><p class="note">यह शर्त तब लिखी है जब Notice में उसी राज्य या इलाके का निवास, पढ़ाई या पंजीकरण माँगा हो। <i lang="en">Hides jobs that ask for residence, schooling or registration in that state.</i></p></fieldset>
 <fieldset><legend>${duo('Qualification', 'मैंने यहाँ तक पढ़ा है')}</legend><div class="omrs">${EDU.map((q) => opt('radio', 'edu', q, QUAL_NAME[q]))}</div></fieldset>
 <fieldset><legend>${duo('Post', 'किस काम की')}</legend><div class="keys">${WORK.map(([v, t]) => opt('radio', 'work', v, t))}</div></fieldset>
 <fieldset><legend>${duo('Job Level', 'पंचायत से केंद्र तक')}</legend><div class="keys two">${Object.keys(LEVELS)
@@ -108,7 +108,8 @@ export function vacancyPages(ctx) {
     n = Math.max(1, Math.ceil(all.length / PAGE)),
     url = (i) => (i === 1 ? LIST : `${LIST}page/${i}/`),
     posts = all.reduce((s, r) => s + (r.posts || 0), 0),
-    levels = countBy(all, (r) => r.level);
+    levels = countBy(all, (r) => r.level),
+    newest = all.map((r) => newSince(r, ctx.today)).sort().at(-1);
   return Array.from({ length: n }, (_, k) => {
     const i = k + 1,
       part = all.slice(k * PAGE, i * PAGE);
@@ -127,6 +128,8 @@ ${filters(ctx, all)}
       .map(
         ([k, t, c]) => html`<button type="button" data-l="${k}" aria-pressed="${k ? 'false' : 'true'}">${t} <i>${inr(c)}</i></button>`,
       )}</div>
+<p class="note" id="again" hidden><span></span> <button type="button" class="mini">फिर लगाएँ, Apply</button></p>
+${newest ? html`<p class="note" id="fresh" hidden data-in="${newest}"><span></span> <button type="button" class="mini">देखें, Show</button></p>` : ''}
 <noscript><p class="note">Search और Filter के लिए ब्राउज़र में JavaScript चालू करें। पूरी List नीचे है, हर Page पर ${PAGE} Jobs।</p></noscript>
 <p id="found" class="vh" role="status"></p>
 <h2 class="vh">Jobs की List</h2>

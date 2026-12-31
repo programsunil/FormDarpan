@@ -4,6 +4,8 @@ Newest first. Posts have their own history on their pages; this file is about th
 
 ## 2027-01-01: source code on GitHub, public
 
+- **Coming back:** the list offers the state and the qualification chosen last time (a button, never set without being asked), marks vacancies that came since the last visit and shows them alone. Only the browser keeps this (`fd-filter`, `fd-seen`); the privacy and the cookie page say so.
+- **Condition of the state:** new field `local` for vacancies that ask for residence, schooling or registration in the state or area. 113 of the open vacancies bear it, each read in its remark; those that only reserve posts or give preference do not. It stands in the row, can be hidden in the filter, set in the panel and read from the Excel table.
 - **Menu in the header:** pages that stood only in the footer (Answer Key, Syllabus, Exam Calendar, Job Finder, Age Calculator and others) open from one button on every page. It is a plain `details` element and works without a script; `app.js` only closes it.
 - **GitHub:** tests run there for every change (`.github/workflows/tests.yml`), forms for wrong information, bugs and ideas, and a form for pull requests.
 - **Links checked:** 1,132 official links; the University of Kota Vice-Chancellor row is hidden because its notice was taken down. Findings and what to build next: `07-Suggestions/03-january-2027-faisle.md`.

@@ -21,7 +21,7 @@ const TAGS = {
   head: {},
   title: {},
   body: { class: /^[a-z -]{1,40}$/ },
-  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|k late|h\d\d?)$/ },
+  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|k late|k rule|h\d\d?)$/ },
   strong: { 'data-left': date },
   em: {},
   br: {},
@@ -94,7 +94,7 @@ const TAGS = {
     id: /^(q|dob|relax|on|file|w|h|kb|addr)$/,
     inputmode: /^url$/,
     spellcheck: /^false$/,
-    name: /^(q|qual|all|edu|work|level|within|kind|sort)$/,
+    name: /^(q|qual|all|edu|work|level|within|kind|sort|anyone)$/,
     type: /^(search|date|checkbox|radio|file|number|text)$/,
     checked: empty,
     enterkeyhint: /^search$/,
@@ -140,6 +140,7 @@ const TAGS = {
     'data-s': any,
     'data-o': any,
     'data-c': day,
+    'data-y': date,
   },
   small: { class: any, lang: /^en$/ },
   article: { class: any, 'data-slug': word, 'data-title': any },
@@ -151,7 +152,8 @@ const TAGS = {
   p: {
     class: any,
     lang: /^en$/,
-    id: /^(said|found|saved-none|out|out-en|on|none|more|qual-err)$/,
+    id: /^(said|found|saved-none|out|out-en|on|none|more|qual-err|again|fresh)$/,
+    'data-in': date,
     role: /^(status|alert)$/,
     hidden: empty,
     'data-end': date,
@@ -293,6 +295,8 @@ const ROW = {
   p: 'string',
   c: 'string',
   h: 'number',
+  y: 'string', // day it came into the list, only for the last two weeks
+  v: 'number', // only people of the state, or who studied or are registered there
   x: 'string',
   f: 'string',
   z: 'string', // last day with a late fee
@@ -322,8 +326,8 @@ function vacancyFile(f, s, files, listed, bad) {
       !Array.isArray(v.q) ||
       !v.q.length ||
       v.q.some((q) => !Object.hasOwn(QUALS, q)) ||
-      [v.h, v.j, v.r].some((x) => x !== undefined && x !== 1) ||
-      [v.b, v.e, v.c, v.z].some((d) => d && !isDate(d)) ||
+      [v.h, v.j, v.r, v.v].some((x) => x !== undefined && x !== 1) ||
+      [v.b, v.e, v.c, v.z, v.y].some((d) => d && !isDate(d)) ||
       (v.z && !(v.z > v.e)) ||
       /[<>]/.test(v.t);
     if (wrong) {

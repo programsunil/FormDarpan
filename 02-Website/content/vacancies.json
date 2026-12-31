@@ -29,7 +29,8 @@
       "checkedBy": "",
       "addedOn": "2027-01-01",
       "proof": "p1: advt of 31 December 2026, last date 20 January 2027 (11:59:59 pm); p4: total 74; p7-8: graduate, Hindi typing 4000 key depressions an hour, computer test, age 21 to 42; p10-11: schooling in Uttarakhand or employment exchange, any one that applies. Short notice 551869669.pdf: 74 posts",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "ukpsc-sec-review-officer-2026",
@@ -119,7 +120,8 @@
       "checkedBy": "",
       "addedOn": "2027-01-01",
       "proof": "p1: last date 19 January 2027 (11:59:59 pm), advt of 30 December 2026; p11: diploma, age 18 or 21 to 42; p15 para 4 (i) schooling in Uttarakhand, (ii) employment exchange; p16 note: any one of i, ii, iii that applies is enough. Short notice 130/01/E-4/DR/JE/2025-26 (1261483955.pdf): 289 posts, same dates",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "oicl-administrative-officer-2026",
@@ -1761,7 +1763,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-29",
       "proof": "p.4 table 11: \"ऑफलाइन आवेदन प्रारंभ होने की तिथि 29/12/2026 सुबह 10 बजे से\", \"ऑफलाइन आवेदन करने की अन्तिम तिथि 12/01/2027 शाम 6 बजे तक\"; p.1 posts 01+01+03+01 = 6; p.2 fee 500, age, \"40 प्रतिशत से अधिक ही मान्य\"; p.3: \"मध्यप्रदेश का मूल निवासी होना अनिवार्य\" (scan).",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "aniidco-consultant-walkin-2027",
@@ -2428,7 +2431,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-29",
       "proof": "COUNTED DATE. p5: applications by e-mail 'within 30 days from the date of publication of this notification on the Prasar Bharati website'; the Prasar Bharati vacancy list prints 24/12/2026 as day of issue, so 30 days end on 23-01-2027. p1: 'candidates of Indian origin residing in Chandigarh'; p5: 'Residents of Chandigarh will be given preference.' p1-p4: ten categories, ages between 21 and 50 (new",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "ddk-thiruvananthapuram-isl-news-reader-2026",
@@ -2458,7 +2462,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-29",
       "proof": "COUNTED DATE. p1: 'Last date for submission - with in one month from the date of publication of this Notification on the Prasar Bharati website'; the Prasar Bharati vacancy list prints 24/12/2026 as day of issue, so one month ends on 24-01-2027, a Sunday; by hand only on working days 10 AM to 4 PM, or Speed Post (p2-p3). p1: 'candidates of Indian origin residing in Kerala', 21-40 years. No number ",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iit-patna-jrf-644-2026",
@@ -4050,7 +4055,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-28",
       "proof": "Page 1: \"Date of Commencement for submission of Online Applications: 22.01.2027\"; \"Cut-off/Last Date for submission of Online Application Forms 20.02.2027\"; \"Total Number of Posts Advertised = 274\". Page 15 (Annexure A): Sub-Inspector 244, \"must hold the Bachelor's degree of a recognized University\"; Sub-Inspector (Telecommunication) 30, 4-year BE/BTech. Page 2: domicile of J&K, age 18 to 28 as on",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jkssb-constable-telecom-photographer-17-2026",
@@ -4080,7 +4086,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-28",
       "proof": "p1: 30.01.2027, 28.02.2027, 'Total Number of Posts Advertised = 187'; p14: 10+2 with Science, 179 + 8",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jkssb-constable-executive-15-2026",
@@ -4110,7 +4117,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-28",
       "proof": "p1: 'Date of Commencement ... 08.02.2027', 'Cut-off/Last Date ... 09.03.2027', 'Total Number of Posts Advertised = 1346'; p14: Matriculation, 1204 + 142; p2 domicile, age 18 to 28 as on 01.01.2026",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jkssb-constable-armed-sdrf-16-2026",
@@ -4140,7 +4148,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-28",
       "proof": "p1: 15.02.2027, 16.03.2027, 'Total Number of Posts Advertised = 1111'; p14: Matriculation, 998 + 113",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "igrua-junior-aircraft-technician-11-2026",
@@ -7810,7 +7819,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p.1, dated 26.12.2026: \"A walk-in interview will be held on January 02, 2027 at 11:00 A.M in the office of the Head, Department of Physics\"; \"Junior Research Assistant (JRA): One position for 3 Years\"; \"First class in Graduate and Post-Graduate Examination (M.Sc. in Physics/Engineering/Applied Science), and a resident of Uttar Pradesh\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nimhans-pts-iii-stem-cell-2027",
@@ -9280,7 +9290,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p1: 'Last Date of application: 5th January 2027; 11:59 PM', 'engagement of 26 (twenty six) ABFs'; p2: 'resident of the State of West Bengal', 'Post-Graduation with First Class or CGPA 6.0'; vbabf.visvabharati.ac.in: application starts 21 December 2026",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nimhans-non-pg-senior-resident-2027",
@@ -9784,7 +9795,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "\"Date: 05/01/2027 Time : 10.00 am Venue: Division of Biochemistry\" (page 1); \"JUNIOR RESEARCH ASSISTANT (1 POSITION)\" (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iiit-sonepat-legal-advisor-2027",
@@ -9960,7 +9972,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p3: \"Commencement of Applications: 22/12/2026 (from 10:30 AM); Last Date for Receipt of Applications: 05/01/2027 (up to 5:00 PM)\"; p1: \"No. of Vacancies 01 (One)\"; \"Must be a local candidate of Medak District\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "medchal-malkajgiri-court-senior-superintendent-2026",
@@ -10308,7 +10321,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "Kerala PRD press release 366917/24-12-2026 (web page): 'കരുണാപുരം ഗ്രാമപഞ്ചായത്ത് ഒന്നാം വാര്‍ഡില്‍ ആശാവര്‍ക്കറുടെ താല്‍കാലിക നിയമനത്തിന് ഇന്റര്‍വ്യൂ ജനുവരി അഞ്ചിന് രാവിലെ 11 മണിക്ക് കരുണാപുരം എഫ്.എച്ച്.സി ഹാളില്‍ നടക്കും. അപേക്ഷകര്‍ ഒന്നാം വാര്‍ഡിലെ സ്ഥിരതാമസക്കാരിയും 25 നും 45 നും ഇടയില്‍ പ്രായമുള്ള വിവാഹിതയും പത്താം ക്ലാസ് യോഗ്യതയുള്ളവരുമായിരിക്കണമെന്ന് മെഡിക്കല്‍ ഓഫീസര്‍ അറിയിച്ചു.'",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "orphanage-control-board-counsellor-pathanamthitta-2027",
@@ -11632,7 +11646,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p3: '(ii) CLOSING DATE FOR ONLINE APPLICATION :- 07-01-2027'; p2: 'The candidate must be a permanent resident of Assam.'",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "coep-pune-jrf-metallurgy-2027",
@@ -12985,7 +13000,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "Page 1: 'Closing date:- 10.01.2027'; 'Post graduate degree in Social work / Sociology / Psychology or Child development or a graduate with minimum three years of experience'; 'Age 25 to 42 years'; Total 16, reserved for female 12, for male 04; 'He must have domicile of Haryana', 'He must be resident of District'. Page 2: 'only through Registered / Speed Post till 10.01.2027 ... No application shal",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "lic-hfl-junior-assistant-2026",
@@ -13192,7 +13208,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "Extension notice No. CDPO/Sop/Esstt/2026/1189-97 dated 24-12-2026, page 1: 'The last date for submission of application forms for the post of Sahayikas (AWHs) ... is hereby extended till 10th of January 2027 up to 4:00 PM due to no response'; 2 centres: Nowpora C (Ward 02), Paray Mohalla Nowpora (Ward 05). Advertisement page 1: 'Date of commencement for submission of application 10.12.2026', AWH 0",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "pu-eyuva-project-office-assistant-2027",
@@ -14821,7 +14838,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p3 (scan, notice dated 21.12.2026): 'ಎ) ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ನಿಗದಿಪಡಿಸಿರುವ ಪ್ರಾರಂಭಿಕ ದಿನಾಂಕ: 23.12.2026. ಬಿ) ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ: 14.01.2026.' (year misprinted: the end would lie before the start, so 14.01.2027); p3 no. 7: 'ಅಂಚೆ ಅಥವಾ ಯಾವುದೇ ಮೂಲಗಳಿಂದ ಸಲ್ಲಿಸಿದ ಅರ್ಜಿಗಳನ್ನು ತಿರಸ್ಕರಿಸಲಾಗುವುದು'; p1: 'ಒಟ್ಟು 24'; p4 no. 9: PUC, certification course in library science, three-month computer course; p4 no.",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "wb-district-judge-2025",
@@ -15025,7 +15043,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p1: 'दिनांक 15 जनवरी 2027 को समय शाम 5.30 बजे तक पंजीकृत डाक/स्पीड पोस्ट से आवेदन पत्र आमंत्रित किये जाते है'; कुल 05; p4: 'आवेदक छ.ग. राज्य का मूल निवासी होना आवश्यक है तथा छ.ग. के रोजगार कार्यालय में ... जीवित पंजीयन होना आवश्यक है'",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iiit-delhi-assistant-professor-economics-2027",
@@ -15520,7 +15539,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "Page 1: \"b) Last date for submission of applications is: 16-01-2027\", \"Date of commencement ... 14-12-2026\"; table: Sanginis (AWW) 04, Sahayikas (AWH) 11, Total 15; page 4: 10+2 and \"Candidate with qualification higher than graduation shall not be considered\"; helper: matriculation",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iit-kharagpur-security-inspector-2026",
@@ -16020,7 +16040,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p3: '(ii) CLOSING DATE FOR ONLINE APPLICATION :- 20-01-2027'; p2: 'The candidate must be a permanent resident of Assam.'",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iiitdm-jabalpur-project-assistant-jan-2027",
@@ -17230,7 +17251,8 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p1: 'Last date for Submission of Applications: 31/01/2027'; 'eligible local candidates'; 'Total: 07 (seven) posts'",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "tmc-visakhapatnam-senior-resident-palliative-165d-2026",
@@ -27037,7 +27059,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "the last date for submission of online application forms ... Notification No. 10 of 2026 ... shall be 01.01.2027, instead of 22.12.2026 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "mpcz-pdtec-apprentice-2026",
@@ -27425,7 +27448,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: \"परिपूर्ण अर्ज आवश्यक त्या कागदपत्रांसह ... या इमेलवर दिनांक ०१/०१/२०२७ पर्यंत पाठविण्यात यावेत\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "ncpcr-experts-young-professional-2026",
@@ -27487,7 +27511,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.1 तालिका: \"आवेदन पत्र प्रस्तुत करने का अंतिम दिनांक - दिनांक 01/01/2027\"; \"सहायक ग्रेड-3 कुल पद- 04\", \"भृत्य कुल पद- 01\"; p.3: \"आठवी परीक्षा उत्तीर्ण\", \"मध्यप्रदेश का मूल/ स्थायी निवासी\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "ncmei-young-professional-2026",
@@ -28457,7 +28482,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "शुद्धिपत्र पृष्ठ 1: \"ऑनलाईन अर्ज भरण्यास सुरुवात दि. 18/12/2026\"; \"ऑनलाईन अर्ज भरण्याची अंतिम मुदत: दि. 02/01/2027 रोजी सायंकाळी 05.45 वाजेपर्यंत\"; पृष्ठ 2: शिरपूर 16, शिंदखेडा 18; मूल जाहिरात पृष्ठ 3: \"किमान शैक्षणिक अर्हता 4 थी पास\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "delhi-university-laboratory-assistant-technical-assistant-20",
@@ -28517,7 +28543,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "शुद्धिपत्र पृष्ठ 1: \"ऑनलाईन अर्ज भरण्यास सुरुवात दि. 18/12/2026\"; \"ऑनलाईन अर्ज भरण्याची अंतिम मुदत: दि. 02/01/2027 रोजी सायंकाळी 05.45 वाजेपर्यंत\"; धुळे 14, साक्री 10; मूल जाहिरात पृष्ठ 3: \"किमान शैक्षणिक अर्हता 4 थी पास\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "dimhans-dharwad-assistant-professor-2026",
@@ -29364,7 +29391,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1, नियोजन कैलेंडर क्रम 3: \"संबंधित प्रखंड में आवेदन पत्र प्राप्त करना - 16.12.2026 से 02.01.2027\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "bhaskaracharya-college-guest-faculty-2027",
@@ -29422,7 +29450,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.1: आवेदक अपने आवेदन कार्यालय जिला विधिक सेवा प्राधिकरण, मुरादाबाद को अन्तिम तिथि 02 जनवरी 2027 को अपराहन 05:00 बजे तक; न्यूनतम शैक्षिक योग्यता के रूप में आवेदक को साक्षर होना चाहिये, तथा मैट्रिकुलेट पास आवेदक को अधिमानतः",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "porahat-forest-gis-jrf-2027",
@@ -29482,7 +29511,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 4: \"अर्ज दिनांक 19.12.2026 रोजीपासून ते दिनांक 03.01.2027 रोजी 23.59 वाजेपर्यंत ऑनलाईन पध्दतीने करावेत\"; पृष्ठ 1: एकूण पदसंख्या 282; पृष्ठ 2: \"4 थी उत्तीर्ण\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "wapcos-engineer-field-supervisor-2026",
@@ -29666,7 +29696,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p. 1: \"Applications must be submitted online only through the website www.wbhealth.gov.in ... from 18.12.2026 (10:00 hrs) to 03.01.2027 (Last Date of online Registration: 02.01.2027).\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jalaun-kgbv-class-9-12-2026",
@@ -29756,7 +29787,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Last date for submission of applications is 03-01-2027 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "rites-site-engineer-2026",
@@ -30636,7 +30668,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"ऑनलाईन अर्ज भरण्याची अंतिम मुदत: 04/01/2027 सांय 5.00 वा. पर्यंत\"; \"अमळनेर एकुण - 31 गावे व चोपडा एकुण - 16 गावे\"; पृष्ठ 3: \"दहावी (एस.एस.सी.) उत्तीर्ण\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "erandol-police-patil-2026",
@@ -30665,7 +30698,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"ऑनलाईन अर्ज व परीक्षा शुल्क भरण्याचा अंतीम दिनांक: दिनांक 04/01/2027 रोजी संध्याकाळी 05.00 पर्यंत\"; \"एकूण 41 रिक्त\"; पृष्ठ 5: \"दहावी (एस.एस.सी.) उत्तीर्ण\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "thoothukudi-nhm-36-2026",
@@ -30727,7 +30761,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"दिनांक 04/01/2027 सायंकाळी 05:00 पर्यंत\"; \"तालुका-पाचोरा व भडगाव एकूण 35 गावे\"; पृष्ठ 3: \"(एस.एस.सी.) उत्तीर्ण असावा\"; पृष्ठ 7: \"दि.21/12/2026 ते दि.04/01/2027\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "orchha-rozgar-sahayak-2026",
@@ -30758,7 +30793,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 2: \"ग्राम पंचायतों के मूल निवासियों से दिनांक 4 (हाथ से लिखा) जनवरी, 2027 को 05:30 बजे तक आवेदन पत्र आमंत्रित किये जाते हैं\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jalgaon-jamner-police-patil-2026",
@@ -30787,7 +30823,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"ऑनलाईन अर्ज भरण्याची अंतिम मुदत: दि. 04/01/2027 सांय. 5-00 वा. पर्यंत\"; \"एकुण-24\"; पृष्ठ 2: \"दहावी (एस.एस.सी.) उत्तीर्ण\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "gmc-akola-super-speciality-faculty-2027",
@@ -30845,7 +30882,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Last date for submission of application is 04.01.2027; 20 Para Legal Volunteers ... who shall be literate, preferably matriculate (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "sddmasc-senior-resident-jan-2027",
@@ -30903,7 +30941,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"ऑनलाईन अर्ज व परिक्षा शुल्क भरण्याचा अंतीम दिनांक - दिनांक 04/01/2027 रोजी संध्याकाळी 05.00 पर्यंत\"; \"रावेर तालुका रिक्त पदे -12, यावल तालुका रिक्त पदे- 6 असे एकूण- 18\"; पृष्ठ 4: \"अर्जदार हा दहावी (एस.एस.सी.) उत्तीर्ण असावा\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "sha-kerala-assistant-medical-auditor-2027",
@@ -31696,7 +31735,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p2: \"Last date for submission of applications is 04.01.2027 (during office hours)\"; p5: \"The selection of Helper shall be restricted to the electoral ward where Anganwadi Centre is located\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "mpslsa-isl-interpreter-2026",
@@ -32514,7 +32554,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "shall be deposited in the Office of the undersigned i.e Child Development Project Officer Singhpora by or before 04-01-2027 upto 4.00pm against proper receipt (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kachchh-dpp-2026",
@@ -33157,7 +33198,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "page 1: \"Closing date for the application form 5th January, 2027 (5:00 PM)\"; addendum HSM/NS/Contractual/10/26/51368 of 23/12/2026 (https://meghealth.gov.in/news/2026-12-23-HSM-NS-Contractual-10-26-51368-ADDENDUM.pdf): \"may be read as 713\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "lhmc-delhi-senior-resident-2026",
@@ -33305,7 +33347,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "दिनांक 05-01-2027 तक जिला बाल संरक्षण इकाई ... के कार्यालय में निबंधित डाक/स्पीड पोस्ट द्वारा जमा कर सकते हैं (page 1, item 6)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "narayanpur-rozgar-sahayak-2026",
@@ -33336,7 +33379,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 2: \"ग्राम पंचायतों के मूल निवासियों से दिनांक 05 जनवरी, 2027 को 05:30 बजे तक आवेदन पत्र आमंत्रित किये जाते हैं\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "esic-noida-senior-resident-2027",
@@ -33897,7 +33941,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Last date for submission of applications is 05-01-2027 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nihe-project-hq26-2026",
@@ -34397,7 +34442,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p. 1: \"ଆବେଦନ ପତ୍ର ତା ୦୫/୦୧/୨୦୨୭ ରିଖ ସୁଦ୍ଧା ଗୋଷ୍ଠୀଉନ୍ନୟନ ଅଧିକାରୀ, ଗୁରୁଣ୍ଡିଆଙ୍କ କାର୍ଯ୍ୟାଳୟରେ ରେଜିଷ୍ଟ୍ରି/ଶୀଘ୍ର ଡାକ (Registered/Speed Post) ଯୋଗେ ପହଞ୍ଚିବା ଆବଶ୍ୟକ\" (= by 05/01/2027)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "icar-cift-yp2-walkin-5jan-2027",
@@ -34545,7 +34591,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Last date for submission of applications is 05-01-.2027 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jk-khansahib-anganwadi-2026",
@@ -34574,7 +34621,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Last date for submission of applications is 05-01-.2027 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kgmu-prs1-pts3-paediatrics-2026",
@@ -34986,7 +35034,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "via email to ... before 5.00 PM, 05/01/2027 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "cg-pali-anganwadi-2026",
@@ -35191,7 +35240,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Page 1: Last date for receipt of applications: 05/01/2027; Application submission: via email; Number of positions: 01",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "icar-cmfri-yp1-modelling-2027",
@@ -35689,7 +35739,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Page 1: \"Interested candidates must submit their applications to the undersigned office on or before 5 January 2027\"; \"Only Indian citizens who are resident of Uttar Pradesh are eligible\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kufos-curator-aquarium-2027",
@@ -35747,7 +35798,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Page 1: Walk-in-interview on 05/01/27 ... on 05/01/2027 at 11:00 am; No. of position 01(One); Upto the tenure of the project i.e. 31 March 2027; Page 2: The applicant must be a resident of Uttar Pradesh",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nau-waghai-teaching-assistant-2027",
@@ -36068,7 +36120,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p4: \"Last date for submission of Online Form will be 4.00 PM on 05.01.2027\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "hindu-college-du-assistant-professor-2026-3",
@@ -36397,7 +36450,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: Online Registration End Date & Time 5th January 2027 ... Online Application End Date & Time 6th January 2027 up to 11:59 PM IST",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "bel-trainee-engineer-hls-2026",
@@ -36578,7 +36632,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1, तालिका \"वॉक इन इन्टरव्यू दिनांक\": चिकित्सा अधिकारी (02 पद) 5/01/2027, ग्रामीण स्वास्थ्य संयोजक पुरुष (14 पद) 06/01/2027",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "baksa-mission-vatsalya-2026",
@@ -36611,7 +36666,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p2: \"Last Date of application is 6th January, 2027\"; p1: \"Ayah, SAA 6 ... Minimum 8th Pass\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "hwb-medical-officer-nurse-2026",
@@ -36734,7 +36790,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: Online Registration End Date & Time 5th January 2027 ... Online Application End Date & Time 6th January 2027 up to 11:59 PM IST",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "icmr-tsa-consultant-2026",
@@ -36795,7 +36852,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: Online Registration End Date & Time 5th January 2027 ... Online Application End Date & Time 6th January 2027 up to 11:59 PM IST",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iim-amritsar-electrician-helper-2026",
@@ -37397,7 +37455,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: \"अर्ज स्विकारण्याची मुदत दि. २८/१२/२०२६ पासुन ते दि. ०६ (या ०७)/०१/२०२७ रोजी सकाळी १०.०० वाजेपासुन ते ५.०० वाजेपर्यंत\" (तारीख हाथ से लिखी है); p3: \"उमेदवार हा महाराष्ट्र राज्याचा अधिवासी असणे आवश्यक आहे\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "aau-anand-spa-field-assistant-2027",
@@ -38603,7 +38662,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: The last date for application is 6th January 2027.",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "university-of-allahabad-junior-research-assistant-2026-2",
@@ -38633,7 +38693,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: The last date for application is 6th January 2027; permanent resident of Uttar Pradesh, and must submit a valid UP domicile certificate",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "wbpdcl-executive-director-mining-2026",
@@ -38691,7 +38752,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "ಪ್ರಾರಂಭಿಕ ದಿನಾಂಕ: 23.12.2026, ಕೊನೆಯ ದಿನಾಂಕ: 06.01.2027 ರಂದು ಸಂಜೆ 5:00 ಗಂಟೆಯವರೆಗೆ (page 1, scan)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "drdo-drde-jrf-walkin-2027",
@@ -38925,7 +38987,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: ऑनलाइन आवेदन करने की अन्तिम तिथि 07 जनवरी, 2027; योग 186",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "aiims-bilaspur-senior-resident-2026",
@@ -39044,7 +39107,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.2: दिनांक 07.01.2027 को सायं 04:00 बजे तक (द्वारा डाक व व्यक्तिगत रूप से) ही प्राप्त किये जायेगें",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kokrajhar-mission-vatsalya-2026",
@@ -39078,7 +39142,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.5: \"Last Date of application is 07/01/2027\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "dhs-vellore-health-inspector-2026",
@@ -39168,7 +39233,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "is conducting a walk-in interview on 7/01/2027 from 11.00 am to 3.00 pm (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "eil-associate-engineer-2026",
@@ -39847,7 +39913,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"संविदा पद पर भर्ती के लिए पात्र आवेदकों से दिनांक 07.01.2027 तक आवेदन आमंत्रित है\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "cmet-pune-project-associate-1-2027",
@@ -40138,7 +40205,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"संविदा पद पर भर्ती के लिए पात्र आवेदकों से दिनांक 07.01.2027 शाम 05:00 बजे तक आवेदन आमंत्रित है\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "cg-nagri-sihawa-anganwadi-2026",
@@ -40254,7 +40322,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Page 1: so as to reach within 15 days of publication of this advertisement (Date of publication: 23/12/2026); M.Sc. in Physics, first class; upper age limit is 28 years",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "dharashiv-ictc-lab-tech-2026",
@@ -40636,7 +40705,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"by email ... within 15 days from the date of publication of this advertisement\"; \"Date: 23 December 2026\" (23+15 = 07.01.2027); \"one temporary position\"; \"M.Sc. in Chemistry with First Division in both Graduation and Post-Graduation\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "lucknow-univ-jra-physics-2026",
@@ -40666,7 +40736,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Page 1: e-mail their detailed CV ... within 15 days from the date of publication of this advertisement; Date: December 23, 2026; M.Sc. ... Bachelor of Technology (B.Tech.), or an equivalent degree; Number One",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "lucknow-univ-law-history-expert-2026",
@@ -41015,7 +41086,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Extension notice of 28.12.2026, p1: 'Notification No. 11 of 2026 Dated: 27.10.2026, shall be 08.01.2027, instead of 29.12.2026'",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "mppsc-sse-2027",
@@ -41074,7 +41146,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.10 point 5: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ನಿಗದಿಪಡಿಸಿರುವ ಪ್ರಾರಂಭಿಕ ದಿನಾಂಕ: 21.12.2026. ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ: 08.01.2027.'; p.1 total 194; p.12 qualifications (PDF is linked from the official notifications page, item 'ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆ 16-12-2026')",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nsc-trainee-2026",
@@ -41591,7 +41664,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"24/12/2026 से 08/01/2027 तक कार्यालयीन समय सायं 05:30 बजे तक कार्यालय जनपद पंचायत कुआकोण्डा में आवेदन पत्र जमा किया जायेगा\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nihe-advt-gbpi-1-2026",
@@ -41887,7 +41961,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"आवेदन पत्र प्रस्तुत करने की अंतिम तिथि 08/01/27 शाम 05:30 बजे तक\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jipmer-project-technical-support-iii-project-nurse-2026",
@@ -42062,7 +42137,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 2: \"उक्त पदों हेतु आवेदन प्राप्त होने की अंतिम तिथि दिनांक 08.01.2027 है\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kabirdham-osc-2026",
@@ -42092,7 +42168,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: \"दिनांक 11/12/2026 से दिनांक 08/01/2027 दिन शुक्रवार शाम 05:30 बजे तक\"; p3: \"any person who is literate ... High School pass or equivalent will be preferred\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "sainik-school-korukonda-ldc-2027",
@@ -43097,7 +43174,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: ऑनलाइन आवेदन करने की अन्तिम तिथि 10 जनवरी, 2027; पृष्ठ 2: योग 293; पृष्ठ 14: सुपरवाईजर (केवल महिलाओं के लिए) कुल पद-76; पृष्ठ 16: पटवारी आयु",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "mancherial-anganwadi-2026",
@@ -44308,7 +44386,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.3: \"Last Date of application is 11/01/2027.\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "gmc-office-assistant-2026",
@@ -44337,7 +44416,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: 'Online form may be filled up wef 21st December 2026 to Midnight of 11th January 2027'; Office Assistant 15 (Fifteen)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "gmc-mpa-2026",
@@ -44366,7 +44446,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: 'Online form may be filled up wef 21st December 2026 to Midnight of 11th January 2027'; Multi Purpose Assistant 12 (Twelve)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iips-field-investigator-walkin-2027",
@@ -44424,7 +44505,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.2 (Assamese): \"আবেদন পত্ৰ জমা দিয়া শেষ দিন ১১-০১-২০২৭ আবেলি ৫.০০ বজা পৰ্যন্ত\" (last day to hand in the application 11-01-2027, 5 pm)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "amda-consultant-2026",
@@ -45418,7 +45500,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p2, item 4(क) (seen as picture): \"दिनांक : 12-01-2027 को समय 5:00 बजे अपराह्न तक निबंधित डाक/स्पीड पोस्ट के माध्यम से\"; p1: 10 + 12 + 01 = 23; p3, item 9: \"झारखण्ड के स्थानीय निवासी ही आवेदन के पात्र होंगे\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "geedam-rozgar-sahayak-2026",
@@ -45449,7 +45532,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 2: \"इच्छुक अभ्यर्थियों से दिनांक 12/01/2027 को शाम 5:00 बजे तक पंजीकृत डाक/स्पीड पोस्ट के माध्यम से आवेदन पत्र प्राप्त किये जाएंगे\"; \"आवेदन प्राप्ति - दिनांक 28/12/2026 से 12/01/2027 तक\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "bel-chennai-iti-apprentice-2026",
@@ -46450,7 +46534,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "to the office of the District Legal Services Authority, Bidar, on or before 13.01.2027. (page 2)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "dlsa-vijayapura-plv-2027",
@@ -46570,7 +46655,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Submission of Application Forms 16.12.2026 (12:00 AM) to 14.01.2027 (11:59 PM) (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "grid-india-apprentice-2026",
@@ -47073,7 +47159,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.2: \"Last Date of application is 15/01/2027.\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "panchkula-dcpu-support-person-2026",
@@ -47102,7 +47189,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पंजीकृत डाक के माध्यम से 15 जनवरी 2027 को शाम 5:00 बजे से पहले सभी संबंधित दस्तावेजों की स्व-सत्यापित प्रति के साथ जमा कर सकते हैं (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "esic-retired-engineer-2026-2",
@@ -47160,7 +47248,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing date for submission of Online Recruitment Application (ORA) Form : 15.01.2027 (page 1); five post codes 26065-26069, Total=01 each (pages 4-6)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "bihar-scb-cooperative-intern-2026",
@@ -47280,7 +47369,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.1: दिनांक 15.01.2027 को सायः 05:00 बजे तक प्रस्तुत कर सकता है",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "aiims-delhi-project-research-scientist-i-ii-2026",
@@ -47514,7 +47604,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"आवेदन पत्र प्राप्ति करने की अंतिम तिथि 15/01/2027 शाम 5 बजे के बाद प्राप्त आवेदन मान्य नहीं होगा\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "bob-flc-ahwa-dang-2026",
@@ -47543,7 +47634,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p1: Last date of submission of offline application: 15.01.2027",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "delhi-university-students-counsellor-mental-health-professio",
@@ -48275,7 +48367,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Page 1-2: \"must submit application in attached format ... on or before 17/01/2027 till 06:00 pm\"; qualification M.Sc. or MTech in Biotechnology",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "rampur-raza-library-director-2026",
@@ -48392,7 +48485,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing Date for Application : 18/01/2027 11:59PM (page 1); 42 + 10 posts (page 3)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "rrc-secr-sports-2026",
@@ -48482,7 +48576,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing date for submission of Online Recruitment Application (ORA) Form : 18.01.2027 (page 1); The 14 posts of Junior Coaches ... exclusively meant for the State Level Sports Centre of Excellence, Khairi, Nadaun (corrigendum 19.12.2026)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "aniims-super-specialty-faculty-2027",
@@ -48862,7 +48957,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Last date of final submission of Online Application form 18-01-2027 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "doon-univ-professor-udm-2026",
@@ -49155,7 +49251,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.4 point 5: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ನಿಗದಿಪಡಿಸಿರುವ ಪ್ರಾರಂಭಿಕ ದಿನಾಂಕ : 23.12.2026', 'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ : 19.01.2027'; p.1 same last date; 7 posts p.2",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kerala-hc-ai-ml-engineer-dba-2026",
@@ -49594,7 +49691,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Start date of receiving online applications 21.12.2026; Closing date of online registration 20.01.2027 (page 1); passed during 2023, 2024, 2025 & 2026 (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "ukmssb-xray-technician-2026",
@@ -49654,7 +49752,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1-2 तालिका: \"आवेदन जमा करने की अंतिम तिथि दिनांक 20/01/2027\"; 11 तरह के 13 पद; अटेंडेंट और स्वच्छक \"8वीं अथवा समकक्ष परीक्षा उत्तीर्ण\"; पृष्ठ 3: मूल निवासी, 18 वर्ष से 45 वर्ष, UDID",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kerala-psc-assistant-professor-medical-nca-2026",
@@ -50069,7 +50168,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "पृष्ठ 1: \"दिनांक 20.01.2027 तक प्राचार्य, शासकीय पोलीटेकनिक महाविद्यालय सोनाघाटी बैतूल म0प्र0 - 460001 को प्रेषित या कार्यालयीन समय में जमा कर सकते हैं\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "cnlu-accountant-2026",
@@ -50892,7 +50992,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Applications sent by speed post must reach the office of the Registrar (Judicial Service) on or before 21.01.2027 ... latest by 21.01.2027 before 3.00 pm. (page 3)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "sikkim-hc-senior-technical-officer-2026",
@@ -50955,7 +51056,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing date for submission of application 22nd January 2027, Time: 1800 Hrs (page 1); TOTAL 300 (page 94)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "jkssb-warder-05-2026",
@@ -50984,7 +51086,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Submission of Application Forms 24.12.2026 (12:00 AM) To 22.01.2027 (11:59PM) (page 1)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "iit-delhi-assistant-technical-assistant-2026",
@@ -51077,7 +51180,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing date for submission of application 22nd January 2027, Time: 1800 Hrs (page 1); TOTAL 150 (page 67)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nit-jalandhar-professor-associate-professor-and-assistant-pr",
@@ -51140,7 +51244,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p.2, as printed: \"The last date for submission of applications is 22-01-2027 (i.e. 22nd January 2027).\" (an older 22-01-2026 lies covered under it in the text layer; the file was made on 24-12-2026)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "bpsc-associate-professor-engineering-2026",
@@ -51495,7 +51600,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing date for submission of Online Recruitment Application (ORA) Form : 23.01.2027 (page 1); totals of 23 trades on pages 4-15 add up to 105; Public Notice HPRCA-H(2)-1/2024-18565 dated 26/12/2026 adds the qualification for Post Code 26100, all other terms unchanged",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "cnlu-peon-2027",
@@ -51905,7 +52011,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Closing date for submission of Online Recruitment Application (ORA) Form : 27.01.2027 (page 1); circle totals on pages 4-6 add up to 468, Van Mitra share 250; Bonafide Himachali, Permanent resident of the concerned Forest Circle (page 6)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "rites-dgm-manager-electrical-2026",
@@ -52021,7 +52128,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p3: The age will be considered as on 29.01.2027 i.e. last date of submission of the application.",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "nlc-junior-engineer-trainee-2026",
@@ -52378,7 +52486,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "p. 1: \"Online Applications will be received w.e.f. 22nd December,2026 up to 17.00 hrs. on the 31st January,2027 and no application will be entertained after the closing date.\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "kamrup-metro-special-court-peon-chowkidar-2026",
@@ -52407,7 +52516,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "page 1: \"Submission of Application From 02.01.2027 onwards; Last date for submission of Application 31.01.2027 (till 5:00 p.m.)\"",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "esic-kolkata-retired-engineer-2026",
@@ -52582,7 +52692,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Cut-off/Last Date for submission of Online Application Forms 03.02.2027; Total Number of Posts Advertised = 409 (page 2)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "upsc-veterinary-officer-delhi-2027",
@@ -52821,7 +52932,8 @@
       "checkedBy": "",
       "addedOn": "",
       "proof": "Cut-off/Last Date for submission of Online Application Forms 17.02.2027 (page 2)",
-      "hidden": false
+      "hidden": false,
+      "local": true
     },
     {
       "id": "ahc-special-judicial-magistrate-2026",
@@ -54585,7 +54697,8 @@
       "addedOn": "",
       "proof": "Postponement Notice No. SIMS/ACAD/305 05 SR/2026/9025-29 dated 28.12.2026: 'the Walk-in-Interview for engagement of Senior Residents, which was scheduled to be held on 29.12.2026 ... is hereby postponed until further orders. Fresh dates ... shall be conveyed'",
       "hidden": false,
-      "noteEn": "Do not go now: the Interview of 29 December is postponed until further orders, the new date will be on the SKIMS website. MD, MS, DNB, DM or MCh and a domicile certificate of Jammu and Kashmir are needed. Fee ₹3000."
+      "noteEn": "Do not go now: the Interview of 29 December is postponed until further orders, the new date will be on the SKIMS website. MD, MS, DNB, DM or MCh and a domicile certificate of Jammu and Kashmir are needed. Fee ₹3000.",
+      "local": true
     },
     {
       "id": "upums-senior-resident-walkin-2026",

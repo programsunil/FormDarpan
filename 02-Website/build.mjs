@@ -169,7 +169,7 @@ export function build({
     names[f] = `/assets/${f.replace(/(\.\w+)$/, `.${h}$1`)}`;
     put(names[f].slice(1), body);
   }
-  const pack = Buffer.from(JSON.stringify(toColumns(rows.map(packed))), 'utf8'),
+  const pack = Buffer.from(JSON.stringify(toColumns(rows.map((r) => packed(r, today)))), 'utf8'),
     data = `/assets/bharti.${createHash('sha256').update(pack).digest('hex').slice(0, 10)}.json`;
   put(data.slice(1), pack);
   // The remarks in English, by the id of the row: fetched only when somebody opens a vacancy, so the lists do not get heavier.

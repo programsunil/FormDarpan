@@ -21,3 +21,8 @@ jobs:
           node-version: 24
       - run: node tools/run-tests.mjs
         working-directory: 02-Website
+        env: # as on a normal computer: the machines of GitHub trust every folder in git and have a short name in the path of TEMP
+          GIT_CONFIG_NOSYSTEM: 1
+          GIT_CONFIG_GLOBAL: NUL
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}

@@ -63,7 +63,7 @@ test('progress line: no "date still to come" for a stage that is already over', 
 
 test('what the site keeps in the browser stands by name on the cookie page; nothing else is kept', () => {
   const src = join(ROOT, 'src/assets'), all = readdirSync(src).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(src, f), 'utf8')).join('\n'), page = readFileSync(join(ROOT, 'content/pages/cookies-and-ads.md'), 'utf8');
-  const keys = new Set([...all.matchAll(/(?:localStorage\.(?:setItem|getItem|removeItem)\(|KEY = |read\(|CACHE = |HELP = )'([\w-]+)'/g)].map((m) => m[1])); assert.deepEqual([...keys].sort(), ['fd-list', 'help-v1', 'pages-v5', 'saved']); for (const k of keys) assert.ok(page.includes(`| ${k} |`), k); assert.ok(!/document\.cookie|sessionStorage|indexedDB/.test(all));
+  const keys = new Set([...all.matchAll(/(?:localStorage\.(?:setItem|getItem|removeItem)\(|KEY = |read\(|CACHE = |HELP = )'([\w-]+)'/g)].map((m) => m[1])); assert.deepEqual([...keys].sort(), ['fd-filter', 'fd-list', 'fd-seen', 'help-v1', 'pages-v5', 'saved']); for (const k of keys) assert.ok(page.includes(`| ${k} |`), k); assert.ok(!/document\.cookie|sessionStorage|indexedDB/.test(all));
 });
 test('the share button is hidden until app.js runs, which shows it and makes it work', async (t) => {
   const dir = sandbox(t, { posts: [post()] }), { files } = build({ root: dir, write: false, today: TODAY }), tag = /<button[^>]*id="share"[^>]*>/.exec(files.get('test-board-clerk/index.html').toString())[0]; assert.match(tag, /\shidden[\s>]/);

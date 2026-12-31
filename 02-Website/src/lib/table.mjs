@@ -26,6 +26,7 @@ export const COLUMNS = [
   ['advt', 'विज्ञापन संख्या'],
   ['note', 'ध्यान दें'],
   ['noteEn', 'ध्यान दें (English)'],
+  ['local', 'राज्य की शर्त'],
   ['proof', 'नोटिस में कहाँ लिखा है'],
   ['checkedOn', 'मिलान की तारीख'],
   ['checkedBy', 'किसने मिलाया'],
@@ -48,7 +49,7 @@ export function show(k, v) {
   if (MAPS[k]) return MAPS[k][v] ?? v ?? '';
   if (k === 'quals') return (v ?? []).map((q) => QUAL_SHORT[q] ?? q).join(', ');
   if (DATES.has(k)) return isDate(v) ? dateHi(v) : (v ?? '');
-  if (k === 'hidden') return v ? 'हाँ' : '';
+  if (k === 'hidden' || k === 'local') return v ? 'हाँ' : '';
   if (k === 'checkedBy') return v === 'owner' ? 'मैंने' : '';
   return v === null || v === undefined ? '' : String(v);
 }
@@ -170,7 +171,7 @@ export function readTable(text) {
         row[k] = d;
         if (s && !d) errors.push(`${LABEL[k]}: "${s.slice(0, 40)}" तारीख नहीं है। ऐसे लिखें: 5 जनवरी 2027`);
         if (look) warnings.push(`${LABEL[k]}: ${look}`);
-      } else if (k === 'hidden') row.hidden = /^(हाँ|हां|ha|haan|yes|true|1)$/i.test(s.normalize('NFC'));
+      } else if (k === 'hidden' || k === 'local') row[k] = /^(हाँ|हां|ha|haan|yes|true|1)$/i.test(s.normalize('NFC'));
       else if (k === 'checkedBy') row.checkedBy = ['मैंने', 'owner', 'maine'].some((x) => same(x) === same(s)) ? 'owner' : '';
       else if (k === 'posts') row.posts = s.replace(/,/g, '');
       else row[k] = s;

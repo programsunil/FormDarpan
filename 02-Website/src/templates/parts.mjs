@@ -104,21 +104,25 @@ const says = (name, org) => {
       .trim()} `;
   return w(name).includes(w(org));
 };
+/** For how many days a vacancy counts as new for somebody who comes back. shortcut: who was away longer sees only these days marked; raise it when readers ask. */
+const NEW_DAYS = 14;
+export const newSince = (r, today) => (r.addedOn && r.addedOn <= today && daysBetween(r.addedOn, today) <= NEW_DAYS ? r.addedOn : '');
+export const RULE = 'राज्य की शर्त';
 /** A vacancy. The same line is drawn in the browser by lookup.js: change both. "two": the English name is short enough for one line of a phone, so the Hindi one may take two. */
 export function row(ctx, r) {
   const to = r.page || r.notice || r.apply,
     [name, hi] = rowNames(r),
     body = hi && !says(name, r.org) ? r.org : ''; // the office in English for the sheet, where the heading does not name it
-  return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${stateText(r.state)}"${body ? html` data-o="${body}"` : ''} data-c="${r.checkedOn || ''}"${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
+  return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${stateText(r.state)}"${body ? html` data-o="${body}"` : ''} data-c="${r.checkedOn || ''}"${newSince(r, ctx.today) ? html` data-y="${r.addedOn}"` : ''}${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
 ${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o"><b>${sameState(r) || hi.includes(STATES[r.state]) ? STATES_EN[r.state] : stateText(r.state)}</b>${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o"><b>${sameState(r) || hi.includes(STATES[r.state]) ? STATES_EN[r.state] : stateText(r.state)}</b>${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''}${r.local ? html`<b class="k rule">${RULE}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
 <p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">${r.mode === 'offline' ? 'Form' : 'Apply'}</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;
 }
 export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
 /** The same facts for the browser, with short names because there are many of them. `x`: the body in English, unless the name says it already, then "|" and the Hindi name for the second line. */
-export const packed = (r) => {
+export const packed = (r, today) => {
   const [name, hi] = rowNames(r),
     o = {
       i: r.id,
@@ -144,6 +148,8 @@ export const packed = (r) => {
       c: r.checkedOn || '',
       h: r.checkedBy === 'owner' ? 1 : '',
       f: r.find || '',
+      y: newSince(r, today),
+      v: r.local ? 1 : '',
       x: hi ? `${says(name, r.org) ? '' : r.org}|${hi}` : `${r.org} ${r.title}`,
     };
   for (const k of Object.keys(o)) if (o[k] === '') delete o[k];

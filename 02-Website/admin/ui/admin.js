@@ -2980,10 +2980,12 @@ function vacancy(r, id = '', rev = '') {
   if (r.post && !full[r.post]) full[r.post] = r.post + ' (छपी हुई नहीं मिली)';
   const status = h('p', { className: 'st' }),
     panel = h('div'),
-    hidden = h('input', { type: 'checkbox', checked: !!r.hidden });
+    hidden = h('input', { type: 'checkbox', checked: !!r.hidden }),
+    local = h('input', { type: 'checkbox', checked: !!r.local });
   const read = () => ({
     ...Object.fromEntries(Object.entries(F).map(([k, i]) => [k, i.value])),
     quals: quals.filter(([c]) => c.checked).map(([c]) => c.value),
+    local: local.checked,
     hidden: hidden.checked,
   });
   current = () => ({ vac: { ...read(), from: r.from }, id, rev });
@@ -3082,6 +3084,7 @@ function vacancy(r, id = '', rev = '') {
         field('आवेदन का तरीका', sel('mode', 'चुनें', L.MODES)),
         field('विज्ञापन संख्या', inp('advt', { maxLength: 80 })),
       ),
+      h('p', {}, h('label', { className: 'ck' }, local, 'राज्य की शर्त: उसी राज्य या इलाके का निवास, पढ़ाई या पंजीकरण ज़रूरी है (सिर्फ आरक्षण हो तो न लगाएँ)')),
       field('नोटिस में कहाँ लिखा है', inp('proof', { maxLength: 400 }), 'जैसे: पेज 3, "Important Dates"। अगली बार मिलाने में काम आएगा'),
     ),
     h(

@@ -17,9 +17,10 @@
 - **Photo Resize:** Photo आपके फोन में ही बदलती है, कहीं भेजी नहीं जाती।
 - **भर्तियाँ छाँटना:** सूची में चुनी हुई पढ़ाई, राज्य और तारीख का हिसाब आपके फोन में ही होता है।
 - **मेरी List:** रखी हुई भर्तियाँ और सेव की हुई पोस्ट आपके ब्राउज़र में रहती हैं। ब्राउज़र का Data मिटाने पर मिट जाती हैं।
+- **पिछली बार का Filter और नई Jobs का निशान:** आपका चुना हुआ राज्य, पढ़ाई और पिछली बार आने की तारीख सिर्फ आपके ब्राउज़र में रहती है। Filter अपने आप नहीं लगता, सिर्फ बटन दिखता है।
 - **बिना इंटरनेट के पढ़ना:** आपके देखे हुए कुछ Page आपके फोन में रखे जाते हैं। जन्मतिथि या Photo वाले Tool इसमें नहीं रखे जाते।
 
-फोन किसी और का हो या कई लोग चलाते हों, तो "मेरी List" और देखे हुए Page दूसरे को दिख सकते हैं। [मेरी List](/tools/) के नीचे **"इस फोन से मेरी List और देखे हुए Page मिटाएँ"** दबाने से दोनों हट जाते हैं।
+फोन किसी और का हो या कई लोग चलाते हों, तो "मेरी List", पिछली बार का Filter और देखे हुए Page दूसरे को दिख सकते हैं। [मेरी List](/tools/) के नीचे **"इस फोन से मेरी List और देखे हुए Page मिटाएँ"** दबाने से ये सब हट जाते हैं।
 
 ## जो अपने आप दर्ज होता है
 
@@ -89,7 +90,8 @@ English वाला हिस्सा इसी नीति का सार 
 {{nameEn}} is a private information website and not a government website. It has no accounts or comments, and no form that sends your details to us. The tools that use a date of birth or a photo work inside your browser and send nothing. Our hosting provider ({{hostName}}) processes IP addresses, browser details and the address of the page opened (including pages fetched shortly before you open them, and words typed into the search box) to deliver and protect the site. {{#ads}}Google AdSense and its partners use cookies or similar technology to show and measure ads; we ask for non-personalised ads. {{/ads}}{{#analytics}}We count page views with Cloudflare Web Analytics, without cookies. {{/analytics}}
 
 - **Who runs it:** {{ownerNameEn}}, {{cityEn}}. E-mail: {{email}}
-- **On a shared phone** the next person can see your list and the pages you opened. The button "Delete from this phone" at the bottom of [My List](/tools/) removes both.
+- **Kept in your browser only:** your list, the state and qualification you chose last time, and the day of your last visit. None of it is sent to us.
+- **On a shared phone** the next person can see your list, your last filter and the pages you opened. The button "Delete from this phone" at the bottom of [My List](/tools/) removes all of them.
 - **Records of the hosting company:** we keep none of them ourselves. {{hostName}} decides how long it keeps them and shows us only totals. They can also be stored on servers outside India.
 - **If you write to us,** your address and message are used only to answer you and to settle a complaint. The mail passes through {{hostName}} and our e-mail company. We delete it 12 months after the matter is closed, unless a law asks us to keep it longer. Our answer can come from another address; we never ask in it for money, an OTP, Aadhaar or a password.
 - **Your rights:** you can ask what we hold about you, have it corrected or deleted, and take back your consent. Write to {{grievanceEmail}}. We confirm within 24 hours and answer within 15 days. If the answer does not satisfy you, you can go to the Data Protection Board of India once the law is in force.
