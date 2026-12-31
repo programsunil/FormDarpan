@@ -34,11 +34,27 @@ How the parts fit together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Shape 
 
 ## Send a change
 
-1. Ask the owner to add you as a collaborator, or fork the repository.
+1. Press **Fork** on GitHub and clone your own copy: `git clone https://github.com/YOUR-NAME/FormDarpan.git`. Only the owner can write to this repository.
 2. Make a branch: `git switch -c short-name`.
 3. Change one thing, with a test for new logic.
 4. Run all tests in `02-Website`: `node tools/run-tests.mjs` (about four minutes).
-5. Open a pull request and say what you changed and what you did not check. The owner merges.
+5. Push to your copy and open a pull request here. Say what you changed and what you did not check. GitHub runs the tests again; the owner looks at it and merges.
+
+You may copy and change the code for this purpose. Everything else stays as the [LICENSE](LICENSE) says.
+
+## Checking the code · कोड दोबारा जाँचना
+
+A good order for a review, the riskiest part first:
+
+| Look at | Ask |
+|---|---|
+| [admin/server.mjs](02-Website/admin/server.mjs) and [docs/SECURITY.md](docs/SECURITY.md) | Can anyone get past the sign-in, the phone code or the address check? |
+| [src/lib/strict.mjs](02-Website/src/lib/strict.mjs), [src/lib/headers.mjs](02-Website/src/lib/headers.mjs) | Can a post bring foreign code into a page? |
+| [src/lib/vacancies.mjs](02-Website/src/lib/vacancies.mjs) | Does a wrong date or an unofficial address get through? |
+| [build.mjs](02-Website/build.mjs), [src/assets/list.js](02-Website/src/assets/list.js) | Is it still fast with twice as many vacancies? |
+| [tests](02-Website/tests) | Which case has no test? |
+
+Write what you find as an [issue](https://github.com/programsunil/FormDarpan/issues/new/choose), one per finding, or send the repair as a pull request. Work nobody is on: "Open, nobody on it" in [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Rules that do not bend
 
@@ -51,4 +67,4 @@ How the parts fit together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Shape 
 
 Found a security problem? Please tell the owner privately, not in a public issue. See [docs/SECURITY.md](docs/SECURITY.md).
 
-The code is public to read, but it is not open source: see [LICENSE](LICENSE).
+The code is public to read, but it is not open source.
