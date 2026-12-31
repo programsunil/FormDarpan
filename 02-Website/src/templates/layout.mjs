@@ -47,6 +47,12 @@ export const moreLinks = (ctx) =>
     return !t || kinds(ctx).has(t);
   });
 
+/** What the five tabs do not show, under one button in the header. It opens without a script; app.js only closes it again. */
+const menu = (ctx) => {
+  const links = moreLinks(ctx).filter(([h]) => !TABS.some(([t]) => t === h));
+  return html`<div class="menu"><details><summary>Menu</summary><nav aria-label="और Pages, ऊपर वाला Menu"><ul class="w">${links.map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav></details></div>`;
+};
+
 const SOCIAL = {
   telegram: 'Telegram',
   whatsapp: 'WhatsApp Channel',
@@ -156,6 +162,7 @@ ${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(j
 <a class="brand" href="/">${mark}<span>${site.name}</span></a>
 <nav class="tabs" aria-label="मुख्य मेनू">${TABS.map(([h, i, t]) => html`<a href="${h}"${(h === '/' ? path === '/' : h === '/tools/' ? path === h : path.startsWith(h)) ? raw(' aria-current="page"') : ''}>${icon(i)}<span>${t}</span></a>`)}</nav>
 <p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b> <i lang="en">Private, not government</i></p>
+${menu(ctx)}
 </div></header>
 <main id="main">
 ${body}

@@ -63,6 +63,13 @@ test('every page speaks Hindi and English together, and every heading of a secti
   assert.ok(seen > 30, String(seen));
 });
 
+test('the menu in the header opens without a script and leads to pages that exist and that the bar does not show', (t) => {
+  const { files } = build({ root: sandbox(t, { posts: [post()] }), write: false, today: TODAY });
+  for (const [f, b] of files) { if (!f.endsWith('.html')) continue; const s = b.toString(), m = /<div class="menu"><details><summary>Menu<\/summary>([\s\S]*?)<\/details>/.exec(s); assert.ok(m, f);
+    const to = [...m[1].matchAll(/href="([^"]+)"/g)].map((x) => x[1]), bar = [.../<nav class="tabs"[\s\S]*?<\/nav>/.exec(s)[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]); assert.ok(to.length > 5, f);
+    for (const h of to) { assert.ok(files.has(h.slice(1) + 'index.html'), `${f}: ${h}`); assert.ok(!bar.includes(h), `${f}: ${h} twice`); } }
+});
+
 test('a form that is over does not invite any more: no button, the box and the description say so, the notice stays', (t) => {
   const p = post({ dates: { applyStart: '2026-12-01', applyEnd: '2027-01-02' }, links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }, { kind: 'notification', url: 'https://bpsc.bihar.gov.in/n.pdf' }] }), at = (today) => { const dir = sandbox(t, { posts: [p] }); build({ root: dir, today }); return readFileSync(join(dir, 'dist', p.slug, 'index.html'), 'utf8'); };
   const open = at('2027-01-02'), shut = at('2027-01-03'); assert.match(open, /data-kind="apply"/); assert.match(open, /data-big="2027-01-02"/); assert.doesNotMatch(open, /Form बंद हो चुका/);

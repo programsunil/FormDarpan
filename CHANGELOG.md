@@ -4,6 +4,9 @@ Newest first. Posts have their own history on their pages; this file is about th
 
 ## 2027-01-01: source code on GitHub, public
 
+- **Menu in the header:** pages that stood only in the footer (Answer Key, Syllabus, Exam Calendar, Job Finder, Age Calculator and others) open from one button on every page. It is a plain `details` element and works without a script; `app.js` only closes it.
+- **GitHub:** tests run there for every change (`.github/workflows/tests.yml`), forms for wrong information, bugs and ideas, and a form for pull requests.
+- **Links checked:** 1,132 official links; the University of Kota Vice-Chancellor row is hidden because its notice was taken down. Findings and what to build next: `07-Suggestions/03-january-2027-faisle.md`.
 - **Repository:** `main` is in `programsunil/FormDarpan`, which the owner decided to make public. The site itself is still not online.
 - **Added:** the 397 own programs and notes of `08-Khoj/` (without downloaded data and without scripts of other sites), and `AGENTS.md`, `HANDOFF.md`, `.agents/skills/` and the two ngrok files that lay outside the repository. `start-ngrok-preview.bat` finds its folder by itself now.
 - **README and `CONTRIBUTING.md`:** banner, pictures of the website and the panel (`docs/screens/`), how to run it, a guide for developers, and what is deliberately not on GitHub.

@@ -1,0 +1,17 @@
+name: सुझाव · Idea
+description: Something that would help readers or the owner
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: किसकी कौन सी परेशानी हल होगी · Whose problem does it solve
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: सुझाव · The idea
+    validations:
+      required: true

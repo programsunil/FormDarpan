@@ -1,0 +1,21 @@
+name: गड़बड़ी · Bug
+description: Something in the website or the panel does not work
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: क्या किया और क्या हुआ · What you did and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: क्या होना चाहिए था · What you expected
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: फोन या कंप्यूटर, और ब्राउज़र · Device and browser

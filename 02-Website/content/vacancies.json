@@ -10221,7 +10221,7 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p.2: \"The last date of receiving applications ... is 05.01.2027\"",
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "gh-ernakulam-driver-walkin-2027",

@@ -4,6 +4,11 @@
   const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
   const made = $('.foot time')?.getAttribute('datetime') || ''; // the day this page was made
+  // The menu in the header: a tap beside it or Escape closes it again.
+  const menu = $('.menu details'); if (menu) {
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  }
   let today; const days = (to) => Math.round((Date.parse(to) - Date.parse(today)) / 864e5);
 
   const turned = new Set(); // rows that went on with the day of the late fee while this page was open
