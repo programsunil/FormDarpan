@@ -158,7 +158,7 @@ How Rows Are Collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-
 | `email`, `grievanceEmail`, `securityEmail` | E-Mail Form |
 | `hostPolicy` | `https://` Link, 300 |
 | `startedYear` | Number. Not Editable In The Panel |
-| `social` | `telegram`, `whatsapp`, `youtube`, `instagram`, `facebook`, `x`, `linkedin`; `https://` Or Empty; No `wa.me` |
+| `social` | `telegram`, `telegramBot`, `whatsapp`, `youtube`, `instagram`, `facebook`, `x`, `linkedin`, `github`; `https://` Or Empty; No `wa.me` |
 | `googleVerification`, `bingVerification`, `cloudflareAnalyticsToken` | 160, Or Empty |
 | `ads.mode` | `off`, `preview`, `live`. `live` Needs `ads.client` As `ca-pub-` And 16 Digits |
 | `ads.slots` | `postTop`, `postMid`, `postEnd`; 6 To 14 Digits Or Empty |

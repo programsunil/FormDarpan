@@ -29,11 +29,20 @@ Photos: `brand/logo-1024.png` And The Banners In The Same Folder. Never The Symb
 
 If Someone Sees The Key, Send `/revoke` In BotFather And Make A New One.
 
-## 3. While Running The Channel
+## 3. What Goes Out By Itself
 
-- Do Not Put Anything On The Channel Before The Site Is Online.
+| Where | How | What You Do |
+|---|---|---|
+| Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: **12-telegram-key.bat** And Paste The Key Of The Bot |
+| WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
+| YouTube Community, Instagram, X, LinkedIn | Not Connected | The Same Button, Or Leave It Out |
+
+We Do Not Use Programs That Press Buttons In WhatsApp Or YouTube In Place Of A Person: The Account Could Be Closed.
+
+- Until The Website Is Online The Message Names Only The Official Notices. After That It Also Links To Our List, By Itself.
 - The WhatsApp Channel Says That Its Mark Must Be Put On Things Made With AI. Read That Notice While Putting Up A Post.
 - Keep Two-Step Login (Two-Step Verification) On In Both Telegram And WhatsApp.
+- To Stop The Daily Message: Delete `02-Website\data\telegram.key`.
 
 ## 4. These Fields Will Stay Empty For Now
 

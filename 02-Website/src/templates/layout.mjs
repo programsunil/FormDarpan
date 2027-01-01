@@ -1,5 +1,5 @@
 import { html, raw, dateEn, jsonForScript, eachWord, keepAddresses } from '../lib/util.mjs';
-import { TYPES } from '../lib/taxonomy.mjs';
+import { TYPES, channelsOf } from '../lib/taxonomy.mjs';
 import { icon, comingExams } from './parts.mjs';
 
 /** The mark: a form with its box ticked. Drawn here, used nowhere else. */
@@ -94,16 +94,6 @@ const menu = (ctx) => {
     const on = links.filter(([h]) => there.has(h) || !listed.has(h));
     return on.length ? html`<section><p><b>${en}</b> <small>${hi}</small></p><ul>${on.map(([h, t, what]) => html`<li><a href="${h}"><b>${t}</b> <small>${what}</small></a></li>`)}</ul></section>` : '';
   })}</div></nav></details></div>`;
-};
-
-const SOCIAL = {
-  telegram: 'Telegram',
-  whatsapp: 'WhatsApp Channel',
-  youtube: 'YouTube',
-  instagram: 'Instagram',
-  facebook: 'Facebook',
-  x: 'X',
-  linkedin: 'LinkedIn',
 };
 
 const AD_NAMES = { postTop: 'after dates and fee', postMid: 'after the table', postEnd: 'after the questions' };
@@ -216,10 +206,8 @@ ${raw(keepAddresses(String(body)))}
 <div><p><b>This is not a government website.</b> ${site.name} is a private information service. It has no connection with any government, commission or board. We read official notices, write down the Last Date, posts and qualification, and link to the same notice.</p>
 <p>Dates can change, so compare with the official notice before you apply. Fill in the form and pay the fee only on the official website.</p>
 ${
-  Object.entries(site.social).some(([, u]) => u)
-    ? html`<p>${Object.entries(site.social)
-        .filter(([, u]) => u)
-        .map(([k, u]) => html`<a href="${u}" rel="noopener me" target="_blank">${SOCIAL[k]}</a> `)}</p>`
+  channelsOf(site).length
+    ? html`<p><b>Follow us:</b> ${channelsOf(site).map(([, u, name]) => html`<a href="${u}" rel="noopener me" target="_blank">${name}</a> `)}</p>`
     : ''
 }</div>
 <nav aria-label="More pages"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>

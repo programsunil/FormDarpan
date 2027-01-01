@@ -13,12 +13,14 @@
   "startedYear": 2027,
   "social": {
     "telegram": "https://t.me/formdarpan",
+    "telegramBot": "https://t.me/formdarpan_post_bot",
     "whatsapp": "https://whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V",
     "youtube": "https://www.youtube.com/@formdarpan",
     "instagram": "https://www.instagram.com/formdarpan/",
     "facebook": "",
     "x": "https://x.com/formdarpan",
-    "linkedin": "https://www.linkedin.com/company/formdarpan/"
+    "linkedin": "https://www.linkedin.com/company/formdarpan/",
+    "github": "https://github.com/programsunil/FormDarpan"
   },
   "googleVerification": "",
   "bingVerification": "",

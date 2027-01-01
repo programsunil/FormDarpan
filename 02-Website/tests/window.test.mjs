@@ -8,7 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('every .bat file holds plain letters only, so that the black window can show all of them', () => {
   const all = readdirSync(ROOT).filter((x) => x.endsWith('.bat'));
-  assert.equal(all.length, 11);
+  assert.equal(all.length, 12);
   for (const f of all) assert.match(readFileSync(join(ROOT, f), 'latin1'), /^[\t\r\n\x20-\x7e]*$/, f);
 });
 

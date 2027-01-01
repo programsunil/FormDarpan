@@ -12,8 +12,8 @@ test('a faulty site never reaches GitHub; a district site that does not answer d
   assert.equal(round([['toota', () => { throw new Error('phat gaya'); }, true]]).ok, false);
 });
 
-test('building and checking stand before GitHub, and both can stop the round', () => {
-  for (const quick of [true, false]) { const s = steps({ quick }), names = s.map(([n]) => n); assert.equal(names.at(-1), 'GitHub'); assert.deepEqual(names.slice(-3, -1), ['Building the site', 'Check of the real list']); assert.ok(s.slice(-3).every((x) => x[2] === true)); assert.equal(names.includes('New notices'), !quick); }
+test('building and checking stand before GitHub and Telegram, and both can stop the round', () => {
+  for (const quick of [true, false]) { const s = steps({ quick }), names = s.map(([n]) => n); assert.deepEqual(names.slice(-4), ['Building the site', 'Check of the real list', 'GitHub', 'Telegram']); assert.ok(s.slice(-4, -1).every((x) => x[2] === true)); assert.equal(s.at(-1)[2], undefined, 'trouble with Telegram is told, the round is done by then'); assert.equal(names.includes('New notices'), !quick); }
 });
 
 test('broken links are told and do not stop the day; a check that did not run is a fault', () => {

@@ -920,6 +920,32 @@ async function today() {
       ),
       h(
         'div',
+        { className: 'box accent-blue' },
+        h('h2', {}, 'Our website and channels'),
+        h(
+          'p',
+          { className: 'row' },
+          Object.entries(S.lists.SOCIAL ?? {})
+            .filter(([k]) => S.site.social?.[k])
+            .map(([k, [name]]) => h('a', { className: 'b', href: S.site.social[k], target: '_blank', rel: 'noopener' }, name)),
+        ),
+        h('p', { className: 'hint' }, 'The evening update sends the message of the day to Telegram by itself. WhatsApp and YouTube give no door for programs: press the button, open the channel and paste.'),
+        h(
+          'button',
+          {
+            type: 'button',
+            onclick: async () => {
+              const { text } = await call('day-text');
+              if (!text) return toast('Nothing new today, so there is no message');
+              await navigator.clipboard.writeText(text);
+              toast('The message of today is copied');
+            },
+          },
+          'Copy the message of today',
+        ),
+      ),
+      h(
+        'div',
         { className: 'box accent-red' },
         h(
           'h2',
@@ -3484,7 +3510,7 @@ function settings() {
       (X[k] = h('input', { value: /CHANGE-ME/.test(s[k]) ? '' : (s[k] ?? ''), placeholder: /CHANGE-ME/.test(s[k]) ? 'still empty' : '' })),
       hint,
     );
-  const soc = Object.fromEntries(Object.entries(s.social).map(([k, v]) => [k, h('input', { value: v, placeholder: 'https://…' })])),
+  const soc = Object.fromEntries(Object.keys(S.lists.SOCIAL ?? {}).map((k) => [k, h('input', { value: s.social?.[k] ?? '', placeholder: 'https://…' })])),
     mode = h(
       'select',
       {},
@@ -3574,10 +3600,11 @@ function settings() {
         'div',
         { className: 'box' },
         h('h2', {}, 'Social media and Telegram'),
+        h('p', { className: 'hint' }, 'These links stand at the bottom of every page, on the home page and on the page "Today" of this panel. An empty box is not shown.'),
         h(
           'div',
           { className: 'g' },
-          Object.entries(soc).map(([k, i]) => field(k, i)),
+          Object.entries(soc).map(([k, i]) => field(S.lists.SOCIAL[k][0], i)),
         ),
         h('div', { className: 'g' }, field('Telegram channel', chat), field('Telegram bot token', tok, 'Stays on this computer, locked')),
       ),

@@ -1,6 +1,6 @@
 // "Today's update": the whole daily round in one step. Windows starts it every evening; 11-aaj-ka-update.bat does the same by hand.
 //   1. read the district sites and note new notices (panel: "New notices"), open the outside links looked at longest ago (panel: "Today")   2. build the site   3. check the real list and the real pages
-//   4. only if 2 and 3 are fine: content to GitHub (tools/github-daily.mjs)
+//   4. only if 2 and 3 are fine: content to GitHub (tools/github-daily.mjs), then the message of the day to our Telegram channel (tools/telegram-daily.mjs)
 // It never adds a vacancy: a new notice is read by somebody first. It never puts the website online.
 //   node tools/aaj-ka-update.mjs             the whole round, up to an hour
 //   node tools/aaj-ka-update.mjs --jaldi     without step 1, about a minute
@@ -59,6 +59,7 @@ export const steps = ({ quick = false } = {}) => [
   ['Building the site', () => { const r = node(['build.mjs'], 10); return { ok: r.ok, text: (r.out.split('\n').find((l) => l.includes(' pages,')) ?? r.last).slice(0, 200) }; }, true],
   ['Check of the real list', () => { const r = node(['--test', 'tests/realsite.test.mjs'], 10); return { ok: r.ok, text: r.ok ? 'All passed.' : (/^✖ .*/m.exec(r.out)?.[0] ?? r.last).slice(0, 200) }; }, true],
   ['GitHub', () => { const r = daily(); return { ok: r.ok, text: r.say.join(' ') }; }, true],
+  ['Telegram', () => { const r = node(['tools/telegram-daily.mjs', '--send'], 2); return { ok: r.ok, text: r.last.slice(0, 200) }; }],
 ];
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

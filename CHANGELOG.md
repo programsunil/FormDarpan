@@ -2,6 +2,12 @@
 
 Newest First. Posts Have Their Own History On Their Pages; This File Is About The Program And The Documents.
 
+## 2027-01-02: All Channels Linked, A Message Every Day
+
+- **Follow Us:** The Home Page, The Foot Of Every Page, The Panel And The README Show All Channels: Telegram, The Bot, WhatsApp, YouTube, Instagram, X, LinkedIn And GitHub. Names And Order Stand In `SOCIAL` In `src/lib/taxonomy.mjs`, The Addresses In The Settings.
+- **Message Of The Day For Telegram:** `tools/telegram-daily.mjs`, Last Step Of The Evening Round, Once A Day And Never Twice. It Needs The Key Of The Bot, Which The Owner Enters With `12-telegram-key.bat`; Windows Locks It.
+- **For WhatsApp And YouTube** The Panel Has A Button That Copies The Same Message.
+
 ## 2027-01-02: One Language, English
 
 - **Everything In English Only, By Order Of The Owner:** Pages, Posts, Vacancies, Exam Dates, Policy Pages, Panel, Messages Of The Programs, Tests, Documents And Pictures. Before, The Site Showed Hindi And English Beside Each Other. Every Number, Date And Condition Was Kept. Commit Messages Before This One Stay As They Were.

@@ -1,5 +1,5 @@
 import { html, inr, isDate, daysBetween } from '../lib/util.mjs';
-import { qualFull } from '../lib/taxonomy.mjs';
+import { qualFull, channelsOf } from '../lib/taxonomy.mjs';
 import { LEVELS } from '../lib/vacancies.mjs';
 import { layout, band, moreLinks } from './layout.mjs';
 import { icon, rows, brief, newsItem, shortDay, weekday, longDay, duo, stateText } from './parts.mjs';
@@ -138,6 +138,7 @@ ${news(
 ${shutPart(ctx, 6)}
 <section class="about"><h2>${duo('About Us', `why you can trust ${ctx.site.name}`)}</h2>
 <p>${ctx.site.name} is a private website. Every job is compared with its official notice, and the notice is linked beside it. We do not fill in forms, take no fee and do not ask for your mobile number or e-mail address. If somebody asks for money in our name, <a href="/contact/">tell us</a>.</p></section>
+${channelsOf(ctx.site).length ? html`<section class="links2"><h2>${duo('Follow Us', 'get new jobs where you like to read')}</h2><ul>${channelsOf(ctx.site).map(([, u, name, words]) => html`<li><a href="${u}" rel="noopener me" target="_blank"><span><b>${name}</b> <small>${words}</small></span></a></li>`)}</ul></section>` : ''}
 </div>`;
   return layout(ctx, {
     cls: 'home',

@@ -57,6 +57,7 @@ The Date Of Birth, Photo And Search Pages Are **Not** Kept In The Without-Intern
 |---|---|---|---|
 | Your Name, City And The Site's Email | On The "About Us" And "Contact" Pages Of The Site | Everyone. Without This The Program Does Not Make The Live Site At All | As Long As The Site Exists |
 | Panel Login | `02-Website\data\admin.json`. The Password Is Not There In Readable Form; The Phone Code And Telegram Token Are Locked | Only This Computer | Until A New Login Is Made |
+| Key Of The Telegram Bot For The Daily Message | `02-Website\data\telegram.key`, Locked By Windows For The Owner's User | Only This Computer; Telegram When The Message Goes Out | Until It Is Deleted |
 | Work Record: When Logged In, What Was Changed | `02-Website\data\audit.jsonl`, Its Copy Beside The Daily Backup, And The USB (The Daily Copy Without A Lock) | You, And Whoever Gets That USB | Never Erased ([Why](../06-Security/02-niyamit-jaanch.md)). It Has No Reader's Name |
 | Earning And Expense Diary | `02-Website\data` And USB | You, And A Copy Of It To The CA | As Many Years As The CA Says |
 | List Of New District Notices: Names And Addresses Printed On The Government Site | `02-Website\data\notices.json`. While Reading Notices The Government Sites See Your Internet's IP Address, As When You Open A Site Yourself; Your Name Or The Site's Name Is Not Sent | You | Removed By Itself 30 Days After Being Removed From The Site, Or In 60 Days If There Is No Date |

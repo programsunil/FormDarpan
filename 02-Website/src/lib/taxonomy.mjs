@@ -300,3 +300,21 @@ export const SHORTENERS = new Set([
   'shrinkme.io',
   't.ly',
 ]);
+
+/** Our own channels: [name, a few words about it]. The addresses are in site.config.json, `social`; an empty one is not shown. */
+export const SOCIAL = {
+  telegram: ['Telegram Channel', 'new jobs as a message'],
+  telegramBot: ['Telegram Bot', 'sends our posts to the channel'],
+  whatsapp: ['WhatsApp Channel', 'others cannot see your number'],
+  youtube: ['YouTube', 'videos and updates'],
+  instagram: ['Instagram', 'pictures and updates'],
+  facebook: ['Facebook', 'updates on our page'],
+  x: ['X', 'short updates'],
+  linkedin: ['LinkedIn', 'news about FormDarpan'],
+  github: ['GitHub', 'the code of this website'],
+};
+/** The channels that have an address: [key, address, name, words]. */
+export const channelsOf = (site) =>
+  Object.entries(SOCIAL)
+    .filter(([k]) => site.social?.[k])
+    .map(([k, [name, words]]) => [k, site.social[k], name, words]);

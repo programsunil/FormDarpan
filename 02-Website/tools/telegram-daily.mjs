@@ -1,0 +1,85 @@
+// The message of the day for the Telegram channel: new jobs and jobs that close soon, each with its official notice. Once a day, never twice.
+//   node tools/telegram-daily.mjs            shows the message, sends nothing
+//   node tools/telegram-daily.mjs --send     sends it (the last step of the evening round does this)
+// The key of the bot is entered once by the owner with 12-telegram-key.bat. Windows locks it for this user; it is never printed and never leaves data/.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { askFirst } from '../src/lib/ask.mjs';
+import { STATES, QUAL_NAME } from '../src/lib/taxonomy.mjs';
+import { dateEn, daysBetween, eachWord, inr, todayIST } from '../src/lib/util.mjs';
+import { loadVacancies, openVacancies } from '../src/lib/vacancies.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (f, other) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : other);
+
+/** The text of the day, or '' when there is nothing to tell. Telegram takes 4096 letters, so ten jobs at most. */
+export function dayText(rows, { today, site, online = false, ask = () => '' }) {
+  const fine = rows.filter((r) => !ask(r.notice) && (!r.applyStart || r.applyStart <= today)),
+    big = (a, b) => (b.posts || 0) - (a.posts || 0),
+    fresh = fine.filter((r) => r.addedOn === today).sort(big).slice(0, 5),
+    soon = fine
+      .filter((r) => r.applyEnd && !fresh.includes(r) && daysBetween(today, r.applyEnd) >= 1 && daysBetween(today, r.applyEnd) <= 2)
+      .sort(big)
+      .slice(0, 5);
+  if (!fresh.length && !soon.length) return '';
+  const line = (r) =>
+    `• ${eachWord(r.title)}\n  ${[STATES[r.state], r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`, r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / '), r.applyEnd && `Last Date ${dateEn(r.applyEnd)}`].filter(Boolean).join(', ')}\n  Notice: ${r.notice}`;
+  return [
+    `Government Jobs, ${dateEn(today)}`,
+    fresh.length && `NEW TODAY\n${fresh.map(line).join('\n')}`,
+    soon.length && `CLOSING SOON\n${soon.map(line).join('\n')}`,
+    online && `All Jobs: ${site.url}/sabhi-bharti/`,
+    `${site.name}: Private Service, Not Government. Read The Official Notice Before You Apply. We Never Ask For Money Or An OTP.`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
+export function today(root = ROOT, day = todayIST()) {
+  const listed = readJson(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain);
+  return dayText(openVacancies(loadVacancies(join(root, 'content', 'vacancies.json'), () => {}), { today: day, listed, warn: () => {} }), {
+    today: day,
+    site: readJson(join(root, 'site.config.json'), {}),
+    online: existsSync(join(root, 'data', 'published.json')),
+    ask: askFirst(root),
+  });
+}
+const unlock = (file) => {
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-Command', `[Net.NetworkCredential]::new('', (Get-Content -LiteralPath $env:KEY_FILE | ConvertTo-SecureString)).Password`], { encoding: 'utf8', windowsHide: true, timeout: 30e3, env: { ...process.env, KEY_FILE: file } });
+  return (r.stdout || '').trim();
+};
+/** @returns {Promise<{ok: boolean, text: string}>} what happened, never with the key in it */
+export async function sendDay({ root = ROOT, day = todayIST(), key = unlock, fetchFn = fetch } = {}) {
+  const keyFile = join(root, 'data', 'telegram.key'),
+    seen = join(root, 'data', 'telegram-daily.json'),
+    chat = /^https:\/\/t\.me\/(\w{5,32})$/.exec(readJson(join(root, 'site.config.json'), {}).social?.telegram || '')?.[1];
+  if (!existsSync(keyFile)) return { ok: true, text: 'Telegram: the key of the bot is not entered yet (12-telegram-key.bat), so nothing was sent.' };
+  if (!chat) return { ok: false, text: 'Telegram: the link of the channel is missing in Settings.' };
+  if (readJson(seen, {}).on === day) return { ok: true, text: 'Telegram: the message of today was already sent.' };
+  const text = today(root, day);
+  if (!text) return { ok: true, text: 'Telegram: nothing new today, so no message.' };
+  const token = key(keyFile);
+  if (!/^\d{6,12}:[\w-]{30,50}$/.test(token)) return { ok: false, text: 'Telegram: the stored key does not look right. Run 12-telegram-key.bat again.' };
+  writeFileSync(seen, JSON.stringify({ on: day })); // before sending: after a lost answer a second message would be worse than none
+  let j;
+  try {
+    const r = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: '@' + chat, text, link_preview_options: { is_disabled: true } }), signal: AbortSignal.timeout(20e3) });
+    j = await r.json();
+  } catch {
+    return { ok: false, text: 'Telegram: no answer. The message may have gone; look at the channel.' };
+  }
+  if (!j.ok) {
+    rmSync(seen, { force: true });
+    return { ok: false, text: 'Telegram refused: ' + String(j.description || 'no reason given').replaceAll(token, '...').slice(0, 200) };
+  }
+  return { ok: true, text: 'Telegram: the message of today was sent.' };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--send')) {
+    const r = await sendDay();
+    console.log(r.text);
+    process.exitCode = r.ok ? 0 : 1;
+  } else console.log(today() || 'Nothing new today.');
+}

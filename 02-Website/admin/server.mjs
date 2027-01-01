@@ -19,7 +19,8 @@ import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/li
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateEn, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
 import { loadExams, isOver } from '../src/lib/exams.mjs';
-import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME } from '../src/lib/taxonomy.mjs';
+import { today as dayText } from '../tools/telegram-daily.mjs';
+import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME, SOCIAL } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP =
@@ -763,7 +764,7 @@ export function createAdmin({
         backups: store.backups().slice(0, 5),
         goals: GOALS,
         moves: oldWays(),
-        lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS },
+        lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS, SOCIAL },
         broken: store.broken(),
         posts: store
           .list()
@@ -1169,7 +1170,7 @@ export function createAdmin({
           if (nameProblem(new URL(u).hostname)) throw new Bad(nameProblem(new URL(u).hostname) + '. Take another address');
           cur.url = u;
         }
-        for (const k of Object.keys(cur.social))
+        for (const k of Object.keys(SOCIAL))
           if (site.social && k in site.social) {
             const v = text(site.social[k], 300);
             if (v && !safeUrl(v)?.startsWith('https://')) throw new Bad(`The ${k} link must start with https://`);
@@ -1205,6 +1206,7 @@ export function createAdmin({
       log('Settings changed');
       return { away: !!second && !existsSync(second) };
     },
+    'GET day-text': () => ({ text: dayText(root, todayIST()) }),
     'POST telegram-token': ({ token }, s) => {
       const t = String(token || '').trim();
       if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('The Telegram bot token does not look correct');
