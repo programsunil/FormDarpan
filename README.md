@@ -27,6 +27,20 @@ Runs On The Owner's Computer Only, Not On The Internet. The Pictures Show Test D
 |---|---|---|
 | ![Sign-In Page Of The Panel](docs/screens/admin-login.jpg) | ![Today Page With Counts](docs/screens/admin-today.jpg) | ![List Of Posts](docs/screens/admin-posts.jpg) |
 
+## Follow FormDarpan
+
+| Channel | Link |
+|---|---|
+| Telegram Channel | [t.me/formdarpan](https://t.me/formdarpan) |
+| Telegram Bot | [@formdarpan_post_bot](https://t.me/formdarpan_post_bot) |
+| WhatsApp Channel | [Open The Channel](https://whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V) |
+| YouTube | [@formdarpan](https://www.youtube.com/@formdarpan) |
+| Instagram | [@formdarpan](https://www.instagram.com/formdarpan/) |
+| X | [@formdarpan](https://x.com/formdarpan) |
+| LinkedIn | [FormDarpan](https://www.linkedin.com/company/formdarpan/) |
+
+Private Service, Not Government. We Never Ask For Money, An OTP Or A Password.
+
 ## Run It
 
 Node.js 24.7 Or Newer. Nothing To Install.
