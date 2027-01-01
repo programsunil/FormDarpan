@@ -4,6 +4,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 
 ## 2027-01-01: source code on GitHub, public
 
+- **Second afternoon round:** the 368 leads left over were sorted; the papers of 220 were fetched and read, those that stand in a row now (2,703 in all) a second time. Left out: only for serving staff, private, last date not printed, refused by the site, address not named by any government page.
 - **Afternoon round:** 19 vacancies more (2,589): West Bengal Police constables 9,281 and women constables 1,775, Madras High Court 143, four of the Gujarat High Court with 237 posts, Punjab Remote Sensing Centre, IDEMI, MPPSC and others, each read in its notice.
 - **Menu sorted:** the button in the header opens four groups (jobs, exam, tools, help) with a few words under every name; it slides open, and Privacy Policy and Contact are one tap away.
 - **Home page:** the forms that close first come right after the question, the three steps after them. Only the one big number still counts up; the others stood wrong for half a second.
