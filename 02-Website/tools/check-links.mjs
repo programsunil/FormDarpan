@@ -165,6 +165,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
   }
   const bad = [],
     note = [],
+    noName = new Set(), // sites whose name was not found at all
     state = {};
   const look = async (url) => {
     const was = old[url] ?? {},
@@ -194,6 +195,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
         err = '';
       }
     }
+    if (!r && /ENOTFOUND|EAI_AGAIN|ENETUNREACH|ENETDOWN/.test(err)) noName.add(site);
     const say = (l, m) => l.push({ m, url, at: where.get(url)[0], more: where.get(url).length - 1 }),
       h = hostOf(r?.final ?? url);
     if (r?.strange) {
@@ -234,6 +236,9 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
       while (lanes.length) for (const u of lanes.shift()) await look(u);
     }),
   );
+  // Our own line was cut, not theirs: nothing is written, or every good link would count as one that failed.
+  const asked = new Set(Object.keys(state).filter((u) => state[u].on === today).map((u) => new URL(u).host)).size;
+  if (noName.size > 2 && noName.size * 4 > asked) throw new Error(`the internet seems to be off (${noName.size} of ${asked} sites were not found). Connect and run it again. The old list is kept`);
   mkdirSync(join(root, 'data'), { recursive: true });
   writeFileSync(stateFile, JSON.stringify(state, null, 1));
   const left = [...skipped.values()].reduce((a, b) => a + b, 0); // A broken link stays on the list until it was opened again or is not used any more: this run may not have reached it.

@@ -90,6 +90,12 @@ test('the weekly check opens the links of the open vacancies too, not those that
   assert.deepEqual(seen.sort(), ['https://khuli.gov.in/a', 'https://khuli.gov.in/n']); assert.match(r.bad[0].at, /Job list: Clerk khuli › Apply/);
 });
 
+test('with the internet off nothing is written and no good link is blamed; one dead name is still told', async (t) => {
+  const urls = ['https://ssc.gov.in/a', 'https://bpsc.bihar.gov.in/b', 'https://upsc.gov.in/c'], dir = sandbox(t, { posts: [post({ links: urls.map((url) => ({ kind: 'other', label: 'link', url })), sources: [{ name: 's', url: urls[0] }] })] });
+  const gone = () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); }, file = () => readFileSync(join(dir, 'data/links.json'), 'utf8');
+  await run(dir, () => page('OK')); const was = file(); await assert.rejects(run(dir, gone), /internet seems to be off/); assert.equal(file(), was);
+  const r = await run(dir, (u) => (u.includes('ssc') ? gone() : page('OK'))); assert.equal(r.note.length, 1); assert.match(r.note[0].m, /ENOTFOUND/);
+});
 test('a broken link stays on the list until it was opened again, also when a run did not reach it', async (t) => {
   const dir = sandbox(t, { posts: [post({ links: [{ kind: 'apply', url: 'https://bpsc.bihar.gov.in/apply' }] })] }), last = () => JSON.parse(readFileSync(join(dir, 'data/links-last.json'), 'utf8')), at = (d) => ({ today: d + 'T05:00:00.000Z' });
   await run(dir, (u) => new Response('', { status: u.endsWith('/apply') ? 404 : 200 }), at('2027-01-05')); assert.equal(last().bad.length, 1); await run(dir, () => new Response(''), { ...at('2027-01-06'), limit: -1 }); assert.equal(last().bad.length, 1, 'not reached'); assert.ok(last().skipped > 0);
