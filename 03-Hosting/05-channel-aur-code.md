@@ -33,7 +33,7 @@ If Someone Sees The Key, Send `/revoke` In BotFather And Make A New One.
 
 | Where | How | What You Do |
 |---|---|---|
-| Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: **12-telegram-key.bat** And Paste The Key Of The Bot |
+| Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: In BotFather Click The Key, Then Press Any Key In **12-telegram-key.bat** |
 | WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
 | YouTube Community, Instagram, X, LinkedIn | Not Connected | The Same Button, Or Leave It Out |
 
