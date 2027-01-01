@@ -1,51 +1,51 @@
-# चरण, जोखिम और महीने का हिसाब
+# Stages, Risks And The Monthly Account
 
-[योजना](01-kya-bana-rahe-hain.md) बताती है कि क्या बनाना है। यह पन्ना बताता है कि किस क्रम में, क्या बिगड़ सकता है, और हर महीने क्या लिखना है।
+The [Plan](01-kya-bana-rahe-hain.md) Tells What To Build. This Page Tells In What Order, What Can Go Wrong, And What To Write Every Month.
 
-## चरण
+## Stages
 
-तारीख तभी लिखें जब पिछला चरण पूरा हो। "किसका" में **आप** का मतलब है कि यह काम कोई और नहीं कर सकता।
+Write The Date Only When The Previous Stage Is Complete. **You** In "Whose" Means Nobody Else Can Do This Job.
 
-| # | चरण | किसका | किस पर रुका है | पूरा कब माना जाए |
+| # | Stage | Whose | What It Waits For | When It Counts As Done |
 |---|---|---|---|---|
-| 1 | साइट, पैनल और गाइड | Claude | - | सारे टेस्ट पास, स्कैन साफ |
-| 2 | डोमेन चालू | आप | Cloudflare का जवाब | रजिस्टर में नाम दिखे |
-| 3 | पैनल का लॉगिन, आपका नाम, शहर, ईमेल | आप | Windows के अपडेट | सेटिंग में कोई CHANGE-ME न बचे |
-| 4 | वकील से बात | आप | 3 | वकील वाले वे पाँच सवाल जो [लॉन्च से पहले](../05-Legal/01-launch-se-pehle.md) पूछने हैं, सबका जवाब लिखा हो |
-| 5 | पहली बार ऑनलाइन | आप, Claude की मदद से | 1 से 4 | "लाइव साइट जाँचें" में सब ठीक |
-| 6 | ईमेल की सुरक्षा और निगरानी | आप | 5 | फोन पर जाँच वाली सूचना आ गई |
-| 7 | Search Console, दोनों चैनल | आप | 5 | sitemap स्वीकार, चैनल का लिंक सेटिंग में |
-| 8 | 30 से 50 पोस्ट, फिर AdSense | आप और Claude | 7 | हर पोस्ट नोटिस से मिली हुई |
+| 1 | Site, Panel And Guides | Claude | - | All Tests Pass, Scan Clean |
+| 2 | Domain Active | You | Cloudflare's Reply | The Name Shows In The Register |
+| 3 | Panel Login, Your Name, City, Email | You | Windows Updates | No CHANGE-ME Left In The Settings |
+| 4 | Talk To A Lawyer | You | 3 | All Of The Five Lawyer Questions To Be Asked [Before Launch](../05-Legal/01-launch-se-pehle.md) Have Written Answers |
+| 5 | Online For The First Time | You, With Claude's Help | 1 To 4 | All Right In "Check Live Site" |
+| 6 | Email Security And Monitoring | You | 5 | The Test Notification Has Come To The Phone |
+| 7 | Search Console, Both Channels | You | 5 | Sitemap Accepted, Channel Link In The Settings |
+| 8 | 30 To 50 Posts, Then AdSense | You And Claude | 7 | Every Post Checked Against The Notice |
 
-**चरण 2, 3 और 4 के बिना साइट ऑनलाइन नहीं जाएगी।** चरण 3 के बिना प्रोग्राम खुद रोक देता है।
+**Without Stages 2, 3 And 4 The Site Will Not Go Online.** Without Stage 3 The Program Itself Stops It.
 
-## जोखिम
+## Risks
 
-| क्या बिगड़ सकता है | कितना संभव | कितना नुकसान | बचाव | फिर भी हो जाए तो |
+| What Can Go Wrong | How Likely | How Much Harm | Prevention | If It Still Happens |
 |---|---|---|---|---|
-| गलत तारीख छप गई | मध्यम | बहुत: किसी का फॉर्म छूट सकता है | नोटिस से दो बार मिलान; स्रोत के बिना पोस्ट छपती नहीं | उसी घंटे सुधारें, पोस्ट के "क्या बदला" में लिखें, चैनल पर बताएँ |
-| कोई खाता किसी और के हाथ लग गया | कम | बहुत | हर खाते पर दो-स्तर वाला लॉगिन, अलग गुप्त ईमेल | [हैक हो जाए तो](../06-Security/03-hack-ho-jaye-to.md) |
-| डोमेन की तारीख निकल गई | कम | बहुत | auto-renew और कैलेंडर में तीन याद | उसी दिन नया करें, देर न करें |
-| कंप्यूटर खराब हुआ | मध्यम | मध्यम | रोज़ बैकअप, हफ्ते में एक बार USB पर पूरी कॉपी | [वापसी](../06-Security/04-backup-aur-wapsi.md) |
-| नाम पर ट्रेडमार्क का दावा | कम | बहुत | खोज और वकील की राय, डोमेन के साथ | वकील से पूछे बिना जवाब न दें |
-| कानून बदला (DPDP, IT Rules) | पक्का, 2027 में | मध्यम | अप्रैल 2027 में नीति दोबारा देखें | वकील से एक बार बात |
-| Google से पाठक कम आए | मध्यम | मध्यम | दो चैनल और नाम से आने वाले पाठक | पतले पेज हटाएँ, नई चाल न चलें |
-| AdSense ने मना किया | मध्यम | मध्यम | 30 से 50 पूरी पोस्ट के बाद ही आवेदन | कारण ठीक करके दोबारा; खर्च इसी कमाई पर न टिकाएँ |
-| पैनल वाले कंप्यूटर में वायरस | मध्यम | बहुत | Windows के अपडेट, फोल्डर पर ताला, USB निकालकर रखना | इंटरनेट बंद करें, [हैक वाले कदम](../06-Security/03-hack-ho-jaye-to.md) |
-| सरकारी साइट का पता बदल गया | पक्का, कई बार | मध्यम | हफ्ते में एक बार लिंक की जाँच | पुराना लिंक उसी दिन हटाएँ |
-| Telegram या WhatsApp कुछ दिन बंद | मध्यम | कम | हमेशा दो चैनल, हर संदेश में साइट का पता | दूसरे चैनल और साइट पर सूचना |
-| साइट का नाम या चैनल बंद करवा दिया गया | कम | बहुत | नकल नहीं, स्रोत का लिंक, शिकायत का जवाब 24 घंटे में | वकील, और [शिकायत वाले जवाब](../05-Legal/02-shikayat-aaye-to.md) |
-| रिजल्ट के दिन भारी भीड़ | मध्यम | कम | तैयार पेज सीधे Cloudflare से जाते हैं, बीच में हमारा सर्वर नहीं | cloudflarestatus.com देखें, चैनल पर सरकारी लिंक दें |
-| आप कुछ दिन काम न कर पाएँ | पक्का, कभी न कभी | कम | बंद भर्तियाँ पाठक के फोन पर अपने-आप हट जाती हैं | लौटकर पहले "7 दिन में बंद" वाली सूची देखें |
+| A Wrong Date Got Published | Medium | Much: Someone Can Miss Their Form | Check Twice Against The Notice; A Post Is Not Published Without A Source | Correct Within The Same Hour, Write In The Post's "What Changed", Tell On The Channel |
+| An Account Fell Into Someone Else's Hands | Low | Much | Two-Step Login On Every Account, Separate Secret Email | [If Hacked](../06-Security/03-hack-ho-jaye-to.md) |
+| The Domain Date Passed | Low | Much | Auto-Renew And Three Reminders In The Calendar | Renew The Same Day, Do Not Delay |
+| Computer Failed | Medium | Medium | Daily Backup, Full Copy On USB Once A Week | [Restore](../06-Security/04-backup-aur-wapsi.md) |
+| Trademark Claim On The Name | Low | Much | Search And Lawyer's Opinion, Along With The Domain | Do Not Reply Without Asking The Lawyer |
+| The Law Changed (DPDP, IT Rules) | Certain, In 2027 | Medium | Look At The Policy Again In April 2027 | Talk To A Lawyer Once |
+| Few Readers Came From Google | Medium | Medium | Two Channels And Readers Who Come By Name | Remove Thin Pages, Do Not Use New Tricks |
+| AdSense Refused | Medium | Medium | Apply Only After 30 To 50 Full Posts | Fix The Reason And Apply Again; Do Not Rest The Expenses On This Earning |
+| Virus In The Computer With The Panel | Medium | Much | Windows Updates, Lock On The Folder, Keep The USB Taken Out | Turn Off The Internet, [Hack Steps](../06-Security/03-hack-ho-jaye-to.md) |
+| A Government Site's Address Changed | Certain, Many Times | Medium | Check Links Once A Week | Remove The Old Link The Same Day |
+| Telegram Or WhatsApp Closed For Some Days | Medium | Little | Always Two Channels, Site Address In Every Message | Information On The Other Channel And The Site |
+| The Site's Name Or Channel Got Shut Down | Low | Much | No Copying, Link To The Source, Reply To A Complaint Within 24 Hours | Lawyer, And [Replies To Complaints](../05-Legal/02-shikayat-aaye-to.md) |
+| Heavy Crowd On Result Day | Medium | Little | Ready Pages Go Directly From Cloudflare, No Server Of Ours In Between | Look At cloudflarestatus.com, Give The Government Link On The Channel |
+| You Cannot Work For Some Days | Certain, Some Time Or Other | Little | Closed Recruitments Are Removed By Themselves On The Reader's Phone | On Return First Look At The "Closing In 7 Days" List |
 
-बचाव में जो प्रोग्राम का काम है वह Claude का है; खाते, कंप्यूटर, वकील और USB आपके हाथ में हैं।
+The Part Of Prevention That Is The Program's Job Is Claude's; Accounts, Computer, Lawyer And USB Are In Your Hands.
 
-हर तीन महीने पर यह सूची पढ़ें और "कितना संभव" बदलें।
+Read This List Every Three Months And Change "How Likely".
 
-## महीने का हिसाब
+## Monthly Account
 
-साइट खुलने के बाद हर महीने की 1 तारीख को एक पंक्ति भरें। पहले 30 दिन के नंबर ही आपकी शुरुआती लकीर हैं; लक्ष्य उसके बाद लिखें। नंबर का अर्थ और स्रोत: [GROWTH_AND_MONEY](../docs/GROWTH_AND_MONEY.md)।
+After The Site Opens, Fill One Line On The 1st Of Every Month. The Numbers Of The First 30 Days Are Your Starting Line; Write Targets After That. Meaning And Source Of The Numbers: [GROWTH_AND_MONEY](../docs/GROWTH_AND_MONEY.md).
 
-| महीना | नई पोस्ट | गलत तारीख की शिकायत (लक्ष्य 0) | Google में दिखे | Google से क्लिक | चैनल के लोग | कमाई ₹ | खर्च ₹ | बचा ₹ | एक बात जो अगले महीने बदलनी है |
+| Month | New Posts | Complaints Of Wrong Date (Target 0) | Seen In Google | Clicks From Google | People On Channels | Earning ₹ | Expense ₹ | Saved ₹ | One Thing To Change Next Month |
 |---|---|---|---|---|---|---|---|---|---|
 | | | | | | | | | | |

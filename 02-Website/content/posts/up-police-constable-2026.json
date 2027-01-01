@@ -5,18 +5,18 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "UP Police Constable 2026: सिपाही के 2954 पद, Form 10 जनवरी 2027 तक",
-  "titleHi": "आरक्षी नागरिक पुलिस और आरक्षी विशेष सुरक्षा बल, सीधी भर्ती 2026",
+  "title": "UP Police Constable 2026: 2954 Posts, form until 10 January 2027",
+  "subtitle": "Constable Civil Police and Constable Special Security Force, direct recruitment 2026",
   "shortTitle": "UP Police Constable 2026",
-  "org": "उत्तर प्रदेश पुलिस भर्ती एवं प्रोन्नति बोर्ड (UPPRPB)",
-  "advtNo": "पीआरपीबी-बी (आरक्षी संवर्ग)-18/2026",
+  "org": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+  "advtNo": "PRPB-B (Arakshi Samvarg)-18/2026",
   "state": "uttar-pradesh",
   "quals": [
     "12th"
   ],
   "exam": "up-police-constable-2026",
   "totalPosts": 2954,
-  "summary": "UP पुलिस में सिपाही के 2954 पदों का Online Form 11 दिसंबर 2026 से 10 जनवरी 2027 तक भरा जाएगा। नागरिक पुलिस के 2060 पद पुरुष और महिला दोनों के लिए हैं, विशेष सुरक्षा बल के 894 पद सिर्फ पुरुषों के लिए। 12वीं पास होना ज़रूरी है।",
+  "summary": "The online form for 2954 constable posts in UP Police can be filled in from 11 December 2026 to 10 January 2027. The 2060 posts of the Civil Police are for both men and women; the 894 posts of the Special Security Force are only for men. You must have passed 12th.",
   "dates": {
     "applyStart": "2026-12-11",
     "applyEnd": "2027-01-10",
@@ -29,43 +29,43 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "जमा की हुई Fee का समायोजन",
-      "text": "13 जनवरी 2027 तक। इसका मतलब Notice में नहीं समझाया है। नई Fee 10 जनवरी 2027 तक ही जमा करें, उसके बाद जमा की तो Form नहीं माना जाएगा"
+      "label": "Adjustment of a fee already paid",
+      "text": "Until 13 January 2027. The notice does not explain this. Pay a new fee only until 10 January 2027; if paid later, the form is not accepted"
     },
     {
-      "label": "लिखित परीक्षा और Admit Card",
-      "text": "तारीख अभी नहीं आई; बोर्ड की Website पर आएगी"
+      "label": "Written exam and Admit Card",
+      "text": "No date yet; it will come on the website of the Board"
     }
   ],
   "fees": [
     {
-      "label": "सामान्य, EWS और OBC",
+      "label": "General, EWS and OBC",
       "amount": "₹500"
     },
     {
-      "label": "SC और ST",
+      "label": "SC and ST",
       "amount": "₹400"
     }
   ],
-  "feeNote": "Fee डेबिट कार्ड, क्रेडिट कार्ड, इंटरनेट बैंकिंग या UPI से जमा होती है। जमा Fee किसी भी हालत में वापस नहीं होती।",
+  "feeNote": "The fee is paid by debit card, credit card, internet banking or UPI. A paid fee is not returned in any case.",
   "age": {
     "asOn": "2026-07-01",
     "maxOn": "",
     "min": 18,
     "max": null,
-    "note": "ऊपरी सीमा: पुरुष 22 साल से कम, महिला 25 साल से कम। पुरुष का जन्म 2 जुलाई 2004 से 1 जुलाई 2008 के बीच का हो। महिला का जन्म 2 जुलाई 2001 से 1 जुलाई 2008 के बीच का हो। UP के मूल निवासी SC, ST, OBC और UP के राज्य कर्मचारियों को 5 साल की छूट है। UP के भूतपूर्व सैनिकों को सेना की सेवा घटाने के बाद 3 साल की छूट मिलती है।"
+    "note": "Upper limit: men under 22 years, women under 25 years. Men must be born between 2 July 2004 and 1 July 2008. Women must be born between 2 July 2001 and 1 July 2008. SC, ST, OBC who are original residents of UP, and state employees of UP, get 5 years of relaxation. Ex-servicemen of UP get 3 years of relaxation after their army service is deducted."
   },
   "tables": [
     {
-      "title": "किस वर्ग के कितने पद",
+      "title": "Posts for each category",
       "head": [
-        "वर्ग",
-        "नागरिक पुलिस (पुरुष और महिला)",
-        "विशेष सुरक्षा बल (सिर्फ पुरुष)"
+        "Category",
+        "Civil Police (men and women)",
+        "Special Security Force (men only)"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "825",
           "360"
         ],
@@ -90,223 +90,202 @@
           "89"
         ],
         [
-          "कुल",
+          "Total",
           "2060",
           "894"
         ]
       ]
     },
     {
-      "title": "जन्मतिथि किस तारीख से किस तारीख तक",
+      "title": "Birth date from which day to which day",
       "head": [
-        "वर्ग",
-        "पुरुष",
-        "महिला"
+        "Category",
+        "Men",
+        "Women"
       ],
       "rows": [
         [
-          "सामान्य और EWS",
-          "2-7-2004 से 1-7-2008",
-          "2-7-2001 से 1-7-2008"
+          "General and EWS",
+          "2-7-2004 to 1-7-2008",
+          "2-7-2001 to 1-7-2008"
         ],
         [
-          "SC, ST, OBC और UP के राज्य कर्मचारी",
-          "2-7-1999 से 1-7-2008",
-          "2-7-1996 से 1-7-2008"
+          "SC, ST, OBC and state employees of UP",
+          "2-7-1999 to 1-7-2008",
+          "2-7-1996 to 1-7-2008"
         ]
       ]
     },
     {
-      "title": "लिखित परीक्षा: 150 सवाल, 300 अंक, 2 घंटे (OMR पर)",
+      "title": "Written exam: 150 questions, 300 marks, 2 hours (on OMR)",
       "head": [
-        "विषय",
-        "क्या आता है"
+        "Subject",
+        "What is asked"
       ],
       "rows": [
         [
-          "सामान्य ज्ञान",
-          "विज्ञान, इतिहास, संविधान, अर्थव्यवस्था, भूगोल, UP की जानकारी, मानवाधिकार, साइबर क्राइम, करंट अफेयर्स"
+          "General knowledge",
+          "Science, history, Constitution, economy, geography, facts about UP, human rights, cyber crime, current affairs"
         ],
         [
-          "सामान्य हिंदी",
-          "वर्णमाला, संधि, समास, मुहावरे, रस, छंद, अलंकार, अपठित बोध, कवि और रचनाएँ"
+          "General Hindi",
+          "Alphabet, joining of sounds (sandhi), compound words (samas), idioms, ras, chhand, alankar, reading an unseen passage, poets and their works"
         ],
         [
-          "संख्यात्मक और मानसिक योग्यता",
-          "संख्या पद्धति, भिन्न, अनुपात, प्रतिशत, ब्याज, लाभ-हानि, औसत, समय और दूरी, क्षेत्रमिति"
+          "Numerical and mental ability",
+          "Number system, fractions, ratio, percentage, interest, profit and loss, average, time and distance, mensuration"
         ],
         [
-          "मानसिक अभिरुचि, बुद्धिलब्धि और तार्किक क्षमता",
-          "श्रृंखला, कोडिंग, दिशा, रक्त संबंध, वेन आरेख, तर्क के सवाल"
+          "Mental aptitude, IQ and reasoning ability",
+          "Series, coding, direction, blood relations, Venn diagram, reasoning questions"
         ]
       ]
     },
     {
-      "title": "पास होने के लिए कम से कम कितने प्रतिशत",
+      "title": "Minimum percentage needed to pass",
       "head": [
-        "वर्ग",
-        "लिखित परीक्षा में"
+        "Category",
+        "In the written exam"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "30%"
         ],
         [
-          "EWS और OBC",
+          "EWS and OBC",
           "25%"
         ],
         [
-          "SC और ST",
+          "SC and ST",
           "20%"
         ]
       ]
     },
     {
-      "title": "शारीरिक नाप",
+      "title": "Physical measurement",
       "head": [
-        "नाप",
-        "सामान्य, OBC, SC",
+        "Measurement",
+        "General, OBC, SC",
         "ST"
       ],
       "rows": [
         [
-          "पुरुष की ऊँचाई",
-          "168 सेमी",
-          "160 सेमी"
+          "Height of men",
+          "168 cm",
+          "160 cm"
         ],
         [
-          "पुरुष का सीना",
-          "79 सेमी, फुलाकर 84 सेमी",
-          "77 सेमी, फुलाकर 82 सेमी"
+          "Chest of men",
+          "79 cm, 84 cm when expanded",
+          "77 cm, 82 cm when expanded"
         ],
         [
-          "महिला की ऊँचाई",
-          "152 सेमी",
-          "147 सेमी"
+          "Height of women",
+          "152 cm",
+          "147 cm"
         ],
         [
-          "महिला का वजन",
-          "कम से कम 40 किलो",
-          "कम से कम 40 किलो"
+          "Weight of women",
+          "At least 40 kg",
+          "At least 40 kg"
         ]
       ]
     },
     {
-      "title": "दौड़",
+      "title": "Run",
       "head": [
-        "किसके लिए",
-        "कितनी दूरी",
-        "कितने समय में"
+        "For whom",
+        "Distance",
+        "In how much time"
       ],
       "rows": [
         [
-          "पुरुष",
-          "4.8 किलोमीटर",
-          "25 मिनट"
+          "Men",
+          "4.8 kilometres",
+          "25 minutes"
         ],
         [
-          "महिला",
-          "2.4 किलोमीटर",
-          "14 मिनट"
+          "Women",
+          "2.4 kilometres",
+          "14 minutes"
         ]
       ]
     }
   ],
   "selection": [
-    "लिखित परीक्षा: OMR पर, हर सही जवाब के 2 अंक। Notice में गलत जवाब पर अंक कटने की कोई बात नहीं लिखी है। परीक्षा की पूरी प्रक्रिया बोर्ड बाद में Website पर डालेगा।",
-    "कागज़ों की जाँच और शारीरिक नाप: यह सिर्फ पास करना होता है, अंक नहीं जुड़ते।",
-    "दौड़: यह भी सिर्फ पास करनी होती है। तय समय में पूरी न हुई तो भर्ती से बाहर।",
-    "अंतिम सूची लिखित परीक्षा के अंक और Form में दी गई पद की पसंद से बनती है। इसके बाद मेडिकल और चरित्र की जाँच होती है। प्रतीक्षा सूची नहीं बनती।"
+    "Written exam: on OMR, 2 marks for each right answer. The notice says nothing about cutting marks for a wrong answer. The Board will put the full exam process on its website later.",
+    "Check of papers and physical measurement: you only have to pass this, no marks are added.",
+    "Run: you only have to pass this too. If you do not finish it in the fixed time, you are out of the recruitment.",
+    "The final list is made from the written exam marks and the choice of posts given in the form. After that come the medical and the character check. There is no waiting list."
   ],
   "howTo": [
-    "बोर्ड की Website uppbpb.gov.in से OTR का Page खोलें और एक बार पंजीकरण (OTR) करें। मोबाइल नंबर और ईमेल अपना ही दें, ये बाद में नहीं बदलते।",
-    "पहचान की जाँच डिजिलॉकर से होगी। आधार में सही मोबाइल नंबर पहले से जुड़वा लें।",
-    "OTR की आईडी और पासवर्ड, आधार या डिजिलॉकर से Login करके भर्ती का Form भरें।",
-    "पुरुष उम्मीदवार पदों की पसंद का क्रम चुनें। यह बाद में नहीं बदलता। महिलाओं के लिए सिर्फ नागरिक पुलिस का पद है।",
-    "Photo Form भरते समय कैमरे से उसी वक्त ली जाती है। टोपी, मास्क या वर्दी पहनकर Photo न लें। चश्मा हो तो उस पर रोशनी न चमके।",
-    "जो प्रमाणपत्र डिजिलॉकर पर हैं, उन्हें डिजिलॉकर से ही Upload करना है। बाकी को स्कैन करके Upload करें। Last Date के बाद कोई कागज़ नहीं लिया जाएगा।",
-    "सफेद कागज़ पर 50 x 20 मिमी के डिब्बे के अंदर काले पेन से चलती लिखावट में Signature करें और Upload करें। अलग-अलग बड़े अक्षरों में नहीं।",
-    "Fee भरने से पहले पूरा Form जाँच लें। Fee जमा होने के बाद कुछ नहीं बदल सकते।",
-    "जमा करने के बाद Print निकालकर रखें।"
+    "Open the OTR page from the website of the Board, uppbpb.gov.in, and register once (OTR). Give only your own mobile number and email; these cannot be changed later.",
+    "Identity is checked through DigiLocker. Get the right mobile number linked to your Aadhaar beforehand.",
+    "Log in with the OTR ID and password, Aadhaar or DigiLocker and fill in the recruitment form.",
+    "Men choose the order of the posts. It cannot be changed later. For women there is only the Civil Police post.",
+    "The photo is taken live by camera while you fill in the form. Do not take the photo with a cap, mask or uniform on. If you wear glasses, no light must shine on them.",
+    "Certificates that are on DigiLocker must be uploaded from DigiLocker itself. Scan and upload the others. No paper is taken after the Last Date.",
+    "Sign with a black pen in running handwriting inside a box of 50 x 20 mm on white paper and upload it. Not in separate capital letters.",
+    "Check the whole form before you pay the fee. Nothing can be changed after the fee is paid.",
+    "After submitting, keep a print."
   ],
   "documents": [
-    "10वीं और 12वीं की मार्कशीट या प्रमाणपत्र",
-    "जाति प्रमाणपत्र, UP सरकार के तय प्रारूप में (SC, ST, OBC)",
-    "OBC और EWS का प्रमाणपत्र 1 अप्रैल 2026 से Form की Last Date के बीच बना हो",
-    "आरक्षण लेने वालों के लिए UP का मूल निवास प्रमाणपत्र",
-    "सरकारी नौकरी में हों तो विभाग का अनापत्ति पत्र (NOC)",
-    "Signature: JPG, 140 x 60 पिक्सेल, 30 से 50 KB",
-    "होमगार्ड आरक्षण के लिए 3 साल या ज़्यादा की लगातार सेवा का प्रमाणपत्र",
-    "NCC \"बी\", DOEACC/NIELIT \"ओ\" लेवल या प्रादेशिक सेना का प्रमाणपत्र, अगर हो"
+    "10th and 12th marksheets or certificates",
+    "Caste certificate, in the format fixed by the UP government (SC, ST, OBC)",
+    "The OBC and EWS certificate must be made between 1 April 2026 and the Last Date of the form",
+    "UP domicile certificate for those who claim reservation",
+    "No objection certificate (NOC) of the department if you are in a government job",
+    "Signature: JPG, 140 x 60 pixels, 30 to 50 KB",
+    "For home guard reservation, a certificate of 3 years or more of continuous service",
+    "NCC \"B\", DOEACC/NIELIT \"O\" level or Territorial Army certificate, if you have one"
   ],
-  "body": "## Form भरने से पहले ये बातें देख लें\n- 12वीं पास होना आवेदन के समय ज़रूरी है। 12वीं की परीक्षा दे रहे या Result का इंतज़ार कर रहे उम्मीदवार नहीं भर सकते।\n- आरक्षण और उम्र की छूट सिर्फ UP के मूल निवासी को मिलती है। महिलाओं के 20% आरक्षण में किसी भी राज्य की महिला पर विचार होता है।\n- महिला उम्मीदवार का जाति प्रमाणपत्र पिता के पक्ष का ही माना जाता है।\n- SC, ST, OBC और EWS का केंद्र सरकार वाले प्रारूप का प्रमाणपत्र यहाँ नहीं चलता। क्रीमी लेयर वाले OBC को आरक्षण नहीं मिलता।\n- एक उम्मीदवार एक ही Form भरे। एक से ज़्यादा भरे तो सिर्फ आखिरी वाला गिना जाएगा।\n- बराबर अंक होने पर पहले \"ओ\" लेवल, फिर प्रादेशिक सेना में 2 साल, फिर NCC \"बी\" वाले को रखा जाता है। इसके बाद ज़्यादा उम्र वाले को। इनके अलग से अंक नहीं मिलते।\n- लिखित परीक्षा समेत किसी भी चरण में वर्दी पहनकर न जाएँ, वरना शामिल नहीं होने देंगे।\n- परीक्षा से पहले पदों की संख्या बदल सकती है।\n\n## कौन नहीं चुना जाएगा\n- शारीरिक रूप से विकलांग उम्मीदवार इस भर्ती के लिए योग्य नहीं हैं।\n- सरकारी नौकरी से बर्खास्त या नैतिक अपराध में सज़ा पाए लोग।\n- जिनके एक से ज़्यादा पति या पत्नी जीवित हैं, या जिन्होंने ऐसे व्यक्ति से शादी की है जिसका पति या पत्नी पहले से जीवित है।\n\n## वेतन\nपे लेवल 3, यानी ₹21,700 से ₹69,100।\n\n## मदद\nबोर्ड का हेल्पलाइन नंबर 18009110005 है। यह Form की Last Date तक सुबह 10 से शाम 7 बजे तक चलता है।",
-  "en": {
-    "title": "UP Police Constable 2026: 2954 posts, last date 10 January 2027",
-    "org": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
-    "lead": "The online form for 2954 constable posts in UP Police is open from 11 December 2026 to 10 January 2027. The 2060 posts of the Civil Police are for both men and women; the 894 posts of the Special Security Force are only for men. You must have passed 12th.",
-    "points": [
-      "Civil Police has 2060 posts: 825 unreserved, 432 SC, 41 ST, 556 OBC and 206 EWS. Special Security Force has 894 posts: 360 unreserved, 187 SC, 17 ST, 241 OBC and 89 EWS. Women can apply only for the Civil Police. The number of posts can change before the exam.",
-      "You must have passed 12th at the time of applying and have the marksheet or certificate with you. If you are taking the 12th exam now or waiting for the result, you cannot apply.",
-      "The notice does not say that you must be a resident of UP to apply. But reservation and age relaxation are only for people whose original home (domicile) is UP. Only in the 20% reservation for women are women of any state considered. OBC candidates of the creamy layer do not get reservation.",
-      "Men must be under 22 and women under 25 on 1 July 2026; the minimum is 18. General and EWS: men born from 2 July 2004 and women from 2 July 2001, both up to 1 July 2008. SC, ST and OBC of UP and state employees of UP get 5 years of relaxation: men born from 2 July 1999 and women from 2 July 1996, up to the same last day. Ex-servicemen of UP get 3 years after their army service is deducted.",
-      "The fee is ₹500 for General, EWS and OBC, and ₹400 for SC and ST. Pay by debit card, credit card, internet banking or UPI. The fee is never returned. If you pay after 10 January 2027, the form is not accepted; the notice also gives 13 January 2027 for the adjustment of a fee already paid, but does not explain it. Check the whole form before paying, because nothing can be changed after the fee is paid.",
-      "Selection: written exam, then document check and physical measurement, then the run. These two stages only have to be passed; no marks are added. If you do not finish the run in the fixed time, you are out. The final list is made from the written marks and the post preference in your form. Then come the medical and character checks. There is no waiting list.",
-      "The written exam is on an OMR sheet: 150 questions, 300 marks, 2 hours. It covers general knowledge, general Hindi, numerical and mental ability, and mental aptitude, IQ and reasoning. Each right answer gives 2 marks; the notice says nothing about cutting marks for a wrong answer. Minimum needed in this exam: unreserved 30%, EWS and OBC 25%, SC and ST 20%.",
-      "Men need a height of 168 cm and a chest of 79 cm, 84 cm when expanded (ST: 160 cm, and 77 cm, 82 cm when expanded). Women need a height of 152 cm (ST: 147 cm) and a weight of at least 40 kg. Men run 4.8 km in 25 minutes and women 2.4 km in 14 minutes.",
-      "Open the OTR page from uppbpb.gov.in and complete the one-time registration (OTR). Give your own mobile number and email, as they cannot be changed later. Identity is checked through DigiLocker, so get the right mobile number linked to Aadhaar first. Then log in, fill the form, pay the fee and keep a print. Men also choose the order of posts, which cannot be changed later. Fill only one form; if you fill more, only the last one counts.",
-      "The photo is taken by camera while you fill the form: no cap, mask or uniform, and no light shining on glasses. Sign in running handwriting, not in separate capital letters, with a black pen inside a box of 50 x 20 mm on white paper. The signature file must be JPG, 140 x 60 pixels, 30 to 50 KB.",
-      "Keep ready the 10th and 12th marksheets or certificates and, for reservation, the UP domicile certificate and the caste certificate in the format of the UP government; the Central Government format is not accepted here for SC, ST, OBC or EWS. OBC and EWS certificates must be made between 1 April 2026 and the last date of the form. For women, only a caste certificate from the father's side counts. If you are in a government job, you need an NOC.",
-      "Certificates that are on DigiLocker must be uploaded from DigiLocker; scan and upload the others. No paper is accepted after the last date. When marks are equal, DOEACC/NIELIT \"O\" level comes first, then 2 years in the Territorial Army, then NCC \"B\", and then the older candidate; these give no extra marks. Home guard reservation needs a certificate of 3 years or more of continuous service.",
-      "Not eligible: candidates with a physical disability, people dismissed from a government job or punished for a moral offence, and people who have more than one living husband or wife or who married a person who already had a living husband or wife. Do not go to the exam or any other stage in uniform, or you will not be allowed to take part.",
-      "The date of the written exam and the admit card has not come yet, and the full exam procedure will also come later on the board's website. Pay is Pay Level 3, ₹21,700 to ₹69,100. The board's helpline is 18009110005, from 10 am to 7 pm up to the last date of the form."
-    ]
-  },
+  "body": "## Check these things before you fill in the form\n- You must have passed 12th when you apply. Candidates who are taking the 12th exam or waiting for the result cannot apply.\n- Reservation and age relaxation are only for original residents of UP. In the 20% reservation for women, women of any state are considered.\n- For a woman, only a caste certificate from her father's side is accepted.\n- SC, ST, OBC and EWS certificates in the Central Government format are not accepted here. OBC of the creamy layer get no reservation.\n- One candidate must fill in only one form. If you fill in more than one, only the last one counts.\n- If marks are equal, the \"O\" level comes first, then 2 years in the Territorial Army, then NCC \"B\". After that the older candidate. These give no extra marks.\n- Do not come in uniform at any stage, including the written exam, or you will not be allowed to take part.\n- The number of posts can change before the exam.\n\n## Who will not be selected\n- Candidates with a physical disability are not eligible for this recruitment.\n- People dismissed from a government job or punished for a moral offence.\n- People who have more than one living husband or wife, or who married a person who already has a living husband or wife.\n\n## Pay\nPay Level 3, that is, ₹21,700 to ₹69,100.\n\n## Help\nThe helpline number of the Board is 18009110005. It works from 10 am to 7 pm until the Last Date of the form.",
   "links": [
     {
       "kind": "apply",
-      "label": "OTR और Online Form",
+      "label": "OTR and online form",
       "url": "https://www.upprpb.in/#/auth/landing",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, 34 पन्ने (PDF)",
+      "label": "Full notice, 34 pages (PDF)",
       "url": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "UP पुलिस भर्ती बोर्ड के Notice",
+      "label": "Notices of the UP Police recruitment board",
       "url": "https://uppbpb.gov.in/Home/Notice",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या दूसरे राज्य के लोग Form भर सकते हैं?",
-      "a": "Notice में आवेदन के लिए UP का निवासी होना ज़रूरी नहीं लिखा है। आरक्षण और उम्र की छूट UP के मूल निवासी को ही मिलती है। सिर्फ महिलाओं के 20% आरक्षण में दूसरे राज्यों की महिलाओं पर भी विचार होता है।"
+      "q": "Can people from other states apply?",
+      "a": "The notice does not say that you must be a resident of UP to apply. Reservation and age relaxation are only for original residents of UP. Only in the 20% reservation for women are women of other states considered too."
     },
     {
-      "q": "क्या 12वीं में पढ़ रहे छात्र Form भर सकते हैं?",
-      "a": "नहीं। आवेदन के समय 12वीं की मार्कशीट या प्रमाणपत्र पास होना चाहिए।"
+      "q": "Can students who are now in 12th apply?",
+      "a": "No. You must have the 12th marksheet or certificate with you when you apply."
     },
     {
-      "q": "महिलाएँ किन पदों के लिए भर सकती हैं?",
-      "a": "सिर्फ नागरिक पुलिस के 2060 पदों के लिए। विशेष सुरक्षा बल के 894 पद पुरुषों के हैं।"
+      "q": "For which posts can women apply?",
+      "a": "Only for the 2060 posts of the Civil Police. The 894 posts of the Special Security Force are for men."
     },
     {
-      "q": "क्या Fee के बाद Form में सुधार होगा?",
-      "a": "नहीं। Notice के मुताबिक Fee जमा होने के बाद Form में कोई बदलाव नहीं हो सकता।"
+      "q": "Can the form be corrected after the fee is paid?",
+      "a": "No. According to the notice nothing in the form can be changed after the fee is paid."
     }
   ],
   "sources": [
     {
-      "name": "UP पुलिस भर्ती बोर्ड की विज्ञप्ति 18/2026, 10-12-2026",
+      "name": "Press notice 18/2026 of the UP Police recruitment board, 10-12-2026",
       "url": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf"
     },
     {
-      "name": "UP पुलिस भर्ती बोर्ड की वेबसाइट",
+      "name": "Website of the UP Police recruitment board",
       "url": "https://uppbpb.gov.in/"
     }
   ],

@@ -1,91 +1,91 @@
-# सुरक्षा: साइट शुरू करने से पहले
+# Security: Before Starting The Site
 
-वेबसाइट पर कोई एडमिन पेज, लॉगिन या डेटाबेस है ही नहीं। इसलिए हैकर के लिए असली रास्ते दो बचते हैं: **आपका कंप्यूटर** और **आपके खाते** (ईमेल, डोमेन, GitHub, Cloudflare)। यह सूची उन्हीं दोनों के लिए है।
+The Website Has No Admin Page, Login Or Database At All. So For A Hacker Two Real Paths Remain: **Your Computer** And **Your Accounts** (Email, Domain, GitHub, Cloudflare). This List Is For These Two.
 
-कोई साइट 100% हैक-प्रूफ नहीं होती। हमारा लक्ष्य है कि हमला बहुत मुश्किल हो, नुकसान छोटा हो और साफ साइट जल्दी वापस आ जाए।
+No Site Is 100% Hack-Proof. Our Target Is That An Attack Is Very Hard, The Damage Is Small And A Clean Site Comes Back Quickly.
 
-## 1. यह कंप्यूटर (सबसे ज़रूरी)
+## 1. This Computer (Most Important)
 
-26 दिसंबर 2026 को जाँच में मिला कि यह Windows 10 Home है और इसमें **मई 2026 के बाद के सुरक्षा अपडेट नहीं लगे हैं**। Windows 10 का सामान्य सपोर्ट भी अक्टूबर 2025 में खत्म हो चुका है। मैंने इसमें कुछ बदला नहीं है।
+On 26 December 2026 The Check Found That This Is Windows 10 Home And **Security Updates After May 2026 Are Not Installed** On It. The Normal Support Of Windows 10 Has Also Ended In October 2025. I Have Not Changed Anything In It.
 
-- [x] **Settings → Update & Security → Windows Update** खोलकर सारे अपडेट लगाएँ। (27 दिसंबर 2026: दिसंबर का अपडेट लगा, अनचाहे ऐप रोकने वाला बटन भी चालू। आगे हर महीने देखें।)
-- [ ] कंप्यूटर योग्य हो तो Windows 11 लें। नहीं तो वहीं दिखने वाले **Extended Security Updates (ESU)** में नाम लिखाएँ। यह 12 अक्टूबर 2027 तक चलेगा। नाम लिखाने वाला लिंक तभी दिखता है जब Windows के नए अपडेट लगे हों और आप Administrator खाते में हों; Microsoft खाते से लॉगिन भी माँगा जाएगा ([Microsoft का पन्ना](https://www.microsoft.com/en-in/windows/extended-security-updates))। यह कंप्यूटर अभी ESU में शामिल नहीं लगता, और अपडेट रुकने की सबसे मुमकिन वजह यही है।
-- [ ] ESU का खर्च: कंप्यूटर की settings Microsoft खाते में sync हों तो अलग पैसा नहीं लगता। नहीं तो 1,000 Rewards points या एक बार 30 डॉलर और टैक्स।
-- [ ] **यह काम एडमिन का पासवर्ड बनाने और कोई खाता खोलने से पहले करें।**
-- [ ] **डिस्क पर ताला (Device encryption):** कंप्यूटर चोरी हो जाए तो बिना पासवर्ड कोई डिस्क न पढ़ सके। Windows की खोज में `Device encryption` लिखें। न दिखे तो पहले देखें कि आप Administrator खाते में हैं। वहाँ भी न दिखे तो इस कंप्यूटर में यह सुविधा नहीं है, आगे बढ़ें। दिखे तो इसी क्रम में करें:
-  1. पहले USB पर [पूरी कॉपी](04-backup-aur-wapsi.md) बना लें।
-  2. चालू करें। इसकी **recovery key** आपके Microsoft खाते में जाती है। वहाँ से देखकर उसे कागज़ पर लिख लें।
-  3. key खो गई और Windows ने माँग ली, तो डिस्क आप भी नहीं खोल पाएँगे। इसलिए कागज़ के बिना चालू न करें ([Microsoft की गाइड](https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows))।
-- [ ] वेबसाइट के काम के लिए अलग Windows user बनाएँ (Standard, Administrator नहीं)। हमारे प्रोग्राम उस user में भी चलते हैं। वहाँ पहली बार `3-sab-test-chalayen.bat` चलाकर देख लें कि **sab thik hai** आता है।
-- [ ] उस user में crack सॉफ्टवेयर, गेम mod, अनजान EXE और फालतू ब्राउज़र extension कभी नहीं।
-- [ ] स्क्रीन 5 मिनट में अपने-आप लॉक हो।
-- [ ] ब्राउज़र में पासवर्ड सेव न करें। Password manager रखें (जैसे Bitwarden) और हर जगह अलग पासवर्ड।
+- [X] Open **Settings → Update & Security → Windows Update** And Install All Updates. (27 December 2026: The December Update Was Installed, The Button That Blocks Unwanted Apps Is On Too. Look Every Month From Now.)
+- [ ] If The Computer Qualifies, Take Windows 11. Otherwise Register For **Extended Security Updates (ESU)** That Shows There. It Runs Till 12 October 2027. The Registration Link Shows Only When The New Windows Updates Are Installed And You Are In An Administrator Account; Login With A Microsoft Account Will Also Be Asked ([Microsoft's Page](https://www.microsoft.com/en-in/windows/extended-security-updates)). This Computer Does Not Seem To Be In ESU Yet, And This Is The Most Likely Reason For Updates Stopping.
+- [ ] Cost Of ESU: If The Computer's Settings Sync To A Microsoft Account There Is No Separate Money. Otherwise 1,000 Rewards Points Or 30 Dollars Once Plus Tax.
+- [ ] **Do This Job Before Making The Admin Password And Before Opening Any Account.**
+- [ ] **Lock On The Disk (Device Encryption):** If The Computer Is Stolen, Nobody Can Read The Disk Without The Password. Write `Device encryption` In Windows Search. If It Does Not Show, First See That You Are In An Administrator Account. If It Does Not Show There Either, This Computer Does Not Have This Facility, Go Ahead. If It Shows, Do It In This Order:
+  1. First Make The [Full Copy](04-backup-aur-wapsi.md) On USB.
+  2. Turn It On. Its **Recovery Key** Goes Into Your Microsoft Account. Look At It There And Write It On Paper.
+  3. If The Key Is Lost And Windows Asks For It, Even You Will Not Be Able To Open The Disk. So Do Not Turn It On Without The Paper ([Microsoft's Guide](https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows)).
+- [ ] Make A Separate Windows User For The Website Work (Standard, Not Administrator). Our Programs Run In That User Too. There, Run `3-sab-test-chalayen.bat` Once The First Time And See That **Everything Is Fine** Comes.
+- [ ] In That User Never Crack Software, Game Mods, Unknown EXE Files And Useless Browser Extensions.
+- [ ] The Screen Should Lock By Itself In 5 Minutes.
+- [ ] Do Not Save Passwords In The Browser. Keep A Password Manager (Like Bitwarden) And A Different Password Everywhere.
 
-## 2. खाते, इसी क्रम में
+## 2. Accounts, In This Order
 
-| खाता | क्या करें |
+| Account | What To Do |
 |---|---|
-| **ईमेल** | सिर्फ इस काम का नया ईमेल, जो साइट पर न छपे। Passkey लगाएँ |
-| **डोमेन कंपनी** | दो-स्तर वाला लॉगिन, auto-renew, और transfer/update/delete तीनों lock माँगें |
-| **Cloudflare** | Authenticator ऐप, और हो सके तो **Security Key** (Windows Hello या फोन का फिंगरप्रिंट)। दोनों **My Profile → Authentication** में हैं। Backup code कागज़ पर |
-| **GitHub** | Passkey। Repository **Private** |
-| **Google (AdSense, Search Console)** | वही सुरक्षित ईमेल |
-| **Telegram / WhatsApp चैनल** | Two-step PIN और एक भरोसेमंद दूसरा admin |
+| **Email** | A New Email Only For This Work, Not Printed On The Site. Set Up A Passkey |
+| **Domain Company** | Two-Step Login, Auto-Renew, And Ask For All Three Locks: transfer/update/delete |
+| **Cloudflare** | Authenticator App, And If Possible A **Security Key** (Windows Hello Or The Phone's Fingerprint). Both Are In **My Profile → Authentication**. Backup Codes On Paper |
+| **GitHub** | Passkey. Repository **Private** |
+| **Google (AdSense, Search Console)** | The Same Secure Email |
+| **Telegram / WhatsApp Channel** | Two-Step PIN And One Trusted Second Admin |
 
-- [ ] **गुप्त ईमेल का वापसी वाला रास्ता जाँचें।** उसमें recovery फोन और recovery ईमेल डालें। फिर किसी दूसरे फोन पर "पासवर्ड भूल गए" दबाकर देखें कि कोड सच में आता है। कोड आ जाए तो वहीं रुककर लौट आएँ। जाँच की तारीख [खातों की सूची](../00-Yojana/03-khaton-ki-suchi.md) में लिखें।
-- [ ] **गुप्त ईमेल अपने फोन में जोड़ें और उसकी सूचना चालू रखें।** डोमेन, सर्टिफिकेट और अनजान लॉगिन की चेतावनी वहीं आती है; न देखी तो किसी काम की नहीं। फोन की सेटिंग में ऐसा करें कि लॉक स्क्रीन पर चिट्ठी के अंदर की बात न दिखे।
-- [ ] SMS वाला कोड मत चुनें, SIM की चोरी से टूट जाता है। Passkey या authenticator ऐप लें।
-- [ ] हर खाते के backup code कागज़ पर लिखकर घर में दो अलग जगह रखें। फोटो न खींचें।
+- [ ] **Check The Secret Email's Way Back.** Put A Recovery Phone And Recovery Email In It. Then Press "Forgot Password" On Another Phone And See That The Code Really Comes. Once The Code Comes, Stop There And Come Back. Write The Date Of The Check In The [List Of Accounts](../00-Yojana/03-khaton-ki-suchi.md).
+- [ ] **Add The Secret Email To Your Phone And Keep Its Notifications On.** Warnings Of Domain, Certificate And Unknown Login Come There; If Not Seen They Are Of No Use. In The Phone Settings Make Sure The Inside Of A Letter Does Not Show On The Lock Screen.
+- [ ] Do Not Choose The SMS Code, It Breaks With SIM Theft. Take A Passkey Or Authenticator App.
+- [ ] Write The Backup Codes Of Every Account On Paper And Keep Them In Two Different Places At Home. Do Not Take A Photo.
 
-## 3. फोल्डर पर ताला (एक बार)
+## 3. Lock On The Folder (Once)
 
-जाँच में मिला कि इस कंप्यूटर का **हर Windows खाता** `D:\Research Website` की फाइलें बदल सकता है। यहाँ आपके अलावा दो खाते और चालू हैं: `CodexSandboxOffline` और `CodexSandboxOnline` (ये Codex ऐप के लगते हैं)। नीचे वाला आदेश फोल्डर को सिर्फ आपके खाते, Windows और Administrators तक सीमित करता है।
+The Check Found That **Every Windows Account** Of This Computer Can Change The Files Of `D:\Research Website`. Apart From You Two More Accounts Are Active Here: `CodexSandboxOffline` And `CodexSandboxOnline` (They Seem To Be Of The Codex App). The Command Below Limits The Folder To Your Account, Windows And Administrators Only.
 
-**ऊपर वाला अलग Windows user बनाया है तो** इस हिस्से के आखिर वाला आदेश चलाएँ, यह नहीं। वरना नया user इस फोल्डर को खोल ही नहीं पाएगा।
+**If You Have Made The Separate Windows User Above**, Run The Command At The End Of This Part, Not This One. Otherwise The New User Will Not Be Able To Open This Folder At All.
 
-**यह ताला 27 दिसंबर 2026 को लग चुका है।** दोबारा चलाने की ज़रूरत तभी है जब फोल्डर नई जगह रखें।
+**This Lock Was Put On 27 December 2026.** Running It Again Is Needed Only When You Put The Folder In A New Place.
 
-- [x] अपने अभी वाले (Administrator) खाते में PowerShell खोलकर यह चलाएँ:
+- [X] Open PowerShell In Your Present (Administrator) Account And Run This:
 
 ```powershell
 icacls "D:\Research Website" /inheritance:r /grant:r "${env:USERNAME}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F"
 ```
 
-**असर:** इसके बाद Codex ऐप अपने सुरक्षित (sandbox) तरीके से इस फोल्डर में काम नहीं कर पाएगा। Codex से यहाँ काम करवाना हो तो इसे मत चलाएँ, या बाद में यह चलाकर पहले जैसा कर लें:
+**Effect:** After This The Codex App Will Not Be Able To Work In This Folder In Its Safe (Sandbox) Way. If You Want Codex To Work Here, Do Not Run It, Or Later Run This To Make It As Before:
 
 ```powershell
 icacls "D:\Research Website" /reset
 ```
 
-**अलग user के साथ:** `NAYA-USER` की जगह उस खाते का नाम लिखें। नाम गलत होगा तो आदेश कुछ बदले बिना रुक जाएगा।
+**With A Separate User:** Write That Account's Name In Place Of `NEW-USER`. If The Name Is Wrong The Command Stops Without Changing Anything.
 
 ```powershell
-icacls "D:\Research Website" /inheritance:r /grant:r "${env:USERNAME}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "NAYA-USER:(OI)(CI)M"
+icacls "D:\Research Website" /inheritance:r /grant:r "${env:USERNAME}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "NEW-USER:(OI)(CI)M"
 ```
 
-## 4. एडमिन पैनल
+## 4. Admin Panel
 
-- [ ] पासवर्ड लंबा रखें। चार-पाँच बेमेल शब्द जोड़ना अच्छा तरीका है।
-- [ ] पहली बार मिलने वाले recovery code कागज़ पर लिखें।
-- [ ] काम खत्म होते ही लॉगआउट करें और काली खिड़की बंद करें।
-- [ ] पैनल हमेशा `1-admin-kholen.bat` से खोलें। उसका पता `http://panel-….localhost:4700` जैसा है, जो सिर्फ आपके कंप्यूटर का है और हर बार वही रहता है।
-- [ ] किसी **दूसरे पते** पर एडमिन जैसा पेज दिखे (जैसे सिर्फ `127.0.0.1:4700`), तो पासवर्ड मत डालें। वह नकली पेज हो सकता है।
-- [ ] काली खिड़की में "पैनल नहीं खुला" लिखा आए और पैनल की कोई दूसरी खिड़की खुली न हो, तो कंप्यूटर दोबारा चालू करें।
-- [ ] यह पता किसी को न बताएँ और किसी "tunnel" ऐप से इंटरनेट पर **कभी मत खोलें**।
-- [ ] भेजते समय पैनल कुछ पूछे (नई साइट, बदली सेटिंग, बदला प्रोग्राम), तो पढ़कर ही "सब पढ़ लिया, आगे बढ़ें" दबाएँ, नहीं तो "रुकें"। जो बदलाव आपने नहीं किया, वही हमले का पहला निशान है।
+- [ ] Keep The Password Long. Joining Four Or Five Unrelated Words Is A Good Way.
+- [ ] Write On Paper The Recovery Codes You Get The First Time.
+- [ ] As Soon As The Work Ends, Log Out And Close The Black Window.
+- [ ] Always Open The Panel With `1-admin-kholen.bat`. Its Address Is Like `http://panel-….localhost:4700`, Which Is Only Of Your Computer And Stays The Same Every Time.
+- [ ] If A Page Like The Admin Shows At **Another Address** (Like Only `127.0.0.1:4700`), Do Not Put In The Password. It Can Be A Fake Page.
+- [ ] If "Panel Did Not Open" Is Written In The Black Window And No Other Panel Window Is Open, Restart The Computer.
+- [ ] Do Not Tell This Address To Anyone And **Never Open It** To The Internet Through Any "Tunnel" App.
+- [ ] If The Panel Asks Something While Sending (New Site, Changed Setting, Changed Program), Press "I Have Read Everything, Go On" Only After Reading, Otherwise "Stop". A Change You Did Not Make Is The First Sign Of An Attack.
 
-## 5. साइट लाइव होने के बाद
+## 5. After The Site Is Live
 
-- [ ] Cloudflare में DNSSEC और Certificate Transparency Monitoring चालू
-- [ ] Cloudflare की छह सूचनाएँ और साइट बंद होने की घंटी ([तरीका](../03-Hosting/03-live-hone-ke-baad.md))
-- [ ] [हैक हो जाए तो](03-hack-ho-jaye-to.md) वाला कागज़ प्रिंट करके रखें
-- [ ] [बैकअप](04-backup-aur-wapsi.md) एक बार वापस लाकर देखें
+- [ ] DNSSEC And Certificate Transparency Monitoring On In Cloudflare
+- [ ] Cloudflare's Six Notifications And The Site-Down Alarm ([Method](../03-Hosting/03-live-hone-ke-baad.md))
+- [ ] Print And Keep The [If Hacked](03-hack-ho-jaye-to.md) Paper
+- [ ] Bring The [Backup](04-backup-aur-wapsi.md) Back Once And See
 
-## कभी मत करें
+## Never Do
 
-- किसी को पासवर्ड, OTP या "remote access" (AnyDesk, TeamViewer) देना, चाहे वह खुद को Google, AdSense या Cloudflare का बताए
-- WordPress, मुफ्त की चोरी वाली theme, popup/redirect वाले विज्ञापन
-- अपने ही विज्ञापन पर click करना या करवाना
-- किसी के कहने पर साइट में कोई `<script>` चिपकाना
+- Giving Anyone A Password, OTP Or "Remote Access" (AnyDesk, TeamViewer), Even If They Say They Are From Google, AdSense Or Cloudflare
+- WordPress, Free Stolen Themes, popup/redirect Advertisements
+- Clicking Or Getting Others To Click Your Own Advertisements
+- Pasting Any `<script>` Into The Site At Someone's Word
 
-पूरी रिसर्च और स्रोत: [रिपोर्ट 06](../01-Research/06-security-research.md)। पैनल को दुनिया भर में माने जाने वाले सुरक्षा के नियमों से मिलाया गया है: [वह सूची](05-asvs.md)
+Full Research And Sources: [Report 06](../01-Research/06-security-research.md). The Panel Has Been Checked Against Security Rules Accepted All Over The World: [That List](05-asvs.md)

@@ -1,47 +1,47 @@
-# अगर फॉर्म दर्पण मेरा होता: क्या करता, किस क्रम में (1 जनवरी 2027)
+# If FormDarpan Were Mine: What I Would Do, In What Order (1 January 2027)
 
-एक वाक्य में: **अब नई चीज़ें बनाना कम करता और साइट को इंटरनेट पर लाने में लगता।** साइट, पैनल और रोज़ का काम तैयार हैं; पढ़ने वाला अभी एक भी नहीं है।
+In One Sentence: **I Would Now Build Fewer New Things And Get Busy Bringing The Site Onto The Internet.** The Site, Panel And Daily Work Are Ready; There Is Not A Single Reader Yet.
 
-## 1. जो मैं अपने हिसाब से आज ही कर देता, और कर दिया
+## 1. What I Would Do Today By My Own Judgement, And Have Done
 
-| क्या | क्यों |
+| What | Why |
 |---|---|
-| सरकारी लिंक हर रात अपने आप जाँचना | पहले बटन दबाना पड़ता था। आज की जाँच में तीन भर्तियों का नोटिस सरकारी साइट से हटा मिला |
-| हटे हुए नोटिस वाली भर्तियाँ छिपाना (RGNAU की 2, जादवपुर की 1) | बिना नोटिस की भर्ती पर फॉर्म भरवाना गलत है |
-| खतरे वाली साइटों पर खोजने वाले प्रोग्राम को भी रोकना | पहले सूची सिर्फ छापते समय रोकती थी, खोलते समय नहीं |
-| GitHub पर हर हफ्ते कोड की सुरक्षा जाँच (CodeQL) | नई कमज़ोरी का पता अपने आप चले |
-| रोज़ के काम के नियम सुधारना | एक समय में एक ही चक्कर; शर्तें "सब" हैं या "कोई एक", यह नोटिस की लाइन से तय हो |
+| Checking Government Links By Itself Every Night | Earlier A Button Had To Be Pressed. In Today's Check The Notice Of Three Recruitments Was Found Removed From The Government Site |
+| Hiding Recruitments Whose Notice Was Removed (2 Of RGNAU, 1 Of Jadavpur) | Getting A Form Filled For A Recruitment Without A Notice Is Wrong |
+| Blocking The Searching Program Too On Dangerous Sites | Earlier The List Blocked Only At Publishing, Not At Opening |
+| A Weekly Security Check Of The Code On GitHub (CodeQL) | A New Weakness Is Found By Itself |
+| Improving The Rules Of The Daily Work | One Round At A Time; Whether The Conditions Are "All" Or "Any One" Is Decided By The Line Of The Notice |
 
-## 2. इस हफ्ते: डोमेन
+## 2. This Week: Domain
 
-**पैसा कटने से नाम आपका नहीं हो जाता। रजिस्टर में दर्ज होने तक formdarpan.com कोई और भी ले सकता है।** इसलिए:
+**Money Being Cut Does Not Make The Name Yours. Until It Is Entered In The Register, Anyone Else Can Take formdarpan.com.** So:
 
-1. Cloudflare को सीमा दें: 3 जनवरी तक रजिस्टर में दिखे, नहीं तो पैसा वापस।
-2. तब तक न हो तो वही नाम किसी दूसरे रजिस्ट्रार से लें। पहले Cloudflare का ऑर्डर लिखकर रद्द कराएँ, ताकि दो बार पैसा न लगे।
-3. मिलते ही: Auto-renew चालू, खाते पर 2FA, फिर contact@formdarpan.com।
+1. Give Cloudflare A Limit: It Should Show In The Register By 3 January, Otherwise Money Back.
+2. If Not By Then, Take The Same Name From Another Registrar. First Get The Cloudflare Order Cancelled In Writing, So That Money Is Not Spent Twice.
+3. As Soon As You Get It: Auto-Renew On, 2FA On The Account, Then contact@formdarpan.com.
 
-## 3. साइट खोलना, इसी क्रम में
+## 3. Opening The Site, In This Order
 
-1. पेन ड्राइव पर ताले वाली कॉपी ([कैसे](../06-Security/04-backup-aur-wapsi.md))। कोड और भर्तियाँ GitHub पर हैं, पर पैनल का लॉगिन और निजी कागज़ नहीं।
-2. Trademark खोज और वकील से एक बात ([05-Legal/01](../05-Legal/01-launch-se-pehle.md))।
-3. Host पर trial पता, वहाँ जाँच, वापस लौटने का अभ्यास, फिर असली पता ([03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md))।
-4. उसी दिन Google Search Console और Bing में sitemap।
+1. A Locked Copy On The Pen Drive ([How](../06-Security/04-backup-aur-wapsi.md)). The Code And Recruitments Are On GitHub, But The Panel Login And Private Papers Are Not.
+2. Trademark Search And One Talk With A Lawyer ([05-Legal/01](../05-Legal/01-launch-se-pehle.md)).
+3. A Trial Address On The Host, Check There, Practice Of Going Back, Then The Real Address ([03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md)).
+4. The Same Day The Sitemap In Google Search Console And Bing.
 
-## 4. पहले 30 दिन
+## 4. First 30 Days
 
-- हर दिन एक ही काम पक्का: नई भर्तियाँ और सही तारीखें। गिनती बढ़ाने से ज़्यादा ज़रूरी है कि एक भी तारीख गलत न हो।
-- हफ्ते में 3 से 5 पूरी पोस्ट, उन्हीं भर्तियों की जिन्हें सबसे ज़्यादा लोग खोजते हैं।
-- पाँच असली छात्रों को फोन देकर देखना कि वे अपनी Job ढूँढ पाते हैं या नहीं। यह काम कोई प्रोग्राम नहीं कर सकता।
-- एक भरोसे का दूसरा आदमी, जो आपके न रहने पर साइट देख सके।
+- Every Day One Job For Sure: New Recruitments And Correct Dates. Not A Single Date Being Wrong Is More Important Than Raising The Count.
+- 3 To 5 Full Posts A Week, Of The Recruitments That Most People Search For.
+- Give The Phone To Five Real Students And See Whether They Can Find Their Job Or Not. No Program Can Do This Work.
+- A Second Trusted Person Who Can Look After The Site When You Are Not There.
 
-## 5. उसके बाद
+## 5. After That
 
-AdSense 30 से 50 पूरी पोस्ट के बाद। राज्य के हिसाब से RSS साइट खुलने पर। फोन की सूचना और Android ऐप तब, जब रोज़ लौटने वाले पाठक हों।
+AdSense After 30 To 50 Full Posts. RSS By State When The Site Opens. Phone Notifications And Android App When There Are Readers Who Return Daily.
 
-## 6. जो मैं नहीं करता
+## 6. What I Would Not Do
 
-- पाठक से लॉगिन, फोन नंबर या पैसा माँगना
-- पैनल को इंटरनेट पर रखना
-- बिना नोटिस पढ़े भर्ती अपने आप छापना
-- नकली भीड़, खरीदे हुए Star या "जल्दी करें" वाली झूठी लाइनें
-- राहुल या किसी का बदलाव बिना जाँचे जोड़ना
+- Asking The Reader For Login, Phone Number Or Money
+- Keeping The Panel On The Internet
+- Publishing A Recruitment By Itself Without Reading The Notice
+- Fake Crowds, Bought Stars Or False "Hurry Up" Lines
+- Adding Rahul's Or Anyone's Change Without Checking

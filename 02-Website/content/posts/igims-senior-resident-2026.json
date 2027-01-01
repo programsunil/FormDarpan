@@ -5,10 +5,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "IGIMS Patna Senior Resident 2026: 195 पद, Last Date 11 जनवरी",
-  "titleHi": "इंदिरा गांधी आयुर्विज्ञान संस्थान, पटना में Senior Resident के 195 पद",
-  "shortTitle": "IGIMS Senior Resident भर्ती 2026 (195 पद)",
-  "org": "इंदिरा गांधी आयुर्विज्ञान संस्थान (IGIMS), पटना",
+  "title": "IGIMS Patna Senior Resident 2026: 195 Posts, Last Date 11 January",
+  "subtitle": "195 posts of Senior Resident at Indira Gandhi Institute of Medical Sciences, Patna",
+  "shortTitle": "IGIMS Senior Resident Recruitment 2026 (195 Posts)",
+  "org": "Indira Gandhi Institute of Medical Sciences (IGIMS), Patna",
   "advtNo": "06/Senior Resident/IGIMS/Estt./2026",
   "state": "bihar",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "igims-senior-resident-2026",
   "totalPosts": 195,
-  "summary": "यह भर्ती सिर्फ PG कर चुके डॉक्टरों के लिए है: संबंधित या उससे जुड़े विषय में MD या MS चाहिए, सिर्फ MBBS से काम नहीं चलेगा। IGIMS Patna के 41 विभागों में Senior Resident (Non Academic) के 195 पद हैं, 3 साल के लिए। आरक्षण सिर्फ Bihar के निवासी को मिलेगा। Form Online नहीं है: भरा हुआ Form 11 जनवरी 2027 को दोपहर 3 बजे तक डाक या Courier से संस्थान में पहुँच जाना चाहिए।",
+  "summary": "This recruitment is only for doctors who have done a PG: an MD or MS in the concerned or an allied subject is needed, and MBBS alone is not enough. IGIMS Patna has 195 posts of Senior Resident (Non Academic) in 41 departments, for 3 years. Only residents of Bihar get reservation. The form is not online: the filled form must reach the institute by post or courier by 3 pm on 11 January 2027.",
   "dates": {
     "applyStart": "",
     "applyEnd": "2027-01-11",
@@ -29,49 +29,49 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form पहुँचने का समय",
-      "text": "11 जनवरी 2027 को दोपहर 3 बजे तक। यह पहुँचने का समय है, डाक में डालने का नहीं"
+      "label": "Time for the form to arrive",
+      "text": "By 3 pm on 11 January 2027. This is the time to reach, not the time to post it"
     },
     {
-      "label": "Notice की तारीख",
-      "text": "16 दिसंबर 2026। Form भेजना किस दिन से शुरू है, यह अलग से नहीं लिखा"
+      "label": "Date of the notice",
+      "text": "16 December 2026. The notice does not say separately from which day forms can be sent"
     },
     {
-      "label": "Exam और Interview",
-      "text": "Notice में तारीख नहीं दी गई। सूचना ईमेल या igims.org पर आएगी"
+      "label": "Exam and interview",
+      "text": "The notice gives no date. Information will come by email or on igims.org"
     }
   ],
   "fees": [
     {
-      "label": "General (UR), EWS और BC",
+      "label": "General (UR), EWS and BC",
       "amount": "₹1,000"
     },
     {
-      "label": "EBC, SC, ST और PwBD (दिव्यांग)",
+      "label": "EBC, SC, ST and PwBD (persons with disabilities)",
       "amount": "₹250"
     }
   ],
-  "feeNote": "Fee सिर्फ Demand Draft से, जो \"Director, IGIMS, Patna\" के नाम बना हो और Patna में देय (payable at Patna) हो। Draft के बिना Form रद्द होगा। हर विभाग के Form के साथ अलग Draft लगेगा। महिलाओं के लिए Fee में अलग छूट Notice में नहीं लिखी है। Fee किसी हाल में वापस नहीं होगी।",
+  "feeNote": "Pay the fee only by a demand draft made in the name of \"Director, IGIMS, Patna\" and payable at Patna. A form without the draft is cancelled. The form of each department needs its own draft. The notice has no separate fee concession for women. The fee is not returned in any case.",
   "age": {
     "asOn": "2027-01-11",
     "maxOn": "",
     "min": null,
     "max": 45,
-    "note": "उम्र 11 जनवरी 2027 को गिनी जाएगी। कम से कम उम्र Notice में नहीं दी गई। छूट Bihar सरकार के नियम से: SC/ST को 5 साल (50 साल तक), BC/EBC को 3 साल (48 साल तक) और हर वर्ग की महिला को 3 साल (48 साल तक)। PwBD और सरकारी संस्थान में काम करने वालों को भी नियम के अनुसार छूट है, पर कितने साल की, यह Notice में नहीं दिया गया। दो छूट जुड़ेंगी या नहीं, यह भी नहीं लिखा है।"
+    "note": "Age is counted on 11 January 2027. The notice gives no minimum age. Relaxation by the rules of the Bihar government: SC/ST 5 years (up to 50 years), BC/EBC 3 years (up to 48 years) and women of every category 3 years (up to 48 years). PwBD and people working in a government institute also get relaxation by the rules, but the notice does not say how many years. It also does not say whether two relaxations are added together."
   },
   "tables": [
     {
-      "title": "विभाग और वर्ग के हिसाब से पद (27 विभाग)",
+      "title": "Posts by department and category (27 departments)",
       "head": [
-        "विभाग",
+        "Department",
         "UR",
         "EWS",
         "BC",
         "EBC",
         "SC",
         "ST",
-        "महिला",
-        "कुल"
+        "Women",
+        "Total"
       ],
       "rows": [
         [
@@ -372,7 +372,7 @@
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "37",
           "10",
           "14",
@@ -385,17 +385,17 @@
       ]
     },
     {
-      "title": "Medicine वाले विभाग: Experience Certificate General Medicine का मिलेगा",
+      "title": "Medicine departments: the experience certificate will be for General Medicine",
       "head": [
-        "विभाग",
+        "Department",
         "UR",
         "EWS",
         "BC",
         "EBC",
         "SC",
         "ST",
-        "महिला",
-        "कुल"
+        "Women",
+        "Total"
       ],
       "rows": [
         [
@@ -476,7 +476,7 @@
           "6"
         ],
         [
-          "कुल",
+          "Total",
           "11",
           "1",
           "5",
@@ -489,17 +489,17 @@
       ]
     },
     {
-      "title": "Surgery वाले विभाग: Experience Certificate General Surgery का मिलेगा",
+      "title": "Surgery departments: the experience certificate will be for General Surgery",
       "head": [
-        "विभाग",
+        "Department",
         "UR",
         "EWS",
         "BC",
         "EBC",
         "SC",
         "ST",
-        "महिला",
-        "कुल"
+        "Women",
+        "Total"
       ],
       "rows": [
         [
@@ -580,7 +580,7 @@
           "7"
         ],
         [
-          "कुल",
+          "Total",
           "13",
           "3",
           "3",
@@ -593,16 +593,16 @@
       ]
     },
     {
-      "title": "महिलाओं के 24 पद किस विभाग में हैं",
+      "title": "In which departments the 24 posts for women are",
       "head": [
-        "विभाग",
+        "Department",
         "UR",
         "EWS",
         "BC",
         "EBC",
         "SC",
         "WBC",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
@@ -686,7 +686,7 @@
           "2"
         ],
         [
-          "कुल",
+          "Total",
           "13",
           "1",
           "1",
@@ -699,120 +699,99 @@
     }
   ],
   "selection": [
-    "Exam: लिखित, 80 अंक। कितने सवाल होंगे, कितना समय मिलेगा और गलत जवाब पर अंक कटेंगे या नहीं, यह Notice में नहीं दिया गया।",
-    "Interview (Viva): 20 अंक, Exam के बाद।",
-    "Exam और Interview के आधार पर संस्थान की Selection Committee चयन करेगी।",
-    "Interview या कागज़ों की जाँच के समय सारे Original Certificate दिखाने होंगे।",
-    "Emergency Medicine की Qualification वाले पदों का Interview अलग होगा।",
-    "Notice में साफ लिखा है कि Interview में शामिल होने से नियुक्ति का हक नहीं बनता।"
+    "Exam: written, 80 marks. The notice does not give the number of questions, the time, or whether marks are cut for a wrong answer.",
+    "Interview (viva): 20 marks, after the exam.",
+    "The Selection Committee of the institute will select on the basis of the exam and the interview.",
+    "All original certificates must be shown at the time of the interview or the check of papers.",
+    "The interview for the posts with the Emergency Medicine qualification will be separate.",
+    "The notice clearly says that attending the interview gives no right to be appointed."
   ],
   "howTo": [
-    "Notice की PDF का Print निकालें। Form उसी में है: PDF के Page 5 पर Form, Page 6 और 7 पर Admit Card का Format, Page 8 पर List of Enclosures।",
-    "जितने विभाग, उतने Form। एक से ज़्यादा विभाग चुन रहे हैं तो हर विभाग का Form, Draft और कागज़ अलग रखें। Form के कॉलम 13 में उन सब विभागों के नाम भी क्रम से लिखें, वहाँ 4 नाम की जगह है।",
-    "₹1,000 या ₹250 का Demand Draft \"Director, IGIMS, Patna\" के नाम बनवाएँ, जो Patna में देय हो। कॉलम 15 में Bank का नाम, जगह, तारीख, Draft नंबर और रकम लिखें।",
-    "Form भरकर हाल की Passport साइज़ Photo चिपकाएँ और हर Page पर Signature करें। चालू मोबाइल नंबर और ईमेल लिखें, क्योंकि संस्थान सारी सूचना ईमेल या Website से देगा।",
-    "Page 6 पर Admit Card की दो कॉपी छपी हैं: Invigilator की और आपकी। दोनों भरें, दोनों पर हाल की Photo चिपकाएँ और Page 7 की घोषणा पर Signature करें। Page 6 की Signature वाली जगह खाली छोड़ें, वह Exam में Invigilator के सामने करना है। Roll Number, Exam Center और समय भी खाली छोड़ें, वह दफ्तर भरेगा।",
-    "नौकरी में हैं तो NOC लगाएँ और कॉलम 14 में अपने Employer के Signature कराएँ। NOC के बिना Interview में मौका नहीं मिलेगा। नौकरी में नहीं हैं तो लिखकर दें कि आप कहीं नौकरी या कोई Course नहीं कर रहे।",
-    "एक घोषणा भी लगाएँ: साल 2026-27 में किसी Medical College के लिए आपने Declaration Form भरा और NMC की टीम के सामने गए थे या नहीं।",
-    "सब फोटोकॉपी पर खुद Signature करें (Self-attested) और List of Enclosures में हर कागज़ के आगे निशान लगाएँ। Form अधूरा रहा या कागज़ कम हुए तो बिना बताए रद्द हो सकता है।",
-    "लिफाफे के ऊपर मोटे अक्षरों में Advt. No. 06/Senior Resident/IGIMS/Estt./2026 और पद का नाम लिखें।",
-    "Speed Post, Registered Post या Courier से भेजें: Director, Indira Gandhi Institute of Medical Sciences (IGIMS), Sheikhpura, Patna - 800014। 11 जनवरी 2027 को दोपहर 3 बजे के बाद पहुँचा Form नहीं लिया जाएगा।"
+    "Print the PDF of the notice. The form is in it: the form on page 5 of the PDF, the admit card format on pages 6 and 7, and the List of Enclosures on page 8.",
+    "One form for each department. If you choose more than one department, keep a separate form, draft and set of papers for each. Also write the names of all these departments in order in column 13 of the form; it has room for 4 names.",
+    "Get a demand draft of ₹1,000 or ₹250 made in the name of \"Director, IGIMS, Patna\", payable at Patna. In column 15 write the name of the bank, place, date, draft number and amount.",
+    "Fill in the form, paste a recent passport-size photo and sign every page. Write a working mobile number and email, because the institute gives all information by email or on the website.",
+    "Two copies of the admit card are printed on page 6: one for the invigilator and one for you. Fill in both, paste a recent photo on both and sign the declaration on page 7. Leave the place for the signature on page 6 empty, because you have to sign there in front of the invigilator in the exam. Leave the roll number, exam centre and time empty too; the office fills them in.",
+    "If you have a job, attach an NOC and get your employer's signature in column 14. Without the NOC you get no chance in the interview. If you have no job, state in writing that you are not in any job or course.",
+    "Also attach a declaration whether in the year 2026-27 you filled a Declaration Form for any medical college and went before the NMC team.",
+    "Sign all photocopies yourself (self-attested) and put a tick in front of each paper in the List of Enclosures. If the form is incomplete or papers are missing, it can be cancelled without telling you.",
+    "Write Advt. No. 06/Senior Resident/IGIMS/Estt./2026 and the name of the post in bold letters on the envelope.",
+    "Send it by Speed Post, Registered Post or courier to: Director, Indira Gandhi Institute of Medical Sciences (IGIMS), Sheikhpura, Patna - 800014. A form that arrives after 3 pm on 11 January 2027 will not be taken."
   ],
   "documents": [
-    "भरा हुआ Form, हर Page पर Signature के साथ",
+    "Filled form, with your signature on every page",
     "Demand Draft",
-    "दो कॉपी में भरा हुआ Admit Card, दोनों पर Photo",
-    "10th का Certificate (जन्मतिथि के लिए)",
-    "MBBS या BDS की Marksheet और Degree Certificate",
-    "MD, MS, DNB या MDS की Marksheet और Degree Certificate",
-    "State Medical Council या NMC का Registration Certificate, और Additional Registration का Certificate",
-    "SC/ST: जाति का Certificate, Circle Officer का बना हुआ, निवास (Residential) Certificate के साथ",
-    "BC/EBC: जाति का Certificate, और Bihar सरकार वाला Non-Creamy Layer Certificate (Form X), जो Interview की तारीख से 1 साल से ज़्यादा पुराना न हो। साथ में निवास Certificate",
-    "EWS Certificate, Circle Officer का, 1 अप्रैल 2026 के बाद और Interview की तारीख तक का बना हुआ, निवास Certificate के साथ",
-    "PwBD Certificate, अगर लागू हो, Bihar सरकार के तय किए अधिकारी का बना हुआ",
-    "नौकरी में हैं तो NOC। नहीं हैं तो नौकरी और Course न करने की लिखित घोषणा",
-    "NMC टीम वाली घोषणा (साल 2026-27)",
-    "Publication और Research के कागज़, और Experience Certificate, अगर हों",
-    "List of Enclosures (PDF का Page 8), निशान और Signature के साथ"
+    "Admit card filled in two copies, with a photo on both",
+    "10th certificate (for the date of birth)",
+    "MBBS or BDS marksheets and degree certificate",
+    "MD, MS, DNB or MDS marksheets and degree certificate",
+    "Registration certificate of the State Medical Council or NMC, and the additional registration certificate",
+    "SC/ST: caste certificate made by the Circle Officer, with a residential certificate",
+    "BC/EBC: caste certificate, and the Non-Creamy Layer certificate of the Bihar government (Form X), not more than 1 year old on the interview date. A residential certificate with it",
+    "EWS certificate from the Circle Officer, made after 1 April 2026 and up to the interview date, with a residential certificate",
+    "PwBD certificate, if it applies to you, made by the officer fixed by the Bihar government",
+    "NOC if you have a job. If not, a written declaration that you are not in any job or course",
+    "Declaration about the NMC team (year 2026-27)",
+    "Papers of publications and research, and experience certificate, if you have them",
+    "List of Enclosures (page 8 of the PDF), with ticks and signature"
   ],
-  "body": "## Qualification ठीक से समझ लें\n- NMC Act की Schedule I और II में शामिल Medical Qualification।\n- इसके साथ संबंधित विषय में, या उससे जुड़े (allied) Surgical या Medical विषय में MD या MS, जो NMC या DCI से मान्य हो।\n- DNB और MDS का नाम कागज़ों की सूची में है, पर Qualification वाली लाइन में सिर्फ MD/MS लिखा है। DNB या MDS वाले Form भेजने से पहले संस्थान से पूछ लें।\n- Emergency Medicine के लिए MD या DNB (Emergency Medicine)। ऐसे उम्मीदवार न मिलने पर MD Medicine वालों को भी देखा जाएगा। इसके लिए अलग Form और अलग Fee है।\n- केंद्र या राज्य की Medical Council में Registration ज़रूरी है।\n- PG का Result बाकी हो तो क्या होगा, इस पर Notice में कुछ नहीं लिखा है। Form के साथ PG की Marksheet और Degree Certificate माँगी गई है।\n## Bihar से बाहर के डॉक्टर ध्यान दें\n- Form भारत का कोई भी योग्य नागरिक भर सकता है, पर आरक्षण सिर्फ Bihar के निवासी (Domicile) को मिलेगा।\n- इसलिए UP या दूसरे राज्य वालों के लिए UR के 61 पद बचते हैं। महिलाओं के पद भी आरक्षण में आते हैं।\n- बाहर के SC, ST, BC, EBC और महिलाओं को उम्र की छूट मिलेगी या नहीं, यह Notice में साफ नहीं लिखा है। बाहर के SC, ST और EBC को ₹250 वाली Fee मिलेगी या नहीं, यह भी साफ नहीं है।\n## पदों की गिनती\n- पद UR 61, EWS 14, BC 22, EBC 35, SC 36, ST 3 और महिलाओं के 24 हैं। कुल 195।\n- इस Notice में महिलाओं के पद अलग कॉलम में हैं और कुल में जुड़े हुए हैं: UR 13, EWS 1, BC 1, EBC 4, SC 2 और WBC (पिछड़े वर्ग की महिला) 3।\n- PwBD के लिए 4% आरक्षण है, पर किस विभाग में, यह Notice में नहीं दिया गया।\n- पद घट या बढ़ सकते हैं। आरक्षण का मामला अदालत में है, इसलिए वर्ग वाले पद बदल भी सकते हैं।\n## वेतन और नौकरी की शर्तें\n- पहले साल ₹67,700, दूसरे साल ₹69,700 और तीसरे साल ₹71,800 महीना। इसके ऊपर NPA और नियम वाले भत्ते।\n- नौकरी 3 साल के लिए है।\n- Bond: बीच में छोड़ने पर जितने साल बाकी रहेंगे, हर साल के बदले एक महीने का वेतन जमा करना होगा। चुने जाने पर यह कानूनी Bond भरना है।\n- हर तरह की Private Practice मना है, Laboratory वाली भी। पकड़े जाने पर नौकरी जाएगी।\n- Campus में रहना ज़रूरी है। संस्थान मकान न दे पाए तो HRA मिलेगा।\n## Exam के दिन\n- Admit Card और Photo ID का Original साथ रखें: Aadhaar, Passport, Voter ID, PAN Card या Driving License। ID की फोटोकॉपी या मोबाइल में दिखाई Photo नहीं चलेगी।\n- अपना Pen और Pencil लाएँ। मोबाइल, घड़ी और Electronic सामान मना है।\n- Exam खत्म होने पर Admit Card की Invigilator वाली कॉपी जमा करें। जमा नहीं की तो हो सकता है कि आपके जवाब जाँचे ही न जाएँ।\n- मोटे सोल वाले जूते और बड़े बटन वाले कपड़े पहनकर न जाएँ।\n- मदद के लिए संस्थान के फोन नंबर: 0612-2297631 और 0612-2297099।",
-  "en": {
-    "title": "IGIMS Patna Senior Resident Recruitment 2026: 195 posts, last date 11 January 2027",
-    "org": "Indira Gandhi Institute of Medical Sciences (IGIMS), Patna",
-    "lead": "This recruitment is only for doctors who have done a PG: an MD or MS in the concerned or an allied subject is needed, and MBBS alone is not enough. IGIMS Patna has 195 posts of Senior Resident (Non Academic) in 41 departments, for 3 years. Only residents of Bihar get reservation. The form is not online: the filled form must reach the institute by post or courier by 3 pm on 11 January 2027.",
-    "points": [
-      "The 195 posts are UR 61, EWS 14, BC 22, EBC 35, SC 36, ST 3 and 24 for women, shown in a separate column. The most posts are in Ophthalmology (27), Anaesthesia (17), General Surgery (16) and Radiology (12); the tables on this page list every department. PwBD have 4% reservation, but the notice does not say in which department. The number can go up or down, and the posts of each group may change because the reservation matter is in court.",
-      "You need a medical qualification in Schedule I and II of the NMC Act, and an MD or MS in the concerned subject, or in an allied surgical or medical subject, recognised by NMC or DCI. Registration with the central or a state Medical Council is also required. Emergency Medicine needs an MD or DNB (Emergency Medicine); if no such candidates are found, doctors with MD Medicine will also be considered. It has a separate form, fee and interview.",
-      "DNB and MDS are named in the list of papers, but the qualification line has only MD/MS. If you have a DNB or MDS, ask the institute before you send the form (phone 0612-2297631 or 0612-2297099). The notice says nothing about doctors whose PG result is still awaited; it asks for the PG marksheet and degree certificate with the form.",
-      "Any qualified citizen of India can apply, but reservation is only for residents (domicile) of Bihar. So 61 UR posts are left for doctors from other states; the posts for women also come under reservation. The notice is not clear on whether SC, ST, BC, EBC and women from outside Bihar get age relaxation, or whether SC, ST and EBC from outside can pay the ₹250 fee.",
-      "Age is counted on 11 January 2027 and the limit is 45 years. By the rules of the Bihar government, SC/ST get 5 years (up to 50), BC/EBC 3 years (up to 48) and women of every group 3 years (up to 48). PwBD and people working in a government institute also get relaxation by the rules, but the notice does not say how many years. It also does not say whether two relaxations are added, and it gives no minimum age.",
-      "Fee: ₹1,000 for General (UR), EWS and BC, and ₹250 for EBC, SC, ST and PwBD. The notice has no separate concession for women. Pay only by a demand draft in the name of \"Director, IGIMS, Patna\", payable at Patna. A form without the draft is rejected. The form of each department needs its own draft, and the fee is never returned.",
-      "Selection: a written exam of 80 marks and then an interview (viva) of 20 marks. The notice does not give the dates, the number of questions, the time, or whether marks are cut for wrong answers. Information comes by e-mail or on igims.org. All original certificates must be shown at the interview or document check. The notice clearly says that attending the interview gives no right to be appointed.",
-      "Print the notice PDF: the form is on page 5, the admit card format on pages 6 and 7, and the List of Enclosures on page 8. Keep a separate form, draft and set of papers for each department, and write the names of all these departments in order in column 13 (it has room for 4 names). Write the details of the draft in column 15. Paste a recent passport-size photo, sign every page, and give a working mobile number and e-mail.",
-      "Fill both copies of the admit card (one for the invigilator, one for you), paste a recent photo on both and sign the declaration on page 7. Leave the place for the signature on page 6 empty, because you have to sign there in front of the invigilator in the exam. Leave the roll number, exam centre and time empty too; the office fills them.",
-      "Self-signed copies: 10th certificate, MBBS/BDS and MD/MS/DNB/MDS marksheets and degrees, Medical Council and additional registration. SC/ST, BC/EBC and EWS papers need a residential certificate too. SC/ST and EWS: from the Circle Officer; EWS made after 1 April 2026, up to the interview date. BC/EBC: also Bihar Non-Creamy Layer certificate (Form X), not over 1 year old on the interview date. PwBD: from the officer fixed by the Bihar government.",
-      "If you have a job, attach an NOC and get your employer's signature in column 14; without the NOC you get no chance in the interview. If you have no job, state in writing that you are not in any job or course. Also attach a declaration whether in 2026-27 you filled a Declaration Form for any medical college and went before the NMC team. An incomplete form, or one with papers missing, can be rejected without telling you.",
-      "Write Advt. No. 06/Senior Resident/IGIMS/Estt./2026 and the name of the post in bold letters on the envelope. Send it by Speed Post, Registered Post or courier to: Director, Indira Gandhi Institute of Medical Sciences (IGIMS), Sheikhpura, Patna - 800014. 11 January 2027, 3 pm is the time to reach, not the time to post it. The institute takes no responsibility for delay by post or courier.",
-      "On the exam day bring the admit card and an original photo ID: Aadhaar, passport, voter ID, PAN card or driving licence. A photocopy or a picture on the mobile does not work. Bring your own pen and pencil; mobile, watch and electronic items are banned. Do not wear shoes with thick soles or clothes with big buttons. After the exam, hand in the invigilator copy of the admit card; if you do not, your answers may not be checked at all.",
-      "Pay per month: ₹67,700 in the first year, ₹69,700 in the second and ₹71,800 in the third, plus NPA and allowances by the rules. Selected doctors sign a legal bond: if you leave early, you pay one month's salary for each year that is left. Every kind of private practice is banned, laboratory work too; if caught, you lose the job. You must live on the campus; if the institute cannot give a house, you get HRA."
-    ]
-  },
+  "body": "## Understand the qualification well\n- A medical qualification included in Schedule I and II of the NMC Act.\n- Along with it, an MD or MS in the concerned subject, or in an allied surgical or medical subject, recognised by NMC or DCI.\n- DNB and MDS are named in the list of papers, but the qualification line has only MD/MS. If you have a DNB or MDS, ask the institute before you send the form.\n- For Emergency Medicine, an MD or DNB (Emergency Medicine). If no such candidates are found, people with MD Medicine will also be considered. It has a separate form and a separate fee.\n- Registration with the central or a state Medical Council is required.\n- The notice says nothing about what happens if your PG result is still awaited. It asks for the PG marksheet and degree certificate with the form.\n## Note for doctors from outside Bihar\n- Any qualified citizen of India can apply, but reservation is only for residents (domicile) of Bihar.\n- So 61 UR posts are left for people from UP or other states. The posts for women also come under reservation.\n- The notice is not clear on whether SC, ST, BC, EBC and women from outside Bihar get age relaxation. It is also not clear whether SC, ST and EBC from outside can pay the ₹250 fee.\n## Count of the posts\n- The posts are UR 61, EWS 14, BC 22, EBC 35, SC 36, ST 3 and 24 for women. Total 195.\n- In this notice the posts for women are in a separate column and are included in the total: UR 13, EWS 1, BC 1, EBC 4, SC 2 and WBC (women of backward classes) 3.\n- PwBD have 4% reservation, but the notice does not say in which department.\n- The number of posts can go up or down. The reservation matter is in court, so the posts of each category may also change.\n## Pay and job conditions\n- ₹67,700 a month in the first year, ₹69,700 in the second and ₹71,800 in the third. NPA and allowances by the rules come on top of this.\n- The job is for 3 years.\n- Bond: if you leave early, you have to pay one month's salary for each year that is left. If you are selected, you have to sign this legal bond.\n- Every kind of private practice is banned, laboratory work too. If you are caught, you lose the job.\n- You must live on the campus. If the institute cannot give a house, you get HRA.\n## On the day of the exam\n- Bring the admit card and an original photo ID: Aadhaar, passport, voter ID, PAN card or driving licence. A photocopy of the ID or a picture on the mobile does not work.\n- Bring your own pen and pencil. Mobile, watch and electronic items are banned.\n- When the exam is over, hand in the invigilator copy of the admit card. If you do not, your answers may not be checked at all.\n- Do not wear shoes with thick soles or clothes with big buttons.\n- Phone numbers of the institute for help: 0612-2297631 and 0612-2297099.",
   "links": [
     {
       "kind": "notification",
-      "label": "पूरा Notice (PDF, 8 Page, Form इसी में है)",
+      "label": "Full notice (PDF, 8 pages, the form is in it)",
       "url": "https://www.igims.org/resources/uploads/TenderManagement/179741857799.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Form का Format: उसी PDF का Page 5",
+      "label": "Form format: page 5 of the same PDF",
       "url": "https://www.igims.org/resources/uploads/TenderManagement/179741857799.pdf#page=5",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "IGIMS का Opportunity Page (भर्ती के सारे Notice)",
+      "label": "IGIMS Opportunity page (all recruitment notices)",
       "url": "https://www.igims.org/opportunity",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "IGIMS की Website",
+      "label": "IGIMS website",
       "url": "https://www.igims.org/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या UP या दूसरे राज्य के डॉक्टर Form भर सकते हैं?",
-      "a": "हाँ, Notice भारत के सभी योग्य नागरिकों के लिए है। पर आरक्षण सिर्फ Bihar के निवासी को मिलेगा। बाहर वालों के लिए UR के 61 पद बचते हैं।"
+      "q": "Can doctors from UP or other states apply?",
+      "a": "Yes, the notice is for all qualified citizens of India. But reservation is only for residents of Bihar. For people from outside, 61 UR posts are left."
     },
     {
-      "q": "11 जनवरी को Speed Post कर दिया तो चलेगा?",
-      "a": "नहीं। Form उस दिन दोपहर 3 बजे तक संस्थान में पहुँच जाना चाहिए। डाक या Courier की देरी की ज़िम्मेदारी संस्थान नहीं लेता, इसलिए रास्ते में लगने वाले दिन जोड़कर भेजें।"
+      "q": "Is it enough to send the form by Speed Post on 11 January?",
+      "a": "No. The form must reach the institute by 3 pm on that day. The institute takes no responsibility for delay by post or courier, so add the days it takes on the way when you send it."
     },
     {
-      "q": "दो विभागों के लिए एक ही Form चलेगा?",
-      "a": "नहीं। हर विभाग के लिए अलग Form, अलग Demand Draft और अलग कागज़ चाहिए। Form के कॉलम 13 में उन सब विभागों के नाम भी लिखने हैं।"
+      "q": "Is one form enough for two departments?",
+      "a": "No. Each department needs a separate form, a separate demand draft and separate papers. You also have to write the names of all these departments in column 13 of the form."
     },
     {
-      "q": "सिर्फ MBBS वाले भर सकते हैं?",
-      "a": "नहीं। संबंधित या उससे जुड़े विषय में MD या MS ज़रूरी है, और Medical Council में Registration भी।"
+      "q": "Can people with only MBBS apply?",
+      "a": "No. An MD or MS in the concerned or an allied subject is required, and also registration with a Medical Council."
     },
     {
-      "q": "3 साल से पहले छोड़ दिया तो कितना पैसा देना होगा?",
-      "a": "जितने साल बाकी रहेंगे, हर साल के बदले एक महीने का वेतन। जैसे एक साल पूरा करके छोड़ा और दो साल बाकी हैं, तो दो महीने का वेतन। इसका Bond चुने जाने पर भरना है।"
+      "q": "How much money do I have to pay if I leave before 3 years?",
+      "a": "One month's salary for each year that is left. For example, if you leave after one year and two years are left, two months' salary. You sign the bond for this when you are selected."
     }
   ],
   "sources": [
     {
-      "name": "IGIMS का पूरा Notice, Form के साथ (Advt. No. 06/Senior Resident/IGIMS/Estt./2026)",
+      "name": "Full IGIMS notice, with the form (Advt. No. 06/Senior Resident/IGIMS/Estt./2026)",
       "url": "https://www.igims.org/resources/uploads/TenderManagement/179741857799.pdf",
       "date": "2026-12-16"
     },
     {
-      "name": "IGIMS का Opportunity Page (Last Date और भेजने का तरीका)",
+      "name": "IGIMS Opportunity page (last date and how to send the form)",
       "url": "https://www.igims.org/opportunity"
     }
   ],

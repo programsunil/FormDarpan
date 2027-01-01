@@ -1,23 +1,23 @@
-name: गलत जानकारी · Wrong information
+name: Wrong information
 description: A date, number or link that does not match the official notice
 title: "[Info] "
 body:
   - type: input
     id: which
     attributes:
-      label: कौन सी भर्ती या पेज · Which vacancy or page
+      label: Which vacancy or page
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: क्या गलत है, और सही क्या है · What is wrong, and what is right
+      label: What is wrong, and what is right
     validations:
       required: true
   - type: input
     id: notice
     attributes:
-      label: सरकारी नोटिस का लिंक · Link to the official notice
+      label: Link to the official notice
       description: Please no roll numbers, phone numbers or other personal details. Issues are public.
     validations:
       required: true

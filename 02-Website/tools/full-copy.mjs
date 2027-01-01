@@ -34,7 +34,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'),
 const needArgon = () => {
   if (typeof crypto.argon2Sync !== 'function')
     throw new Error(
-      `इस कंप्यूटर का Node.js पुराना है (${process.version}), इससे कॉपी न बन सकती है न खुल सकती है। nodejs.org से नया LTS रूप लगाएँ, फिर दोबारा चलाएँ। आपकी पोस्ट और पुरानी कॉपियाँ सुरक्षित हैं।`,
+      `Node.js on this computer is old (${process.version}), it can neither make nor open a copy. Install the new LTS version from nodejs.org, then run this again. Your posts and old copies are safe.`,
     );
 };
 const lock = (password, salt, c) =>
@@ -69,12 +69,12 @@ export function seal(files, password, cost = COST) {
   return Buffer.concat([MAGIC, head, c.getAuthTag(), body]);
 }
 export function unseal(b, password) {
-  if (!b.subarray(0, MAGIC.length).equals(MAGIC)) throw new Error('यह फॉर्म दर्पण की पूरी कॉपी वाली फाइल नहीं है');
+  if (!b.subarray(0, MAGIC.length).equals(MAGIC)) throw new Error('This is not a file with a full copy of FormDarpan');
   const end = b.indexOf(10, MAGIC.length) + 1,
     head = b.subarray(MAGIC.length, end),
     h = JSON.parse(head);
   const { m, t, p } = h.cost ?? {};
-  if (!(m <= 1 << 20 && t <= 20 && p <= 8)) throw new Error('फाइल का ऊपर वाला हिस्सा सही नहीं है');
+  if (!(m <= 1 << 20 && t <= 20 && p <= 8)) throw new Error('The top part of the file is not correct');
   const d = createDecipheriv('aes-256-gcm', lock(password, Buffer.from(h.salt, 'base64'), h.cost), Buffer.from(h.iv, 'base64'), {
     authTagLength: 16,
   });
@@ -84,14 +84,14 @@ export function unseal(b, password) {
   try {
     x = gunzipSync(Buffer.concat([d.update(b.subarray(end + 16)), d.final()]), { maxOutputLength: 2e9 });
   } catch {
-    throw new Error('पासवर्ड गलत है, या फाइल खराब है');
+    throw new Error('The password is wrong, or the file is damaged');
   }
   const cut = x.indexOf(10) + 1,
     files = new Map();
   let at = cut;
   for (const f of JSON.parse(x.subarray(0, cut))) {
     const part = x.subarray(at, (at += f.size));
-    if (!known(String(f.name)) || sha(part) !== f.sha) throw new Error('फाइल के अंदर कुछ गड़बड़ है: ' + String(f.name).slice(0, 60));
+    if (!known(String(f.name)) || sha(part) !== f.sha) throw new Error('Something is wrong inside the file: ' + String(f.name).slice(0, 60));
     files.set(f.name, part);
   }
   return { made: h.made, files };
@@ -138,29 +138,29 @@ function openerChanged(root, tool) {
   return [
     ...(known.length && now && !known.some((x) => x.mark === now)
       ? [
-          'पेन ड्राइव पर रखा खोलने वाला प्रोग्राम वैसा नहीं मिला जैसा हमने कभी रखा था। किसी ने उसे बदला हो सकता है। अब नया रख दिया है। बीच में पेन ड्राइव वाले प्रोग्राम से कॉपी खोली थी तो इस कॉपी का पासवर्ड बदल दें।',
+          'The opening program on the USB stick was not like any we ever put there. Somebody may have changed it. A new one is there now. If you opened a copy with the program on the USB stick in the meantime, change the password of this copy.',
         ]
       : []),
     ...(more.length
-      ? [`${OPENER} फोल्डर में कुछ ऐसा रखा है जो हमने नहीं रखा: ${more.slice(0, 3).join(', ')}। उसे न खोलें, देखकर हटा दें।`]
+      ? [`The folder ${OPENER} has something that we did not put there: ${more.slice(0, 3).join(', ')}. Do not open it, look at it and remove it.`]
       : []),
   ];
 }
-const README = `यह फॉर्म दर्पण की पूरी कॉपी है।
+const README = `This is the full copy of FormDarpan.
 
-code.bundle        पूरा कोड, पोस्ट, गाइड और उनके पुराने रूप (git)
-backup-....json    सबसे नया बैकअप: पोस्ट, भर्ती सूची, नीति पेज, सेटिंग
-audit.jsonl        किसने कब क्या किया
-releases.jsonl     कौन सा रूप कब ऑनलाइन गया
-08-Khoj            भर्ती खोजने के औज़ार और सबूत (सहेजी PDF और तस्वीरें नहीं)
+code.bundle        the whole code, posts, guides and their old versions (git)
+backup-....json    the newest backup: posts, job list, policy pages, settings
+audit.jsonl        who did what and when
+releases.jsonl     which version went online when
+08-Khoj            tools for finding jobs and the proofs (not the saved PDFs and pictures)
 
-नए कंप्यूटर पर वापस लाना:
-1. nodejs.org से Node.js LTS और git-scm.com से Git for Windows लगाएँ।
-2. यहीं PowerShell खोलकर चलाएँ:   git clone code.bundle "D:\\Research Website"
-3. backup-....json को "D:\\Research Website\\02-Website\\data\\backups" में रखें (फोल्डर न हो तो बनाएँ)।
-4. 08-Khoj फोल्डर की चीज़ें "D:\\Research Website\\08-Khoj" में डालें।
-5. 02-Website में 5-backup-wapas-layen.bat चलाकर वही बैकअप लगाएँ।
-6. 1-admin-kholen.bat चलाकर नया लॉगिन बनाएँ। पुराना लॉगिन इस कॉपी में नहीं है, जानबूझकर।
+How to bring it back on a new computer:
+1. Install Node.js LTS from nodejs.org and Git for Windows from git-scm.com.
+2. Open PowerShell right here and run:   git clone code.bundle "D:\\Research Website"
+3. Put backup-....json into "D:\\Research Website\\02-Website\\data\\backups" (make the folder if it is not there).
+4. Put the things from the folder 08-Khoj into "D:\\Research Website\\08-Khoj".
+5. Run 5-backup-wapas-layen.bat in 02-Website and restore that backup.
+6. Run 1-admin-kholen.bat and make a new login. The old login is not in this copy, on purpose.
 `;
 /** Reads the search folder. Links and junctions are not followed, not even one in the place of the folder itself. A file that cannot go along, or the folder itself when it cannot be read, is named and never stops the copy. */
 function searchFiles(home, say) {
@@ -193,11 +193,11 @@ function searchFiles(home, say) {
     if (top?.isSymbolicLink()) links++;
     else if (top?.isDirectory()) walk(SEARCH);
   } catch (e) {
-    say.push(`${SEARCH} फोल्डर खुल नहीं रहा (${e.code || e.message}), इसलिए उसकी कोई चीज़ इस कॉपी में नहीं है। बाकी सब कॉपी में है।`);
+    say.push(`The folder ${SEARCH} cannot be opened (${e.code || e.message}), so nothing from it is in this copy. Everything else is in the copy.`);
   }
-  if (links) say.push(`${SEARCH} में ${links} जगह किसी और फोल्डर का रास्ता (link) है; वहाँ की चीज़ें कॉपी में नहीं हैं।`);
+  if (links) say.push(`${SEARCH} has a way (link) to another folder in ${links} places; the things there are not in the copy.`);
   if (left.length)
-    say.push(`${SEARCH} की ${left.length} फाइलें कॉपी में नहीं आईं (नाम अजीब, बहुत बड़ी या खुल नहीं रही), जैसे ${left[0].slice(0, 80)}`);
+    say.push(`${left.length} files of ${SEARCH} did not come into the copy (strange name, too large or cannot be opened), such as ${left[0].slice(0, 80)}`);
   return files;
 }
 export function collect(root = ROOT, git = runGit) {
@@ -212,24 +212,24 @@ export function collect(root = ROOT, git = runGit) {
   if (existsSync(sendings)) files.set('releases.jsonl', readFileSync(sendings));
   if (existsSync(join(home, '.git'))) {
     const s = git(['status', '--porcelain'], home).text.split('\n').filter(Boolean).length;
-    if (s) say.push(`${s} फाइलों के नए बदलाव अभी इतिहास में दर्ज नहीं हैं; बैकअप में पोस्ट और भर्तियों का नया रूप है, कोड का नहीं।`);
+    if (s) say.push(`The new changes of ${s} files are not in the history yet; the backup has the new version of posts and jobs, not of the code.`);
     const tmp = mkdtempSync(join(tmpdir(), 'copy-')),
       f = join(tmp, 'code.bundle');
     try {
       const r = git(['bundle', 'create', f, '--all'], home);
-      if (r.code) throw new Error('कोड की कॉपी नहीं बनी: ' + r.out.slice(-300));
+      if (r.code) throw new Error('The copy of the code was not made: ' + r.out.slice(-300));
       files.set('code.bundle', readFileSync(f));
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
-  } else say.push('कोड का इतिहास (git) नहीं मिला, इसलिए कॉपी में कोड नहीं है।');
+  } else say.push('The history of the code (git) was not found, so the copy has no code.');
   for (const [n, b] of searchFiles(home, say)) files.set(n, b);
   return { files, say };
 }
 export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST, day = todayIST() }) {
   needArgon();
-  if (/^\s*[\\/]{2}/.test(to)) throw new Error('नेटवर्क वाला फोल्डर नहीं चलता');
-  if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('यह फोल्डर नहीं मिला: ' + to);
+  if (/^\s*[\\/]{2}/.test(to)) throw new Error('A network folder is not allowed');
+  if (!existsSync(to) || !statSync(to).isDirectory()) throw new Error('This folder was not found: ' + to);
   const bad = passwordProblem(password);
   if (bad) throw new Error(bad);
   const f = join(to, `formdarpan-${day}.copy`),
@@ -238,7 +238,7 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
   for (const x of [f, f + '.tmp', tool, ...PARTS.map((d) => join(tool, d))])
     if (lstatSync(x, { throwIfNoEntry: false })?.isSymbolicLink())
       throw new Error(
-        `इस जगह पर हमारी फाइल नहीं, किसी और फोल्डर का रास्ता (link) रखा है: ${x}\nउसे हटाएँ, फिर दोबारा चलाएँ। कुछ नहीं मिटाया गया।`,
+        `At this place there is not our file but a way (link) to another folder: ${x}\nRemove it, then run this again. Nothing was erased.`,
       );
   const { files, say } = collect(root, git),
     b = seal(files, password, cost);
@@ -247,7 +247,7 @@ export function fullCopy({ root = ROOT, to, password, git = runGit, cost = COST,
   // Read back from the stick before it gets its name: a copy that cannot be opened must never lie there looking finished.
   try {
     if (unseal(readFileSync(f + '.tmp'), password).files.size !== files.size)
-      throw new Error('बनी हुई कॉपी दोबारा पढ़ने पर पूरी नहीं निकली');
+      throw new Error('The finished copy was not complete when it was read again');
   } catch (e) {
     rmSync(f + '.tmp', { force: true });
     throw e;
@@ -287,7 +287,7 @@ export function openCopy({ file, to, password }) {
   needArgon();
   const { made, files } = unseal(readFileSync(file), password),
     dir = resolve(to);
-  if (existsSync(dir) && readdirSync(dir).length) throw new Error('यह फोल्डर खाली नहीं है: ' + dir);
+  if (existsSync(dir) && readdirSync(dir).length) throw new Error('This folder is not empty: ' + dir);
   mkdirSync(dir, { recursive: true });
   for (const [n, b] of files) {
     mkdirSync(dirname(join(dir, n)), { recursive: true });
@@ -317,25 +317,25 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     needArgon(); // before the password is asked
     if (a[0] === '--open') {
-      const r = openCopy({ file: clean(a[1]), to: clean(a[2]), password: await ask('कॉपी का पासवर्ड (लिखते समय दिखेगा नहीं): ') });
-      console.log(`खुल गई (${r.made.slice(0, 10)} की)। यहाँ रखी है: ${r.dir}\nपहले PADHEN.txt पढ़ें।`);
+      const r = openCopy({ file: clean(a[1]), to: clean(a[2]), password: await ask('Password of the copy (it is not shown while you type): ') });
+      console.log(`It is open (from ${r.made.slice(0, 10)}). It is here: ${r.dir}\nFirst read PADHEN.txt.`);
     } else {
       const prefs = join(ROOT, 'data', 'prefs.json'),
         to = clean(a[0]) || (existsSync(prefs) ? JSON.parse(readFileSync(prefs, 'utf8')).backupDir : '');
-      if (!to) throw new Error('पेन ड्राइव का फोल्डर नहीं बताया, जैसे E:\\backup');
+      if (!to) throw new Error('No folder of the USB stick was given, such as E:\\backup');
       console.log(
-        'इस कॉपी के लिए एक पासवर्ड बनाएँ: चार-पाँच बेमेल शब्द। इसे कागज़ पर लिखकर घर में रखें।\nपासवर्ड भूल गए तो यह कॉपी कोई नहीं खोल सकता, मैं भी नहीं।',
+        'Make a password for this copy: four or five words that do not belong together. Write it on paper and keep it at home.\nIf you forget the password, nobody can open this copy, not even I.',
       );
-      const p = await ask('पासवर्ड (लिखते समय दिखेगा नहीं): ');
-      if (p !== (await ask('वही पासवर्ड दोबारा: '))) throw new Error('दोनों पासवर्ड अलग हैं');
+      const p = await ask('Password (it is not shown while you type): ');
+      if (p !== (await ask('The same password again: '))) throw new Error('The two passwords are different');
       const r = fullCopy({ to, password: p });
-      r.say.forEach((x) => console.log('ध्यान दें: ' + x));
+      r.say.forEach((x) => console.log('Note: ' + x));
       console.log(
-        `बन गई और दोबारा पढ़कर देख ली: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nजगह: ${r.file}\nइसे खोलने वाला प्रोग्राम भी साथ रख दिया: ${r.opener}\nउसकी पहचान: ${r.mark}  (इसे पासवर्ड वाले कागज़ पर लिख लें)${r.gone ? `\nसबसे पुरानी ${r.gone} कॉपी हटा दी; आखिरी 8 रहती हैं।` : ''}`,
+        `The copy is made, and it was read again to check it: ${basename(r.file)}, ${(r.size / 1048576).toFixed(1)} MB\nPlace: ${r.file}\nThe program that opens it was put beside it: ${r.opener}\nIts fingerprint: ${r.mark}  (write it on the paper with the password)${r.gone ? `\nThe oldest ${r.gone} copies were removed; the last 8 stay.` : ''}`,
       );
     }
   } catch (e) {
-    console.error('नहीं हुआ: ' + e.message);
+    console.error('Not done: ' + e.message);
     process.exitCode = 1;
   }
 }

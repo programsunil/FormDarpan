@@ -6,16 +6,16 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "BPSC AEDO परीक्षा पैटर्न 2026: PT और मेन्स के अंक, समय",
-  "titleHi": "सहायक शिक्षा विकास पदाधिकारी की परीक्षा का पूरा तरीका",
-  "shortTitle": "BPSC AEDO परीक्षा पैटर्न",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "title": "BPSC AEDO Exam Pattern 2026: marks and time of PT and Mains",
+  "subtitle": "The full exam pattern for Assistant Education Development Officer",
+  "shortTitle": "BPSC AEDO Exam Pattern",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "16/2026",
   "state": "bihar",
   "quals": [],
   "exam": "bpsc-aedo-2026",
   "totalPosts": null,
-  "summary": "BPSC AEDO में दो चरण की परीक्षा है: 150 अंक का PT और तीन Paper की मुख्य परीक्षा। दोनों में गलत जवाब पर 1/3 अंक कटेगा। न्यूनतम अंक और विषय यहाँ देखें।",
+  "summary": "The BPSC AEDO exam has two stages: a PT of 150 marks and a main exam of three papers. In both, 1/3 mark is cut for a wrong answer. See the minimum marks and the subjects here.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -38,59 +38,59 @@
   },
   "tables": [
     {
-      "title": "मुख्य परीक्षा के Paper",
+      "title": "Papers of the main exam",
       "head": [
         "Paper",
-        "विषय",
-        "सवाल",
-        "समय",
-        "अंक"
+        "Subject",
+        "Questions",
+        "Time",
+        "Marks"
       ],
       "rows": [
         [
           "1",
-          "सामान्य भाषा: अंग्रेज़ी 30 + हिंदी 70",
+          "General Language: English 30 + Hindi 70",
           "100",
-          "2 घंटे",
-          "100 (सिर्फ पास होना है, दोनों भाषाओं में कम से कम 30%)"
+          "2 hours",
+          "100 (only has to be passed, with at least 30% in both languages)"
         ],
         [
           "2",
-          "सामान्य अध्ययन",
+          "General Studies",
           "100",
-          "2 घंटे",
+          "2 hours",
           "100"
         ],
         [
           "3",
-          "सामान्य योग्यता (General Aptitude)",
+          "General Aptitude",
           "100",
-          "2 घंटे",
+          "2 hours",
           "100"
         ]
       ]
     },
     {
-      "title": "कम से कम कितने अंक चाहिए",
+      "title": "Minimum marks you need",
       "head": [
-        "वर्ग",
-        "न्यूनतम"
+        "Category",
+        "Minimum"
       ],
       "rows": [
         [
-          "सामान्य",
+          "General",
           "40%"
         ],
         [
-          "पिछड़ा वर्ग",
+          "Backward Class",
           "36.5%"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग",
+          "Extremely Backward Class",
           "34%"
         ],
         [
-          "SC, ST, महिला और दिव्यांग",
+          "SC, ST, women and persons with disabilities",
           "32%"
         ]
       ]
@@ -99,134 +99,118 @@
   "selection": [],
   "howTo": [],
   "documents": [],
-  "body": "## प्रारंभिक परीक्षा (PT)\n- एक ही Paper: सामान्य अध्ययन, 150 अंक, 2 घंटे, सभी सवाल वस्तुनिष्ठ।\n- विषय: सामान्य विज्ञान, देश-दुनिया की ताज़ा घटनाएँ, भारत और बिहार का इतिहास, भूगोल और बिहार की नदियाँ, राज्य व्यवस्था और अर्थव्यवस्था, आज़ादी के बाद बिहार की अर्थव्यवस्था, राष्ट्रीय आंदोलन में बिहार का योगदान, और मानसिक योग्यता।\n- उम्मीदवार बहुत ज़्यादा हुए तो PT कई पालियों में होगा और अंक बराबर करने का तरीका (Equipercentile) लगेगा।\n\n## अंक कटने का नियम\n- हर गलत जवाब पर 1/3 अंक कटेगा।\n- हर सवाल में पाँच विकल्प होंगे। जवाब नहीं देना है तो E भरना ज़रूरी है। पाँचों खाली छोड़ने पर भी 1/3 अंक कटेगा।\n\nमहिला और दिव्यांग के लिए 32% वाली छूट सिर्फ बिहार के मूल निवासियों को मिलेगी।",
-  "en": {
-    "title": "BPSC AEDO Exam Pattern 2026: marks and time of PT and Mains",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "The BPSC AEDO (Assistant Education Development Officer) exam has two stages: a PT of 150 marks and a main exam of three papers. In both, 1/3 mark is cut for a wrong answer. See the minimum marks and the subjects here.",
-    "points": [
-      "The PT has only one paper: General Studies, 150 marks, 2 hours. All questions are objective.",
-      "PT subjects: general science, current events of India and the world, history of India and Bihar, geography and the rivers of Bihar, polity and economy, the economy of Bihar after independence, the contribution of Bihar to the national movement, and mental ability.",
-      "The notice calls the PT only a screening test. It is used to choose candidates for the main exam, and its marks are not added to the final merit.",
-      "If there are very many candidates, the PT will be held in several shifts and the marks of the shifts will be equalised by the equipercentile method.",
-      "Main exam, Paper 1 is General Language: 100 questions, 100 marks, 2 hours, with English 30 and Hindi 70. This paper only has to be passed, with at least 30% in both languages.",
-      "Main exam, Paper 2 is General Studies and Paper 3 is General Aptitude. Each has 100 questions, 100 marks and 2 hours.",
-      "Every question has five options. If you do not want to answer, you must fill E. If you leave all five blank, 1/3 mark is cut, the same as for a wrong answer.",
-      "Minimum marks: General 40%, Backward Class 36.5%, Extremely Backward Class 34%, and SC, ST, women and persons with disabilities 32%. For women and persons with disabilities, the 32% limit is only for original residents of Bihar.",
-      "The pattern is on pages 2 and 3 of the BPSC advertisement 16/2026. The link to the full advertisement is on this page."
-    ]
-  },
+  "body": "## Preliminary exam (PT)\n- Only one paper: General Studies, 150 marks, 2 hours, all questions are objective.\n- Subjects: general science, current events of India and the world, history of India and Bihar, geography and the rivers of Bihar, polity and economy, the economy of Bihar after independence, the contribution of Bihar to the national movement, and mental ability.\n- If there are very many candidates, the PT will be held in several shifts and the marks will be equalised by the equipercentile method.\n\n## Rule for cutting marks\n- 1/3 mark is cut for every wrong answer.\n- Every question has five options. If you do not want to answer, you must fill E. If you leave all five blank, 1/3 mark is cut as well.\n\nFor women and persons with disabilities, the 32% limit is only for original residents of Bihar.",
   "links": [
     {
       "kind": "notification",
-      "label": "पूरा विज्ञापन (PDF), Page 2 और 3",
+      "label": "Full advertisement (PDF), pages 2 and 3",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या PT के अंक आखिरी Merit में जुड़ेंगे?",
-      "a": "नहीं। Notice में PT को सिर्फ जाँच परीक्षा कहा गया है, जिससे मुख्य परीक्षा के लिए उम्मीदवार चुने जाएँगे।"
+      "q": "Will the marks of the PT be added to the final merit?",
+      "a": "No. The notice calls the PT only a screening test, which is used to choose candidates for the main exam."
     }
   ],
   "practice": [
     {
-      "q": "हमारे खाने में मौजूद कार्बोहाइड्रेट, प्रोटीन और वसा, इन तीनों का पाचन किस अंग में जाकर पूरा होता है?",
+      "q": "In which organ is the digestion of all three, the carbohydrates, proteins and fats in our food, completed?",
       "options": [
-        "आमाशय",
-        "छोटी आँत",
-        "बड़ी आँत",
-        "यकृत"
+        "Stomach",
+        "Small intestine",
+        "Large intestine",
+        "Liver"
       ],
       "answer": 1,
-      "why": "तीनों का पाचन छोटी आँत में पूरा होता है। इस काम के लिए यकृत और अग्न्याशय का रस भी यहीं पहुँचता है।"
+      "why": "The digestion of all three is completed in the small intestine. The juices of the liver and the pancreas also reach here for this work."
     },
     {
-      "q": "साल 2026 का नोबेल शांति पुरस्कार किसे मिला?",
+      "q": "Who got the Nobel Peace Prize for the year 2026?",
       "options": [
-        "नरगिस मोहम्मदी (Narges Mohammadi)",
-        "निहोन हिदानक्यो (Nihon Hidankyo)",
-        "मारिया कोरीना मचाडो (Maria Corina Machado)",
-        "नवी पिल्लई (Navi Pillay)"
+        "Narges Mohammadi",
+        "Nihon Hidankyo",
+        "Maria Corina Machado",
+        "Navi Pillay"
       ],
       "answer": 3,
-      "why": "नवी पिल्लई को यह पुरस्कार शांति और अंतरराष्ट्रीय कानून को बढ़ावा देने की कोशिशों के लिए मिला। बाकी तीन को यही पुरस्कार 2023, 2024 और 2025 में मिला था।"
+      "why": "Navi Pillay got this prize for her efforts to promote peace and international law. The other three got the same prize in 2023, 2024 and 2025."
     },
     {
-      "q": "बिहार के भागलपुर ज़िले में विक्रमशिला महाविहार की स्थापना किस राजा ने की थी?",
+      "q": "Which king founded the Vikramshila Mahavihara in Bhagalpur district of Bihar?",
       "options": [
-        "धर्मपाल",
-        "कुमारगुप्त प्रथम",
-        "हर्षवर्धन",
-        "अशोक"
+        "Dharmapala",
+        "Kumaragupta I",
+        "Harshavardhana",
+        "Ashoka"
       ],
       "answer": 0,
-      "why": "इसे पाल वंश के राजा धर्मपाल ने बनवाया था। इसके अवशेष भागलपुर ज़िले के अंतीचक गाँव में हैं।"
+      "why": "It was built by King Dharmapala of the Pala dynasty. Its remains are in Antichak village of Bhagalpur district."
     },
     {
-      "q": "बिहार की इन नदियों में से कौन-सी नदी गंगा में दाहिने किनारे से, यानी दक्षिण की तरफ से आकर मिलती है?",
+      "q": "Which of these rivers of Bihar joins the Ganga from its right bank, that is, from the south side?",
       "options": [
-        "गंडक",
-        "बूढ़ी गंडक",
-        "सोन",
-        "कोसी"
+        "Gandak",
+        "Burhi Gandak",
+        "Son",
+        "Kosi"
       ],
       "answer": 2,
-      "why": "सोन नदी मनेर के पास दाहिने किनारे से गंगा में मिलती है। गंडक, बूढ़ी गंडक और कोसी बाएँ किनारे से मिलती हैं।"
+      "why": "The Son river joins the Ganga from its right bank near Maner. The Gandak, Burhi Gandak and Kosi join it from the left bank."
     },
     {
-      "q": "6 से 14 साल के बच्चों को मुफ्त और अनिवार्य शिक्षा का अधिकार अनुच्छेद 21A में है। यह अनुच्छेद किस संविधान संशोधन से जोड़ा गया?",
+      "q": "The right of children from 6 to 14 years to free and compulsory education is in Article 21A. Which constitutional amendment added this article?",
       "options": [
-        "42वाँ संशोधन",
-        "73वाँ संशोधन",
-        "86वाँ संशोधन",
-        "101वाँ संशोधन"
+        "42nd Amendment",
+        "73rd Amendment",
+        "86th Amendment",
+        "101st Amendment"
       ],
       "answer": 2,
-      "why": "अनुच्छेद 21A को 86वें संशोधन अधिनियम, 2002 से जोड़ा गया। यह 1 अप्रैल 2010 से लागू हुआ।"
+      "why": "Article 21A was added by the 86th Amendment Act, 2002. It came into force on 1 April 2010."
     },
     {
-      "q": "रिज़र्व बैंक अपनी तरलता समायोजन सुविधा (LAF) में बैंकों से सरकारी प्रतिभूतियाँ गिरवी लेकर उन्हें जिस ब्याज दर पर पैसा देता है, उसे क्या कहते हैं?",
+      "q": "In its Liquidity Adjustment Facility (LAF), the Reserve Bank takes government securities from banks as a pledge and lends them money. What is the interest rate for this called?",
       "options": [
-        "रेपो दर",
-        "रिवर्स रेपो दर",
-        "बैंक दर",
-        "नकद आरक्षित अनुपात"
+        "Repo rate",
+        "Reverse repo rate",
+        "Bank rate",
+        "Cash reserve ratio"
       ],
       "answer": 0,
-      "why": "यह रेपो दर है। रिवर्स रेपो दर इसका उल्टा है: उस दर पर रिज़र्व बैंक सरकारी प्रतिभूतियों के बदले बैंकों से पैसा लेता है। नकद आरक्षित अनुपात कोई ब्याज दर नहीं है।"
+      "why": "This is the repo rate. The reverse repo rate is its opposite: at that rate the Reserve Bank takes money from banks in exchange for government securities. The cash reserve ratio is not an interest rate."
     },
     {
-      "q": "आज़ादी के बाद बिहार में बनी बरौनी तेल रिफाइनरी किस देश के सहयोग से बनाई गई थी?",
+      "q": "The Barauni oil refinery was built in Bihar after independence. With the help of which country was it built?",
       "options": [
-        "अमेरिका",
-        "ब्रिटेन",
-        "पश्चिम जर्मनी",
-        "सोवियत संघ"
+        "United States",
+        "Britain",
+        "West Germany",
+        "Soviet Union"
       ],
       "answer": 3,
-      "why": "बेगूसराय ज़िले की यह रिफाइनरी सोवियत संघ के सहयोग से बनी। इसकी पहली इकाई जुलाई 1964 में चालू हुई।"
+      "why": "This refinery in Begusarai district was built with the help of the Soviet Union. Its first unit started in July 1964."
     },
     {
-      "q": "चंपारण की तिनकठिया व्यवस्था में किसान को अपनी जोत के कितने हिस्से में नील उगाना पड़ता था?",
+      "q": "In the Tinkathia system of Champaran, on what part of his land did a farmer have to grow indigo?",
       "options": [
-        "20 में से 1 हिस्सा",
-        "20 में से 3 हिस्से",
-        "20 में से 5 हिस्से",
-        "20 में से 10 हिस्से"
+        "1 part out of 20",
+        "3 parts out of 20",
+        "5 parts out of 20",
+        "10 parts out of 20"
       ],
       "answer": 1,
-      "why": "20 में से 3 हिस्से, यानी 15 प्रतिशत ज़मीन पर नील उगाना पड़ता था। इसी के खिलाफ 1917 में गांधी जी ने चंपारण सत्याग्रह किया।"
+      "why": "Indigo had to be grown on 3 parts out of 20, that is, on 15 percent of the land. Gandhi led the Champaran Satyagraha against this in 1917."
     },
     {
-      "q": "एक दुकानदार ने घड़ी पर लागत से 40% ज़्यादा दाम लिखा। फिर लिखे हुए दाम पर 15% छूट देकर उसे बेच दिया। उसे ₹57 का लाभ हुआ। घड़ी की लागत कितनी थी?",
+      "q": "A shopkeeper marked a watch at a price 40% above its cost. Then he gave a discount of 15% on the marked price and sold it. He made a profit of ₹57. What was the cost of the watch?",
       "options": [
         "₹250",
         "₹300",
@@ -234,10 +218,10 @@
         "₹380"
       ],
       "answer": 1,
-      "why": "लागत ₹100 मानें तो लिखा दाम ₹140 और 15% छूट के बाद ₹119, यानी 19% लाभ। 19% बराबर ₹57 है, इसलिए लागत 57 × 100 ÷ 19 = ₹300।"
+      "why": "Take the cost as ₹100. Then the marked price is ₹140 and after the 15% discount it is ₹119, that is, a profit of 19%. 19% is equal to ₹57, so the cost is 57 × 100 ÷ 19 = ₹300."
     },
     {
-      "q": "एक स्कूल में पहली घंटी सुबह 9:10 बजे बजती है। उसके बाद हर 35 मिनट पर एक घंटी बजती है। दोपहर 1:50 बजे तक कुल कितनी घंटियाँ बजेंगी? पहली घंटी और 1:50 वाली घंटी, दोनों को गिनें।",
+      "q": "In a school the first bell rings at 9:10 in the morning. After that a bell rings every 35 minutes. How many bells will ring in all up to 1:50 in the afternoon? Count both the first bell and the 1:50 bell.",
       "options": [
         "7",
         "8",
@@ -245,12 +229,12 @@
         "10"
       ],
       "answer": 2,
-      "why": "9:10 से 1:50 तक 4 घंटे 40 मिनट, यानी 280 मिनट होते हैं। 280 ÷ 35 = 8, यानी पहली के बाद 8 घंटियाँ और बजेंगी। पहली को मिलाकर कुल 9।"
+      "why": "From 9:10 to 1:50 there are 4 hours 40 minutes, that is, 280 minutes. 280 ÷ 35 = 8, so 8 more bells ring after the first one. With the first one the total is 9."
     }
   ],
   "sources": [
     {
-      "name": "BPSC का विज्ञापन 16/2026",
+      "name": "BPSC advertisement 16/2026",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
       "date": "2026-11-26"
     }
@@ -263,7 +247,7 @@
   "changes": [
     {
       "on": "2026-12-27",
-      "text": "हमारे अपने बनाए 10 अभ्यास प्रश्न जोड़े"
+      "text": "Added 10 practice questions that we made ourselves"
     }
   ]
 }

@@ -1,21 +1,21 @@
 # Architecture
 
-For the next developer or AI session. Covers requirement section 06 and the storage and panel design of 08 and 09. Fields, files and routes are in [DATA_AND_API.md](DATA_AND_API.md).
+For The Next Developer Or AI Session. Covers Requirement Section 06 And The Storage And Panel Design Of 08 And 09. Fields, Files And Routes Are In [DATA_AND_API.md](DATA_AND_API.md).
 
-State on 27 December 2026: runs on the owner's PC only. Not online, no domain. Everything below about hosting is planned, and was not tested against a real host.
+State On 27 December 2026: Runs On The Owner's PC Only. Not Online, No Domain. Everything Below About Hosting Is Planned, And Was Not Tested Against A Real Host.
 
-Code is cited by file and function, not by line; code paths are under `02-Website/`. A test is cited by its file in `02-Website/tests/`. Checked against commit `5ff69dd` on branch `master-prompt`, and for the questions before sending against the change to `tools/publish.mjs` made after it on the same day.
+Code Is Cited By File And Function, Not By Line; Code Paths Are Under `02-Website/`. A Test Is Cited By Its File In `02-Website/tests/`. Checked Against Commit `5ff69dd` On Branch `master-prompt`, And For The Questions Before Sending Against The Change To `tools/publish.mjs` Made After It On The Same Day.
 
-Not repeated here: the list of pages and the owner's view of the fields ([04-dhaancha](../00-Yojana/04-dhaancha.md)), personal data ([data map](../05-Legal/04-data-ka-naksha.md)), panel security point by point ([ASVS list](../06-Security/05-asvs.md)), threats ([SECURITY](SECURITY.md)), tests ([TESTING](TESTING.md)), releases ([DEPLOYMENT](DEPLOYMENT.md)), backups ([BACKUP_RECOVERY](BACKUP_RECOVERY.md)).
+Not Repeated Here: The List Of Pages And The Owner's View Of The Fields ([04-dhaancha](../00-Yojana/04-dhaancha.md)), Personal Data ([Data Map](../05-Legal/04-data-ka-naksha.md)), Panel Security Point By Point ([ASVS List](../06-Security/05-asvs.md)), Threats ([SECURITY](SECURITY.md)), Tests ([TESTING](TESTING.md)), Releases ([DEPLOYMENT](DEPLOYMENT.md)), Backups ([BACKUP_RECOVERY](BACKUP_RECOVERY.md)).
 
-## 1. In short
+## 1. In Short
 
-- Level 1 of section 06: a static site. A Node.js program turns JSON and Markdown files into HTML, CSS, JS and JSON files.
-- No packages. `02-Website/package.json` lists none, and a production build refuses to run if any appear or if `node_modules` exists (`build()` in `build.mjs`).
-- The only program with a login is the admin panel. It listens on `127.0.0.1` and `::1` only (`start` in `admin/server.mjs`).
-- No public server code, database, reader accounts, payments, comments or uploads. Reasons: [plan](../00-Yojana/01-kya-bana-rahe-hain.md).
+- Level 1 Of Section 06: A Static Site. A Node.js Program Turns JSON And Markdown Files Into HTML, CSS, JS And JSON Files.
+- No Packages. `02-Website/package.json` Lists None, And A Production Build Refuses To Run If Any Appear Or If `node_modules` Exists (`build()` In `build.mjs`).
+- The Only Program With A Login Is The Admin Panel. It Listens On `127.0.0.1` And `::1` Only (`start` In `admin/server.mjs`).
+- No Public Server Code, Database, Reader Accounts, Payments, Comments Or Uploads. Reasons: [Plan](../00-Yojana/01-kya-bana-rahe-hain.md).
 
-## 2. Data flow
+## 2. Data Flow
 
 ```mermaid
 flowchart LR
@@ -37,201 +37,200 @@ flowchart LR
   P -.->|"optional"| T["Telegram API"]
 ```
 
-1. **Panel to files.** `POST save` cleans the post, checks it and writes one JSON file (`api` in `admin/server.mjs`). Writes go to a temporary file that is then renamed (`writeSafe()` in `admin/store.mjs`). Published posts must pass every check; drafts may be saved with mistakes. A changed fact on a published post needs a line for the readers.
-2. **Old files to new.** Posts, the vacancy list and backups carry a shape number, `v`. `raise()` in `src/lib/shape.mjs` brings older data up when it is read and refuses data from a newer program.
-3. **Files to pages.** `build()` checks everything again and prepares all files in memory, so a failed page leaves the finished site on disk untouched. `writeChanged()` writes only changed files. `POST preview` runs the same build with one draft as if it were published, into `data/preview/`.
-4. **Scan.** `publish()` in `tools/publish.mjs` builds in production mode without writing, then runs `scanFiles()`. It looks for known bad things, then `strictFiles()` refuses any tag, attribute, vacancy field or file name the generator does not make.
-5. **Questions to the owner.** New outside sites, newly listed official sites, changed settings, changed program files, posts edited outside the panel, a sudden drop in open vacancies and a sudden change in page count need a confirmation code tied to exactly those questions. The first publish from a computer always asks. With nothing to ask, it goes on. Preparing and sending are compared with separate memories, so a yes while preparing does not count for sending. A changed program whose tests have not passed is a question while preparing and a stop when sending (test `safety`: "a yes given while preparing does not count for sending...").
-6. **Live and hosting.** The scanned files are written to `live/`. With `--send`, planted git settings stop it (`plantedIn()` in `tools/git.mjs`), a backup is made, the files are committed, git's copy is compared with them byte for byte, and only then pushed to `main`. What was sent is recorded in `data/sent.json`, one line per release in `data/releases.jsonl`. Cloudflare Pages is meant to pick the files up from GitHub: [steps](../03-Hosting/02-site-live-karne-ke-kadam.md).
-7. **Reader.** Pages work as plain files. Search and filters run in the browser on two JSON files. A service worker keeps up to 60 responses for offline use, plus the `/offline/` page (`src/assets/sw.js`).
+1. **Panel To Files.** `POST save` Cleans The Post, Checks It And Writes One JSON File (`api` In `admin/server.mjs`). Writes Go To A Temporary File That Is Then Renamed (`writeSafe()` In `admin/store.mjs`). Published Posts Must Pass Every Check; Drafts May Be Saved With Mistakes. A Changed Fact On A Published Post Needs A Line For The Readers.
+2. **Old Files To New.** Posts, The Vacancy List And Backups Carry A Shape Number, `v`. `raise()` In `src/lib/shape.mjs` Brings Older Data Up When It Is Read And Refuses Data From A Newer Program.
+3. **Files To Pages.** `build()` Checks Everything Again And Prepares All Files In Memory, So A Failed Page Leaves The Finished Site On Disk Untouched. `writeChanged()` Writes Only Changed Files. `POST preview` Runs The Same Build With One Draft As If It Were Published, Into `data/preview/`.
+4. **Scan.** `publish()` In `tools/publish.mjs` Builds In Production Mode Without Writing, Then Runs `scanFiles()`. It Looks For Known Bad Things, Then `strictFiles()` Refuses Any Tag, Attribute, Vacancy Field Or File Name The Generator Does Not Make.
+5. **Questions To The Owner.** New Outside Sites, Newly Listed Official Sites, Changed Settings, Changed Program Files, Posts Edited Outside The Panel, A Sudden Drop In Open Vacancies And A Sudden Change In Page Count Need A Confirmation Code Tied To Exactly Those Questions. The First Publish From A Computer Always Asks. With Nothing To Ask, It Goes On. Preparing And Sending Are Compared With Separate Memories, So A Yes While Preparing Does Not Count For Sending. A Changed Program Whose Tests Have Not Passed Is A Question While Preparing And A Stop When Sending (Test `safety`: "A Yes Given While Preparing Does Not Count For Sending...").
+6. **Live And Hosting.** The Scanned Files Are Written To `live/`. With `--send`, Planted Git Settings Stop It (`plantedIn()` In `tools/git.mjs`), A Backup Is Made, The Files Are Committed, Git's Copy Is Compared With Them Byte For Byte, And Only Then Pushed To `main`. What Was Sent Is Recorded In `data/sent.json`, One Line Per Release In `data/releases.jsonl`. Cloudflare Pages Is Meant To Pick The Files Up From GitHub: [Steps](../03-Hosting/02-site-live-karne-ke-kadam.md).
+7. **Reader.** Pages Work As Plain Files. Search And Filters Run In The Browser On Two JSON Files. A Service Worker Keeps Up To 60 Responses For Offline Use, Plus The `/offline/` Page (`src/assets/sw.js`).
 
-Because pages are built in advance, dates age. The browser recounts "days left" (`count()` in `src/assets/app.js`) and leaves out vacancies that are over (`vacancies()` in `src/assets/lookup.js`). A new build is still needed for new content, printed counts and the sitemap.
+Because Pages Are Built In Advance, Dates Age. The Browser Recounts "Days Left" (`count()` In `src/assets/app.js`) And Leaves Out Vacancies That Are Over (`vacancies()` In `src/assets/lookup.js`). A New Build Is Still Needed For New Content, Printed Counts And The Sitemap.
 
-## 3. Trust boundaries
+## 3. Trust Boundaries
 
-| Boundary | What is not trusted | What guards it |
+| Boundary | What Is Not Trusted | What Guards It |
 |---|---|---|
-| Any website open in the owner's browser -> panel | Requests from other origins, DNS rebinding | Exact `Host` value, `Sec-Fetch-Site`, `Origin`, JSON content type, session cookie, CSRF header (`handler` in `admin/server.mjs`). Refused requests are logged, at most 20 an hour |
-| Person at the PC -> panel | Anyone without the login | Password (Argon2id) and one-time code, lockout, 15 minute idle and 8 hour total session, one open login at a time (`login`, `session` in `admin/auth.mjs`) |
-| Typed text -> HTML | All content | Escaping in templates (`html`, `esc()` in `src/lib/util.mjs`) and before Markdown (`src/lib/markdown.mjs`) |
-| Typed links -> readers | Unofficial or dead addresses | `officialKind()` and `movedTo()` in `src/lib/taxonomy.mjs`; `publicUrl()` in `src/lib/util.mjs` refuses bare numbers and home-network names. Post links of kind `syllabus` and `other`, and links in the text, may go to unofficial sites (`MUST_BE_OFFICIAL`); publish asks about each new site |
-| Content files edited outside the panel | Files changed by another program | Rechecked in the build; from the second publish on, they are named (`publish()`) |
-| Table pasted from Excel -> vacancy list | Wrong, turned-round or double values, formulas | `readTable()` in `src/lib/table.mjs`, then the same check as a typed row. The server reads the text again on import; the browser's verdict does not count |
-| `live/` -> GitHub | Extra or changed files, git hooks, planted git settings | `compareTree()`, `plantedIn()` and hooks switched off in `runGit()` (`tools/git.mjs`) |
-| GitHub and host -> reader | A changed copy online | `checkLive()` in `tools/check-live.mjs` compares served bytes and headers with the record of the last sending, `data/sent.json`; without one, with `live/`. Each run checks the home page, the privacy page, all files that are not pages, and 10 random pages |
-| Page content -> reader's browser | A script that got into a page in spite of the scan | Strict CSP (`strictCsp()` in `src/lib/headers.mjs`). It does not protect against the host, which sends the CSP itself |
+| Any Website Open In The Owner's Browser -> Panel | Requests From Other Origins, DNS Rebinding | Exact `Host` Value, `Sec-Fetch-Site`, `Origin`, JSON Content Type, Session Cookie, CSRF Header (`handler` In `admin/server.mjs`). Refused Requests Are Logged, At Most 20 An Hour |
+| Person At The PC -> Panel | Anyone Without The Login | Password (Argon2id) And One-Time Code, Lockout, 15 Minute Idle And 8 Hour Total Session, One Open Login At A Time (`login`, `session` In `admin/auth.mjs`) |
+| Typed Text -> HTML | All Content | Escaping In Templates (`html`, `esc()` In `src/lib/util.mjs`) And Before Markdown (`src/lib/markdown.mjs`) |
+| Typed Links -> Readers | Unofficial Or Dead Addresses | `officialKind()` And `movedTo()` In `src/lib/taxonomy.mjs`; `publicUrl()` In `src/lib/util.mjs` Refuses Bare Numbers And Home-Network Names. Post Links Of Kind `syllabus` And `other`, And Links In The Text, May Go To Unofficial Sites (`MUST_BE_OFFICIAL`); Publish Asks About Each New Site |
+| Content Files Edited Outside The Panel | Files Changed By Another Program | Rechecked In The Build; From The Second Publish On, They Are Named (`publish()`) |
+| Table Pasted From Excel -> Vacancy List | Wrong, Turned-Round Or Double Values, Formulas | `readTable()` In `src/lib/table.mjs`, Then The Same Check As A Typed Row. The Server Reads The Text Again On Import; The Browser's Verdict Does Not Count |
+| `live/` -> GitHub | Extra Or Changed Files, Git Hooks, Planted Git Settings | `compareTree()`, `plantedIn()` And Hooks Switched Off In `runGit()` (`tools/git.mjs`) |
+| GitHub And Host -> Reader | A Changed Copy Online | `checkLive()` In `tools/check-live.mjs` Compares Served Bytes And Headers With The Record Of The Last Sending, `data/sent.json`; Without One, With `live/`. Each Run Checks The Home Page, The Privacy Page, All Files That Are Not Pages, And 10 Random Pages |
+| Page Content -> Reader's Browser | A Script That Got Into A Page In Spite Of The Scan | Strict CSP (`strictCsp()` In `src/lib/headers.mjs`). It Does Not Protect Against The Host, Which Sends The CSP Itself |
 
-Limits to know:
+Limits To Know:
 
-- Files under `content/` and most of `data/` are not encrypted. Anyone who can use the owner's Windows account can read or change them. Inside the login file, the one-time-code secret, the Telegram token and the log mark with the breaks already told are encrypted (`seal` in `admin/auth.mjs`). The full copy for a USB stick is encrypted as a whole (`tools/full-copy.mjs`); the daily backups and the log beside them are not, also not in the second folder, and the settings page says so.
-- With ads on, pages that carry ads get a weaker CSP with no script list (`ADS_CSP` in `src/lib/headers.mjs`). Other pages stay strict.
-- There is one login and no roles.
-- The fingerprint behind the "tests have passed" check covers `src/`, `tools/`, `admin/` and the start files, not `tests/` (`identity()`, `codeMark()` in `tools/publish.mjs`). A weakened test is not noticed there.
-- The previews on ports 4701 and 4702 need no login. Any program on this PC can read them, the draft being looked at included.
+- Files Under `content/` And Most Of `data/` Are Not Encrypted. Anyone Who Can Use The Owner's Windows Account Can Read Or Change Them. Inside The Login File, The One-Time-Code Secret, The Telegram Token And The Log Mark With The Breaks Already Told Are Encrypted (`seal` In `admin/auth.mjs`). The Full Copy For A USB Stick Is Encrypted As A Whole (`tools/full-copy.mjs`); The Daily Backups And The Log Beside Them Are Not, Also Not In The Second Folder, And The Settings Page Says So.
+- With Ads On, Pages That Carry Ads Get A Weaker CSP With No Script List (`ADS_CSP` In `src/lib/headers.mjs`). Other Pages Stay Strict.
+- There Is One Login And No Roles.
+- The Fingerprint Behind The "Tests Have Passed" Check Covers `src/`, `tools/`, `admin/` And The Start Files, Not `tests/` (`identity()`, `codeMark()` In `tools/publish.mjs`). A Weakened Test Is Not Noticed There.
+- The Previews On Ports 4701 And 4702 Need No Login. Any Program On This PC Can Read Them, The Draft Being Looked At Included.
 
-Attack routes: [SECURITY](SECURITY.md). Incident steps: [incident guide](../06-Security/03-hack-ho-jaye-to.md).
+Attack Routes: [SECURITY](SECURITY.md). Incident Steps: [Incident Guide](../06-Security/03-hack-ho-jaye-to.md).
 
 ## 4. Environments
 
 | Environment | Where | Notes |
 |---|---|---|
-| Local | `dist/`, `http://127.0.0.1:4701` | Sends the planned live headers, minus HSTS and `upgrade-insecure-requests` (`previewServer()` in `preview.mjs`) |
-| Draft look | `data/preview/`, `http://127.0.0.1:4702` | Started by the first `POST preview`; ends with the panel. Not opened while another program holds the port (`lookOpen()` in `admin/server.mjs`) |
-| Tests | Temporary folders | `sandbox()` in `tests/helpers.mjs` |
-| Staging | **Not built** | No accounts or private data to separate; the preview and scan are the check before publishing |
-| Production | `live/` -> GitHub -> Cloudflare Pages | Planned, not online |
+| Local | `dist/`, `http://127.0.0.1:4701` | Sends The Planned Live Headers, Minus HSTS And `upgrade-insecure-requests` (`previewServer()` In `preview.mjs`) |
+| Draft Look | `data/preview/`, `http://127.0.0.1:4702` | Started By The First `POST preview`; Ends With The Panel. Not Opened While Another Program Holds The Port (`lookOpen()` In `admin/server.mjs`) |
+| Tests | Temporary Folders | `sandbox()` In `tests/helpers.mjs` |
+| Staging | **Not Built** | No Accounts Or Private Data To Separate; The Preview And Scan Are The Check Before Publishing |
+| Production | `live/` -> GitHub -> Cloudflare Pages | Planned, Not Online |
 
-`dist/` is not a production build: it may hold sample posts, and live ads are replaced by empty boxes (`build()`).
+`dist/` Is Not A Production Build: It May Hold Sample Posts, And Live Ads Are Replaced By Empty Boxes (`build()`).
 
-## 5. Module map
+## 5. Module Map
 
 | File | Job |
 |---|---|
-| `build.mjs` | Content to finished files; writes only what changed |
-| `preview.mjs` | Local web server for `dist/` |
-| `admin/server.mjs` | Panel server: request guards, routes, starts build and tools |
-| `admin/auth.mjs` | Password, one-time code, lockout, sessions, encrypted secrets |
-| `admin/store.mjs` | Reads and writes posts, vacancies, history, trash (and back), log, backups; undo of a step for many rows |
-| `admin/totp.mjs` | One-time codes (RFC 6238) |
-| `admin/qr.mjs` | Draws the setup QR code locally |
-| `admin/reset-login.mjs` | Sets a lost login aside; works only at this PC, with the panel closed |
-| `admin/ui/` | Panel page, style and script |
-| `src/lib/shape.mjs` | Shape number of the data (`SHAPE`, now 2) and the steps that bring older files up |
-| `src/lib/content.mjs` | Post fields, limits, checks, loading |
-| `src/lib/vacancies.mjs` | Vacancy fields, checks, joining rows with full posts |
-| `src/lib/taxonomy.mjs` | Fixed lists: types, states, qualifications, link kinds, official and moved sites |
-| `src/lib/util.mjs` | Escaping, slugs, dates (India time), safe links |
-| `src/lib/markdown.mjs` | Small text format to HTML |
-| `src/lib/headers.mjs` | CSP and other headers, for `_headers` and `.htaccess`; `_redirects`; pages without ads (`NO_AD_PATHS`) |
-| `src/lib/seo.mjs` | Structured data |
-| `src/lib/scan.mjs` | First half of the scan: known bad things, outside sites |
-| `src/lib/strict.mjs` | Second half: allow-list of everything the generator may write |
-| `src/lib/table.mjs` | Vacancy list as a table for Excel and back: columns, dates, formulas, unknown words |
-| `src/lib/png.mjs` | Draws icons |
-| `src/og-FormDarpan.png` | Picture for shared links, used only while the English name fits (`build()`) |
-| `src/lib/roman.mjs`, `src/lib/black-window.mjs` | Hindi messages in Latin letters for the Windows console |
-| `src/templates/layout.mjs`, `src/templates/parts.mjs` | Page frame, menu, ad slots; rows and other shared pieces |
-| `src/templates/home.mjs`, `post.mjs`, `list.mjs`, `vacancies.mjs`, `pages.mjs` | Home and last-date, one post, archives, vacancy list, tools and text pages |
-| `src/assets/app.js` | Every page: day counts, saved items, share, calendar file, service worker start |
-| `src/lib/english.mjs` | Compares an English text with its Hindi one: days, months, numbers. Used by posts and vacancies |
-| `src/assets/lookup.js` | Shared browser search, eligibility rule, row drawing |
-| `src/assets/list.js`, `search.js`, `finder.js`, `saved.js` | Vacancy filters, search page, eligibility finder, saved list |
-| `src/assets/age.js`, `photo.js`, `check.js` | Age calculator, photo resize, official-site checker |
-| `src/assets/sw.js` | Offline copies |
-| `src/assets/ads-first.js`, `ads.js` | Ad settings and slot filling; used only when ads are on |
-| `src/assets/style.css` | All styles of the site |
-| `tools/publish.mjs`, `tools/git.mjs` | Production build, scan, questions, push; safe git calls |
-| `tools/check-live.mjs`, `tools/check-links.mjs` | Compare the online site with `live/`; open outside links |
-| `tools/find-notices.mjs`, `src/lib/notices.mjs`, `admin/notices.mjs` | New notices of the district sites: the round, reading a page (pure text in, data out), the part of the panel. Nothing of it reaches the build |
-| `tools/run-tests.mjs` | All test files, three at a time; writes `data/tests.json` only when every test passed and the program did not change meanwhile |
-| `tools/check-screen.mjs` | Every link and button on phone and computer, in Edge or Chrome without a window; started by hand |
-| `tools/check-access.mjs` | Small and wide screens, double-size letters, keyboard, names, headings, contrast by day and night; started by hand |
-| `tools/check-panel.mjs` | The same for the panel, with the measuring of `check-access.mjs`: starts one on a throwaway copy with a login of its own, goes in by keyboard, opens every tab, the editors and the question before a post goes, and takes folders, port and browser away again. About a minute; started by hand. A short form of it runs in the test `access` |
-| `tools/restore.mjs` | Open or apply a backup; refuses to apply while the panel is open |
-| `tools/full-copy.mjs` | One encrypted file with code history, newest backup, log and the search tools of `08-Khoj/`, without the login; opens it again |
-| `tests/` | Node's built-in test runner. `3-sab-test-chalayen.bat` starts `tools/run-tests.mjs`; `npm test` runs the same files but does not write `data/tests.json` |
+| `build.mjs` | Content To Finished Files; Writes Only What Changed |
+| `preview.mjs` | Local Web Server For `dist/` |
+| `admin/server.mjs` | Panel Server: Request Guards, Routes, Starts Build And Tools |
+| `admin/auth.mjs` | Password, One-Time Code, Lockout, Sessions, Encrypted Secrets |
+| `admin/store.mjs` | Reads And Writes Posts, Vacancies, History, Trash (And Back), Log, Backups; Undo Of A Step For Many Rows |
+| `admin/totp.mjs` | One-Time Codes (RFC 6238) |
+| `admin/qr.mjs` | Draws The Setup QR Code Locally |
+| `admin/reset-login.mjs` | Sets A Lost Login Aside; Works Only At This PC, With The Panel Closed |
+| `admin/ui/` | Panel Page, Style And Script |
+| `src/lib/shape.mjs` | Shape Number Of The Data (`SHAPE`, Now 2) And The Steps That Bring Older Files Up |
+| `src/lib/content.mjs` | Post Fields, Limits, Checks, Loading |
+| `src/lib/vacancies.mjs` | Vacancy Fields, Checks, Joining Rows With Full Posts |
+| `src/lib/taxonomy.mjs` | Fixed Lists: Types, States, Qualifications, Link Kinds, Official And Moved Sites |
+| `src/lib/util.mjs` | Escaping, Slugs, Dates (India Time), Safe Links |
+| `src/lib/markdown.mjs` | Small Text Format To HTML |
+| `src/lib/headers.mjs` | CSP And Other Headers, For `_headers` And `.htaccess`; `_redirects`; Pages Without Ads (`NO_AD_PATHS`) |
+| `src/lib/seo.mjs` | Structured Data |
+| `src/lib/scan.mjs` | First Half Of The Scan: Known Bad Things, Outside Sites |
+| `src/lib/strict.mjs` | Second Half: Allow-List Of Everything The Generator May Write |
+| `src/lib/table.mjs` | Vacancy List As A Table For Excel And Back: Columns, Dates, Formulas, Unknown Words |
+| `src/lib/png.mjs` | Draws Icons |
+| `src/og-FormDarpan.png` | Picture For Shared Links, Used Only While The English Name Fits (`build()`) |
+| `src/templates/layout.mjs`, `src/templates/parts.mjs` | Page Frame, Menu, Ad Slots; Rows And Other Shared Pieces |
+| `src/templates/home.mjs`, `post.mjs`, `list.mjs`, `vacancies.mjs`, `pages.mjs` | Home And Last-Date, One Post, Archives, Vacancy List, Tools And Text Pages |
+| `src/assets/app.js` | Every Page: Day Counts, Saved Items, Share, Calendar File, Service Worker Start |
+| `src/lib/english.mjs` | Finds Days And Months In A Text, So That A Sentence With An Old Date Is Noticed |
+| `src/assets/lookup.js` | Shared Browser Search, Eligibility Rule, Row Drawing |
+| `src/assets/list.js`, `search.js`, `finder.js`, `saved.js` | Vacancy Filters, Search Page, Eligibility Finder, Saved List |
+| `src/assets/age.js`, `photo.js`, `check.js` | Age Calculator, Photo Resize, Official-Site Checker |
+| `src/assets/sw.js` | Offline Copies |
+| `src/assets/ads-first.js`, `ads.js` | Ad Settings And Slot Filling; Used Only When Ads Are On |
+| `src/assets/style.css` | All Styles Of The Site |
+| `tools/publish.mjs`, `tools/git.mjs` | Production Build, Scan, Questions, Push; Safe Git Calls |
+| `tools/check-live.mjs`, `tools/check-links.mjs` | Compare The Online Site With `live/`; Open Outside Links |
+| `tools/find-notices.mjs`, `src/lib/notices.mjs`, `admin/notices.mjs` | New Notices Of The District Sites: The Round, Reading A Page (Pure Text In, Data Out), The Part Of The Panel. Nothing Of It Reaches The Build |
+| `tools/run-tests.mjs` | All Test Files, Three At A Time; Writes `data/tests.json` Only When Every Test Passed And The Program Did Not Change Meanwhile |
+| `tools/check-screen.mjs` | Every Link And Button On Phone And Computer, In Edge Or Chrome Without A Window; Started By Hand |
+| `tools/check-access.mjs` | Small And Wide Screens, Double-Size Letters, Keyboard, Names, Headings, Contrast By Day And Night; Started By Hand |
+| `tools/check-panel.mjs` | The Same For The Panel, With The Measuring Of `check-access.mjs`: Starts One On A Throwaway Copy With A Login Of Its Own, Goes In By Keyboard, Opens Every Tab, The Editors And The Question Before A Post Goes, And Takes Folders, Port And Browser Away Again. About A Minute; Started By Hand. A Short Form Of It Runs In The Test `access` |
+| `tools/restore.mjs` | Open Or Apply A Backup; Refuses To Apply While The Panel Is Open |
+| `tools/full-copy.mjs` | One Encrypted File With Code History, Newest Backup, Log And The Search Tools Of `08-Khoj/`, Without The Login; Opens It Again |
+| `tests/` | Node's Built-In Test Runner. `3-sab-test-chalayen.bat` Starts `tools/run-tests.mjs`; `npm test` Runs The Same Files But Does Not Write `data/tests.json` |
 
-Rules that exist twice and must change together:
+Rules That Exist Twice And Must Change Together:
 
-- `canApply()` in `src/lib/taxonomy.mjs` and `src/assets/lookup.js`.
-- The vacancy row: `row()` in `src/templates/parts.mjs` and `src/assets/lookup.js`.
-- The keys of the vacancy file: `packed()` in `src/templates/parts.mjs` and `ROW` in `src/lib/strict.mjs`.
-- State and qualification names in `src/lib/taxonomy.mjs` and `src/assets/lookup.js`.
-- The stage of a post (open, last days, closed): `stage()` in `src/lib/content.mjs` and `count()` in `src/assets/app.js`.
-- Government endings and the rule for old RRB addresses in `src/lib/taxonomy.mjs` and `src/assets/check.js`. The listed and moved sites themselves are written into the page from one list.
-- The first part of every page address of our own: `RESERVED` in `src/lib/content.mjs` (test `safety`).
-- A new tag, attribute or output file must be added to `src/lib/strict.mjs`, or publishing stops.
+- `canApply()` In `src/lib/taxonomy.mjs` And `src/assets/lookup.js`.
+- The Vacancy Row: `row()` In `src/templates/parts.mjs` And `src/assets/lookup.js`.
+- The Keys Of The Vacancy File: `packed()` In `src/templates/parts.mjs` And `ROW` In `src/lib/strict.mjs`.
+- State And Qualification Names In `src/lib/taxonomy.mjs` And `src/assets/lookup.js`.
+- The Stage Of A Post (Open, Last Days, Closed): `stage()` In `src/lib/content.mjs` And `count()` In `src/assets/app.js`.
+- Government Endings And The Rule For Old RRB Addresses In `src/lib/taxonomy.mjs` And `src/assets/check.js`. The Listed And Moved Sites Themselves Are Written Into The Page From One List.
+- The First Part Of Every Page Address Of Our Own: `RESERVED` In `src/lib/content.mjs` (Test `safety`).
+- A New Tag, Attribute Or Output File Must Be Added To `src/lib/strict.mjs`, Or Publishing Stops.
 
-## 6. Failure modes
+## 6. Failure Modes
 
-| Failure | What happens | What to do |
+| Failure | What Happens | What To Do |
 |---|---|---|
-| Damaged post file | Build stops and names it; the panel still opens and lists it (`loadPosts()`) | Fix the file or restore a backup |
-| Mistake in a published post | Whole build stops (`build()`) | Correct the post |
-| Mistake in one vacancy row | Row is left out and named; the build goes on (`openVacancies()`) | Correct the row |
-| Damaged `vacancies.json` | Build stops; the panel never writes over it (`vacRead()` in `admin/store.mjs`) | Restore a backup |
-| Damaged `notices.json` | The panel says so; the next round puts it aside as `.kharab` and begins anew, showing notices put up in the last 30 days at most (`findNotices()`) | Nothing |
-| District sites change their layout | The site is named as "opened, but its list was not understood", never as "nothing new" (`readSite()`) | Correct `src/lib/notices.mjs` |
-| Data from a newer program | Refused with both numbers named (`raise()`) | Install the newer program |
-| Mistake in `redirects.json`, or a text page missing from `NO_AD_PATHS` | Build stops and names it (`build()`). The panel itself writes only entries the build takes (`wayFor`, `reroute` in `admin/server.mjs`) | Correct the entry, or add the page |
-| Vacancy changed elsewhere while open | 409, nothing is written (`vacAt()` in `admin/store.mjs`) | Reopen the list |
-| Same post open in two tabs | The second save gets 409 and nothing is written (`POST save`, `rev`) | Copy the text, reopen the post |
-| Post or vacancies removed by mistake | They lie in the trash | Put them back in the panel (`untrash()`); after a day a published post returns as a draft |
-| Damaged login file | Panel refuses to start (`createAuth()`) | `6-password-bhool-gaye.bat` |
-| Login file cannot be written, for example a full disk | The record from before goes on counting and the message says so (`put` in `admin/auth.mjs`) | Make room, do it again |
-| Backup fails, or the second folder cannot be written | The page "आज" says so until a new copy arrives (`backupTrouble()` in `admin/store.mjs`) | Do what stands there, press the button |
-| Node.js too old | `1-admin-kholen.bat`, the login and the full copy say so in words | Install the LTS version |
-| Port 4700 in use | Panel does not start and warns against typing the password (end of `admin/server.mjs`) | Use the open panel, or restart the PC |
-| Build or tool runs over 3 minutes | It is stopped and reported as failed (`run()` in `admin/server.mjs`) | Run it from the command line to see where it hangs |
-| Scan finds a problem | Nothing is written to `live/` or sent (`publish()`) | Read the message; see [incident guide](../06-Security/03-hack-ho-jaye-to.md) |
-| Site grows past 20000 files | Publish warns above 18000 and stops above 20000, the free limit of the planned host (`publish()`, `strictFiles()`) | Remove old posts or change the plan |
-| Push rejected | Stops and warns of a possible account break-in (`publish()`). The live check still compares with the last real sending | Same guide |
-| Bad version already online | Nothing automatic. The host is expected to keep older deployments | [Rollback steps](../03-Hosting/02-site-live-karne-ke-kadam.md) (not tested, site is not online) |
-| PC lost | Site stays online but cannot be updated | Open the full copy on another PC: [backup and restore](../06-Security/04-backup-aur-wapsi.md) |
-| Nobody publishes for days | Browser hides closed vacancies, new ones do not appear | Build and publish by hand; no automatic build exists |
+| Damaged Post File | Build Stops And Names It; The Panel Still Opens And Lists It (`loadPosts()`) | Fix The File Or Restore A Backup |
+| Mistake In A Published Post | Whole Build Stops (`build()`) | Correct The Post |
+| Mistake In One Vacancy Row | Row Is Left Out And Named; The Build Goes On (`openVacancies()`) | Correct The Row |
+| Damaged `vacancies.json` | Build Stops; The Panel Never Writes Over It (`vacRead()` In `admin/store.mjs`) | Restore A Backup |
+| Damaged `notices.json` | The Panel Says So; The Next Round Puts It Aside As `.kharab` And Begins Anew, Showing Notices Put Up In The Last 30 Days At Most (`findNotices()`) | Nothing |
+| District Sites Change Their Layout | The Site Is Named As "Opened, But Its List Was Not Understood", Never As "Nothing New" (`readSite()`) | Correct `src/lib/notices.mjs` |
+| Data From A Newer Program | Refused With Both Numbers Named (`raise()`) | Install The Newer Program |
+| Mistake In `redirects.json`, Or A Text Page Missing From `NO_AD_PATHS` | Build Stops And Names It (`build()`). The Panel Itself Writes Only Entries The Build Takes (`wayFor`, `reroute` In `admin/server.mjs`) | Correct The Entry, Or Add The Page |
+| Vacancy Changed Elsewhere While Open | 409, Nothing Is Written (`vacAt()` In `admin/store.mjs`) | Reopen The List |
+| Same Post Open In Two Tabs | The Second Save Gets 409 And Nothing Is Written (`POST save`, `rev`) | Copy The Text, Reopen The Post |
+| Post Or Vacancies Removed By Mistake | They Lie In The Trash | Put Them Back In The Panel (`untrash()`); After A Day A Published Post Returns As A Draft |
+| Damaged Login File | Panel Refuses To Start (`createAuth()`) | `6-password-bhool-gaye.bat` |
+| Login File Cannot Be Written, For Example A Full Disk | The Record From Before Goes On Counting And The Message Says So (`put` In `admin/auth.mjs`) | Make Room, Do It Again |
+| Backup Fails, Or The Second Folder Cannot Be Written | The Page "Today" Says So Until A New Copy Arrives (`backupTrouble()` In `admin/store.mjs`) | Do What Stands There, Press The Button |
+| Node.js Too Old | `1-admin-kholen.bat`, The Login And The Full Copy Say So In Words | Install The LTS Version |
+| Port 4700 In Use | Panel Does Not Start And Warns Against Typing The Password (End Of `admin/server.mjs`) | Use The Open Panel, Or Restart The PC |
+| Build Or Tool Runs Over 3 Minutes | It Is Stopped And Reported As Failed (`run()` In `admin/server.mjs`) | Run It From The Command Line To See Where It Hangs |
+| Scan Finds A Problem | Nothing Is Written To `live/` Or Sent (`publish()`) | Read The Message; See [Incident Guide](../06-Security/03-hack-ho-jaye-to.md) |
+| Site Grows Past 20000 Files | Publish Warns Above 18000 And Stops Above 20000, The Free Limit Of The Planned Host (`publish()`, `strictFiles()`) | Remove Old Posts Or Change The Plan |
+| Push Rejected | Stops And Warns Of A Possible Account Break-In (`publish()`). The Live Check Still Compares With The Last Real Sending | Same Guide |
+| Bad Version Already Online | Nothing Automatic. The Host Is Expected To Keep Older Deployments | [Rollback Steps](../03-Hosting/02-site-live-karne-ke-kadam.md) (Not Tested, Site Is Not Online) |
+| PC Lost | Site Stays Online But Cannot Be Updated | Open The Full Copy On Another PC: [Backup And Restore](../06-Security/04-backup-aur-wapsi.md) |
+| Nobody Publishes For Days | Browser Hides Closed Vacancies, New Ones Do Not Appear | Build And Publish By Hand; No Automatic Build Exists |
 
-## 7. Vendors and exit path
+## 7. Vendors And Exit Path
 
-| Vendor | Used for | If it goes away |
+| Vendor | Used For | If It Goes Away |
 |---|---|---|
-| Node.js (24.7 or newer, `engines` in `package.json`) | Build, panel, tests | Nothing at run time: the published site needs no Node.js |
-| Git | Sending `live/` | Upload the files by hand |
-| GitHub (planned) | Private copy of finished pages only | Any git host, or direct upload |
-| Cloudflare Pages (planned) | Serving files | Any static host. `_headers` serves Cloudflare and Netlify, `.htaccess` serves Apache and LiteSpeed (`cloudflareHeaders()`, `htaccess()`) |
-| Domain registrar (none yet) | Address | Transfer rules in the [account list](../00-Yojana/03-khaton-ki-suchi.md) |
-| Telegram (optional) | Posting to a channel | Leave the token empty |
-| Google AdSense (off) | Income | Set ads to off |
-| Cloudflare analytics (off) | Visit counts | Leave the token empty |
+| Node.js (24.7 Or Newer, `engines` In `package.json`) | Build, Panel, Tests | Nothing At Run Time: The Published Site Needs No Node.js |
+| Git | Sending `live/` | Upload The Files By Hand |
+| GitHub (Planned) | Private Copy Of Finished Pages Only | Any Git Host, Or Direct Upload |
+| Cloudflare Pages (Planned) | Serving Files | Any Static Host. `_headers` Serves Cloudflare And Netlify, `.htaccess` Serves Apache And LiteSpeed (`cloudflareHeaders()`, `htaccess()`) |
+| Domain Registrar (None Yet) | Address | Transfer Rules In The [Account List](../00-Yojana/03-khaton-ki-suchi.md) |
+| Telegram (Optional) | Posting To A Channel | Leave The Token Empty |
+| Google AdSense (Off) | Income | Set Ads To Off |
+| Cloudflare Analytics (Off) | Visit Counts | Leave The Token Empty |
 
-Content is plain JSON and Markdown, so it can be moved to another generator. Moving host: [steps](../00-Yojana/03-khaton-ki-suchi.md). Use the files in `live/` without `.git`, never `dist/` (section 4).
+Content Is Plain JSON And Markdown, So It Can Be Moved To Another Generator. Moving Host: [Steps](../00-Yojana/03-khaton-ki-suchi.md). Use The Files In `live/` Without `.git`, Never `dist/` (Section 4).
 
 ## 8. Decisions
 
-The reasons come from the linked pages. "Would change it" is a suggestion for the next developer unless a source is named.
+The Reasons Come From The Linked Pages. "Would Change It" Is A Suggestion For The Next Developer Unless A Source Is Named.
 
-| # | Decision | Reason | Would change it |
+| # | Decision | Reason | Would Change It |
 |---|---|---|---|
-| 1 | Static pages, no database server | Nothing to attack, no rent ([plan](../00-Yojana/01-kya-bana-rahe-hain.md)) | Data that must be written by readers |
-| 2 | Own generator, no packages | Plain code is enough, and a package's weakness cannot arrive here ([plan](../00-Yojana/01-kya-bana-rahe-hain.md), [comparison](../01-Research/07-technology-aur-hosting.md)). Known cost: no community behind it | A need that would take much more own code than a reviewed package |
-| 3 | No Next.js, Tailwind, WordPress | Same two sources | As above, or a team that needs a hosted editor |
-| 4 | Panel only on the owner's PC | It has no internet address, so nobody outside can open it ([README](../02-Website/README.md)) | A second editor in another place. That needs roles, hosting and a new security review |
-| 5 | No reader accounts | Reading needs none, and data that is not held cannot be stolen ([plan](../00-Yojana/01-kya-bana-rahe-hain.md)) | A paid mock test, if readers ask for it (listed there as future) |
-| 6 | No payments, chatbot or comments | Nothing to sell; daily moderation and false information ([plan](../00-Yojana/01-kya-bana-rahe-hain.md)) | Something to sell, through a trusted gateway |
-| 7 | Cloudflare Pages through a private GitHub repository | No Cloudflare key on the PC, and history of each change ([research](../01-Research/07-technology-aur-hosting.md)) | Pages being closed or limited; the same page says `live/` can move to Workers |
-| 8 | Only `live/` is sent, never code or `data/` | Login, backups and drafts stay on the PC ([README](../02-Website/README.md)) | Nothing foreseen |
-| 9 | One file for all vacancies, one file per post | Rows are short and have no page of their own (`src/lib/vacancies.mjs`) | The limit of 3000 rows (`MAX_ROWS`); there were 1618 on 27 December 2026 |
-| 10 | Allow-list scan before publishing | It refuses everything the generator would not write (`src/lib/strict.mjs`) | Nothing foreseen; extend the list with each template change |
+| 1 | Static Pages, No Database Server | Nothing To Attack, No Rent ([Plan](../00-Yojana/01-kya-bana-rahe-hain.md)) | Data That Must Be Written By Readers |
+| 2 | Own Generator, No Packages | Plain Code Is Enough, And A Package's Weakness Cannot Arrive Here ([Plan](../00-Yojana/01-kya-bana-rahe-hain.md), [Comparison](../01-Research/07-technology-aur-hosting.md)). Known Cost: No Community Behind It | A Need That Would Take Much More Own Code Than A Reviewed Package |
+| 3 | No Next.js, Tailwind, WordPress | Same Two Sources | As Above, Or A Team That Needs A Hosted Editor |
+| 4 | Panel Only On The Owner's PC | It Has No Internet Address, So Nobody Outside Can Open It ([README](../02-Website/README.md)) | A Second Editor In Another Place. That Needs Roles, Hosting And A New Security Review |
+| 5 | No Reader Accounts | Reading Needs None, And Data That Is Not Held Cannot Be Stolen ([Plan](../00-Yojana/01-kya-bana-rahe-hain.md)) | A Paid Mock Test, If Readers Ask For It (Listed There As Future) |
+| 6 | No Payments, Chatbot Or Comments | Nothing To Sell; Daily Moderation And False Information ([Plan](../00-Yojana/01-kya-bana-rahe-hain.md)) | Something To Sell, Through A Trusted Gateway |
+| 7 | Cloudflare Pages Through A Private GitHub Repository | No Cloudflare Key On The PC, And History Of Each Change ([Research](../01-Research/07-technology-aur-hosting.md)) | Pages Being Closed Or Limited; The Same Page Says `live/` Can Move To Workers |
+| 8 | Only `live/` Is Sent, Never Code Or `data/` | Login, Backups And Drafts Stay On The PC ([README](../02-Website/README.md)) | Nothing Foreseen |
+| 9 | One File For All Vacancies, One File Per Post | Rows Are Short And Have No Page Of Their Own (`src/lib/vacancies.mjs`) | The Limit Of 3000 Rows (`MAX_ROWS`); There Were 1618 On 27 December 2026 |
+| 10 | Allow-List Scan Before Publishing | It Refuses Everything The Generator Would Not Write (`src/lib/strict.mjs`) | Nothing Foreseen; Extend The List With Each Template Change |
 
-New decisions: change [the plan](../00-Yojana/01-kya-bana-rahe-hain.md) first (its own rule), then the code, then this table.
+New Decisions: Change [The Plan](../00-Yojana/01-kya-bana-rahe-hain.md) First (Its Own Rule), Then The Code, Then This Table.
 
-## 9. Section 06 items that are not built
+## 9. Section 06 Items That Are Not Built
 
 | Item | State |
 |---|---|
-| CI | Not built. No workflow files. Tests are started by hand; a changed program is not sent until they have passed on it |
-| TypeScript, linter, formatter | Not built. They are packages or need them; some functions carry JSDoc comments |
-| Lockfile | Not needed: no packages |
-| `.env.example` | Not needed: the site code uses no secret environment variables. Settings are in `site.config.json`, secrets in the encrypted part of `data/admin.json` |
-| Queues, cache server, autoscaling, failover | Not built: there is no server to scale |
-| API versioning | Not built: panel page and server ship together |
+| CI | Not Built. No Workflow Files. Tests Are Started By Hand; A Changed Program Is Not Sent Until They Have Passed On It |
+| TypeScript, Linter, Formatter | Not Built. They Are Packages Or Need Them; Some Functions Carry JSDoc Comments |
+| Lockfile | Not Needed: No Packages |
+| `.env.example` | Not Needed: The Site Code Uses No Secret Environment Variables. Settings Are In `site.config.json`, Secrets In The Encrypted Part Of `data/admin.json` |
+| Queues, Cache Server, Autoscaling, Failover | Not Built: There Is No Server To Scale |
+| API Versioning | Not Built: Panel Page And Server Ship Together |
 
-Reproducible setup: install Node.js, open `02-Website`, run the files listed in its [README](../02-Website/README.md). On 27 December 2026 a development build of `5ff69dd` into a scratch folder completed on Node.js 26.15.1: 124 pages, 27 published posts, 1619 open vacancies, 150 files. The strict half of the scan found nothing in it. The test suite was not run for this document.
+Reproducible Setup: Install Node.js, Open `02-Website`, Run The Files Listed In Its [README](../02-Website/README.md). On 27 December 2026 A Development Build Of `5ff69dd` Into A Scratch Folder Completed On Node.js 26.15.1: 124 Pages, 27 Published Posts, 1619 Open Vacancies, 150 Files. The Strict Half Of The Scan Found Nothing In It. The Test Suite Was Not Run For This Document.
 
-## 10. Known defects
+## 10. Known Defects
 
-None open on 27 December 2026. Defects of the release step are in [DEPLOYMENT, section 9](DEPLOYMENT.md), security findings in [SECURITY, section 4](SECURITY.md).
+None Open On 27 December 2026. Defects Of The Release Step Are In [DEPLOYMENT, Section 9](DEPLOYMENT.md), Security Findings In [SECURITY, Section 4](SECURITY.md).
 
-Fixed since the first version of this page:
+Fixed Since The First Version Of This Page:
 
 | Defect | Now | Proof |
 |---|---|---|
-| A row compared by the owner (`h` in the data file) stopped publishing | `ROW` in `src/lib/strict.mjs` knows it | `safety`: "... a row the owner compared passes the scan" |
-| Four page addresses were not reserved | All are in `RESERVED` | Test `safety`: "the first part of every page address of our own is reserved..." |
-| A live build passed with empty owner details | `build()` stops and names the field | Test `safety`: "an empty owner, city or e-mail stops the live build..." |
-| A post without `createdOn` gave a broken date | `build()` uses `updatedOn` or `checkedOn` | Same test |
-| A post saved in two windows lost the first save | 409 when `rev` no longer matches | Test `admin`: "a published post: ... two windows do not undo each other..." |
-| Endings such as `co.in` could be listed as official | `sharedHost` in `src/lib/content.mjs` refuses them, in the panel and in the build | Test `admin`: "a checked site can be taken out again ... endings anybody can buy never go in" |
-| No way to remove an official site in the panel | `POST domain-remove` in `admin/server.mjs`, with a button in the settings; refused while a published post or an open vacancy needs the site | Same test |
-| The panel saved an empty site name, owner name or city | `POST settings` refuses to empty what was filled | Test `admin`: "name, owner and city cannot be emptied once they are filled" |
-| Settings were half saved when the backup folder was refused | The folder is checked before anything is written | Read in `POST settings`; test `harden` proves the refusal, not that the site settings stay as they were |
-| A question to the owner named an old number of official sites | `publish()` counts the list | Read in the code; no test of its own |
+| A Row Compared By The Owner (`h` In The Data File) Stopped Publishing | `ROW` In `src/lib/strict.mjs` Knows It | `safety`: "... A Row The Owner Compared Passes The Scan" |
+| Four Page Addresses Were Not Reserved | All Are In `RESERVED` | Test `safety`: "The First Part Of Every Page Address Of Our Own Is Reserved..." |
+| A Live Build Passed With Empty Owner Details | `build()` Stops And Names The Field | Test `safety`: "An Empty Owner, City Or E-Mail Stops The Live Build..." |
+| A Post Without `createdOn` Gave A Broken Date | `build()` Uses `updatedOn` Or `checkedOn` | Same Test |
+| A Post Saved In Two Windows Lost The First Save | 409 When `rev` No Longer Matches | Test `admin`: "A Published Post: ... Two Windows Do Not Undo Each Other..." |
+| Endings Such As `co.in` Could Be Listed As Official | `sharedHost` In `src/lib/content.mjs` Refuses Them, In The Panel And In The Build | Test `admin`: "A Checked Site Can Be Taken Out Again ... Endings Anybody Can Buy Never Go In" |
+| No Way To Remove An Official Site In The Panel | `POST domain-remove` In `admin/server.mjs`, With A Button In The Settings; Refused While A Published Post Or An Open Vacancy Needs The Site | Same Test |
+| The Panel Saved An Empty Site Name, Owner Name Or City | `POST settings` Refuses To Empty What Was Filled | Test `admin`: "Name, Owner And City Cannot Be Emptied Once They Are Filled" |
+| Settings Were Half Saved When The Backup Folder Was Refused | The Folder Is Checked Before Anything Is Written | Read In `POST settings`; Test `harden` Proves The Refusal, Not That The Site Settings Stay As They Were |
+| A Question To The Owner Named An Old Number Of Official Sites | `publish()` Counts The List | Read In The Code; No Test Of Its Own |

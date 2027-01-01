@@ -1,5 +1,5 @@
 // Reads the notice lists of the district sites and writes down what was not there before: data/notices.json, shown in the panel under
-// "नए नोटिस". It only says "new notice, please read". It never adds a vacancy, never fills in a last date and never publishes anything.
+// "New notices". It only says "new notice, please read". It never adds a job, never fills in a last date and never publishes anything.
 //   node tools/find-notices.mjs                      every site whose last reading is more than three hours old, the oldest first
 //   node tools/find-notices.mjs --only gaya.nic.in   these sites only, also when they were just read
 //   node tools/find-notices.mjs --data <folder>      another folder for the memory, for a trial
@@ -28,17 +28,17 @@ const MAX_BYTES = 3e6,
   HOUR = 36e5;
 /** Why a site could not be read, in the words of the panel. */
 export const WHY = {
-  time: 'समय पर जवाब नहीं दिया',
-  net: 'साइट का पता इंटरनेट पर नहीं मिला',
-  certificate: 'सुरक्षा प्रमाणपत्र में गड़बड़ी',
-  refused: 'प्रोग्राम को पढ़ने से मना करती है',
-  gone: 'सूची वाला पेज अब नहीं है',
-  more: 'सूची के आगे के पन्ने पूरे नहीं पढ़े जा सके',
-  server: 'साइट में अंदर की गड़बड़ी',
-  moved: 'किसी अनजान या असुरक्षित पते पर भेज रही है',
-  odd: 'पेज खुला, पर उसकी सूची समझ नहीं आई',
-  spam: 'पेज पर सट्टे जैसे शब्द मिले',
-  many: 'एक साथ बहुत ज़्यादा नए नोटिस, साइट में गड़बड़ी हो सकती है; सब नहीं लिए गए',
+  time: 'did not answer in time',
+  net: 'the address of the site was not found on the internet',
+  certificate: 'trouble with the security certificate',
+  refused: 'forbids programs to read it',
+  gone: 'the page with the list is no longer there',
+  more: 'the further pages of the list could not be read completely',
+  server: 'trouble inside the site',
+  moved: 'leads to an unknown or unsafe address',
+  odd: 'the page opened, but its list was not understood',
+  spam: 'words that look like betting were found on the page',
+  many: 'far too many new notices at once, there may be trouble in the site; not all were taken',
 };
 /** Raise this when the reading of pages changes: every site then begins a new comparison, or old links it now understands would all come up as new. */
 const READER = 1;
@@ -395,7 +395,7 @@ export function readMemory(data) {
   const f = join(data, FILE);
   if (!existsSync(f)) return { v: 1, on: '', sites: {}, items: [] };
   const m = JSON.parse(readFileSync(f, 'utf8'));
-  if (m?.v !== 1 || !m.sites || typeof m.sites !== 'object' || !Array.isArray(m.items)) throw new Error('नए नोटिस की फाइल समझ नहीं आई');
+  if (m?.v !== 1 || !m.sites || typeof m.sites !== 'object' || !Array.isArray(m.items)) throw new Error('the file with the new notices was not understood');
   return m;
 }
 export const readSites = (root) => JSON.parse(readFileSync(join(root, 'district-sites.json'), 'utf8'));
@@ -420,7 +420,7 @@ export async function findNotices({
     started = now(),
     at = started.toISOString(),
     today = todayIST(started),
-    busy = { code: 3, text: 'नोटिस ढूँढने का काम पहले से चल रहा है।' };
+    busy = { code: 3, text: 'The search for notices is already running.' };
   if (running(data)) return busy;
   const mark = (o) => JSON.stringify({ pid: process.pid, at: new Date().toISOString(), done: 0, all: 0, found: 0, ...o });
   rmSync(lockFile, { force: true });
@@ -447,7 +447,7 @@ export async function findNotices({
       renameSync(file, file + '.kharab');
       mem = readMemory(data);
       mem.last = {};
-      tell('नोटिस की पुरानी याददाश्त वाली फाइल खराब थी, इसलिए नई शुरू की। पिछले 30 दिन के नोटिस दोबारा दिख सकते हैं।');
+      tell('The file with the old memory of the notices was damaged, so a new one was started. Notices of the last 30 days may be shown again.');
       mem.last = { notes: [...notes], carry: [...notes] };
       write(file, mem);
     }
@@ -463,7 +463,7 @@ export async function findNotices({
     if (!list.length)
       return {
         code: 0,
-        text: only ? 'इनमें से कोई साइट हमारी सूची में नहीं है।' : 'सारी साइटें पिछले तीन घंटे में देखी जा चुकी हैं।',
+        text: only ? 'None of these sites is in our list.' : 'All sites were looked at in the last three hours.',
         done: 0,
         found: 0,
       };
@@ -502,7 +502,7 @@ export async function findNotices({
       dropped += [...gone, ...cutOff].filter((x) => !Object.hasOwn(aside, x.id) && x.kind === 'job').length;
       for (const x of gone) if (mem.sites[x.host]?.seen) for (const y of [x.day, x.pair]) delete mem.sites[x.host].seen[y];
       /* if the district extends it after all, it is new once more */ mem.items = items;
-      if (last && dropped) tell(`${dropped} नोटिस बिना देखे पुराने होकर सूची से हटे।`);
+      if (last && dropped) tell(`${dropped} notices became too old without being looked at and left the list.`);
       if (last) mem.last = last();
       write(file, mem);
       saved = Date.now();
@@ -615,15 +615,15 @@ export async function findNotices({
       return {
         code: 1,
         text: answered
-          ? `${done} साइटों के बाद इंटरनेट कट गया लगता है। जो पढ़ा गया वह रखा है; जोड़कर "अभी ढूँढें" दबाएँ।`
-          : `${lost} साइटें खोलीं, एक भी नहीं खुली। शायद इंटरनेट बंद है। जोड़कर दोबारा चलाएँ।`,
+          ? `After ${done} sites the internet seems to be cut. What was read is kept; connect and press "Search now".`
+          : `${lost} sites were tried, not one opened. The internet may be off. Connect and run it again.`,
         done,
         found,
       };
     } // nothing of this is written down as a fault of the sites
     if (!only && open.every((s) => mem.sites[s.host]?.tried && todayIST(new Date(mem.sites[s.host].tried)) === today)) mem.on = at; // a round over a few sites is not the round of the day
     save(() => (only ? { ...mem.last, notes } : { at, done, found, failed, notes }));
-    return { code: 0, text: `${done} साइटें देखीं, ${failed} पढ़ी नहीं जा सकीं। नए नोटिस: ${found}।`, done, found, failed };
+    return { code: 0, text: `${done} sites looked at, ${failed} could not be read. New notices: ${found}.`, done, found, failed };
   } finally {
     rmSync(lockFile, { force: true });
   }
@@ -646,7 +646,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(r.text);
     process.exitCode = r.code;
   } catch (e) {
-    console.error('नोटिस नहीं ढूँढे जा सके: ' + e.message);
+    console.error('The notices could not be searched: ' + e.message);
     process.exitCode = 1;
   }
 }

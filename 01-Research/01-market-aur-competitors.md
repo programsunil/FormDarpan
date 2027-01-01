@@ -1,582 +1,584 @@
-# बाज़ार का नक्शा और मुकाबले वाली वेबसाइटें
+# Map Of The Market And Competing Websites
 
-*जाँच की तारीख: 26 दिसंबर 2026। ट्रैफिक का हर आँकड़ा किसी बाहरी कंपनी का **अनुमान** है, असली गिनती नहीं। [1], [2] जैसे नंबर सबसे नीचे "स्रोत" की सूची से जुड़े हैं।*
+> Research Of December 2026. Where It Advises A Site In Hindi, The Later Order Of The Owner Counts: English Only Since 2 January 2027 ([WORDS](../docs/WORDS.md)).
 
-## सीधी बात
+*Date Of Check: 26 December 2026. Every Traffic Figure Is An **Estimate** By Some Outside Company, Not A Real Count. Numbers Like [1], [2] Link To The "Sources" List At The Bottom.*
 
-1. **"Sarkari Result" नाम पर मुकाबला मत कीजिए।** इस नाम पर दो बड़े समूहों का मुकदमा अभी चल रहा है। इससे मिलते नाम का एक डोमेन अक्टूबर 2026 में पुराने मालिक से लेकर दूसरे पक्ष को देने का आदेश हुआ, और ₹10,000 भी लगाए गए [19][20]। अपना बिल्कुल अलग नाम रखिए।
-2. **बाज़ार बहुत बड़ा है, पर मुट्ठी भर साइटों के पास है।** sarkariresult.com पर नवंबर 2026 में करीब 1.13 करोड़ (Semrush) या 1.66 करोड़ (Similarweb) विज़िट का अनुमान है [2][3]। rojgarbihar.com पर उसी महीने करीब 65 हज़ार का अनुमान है [4]।
-3. **बड़ी साइटों पर लोग नाम याद करके सीधे आते हैं।** Similarweb के अनुसार sarkariresult.com के करीब 60% विज़िट सीधे (direct) हैं [3]। इसलिए नई साइट को शुरू से WhatsApp, Telegram और YouTube पर अपने लोग बनाने होंगे।
-4. **Google पर ऊपर आना कठिन और धीमा है।** Ahrefs के अध्ययन में सब तरह के नए पेजों में से सिर्फ 1.74%, और भरे हुए अंग्रेज़ी पेजों में से 6.11%, एक साल के अंदर Google के पहले 10 नतीजों में पहुँचे [14]। पहले साल कमाई कम रहेगी, यह मानकर चलिए।
-5. **जीतने की सबसे अच्छी जगह बिहार है।** यहाँ मुकाबले की साइटें छोटी हैं। हमने 13 बिहार साइटें देखीं, जिनमें से 4 सुस्त, अधूरी या पुरानी दिखीं [1]।
-6. **लोगों की सबसे बड़ी शिकायत ज़्यादा ऐड और झूठे alert हैं।** इन्हीं दो बातों पर हमारी साइट तुरंत बेहतर हो सकती है [24]-[29]।
-7. **"मेरे लिए कौन-सी भर्ती है" वाला फिल्टर अच्छा मौका है, पर अनोखा नहीं।** दो नई साइटों पर यह आ चुका है [1]। हमें इसे ज़्यादा आसान और हिंदी में बनाना होगा।
-8. **ऐसी कुल कितनी वेबसाइटें हैं, इसकी कोई सरकारी या पक्की गिनती नहीं मिली।** हमने 329 डोमेन जाँचे और 123 की पूरी सूची नीचे दी है। "अरबों वेबसाइट" जैसी बात इस क्षेत्र के लिए सही नहीं है।
+## The Plain Answer
 
-## 1. हमने क्या जाँचा और क्या मिला
+1. **Do Not Compete On The Name "Sarkari Result".** A Court Case Between Two Big Groups Over This Name Is Still Going On. In October 2026 An Order Was Passed To Take One Domain With A Similar Name Away From Its Old Owner And Give It To The Other Side, And ₹10,000 Was Also Imposed [19][20]. Keep A Completely Different Name Of Your Own.
+2. **The Market Is Very Big, But It Is Held By A Handful Of Sites.** sarkariresult.com Is Estimated At About 1.13 Crore (Semrush) Or 1.66 Crore (Similarweb) Visits In November 2026 [2][3]. rojgarbihar.com Is Estimated At About 65 Thousand In The Same Month [4].
+3. **People Remember The Names Of Big Sites And Come To Them Directly.** According To Similarweb, About 60% Of The Visits To sarkariresult.com Are Direct [3]. So A New Site Will Have To Build Its Own Following On WhatsApp, Telegram And YouTube From The Start.
+4. **Reaching The Top Of Google Is Hard And Slow.** In A Study By Ahrefs, Only 1.74% Of All Kinds Of New Pages, And 6.11% Of Filled English Pages, Reached Google's First 10 Results Within One Year [14]. Assume That Earnings Will Stay Low In The First Year.
+5. **The Best Place To Win Is Bihar.** The Competing Sites Here Are Small. We Looked At 13 Bihar Sites, And 4 Of Them Looked Slow, Incomplete Or Out Of Date [1].
+6. **People's Biggest Complaints Are Too Many Ads And False Alerts.** On Just These Two Points Our Site Can Be Better At Once [24]-[29].
+7. **A "Which Recruitment Is For Me" Filter Is A Good Chance, But It Is Not Unique.** It Has Already Appeared On Two New Sites [1]. We Will Have To Make It Easier And Make It In Hindi.
+8. **We Found No Government Or Firm Count Of How Many Such Websites Exist In All.** We Checked 329 Domains And Have Given The Full List Of 123 Below. A Claim Like "Billions Of Websites" Is Not True For This Field.
 
-हमने 329 डोमेन (वेबसाइट के पते) एक-एक करके खोले [1]।
+## 1. What We Checked And What We Found
 
-| नतीजा | कितने |
+We Opened 329 Domains (Website Addresses) One By One [1].
+
+| Result | How Many |
 |---|---|
-| सीधे खुले (HTTP 200, यानी "पेज मिल गया") | 190 |
-| 403, ज़्यादातर अपने-आप होने वाली bot-जाँच | 45 |
-| बिल्कुल नहीं खुले (बंद, या पता मर चुका) | 74 |
-| बाकी (दूसरी जगह भेजना, सर्वर की गड़बड़ी आदि) | 20 |
+| Opened Directly (HTTP 200, Meaning "Page Found") | 190 |
+| 403, Mostly An Automatic Bot Check | 45 |
+| Did Not Open At All (Closed, Or The Address Is Dead) | 74 |
+| Others (Redirect To Another Place, Server Error, Etc.) | 20 |
 
-403 वाली 17 साइटें हमने सामान्य browser में खोलकर देखीं और सब चालू थीं।
+We Opened 17 Of The Sites That Gave 403 In A Normal Browser, And All Of Them Were Working.
 
-**जिन 154 साइटों का असली पेज पढ़ा जा सका, वे किससे बनी हैं:**
+**What The 154 Sites Whose Real Page Could Be Read Are Built With:**
 
-| किससे बनी | कितनी | मतलब |
+| Built With | How Many | Meaning |
 |---|---|---|
-| WordPress | 76 | तैयार सॉफ्टवेयर, जिसमें plugin जोड़कर साइट बनती है |
-| Blogger | 17 | Google की मुफ्त ब्लॉग सेवा |
-| Next.js | 14 | आधुनिक JavaScript कोड |
-| Drupal | 3 | WordPress जैसा दूसरा सॉफ्टवेयर |
-| अपना कोड, या साफ पता नहीं चला | 44 | |
+| WordPress | 76 | Ready-Made Software, Where A Site Is Built By Adding Plugins |
+| Blogger | 17 | Google's Free Blog Service |
+| Next.js | 14 | Modern JavaScript Code |
+| Drupal | 3 | Another Software Like WordPress |
+| Own Code, Or Not Clearly Known | 44 | |
 
-- 154 में से 105 पर Google AdSense (Google की विज्ञापन सेवा) का कोड मिला।
-- 79 साइटों की ads.txt फाइल में सिर्फ एक लाइन है। **ads.txt** वह छोटी फाइल है जिसमें लिखा होता है कि आपकी साइट पर विज्ञापन कौन बेच सकता है। एक लाइन का मतलब आम तौर पर सिर्फ AdSense है।
-- 28 साइटों की ads.txt में 300 से ज़्यादा लाइनें हैं। ये कई विज्ञापन कंपनियों के साथ काम करती हैं।
+- The Code Of Google AdSense (Google's Advertising Service) Was Found On 105 Of The 154.
+- The ads.txt File Of 79 Sites Has Only One Line. **ads.txt** Is The Small File That Says Who Can Sell Ads On Your Site. One Line Usually Means Only AdSense.
+- The ads.txt Of 28 Sites Has More Than 300 Lines. These Work With Many Advertising Companies.
 
-**इससे सीख:** छोटी साइटें ज़्यादातर WordPress और AdSense पर हैं। बिना WordPress वाली हल्की साइट में हैक होने के रास्ते कम रहते हैं, क्योंकि उसमें plugin और खुला login पेज होता ही नहीं।
+**Lesson From This:** Small Sites Are Mostly On WordPress And AdSense. A Light Site Without WordPress Has Fewer Ways To Be Hacked, Because It Simply Has No Plugins And No Open Login Page.
 
-### छोड़े हुए डोमेन की चेतावनी
+### Warning About Abandoned Domains
 
-- जाँच में 5 पुराने job डोमेन अब सट्टे या slot-game की साइटों पर जाते मिले: exambaaz.com, mpjobalert.in, haryanaalert.in, wbjobs.in और govinfo.me [1]। **इन्हें खोलिए मत।**
-- jobbihar.in, biharvacancy.com, thesarkariresult.com, mprojgar.com जैसे कई डोमेन expired, parked (खाली पड़े) या बिकाऊ मिले [1]।
-- यानी एक बार डोमेन का नवीनीकरण छूटा, तो आपका नाम और भरोसा किसी और के हाथ जा सकता है।
+- In The Check, 5 Old Job Domains Were Found Now Going To Betting Or Slot-Game Sites: exambaaz.com, mpjobalert.in, haryanaalert.in, wbjobs.in And govinfo.me [1]. **Do Not Open Them.**
+- Many Domains Such As jobbihar.in, biharvacancy.com, thesarkariresult.com And mprojgar.com Were Found Expired, Parked (Lying Empty) Or For Sale [1].
+- This Means That If You Miss Renewing A Domain Even Once, Your Name And People's Trust Can Pass Into Someone Else's Hands.
 
-## 2. ट्रैफिक कितना है
+## 2. How Much Traffic There Is
 
-**विज़िट** का मतलब है एक बार साइट पर आना। एक आदमी महीने में कई विज़िट कर सकता है।
+**Visit** Means Coming To The Site Once. One Person Can Make Many Visits In A Month.
 
-### Semrush का अनुमान, नवंबर 2026
+### Semrush Estimate, November 2026
 
-| साइट | कुल विज़िट (अनुमान) | किस तरह की |
+| Site | Total Visits (Estimate) | Type |
 |---|---|---|
-| testbook.com | 2.60 करोड़ | mock test कंपनी |
-| sarkariresult.com | 1.13 करोड़ | job पोर्टल |
-| adda247.com | 94.8 लाख | online coaching |
-| freejobalert.com | 73.8 लाख | job पोर्टल |
-| jagranjosh.com | 61.3 लाख | अख़बार समूह |
-| resultbharat.com | 17.6 लाख | job पोर्टल |
-| rojgarresult.com | 16.6 लाख | job पोर्टल |
-| sarkariexam.com | 15.6 लाख | job पोर्टल |
-| govtjobsalert.in | 8.6 लाख | job पोर्टल |
-| haryanajobs.in | 4.2 लाख | राज्य पोर्टल |
-| biharhelp.in | 2.1 लाख | बिहार |
-| rojgarbihar.com | 65 हज़ार | बिहार |
-| biharjobportal.com | 50 हज़ार | बिहार |
+| testbook.com | 2.60 Crore | Mock Test Company |
+| sarkariresult.com | 1.13 Crore | Job Portal |
+| adda247.com | 94.8 Lakh | Online Coaching |
+| freejobalert.com | 73.8 Lakh | Job Portal |
+| jagranjosh.com | 61.3 Lakh | Newspaper Group |
+| resultbharat.com | 17.6 Lakh | Job Portal |
+| rojgarresult.com | 16.6 Lakh | Job Portal |
+| sarkariexam.com | 15.6 Lakh | Job Portal |
+| govtjobsalert.in | 8.6 Lakh | Job Portal |
+| haryanajobs.in | 4.2 Lakh | State Portal |
+| biharhelp.in | 2.1 Lakh | Bihar |
+| rojgarbihar.com | 65 Thousand | Bihar |
+| biharjobportal.com | 50 Thousand | Bihar |
 
-हर संख्या उस साइट के अपने Semrush पेज से है [2][4][5]। छोटी साइटों का Semrush पेज अक्सर मिला ही नहीं।
+Each Number Is From That Site's Own Semrush Page [2][4][5]. Semrush Pages For Small Sites Were Often Not Found At All.
 
-### अनुमान आपस में कितने अलग हैं
+### How Far The Estimates Differ From Each Other
 
-| साइट | कंपनी और महीना | क्या मापा | अनुमान |
+| Site | Company And Month | What Was Measured | Estimate |
 |---|---|---|---|
-| sarkariresult.com | Semrush, नवंबर 2026 | कुल विज़िट | 1.13 करोड़ [2] |
-| sarkariresult.com | Similarweb, नवंबर 2026 | कुल विज़िट | 1.66 करोड़ [3] |
-| sarkariresult.com | Ahrefs, दिसंबर 2026 | सिर्फ Google से | 79 लाख [6] |
-| freejobalert.com | Semrush, नवंबर 2026 | कुल विज़िट | 73.8 लाख [2] |
-| freejobalert.com | Similarweb, नवंबर 2026 | कुल विज़िट | 89 लाख [7] |
+| sarkariresult.com | Semrush, November 2026 | Total Visits | 1.13 Crore [2] |
+| sarkariresult.com | Similarweb, November 2026 | Total Visits | 1.66 Crore [3] |
+| sarkariresult.com | Ahrefs, December 2026 | Only From Google | 79 Lakh [6] |
+| freejobalert.com | Semrush, November 2026 | Total Visits | 73.8 Lakh [2] |
+| freejobalert.com | Similarweb, November 2026 | Total Visits | 89 Lakh [7] |
 
-**ये आँकड़े पक्के क्यों नहीं हैं:** ये कंपनियाँ साइट का असली मीटर नहीं देखतीं। वे कुछ लोगों के नमूने और Google की स्थिति से हिसाब लगाती हैं।
+**Why These Figures Are Not Firm:** These Companies Do Not See The Site's Real Meter. They Work Out The Figure From A Sample Of Some People And The Site's Position On Google.
 
-- 86 साइटों के एक वैज्ञानिक अध्ययन (2022) में Similarweb का कुल विज़िट अनुमान Google Analytics (साइट के अपने मीटर) से औसतन 19.4% कम निकला। साइटों का ऊपर-नीचे क्रम मोटे तौर पर सही था [11]।
-- OWOX के अध्ययन (787 साइटें, जनवरी 2020) में "नौकरी और शिक्षा" वाली साइटों पर Semrush का फर्क 113% निकला [12]। ये साइटें ऑस्ट्रेलिया, कनाडा, अमेरिका, ब्रिटेन और जर्मनी की थीं, भारत की नहीं, और सब पर महीने में 1 लाख से ज़्यादा लोग आते थे।
-- 1,787 ऑनलाइन दुकानों के अध्ययन में Similarweb ने उल्टा करीब 94% ज़्यादा बताया, और छोटी साइटों पर गलती सबसे बड़ी थी [13]।
+- In A Scientific Study Of 86 Sites (2022), Similarweb's Estimate Of Total Visits Came Out On Average 19.4% Lower Than Google Analytics (The Site's Own Meter). The Order Of The Sites From High To Low Was Roughly Correct [11].
+- In A Study By OWOX (787 Sites, January 2020), Semrush Was Off By 113% On "Jobs And Education" Sites [12]. These Sites Were From Australia, Canada, The United States, Britain And Germany, Not From India, And All Had More Than 1 Lakh People Coming Each Month.
+- In A Study Of 1,787 Online Shops, Similarweb Instead Reported About 94% Too High, And The Error Was Biggest On Small Sites [13].
 
-**इसलिए:** इन आँकड़ों से सिर्फ यह देखिए कि कौन बड़ा है और कौन छोटा। इनसे कमाई का हिसाब मत लगाइए।
+**So:** Use These Figures Only To See Who Is Big And Who Is Small. Do Not Work Out Earnings From Them.
 
-### sarkariresult.com का उतार-चढ़ाव
+### The Ups And Downs Of sarkariresult.com
 
-Semrush के पुराने पेजों की archive (सहेजी हुई) copies से यह तस्वीर बनती है:
+Archived (Saved) Copies Of Old Semrush Pages Give This Picture:
 
-| महीना | विज़िट (Semrush अनुमान) |
+| Month | Visits (Semrush Estimate) |
 |---|---|
-| फरवरी 2024 | 8.11 करोड़ [8] |
-| मार्च 2024 | 6.72 करोड़ [8] |
-| अप्रैल 2024 | 4.68 करोड़ [8] |
-| जनवरी 2025 | 5.66 करोड़ [9] |
-| मार्च 2025 | 8.72 करोड़ [9] |
-| अगस्त 2025 | 30 लाख [10] |
-| नवंबर 2025 | 11 लाख [10] |
-| सितंबर 2026 | 1.34 करोड़ [2] |
-| नवंबर 2026 | 1.13 करोड़ [2] |
+| February 2024 | 8.11 Crore [8] |
+| March 2024 | 6.72 Crore [8] |
+| April 2024 | 4.68 Crore [8] |
+| January 2025 | 5.66 Crore [9] |
+| March 2025 | 8.72 Crore [9] |
+| August 2025 | 30 Lakh [10] |
+| November 2025 | 11 Lakh [10] |
+| September 2026 | 1.34 Crore [2] |
+| November 2026 | 1.13 Crore [2] |
 
-2025 के बीच में ट्रैफिक लगभग खत्म हो गया। समय उस अदालती रोक से मेल खाता है जो जून 2025 में लगी और जनवरी 2026 में सुप्रीम कोर्ट ने रोक दी (भाग 6)। यह हमारा अंदाज़ा है, साबित बात नहीं।
+In The Middle Of 2025 The Traffic Almost Vanished. The Timing Matches The Court Ban That Was Placed In June 2025 And That The Supreme Court Stayed In January 2026 (Section 6). This Is Our Guess, Not A Proven Fact.
 
-**सीख:** एक नाम का झगड़ा देश की सबसे बड़ी साइट को भी गिरा सकता है।
+**Lesson:** A Fight Over One Name Can Bring Down Even The Biggest Site In The Country.
 
-## 3. कौन-से महीने में भीड़ होती है
+## 3. Which Months Are Crowded
 
-- ऊपर की तालिका में 2024 और 2025, दोनों साल फरवरी-मार्च सबसे ऊँचे हैं [8][9]। यह एक ही साइट का अनुमान है।
-- बिहार बोर्ड का मैट्रिक रिज़ल्ट 2026 में 29 मार्च को आया। परीक्षा 17 से 25 फरवरी तक थी और 15,12,687 छात्र बैठे थे [30]।
-- ख़बरों के अनुसार SSC का tentative (संभावित) calendar मई 2026 से मार्च 2027 तक का है, और GD Constable परीक्षा जनवरी से मार्च 2027 में रखी गई है। आखिरी तारीख ssc.gov.in पर देखिए [31]।
+- In The Table Above, February-March Are The Highest In Both Years, 2024 And 2025 [8][9]. This Is An Estimate For Just One Site.
+- The Bihar Board Matric Result In 2026 Came On 29 March. The Exam Was From 17 To 25 February, And 15,12,687 Students Sat For It [30].
+- According To News Reports, SSC's Tentative (Likely) Calendar Runs From May 2026 To March 2027, And The GD Constable Exam Is Placed From January To March 2027. Check The Final Date On ssc.gov.in [31].
 
-| समय | क्या तैयार रखें |
+| Time | What To Keep Ready |
 |---|---|
-| जनवरी-फरवरी | बोर्ड admit card, model paper, SSC GD की परीक्षा तारीख |
-| मार्च-अप्रैल | बोर्ड रिज़ल्ट, scholarship, अगली कक्षा का admission |
-| मई-जुलाई | कॉलेज admission, ITI/Polytechnic, SSC के नए फॉर्म |
-| अगस्त-दिसंबर | SSC/रेलवे/बैंक की परीक्षा, answer key और रिज़ल्ट |
+| January-February | Board Admit Card, Model Paper, SSC GD Exam Date |
+| March-April | Board Result, Scholarship, Admission To The Next Class |
+| May-July | College Admission, ITI/Polytechnic, New SSC Forms |
+| August-December | SSC/railway/bank Exams, Answer Key And Result |
 
-यह तालिका हमारी योजना है। असली तारीखें हर साल सरकारी calendar से भरनी होंगी।
+This Table Is Our Plan. The Real Dates Will Have To Be Filled In Every Year From The Government Calendar.
 
-**सुझाव:** बोर्ड रिज़ल्ट वाला पेज फरवरी में ही बना दीजिए। रिज़ल्ट वाले दिन बनाया पेज Google में देर से दिख सकता है।
+**Suggestion:** Make The Board Result Page In February Itself. A Page Made On The Day Of The Result May Show Up Late On Google.
 
-## 4. लोग कहाँ से आते हैं
+## 4. Where People Come From
 
-| साइट | सबसे बड़ा रास्ता | दूसरा | स्रोत |
+| Site | Biggest Route | Second | Source |
 |---|---|---|---|
-| sarkariresult.com | सीधे, 60.24% | Google जैसी खोज | Similarweb, नवंबर 2026 [3] |
-| sarkariresult.com (desktop) | सीधे, 35.79% | google.com, 18.81% | Semrush, नवंबर 2026 [2] |
-| govtjobsalert.in (desktop) | सीधे, 53.93% | Telegram web, 7.55% | Semrush, नवंबर 2026 [5] |
-| haryanajobs.in (desktop) | सीधे, 50.42% | WhatsApp web, 6.33% | Semrush, नवंबर 2026 [5] |
-| resultbharat.com (desktop) | Google खोज, 35.08% | सीधे, 21.99% | Semrush, नवंबर 2026 [5] |
-| rojgarbihar.com (desktop) | Google खोज, 42.43% | सीधे, 28.62% | Semrush, नवंबर 2026 [4] |
+| sarkariresult.com | Direct, 60.24% | Search Such As Google | Similarweb, November 2026 [3] |
+| sarkariresult.com (Desktop) | Direct, 35.79% | google.com, 18.81% | Semrush, November 2026 [2] |
+| govtjobsalert.in (Desktop) | Direct, 53.93% | Telegram Web, 7.55% | Semrush, November 2026 [5] |
+| haryanajobs.in (Desktop) | Direct, 50.42% | WhatsApp Web, 6.33% | Semrush, November 2026 [5] |
+| resultbharat.com (Desktop) | Google Search, 35.08% | Direct, 21.99% | Semrush, November 2026 [5] |
+| rojgarbihar.com (Desktop) | Google Search, 42.43% | Direct, 28.62% | Semrush, November 2026 [4] |
 
-**सावधानी:** Semrush की मुफ्त पंक्तियाँ सिर्फ desktop (कंप्यूटर) की हैं। rojgarbihar.com पर करीब 82% लोग मोबाइल से आते हैं [4], इसलिए उसकी पंक्ति बाकी करीब 18% लोगों की ही तस्वीर है।
+**Caution:** The Free Semrush Rows Are Only For Desktop (Computer). About 82% Of People Come To rojgarbihar.com From A Mobile [4], So Its Row Is A Picture Of Only The Remaining 18% Or So Of People.
 
-तीन बड़ी बातें:
+Three Big Points:
 
-1. **"सीधे" में बहुत कुछ छिपा है।** app या WhatsApp से खुला लिंक भी अक्सर "सीधे" में गिना जाता है।
-2. **अपना नाम ही सबसे बड़ी संपत्ति है।** Semrush के अनुसार rojgarbihar.com के Google ट्रैफिक का करीब 43% सिर्फ "rojgar bihar" लिखने से आता है [4]। marugujarat.in में यह हिस्सा करीब 87% है [5]।
-3. **लोग सरकारी लिंक के लिए आते हैं।** sarkariresult.com से निकलकर लोग सबसे ज़्यादा rrbapply.gov.in और up.nic.in पर जाते हैं [2]। rojgarbihar.com से bihar.gov.in पर [4]। यह भी सिर्फ desktop का हिस्सा है। इसलिए सरकारी लिंक पोस्ट में सबसे ऊपर होना चाहिए।
+1. **A Lot Is Hidden Inside "Direct".** A Link Opened From An App Or From WhatsApp Is Also Often Counted As "Direct".
+2. **Your Own Name Is Your Biggest Asset.** According To Semrush, About 43% Of The Google Traffic Of rojgarbihar.com Comes Just From Typing "Rojgar Bihar" [4]. For marugujarat.in This Share Is About 87% [5].
+3. **People Come For Government Links.** Leaving sarkariresult.com, People Go Most To rrbapply.gov.in And up.nic.in [2]. From rojgarbihar.com They Go To bihar.gov.in [4]. This Too Is Only The Desktop Share. So The Government Link Must Be At The Very Top Of A Post.
 
-**मोबाइल:** rojgarbihar.com पर करीब 82% और biharhelp.in पर करीब 76% लोग मोबाइल से आते हैं (Semrush, नवंबर 2026) [4][5]। हमारी साइट पहले मोबाइल के लिए बनेगी।
+**Mobile:** About 82% Of People Come From A Mobile On rojgarbihar.com And About 76% On biharhelp.in (Semrush, November 2026) [4][5]. Our Site Will Be Built For Mobile First.
 
-**छोटी साइट के लिए अच्छी खबर:** biharhelp.in को "naps" और "otet admit card" जैसे खास शब्दों से भी Google ट्रैफिक मिलता है [5]। यानी एक भर्ती या एक परीक्षा के नाम पर छोटी साइट ऊपर आ सकती है।
+**Good News For A Small Site:** biharhelp.in Also Gets Google Traffic From Specific Words Such As "Naps" And "Otet Admit Card" [5]. This Means A Small Site Can Reach The Top On The Name Of One Recruitment Or One Exam.
 
-## 5. साइट के अलावा बड़ी साइटें क्या चलाती हैं
+## 5. What Big Sites Run Besides The Site
 
-26 दिसंबर 2026 को सार्वजनिक पेजों पर दिखी गिनती [1][23]:
+Counts Seen On Public Pages On 26 December 2026 [1][23]:
 
-| साइट | WhatsApp channel | Telegram | YouTube | Android app |
+| Site | WhatsApp Channel | Telegram | YouTube | Android App |
 |---|---|---|---|---|
-| sarkariresult.com | 58 लाख | 14.9 लाख | 2.65 लाख | 50 लाख+ install |
-| govtjobsalert.in | 16 लाख | 2.03 लाख | 13.6 हज़ार | नहीं देखा |
-| freejobalert.com | 3.56 लाख | 2.66 लाख | 14.4 हज़ार | 10 लाख+ install |
-| rojgarresult.com | 1.89 लाख | 1.49 लाख | 8.77 लाख | नहीं देखा |
-| indgovtjobs.in | 2.04 लाख | 89 हज़ार | नहीं देखा | नहीं देखा |
-| biharjobportal.com | 70 हज़ार | 89 हज़ार | 11.7 हज़ार | नहीं देखा |
-| rojgarbihar.com | 11 हज़ार | नहीं देखा | 4.3 लाख | नहीं देखा |
-| biharhelp.in | नहीं देखा | नहीं देखा | 5.23 लाख | 1 लाख+ install |
+| sarkariresult.com | 58 Lakh | 14.9 Lakh | 2.65 Lakh | 50 Lakh+ Installs |
+| govtjobsalert.in | 16 Lakh | 2.03 Lakh | 13.6 Thousand | Not Checked |
+| freejobalert.com | 3.56 Lakh | 2.66 Lakh | 14.4 Thousand | 10 Lakh+ Installs |
+| rojgarresult.com | 1.89 Lakh | 1.49 Lakh | 8.77 Lakh | Not Checked |
+| indgovtjobs.in | 2.04 Lakh | 89 Thousand | Not Checked | Not Checked |
+| biharjobportal.com | 70 Thousand | 89 Thousand | 11.7 Thousand | Not Checked |
+| rojgarbihar.com | 11 Thousand | Not Checked | 4.3 Lakh | Not Checked |
+| biharhelp.in | Not Checked | Not Checked | 5.23 Lakh | 1 Lakh+ Installs |
 
-**बिहार की दो बड़ी साइटों की ताकत YouTube है, Google नहीं।** rojgarbihar.com के YouTube पर 4.3 लाख लोग हैं, पर साइट पर महीने में करीब 65 हज़ार विज़िट का ही अनुमान है।
+**The Strength Of Bihar's Two Big Sites Is YouTube, Not Google.** rojgarbihar.com Has 4.3 Lakh People On YouTube, But The Site Itself Is Estimated At Only About 65 Thousand Visits A Month.
 
-**दूसरी सुविधाएँ जो मिलीं [1]:**
+**Other Features That Were Found [1]:**
 
-| सुविधा | कहाँ मिली |
+| Feature | Where Found |
 |---|---|
-| फोटो/signature छोटा करने का tool | freejobalert, sarkariexam, sarkariresult.app, mysarkarinaukri, uttarakhandjobs |
-| उम्र निकालने का tool | sarkariexam, sarkariresult.app, resultbharat, biharhelp, sarkarinateeja |
-| PDF tools | freejobalert, sarkariexam, sarkariresultportal |
-| CV/resume बनाना | sarkariexam, mysarkarinaukri |
-| mock test या quiz | freejobalert, mysarkarinaukri, uttarakhandjobs |
-| rank predictor (अनुमानित rank) | freejobalert |
-| योग्यता से भर्ती छाँटना (eligibility finder) | uttarakhandjobs, sarkarinateeja |
-| पसंद की भर्ती save करना | uttarakhandjobs |
+| Tool To Make photo/signature Smaller | Freejobalert, Sarkariexam, sarkariresult.app, Mysarkarinaukri, Uttarakhandjobs |
+| Tool To Work Out Age | Sarkariexam, sarkariresult.app, Resultbharat, Biharhelp, Sarkarinateeja |
+| PDF Tools | Freejobalert, Sarkariexam, Sarkariresultportal |
+| Making A CV/resume | Sarkariexam, Mysarkarinaukri |
+| Mock Test Or Quiz | Freejobalert, Mysarkarinaukri, Uttarakhandjobs |
+| Rank Predictor (Estimated Rank) | Freejobalert |
+| Sorting Recruitments By Qualification (Eligibility Finder) | Uttarakhandjobs, Sarkarinateeja |
+| Saving Favourite Recruitments | Uttarakhandjobs |
 
-uttarakhandjobs.in का डोमेन जून 2025 का और sarkarinateeja.com का 12 नवंबर 2026 का है [21]। यानी नई साइटें तेज़ी से अच्छी सुविधाएँ ला रही हैं। देर करने से मौका छोटा होगा।
+The Domain Of uttarakhandjobs.in Is From June 2025 And That Of sarkarinateeja.com From 12 November 2026 [21]. This Means New Sites Are Quickly Bringing Good Features. The Longer We Delay, The Smaller The Chance Gets.
 
-## 6. sarkariresult.com किसकी है और झगड़ा क्या है
+## 6. Whose Is sarkariresult.com And What Is The Fight
 
-### जो अदालत के कागज़ों में है
+### What Is In The Court Papers
 
-- डोमेन sarkariresult.com 1 जनवरी 2012 को लिया गया था [21]। मुकदमे में मालिक पक्ष ने कहा कि साइट 21 जून 2012 को शुरू हुई [16]।
-- दिल्ली हाई कोर्ट के जुलाई 2025 के आदेश में LMC Computers नाम की पारिवारिक partnership firm का यह कथन दर्ज है कि साइट वही चलाती है। उसी कथन में **rojgarresult.com** भी इसी firm की साइट बताई गई है [17]। यह मुकदमा करने वाले पक्ष की बात है, अदालत का फैसला नहीं।
-- दूसरा पक्ष वाराणसी की I Think Apps कंपनी है, जो **sarkariexam.com** चलाती है। sarkariresult.com.cm और sarkariresulttools.net भी इसी से जुड़ी बताई गई हैं [17]।
+- The Domain sarkariresult.com Was Taken On 1 January 2012 [21]. In The Case, The Owner's Side Said That The Site Started On 21 June 2012 [16].
+- The July 2025 Order Of The Delhi High Court Records The Statement Of A Family Partnership Firm Named LMC Computers That It Is The One That Runs The Site. In The Same Statement **rojgarresult.com** Is Also Said To Be A Site Of This Firm [17]. This Is What The Side That Filed The Case Says, Not A Decision Of The Court.
+- The Other Side Is I Think Apps, A Company Of Varanasi, Which Runs **sarkariexam.com**. sarkariresult.com.cm And sarkariresulttools.net Are Also Said To Be Linked To It [17].
 
-यानी जो चार-पाँच नाम अलग-अलग दिखते हैं, उनमें से कई दो ही समूहों के हैं।
+This Means That Of The Four Or Five Names That Look Separate, Many Belong To Just Two Groups.
 
-### क्या-क्या हुआ
+### What Happened
 
-| कब | क्या हुआ |
+| When | What Happened |
 |---|---|
-| जुलाई 2022 | दिल्ली हाई कोर्ट ने sarkariresult.info जैसे मिलते नाम पर अंतरिम रोक लगाई। शिकायत में बनावट (layout) की नकल का आरोप भी था [16] |
-| जून 2025 | वाराणसी की अदालत ने sarkariresult.com वाले पक्ष को ही यह नाम इस्तेमाल करने से अस्थायी रूप से रोका [18] |
-| सितंबर 2025 | इलाहाबाद हाई कोर्ट ने वह रोक बनाए रखी [18] |
-| जनवरी 2026 | सुप्रीम कोर्ट ने दोनों आदेशों पर रोक लगाई [19] |
-| अक्टूबर 2026 | इलाहाबाद हाई कोर्ट ने कहा कि पहले यह तय हो कि मुकदमा किस अदालत में चलेगा। **मामला अब भी खुला है** [19] |
-| अक्टूबर 2026 | डोमेन विवाद में sarkariresult.in को I Think Apps को देने का आदेश हुआ और पुराने मालिक पर ₹10,000 लगे [20] |
+| July 2022 | The Delhi High Court Placed An Interim Ban On A Similar Name Such As sarkariresult.info. The Complaint Also Alleged Copying Of The Design (Layout) [16] |
+| June 2025 | A Varanasi Court Temporarily Stopped The sarkariresult.com Side Itself From Using This Name [18] |
+| September 2025 | The Allahabad High Court Kept That Ban In Place [18] |
+| January 2026 | The Supreme Court Stayed Both Orders [19] |
+| October 2026 | The Allahabad High Court Said That It Must First Be Decided In Which Court The Case Will Be Heard. **The Matter Is Still Open** [19] |
+| October 2026 | In The Domain Dispute, An Order Was Passed To Give sarkariresult.in To I Think Apps, And ₹10,000 Was Imposed On The Old Owner [20] |
 
-2022 और 2025 के आदेशों में अलग-अलग पक्ष को राहत मिली थी। इसलिए "असली मालिक कौन" का अंतिम जवाब अभी नहीं है।
+In The Orders Of 2022 And 2025, Different Sides Got Relief. So There Is No Final Answer Yet To "Who Is The Real Owner".
 
-### मिलते-जुलते नाम वाली साइटें
+### Sites With Similar Names
 
-- sarkariresult.app, .study, .com.de, .com.ai, sarkariresultfuture.com और sarkariresults.org.in जैसे कई नाम चालू मिले [1]। sarkariresults.org.in खुद LMC Computers की बताई गई है [17]।
-- sarkariresults.info, sarkariresult.net, sarkari-resultt.com और sarkariresulter.com बंद मिले [1]।
-- **sarkariresult.com.cm का सबक:** Ahrefs के अनुसार दिसंबर 2026 में इसे Google से 3.75 करोड़ विज़िट मिले [15]। फिर भी 26 दिसंबर की रात हमारी पहली जाँच में यह पता खुला ही नहीं, क्योंकि पूरे .com.cm के name server (पता बताने वाली मशीनें) जवाब नहीं दे रहे थे [22]। उसी रात 3:33 बजे तक यह फिर खुलने लगा। यानी खराबी थोड़ी देर की थी, पर ऐसी खराबी में साइट का मालिक खुद कुछ नहीं कर सकता। इसलिए .in या .com ही लीजिए।
-- **हमशक्ल नाम छिन भी सकता है:** I Think Apps ने डोमेन वाले मामले में बताया कि वाराणसी की अदालत ने 22 दिसंबर 2025 को sarkariresultem.in, sarkariresult.com.im, sarkari-resultt.com और sarkariresulter.com पर भी रोक लगाई। वह मुकदमा Google LLC के नाम से है [20]। मूल आदेश हमने नहीं देखा।
-- पुदुचेरी सरकार की एक साइट पर किसी ने form के रास्ते "Sarkari Result" वाली spam PDF चढ़ा रखी है [32]। इससे दो बातें दिखती हैं। यह keyword spam से भरा है, और फाइल upload वाला form खतरनाक होता है। **हमारी साइट पर जनता के लिए upload form नहीं होगा।**
+- Many Names Such As sarkariresult.app, .Study, .com.de, .com.ai, sarkariresultfuture.com And sarkariresults.org.in Were Found Working [1]. sarkariresults.org.in Itself Is Said To Belong To LMC Computers [17].
+- sarkariresults.info, sarkariresult.net, sarkari-resultt.com And sarkariresulter.com Were Found Closed [1].
+- **The Lesson Of sarkariresult.com.cm:** According To Ahrefs It Got 3.75 Crore Visits From Google In December 2026 [15]. Yet In Our First Check On The Night Of 26 December This Address Did Not Open At All, Because The Name Servers (The Machines That Tell The Address) Of The Whole Of .com.cm Were Not Answering [22]. By 3:33 That Same Night It Started Opening Again. So The Fault Lasted A Short While, But In Such A Fault The Owner Of The Site Can Do Nothing Himself. So Take Only .In Or .Com.
+- **A Look-Alike Name Can Also Be Taken Away:** I Think Apps Stated In The Domain Matter That On 22 December 2025 A Varanasi Court Also Placed A Ban On sarkariresultem.in, sarkariresult.com.im, sarkari-resultt.com And sarkariresulter.com. That Case Is In The Name Of Google LLC [20]. We Have Not Seen The Original Order.
+- Someone Has Uploaded A "Sarkari Result" Spam PDF Through A Form On A Site Of The Puducherry Government [32]. This Shows Two Things. This Field Is Full Of Keyword Spam, And A Form With File Upload Is Dangerous. **Our Site Will Not Have An Upload Form For The Public.**
 
-### कमाई के पुराने आँकड़े
+### Old Figures Of Earnings
 
-दिल्ली के मुकदमे में sarkariresult.com के पक्ष ने अपनी विज्ञापन कमाई 2018-19 में करीब ₹5.09 करोड़ और 2019-20 में करीब ₹4.19 करोड़ बताई थी [16]।
+In The Delhi Case, The sarkariresult.com Side Stated Its Advertising Earnings As About ₹5.09 Crore In 2018-19 And About ₹4.19 Crore In 2019-20 [16].
 
-इसे अपना लक्ष्य मत मानिए:
-- यह उनका अपना दावा है और 6-7 साल पुराना है।
-- तब उन्होंने जनवरी 2018 से सितंबर 2020 के बीच 210 करोड़ से ज़्यादा visitors का दावा किया था [16]।
-- दूसरे पक्ष के आँकड़े भी एक जैसे नहीं हैं। 2017-18 की कमाई एक कागज़ में ₹8.90 करोड़ और दूसरे में ₹1.12 करोड़ लिखी है [18][20]।
-- उसी दूसरे पक्ष (sarkariexam.com वाले) ने नए सालों की कमाई बहुत कम बताई है: 2023-24 में करीब ₹65.7 लाख और 20 मार्च 2025 तक 2024-25 में करीब ₹51.4 लाख [20]। यह भी उनका अपना दावा है। हिसाब report 03 के सेक्शन 8 में है।
+Do Not Take This As Your Target:
+- This Is Their Own Claim And It Is 6-7 Years Old.
+- At That Time They Claimed More Than 210 Crore Visitors Between January 2018 And September 2020 [16].
+- The Other Side's Figures Also Do Not Agree With Each Other. The Earnings Of 2017-18 Are Written As ₹8.90 Crore In One Paper And ₹1.12 Crore In Another [18][20].
+That Same Other Side (The sarkariexam.com One) Has Stated Much Lower Earnings For Recent Years: About ₹65.7 Lakh In 2023-24 And About ₹51.4 Lakh In 2024-25 Up To 20 March 2025 [20]. This Too Is Their Own Claim. The Calculation Is In Section 8 Of Report 03.
 
-## 7. लोग किस बात से परेशान हैं
+## 7. What People Are Troubled By
 
-ये बातें Google Play पर app के नीचे लिखे reviews से ली गई हैं। ये कुछ लोगों की राय हैं, पूरा survey नहीं। सब नई भी नहीं हैं: sarkariexam.com वाले app की झूठे alert वाली शिकायत अक्टूबर 2022 की है और job save करने की एक माँग जून 2022 की।
+These Points Are Taken From The Reviews Written Under Apps On Google Play. They Are The Opinions Of Some People, Not A Full Survey. Not All Of Them Are New Either: The False Alert Complaint About The sarkariexam.com App Is From October 2022 And One Request To Save Jobs Is From June 2022.
 
-| App | Rating | शिकायत या माँग |
+| App | Rating | Complaint Or Request |
 |---|---|---|
-| Sarkari Result (sarkariresult.com) | 4.2 | लेख के बीच ऐड और ऐड देखने की मजबूरी। लोग job save करना और UPSC/SSC/राज्य अलग-अलग चाहते हैं [24] |
-| Sarkari Result (sarkariexam.com) | 4.5 | रिज़ल्ट आए बिना ही "रिज़ल्ट आ गया" जैसा alert। job save करने की माँग [25] |
-| FreeJobAlert | 3.6 | ऐड पूरी स्क्रीन ढक लेते हैं। सिर्फ अपनी पढ़ाई वाली भर्ती का alert चाहिए [26] |
-| Sarkari Job Find | 4.2 | ऐड देखने पर भी ताला नहीं खुलता [27] |
-| MahaBharti | 2.5 | बहुत ज़्यादा ऐड [28] |
-| Fast Job Searchers | 4.2 | बोर्ड के हिसाब से छाँटने और बेहतर खोज की माँग [29] |
+| Sarkari Result (sarkariresult.com) | 4.2 | Ads In The Middle Of Articles And Being Forced To Watch Ads. People Want To Save Jobs And To Have UPSC/SSC/state Kept Separate [24] |
+| Sarkari Result (sarkariexam.com) | 4.5 | Alerts Like "The Result Is Out" Even When No Result Has Come. A Request To Save Jobs [25] |
+| FreeJobAlert | 3.6 | Ads Cover The Whole Screen. They Want Alerts Only For Recruitments That Match Their Own Studies [26] |
+| Sarkari Job Find | 4.2 | The Lock Does Not Open Even After Watching An Ad [27] |
+| MahaBharti | 2.5 | Far Too Many Ads [28] |
+| Fast Job Searchers | 4.2 | A Request To Sort By Board And For Better Search [29] |
 
-हमारी अपनी जाँच में भी ये कमियाँ दिखीं [1]:
-- sarkariresult.com की एक पोस्ट में परीक्षा की तारीख फॉर्म भरने की तारीख से पहले की लिखी थी।
-- rojgarbihar.com की एक पोस्ट में फॉर्म और नोटिस के बटन WhatsApp से जुड़ने को कह रहे थे।
-- दोनों पर यह नहीं दिखा कि जानकारी किस सरकारी कागज़ से आई और कब जाँची गई।
-- sarkariexam.com वाला app अपने Play पेज पर लिखता है कि वह accessibility service की अनुमति लेता है [25]। यह बहुत ताकतवर अनुमति है: ऐसा app screen पर लिखी चीज़ें पढ़ सकता है। भर्ती की सूचना के लिए इसकी ज़रूरत नहीं। हम कभी app बनाएँ तो ऐसी कोई अनुमति न माँगें।
+Our Own Check Also Found These Shortcomings [1]:
+- In One Post Of sarkariresult.com The Exam Date Was Written As Earlier Than The Form Filling Date.
+- In One Post Of rojgarbihar.com The Form And Notice Buttons Were Asking People To Join WhatsApp.
+- Neither Showed Which Government Paper The Information Came From And When It Was Checked.
+- The sarkariexam.com App Writes On Its Play Page That It Takes Permission For The Accessibility Service [25]. This Is A Very Powerful Permission: Such An App Can Read What Is Written On The Screen. Recruitment Information Does Not Need It. If We Ever Make An App, We Must Not Ask For Any Such Permission.
 
-**भरोसे की ज़रूरत बढ़ रही है।** PIB Fact Check ने फर्ज़ी भर्ती नोटिस और वेबसाइटों से सावधान किया है। उसकी सलाह है कि जानकारी सरकारी साइट से मिलाइए और पैसे माँगने वालों से बचिए [33]।
+**The Need For Trust Is Growing.** PIB Fact Check Has Warned About Fake Recruitment Notices And Websites. Its Advice Is To Match The Information With The Government Site And To Stay Away From People Who Ask For Money [33].
 
-## 8. Google पर ऊपर आना कितना कठिन है
+## 8. How Hard It Is To Reach The Top Of Google
 
-- Ahrefs के 2025 के अध्ययन में 10 लाख नए पतों में से सिर्फ 1.74% एक साल में पहले 10 नतीजों में आए। खाली पेज हटाकर सिर्फ अंग्रेज़ी पेज गिने तो 6.11% निकले, और Ahrefs इसी को ज़्यादा सही पैमाना मानता है। हिंदी का अलग आँकड़ा नहीं है [14]। पहले 10 में से 72.9% पेज 3 साल से ज़्यादा पुराने थे [14]।
-- उसी अध्ययन में जो पेज ऊपर पहुँचे, उनमें से 40.82% एक महीने के अंदर पहुँच गए [14]। यानी सही विषय पर नई साइट भी जल्दी दिख सकती है।
-- Google ने नवंबर और दिसंबर 2026 में दो बड़े core update (रैंकिंग के नियमों में बदलाव) और एक spam update किया। दिसंबर वाला core update 2 से 18 दिसंबर तक चला। 16 दिसंबर को सिर्फ यह घोषणा हुई कि अगला core update जनवरी 2027 में आएगा; 26 दिसंबर तक वह शुरू नहीं हुआ था [34]। हर update में रैंक ऊपर-नीचे हो सकती है।
-- "sarkari result" शब्द की महीने की खोज करीब 8.6 करोड़ (Ahrefs) या 10.1 करोड़ (Semrush) बताई जाती है [2][6]। पर यह नाम वाली खोज है। लोग एक खास साइट ढूँढ रहे होते हैं, इसलिए यह हमारे काम की नहीं।
+- In Ahrefs' 2025 Study, Only 1.74% Of 10 Lakh New Addresses Came Into The First 10 Results Within One Year. When Empty Pages Were Removed And Only English Pages Counted, It Was 6.11%, And Ahrefs Considers This The More Correct Measure. There Is No Separate Figure For Hindi [14]. 72.9% Of The Pages In The First 10 Were More Than 3 Years Old [14].
+- Of The Pages That Reached The Top In That Same Study, 40.82% Got There Within One Month [14]. This Means Even A New Site Can Show Up Quickly On The Right Topic.
+- Google Made Two Big Core Updates (Changes In The Ranking Rules) And One Spam Update In November And December 2026. The December Core Update Ran From 2 To 18 December. On 16 December There Was Only An Announcement That The Next Core Update Will Come In January 2027; It Had Not Started Up To 26 December [34]. Rank Can Go Up Or Down In Every Update.
+- The Monthly Searches For The Words "Sarkari Result" Are Said To Be About 8.6 Crore (Ahrefs) Or 10.1 Crore (Semrush) [2][6]. But This Is A Search For A Name. People Are Looking For One Particular Site, So It Is Of No Use To Us.
 
-| किस पर कोशिश करें | कितना कठिन | क्यों |
+| What To Try For | How Hard | Why |
 |---|---|---|
-| "sarkari result", "free job alert" | लगभग असंभव | दूसरों के नाम हैं, मुकदमे का खतरा भी |
-| "SSC CGL result" जैसी बड़ी परीक्षा | बहुत कठिन | सरकारी साइट, अख़बार और coaching कंपनियाँ सामने हैं |
-| "BPSC / BSSC / बिहार पुलिस" की भर्ती | कठिन, पर संभव | कम साइटें गहराई से लिखती हैं |
-| एक जिला, एक विभाग या एक यूनिवर्सिटी की भर्ती | सबसे आसान | मुकाबला कम, ज़रूरत सीधी |
-| अपना नाम | आपके हाथ में | WhatsApp, YouTube से लोग नाम याद करते हैं |
+| "Sarkari Result", "Free Job Alert" | Almost Impossible | These Are Other People's Names, And There Is Also A Risk Of A Court Case |
+| A Big Exam Such As "SSC CGL Result" | Very Hard | Government Sites, Newspapers And Coaching Companies Are In Front |
+| Recruitment Of "BPSC / BSSC / Bihar Police" | Hard, But Possible | Few Sites Write In Depth |
+| Recruitment Of One District, One Department Or One University | Easiest | Less Competition, Clear Need |
+| Your Own Name | In Your Hands | People Remember The Name Through WhatsApp And YouTube |
 
-"कितना कठिन" वाला खाना हमारा आकलन है, किसी tool का score नहीं।
+The "How Hard" Column Is Our Own Judgement, Not The Score Of Any Tool.
 
-## 9. नई साइट कहाँ जीत सकती है
+## 9. Where A New Site Can Win
 
-| खाली जगह | सबूत | हम क्या करें |
+| Empty Space | Evidence | What We Should Do |
 |---|---|---|
-| बिहार पर गहरा काम | सबसे बड़ी बिहार साइटें भी 50 हज़ार से 2.1 लाख विज़िट के अनुमान पर हैं [4][5] | बोर्ड, आयोग, जिला और यूनिवर्सिटी के अलग पेज |
-| सही तारीख | बड़ी साइट पर भी तारीख की गलती मिली [1] | admin panel गलत तारीख छापने ही न दे |
-| साफ स्रोत | दोनों साइटों पर स्रोत और जाँच की तारीख नहीं दिखी [1] | हर पोस्ट पर सरकारी लिंक और "कब जाँचा" |
-| आसान हिंदी | ज़्यादातर बड़ी साइटों का होम पेज अंग्रेज़ी में है [1] | शीर्षक हिंदी + English, जानकारी सरल हिंदी में |
-| कम ऐड | लगभग हर app पर यही शिकायत [24]-[28] | पूरी स्क्रीन वाला ऐड कभी नहीं |
-| सही alert | झूठे alert की शिकायत [25] | सरकारी लिंक चालू होने पर ही "जारी" लिखें |
-| अपनी योग्यता की भर्ती | दो नई साइटों पर ही मिला [1] | उम्र, पढ़ाई, राज्य, category से छाँटना |
-| बिना login के save | बहुत लोगों की माँग [24][25] | जानकारी सिर्फ उसी के फोन में रहे |
+| Deep Work On Bihar | Even The Biggest Bihar Sites Are At An Estimated 50 Thousand To 2.1 Lakh Visits [4][5] | Separate Pages For Board, Commission, District And University |
+| Correct Dates | A Date Mistake Was Found Even On A Big Site [1] | The Admin Panel Should Not Let A Wrong Date Be Published At All |
+| Clear Source | Source And Date Of Check Were Not Seen On Either Site [1] | Government Link And "When Checked" On Every Post |
+| Easy Hindi | The Home Page Of Most Big Sites Is In English [1] | Headings In Hindi + English, Information In Simple Hindi |
+| Fewer Ads | The Same Complaint On Almost Every App [24]-[28] | Never A Full-Screen Ad |
+| Correct Alerts | Complaint Of False Alerts [25] | Write "Released" Only When The Government Link Is Working |
+| Recruitments For One's Own Qualification | Found On Only Two New Sites [1] | Sorting By Age, Studies, State And Category |
+| Saving Without Login | Asked For By Many People [24][25] | The Information Should Stay Only In That Person's Own Phone |
 
-**ईमानदार बात:** इनमें से कोई चीज़ अकेली जीत नहीं दिलाएगी। sarkariresult.com 14 साल से ज़्यादा और rojgarbihar.com 5 साल से ज़्यादा पुराने डोमेन पर हैं [21]। रोज़ सही और समय पर पोस्ट करना ही असली मुकाबला है।
+**The Honest Point:** None Of These Things Alone Will Bring Victory. sarkariresult.com Is On A Domain More Than 14 Years Old And rojgarbihar.com On One More Than 5 Years Old [21]. Posting Correctly And On Time Every Day Is The Real Competition.
 
-## 10. 123 साइटों की पूरी सूची
+## 10. Full List Of 123 Sites
 
-सूची लंबी है। इसके बाद सुझाव वाला भाग है।
+The List Is Long. The Suggestions Section Comes After It.
 
-- **HTTP:** 200 = सीधे खुली। "403 → browser में खुली" = जाँच वाले program को रोका, पर सामान्य browser में चालू थी। "403 (bot-जाँच)" = जवाब आया, पर अंदर का पेज नहीं देखा।
-- **डोमेन कब लिया:** सार्वजनिक registry (RDAP) में दर्ज साल। यह साइट शुरू होने का साल हो, ज़रूरी नहीं।
-- **ट्रैफिक:** S = Semrush, कुल विज़िट, नवंबर 2026। A = Ahrefs, सिर्फ खोज से, दिसंबर 2026। "नहीं मिला" = हमें सार्वजनिक अनुमान नहीं मिला।
-- **ads.txt** के आगे की संख्या उस फाइल की लाइनें हैं।
-- भाषा होम पेज के शब्दों से देखी गई है। अंदर की पोस्ट अलग हो सकती हैं।
+- **HTTP:** 200 = Opened Directly. "403 → Opened In Browser" = It Stopped The Checking Program, But Was Working In A Normal Browser. "403 (Bot Check)" = A Reply Came, But We Did Not See The Inside Page.
+- **When The Domain Was Taken:** The Year Recorded In The Public Registry (RDAP). It Need Not Be The Year The Site Started.
+- **Traffic:** S = Semrush, Total Visits, November 2026. A = Ahrefs, From Search Only, December 2026. "Not Found" = We Found No Public Estimate.
+- The Number After **ads.txt** Is The Number Of Lines In That File.
+- The Language Is Judged From The Words On The Home Page. Inside Posts May Differ.
 
-#### राष्ट्रीय: "Sarkari Result / Rojgar Result" नाम वाले
+#### National: Sites With "Sarkari Result / Rojgar Result" Names
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | sarkariresult.com | 200 | 2012 | पूरा भारत, UP की ओर झुकाव | English | WordPress (GeneratePress) | AdSense, ads.txt 1028 | S: 1.13 करोड़; A: 79.0 लाख | WhatsApp चैनल पर 58 लाख followers; सबसे जाना-पहचाना नाम |
-| 2 | sarkariexam.com | 403 → browser में खुली | 2009 | पूरा भारत, UP ज़्यादा | English | browser जाँच के पीछे | ads.txt 1 | S: 15.6 लाख; A: 17.0 लाख | 2009 से; image resizer, CV maker जैसे 8+ tools; sarkariresult.com के साथ ट्रेडमार्क मुकदमा |
-| 3 | rojgarresult.com | 200 | 2014 | पूरा भारत, UP ज़्यादा | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 16.6 लाख | अदालत के रिकॉर्ड के अनुसार sarkariresult.com वाले परिवार की ही दूसरी साइट |
-| 4 | sarkariresults.org.in | 200 | 2016 | PDF और नोटिस | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | उसी परिवार की साइट; sarkariresult.com को ट्रैफिक भेजती है |
-| 5 | sarkariresultportal.com | 200 | 2013 | PDF tools | English | Next.js | AdSense, ads.txt 1 | नहीं मिला | उसी परिवार की साइट; PDF/फोटो tools |
-| 6 | sarkariresulttools.net | 200 | 2023 | फोटो/PDF tools | English | WordPress | AdSense, ads.txt 1 | S: 1.1 लाख | sarkariexam.com वाली कंपनी की tools साइट |
-| 7 | sarkariresult.app | 200 | 2019 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 683 | S: 2.0 लाख | WhatsApp पर 4.5 लाख followers, age calculator, image resizer |
-| 8 | sarkarialert.net | 200 | 2019 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | होम पेज पर लंबे लेख; Telegram 22 हज़ार |
-| 9 | sarkariresultfuture.com | 200 | 2025 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 66 हज़ार | मिलता-जुलता नाम, छोटा होम पेज |
-| 10 | sarkariresult.study | 200 | 2020 | पूरा भारत | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | मिलता-जुलता नाम, custom HTML |
-| 11 | sarkariresult.com.ai | 200 | 2025 | पूरा भारत | हिंदी + English | WordPress | ads.txt 1 | नहीं मिला | नाम बदलकर jobmarg.in पर भेजती है |
-| 12 | sarkariresult.com.de | 403 → browser में खुली | ? | पूरा भारत | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | मिलता-जुलता नाम, .com.de जैसे अनजान पते पर |
-| 13 | sarkariupdate.com | 200 | 2015 | पूरा भारत | English | WordPress | AdSense | नहीं मिला | 2022 के दिल्ली हाई कोर्ट आदेश में प्रतिवादी पक्ष की साइट बताई गई; title में अब भी 2022-23 |
-| 14 | rojgarresult.info | 403 → browser में खुली | 2026 | पूरा भारत | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | मिलता-जुलता नाम |
+| 1 | sarkariresult.com | 200 | 2012 | All India, Leaning Towards UP | English | WordPress (GeneratePress) | AdSense, ads.txt 1028 | S: 1.13 Crore; A: 79.0 Lakh | 58 Lakh Followers On The WhatsApp Channel; The Best Known Name |
+| 2 | sarkariexam.com | 403 → Opened In Browser | 2009 | All India, More UP | English | Behind A Browser Check | ads.txt 1 | S: 15.6 Lakh; A: 17.0 Lakh | Since 2009; 8+ Tools Such As Image Resizer, CV Maker; Trademark Case With sarkariresult.com |
+| 3 | rojgarresult.com | 200 | 2014 | All India, More UP | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 16.6 Lakh | According To Court Records, The Other Site Of The Same Family That Has sarkariresult.com |
+| 4 | sarkariresults.org.in | 200 | 2016 | PDFs And Notices | English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Site Of The Same Family; Sends Traffic To sarkariresult.com |
+| 5 | sarkariresultportal.com | 200 | 2013 | PDF Tools | English | Next.js | AdSense, ads.txt 1 | Not Found | Site Of The Same Family; PDF/photo Tools |
+| 6 | sarkariresulttools.net | 200 | 2023 | Photo/PDF Tools | English | WordPress | AdSense, ads.txt 1 | S: 1.1 Lakh | Tools Site Of The Company Behind sarkariexam.com |
+| 7 | sarkariresult.app | 200 | 2019 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 683 | S: 2.0 Lakh | 4.5 Lakh Followers On WhatsApp, Age Calculator, Image Resizer |
+| 8 | sarkarialert.net | 200 | 2019 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | Long Articles On The Home Page; Telegram 22 Thousand |
+| 9 | sarkariresultfuture.com | 200 | 2025 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 66 Thousand | Similar Name, Small Home Page |
+| 10 | sarkariresult.study | 200 | 2020 | All India | English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Similar Name, Custom HTML |
+| 11 | sarkariresult.com.ai | 200 | 2025 | All India | Hindi + English | WordPress | ads.txt 1 | Not Found | Has Changed Name And Now Sends To jobmarg.in |
+| 12 | sarkariresult.com.de | 403 → Opened In Browser | ? | All India | English | Behind A Browser Check | Could Not See The Code | Not Found | Similar Name, On An Unfamiliar Address Such As .com.de |
+| 13 | sarkariupdate.com | 200 | 2015 | All India | English | WordPress | AdSense | Not Found | Said In The 2022 Delhi High Court Order To Be A Site Of The Defendant Side; The Title Still Says 2022-23 |
+| 14 | rojgarresult.info | 403 → Opened In Browser | 2026 | All India | English | Behind A Browser Check | Could Not See The Code | Not Found | Similar Name |
 
-#### राष्ट्रीय: अपने नाम वाले पोर्टल
+#### National: Portals With Their Own Names
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 15 | freejobalert.com | 200 | 2010 | पूरा भारत, सब राज्य | English | अपना कोड / साफ नहीं | AdSense, ads.txt 810 | S: 73.8 लाख; A: 25.0 लाख | फ्री mock test, rank predictor, image/PDF tools; Similarweb के अनुसार 51-200 कर्मचारी |
-| 16 | resultbharat.com | 200 | 2017 | पूरा भारत, UP/बिहार | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | S: 17.6 लाख; A: 22.0 लाख | हल्का custom HTML, age calculator; WhatsApp 79 हज़ार |
-| 17 | sarkarinetwork.com | 403 → browser में खुली | 2018 | पूरा भारत | English | browser जाँच के पीछे | कोड नहीं देख सका | S: 9.0 लाख | हर अपडेट पर तारीख के साथ घंटा-मिनट दिखाती है |
-| 18 | sarkarijobfind.com | 200 | 2017 | पूरा भारत | English | WordPress (Astra) | AdSense, ads.txt 1 | S: 8.5 लाख | app + अलग test-series app; Telegram 54 हज़ार |
-| 19 | govtjobsalert.in | 200 | 2017 | पूरा भारत, राज्यवार | English | WordPress (GeneratePress) | AdSense, ads.txt 2 | S: 8.6 लाख | WhatsApp 16 लाख + Telegram 2 लाख; Google पर बहुत कम निर्भर |
-| 20 | indgovtjobs.in | 200 | 2013 | पूरा भारत, राज्यवार | English | Blogger | AdSense, ads.txt 561 | नहीं मिला | Blogger पर चलती बड़ी साइट; WhatsApp 2 लाख |
-| 21 | fastjobsearchers.com | 200 | 2017 | पूरा भारत | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | app में smart filter की माँग खुद users ने की |
-| 22 | fastjob.in | 200 | 2025 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | 2025 का नया डोमेन; push notification |
-| 23 | sarkarijob.com | 200 | 2007 | पूरा भारत, राज्यवार | English | WordPress | AdSense, ads.txt 1 | नहीं मिला | 2007 का डोमेन, नया बना; app सिर्फ 100+ install |
-| 24 | sarkarijobs.com | 403 → browser में खुली | 2007 | पूरा भारत, राज्यों के subdomain | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | up. / mp. जैसे राज्यवार subdomain |
-| 25 | sarkarinaukri.com | 200 | 2005 | पूरा भारत | English | WordPress | नहीं दिखा | नहीं मिला | 2005 का डोमेन, सबसे पुराने नामों में |
-| 26 | mysarkarinaukri.com | 200 | 2009 | पूरा भारत | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | S: 2.0 लाख | राज्यवार/योग्यतावार पेज, mock test, resume tool |
-| 27 | sarkarinaukriblog.com | 200 | 2009 | पूरा भारत | English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर, 2009 से |
-| 28 | sarkari-naukri.in | 200 | 2010 | पूरा भारत | English, थोड़ी हिंदी | WordPress | AdSense, ads.txt 1 | नहीं मिला | आधिकारिक नोटिस से जाँचा का दावा |
-| 29 | indiasarkarinaukri.com | 200 | 2022 | पूरा भारत | English | Next.js | AdSense, ads.txt 1 | नहीं मिला | तेज़ Next.js साइट, राज्यवार jobs + admission, app |
-| 30 | jobyaari.com | 200 | 2023 | पूरा भारत | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | 2023 में बनी, custom साइट; WhatsApp 14 हज़ार |
-| 31 | projobalert.com | 200 | 2025 | पूरा भारत | English | अपना कोड / साफ नहीं | नहीं दिखा | नहीं मिला | योग्यता और राज्य के अलग पेज; 2025 का डोमेन |
-| 32 | sarkarinateeja.com | 200 | 2026 | पूरा भारत | English | Next.js | नहीं दिखा | नहीं मिला | नवंबर 2026 में बनी; eligibility finder, deadline countdown, A4 print पेज |
-| 33 | centralstatejobs.in | 200 | 2025 | केंद्र + राज्य | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | नवंबर 2025 का डोमेन, custom साइट |
-| 34 | jobalertshub.com | 200 | 2017 | सरकारी + IT | English | WordPress | AdSense, ads.txt 1 | नहीं मिला | push notification |
-| 35 | rojgarlive.com | 200 | 2015 | पूरा भारत | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1328 | नहीं मिला | ads.txt में बहुत सारी विज्ञापन कंपनियाँ |
-| 36 | govtjobguru.in | 200 | 2017 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | WordPress, Truepush notification |
-| 37 | govtjobs.co.in | 200 | 2008 | पूरा भारत | English | WordPress | AdSense, ads.txt 68 | नहीं मिला | सादी सूची |
-| 38 | govtjobsportal.in | 200 | 2013 | पूरा भारत | English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर |
-| 39 | govtresultinfo.com | 200 | 2025 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | छोटी WordPress साइट |
-| 40 | bharatjobresult.com | 200 | 2021 | पूरा भारत | English + हिंदी | WordPress (Astra) | AdSense, ads.txt 1 | नहीं मिला | jobs के साथ scholarship; tools app |
-| 41 | allgovernmentjobs.in | 200 | 2015 | पूरा भारत | English | अपना कोड / साफ नहीं | AdSense, ads.txt 353 | नहीं मिला | exam forum और SMS alert |
-| 42 | recruitment.guru | 200 | 2023 | केंद्र + राज्य | English | अपना कोड / साफ नहीं | AdSense, ads.txt 361 | नहीं मिला | WhatsApp/Telegram + push notification |
-| 43 | recruitmentresult.com | 200 | 2012 | पूरा भारत | हिंदी + English | WordPress (Astra) | AdSense, ads.txt 347 | नहीं मिला | syllabus और result पर ज़ोर |
-| 44 | jobsgyan.in | 200 | 2019 | पूरा भारत | English | WordPress | AdSense, ads.txt 1 | नहीं मिला | WordPress news थीम, OneSignal push |
-| 45 | sarkariprep.in | 200 | 2021 | पूरा भारत | English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर, अपना app |
-| 46 | sarkariujala.com | 403 → browser में खुली | 2019 | पूरा भारत, UP | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | sarkariresult जैसी box बनावट |
-| 47 | sarkaridisha.com | 403 → browser में खुली | 2015 | पूरा भारत | English + हिंदी | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | सबसे तेज़ के दावे वाली सादी सूची |
-| 48 | helpstudentpoint.com | 200 | 2016 | शिक्षा + करियर | हिंदी + English | WordPress (GeneratePress) | AdSense, ads.txt 4 | नहीं मिला | scholarship/admission ज़्यादा |
-| 49 | sharmajobs.com | 200 | 2022 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 8 | नहीं मिला | विभागवार (company) पेज |
-| 50 | dailyrecruitment.in | 200 | 2016 | पूरा भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | हफ़्ते की employment news वाली शैली |
-| 51 | sarkarinaukriexams.com | 200 | 2017 | नौकरी + salary + test | English | अपना कोड / साफ नहीं | AdSense, Taboola, ads.txt 874 | नहीं मिला | tools, Taboola जैसे कई विज्ञापन |
-| 52 | placementstore.com | 200 | 2017 | सरकारी + private | English | WordPress | AdSense, ads.txt 683 | नहीं मिला | दोनों तरह की नौकरी एक जगह |
-| 53 | freshersnow.com | 200 | 2017 | freshers + सरकारी | English | WordPress | AdSense, ads.txt 1 | S: 1.2 लाख | off-campus + सरकारी |
-| 54 | freshersvoice.com | 200 | 2012 | freshers + सरकारी | English | WordPress (GeneratePress) | AdSense, ads.txt 160 | नहीं मिला | off-campus drive पर ज़ोर |
-| 55 | fresherslive.com | 200 | 2010 | freshers + सरकारी | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1273 | नहीं मिला | 1273 लाइन का ads.txt |
-| 56 | rkalert.in | 403 → browser में खुली | 2016 | बोर्ड/यूनिवर्सिटी, राजस्थान | हिंदी + English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | model paper और time table |
+| 15 | freejobalert.com | 200 | 2010 | All India, All States | English | Own Code / Not Clear | AdSense, ads.txt 810 | S: 73.8 Lakh; A: 25.0 Lakh | Free Mock Test, Rank Predictor, image/PDF Tools; 51-200 Employees According To Similarweb |
+| 16 | resultbharat.com | 200 | 2017 | All India, UP/Bihar | English | Own Code / Not Clear | AdSense, ads.txt 1 | S: 17.6 Lakh; A: 22.0 Lakh | Light Custom HTML, Age Calculator; WhatsApp 79 Thousand |
+| 17 | sarkarinetwork.com | 403 → Opened In Browser | 2018 | All India | English | Behind A Browser Check | Could Not See The Code | S: 9.0 Lakh | Shows The Hour And Minute Along With The Date On Every Update |
+| 18 | sarkarijobfind.com | 200 | 2017 | All India | English | WordPress (Astra) | AdSense, ads.txt 1 | S: 8.5 Lakh | App + Separate Test-Series App; Telegram 54 Thousand |
+| 19 | govtjobsalert.in | 200 | 2017 | All India, State-Wise | English | WordPress (GeneratePress) | AdSense, ads.txt 2 | S: 8.6 Lakh | WhatsApp 16 Lakh + Telegram 2 Lakh; Depends Very Little On Google |
+| 20 | indgovtjobs.in | 200 | 2013 | All India, State-Wise | English | Blogger | AdSense, ads.txt 561 | Not Found | A Big Site Running On Blogger; WhatsApp 2 Lakh |
+| 21 | fastjobsearchers.com | 200 | 2017 | All India | English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Users Themselves Asked For A Smart Filter In The App |
+| 22 | fastjob.in | 200 | 2025 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | New Domain Of 2025; Push Notification |
+| 23 | sarkarijob.com | 200 | 2007 | All India, State-Wise | English | WordPress | AdSense, ads.txt 1 | Not Found | 2007 Domain, Newly Rebuilt; App Has Only 100+ Installs |
+| 24 | sarkarijobs.com | 403 → Opened In Browser | 2007 | All India, State Subdomains | English | Behind A Browser Check | Could Not See The Code | Not Found | State-Wise Subdomains Such As Up. / Mp. |
+| 25 | sarkarinaukri.com | 200 | 2005 | All India | English | WordPress | Not Seen | Not Found | 2005 Domain, Among The Oldest Names |
+| 26 | mysarkarinaukri.com | 200 | 2009 | All India | English | Own Code / Not Clear | AdSense, ads.txt 1 | S: 2.0 Lakh | State-wise/qualification-wise Pages, Mock Test, Resume Tool |
+| 27 | sarkarinaukriblog.com | 200 | 2009 | All India | English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger, Since 2009 |
+| 28 | sarkari-naukri.in | 200 | 2010 | All India | English, A Little Hindi | WordPress | AdSense, ads.txt 1 | Not Found | Claims To Be Checked Against Official Notices |
+| 29 | indiasarkarinaukri.com | 200 | 2022 | All India | English | Next.js | AdSense, ads.txt 1 | Not Found | Fast Next.js Site, State-Wise Jobs + Admission, App |
+| 30 | jobyaari.com | 200 | 2023 | All India | English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Made In 2023, Custom Site; WhatsApp 14 Thousand |
+| 31 | projobalert.com | 200 | 2025 | All India | English | Own Code / Not Clear | Not Seen | Not Found | Separate Pages By Qualification And State; 2025 Domain |
+| 32 | sarkarinateeja.com | 200 | 2026 | All India | English | Next.js | Not Seen | Not Found | Made In November 2026; Eligibility Finder, Deadline Countdown, A4 Print Page |
+| 33 | centralstatejobs.in | 200 | 2025 | Centre + States | English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | November 2025 Domain, Custom Site |
+| 34 | jobalertshub.com | 200 | 2017 | Government + IT | English | WordPress | AdSense, ads.txt 1 | Not Found | Push Notification |
+| 35 | rojgarlive.com | 200 | 2015 | All India | English | Own Code / Not Clear | AdSense, ads.txt 1328 | Not Found | Very Many Advertising Companies In ads.txt |
+| 36 | govtjobguru.in | 200 | 2017 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | WordPress, Truepush Notification |
+| 37 | govtjobs.co.in | 200 | 2008 | All India | English | WordPress | AdSense, ads.txt 68 | Not Found | Plain List |
+| 38 | govtjobsportal.in | 200 | 2013 | All India | English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger |
+| 39 | govtresultinfo.com | 200 | 2025 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | Small WordPress Site |
+| 40 | bharatjobresult.com | 200 | 2021 | All India | English + Hindi | WordPress (Astra) | AdSense, ads.txt 1 | Not Found | Scholarships Along With Jobs; Tools App |
+| 41 | allgovernmentjobs.in | 200 | 2015 | All India | English | Own Code / Not Clear | AdSense, ads.txt 353 | Not Found | Exam Forum And SMS Alerts |
+| 42 | recruitment.guru | 200 | 2023 | Centre + States | English | Own Code / Not Clear | AdSense, ads.txt 361 | Not Found | WhatsApp/Telegram + Push Notification |
+| 43 | recruitmentresult.com | 200 | 2012 | All India | Hindi + English | WordPress (Astra) | AdSense, ads.txt 347 | Not Found | Stress On Syllabus And Results |
+| 44 | jobsgyan.in | 200 | 2019 | All India | English | WordPress | AdSense, ads.txt 1 | Not Found | WordPress News Theme, OneSignal Push |
+| 45 | sarkariprep.in | 200 | 2021 | All India | English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger, Own App |
+| 46 | sarkariujala.com | 403 → Opened In Browser | 2019 | All India, UP | English | Behind A Browser Check | Could Not See The Code | Not Found | Box Layout Like Sarkariresult |
+| 47 | sarkaridisha.com | 403 → Opened In Browser | 2015 | All India | English + Hindi | Behind A Browser Check | Could Not See The Code | Not Found | Plain List With A Claim To Be The Fastest |
+| 48 | helpstudentpoint.com | 200 | 2016 | Education + Career | Hindi + English | WordPress (GeneratePress) | AdSense, ads.txt 4 | Not Found | More scholarship/admission |
+| 49 | sharmajobs.com | 200 | 2022 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 8 | Not Found | Department (Company) Wise Pages |
+| 50 | dailyrecruitment.in | 200 | 2016 | All India | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | Weekly Employment News Style |
+| 51 | sarkarinaukriexams.com | 200 | 2017 | Jobs + Salary + Tests | English | Own Code / Not Clear | AdSense, Taboola, ads.txt 874 | Not Found | Tools, Many Ad Networks Such As Taboola |
+| 52 | placementstore.com | 200 | 2017 | Government + Private | English | WordPress | AdSense, ads.txt 683 | Not Found | Both Kinds Of Jobs In One Place |
+| 53 | freshersnow.com | 200 | 2017 | Freshers + Government | English | WordPress | AdSense, ads.txt 1 | S: 1.2 Lakh | Off-Campus + Government |
+| 54 | freshersvoice.com | 200 | 2012 | Freshers + Government | English | WordPress (GeneratePress) | AdSense, ads.txt 160 | Not Found | Stress On Off-Campus Drives |
+| 55 | fresherslive.com | 200 | 2010 | Freshers + Government | English | Own Code / Not Clear | AdSense, ads.txt 1273 | Not Found | ads.txt Of 1273 Lines |
+| 56 | rkalert.in | 403 → Opened In Browser | 2016 | Board/university, Rajasthan | Hindi + English | Behind A Browser Check | Could Not See The Code | Not Found | Model Paper And Time Table |
 
-#### बड़ी exam-prep और media कंपनियाँ
+#### Big Exam-Prep And Media Companies
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 57 | testbook.com | 200 | 2004 | exam तैयारी | English + हिंदी | अपना कोड / साफ नहीं | ads.txt 1 | S: 2.60 करोड़; A: 1.48 करोड़ | mock test मुख्य; app 5 करोड़+ install |
-| 58 | adda247.com | 200 | 2016 | exam तैयारी | कई भाषाएँ | WordPress | ads.txt 1 | S: 94.8 लाख; A: 30.0 लाख | online course बेचती है, साथ में jobs पेज |
-| 59 | careerpower.in | 200 | 2013 | exam तैयारी | English | WordPress | Google Ad Manager, ads.txt 40 | S: 33.4 लाख; A: 18.0 लाख | coaching + job updates |
-| 60 | jagranjosh.com | 200 | 2009 | शिक्षा + jobs | English + हिंदी | Next.js | Taboola, ads.txt 953 | S: 61.3 लाख; A: 14.0 लाख | अख़बार समूह; 953 लाइन का ads.txt |
-| 61 | shiksha.com | 403 (bot-जाँच) | 1997 | कॉलेज + exam | English | browser जाँच के पीछे | कोड नहीं देख सका | S: 80.8 लाख; A: 26.0 लाख | कॉलेज तुलना, exam जानकारी |
-| 62 | collegedunia.com | 200 | 2013 | कॉलेज + exam | English | Next.js | Google Ad Manager, Adpushup, ads.txt 1745 | S: 28.1 लाख; A: 7.9 लाख | कॉलेज तुलना और admission |
-| 63 | careerindia.com | 200 | 1997 | शिक्षा + jobs | English | अपना कोड / साफ नहीं | AdSense, Mgid, Taboola, Adpushup, ads.txt 15006 | नहीं मिला | 15 हज़ार से ज़्यादा लाइन का ads.txt |
-| 64 | oliveboard.in | 200 | 2012 | exam तैयारी | English | अपना कोड / साफ नहीं | नहीं दिखा | A: 7.5 लाख | bank/SSC mock test |
-| 65 | sscadda.com | 200 | 2014 | SSC | English | WordPress | AdSense, ads.txt 116 | नहीं मिला | सिर्फ SSC पर केंद्रित ब्लॉग |
-| 66 | prepp.in | 200 | 2020 | exam तैयारी | English | Next.js | AdSense, ads.txt 17 | नहीं मिला | पुराने पेपर + mock test |
-| 67 | gktoday.in | 200 | 2009 | current affairs | English + हिंदी | WordPress | AdSense, ads.txt 1 | S: 7.5 लाख | GK क्विज़ app |
-| 68 | affairscloud.com | 200 | 2014 | current affairs + jobs | English | WordPress | नहीं दिखा | नहीं मिला | रोज़ का current affairs |
-| 69 | freshersworld.com | 200 | 2000 | freshers jobs | English | अपना कोड / साफ नहीं | Google Ad Manager, ads.txt 1103 | S: 93 हज़ार | private jobs मुख्य |
-| 70 | aglasem.com | 403 (bot-जाँच) | 2009 | बोर्ड + entrance | English | browser जाँच के पीछे | ads.txt 131 | नहीं मिला | answer key और result |
+| 57 | testbook.com | 200 | 2004 | Exam Preparation | English + Hindi | Own Code / Not Clear | ads.txt 1 | S: 2.60 Crore; A: 1.48 Crore | Mainly Mock Tests; App Has 5 Crore+ Installs |
+| 58 | adda247.com | 200 | 2016 | Exam Preparation | Many Languages | WordPress | ads.txt 1 | S: 94.8 Lakh; A: 30.0 Lakh | Sells Online Courses, Along With A Jobs Page |
+| 59 | careerpower.in | 200 | 2013 | Exam Preparation | English | WordPress | Google Ad Manager, ads.txt 40 | S: 33.4 Lakh; A: 18.0 Lakh | Coaching + Job Updates |
+| 60 | jagranjosh.com | 200 | 2009 | Education + Jobs | English + Hindi | Next.js | Taboola, ads.txt 953 | S: 61.3 Lakh; A: 14.0 Lakh | Newspaper Group; ads.txt Of 953 Lines |
+| 61 | shiksha.com | 403 (Bot Check) | 1997 | College + Exam | English | Behind A Browser Check | Could Not See The Code | S: 80.8 Lakh; A: 26.0 Lakh | College Comparison, Exam Information |
+| 62 | collegedunia.com | 200 | 2013 | College + Exam | English | Next.js | Google Ad Manager, Adpushup, ads.txt 1745 | S: 28.1 Lakh; A: 7.9 Lakh | College Comparison And Admission |
+| 63 | careerindia.com | 200 | 1997 | Education + Jobs | English | Own Code / Not Clear | AdSense, Mgid, Taboola, Adpushup, ads.txt 15006 | Not Found | ads.txt Of More Than 15 Thousand Lines |
+| 64 | oliveboard.in | 200 | 2012 | Exam Preparation | English | Own Code / Not Clear | Not Seen | A: 7.5 Lakh | bank/SSC Mock Test |
+| 65 | sscadda.com | 200 | 2014 | SSC | English | WordPress | AdSense, ads.txt 116 | Not Found | Blog Focused Only On SSC |
+| 66 | prepp.in | 200 | 2020 | Exam Preparation | English | Next.js | AdSense, ads.txt 17 | Not Found | Old Papers + Mock Test |
+| 67 | gktoday.in | 200 | 2009 | Current Affairs | English + Hindi | WordPress | AdSense, ads.txt 1 | S: 7.5 Lakh | GK Quiz App |
+| 68 | affairscloud.com | 200 | 2014 | Current Affairs + Jobs | English | WordPress | Not Seen | Not Found | Daily Current Affairs |
+| 69 | freshersworld.com | 200 | 2000 | Freshers Jobs | English | Own Code / Not Clear | Google Ad Manager, ads.txt 1103 | S: 93 Thousand | Mainly Private Jobs |
+| 70 | aglasem.com | 403 (Bot Check) | 2009 | Board + Entrance | English | Behind A Browser Check | ads.txt 131 | Not Found | Answer Key And Result |
 
-#### बिहार पर केंद्रित
+#### Focused On Bihar
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 71 | rojgarbihar.com | 200 | 2021 | बिहार jobs + योजना | हिंदी + English | WordPress (Astra) | AdSense, ads.txt 1 | S: 65 हज़ार | YouTube पर 4.3 लाख subscribers |
-| 72 | biharhelp.in | 200 | 2020 | बिहार + भारत: jobs, scholarship, योजना | English, थोड़ी हिंदी | WordPress | AdSense, ads.txt 1 | S: 2.1 लाख | YouTube पर 5.2 लाख subscribers; age calculator; app |
-| 73 | onlineupdatestm.in | 403 → browser में खुली | 2021 | बिहार jobs + योजना | हिंदी | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | नया रूप; आख़िरी job पोस्ट अक्टूबर, योजना पोस्ट दिसंबर 2026 |
-| 74 | biharjobportal.com | 200 | 2018 | बिहार jobs, मेरिट लिस्ट, योजना | English शीर्षक | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 50 हज़ार | Telegram 89 हज़ार, WhatsApp 70 हज़ार |
-| 75 | biharonlineportal.com | 200 | 2019 | बिहार online सेवाएँ + jobs | हिंदी + English | WordPress (GeneratePress) | ads.txt 1 | नहीं मिला | ज़मीन, प्रमाणपत्र, राशन कार्ड; फोटो compress tool |
-| 76 | onlineprosess.com | 200 | 2019 | jobs + योजना | हिंदी + English | WordPress (GeneratePress) | ads.txt 976 | नहीं मिला | अब onlineprocess.co.in पर जाती है; YouTube 2 लाख |
-| 77 | sarkariresultbihar.com | 200 | 2018 | बिहार jobs, सेना रैली | हिंदी + English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर, ढीला रख-रखाव |
-| 78 | bsebresult.in | 200 | 2018 | बिहार बोर्ड | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | model paper, syllabus, result |
-| 79 | onlinebihar.in | 200 | 2020 | बिहार jobs + योजना + भूमि | हिंदी + English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | विषयवार menu; WhatsApp सिर्फ 381 |
-| 80 | biharinfo.in | 403 → browser में खुली | 2020 | बिहार यूनिवर्सिटी | हिंदी + English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | VKSU जैसी यूनिवर्सिटी अपडेट, video |
-| 81 | biharexam.in | 403 → browser में खुली | 2026 | बिहार exam | हिंदी + English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | 1 दिसंबर 2026 का नया डोमेन |
-| 82 | sarkarijobbihar.com | 403 → browser में खुली | 2026 | बिहार jobs | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | अगस्त 2026 का नया डोमेन; कई खाने खाली |
-| 83 | bihar24.in | 403 → browser में खुली | 2025 | बिहार योजना/प्रशिक्षण | हिंदी | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | ऊपर दिसंबर 2025 की पोस्ट, यानी सुस्त |
+| 71 | rojgarbihar.com | 200 | 2021 | Bihar Jobs + Schemes | Hindi + English | WordPress (Astra) | AdSense, ads.txt 1 | S: 65 Thousand | 4.3 Lakh Subscribers On YouTube |
+| 72 | biharhelp.in | 200 | 2020 | Bihar + India: Jobs, Scholarships, Schemes | English, A Little Hindi | WordPress | AdSense, ads.txt 1 | S: 2.1 Lakh | 5.2 Lakh Subscribers On YouTube; Age Calculator; App |
+| 73 | onlineupdatestm.in | 403 → Opened In Browser | 2021 | Bihar Jobs + Schemes | Hindi | Behind A Browser Check | Could Not See The Code | Not Found | New Look; Last Job Post October, Scheme Post December 2026 |
+| 74 | biharjobportal.com | 200 | 2018 | Bihar Jobs, Merit Lists, Schemes | English Headings | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 50 Thousand | Telegram 89 Thousand, WhatsApp 70 Thousand |
+| 75 | biharonlineportal.com | 200 | 2019 | Bihar Online Services + Jobs | Hindi + English | WordPress (GeneratePress) | ads.txt 1 | Not Found | Land, Certificates, Ration Card; Photo Compress Tool |
+| 76 | onlineprosess.com | 200 | 2019 | Jobs + Schemes | Hindi + English | WordPress (GeneratePress) | ads.txt 976 | Not Found | Now Goes To onlineprocess.co.in; YouTube 2 Lakh |
+| 77 | sarkariresultbihar.com | 200 | 2018 | Bihar Jobs, Army Rally | Hindi + English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger, Loosely Maintained |
+| 78 | bsebresult.in | 200 | 2018 | Bihar Board | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | Model Paper, Syllabus, Result |
+| 79 | onlinebihar.in | 200 | 2020 | Bihar Jobs + Schemes + Land | Hindi + English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Topic-Wise Menu; Only 381 On WhatsApp |
+| 80 | biharinfo.in | 403 → Opened In Browser | 2020 | Bihar Universities | Hindi + English | Behind A Browser Check | Could Not See The Code | Not Found | Updates Of Universities Such As VKSU, Video |
+| 81 | biharexam.in | 403 → Opened In Browser | 2026 | Bihar Exams | Hindi + English | Behind A Browser Check | Could Not See The Code | Not Found | New Domain Of 1 December 2026 |
+| 82 | sarkarijobbihar.com | 403 → Opened In Browser | 2026 | Bihar Jobs | English | Behind A Browser Check | Could Not See The Code | Not Found | New Domain Of August 2026; Many Sections Empty |
+| 83 | bihar24.in | 403 → Opened In Browser | 2025 | Bihar schemes/training | Hindi | Behind A Browser Check | Could Not See The Code | Not Found | The Post At The Top Is From December 2025, So It Is Slow |
 
 #### UP
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 84 | upsarkarinaukri.com | 403 → browser में खुली | 2024 | UP + भारत | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | हर category में पोस्ट की गिनती दिखाती है (कुल 266) |
-| 85 | updatemarts.com | 200 | 2013 | UP शिक्षक/बेसिक शिक्षा | हिंदी + English | Blogger | AdSense, ads.txt 586 | नहीं मिला | Blogger पर; शिक्षकों का niche |
-| 86 | primarykamaster.com | 200 | 2013 | UP प्राथमिक शिक्षक | हिंदी + English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर; शिक्षकों का niche |
-| 87 | basicshikshakhabar.com | 200 | 2020 | UP बेसिक शिक्षा | हिंदी + English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर; शासनादेश/समाचार |
+| 84 | upsarkarinaukri.com | 403 → Opened In Browser | 2024 | UP + India | English | Behind A Browser Check | Could Not See The Code | Not Found | Shows The Number Of Posts In Every Category (266 In All) |
+| 85 | updatemarts.com | 200 | 2013 | UP teacher/basic Education | Hindi + English | Blogger | AdSense, ads.txt 586 | Not Found | On Blogger; A Niche For Teachers |
+| 86 | primarykamaster.com | 200 | 2013 | UP Primary Teachers | Hindi + English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger; A Niche For Teachers |
+| 87 | basicshikshakhabar.com | 200 | 2020 | UP Basic Education | Hindi + English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger; Government orders/news |
 
-#### राजस्थान, MP, छत्तीसगढ़
+#### Rajasthan, MP, Chhattisgarh
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 88 | rajasthanrojgar.in | 200 | 2024 | राजस्थान jobs | हिंदी + English | WordPress (GeneratePress) | ads.txt 1 | नहीं मिला | Telegram सिर्फ 51 subscribers |
-| 89 | rajasthangyan.com | 200 | 2015 | राजस्थान GK | English, थोड़ी हिंदी | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | exam तैयारी, app |
-| 90 | jobriya.in | 200 | 2025 | राजस्थान + भारत | English | WordPress | नहीं दिखा | नहीं मिला | विज्ञापन कोड नहीं दिखा |
-| 91 | mpcareer.in | 200 | 2010 | MP सरकारी + private | हिंदी + English | WordPress | AdSense, ads.txt 1 | नहीं मिला | Jabalpur जैसे शहरों की private jobs भी |
-| 92 | mpnaukri.in | 200 | 2026 | MP + भारत | Hinglish + English | WordPress | नहीं दिखा | नहीं मिला | official source से cross-check का दावा |
-| 93 | cgrojgar.in | 403 → browser में खुली | 2026 | CG रोजगार पंजीयन | हिंदी | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | एक ही सेवा की गाइड |
+| 88 | rajasthanrojgar.in | 200 | 2024 | Rajasthan Jobs | Hindi + English | WordPress (GeneratePress) | ads.txt 1 | Not Found | Only 51 Subscribers On Telegram |
+| 89 | rajasthangyan.com | 200 | 2015 | Rajasthan GK | English, A Little Hindi | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Exam Preparation, App |
+| 90 | jobriya.in | 200 | 2025 | Rajasthan + India | English | WordPress | Not Seen | Not Found | No Ad Code Seen |
+| 91 | mpcareer.in | 200 | 2010 | MP Government + Private | Hindi + English | WordPress | AdSense, ads.txt 1 | Not Found | Also Private Jobs Of Cities Such As Jabalpur |
+| 92 | mpnaukri.in | 200 | 2026 | MP + India | Hinglish + English | WordPress | Not Seen | Not Found | Claims To Cross-Check With The Official Source |
+| 93 | cgrojgar.in | 403 → Opened In Browser | 2026 | CG Employment Registration | Hindi | Behind A Browser Check | Could Not See The Code | Not Found | A Guide To Just One Service |
 
-#### झारखंड
+#### Jharkhand
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 94 | jharkhandlab.com | 200 | 2021 | JAC बोर्ड + jobs | English, थोड़ी हिंदी | WordPress (GeneratePress) | AdSense, ads.txt 1 | नहीं मिला | MYJAC app, Telegram 12 हज़ार |
-| 95 | jobjharkhand.in | 200 | 2019 | झारखंड jobs | English | WordPress (GeneratePress) | ads.txt 1 | नहीं मिला | title में 2021-22, यानी पुरानी पड़ी |
+| 94 | jharkhandlab.com | 200 | 2021 | JAC Board + Jobs | English, A Little Hindi | WordPress (GeneratePress) | AdSense, ads.txt 1 | Not Found | MYJAC App, Telegram 12 Thousand |
+| 95 | jobjharkhand.in | 200 | 2019 | Jharkhand Jobs | English | WordPress (GeneratePress) | ads.txt 1 | Not Found | 2021-22 In The Title, So It Has Gone Stale |
 
-#### हरियाणा, पंजाब, हिमाचल, उत्तराखंड
+#### Haryana, Punjab, Himachal, Uttarakhand
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 96 | haryanajobs.in | 200 | 2020 | हरियाणा + भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 2 | S: 4.2 लाख | WhatsApp 55 हज़ार; आधा ट्रैफिक सीधा |
-| 97 | hryjobs.com | 200 | 2026 | हरियाणा + भारत | English | WordPress (Astra) | AdSense, Adsterra, ads.txt 1 | नहीं मिला | AdSense के साथ Adsterra |
-| 98 | punjabjobportal.com | 200 | 2014 | पंजाब jobs | English | WordPress | AdSense, ads.txt 1 | नहीं मिला | पंजाब + हरियाणा की भर्ती |
-| 99 | himexam.com | 200 | 2019 | हिमाचल jobs + GK | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 1.6 लाख | HP GK और पुराने पेपर, app |
-| 100 | himachaljobs.in | 403 → browser में खुली | 2023 | हिमाचल jobs | English | browser जाँच के पीछे | कोड नहीं देख सका | नहीं मिला | HIM IQ quiz app |
-| 101 | uttarakhandjobs.in | 200 | 2025 | उत्तराखंड + भारत | English | Next.js | AdSense, ads.txt 1 | नहीं मिला | eligibility finder, saved jobs, exam calendar, quiz; 2025 का डोमेन |
+| 96 | haryanajobs.in | 200 | 2020 | Haryana + India | English | WordPress (GeneratePress) | AdSense, ads.txt 2 | S: 4.2 Lakh | WhatsApp 55 Thousand; Half The Traffic Is Direct |
+| 97 | hryjobs.com | 200 | 2026 | Haryana + India | English | WordPress (Astra) | AdSense, Adsterra, ads.txt 1 | Not Found | Adsterra Along With AdSense |
+| 98 | punjabjobportal.com | 200 | 2014 | Punjab Jobs | English | WordPress | AdSense, ads.txt 1 | Not Found | Recruitments Of Punjab + Haryana |
+| 99 | himexam.com | 200 | 2019 | Himachal Jobs + GK | English | WordPress (GeneratePress) | AdSense, ads.txt 1 | S: 1.6 Lakh | HP GK And Old Papers, App |
+| 100 | himachaljobs.in | 403 → Opened In Browser | 2023 | Himachal Jobs | English | Behind A Browser Check | Could Not See The Code | Not Found | HIM IQ Quiz App |
+| 101 | uttarakhandjobs.in | 200 | 2025 | Uttarakhand + India | English | Next.js | AdSense, ads.txt 1 | Not Found | Eligibility Finder, Saved Jobs, Exam Calendar, Quiz; 2025 Domain |
 
-#### बाकी राज्य
+#### Other States
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 102 | majhinaukri.in | 403 → browser में खुली | 2014 | महाराष्ट्र | मराठी | browser जाँच के पीछे | ads.txt 157 | A: 18.0 लाख | मराठी की बड़ी साइटों में (Ahrefs अनुमान) |
-| 103 | mahabharti.in | 200 | 2018 | महाराष्ट्र | मराठी | WordPress (GeneratePress) | AdSense, ads.txt 349 | नहीं मिला | WhatsApp 1.2 लाख; app पर ऐड की शिकायत (2.5 star) |
-| 104 | nmk.co.in | 200 | 2012 | महाराष्ट्र | मराठी | WordPress | AdSense, ads.txt 1014 | नहीं मिला | लगभग पूरी मराठी में |
-| 105 | mahanmk.com | 200 | 2015 | महाराष्ट्र | मराठी + English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | current affairs, पुराने पेपर |
-| 106 | mahasarkar.co.in | 200 | 2017 | महाराष्ट्र | मराठी + English | WordPress | AdSense, ads.txt 1 | नहीं मिला | app |
-| 107 | marugujarat.in | 200 | 2011 | गुजरात | English + गुजराती | WordPress | AdSense, ads.txt 3 | S: 3.0 लाख | Telegram 98 हज़ार, app 5 लाख+ install |
-| 108 | jobgujarat.in | 200 | 2022 | गुजरात | English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर |
-| 109 | karnatakacareers.org | 200 | 2020 | कर्नाटक | English | WordPress (GeneratePress) | AdSense, ads.txt 8 | S: 1.3 लाख | राज्य-केंद्रित WordPress |
-| 110 | kpscvaani.com | 200 | 2017 | कर्नाटक | English + कन्नड़ | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | नहीं मिला | कन्नड़ online test |
-| 111 | tngovernmentjobs.in | 200 | 2012 | तमिलनाडु | English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर, बहुत लंबा होम पेज |
-| 112 | tnpscportal.in | 200 | 2013 | तमिलनाडु | English | Blogger | ads.txt 1 | नहीं मिला | TNPSC mock test |
-| 113 | winmeen.com | 200 | 2014 | तमिलनाडु | English | WordPress | AdSense, ads.txt 1 | नहीं मिला | TNPSC study material |
-| 114 | manabadi.co.in | 200 | 2005 | आंध्र/तेलंगाना | English | अपना कोड / साफ नहीं | AdSense, ads.txt 1 | S: 5.7 लाख | बोर्ड/यूनिवर्सिटी result मुख्य |
-| 115 | karmasandhan.com | 200 | 2010 | बंगाल + भारत | English | WordPress (GeneratePress) | AdSense, ads.txt 142 | S: 4.4 लाख | WhatsApp 1.2 लाख |
-| 116 | assamcareer.com | 200 | 2012 | असम | English | Blogger | AdSense, ads.txt 62 | A: 8.3 लाख | Blogger पर, 2012 से |
-| 117 | jobassam.in | 200 | 2017 | असम | English | WordPress (GeneratePress) | AdSense, ads.txt 16 | नहीं मिला | app |
-| 118 | assamjobz.com | 200 | 2019 | असम | English | WordPress (GeneratePress) | नहीं दिखा | नहीं मिला | quiz |
-| 119 | northeastjobs.in | 200 | 2026 | पूर्वोत्तर | English | Blogger | ads.txt 1 | नहीं मिला | Blogger पर |
-| 120 | odishagovtjob.in | 200 | 2021 | ओडिशा | English | Blogger | AdSense, ads.txt 1 | नहीं मिला | Blogger पर |
+| 102 | majhinaukri.in | 403 → Opened In Browser | 2014 | Maharashtra | Marathi | Behind A Browser Check | ads.txt 157 | A: 18.0 Lakh | Among The Big Marathi Sites (Ahrefs Estimate) |
+| 103 | mahabharti.in | 200 | 2018 | Maharashtra | Marathi | WordPress (GeneratePress) | AdSense, ads.txt 349 | Not Found | WhatsApp 1.2 Lakh; Complaint About Ads In The App (2.5 Star) |
+| 104 | nmk.co.in | 200 | 2012 | Maharashtra | Marathi | WordPress | AdSense, ads.txt 1014 | Not Found | Almost Fully In Marathi |
+| 105 | mahanmk.com | 200 | 2015 | Maharashtra | Marathi + English | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Current Affairs, Old Papers |
+| 106 | mahasarkar.co.in | 200 | 2017 | Maharashtra | Marathi + English | WordPress | AdSense, ads.txt 1 | Not Found | App |
+| 107 | marugujarat.in | 200 | 2011 | Gujarat | English + Gujarati | WordPress | AdSense, ads.txt 3 | S: 3.0 Lakh | Telegram 98 Thousand, App 5 Lakh+ Installs |
+| 108 | jobgujarat.in | 200 | 2022 | Gujarat | English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger |
+| 109 | karnatakacareers.org | 200 | 2020 | Karnataka | English | WordPress (GeneratePress) | AdSense, ads.txt 8 | S: 1.3 Lakh | State-Focused WordPress |
+| 110 | kpscvaani.com | 200 | 2017 | Karnataka | English + Kannada | Own Code / Not Clear | AdSense, ads.txt 1 | Not Found | Kannada Online Tests |
+| 111 | tngovernmentjobs.in | 200 | 2012 | Tamil Nadu | English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger, Very Long Home Page |
+| 112 | tnpscportal.in | 200 | 2013 | Tamil Nadu | English | Blogger | ads.txt 1 | Not Found | TNPSC Mock Test |
+| 113 | winmeen.com | 200 | 2014 | Tamil Nadu | English | WordPress | AdSense, ads.txt 1 | Not Found | TNPSC Study Material |
+| 114 | manabadi.co.in | 200 | 2005 | Andhra/Telangana | English | Own Code / Not Clear | AdSense, ads.txt 1 | S: 5.7 Lakh | Mainly board/university Results |
+| 115 | karmasandhan.com | 200 | 2010 | Bengal + India | English | WordPress (GeneratePress) | AdSense, ads.txt 142 | S: 4.4 Lakh | WhatsApp 1.2 Lakh |
+| 116 | assamcareer.com | 200 | 2012 | Assam | English | Blogger | AdSense, ads.txt 62 | A: 8.3 Lakh | On Blogger, Since 2012 |
+| 117 | jobassam.in | 200 | 2017 | Assam | English | WordPress (GeneratePress) | AdSense, ads.txt 16 | Not Found | App |
+| 118 | assamjobz.com | 200 | 2019 | Assam | English | WordPress (GeneratePress) | Not Seen | Not Found | Quiz |
+| 119 | northeastjobs.in | 200 | 2026 | North-East | English | Blogger | ads.txt 1 | Not Found | On Blogger |
+| 120 | odishagovtjob.in | 200 | 2021 | Odisha | English | Blogger | AdSense, ads.txt 1 | Not Found | On Blogger |
 
-#### सरकारी (तुलना के लिए, ये मूल स्रोत हैं)
+#### Government (For Comparison, These Are The Original Sources)
 
-| # | डोमेन | HTTP | डोमेन कब लिया | फोकस | भाषा | किससे बनी | विज्ञापन | ट्रैफिक अनुमान | एक अलग बात |
+| # | Domain | HTTP | When The Domain Was Taken | Focus | Language | Built With | Ads | Traffic Estimate | One Special Point |
 |---|---|---|---|---|---|---|---|---|---|
-| 121 | ncs.gov.in | 200 | 2014 | राष्ट्रीय करियर सेवा | English + हिंदी | अपना कोड / साफ नहीं | नहीं दिखा | S: 9.7 लाख | सरकार का job portal |
-| 122 | employmentnews.gov.in | 200 | 2005 | रोजगार समाचार | English | अपना कोड / साफ नहीं | नहीं दिखा | नहीं मिला | सरकारी साप्ताहिक अख़बार की साइट |
-| 123 | rojgarsamachar.gov.in | 200 | 2007 | रोजगार समाचार | हिंदी | अपना कोड / साफ नहीं | नहीं दिखा | नहीं मिला | उसी अख़बार का हिंदी रूप |
+| 121 | ncs.gov.in | 200 | 2014 | National Career Service | English + Hindi | Own Code / Not Clear | Not Seen | S: 9.7 Lakh | The Government's Job Portal |
+| 122 | employmentnews.gov.in | 200 | 2005 | Employment News | English | Own Code / Not Clear | Not Seen | Not Found | Site Of The Government Weekly Newspaper |
+| 123 | rojgarsamachar.gov.in | 200 | 2007 | Employment News | Hindi | Own Code / Not Clear | Not Seen | Not Found | Hindi Version Of The Same Newspaper |
 
-**सूची से दिखने वाली बातें:**
-- 123 में से 57 WordPress और 14 Blogger पर हैं। 80 पर AdSense का कोड मिला।
-- 2026 में लिए गए डोमेन 8 और 2025 के 9 हैं। नई साइटें लगातार आ रही हैं।
-- मराठी की majhinaukri.in पर Ahrefs खोज से 18 लाख विज़िट का अनुमान देता है। यानी राज्य की भाषा में भी बड़ी साइट बन सकती है।
+**What The List Shows:**
+- Of The 123, 57 Are On WordPress And 14 On Blogger. AdSense Code Was Found On 80.
+- 8 Domains Were Taken In 2026 And 9 In 2025. New Sites Keep Coming.
+- For The Marathi Site majhinaukri.in, Ahrefs Estimates 18 Lakh Visits From Search. This Means A Big Site Can Be Built In A State Language Too.
 
-## हमारी वेबसाइट के लिए सुझाव
+## Suggestions For Our Website
 
-### पहले करें (साइट खुलने से पहले)
+### Do First (Before The Site Opens)
 
-1. **अलग नाम लीजिए।** नाम में "Sarkari Result", "Sarkari Exam", "Rojgar Result", "Rojgar Bihar" या "Free Job Alert" जैसा कुछ न हो। logo, रंग और बनावट भी अपनी हो। लेने से पहले सरकारी trademark खोज (ipindia) पर नाम देखिए।
-2. **.in या .com डोमेन, कई साल के लिए।** auto-renew चालू, registrar (जहाँ से डोमेन लिया) पर 2FA (password के साथ दूसरा कोड) और transfer lock चालू।
-3. **बिहार पहले, भारत बाद में।** शुरुआत BPSC, BSSC, BTSC, CSBC, BPSSC, BSEB (बिहार के आयोग और बोर्ड) और जिला भर्ती से। साथ में SSC, रेलवे और बैंक की बड़ी भर्तियाँ।
-4. **गलत तारीख रोकने वाला admin panel।** परीक्षा की तारीख फॉर्म से पहले हो, या आखिरी तारीख शुरू की तारीख से पहले हो, तो पोस्ट छपे ही नहीं।
-5. **हर पोस्ट पर तीन चीज़ें ज़रूरी:** सरकारी स्रोत का लिंक, "आखिरी बार कब जाँचा", और साफ स्थिति (फॉर्म चालू / आने वाला / जारी / बंद)।
-6. **सरकारी लिंक सीधे।** WhatsApp या ऐड के पीछे कभी नहीं।
-7. **साफ सूचना हर पेज पर:** यह निजी वेबसाइट है, सरकारी नहीं।
+1. **Take A Separate Name.** The Name Must Have Nothing Like "Sarkari Result", "Sarkari Exam", "Rojgar Result", "Rojgar Bihar" Or "Free Job Alert". The Logo, Colours And Design Must Also Be Our Own. Before Taking It, Look Up The Name In The Government Trademark Search (Ipindia).
+2. **A .In Or .Com Domain, For Several Years.** Keep Auto-Renew On, And 2FA (A Second Code Along With The Password) And Transfer Lock On At The Registrar (Where The Domain Was Bought).
+3. **Bihar First, India Later.** Start With BPSC, BSSC, BTSC, CSBC, BPSSC, BSEB (Commissions And Boards Of Bihar) And District Recruitments. Along With Them, The Big Recruitments Of SSC, Railway And Banks.
+4. **An Admin Panel That Stops Wrong Dates.** If The Exam Date Is Before The Form, Or The Last Date Is Before The Start Date, The Post Must Not Be Published At All.
+5. **Three Things Are Required On Every Post:** A Link To The Government Source, "When It Was Last Checked", And A Clear Status (Form Open / Coming / Released / Closed).
+6. **Government Links Direct.** Never Behind WhatsApp Or An Ad.
+7. **A Clear Notice On Every Page:** This Is A Private Website, Not Government.
 
-### फिर करें (पहले 1-3 महीने)
+### Do Next (First 1-3 Months)
 
-8. **"मेरे लिए भर्ती" फिल्टर।** उम्र, पढ़ाई, राज्य और category। हिसाब user के फोन में ही हो, कुछ भी सर्वर पर न जाए।
-9. **बिना login के save।** login नहीं, तो चोरी होने वाला user data भी नहीं।
-10. **दो आसान tools:** उम्र calculator और फोटो/signature छोटा करना। फोटो फोन से बाहर न जाए, और यह बात tool पर लिखी हो।
-11. **WhatsApp channel और Telegram channel** पहले दिन से। हर पोस्ट का छोटा, सही message।
-12. **बोर्ड रिज़ल्ट का पेज फरवरी तक तैयार।** मार्च के आखिर की भीड़ के लिए।
+8. **A "Recruitments For Me" Filter.** Age, Studies, State And Category. The Working Must Happen Only On The User's Phone, And Nothing Should Go To The Server.
+9. **Saving Without Login.** No Login Means No User Data That Can Be Stolen.
+10. **Two Easy Tools:** An Age Calculator And Making A photo/signature Smaller. The Photo Must Not Leave The Phone, And This Must Be Written On The Tool.
+11. **A WhatsApp Channel And A Telegram Channel** From The First Day. A Short, Correct Message For Every Post.
+12. **The Board Result Page Ready By February.** For The Crowd At The End Of March.
 
-### बाद में करें
+### Do Later
 
-13. **YouTube।** बिहार की दोनों बड़ी साइटों की सबसे बड़ी audience यहीं है। छोटे "फॉर्म कैसे भरें" video से शुरू कीजिए।
-14. **mock test या quiz** तब, जब रोज़ की पोस्टिंग जम जाए।
-15. **Android app** सबसे बाद में। पहले मोबाइल साइट अच्छी हो।
+13. **YouTube.** The Biggest Audience Of Both Big Bihar Sites Is Here. Start With Small "How To Fill The Form" Videos.
+14. **A Mock Test Or Quiz** Only When Daily Posting Has Settled.
+15. **An Android App** Last Of All. First The Mobile Site Should Be Good.
 
-### क्या नहीं करना है
+### What Not To Do
 
-- पूरी स्क्रीन ढकने वाला ऐड या "ऐड देखो तब खुलेगा" वाला पर्दा।
-- बिना सरकारी लिंक के "Result Out" लिखना।
-- दूसरी साइट की पोस्ट, तालिका या शब्द copy करना।
-- user से Aadhaar, OTP, बैंक जानकारी या फीस माँगना।
-- .com.cm जैसे अनजान पते लेना।
+- An Ad That Covers The Whole Screen, Or A "Watch The Ad And Then It Will Open" Screen.
+- Writing "Result Out" Without A Government Link.
+- Copying The Posts, Tables Or Words Of Another Site.
+- Asking The User For Aadhaar, OTP, Bank Information Or A Fee.
+- Taking Unfamiliar Addresses Such As .com.cm.
 
-### अपने लिए लक्ष्य कैसे रखें
+### How To Set Your Own Targets
 
-Semrush के अनुमान पर 5 साल पुरानी rojgarbihar.com करीब 65 हज़ार और biharhelp.in करीब 2.1 लाख विज़िट पर हैं [4][5]। इसलिए पहले साल का लक्ष्य विज़िट की संख्या नहीं, बल्कि ये काम रखिए: रोज़ की सही पोस्ट, शून्य गलत तारीख, और WhatsApp/Telegram पर बढ़ते लोग। असली विज़िट Google Search Console (Google का मुफ्त मीटर) से देखिए।
+On Semrush Estimates, The 5-year-old rojgarbihar.com Is At About 65 Thousand And biharhelp.in At About 2.1 Lakh Visits [4][5]. So For The First Year, Do Not Make The Number Of Visits Your Target, But These Tasks: Correct Posts Every Day, Zero Wrong Dates, And A Growing Number Of People On WhatsApp/Telegram. See The Real Visits From Google Search Console (Google's Free Meter).
 
-## जो पता नहीं चल सका
+## What Could Not Be Found Out
 
-- **कुल कितनी ऐसी साइटें हैं:** कोई सरकारी या भरोसेमंद गिनती नहीं मिली। हमारी 329 की सूची पूरी नहीं है।
-- **असली ट्रैफिक:** किसी साइट का अपना मीटर (Analytics) हमने नहीं देखा।
-- **Similarweb:** सिर्फ दो साइटों का पेज खुला, फिर मुफ्त सीमा खत्म हो गई।
-- **Google Trends:** खुला नहीं (HTTP 429, यानी "बहुत ज़्यादा request")। इसलिए महीनों वाली बात एक साइट के अनुमान और परीक्षा की तारीखों पर टिकी है।
-- **Reddit, Quora, Trustpilot:** काम की शिकायतें पढ़ी नहीं जा सकीं।
-- **2025 की गिरावट का पक्का कारण:** समय मेल खाता है, सबूत नहीं है।
-- **सुप्रीम कोर्ट का जनवरी 2026 का आदेश:** मूल कागज़ नहीं मिला, जानकारी LiveLawBiz की खबर से है।
-- **"Sarkari Result" trademark की आज की स्थिति:** ipindia पर हमने नहीं देखी। sarkariresult.com अपने registered trademark का दावा करती है [35], और दूसरा पक्ष भी।
-- **rojgarbihar.com के मालिक का नाम:** भरोसेमंद सार्वजनिक स्रोत नहीं मिला।
-- **आज की कमाई:** किसी साइट की 2026 की कमाई का भरोसेमंद आँकड़ा नहीं मिला।
-- **BSEB 2027 और रेलवे 2027 की तारीखें:** इस जाँच में पक्की नहीं हो सकीं।
+- **How Many Such Sites There Are In All:** No Government Or Reliable Count Was Found. Our List Of 329 Is Not Complete.
+- **Real Traffic:** We Did Not See Any Site's Own Meter (Analytics).
+- **Similarweb:** The Page Opened For Only Two Sites, Then The Free Limit Ran Out.
+- **Google Trends:** Did Not Open (HTTP 429, Meaning "Too Many Requests"). So The Point About Months Rests On The Estimate For One Site And On Exam Dates.
+- **Reddit, Quora, Trustpilot:** Useful Complaints Could Not Be Read.
+- **The Sure Reason For The 2025 Fall:** The Timing Matches, There Is No Proof.
+- **The Supreme Court Order Of January 2026:** The Original Paper Was Not Found; The Information Is From A LiveLawBiz News Report.
+- **Today's Position Of The "Sarkari Result" Trademark:** We Did Not Check It On Ipindia. sarkariresult.com Claims Its Registered Trademark [35], And So Does The Other Side.
+- **The Name Of The Owner Of rojgarbihar.com:** No Reliable Public Source Was Found.
+- **Today's Earnings:** No Reliable Figure Of The 2026 Earnings Of Any Site Was Found.
+- **BSEB 2027 And Railway 2027 Dates:** Could Not Be Confirmed In This Check.
 
-## स्रोत
+## Sources
 
-सभी स्रोत 26 दिसंबर 2026 को देखे गए।
+All Sources Were Seen On 26 December 2026.
 
-1. हमारी अपनी जाँच: 329 डोमेन पर curl (पेज खोलने का program), 17 साइटें browser में, और दोनों मुख्य साइटों की जाँच `D:/Research Website/01-Research/00-dono-website-ki-seedhi-jaanch.md`। साइटों की स्थिति, सॉफ्टवेयर, ads.txt और tools इसी से।
-2. https://www.semrush.com/website/sarkariresult.com/overview/ : विज़िट, रास्ते, अगली साइटें, keyword। freejobalert.com और बाकी साइटों का पता इसी तरह, सिर्फ डोमेन बदलकर।
-3. https://www.similarweb.com/website/sarkariresult.com/ : नवंबर 2026 के विज़िट और सीधे आने वालों का हिस्सा।
-4. https://www.semrush.com/website/rojgarbihar.com/overview/ : rojgarbihar.com के विज़िट, मोबाइल, रास्ते, keyword।
-5. https://www.semrush.com/website/biharhelp.in/overview/ : biharhelp.in। इसी तरह के पेज biharjobportal.com, govtjobsalert.in, haryanajobs.in, resultbharat.com और marugujarat.in के लिए भी देखे।
-6. https://ahrefs.com/websites/sarkariresult.com : Google से आने वाला ट्रैफिक और keyword की खोज।
-7. https://www.similarweb.com/website/freejobalert.com/ : freejobalert.com, नवंबर 2026।
-8. https://web.archive.org/web/20240529064045/https://www.semrush.com/website/sarkariresult.com/overview/ : फरवरी-अप्रैल 2024।
-9. https://web.archive.org/web/20250424210515/https://www.semrush.com/website/sarkariresult.com/overview/ : जनवरी-मार्च 2025।
-10. https://web.archive.org/web/20251215093942/https://www.semrush.com/website/sarkariresult.com/overview/ और https://web.archive.org/web/20251128161454/https://www.semrush.com/website/sarkariresult.com/overview/ : अगस्त-नवंबर 2025।
-11. https://pmc.ncbi.nlm.nih.gov/articles/PMC9140287 : Similarweb और Google Analytics की तुलना, 86 साइटें, PLOS ONE 2022।
-12. https://www.owox.com/blog/articles/semrush-vs-similarweb : Semrush और Similarweb की गलती, 787 साइटें, 2020।
-13. https://www.omniconvert.com/blog/we-analyzed-1787-ecommerce-websites-similarweb-google-analytics-thats-we-learned/ : 1,787 ऑनलाइन दुकानें।
-14. https://ahrefs.com/blog/how-long-does-it-take-to-rank/ : नए पेज कितनी जल्दी ऊपर आते हैं, 2025।
-15. https://ahrefs.com/websites/sarkariresult.com.cm : इस साइट का Google ट्रैफिक अनुमान, दिसंबर 2026।
-16. https://www.livelaw.in/pdf_upload/nac05072022sc4222020182855-425068.pdf : दिल्ली हाई कोर्ट, 5 जुलाई 2022, CS(COMM) 422/2020।
-17. https://indiankanoon.org/doc/80095656/ : दिल्ली हाई कोर्ट, 24 जुलाई 2025, CS(COMM) 729/2025। दोनों पक्ष की साइटों की सूची।
-18. https://lawtrend.in/wp-content/uploads/2025/09/COPLA_24_2025_250923_170241.pdf : इलाहाबाद हाई कोर्ट, 23 सितंबर 2025।
-19. https://www.livelawbiz.com/trademark/sarkari-result-trademark-suit-allahabad-high-court-says-jurisdiction-objection-must-be-decided-before-plaint-amendment-553954 : सुप्रीम कोर्ट की रोक और अक्टूबर 2026 की स्थिति (खबर)।
-20. https://web.nixiregistry.in/s3-assets/award,-case-no.-2155.pdf : INDRP (.in डोमेन विवाद) मामला 2155, 8 अक्टूबर 2026।
-21. https://rdap.verisign.com/com/v1/domain/sarkariresult.com : डोमेन लेने की तारीख। .in और बाकी के लिए https://rdap.org/domain/ के आगे डोमेन लिखकर।
-22. https://dns.google/resolve?name=sarkariresult.com.cm&type=A : पहली जाँच में इस पते के name server जवाब नहीं दे रहे थे; 26 दिसंबर को 3:33 बजे सुबह की दूसरी जाँच में पता मिला और साइट खुली।
-23. https://t.me/SarkariResult2012 : Telegram की गिनती। बाकी साइटों की गिनती उनके होम पेज पर दिए WhatsApp, Telegram और YouTube लिंक से।
-24. https://play.google.com/store/apps/details?id=com.app.app14f269771c01 : sarkariresult.com का app, install, rating और reviews।
-25. https://play.google.com/store/apps/details?id=com.vinod.sarkarinaukri : sarkariexam.com का app।
-26. https://play.google.com/store/apps/details?id=com.freejobalert : FreeJobAlert app।
-27. https://play.google.com/store/apps/details?id=com.mo.sarkarijobfind : Sarkari Job Find app।
-28. https://play.google.com/store/apps/details?id=com.daftarirn.mahabhartiapp : MahaBharti app।
-29. https://play.google.com/store/apps/details?id=searchers.jobs.fast : Fast Job Searchers app।
-30. https://www.indiatvnews.com/education/exam-results/bseb-class-10-result-2026-official-websites-to-check-bihar-matric-result-2026-03-29-1035157 : बिहार मैट्रिक 2026 की तारीख और छात्रों की संख्या।
-31. https://www.freepressjournal.in/education/ssc-exam-calendar-202627-out-at-sscgovin-check-notification-and-application-dates-for-cgl-chsl-mts-gd-more : SSC calendar 2026-27 की खबर। पूरा पेज नहीं खुला, जानकारी खोज-परिणाम के सार से है।
-32. https://electricity.py.gov.in/sites/default/files/webform/Sarkari_Result_2026_Official_SEO_Guide.pdf : सरकारी साइट पर चढ़ी spam PDF। इसके अंदर के लिंक मत खोलिए।
-33. https://www.outlookmoney.com/news/govt-cautions-job-seekers-against-fake-recruitment-notices-and-websites : PIB Fact Check की चेतावनी की खबर।
-34. https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history : Google के update की सूची।
-35. https://www.sarkariresult.com/about-us/ : trademark का उनका अपना दावा।
+1. Our Own Check: Curl (A Program That Opens Pages) On 329 Domains, 17 Sites In A Browser, And A Check Of The Two Main Sites `D:/Research Website/01-Research/00-dono-website-ki-seedhi-jaanch.md`. The Status Of Sites, Software, ads.txt And Tools Are From This.
+2. https://www.semrush.com/website/sarkariresult.com/overview/ : Visits, Routes, Next Sites, Keywords. The Address For freejobalert.com And The Other Sites Is The Same Way, Only Changing The Domain.
+3. https://www.similarweb.com/website/sarkariresult.com/ : Visits Of November 2026 And The Share Of Direct Visitors.
+4. https://www.semrush.com/website/rojgarbihar.com/overview/ : Visits, Mobile, Routes, Keywords Of rojgarbihar.com.
+5. https://www.semrush.com/website/biharhelp.in/overview/ : biharhelp.in. Similar Pages Were Also Seen For biharjobportal.com, govtjobsalert.in, haryanajobs.in, resultbharat.com And marugujarat.in.
+6. https://ahrefs.com/websites/sarkariresult.com : Traffic Coming From Google And Keyword Searches.
+7. https://www.similarweb.com/website/freejobalert.com/ : freejobalert.com, November 2026.
+8. https://web.archive.org/web/20240529064045/https://www.semrush.com/website/sarkariresult.com/overview/ : February-April 2024.
+9. https://web.archive.org/web/20250424210515/https://www.semrush.com/website/sarkariresult.com/overview/ : January-March 2025.
+10. https://web.archive.org/web/20251215093942/https://www.semrush.com/website/sarkariresult.com/overview/ And https://web.archive.org/web/20251128161454/https://www.semrush.com/website/sarkariresult.com/overview/ : August-November 2025.
+11. https://pmc.ncbi.nlm.nih.gov/articles/PMC9140287 : Comparison Of Similarweb And Google Analytics, 86 Sites, PLOS ONE 2022.
+12. https://www.owox.com/blog/articles/semrush-vs-similarweb : Error Of Semrush And Similarweb, 787 Sites, 2020.
+13. https://www.omniconvert.com/blog/we-analyzed-1787-ecommerce-websites-similarweb-google-analytics-thats-we-learned/ : 1,787 Online Shops.
+14. https://ahrefs.com/blog/how-long-does-it-take-to-rank/ : How Quickly New Pages Reach The Top, 2025.
+15. https://ahrefs.com/websites/sarkariresult.com.cm : Google Traffic Estimate Of This Site, December 2026.
+16. https://www.livelaw.in/pdf_upload/nac05072022sc4222020182855-425068.pdf : Delhi High Court, 5 July 2022, CS(COMM) 422/2020.
+17. https://indiankanoon.org/doc/80095656/ : Delhi High Court, 24 July 2025, CS(COMM) 729/2025. List Of The Sites Of Both Sides.
+18. https://lawtrend.in/wp-content/uploads/2025/09/COPLA_24_2025_250923_170241.pdf : Allahabad High Court, 23 September 2025.
+19. https://www.livelawbiz.com/trademark/sarkari-result-trademark-suit-allahabad-high-court-says-jurisdiction-objection-must-be-decided-before-plaint-amendment-553954 : The Supreme Court Stay And The Position In October 2026 (News).
+20. https://web.nixiregistry.in/s3-assets/award,-case-no.-2155.pdf : INDRP (.In Domain Dispute) Case 2155, 8 October 2026.
+21. https://rdap.verisign.com/com/v1/domain/sarkariresult.com : Date The Domain Was Taken. For .In And The Others, By Writing The Domain After https://rdap.org/domain/.
+22. https://dns.google/resolve?name=sarkariresult.com.cm&type=A : In The First Check The Name Servers Of This Address Were Not Answering; In The Second Check On 26 December At 3:33 In The Morning The Address Was Found And The Site Opened.
+23. https://t.me/SarkariResult2012 : Telegram Count. The Counts Of The Other Sites Are From The WhatsApp, Telegram And YouTube Links Given On Their Home Pages.
+24. https://play.google.com/store/apps/details?id=com.app.app14f269771c01 : App Of sarkariresult.com, Installs, Rating And Reviews.
+25. https://play.google.com/store/apps/details?id=com.vinod.sarkarinaukri : App Of sarkariexam.com.
+26. https://play.google.com/store/apps/details?id=com.freejobalert : FreeJobAlert App.
+27. https://play.google.com/store/apps/details?id=com.mo.sarkarijobfind : Sarkari Job Find App.
+28. https://play.google.com/store/apps/details?id=com.daftarirn.mahabhartiapp : MahaBharti App.
+29. https://play.google.com/store/apps/details?id=searchers.jobs.fast : Fast Job Searchers App.
+30. https://www.indiatvnews.com/education/exam-results/bseb-class-10-result-2026-official-websites-to-check-bihar-matric-result-2026-03-29-1035157 : Date Of Bihar Matric 2026 And Number Of Students.
+31. https://www.freepressjournal.in/education/ssc-exam-calendar-202627-out-at-sscgovin-check-notification-and-application-dates-for-cgl-chsl-mts-gd-more : News Of The SSC Calendar 2026-27. The Full Page Did Not Open; The Information Is From The Search-Result Summary.
+32. https://electricity.py.gov.in/sites/default/files/webform/Sarkari_Result_2026_Official_SEO_Guide.pdf : Spam PDF Uploaded On A Government Site. Do Not Open The Links Inside It.
+33. https://www.outlookmoney.com/news/govt-cautions-job-seekers-against-fake-recruitment-notices-and-websites : News Of The PIB Fact Check Warning.
+34. https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history : List Of Google Updates.
+35. https://www.sarkariresult.com/about-us/ : Their Own Claim Of The Trademark.
 
-## तथ्य-जाँच (26 दिसंबर 2026)
+## Fact Check (26 December 2026)
 
-एक अलग जाँचकर्ता ने मूल स्रोत खुद खोलकर ये दावे मिलाए। "सुधारा गया" वाली बातें ऊपर रिपोर्ट में बदल दी गई हैं।
+A Separate Checker Opened The Original Sources Himself And Matched These Claims. The Points Marked "Corrected" Have Been Changed Above In The Report.
 
-| दावा | नतीजा | स्रोत और टिप्पणी |
+| Claim | Result | Source And Remark |
 |---|---|---|
-| sarkariresult.com: Semrush पर नवंबर में 1.13 करोड़ विज़िट, सितंबर से गिरावट | सही | [2] में 1.132 करोड़ (अक्टूबर 1.267, सितंबर 1.342) |
-| Similarweb: 1.66 करोड़ विज़िट, 60.24% सीधे; freejobalert 89 लाख | पक्का नहीं हो सका | [3][7] पर मुफ्त खोज की सीमा का संदेश आया, आँकड़े नहीं दिखे |
-| Ahrefs: sarkariresult.com 79 लाख, .com.cm 3.75 करोड़ | सही (अनुमान) | [6][15] |
-| rojgarbihar.com 64.8 हज़ार, biharhelp.in 2.06 लाख, बाकी छोटी साइटों के आँकड़े | सही (अनुमान) | [4][5] |
-| लोग कहाँ से आते हैं (सेक्शन 4) | सुधारा गया | Semrush के रास्ते सिर्फ desktop के हैं; अब लिख दिया है |
-| Semrush की गलती 113% (OWOX) | सुधारा गया | आँकड़ा सही, पर नमूने में भारत नहीं था [12] |
-| Similarweb की गलती: 19.4% कम (86 साइटें), 94% ज़्यादा (1,787 दुकानें) | सही | [11][13] |
-| 1.74% नए पेज पहले 10 में | सुधारा गया | भरे हुए अंग्रेज़ी पेजों में 6.11% [14] |
-| "16 दिसंबर वाला core update चल रहा है" | गलत निकला | वह सिर्फ जनवरी 2027 की पहले से घोषणा है [34] |
-| LMC Computers और rojgarresult.com का रिश्ता | सुधारा गया | यह वादी का कथन है, अदालत का निष्कर्ष नहीं [17] |
-| दिल्ली 2022, इलाहाबाद 2025, सुप्रीम कोर्ट जनवरी 2026 की रोक, इलाहाबाद अक्टूबर 2026 | सही | [16][18][19]; सुप्रीम कोर्ट वाली बात खबर से है, मूल आदेश नहीं मिला |
-| INDRP 2155: डोमेन देने का आदेश और ₹10,000 | सही | [20]; रकम .IN Registry को देनी है और पुराने मालिक ने जवाब नहीं दिया था |
-| 2017-18 की कमाई ₹8.90 करोड़ बनाम ₹1.12 करोड़ | सही | [18] की तालिका और [20] की तालिका |
-| sarkariresult.com.cm बंद है | सुधारा गया | खराबी थोड़ी देर की थी; 3:33 और 3:44 बजे साइट खुली [22] |
-| Play Store की rating और शिकायतें | सही, तारीख जोड़ी गई | [24] से [29] |
-| बिहार मैट्रिक 2026: 29 मार्च को रिज़ल्ट, 15.13 लाख छात्र | सही (खबर) | [30] |
-| SSC calendar और PIB वाली खबर | पक्का नहीं हो सका | [31][33] ने पेज नहीं खोलने दिया (403) |
-| 329 डोमेन की पूरी गिनती | पक्का नहीं हो सका | सब दोबारा नहीं खोले; सिर्फ चुनी हुई साइटें मिलाईं |
+| sarkariresult.com: 1.13 Crore Visits In November On Semrush, Falling Since September | Correct | 1.132 Crore In [2] (October 1.267, September 1.342) |
+| Similarweb: 1.66 Crore Visits, 60.24% Direct; Freejobalert 89 Lakh | Could Not Be Confirmed | [3][7] Gave A Message About The Free Search Limit, No Figures Were Shown |
+| Ahrefs: sarkariresult.com 79 Lakh, .com.cm 3.75 Crore | Correct (Estimate) | [6][15] |
+| rojgarbihar.com 64.8 Thousand, biharhelp.in 2.06 Lakh, Figures Of The Other Small Sites | Correct (Estimate) | [4][5] |
+| Where People Come From (Section 4) | Corrected | The Semrush Routes Are Only For Desktop; This Is Now Written |
+| Semrush Error Of 113% (OWOX) | Corrected | The Figure Is Correct, But India Was Not In The Sample [12] |
+| Similarweb Error: 19.4% Lower (86 Sites), 94% Higher (1,787 Shops) | Correct | [11][13] |
+| 1.74% Of New Pages In The First 10 | Corrected | 6.11% Among Filled English Pages [14] |
+| "The Core Update Of 16 December Is Running" | Turned Out Wrong | It Is Only An Advance Announcement Of January 2027 [34] |
+| The Link Between LMC Computers And rojgarresult.com | Corrected | This Is The Plaintiff's Statement, Not A Finding Of The Court [17] |
+| Delhi 2022, Allahabad 2025, Supreme Court Stay Of January 2026, Allahabad October 2026 | Correct | [16][18][19]; The Supreme Court Point Is From News, The Original Order Was Not Found |
+| INDRP 2155: Order To Hand Over The Domain And ₹10,000 | Correct | [20]; The Amount Is To Be Paid To The .IN Registry And The Old Owner Had Not Replied |
+| 2017-18 Earnings ₹8.90 Crore Against ₹1.12 Crore | Correct | Table Of [18] And Table Of [20] |
+| sarkariresult.com.cm Is Closed | Corrected | The Fault Lasted A Short While; The Site Opened At 3:33 And 3:44 [22] |
+| Play Store Rating And Complaints | Correct, Date Added | [24] To [29] |
+| Bihar Matric 2026: Result On 29 March, 15.13 Lakh Students | Correct (News) | [30] |
+| SSC Calendar And The PIB News | Could Not Be Confirmed | [31][33] Did Not Let The Page Open (403) |
+| The Full Count Of 329 Domains | Could Not Be Confirmed | Not All Were Opened Again; Only Selected Sites Were Matched |

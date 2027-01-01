@@ -3,16 +3,16 @@ import json, os, sys
 W, D = sys.argv[1], "C:/Users/kumar/.claude/projects/D--Research-Website/efbe3899-d559-4eba-b87c-d68934279cdf/subagents/workflows/wf_f46a7869-8f2/journal.jsonl"
 E, TODAY = "D:/Research Website/08-Khoj/english/", "2026-12-29"
 LINE = {
- "bpsc-jila-kala-sanskriti-padadhikari-2026": "मुख्य परीक्षा में भी महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी को मिलेगा, यह जोड़ा।",
- "bpsc-associate-professor-engineering-college-2026": "शोध-पत्र और अनुभव की शर्त Notice के शब्दों के हिसाब से साफ की।",
- "bpsc-otr-kaise-kare": "Signature की फाइल की चौड़ाई और ऊँचाई जोड़ी।",
- "bssc-sub-statistical-officer-734-pad": "भूतपूर्व सैनिकों की 5 साल वाली अलग शर्त पूरी लिखी।",
- "bpsc-krishi-vibhag-sahayak-nideshak-2026": "विज्ञापन 18/2026 में डिग्री किस संस्थान की हो, यह शर्त तीनों डिग्रियों पर है, यह साफ किया।",
- "rrc-western-railway-apprentice-2026-27": "Contract की शर्तें न मानने पर देनी वाली रकम की बात और PASSA Trade का नाम ठीक किया।",
- "delhi-police-constable-2025-final-result": "Result पर शिकायत की आखिरी तारीख दोनों जगह एक जैसी लिखी: 20 जनवरी 2027।",
- "rpcau-pusa-sms-bharti-2026": "दिव्यांग वर्ग के 2 पद किसके लिए हैं, यह Notice के हिसाब से साफ किया।",
- "jharkhand-paramedical-2026-result-counselling": "तीसरे राउंड के आखिरी दिन का समय Notice में नहीं लिखा है, यह जोड़ा।",
- "iit-delhi-non-academic-bharti-2026": "Technical Officer के लिए Notice में Diploma का नाम नहीं है, यह ठीक किया।",
+ "bpsc-jila-kala-sanskriti-padadhikari-2026": "Added that in the main exam too, women and persons with disabilities get the benefit of 32% only if they are original residents of Bihar.",
+ "bpsc-associate-professor-engineering-college-2026": "Made the condition on research papers and experience clear, following the words of the Notice.",
+ "bpsc-otr-kaise-kare": "Added the width and height of the Signature file.",
+ "bssc-sub-statistical-officer-734-pad": "Wrote the separate 5-year condition for ex-servicemen in full.",
+ "bpsc-krishi-vibhag-sahayak-nideshak-2026": "Made clear that in advertisement 18/2026 the condition on which institute the degree must be from applies to all three degrees.",
+ "rrc-western-railway-apprentice-2026-27": "Corrected the point about the amount to be paid for not keeping the Contract terms, and the name of the PASSA Trade.",
+ "delhi-police-constable-2025-final-result": "Wrote the last date for a complaint about the Result the same in both places: 20 January 2027.",
+ "rpcau-pusa-sms-bharti-2026": "Made clear, following the Notice, who the 2 posts of the disability category are for.",
+ "jharkhand-paramedical-2026-result-counselling": "Added that the Notice does not give the time on the last day of the third round.",
+ "iit-delhi-non-academic-bharti-2026": "Corrected that the Notice does not name a Diploma for Technical Officer.",
 }
 R = [d["result"] for d in map(json.loads, open(D, encoding="utf-8")) if d.get("result")][1]
 def swap(x, old, new):

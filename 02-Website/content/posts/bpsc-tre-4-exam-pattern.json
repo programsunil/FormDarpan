@@ -5,16 +5,16 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "BPSC TRE 4.0 Exam Pattern 2026: 33,320 पद, विषय और न्यूनतम अंक",
-  "titleHi": "बिहार विद्यालय अध्यापक भर्ती परीक्षा, चौथा चरण (विज्ञापन 15/2026)",
-  "shortTitle": "BPSC TRE 4.0 पैटर्न और पद",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "title": "BPSC TRE 4.0 Exam Pattern 2026: 33,320 Posts, subjects and minimum marks",
+  "subtitle": "Bihar School Teacher Recruitment Exam, fourth phase (advertisement 15/2026)",
+  "shortTitle": "BPSC TRE 4.0 pattern and posts",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "15/2026",
   "state": "bihar",
   "quals": [],
   "exam": "bpsc-tre-4",
   "totalPosts": 33320,
-  "summary": "BPSC TRE 4.0 में 33,320 शिक्षक पद हैं। हर स्तर (1-5, 6-8, 9-10, 11-12) का अपना 150 सवालों का Paper होगा: 2 घंटे 30 मिनट, गलत जवाब पर 1/3 अंक कटेगा और साक्षात्कार नहीं है। परीक्षा की तारीख अभी नहीं आई।",
+  "summary": "BPSC TRE 4.0 has 33,320 teacher posts. Each level (1-5, 6-8, 9-10, 11-12) will have its own paper of 150 questions: 2 hours 30 minutes, 1/3 mark cut for a wrong answer, and no interview. The exam date has not come yet.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -27,12 +27,12 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form की Last Date",
-      "text": "3 नवंबर 2026 (पहले 26 अक्टूबर थी, 26 अक्टूबर की सूचना से बढ़ी)। Fee 2 नवंबर 2026 तक थी। अब बंद।"
+      "label": "Last Date of the form",
+      "text": "3 November 2026 (earlier it was 26 October; the notice of 26 October extended it). The fee could be paid until 2 November 2026. Now closed."
     },
     {
-      "label": "परीक्षा की तारीख",
-      "text": "अभी घोषित नहीं (27 दिसंबर को देखा)"
+      "label": "Exam date",
+      "text": "Not announced yet (checked on 27 December)"
     }
   ],
   "fees": [],
@@ -42,73 +42,73 @@
     "maxOn": "2024-08-01",
     "min": 18,
     "max": 37,
-    "note": "कक्षा 9 से 12 के लिए न्यूनतम 21 साल। अधिकतम उम्र 1 अगस्त 2024 को गिनी जाएगी: अनारक्षित पुरुष 37, पिछड़ा और अत्यंत पिछड़ा वर्ग 40, अनारक्षित महिला 40, ट्रांसजेंडर 42, SC/ST 42 साल। दिव्यांग को 10 साल की और छूट है। बिहार सरकार के नियमित कर्मचारी को 5 साल की और छूट है, अगर BPSC की परीक्षाओं के 5 मौके पूरे न हुए हों (गिनती 12 दिसंबर 2022 के बाद से)। पंचायत और नगर निकाय के कार्यरत शिक्षकों की अधिकतम उम्र में ढील है। भूतपूर्व सैनिकों की छूट विज्ञापन के Page 12 पर है।"
+    "note": "For Class 9 to 12 the minimum is 21 years. The maximum age is counted on 1 August 2024: unreserved men 37, Backward and Extremely Backward Class 40, unreserved women 40, transgender 42, SC/ST 42 years. Persons with disabilities get 10 more years. Regular employees of the Bihar government get 5 more years, if they have not completed 5 chances in BPSC exams (counted after 12 December 2022). Working teachers of panchayats and municipal bodies get relief in the maximum age. The relaxation for ex-servicemen is on page 12 of the advertisement."
   },
   "tables": [
     {
-      "title": "किस स्तर के कितने पद",
+      "title": "How many posts at each level",
       "head": [
-        "कक्षा",
-        "पद",
-        "मूल वेतन"
+        "Class",
+        "Posts",
+        "Basic pay"
       ],
       "rows": [
         [
-          "1 से 5",
+          "1 to 5",
           "3,847",
           "₹25,000"
         ],
         [
-          "6 से 8",
+          "6 to 8",
           "8,563",
           "₹28,000"
         ],
         [
-          "9 से 10 (विशेष विद्यालय अध्यापक समेत)",
+          "9 to 10 (including special school teachers)",
           "4,370",
           "₹31,000"
         ],
         [
-          "11 से 12",
+          "11 to 12",
           "16,540",
           "₹32,000"
         ],
         [
-          "कुल",
+          "Total",
           "33,320",
           ""
         ]
       ]
     },
     {
-      "title": "Paper में क्या आएगा (कुल 150 अंक, 2 घंटे 30 मिनट)",
+      "title": "What the paper will have (total 150 marks, 2 hours 30 minutes)",
       "head": [
-        "कक्षा",
-        "भाग 1: भाषा",
-        "भाग 2: सामान्य अध्ययन",
-        "भाग 3: अपना विषय"
+        "Class",
+        "Part 1: Language",
+        "Part 2: General Studies",
+        "Part 3: Your own subject"
       ],
       "rows": [
         [
-          "1 से 5",
+          "1 to 5",
           "30",
           "120",
-          "नहीं"
+          "No"
         ],
         [
-          "6 से 8",
+          "6 to 8",
           "30",
           "40",
           "80"
         ],
         [
-          "9 से 10",
+          "9 to 10",
           "30",
           "40",
           "80"
         ],
         [
-          "11 से 12",
+          "11 to 12",
           "30",
           "40",
           "80"
@@ -116,313 +116,292 @@
       ]
     },
     {
-      "title": "न्यूनतम अंक (चुनाव Merit से होगा)",
+      "title": "Minimum marks (selection will be by merit)",
       "head": [
-        "वर्ग",
-        "प्रतिशत"
+        "Category",
+        "Percentage"
       ],
       "rows": [
         [
-          "सामान्य",
+          "General",
           "40%"
         ],
         [
-          "पिछड़ा वर्ग",
+          "Backward Class",
           "36.5%"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग",
+          "Extremely Backward Class",
           "34%"
         ],
         [
-          "SC, ST, महिला और दिव्यांग (सिर्फ बिहार के मूल निवासी)",
+          "SC, ST, women and persons with disabilities (only original residents of Bihar)",
           "32%"
         ]
       ]
     },
     {
-      "title": "कक्षा 6 से 8: विषय के पद",
+      "title": "Class 6 to 8: posts by subject",
       "head": [
-        "विषय",
-        "पद"
+        "Subject",
+        "Posts"
       ],
       "rows": [
         [
-          "गणित एवं विज्ञान",
+          "Maths and Science",
           "2,188"
         ],
         [
-          "अंग्रेज़ी",
+          "English",
           "1,929"
         ],
         [
-          "संस्कृत",
+          "Sanskrit",
           "1,225"
         ],
         [
-          "सामाजिक विज्ञान",
+          "Social Science",
           "1,190"
         ],
         [
-          "हिंदी",
+          "Hindi",
           "1,096"
         ],
         [
-          "उर्दू",
+          "Urdu",
           "935"
         ]
       ]
     },
     {
-      "title": "कक्षा 9 से 10: विषय के पद",
+      "title": "Class 9 to 10: posts by subject",
       "head": [
-        "विषय",
-        "पद"
+        "Subject",
+        "Posts"
       ],
       "rows": [
         [
-          "सामाजिक विज्ञान",
+          "Social Science",
           "756"
         ],
         [
-          "अंग्रेज़ी",
+          "English",
           "696"
         ],
         [
-          "उर्दू",
+          "Urdu",
           "660"
         ],
         [
-          "गणित",
+          "Maths",
           "570"
         ],
         [
-          "विज्ञान",
+          "Science",
           "463"
         ],
         [
-          "हिंदी",
+          "Hindi",
           "361"
         ],
         [
-          "संस्कृत",
+          "Sanskrit",
           "322"
         ],
         [
-          "नृत्य",
+          "Dance",
           "167"
         ],
         [
-          "संगीत",
+          "Music",
           "113"
         ],
         [
-          "विशेष विद्यालय अध्यापक",
+          "Special school teacher",
           "90"
         ],
         [
-          "बांग्ला",
+          "Bangla",
           "74"
         ],
         [
-          "शारीरिक शिक्षा",
+          "Physical Education",
           "47"
         ],
         [
-          "ललितकला",
+          "Fine Arts",
           "16"
         ],
         [
-          "फारसी",
+          "Persian",
           "13"
         ],
         [
-          "मैथिली",
+          "Maithili",
           "11"
         ],
         [
-          "अरबी",
+          "Arabic",
           "11"
         ]
       ]
     },
     {
-      "title": "कक्षा 11 से 12: विषय के पद",
+      "title": "Class 11 to 12: posts by subject",
       "head": [
-        "विषय",
-        "पद"
+        "Subject",
+        "Posts"
       ],
       "rows": [
         [
-          "रसायन शास्त्र",
+          "Chemistry",
           "3,695"
         ],
         [
-          "भौतिकी",
+          "Physics",
           "1,758"
         ],
         [
-          "अंग्रेज़ी",
+          "English",
           "1,321"
         ],
         [
-          "वनस्पति विज्ञान",
+          "Botany",
           "1,078"
         ],
         [
-          "मनोविज्ञान",
+          "Psychology",
           "1,030"
         ],
         [
-          "उर्दू",
+          "Urdu",
           "877"
         ],
         [
-          "संस्कृत",
+          "Sanskrit",
           "746"
         ],
         [
-          "हिंदी",
+          "Hindi",
           "739"
         ],
         [
-          "संगीत",
+          "Music",
           "736"
         ],
         [
-          "राजनीति शास्त्र",
+          "Political Science",
           "665"
         ],
         [
-          "गणित",
+          "Maths",
           "657"
         ],
         [
-          "इतिहास",
+          "History",
           "608"
         ],
         [
-          "जन्तु विज्ञान",
+          "Zoology",
           "449"
         ],
         [
-          "गृह विज्ञान",
+          "Home Science",
           "418"
         ],
         [
-          "कंप्यूटर विज्ञान",
+          "Computer Science",
           "407"
         ],
         [
-          "समाज शास्त्र",
+          "Sociology",
           "266"
         ],
         [
-          "मैथिली",
+          "Maithili",
           "178"
         ],
         [
-          "भूगोल",
+          "Geography",
           "176"
         ],
         [
-          "अर्थशास्त्र",
+          "Economics",
           "138"
         ],
         [
-          "व्यवसाय अध्ययन",
+          "Business Studies",
           "133"
         ],
         [
-          "भोजपुरी",
+          "Bhojpuri",
           "81"
         ],
         [
-          "दर्शन शास्त्र",
+          "Philosophy",
           "80"
         ],
         [
-          "लेखाशास्त्र",
+          "Accountancy",
           "66"
         ],
         [
-          "प्राकृत",
+          "Prakrit",
           "62"
         ],
         [
-          "उद्यमिता",
+          "Entrepreneurship",
           "58"
         ],
         [
-          "पाली",
+          "Pali",
           "38"
         ],
         [
-          "मगही",
+          "Magahi",
           "32"
         ],
         [
-          "फारसी",
+          "Persian",
           "23"
         ],
         [
-          "बांग्ला",
+          "Bangla",
           "16"
         ],
         [
-          "अरबी",
+          "Arabic",
           "9"
         ]
       ]
     }
   ],
   "selection": [
-    "अपने स्तर की एक लिखित परीक्षा, सभी सवाल वस्तुनिष्ठ",
-    "भाग 1 (भाषा) पास करने के लिए है, इसमें कम से कम 30% अंक चाहिए। इसके अंक Merit में नहीं जुड़ते, पर दो लोगों के अंक बराबर होने पर देखे जाते हैं।",
-    "कक्षा 1 से 5 की Merit भाग 2 से, बाकी सभी की Merit भाग 2 और 3 के अंक जोड़कर बनेगी।",
-    "उच्च माध्यमिक के योग्य अतिथि शिक्षकों को सेवा के हर साल के 5 अंक, ज़्यादा से ज़्यादा 25 अंक अलग से मिलेंगे। ये न्यूनतम अंक लाने के बाद ही जुड़ेंगे और कोर्ट के फैसले पर निर्भर हैं।",
-    "साक्षात्कार नहीं है।"
+    "One written exam for your level, all questions objective",
+    "Part 1 (Language) only has to be passed, with at least 30% marks. Its marks are not added to the merit, but they are looked at when two people have equal marks.",
+    "For Class 1 to 5 the merit is made from Part 2; for all others, by adding the marks of Parts 2 and 3.",
+    "Eligible guest teachers of higher secondary schools get 5 extra marks for each year of service, at most 25 marks. These are added only after they get the minimum marks, and they depend on the decision of the court.",
+    "There is no interview."
   ],
   "howTo": [],
   "documents": [],
-  "body": "## अंक कटने का नियम\n- हर गलत जवाब पर 1/3 अंक कटेगा।\n- पाँच विकल्प होंगे। जवाब नहीं देना है तो E भरें। पाँचों खाली छोड़ने पर भी 1/3 अंक कटेगा। [Option E का पूरा नियम](/bpsc-option-e-negative-marking/) अलग से लिखा है।\n\n## STET 2026 देने वालों के लिए\nजिनका STET 2026 बाकी था वे भी Form भर सकते थे। पर लिखित परीक्षा से पहले STET पास होना ज़रूरी है, नहीं तो Admit Card नहीं मिलेगा।\n\n## पढ़ाई कहाँ से करें\nआयोग के अनुसार विषय के Paper का पाठ्यक्रम SCERT/NCERT से और सामान्य अध्ययन का पाठ्यक्रम SCERT से जुड़ा होगा। पर सवालों का स्तर पद के लिए माँगी गई न्यूनतम Qualification के हिसाब से होगा।\n\n## पदों की संख्या पर ध्यान\n22 सितंबर 2026 के विज्ञापन में 32,388 पद थे। 29 सितंबर 2026 के शुद्धि पत्र से 932 पद और जुड़े: कक्षा 9 से 10 में 493 और कक्षा 11 से 12 में 439। अब कुल **33,320** पद हैं। आयोग ने कहा है कि संख्या घट-बढ़ सकती है।\n\n- कक्षा 1 से 5 के 3,847 पदों में सामान्य 3,065, उर्दू 757 और बांग्ला 25 हैं।\n- **40% पद** उन उम्मीदवारों से भरे जाएँगे जिन्होंने बिहार के संस्थान से मैट्रिक या इंटर पास किया है। ऐसे योग्य उम्मीदवार न मिलने पर बचे पद दूसरे योग्य उम्मीदवारों से भरे जा सकेंगे।\n- 29 सितंबर 2026 के शुद्धि पत्र से इन विषयों के पद जुड़े हैं: कक्षा 9-10 में बांग्ला, ललितकला, नृत्य, मैथिली, अरबी, फारसी, संगीत और विशेष विद्यालय अध्यापक; कक्षा 11-12 में बांग्ला, भोजपुरी, मगही, मैथिली, पाली, प्राकृत, अरबी और फारसी। ये ऊपर की टेबल में शामिल हैं।\n\n## प्रमाणपत्र की तारीख नहीं बढ़ी\nआवेदन 3 नवंबर 2026 तक लिए गए, पर Qualification, ट्रेनिंग, अनुभव और शिक्षक पात्रता परीक्षा के प्रमाणपत्र 26 अक्टूबर 2026 तक के बने होने चाहिए। विज्ञापन में लिखा है कि आवेदन की तारीख बढ़ने पर भी Qualification की तारीख नहीं बदलेगी।\n\n## परीक्षा की तारीख\nआयोग के कैलेंडर में तारीख का खाना 27 दिसंबर 2026 तक खाली था। उम्मीदवार ज़्यादा होने पर परीक्षा एक से ज़्यादा चरणों में हो सकती है।",
-  "en": {
-    "title": "BPSC TRE 4.0 Exam Pattern 2026: 33,320 posts, subjects and minimum marks",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "BPSC TRE 4.0 has 33,320 teacher posts. Each level (Class 1-5, 6-8, 9-10 and 11-12) will have its own paper of 150 questions: 2 hours 30 minutes, 1/3 mark cut for a wrong answer, and no interview. The exam date has not come yet.",
-    "points": [
-      "Class 1 to 5 has 3,847 posts (General 3,065, Urdu 757, Bangla 25) with a basic pay of ₹25,000. Class 6 to 8 has 8,563 posts, ₹28,000. Class 9 to 10 has 4,370 posts including special school teachers, ₹31,000. Class 11 to 12 has 16,540 posts, ₹32,000. The commission has said that the number can go up or down.",
-      "Every paper has 150 marks and all questions are objective. Class 1 to 5: Part 1 Language 30 and Part 2 General Studies 120, with no subject part. Class 6 to 8, 9 to 10 and 11 to 12: Part 1 Language 30, Part 2 General Studies 40 and Part 3 your own subject 80.",
-      "Part 1 (Language) only has to be passed, with at least 30% marks. Its marks are not added to the merit, but they are looked at when two people have equal marks. For Class 1 to 5 the merit is made from Part 2, and for all other levels from Part 2 and Part 3 together.",
-      "1/3 mark is cut for every wrong answer. Every question has five options. If you do not want to answer, fill E. If you leave all five blank, 1/3 mark is cut too.",
-      "Minimum marks: General 40%, Backward Class 36.5%, Extremely Backward Class 34%, and SC, ST, women and persons with disabilities 32%. The 32% relief is only for original residents of Bihar, and so is the benefit of reservation. Selection will be by merit.",
-      "Class 6 to 8 posts by subject: Maths and Science 2,188, English 1,929, Sanskrit 1,225, Social Science 1,190, Hindi 1,096 and Urdu 935. In Class 9 to 10 the subjects with the most posts are Social Science 756, English 696, Urdu 660, Maths 570, Science 463, Hindi 361 and Sanskrit 322. There are also 90 posts of special school teacher.",
-      "In Class 11 to 12 the subjects with the most posts are Chemistry 3,695, Physics 1,758, English 1,321, Botany 1,078, Psychology 1,030, Urdu 877, Sanskrit 746, Hindi 739, Music 736, Political Science 665, Maths 657, History 608, Zoology 449, Home Science 418 and Computer Science 407. The advertisement does not call B.Ed necessary for Computer Science in Class 11-12.",
-      "Minimum age is 18 years, but 21 for Class 9 to 12. Maximum age, counted on 1 August 2024: unreserved men 37, Backward and Extremely Backward Class 40, unreserved women 40, transgender 42, SC/ST 42. Persons with disabilities get 10 more years. Working teachers of panchayats and municipal bodies get relief in the maximum age. The relaxation for ex-servicemen is on page 12 of the advertisement.",
-      "Regular employees of the Bihar government get 5 more years of age relaxation, if they have not used up 5 chances in BPSC exams (only chances after 12 December 2022 are counted).",
-      "People whose STET 2026 was still pending could also fill the form. But they must pass STET before the written exam, otherwise they will not get the admit card.",
-      "Eligible guest teachers of higher secondary schools will get 5 extra marks for each year of service, at most 25. These are added only after they get the minimum marks, and they depend on the decision of the court.",
-      "According to the commission, the syllabus of the subject paper will be linked to SCERT/NCERT and that of General Studies to SCERT. But the level of the questions will follow the minimum qualification asked for the post.",
-      "40% of the posts will be filled by candidates who passed Matric or Inter from an institution in Bihar. If enough such eligible candidates are not found, the remaining posts can be filled by other eligible candidates. The advertisement of 22 September 2026 had 32,388 posts, and the corrigendum of 29 September 2026 added 932 for Class 9 to 12.",
-      "The form closed on 3 November 2026, but certificates of qualification, training, experience and teacher eligibility test had to be made by 26 October 2026. If you chose more than one level in the form, the result will follow that order and come for only one post. Till 27 December 2026 the commission's calendar had no exam date. With many candidates the exam can be held in more than one phase."
-    ]
-  },
+  "body": "## Rule for cutting marks\n- 1/3 mark is cut for every wrong answer.\n- There will be five options. If you do not want to answer, fill E. If you leave all five blank, 1/3 mark is cut as well. The [full rule about Option E](/bpsc-option-e-negative-marking/) is on a separate page.\n\n## For those who took STET 2026\nPeople whose STET 2026 was still pending could also fill the form. But they must pass STET before the written exam, otherwise they will not get the admit card.\n\n## What to study from\nAccording to the commission, the syllabus of the subject paper will be linked to SCERT/NCERT and that of General Studies to SCERT. But the level of the questions will follow the minimum qualification asked for the post.\n\n## Note on the number of posts\nThe advertisement of 22 September 2026 had 32,388 posts. The corrigendum of 29 September 2026 added 932 posts: 493 in Class 9 to 10 and 439 in Class 11 to 12. The total is now **33,320** posts. The commission has said that the number can go up or down.\n\n- The 3,847 posts of Class 1 to 5 are General 3,065, Urdu 757 and Bangla 25.\n- **40% of the posts** will be filled by candidates who passed Matric or Inter from an institution in Bihar. If such eligible candidates are not found, the remaining posts can be filled by other eligible candidates.\n- The corrigendum of 29 September 2026 added posts in these subjects: in Class 9-10 Bangla, Fine Arts, Dance, Maithili, Arabic, Persian, Music and special school teacher; in Class 11-12 Bangla, Bhojpuri, Magahi, Maithili, Pali, Prakrit, Arabic and Persian. They are included in the tables above.\n\n## The date for certificates was not extended\nApplications were taken until 3 November 2026, but certificates of qualification, training, experience and teacher eligibility test must be made by 26 October 2026. The advertisement says that the date for the qualification will not change even if the application date is extended.\n\n## Exam date\nUntil 27 December 2026 the date box in the commission's calendar was empty. If there are many candidates, the exam can be held in more than one phase.",
   "links": [
     {
       "kind": "notification",
-      "label": "TRE 4.0 का पूरा विज्ञापन (PDF)",
+      "label": "Full advertisement of TRE 4.0 (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-152026-TRE-4.0_BPSC-20260922-dbsf04.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पद बढ़ने का शुद्धि पत्र, 29 सितंबर (PDF)",
+      "label": "Corrigendum that added posts, 29 September (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-cum-Corrigendum-152026-School-Teacher-Class-9-10-11-12-remaining-vacancies_BPSC-20260929-qxkdgl.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "आवेदन की तारीख बढ़ने की सूचना, 26 अक्टूबर (PDF)",
+      "label": "Notice extending the application date, 26 October (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Image_125_BPSC-20261026-l3wn9q.pdf",
       "from": ""
     },
@@ -434,38 +413,38 @@
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "32% वाली छूट किसे मिलेगी?",
-      "a": "सिर्फ बिहार के मूल निवासियों को। विज्ञापन के अनुसार आरक्षण का लाभ भी सिर्फ बिहार के मूल निवासियों को मिलेगा।"
+      "q": "Who gets the 32% relief?",
+      "a": "Only original residents of Bihar. According to the advertisement, the benefit of reservation is also only for original residents of Bihar."
     },
     {
-      "q": "कंप्यूटर विज्ञान के लिए B.Ed ज़रूरी है?",
-      "a": "कक्षा 11-12 के कंप्यूटर विज्ञान के लिए विज्ञापन में B.Ed ज़रूरी नहीं बताई गई है।"
+      "q": "Is B.Ed necessary for Computer Science?",
+      "a": "The advertisement does not call B.Ed necessary for Computer Science in Class 11-12."
     },
     {
-      "q": "एक व्यक्ति दो स्तर के लिए भर सकता है?",
-      "a": "Qualification हो तो एक ही Form में एक से ज़्यादा स्तर की पसंद क्रम से दी जा सकती थी। नतीजा उसी क्रम से बनेगा और एक ही पद पर आएगा।"
+      "q": "Can one person apply for two levels?",
+      "a": "If you had the qualification, you could choose more than one level in order of preference in the same form. The result will follow that order and come for only one post."
     }
   ],
   "sources": [
     {
-      "name": "BPSC विज्ञापन 15/2026, 22-09-2026",
+      "name": "BPSC advertisement 15/2026, 22-09-2026",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-152026-TRE-4.0_BPSC-20260922-dbsf04.pdf",
       "date": "2026-09-22"
     },
     {
-      "name": "BPSC का शुद्धि पत्र, विज्ञापन 15/2026, 29-09-2026",
+      "name": "BPSC corrigendum, advertisement 15/2026, 29-09-2026",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-cum-Corrigendum-152026-School-Teacher-Class-9-10-11-12-remaining-vacancies_BPSC-20260929-qxkdgl.pdf",
       "date": "2026-09-29"
     },
     {
-      "name": "BPSC की सूचना, विज्ञापन 15/2026, 26-10-2026",
+      "name": "BPSC notice, advertisement 15/2026, 26-10-2026",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Image_125_BPSC-20261026-l3wn9q.pdf",
       "date": "2026-10-26"
     }

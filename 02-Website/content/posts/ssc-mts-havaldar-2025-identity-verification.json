@@ -4,16 +4,16 @@
   "status": "published",
   "sample": false,
   "featured": true,
-  "title": "SSC MTS 2025: पहचान जाँच 4 से 9 जनवरी, स्लॉट 2 जनवरी तक",
-  "titleHi": "MTS और हवलदार परीक्षा 2025, पहला अस्थायी आवंटन (FRTA)",
-  "shortTitle": "SSC MTS 2025 पहचान जाँच",
-  "org": "कर्मचारी चयन आयोग (SSC)",
+  "title": "SSC MTS 2025: Identity Check 4 to 9 January, choose slot by 2 January",
+  "subtitle": "MTS and Havaldar exam 2025, first tentative allotment (FRTA)",
+  "shortTitle": "SSC MTS 2025 Identity Check",
+  "org": "Staff Selection Commission (SSC)",
   "advtNo": "",
   "state": "all-india",
   "quals": [],
   "exam": "ssc-mts-2025",
   "totalPosts": null,
-  "summary": "SSC MTS और हवलदार 2025 के पहले आवंटन में चुने गए उम्मीदवारों को पहचान जाँच का स्लॉट चुनना है; इसका समय 25 दिसंबर 2026 से 2 जनवरी 2027 है। पहचान जाँच की तारीख 4 से 9 जनवरी 2027 है। न जाने पर चयन खत्म।",
+  "summary": "Candidates selected in the first allotment of SSC MTS and Havaldar 2025 must choose a slot for the identity check; the time for this is 25 December 2026 to 2 January 2027. The identity check is from 4 to 9 January 2027. If you do not go, your selection ends.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -25,12 +25,12 @@
   },
   "otherDates": [
     {
-      "label": "स्लॉट चुनना",
-      "text": "25 दिसंबर 2026 से 2 जनवरी 2027"
+      "label": "Choosing a slot",
+      "text": "25 December 2026 to 2 January 2027"
     },
     {
-      "label": "पहचान जाँच (IV)",
-      "text": "4 जनवरी से 9 जनवरी 2027"
+      "label": "Identity check (IV)",
+      "text": "4 January to 9 January 2027"
     }
   ],
   "fees": [],
@@ -44,19 +44,19 @@
   },
   "tables": [
     {
-      "title": "पहले आवंटन में कितने चुने गए",
+      "title": "How many were selected in the first allotment",
       "head": [
-        "पद",
+        "Post",
         "EWS",
         "SC",
         "ST",
         "OBC",
         "UR",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
-          "MTS (18-25 साल)",
+          "MTS (18-25 years)",
           "691",
           "710",
           "519",
@@ -65,7 +65,7 @@
           "6,588"
         ],
         [
-          "MTS (18-27 साल)",
+          "MTS (18-27 years)",
           "106",
           "66",
           "73",
@@ -74,7 +74,7 @@
           "977"
         ],
         [
-          "हवलदार",
+          "Havaldar",
           "110",
           "122",
           "72",
@@ -87,32 +87,17 @@
   ],
   "selection": [],
   "howTo": [
-    "ssc.gov.in खोलकर अपने Login से अंदर जाएँ।",
-    "डैशबोर्ड पर \"Identity Verification / Sliding Venue Details\" के आगे View दबाएँ।",
-    "शहर, तारीख और समय चुनें। पुष्टि वाली पर्ची का Print निकाल लें।",
-    "चुने हुए दिन खुद पहुँचें।"
+    "Open ssc.gov.in and log in.",
+    "On the dashboard press View next to \"Identity Verification / Sliding Venue Details\".",
+    "Choose the city, date and time. Print the confirmation slip.",
+    "Go yourself on the day you chose."
   ],
   "documents": [
-    "असली और चालू आधार कार्ड",
-    "स्लॉट की पुष्टि वाली पर्ची का Print",
-    "Form में दिया हुआ मोबाइल नंबर वाला फोन (आधार OTP के लिए)"
+    "Original and valid Aadhaar card",
+    "Print of the slot confirmation slip",
+    "The phone with the mobile number given in the form (for the Aadhaar OTP)"
   ],
-  "body": "## क्या करना है\n- आपका रोल नंबर चुनी हुई सूची में है तो SSC की साइट पर Login करके जगह, तारीख और समय खुद चुनें।\n- स्लॉट पक्का होने के बाद बदला नहीं जाएगा, इसलिए सोचकर चुनें।\n- जाँच आपके क्षेत्रीय कार्यालय वाले शहर में होगी। पता स्लॉट चुनते समय दिखेगा।\n\n## FIX और FLOAT में फर्क\nयह विकल्प पहचान जाँच के दिन केंद्र पर देना है, Online नहीं।\n- **FIX:** जो पद मिला है वही पक्का। आगे कोई बदलाव नहीं होगा।\n- **FLOAT:** आपकी पसंद का बेहतर पद खाली हुआ तो मिल सकता है। पर मिल गया तो वही लेना होगा। न लेने पर पुराना और नया, दोनों पद चले जाएँगे।\n\n## सावधान\nजो उम्मीदवार खुद जाकर पहचान जाँच नहीं कराएगा, उसे अनुपस्थित माना जाएगा और अंतिम परिणाम में उसका नाम नहीं आएगा। जगह या तारीख बदलने की अर्ज़ी नहीं मानी जाएगी।",
-  "en": {
-    "title": "SSC MTS 2025: identity verification from 4 to 9 January 2027, choose your slot by 2 January",
-    "org": "Staff Selection Commission (SSC)",
-    "lead": "Candidates selected in the first allotment of SSC MTS and Havaldar 2025 must choose a slot for identity verification; the time for this is 25 December 2026 to 2 January 2027. The identity verification is held from 4 to 9 January 2027. If you do not go, your selection ends.",
-    "points": [
-      "This is for candidates whose roll number is in the list of the first tentative allotment (FRTA). It has 6,588 names for MTS (18-25 years), 977 for MTS (18-27 years) and 988 for Havaldar.",
-      "How to choose a slot: log in on ssc.gov.in and press View next to \"Identity Verification / Sliding Venue Details\" on the dashboard. Choose the city, date and time, and print the confirmation slip.",
-      "Think before you choose, because a slot cannot be changed once it is confirmed. A request to change the place or the date is not accepted. The verification will be in the city of your regional office, and you see the address while choosing the slot.",
-      "Go yourself on the day you chose and take these with you: your original and valid Aadhaar card, the print of the slot confirmation slip, and the phone with the mobile number given in your form (for the Aadhaar OTP).",
-      "You choose FIX or FLOAT at the centre on the day of verification, not online. FIX means that the post you have got is final and there will be no change later.",
-      "FLOAT means that you may get a better post from your choices if one falls vacant. But if you get it, you have to take it. If you refuse, you lose both the old and the new post.",
-      "A candidate who does not come in person for the identity verification is treated as absent and will not be named in the final result.",
-      "This is not the final result, only the first tentative allotment. The final result comes after the identity verification and FIX/FLOAT. According to SSC, the marks and the answer key will be shown after the final result."
-    ]
-  },
+  "body": "## What you have to do\n- If your roll number is in the list of selected people, log in on the SSC site and choose the place, date and time yourself.\n- A slot cannot be changed once it is confirmed, so think before you choose.\n- The check will be in the city of your regional office. You see the address while choosing the slot.\n\n## Difference between FIX and FLOAT\nYou make this choice at the centre on the day of the identity check, not online.\n- **FIX:** the post you have got is final. There will be no change later.\n- **FLOAT:** if a better post from your choices falls vacant, you may get it. But if you get it, you have to take it. If you refuse, you lose both the old and the new post.\n\n## Be careful\nA candidate who does not go in person for the identity check is treated as absent and will not be named in the final result. A request to change the place or date is not accepted.",
   "links": [
     {
       "kind": "login",
@@ -122,52 +107,52 @@
     },
     {
       "kind": "notification",
-      "label": "पहचान जाँच की सूचना, 24 दिसंबर (PDF)",
+      "label": "Notice of the identity check, 24 December (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/MTS2025_IV_24122026.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "FIX और FLOAT के नियम, 8 अप्रैल 2026 (PDF)",
+      "label": "Rules for FIX and FLOAT, 8 April 2026 (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_about_sliding_framework_08042026.pdf",
       "from": ""
     },
     {
       "kind": "result",
-      "label": "पहले आवंटन का परिणाम और Cut Off (PDF)",
+      "label": "Result of the first allotment and cut off (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/result_writeup_18122026.pdf",
       "from": ""
     },
     {
       "kind": "result",
-      "label": "SSC का Result Page (सूचियाँ यहीं मिलेंगी)",
+      "label": "Result page of SSC (the lists are here)",
       "url": "https://ssc.gov.in/home/candidate-result",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या यह अंतिम परिणाम है?",
-      "a": "नहीं। यह पहला अस्थायी आवंटन है। पहचान जाँच और FIX/FLOAT के बाद अंतिम परिणाम आएगा।"
+      "q": "Is this the final result?",
+      "a": "No. This is the first tentative allotment. The final result comes after the identity check and FIX/FLOAT."
     },
     {
-      "q": "नंबर और Answer Key कब दिखेंगे?",
-      "a": "SSC के अनुसार अंतिम परिणाम के बाद।"
+      "q": "When will the marks and the answer key be shown?",
+      "a": "According to SSC, after the final result."
     }
   ],
   "sources": [
     {
-      "name": "SSC की सूचना, 24 दिसंबर 2026",
+      "name": "SSC notice, 24 December 2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/MTS2025_IV_24122026.pdf",
       "date": "2026-12-24"
     },
     {
-      "name": "SSC का परिणाम पत्र, 18 दिसंबर 2026",
+      "name": "SSC result document, 18 December 2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/result_writeup_18122026.pdf",
       "date": "2026-12-18"
     },
     {
-      "name": "SSC की सूचना, 8 अप्रैल 2026 (FIX और FLOAT)",
+      "name": "SSC notice, 8 April 2026 (FIX and FLOAT)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_about_sliding_framework_08042026.pdf",
       "date": "2026-04-08"
     }

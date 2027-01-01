@@ -8,6 +8,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-title Aaj ka update
-node --import ./src/lib/black-window.mjs tools/aaj-ka-update.mjs
+title Daily Update
+node tools/aaj-ka-update.mjs
 pause

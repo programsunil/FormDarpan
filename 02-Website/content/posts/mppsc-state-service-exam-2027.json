@@ -5,10 +5,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "MPPSC State Service Exam 2027: 361 पद, Last Date 8 जनवरी",
-  "titleHi": "MPPSC राज्य सेवा परीक्षा 2027 (Deputy Collector, DSP, नायब तहसीलदार)",
-  "shortTitle": "MPPSC State Service Exam 2027 (361 पद)",
-  "org": "मध्य प्रदेश लोक सेवा आयोग (MPPSC)",
+  "title": "MPPSC State Service Exam 2027: 361 Posts, Last Date 8 January",
+  "subtitle": "MPPSC State Service Exam 2027 (Deputy Collector, DSP, Naib Tehsildar)",
+  "shortTitle": "MPPSC State Service Exam 2027 (361 Posts)",
+  "org": "Madhya Pradesh Public Service Commission (MPPSC)",
   "advtNo": "15/2026",
   "state": "madhya-pradesh",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "mppsc-sse-2027",
   "totalPosts": 361,
-  "summary": "मध्य प्रदेश (MP) से बाहर के लोग भी Form भर सकते हैं, पर वे General माने जाएँगे: न आरक्षण, न उम्र की छूट, और Fee पूरी लगेगी। Deputy Collector, DSP और नायब तहसीलदार समेत 18 तरह के 361 पद हैं; Graduate और Final Year वाले भर सकते हैं। Form 8 जनवरी 2027 की रात 12 बजे तक है (₹3,000 Late Fee के साथ 12 जनवरी तक) और Prelims 7 फरवरी 2027 को है।",
+  "summary": "People from outside Madhya Pradesh (MP) can also fill in the form, but they are treated as General: no reservation, no age relaxation and the full fee. There are 361 posts of 18 kinds, including Deputy Collector, DSP and Naib Tehsildar; graduates and final-year students can apply. The form is open until 12 midnight on 8 January 2027 (until 12 January with a late fee of ₹3,000), and the Prelims is on 7 February 2027.",
   "dates": {
     "applyStart": "2026-12-26",
     "applyEnd": "2027-01-08",
@@ -30,74 +30,74 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form बंद होने का समय",
-      "text": "8 जनवरी 2027, रात 12:00 बजे"
+      "label": "Closing time of the form",
+      "text": "8 January 2027, 12:00 midnight"
     },
     {
-      "label": "Late Fee के साथ Form",
-      "text": "9 जनवरी से 12 जनवरी 2027, रात 12:00 बजे तक। Late Fee ₹3,000 है"
+      "label": "Form with late fee",
+      "text": "9 January to 12 January 2027, 12:00 midnight. The late fee is ₹3,000"
     },
     {
-      "label": "Form में सुधार",
-      "text": "28 दिसंबर 2026 से 13 जनवरी 2027 तक, हर बार ₹50"
+      "label": "Correction of the form",
+      "text": "28 December 2026 to 13 January 2027, ₹50 each time"
     },
     {
-      "label": "उम्र किस दिन तक की गिनी जाएगी",
-      "text": "1 जनवरी 2027"
+      "label": "The day up to which age is counted",
+      "text": "1 January 2027"
     },
     {
-      "label": "जाति, निवास, EWS जैसे Certificate कब तक के बने हों",
-      "text": "12 जनवरी 2027 या उससे पहले के"
+      "label": "By when certificates such as caste, residence and EWS must be made",
+      "text": "On or before 12 January 2027"
     },
     {
-      "label": "Prelims Paper 1 (सामान्य अध्ययन)",
-      "text": "7 फरवरी 2027 (रविवार), सुबह 10:30 से दोपहर 12:30 बजे"
+      "label": "Prelims Paper 1 (General Studies)",
+      "text": "7 February 2027 (Sunday), 10:30 am to 12:30 pm"
     },
     {
-      "label": "Prelims Paper 2 (सामान्य अभिरुचि परीक्षण)",
-      "text": "7 फरवरी 2027 (रविवार), दोपहर 2:45 से 4:45 बजे"
+      "label": "Prelims Paper 2 (General Aptitude Test)",
+      "text": "7 February 2027 (Sunday), 2:45 pm to 4:45 pm"
     },
     {
-      "label": "Mains और Interview",
-      "text": "Notice में तारीख नहीं दी गई"
+      "label": "Mains and interview",
+      "text": "The notice gives no date"
     }
   ],
   "fees": [
     {
-      "label": "MP से बाहर के सभी लोग (किसी भी वर्ग के)",
+      "label": "Everyone from outside MP (of any category)",
       "amount": "₹500 + ₹40 Portal Fee"
     },
     {
-      "label": "MP के मूल निवासी: SC, ST, OBC, EWS, PwBD",
+      "label": "Original residents of MP: SC, ST, OBC, EWS, PwBD",
       "amount": "₹250 + ₹40 Portal Fee"
     },
     {
-      "label": "MP के बाकी सभी लोग",
+      "label": "Everyone else from MP",
       "amount": "₹500 + ₹40 Portal Fee"
     },
     {
-      "label": "Late Fee (9 से 12 जनवरी 2027)",
+      "label": "Late fee (9 to 12 January 2027)",
       "amount": "₹3,000"
     },
     {
-      "label": "Form में सुधार, हर बार",
+      "label": "Correction of the form, each time",
       "amount": "₹50"
     }
   ],
-  "feeNote": "महिलाओं के लिए Fee में अलग छूट Notice में नहीं है। ज़्यादा या गलती से भरी Fee वापस नहीं होगी, और एक से ज़्यादा Form भरे तो बाकी की Fee भी नहीं। Fee सिर्फ तब लौटेगी जब विज्ञापन ही रद्द हो जाए; ₹40 तब भी नहीं लौटेंगे। सुधार में आरक्षित वर्ग से General बने तो Fee का अंतर देना होगा, उल्टा किया तो अंतर वापस नहीं मिलेगा। Mains की Fee अलग से लगेगी। Draft या Cheque नहीं चलेगा।",
+  "feeNote": "The notice has no separate fee relaxation for women. A fee paid in excess or by mistake is not returned, and if you fill more than one form, the fee of the others is not returned either. The fee comes back only if the advertisement itself is cancelled; the ₹40 does not come back even then. If a correction changes you from a reserved category to General, you have to pay the difference in fee; the other way round, the difference is not returned. The Mains has a separate fee. A draft or cheque is not accepted.",
   "age": {
     "asOn": "2027-01-01",
     "maxOn": "",
     "min": 21,
     "max": 40,
-    "note": "बिना वर्दी वाले पद: 21 साल पूरे हों, 40 साल पूरे न हुए हों। वर्दी वाले पद: 21 साल पूरे हों, 33 साल पूरे न हुए हों। MP से बाहर वालों को कोई छूट नहीं, चाहे वे SC, ST, OBC, PwBD, महिला या Ex-Servicemen हों। छूट सिर्फ MP के मूल निवासियों को: SC, ST, OBC (Non-Creamy Layer) और महिलाओं को 5 साल; PwBD को भी 5 साल, पर वर्दी वाले पदों की सूची में PwBD का नाम नहीं है। EWS का नाम छूट की सूची में नहीं है। सरकारी, निगम, मंडल और स्वशासी संस्था के कर्मचारी तथा नगर सैनिक: 5 साल; MP सरकार के कर्मचारी को यह छूट तभी, जब वे Form की Last Date से Interview के दिन तक लगातार नौकरी में रहें। Ex-Servicemen: सेना की पूरी नौकरी घटाने के बाद जो उम्र बचे, वह सीमा से 3 साल से ज़्यादा ऊपर न हो। अंतर्जातीय विवाह योजना में पुरस्कृत जोड़े का सवर्ण साथी और विक्रम पुरस्कार वाले खिलाड़ी: 5 साल। सब छूट मिलाकर भी 45 साल से ऊपर नहीं, वर्दी वाले पदों में 38 साल से ऊपर नहीं।"
+    "note": "Posts without uniform: you must have completed 21 years and must not have completed 40 years. Uniformed posts: completed 21 years, not completed 33 years. No relaxation for people from outside MP, even if SC, ST, OBC, PwBD, women or Ex-Servicemen. Relaxation is only for original residents of MP: SC, ST, OBC (Non-Creamy Layer) and women 5 years; PwBD also 5 years, but PwBD is not named in the list for uniformed posts. EWS is not named in the relaxation list. Employees of the government, corporations, boards and autonomous bodies, and Nagar Sainiks: 5 years; MP government employees only if they stay in the job without a break from the last date of the form to the interview day. Ex-Servicemen: age minus the whole army service must be at most 3 years above the limit. The upper-caste partner of a couple awarded under the inter-caste marriage scheme, and Vikram Award sportspersons: 5 years. Even with all relaxations together, not above 45 years, and for uniformed posts not above 38 years."
   },
   "tables": [
     {
-      "title": "किस पद के कितने पद और कितनी Pay",
+      "title": "How many posts and how much pay for each post",
       "head": [
-        "पद (विभाग)",
-        "कुल",
+        "Post (department)",
+        "Total",
         "General (UR)",
         "SC",
         "ST",
@@ -107,7 +107,7 @@
       ],
       "rows": [
         [
-          "उप जिलाध्यक्ष, Deputy Collector (सामान्य प्रशासन)",
+          "Deputy Collector (General Administration)",
           "13",
           "5",
           "2",
@@ -117,7 +117,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "उप पुलिस अधीक्षक, DSP (गृह, पुलिस)",
+          "Deputy Superintendent of Police, DSP (Home, Police)",
           "22",
           "9",
           "3",
@@ -127,7 +127,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "वाणिज्यिक कर अधिकारी (वाणिज्यिक कर)",
+          "Commercial Tax Officer (Commercial Tax)",
           "13",
           "5",
           "2",
@@ -137,7 +137,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "जिला आबकारी अधिकारी (वाणिज्यिक कर)",
+          "District Excise Officer (Commercial Tax)",
           "5",
           "1",
           "1",
@@ -147,7 +147,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "जिला पंजीयक (वाणिज्यिक कर)",
+          "District Registrar (Commercial Tax)",
           "5",
           "2",
           "2",
@@ -157,7 +157,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "सहायक क्षेत्रीय परिवहन अधिकारी (परिवहन)",
+          "Assistant Regional Transport Officer (Transport)",
           "8",
           "4",
           "1",
@@ -167,7 +167,7 @@
           "9,300-34,800 + Grade Pay 3,600"
         ],
         [
-          "सहायक आयुक्त सहकारिता और सहायक पंजीयक (सहकारिता)",
+          "Assistant Commissioner Cooperative and Assistant Registrar (Cooperation)",
           "7",
           "3",
           "1",
@@ -177,7 +177,7 @@
           "56,100-1,77,500"
         ],
         [
-          "मुख्य नगर पालिका अधिकारी, श्रेणी ख (नगरीय विकास)",
+          "Chief Municipal Officer, Class B (Urban Development)",
           "7",
           "4",
           "1",
@@ -187,7 +187,7 @@
           "56,100-1,77,500"
         ],
         [
-          "सहायक संचालक (नगरीय विकास)",
+          "Assistant Director (Urban Development)",
           "2",
           "1",
           "0",
@@ -197,7 +197,7 @@
           "56,100-1,77,500"
         ],
         [
-          "अतिरिक्त सहायक विकास आयुक्त, जनपद पंचायत के CEO (पंचायत और ग्रामीण विकास)",
+          "Additional Assistant Development Commissioner, CEO of Janpad Panchayat (Panchayat and Rural Development)",
           "22",
           "9",
           "4",
@@ -207,7 +207,7 @@
           "9,300-34,800 + Grade Pay 4,200"
         ],
         [
-          "सहायक संचालक (जनसंपर्क)",
+          "Assistant Director (Public Relations)",
           "8",
           "3",
           "1",
@@ -217,7 +217,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "सहायक संचालक (स्कूल शिक्षा)",
+          "Assistant Director (School Education)",
           "12",
           "3",
           "3",
@@ -227,7 +227,7 @@
           "15,600-39,100 + Grade Pay 5,400"
         ],
         [
-          "नायब तहसीलदार (राजस्व)",
+          "Naib Tehsildar (Revenue)",
           "117",
           "47",
           "19",
@@ -237,7 +237,7 @@
           "9,300-34,800 + Grade Pay 3,600"
         ],
         [
-          "वाणिज्यिक कर निरीक्षक (वाणिज्यिक कर)",
+          "Commercial Tax Inspector (Commercial Tax)",
           "24",
           "10",
           "4",
@@ -247,7 +247,7 @@
           "9,300-34,800 + Grade Pay 3,600"
         ],
         [
-          "आबकारी उप निरीक्षक (वाणिज्यिक कर)",
+          "Excise Sub Inspector (Commercial Tax)",
           "37",
           "17",
           "2",
@@ -257,7 +257,7 @@
           "9,300-34,800 + Grade Pay 3,600"
         ],
         [
-          "उप पंजीयक (वाणिज्यिक कर)",
+          "Sub Registrar (Commercial Tax)",
           "12",
           "6",
           "1",
@@ -267,7 +267,7 @@
           "9,300-34,800 + Grade Pay 3,600"
         ],
         [
-          "सहकारी निरीक्षक / सहकारिता विस्तार अधिकारी (सहकारिता)",
+          "Cooperative Inspector / Cooperative Extension Officer (Cooperation)",
           "37",
           "11",
           "5",
@@ -277,7 +277,7 @@
           "36,200-1,14,800"
         ],
         [
-          "मुख्य नगर पालिका अधिकारी, श्रेणी ग (नगरीय विकास)",
+          "Chief Municipal Officer, Class C (Urban Development)",
           "10",
           "4",
           "3",
@@ -287,7 +287,7 @@
           "36,200-1,14,800"
         ],
         [
-          "कुल",
+          "Total",
           "361",
           "144",
           "55",
@@ -299,10 +299,10 @@
       ]
     },
     {
-      "title": "361 में से वे पद जो सिर्फ MP के मूल निवासी महिला, Ex-Servicemen और PwBD के लिए हैं",
+      "title": "Those of the 361 posts that are only for women, Ex-Servicemen and PwBD who are original residents of MP",
       "head": [
-        "किसके लिए",
-        "कुल",
+        "For whom",
+        "Total",
         "General (UR)",
         "SC",
         "ST",
@@ -311,7 +311,7 @@
       ],
       "rows": [
         [
-          "महिला",
+          "Women",
           "119",
           "49",
           "18",
@@ -329,71 +329,71 @@
           "0"
         ],
         [
-          "PwBD (हाथ-पैर 5, आँख 7, कान 7, एक से ज़्यादा Disability 3)",
+          "PwBD (arms and legs 5, eyes 7, ears 7, multiple disability 3)",
           "22",
-          "वर्ग नहीं दिया",
-          "वर्ग नहीं दिया",
-          "वर्ग नहीं दिया",
-          "वर्ग नहीं दिया",
-          "वर्ग नहीं दिया"
+          "Category not given",
+          "Category not given",
+          "Category not given",
+          "Category not given",
+          "Category not given"
         ]
       ]
     },
     {
-      "title": "Prelims, Mains और Interview के अंक",
+      "title": "Marks of Prelims, Mains and interview",
       "head": [
         "Paper",
-        "विषय",
-        "समय",
-        "अंक"
+        "Subject",
+        "Time",
+        "Marks"
       ],
       "rows": [
         [
           "Prelims Paper 1",
-          "सामान्य अध्ययन",
-          "2 घंटे",
+          "General Studies",
+          "2 hours",
           "300"
         ],
         [
           "Prelims Paper 2",
-          "सामान्य अभिरुचि परीक्षण (सिर्फ पास करना है)",
-          "2 घंटे",
+          "General Aptitude Test (only has to be passed)",
+          "2 hours",
           "300"
         ],
         [
           "Mains Paper 1",
-          "इतिहास; भूगोल",
-          "3 घंटे",
+          "History; Geography",
+          "3 hours",
           "300"
         ],
         [
           "Mains Paper 2",
-          "राजनीति विज्ञान; समाजशास्त्र",
-          "3 घंटे",
+          "Political Science; Sociology",
+          "3 hours",
           "300"
         ],
         [
           "Mains Paper 3",
-          "अर्थशास्त्र; विज्ञान, तकनीक और जन स्वास्थ्य",
-          "3 घंटे",
+          "Economics; Science, Technology and Public Health",
+          "3 hours",
           "300"
         ],
         [
           "Mains Paper 4",
-          "दर्शनशास्त्र, मनोविज्ञान, लोक प्रशासन; उद्यमिता, प्रबंधन, व्यक्तित्व विकास; Case Study",
-          "3 घंटे",
+          "Philosophy, Psychology, Public Administration; Entrepreneurship, Management, Personality Development; Case Study",
+          "3 hours",
           "300"
         ],
         [
           "Mains Paper 5",
-          "सामान्य हिंदी और व्याकरण (सिर्फ हिंदी में)",
-          "2 घंटे",
+          "General Hindi and Grammar (only in Hindi)",
+          "2 hours",
           "200"
         ],
         [
           "Mains Paper 6",
-          "हिंदी निबंध और प्रारूप लेखन (सिर्फ हिंदी में)",
-          "2 घंटे 30 मिनट",
+          "Hindi Essay and Drafting (only in Hindi)",
+          "2 hours 30 minutes",
           "100"
         ],
         [
@@ -403,7 +403,7 @@
           "185"
         ],
         [
-          "Final Merit का जोड़",
+          "Total for the final merit",
           "Mains 1,500 + Interview 185",
           "",
           "1,685"
@@ -411,161 +411,140 @@
       ]
     },
     {
-      "title": "वर्दी वाले पदों के लिए कद और सीना",
+      "title": "Height and chest for uniformed posts",
       "head": [
         "",
-        "कद",
-        "सीना, बिना फुलाए",
-        "सीना, पूरा फुलाने पर"
+        "Height",
+        "Chest, not expanded",
+        "Chest, fully expanded"
       ],
       "rows": [
         [
-          "पुरुष",
-          "168 सेमी",
-          "84 सेमी",
-          "89 सेमी"
+          "Men",
+          "168 cm",
+          "84 cm",
+          "89 cm"
         ],
         [
-          "महिला",
-          "155 सेमी",
-          "नहीं देखा जाएगा",
-          "नहीं देखा जाएगा"
+          "Women",
+          "155 cm",
+          "Not checked",
+          "Not checked"
         ]
       ]
     }
   ],
   "selection": [
-    "Prelims: एक ही दिन दो Paper, OMR Sheet पर। हर Paper में 100 सवाल, 2 घंटे और 300 अंक, हर सवाल में चार विकल्प। सही जवाब पर 3 अंक मिलेंगे, गलत जवाब पर 1 अंक कटेगा (Negative Marking)।",
-    "Prelims सिर्फ छँटनी के लिए है, इसके अंक आखिरी चयन में नहीं जुड़ेंगे। हर Paper में General वालों को कम से कम 40% अंक चाहिए, MP के SC, ST, OBC, EWS और PwBD को 30%। MP से बाहर के सभी लोग General माने जाते हैं, इसलिए उन्हें 40% चाहिए।",
-    "Prelims का Paper 2 सिर्फ पास करना है, Mains के लिए नाम Paper 1 के अंकों से चुने जाएँगे। हर वर्ग में पदों के ज़्यादा से ज़्यादा 20 गुना लोग Mains के लिए बुलाए जाएँगे, साथ में बराबर अंक वाले भी।",
-    "Prelims के बाद Answer Key आएगी। 5 दिन के अंदर Online आपत्ति कर सकते हैं: हर सवाल के ₹200, और हर बार ₹40 Portal Fee। यह पैसा वापस नहीं होता।",
-    "Mains: 6 Paper, कुल 1,500 अंक, जवाब लिखकर देने होंगे। हर Paper में General वालों को 40% और MP के SC, ST, OBC, EWS और PwBD को 30% अंक चाहिए। इसका Form और Fee अलग है। समय पर Mains का Form नहीं भरा तो उम्मीदवारी खत्म हो जाएगी।",
-    "Interview: 185 अंक का। हर वर्ग में पदों के 3 गुना लोग बुलाए जाएँगे, साथ में बराबर अंक वाले भी। इसी समय Online बताना होगा कि कौन सा पद पहले चाहिए। जो पद नहीं चुनेंगे, उस पर विचार नहीं होगा। भरने के बाद यह पसंद नहीं बदलेगी।",
-    "Final Merit: Mains और Interview के अंक जोड़कर। अंक बराबर हों तो Mains में ज़्यादा अंक वाला ऊपर रहेगा, वे भी बराबर हों तो बड़ी उम्र वाला।",
-    "वर्दी वाला पद मिला और शारीरिक परीक्षण में फेल हुए, तो आपकी पसंद के बाकी पदों पर विचार नहीं होगा।"
+    "Prelims: two papers on the same day, on an OMR sheet. Each paper has 100 questions, 2 hours and 300 marks, with four options for each question. A right answer gives 3 marks, a wrong answer cuts 1 mark (negative marking).",
+    "The Prelims is only for shortlisting; its marks are not added to the final selection. In each paper General candidates need at least 40% marks; SC, ST, OBC, EWS and PwBD of MP need 30%. Everyone from outside MP is treated as General, so they need 40%.",
+    "Paper 2 of the Prelims only has to be passed; names for the Mains are chosen by the marks of Paper 1. In each category at most 20 times as many people as posts are called for the Mains, plus those with equal marks.",
+    "The answer key comes after the Prelims. You can object online within 5 days: ₹200 for each question, and ₹40 portal fee each time. This money is not returned.",
+    "Mains: 6 papers, 1,500 marks in all, with written answers. In each paper General candidates need 40% marks and SC, ST, OBC, EWS and PwBD of MP need 30%. It has a separate form and fee. If you do not fill the Mains form in time, your candidature ends.",
+    "Interview: 185 marks. In each category 3 times as many people as posts are called, plus those with equal marks. At this same time you have to say online which post you want first. A post that you do not choose is not considered. This choice cannot be changed after you fill it in.",
+    "Final merit: the marks of the Mains and the interview are added. If marks are equal, the one with more marks in the Mains is placed higher; if those are equal too, the older one.",
+    "If you get a uniformed post and fail the physical test, the other posts of your choice are not considered."
   ],
   "howTo": [
-    "mppsc.mponline.gov.in पर State Service Preliminary Examination 2027 वाला हिस्सा खोलें और \"Application Form\" के सामने का बटन दबाएँ। MPPSC की Website पर भी यही Link है।",
-    "पहले Page पर घोषणा पर टिक करें और \"I Accept\" दबाएँ, तब Form खुलेगा। इसी एक Form से राज्य वन सेवा परीक्षा 2027 (विज्ञापन 16/2026) भी भर सकते हैं, अगर उसकी Qualification पूरी हो।",
-    "नाम, पिता का नाम और जन्मतिथि बिल्कुल वैसे भरें जैसे 10वीं की Marksheet में हैं। Form जमा होने के बाद नाम में कोई सुधार नहीं होगा।",
-    "Photo और Signature: Form के Page पर इनका Format मिलेगा। उसका Print लें, रंगीन Passport Size Photo चिपकाएँ, नीचे Signature करें और Scan करके JPG बनाएँ, 25 KB से 200 KB।",
-    "Photo पर आपका नाम और Photo खींचने की तारीख लिखी हो, पीछे का रंग हल्का या सफेद हो। Selfie, टोपी और काला चश्मा नहीं चलेगा। Notice में एक जगह 3 महीने तक पुरानी और दूसरी जगह 10 दिन तक पुरानी Photo लिखी है, इसलिए नई Photo खिंचवाना ठीक रहेगा।",
-    "\"Upload Image\" से वह फाइल लगाएँ, Form दोबारा पढ़ें और \"Submit\" दबाएँ। अब एक खिड़की में नाम, जन्मतिथि, वर्ग दिखेंगे। गलती हो तो \"Cancel\", सही हो तो \"OK\" दबाएँ।",
-    "Form नंबर मिल जाने से Form पूरा नहीं होता। \"Proceed to Payment\" दबाकर Internet Banking, Debit Card या Credit Card से Fee भरें। MPOnline के Kiosk पर नकद भी दे सकते हैं।",
-    "वह Print रखें जिस पर रकम और \"Payment Done\" लिखा हो। इसके बिना Form जमा नहीं माना जाएगा। पैसा कटा पर रसीद नहीं आई तो नया Form न भरें, \"Pay for Unpaid Application Form\" से उसी Form की Fee फिर भरें।",
-    "गलती दिखे तो 13 जनवरी 2027 तक \"Edit Application Form\" से ₹50 देकर ठीक करें। वर्ग, जन्मतिथि या लिंग उसके बाद नहीं बदलेगा।",
-    "28 जनवरी 2027 से Form नंबर और जन्मतिथि डालकर Admit Card निकालें। यह डाक से नहीं आएगा। MPOnline के Kiosk से निकलवाने पर ₹5 लगेंगे।"
+    "On mppsc.mponline.gov.in open the part for State Service Preliminary Examination 2027 and press the button in front of \"Application Form\". The MPPSC website has this same link too.",
+    "On the first page tick the declaration and press \"I Accept\"; then the form opens. With this same form you can also apply for the State Forest Service Exam 2027 (advertisement 16/2026), if you have its qualification.",
+    "Fill in your name, father's name and date of birth exactly as in the 10th marksheet. No correction can be made in the name after the form is submitted.",
+    "Photo and signature: their format is on the page of the form. Print it, paste a colour passport-size photo, sign below it, scan it and make a JPG of 25 KB to 200 KB.",
+    "The photo must carry your name and the date on which it was taken, and the background must be light or white. A selfie, cap or dark glasses is not accepted. The notice says a photo up to 3 months old in one place and up to 10 days old in another, so it is better to get a new photo.",
+    "Attach that file with \"Upload Image\", read the form again and press \"Submit\". Now a window shows your name, date of birth and category. Press \"Cancel\" if there is a mistake, \"OK\" if it is right.",
+    "The form is not complete when you get a form number. Press \"Proceed to Payment\" and pay the fee by internet banking, debit card or credit card. You can also pay cash at an MPOnline kiosk.",
+    "Keep the print that shows the amount and \"Payment Done\". Without it the form is not treated as submitted. If the money is deducted but no receipt comes, do not fill a new form; pay the fee of the same form again through \"Pay for Unpaid Application Form\".",
+    "If you see a mistake, correct it with \"Edit Application Form\" by 13 January 2027 by paying ₹50. Category, date of birth or gender cannot be changed after that.",
+    "From 28 January 2027 take out the admit card by entering the form number and date of birth. It will not come by post. If you get it from an MPOnline kiosk, it costs ₹5."
   ],
   "documents": [
-    "Form भरते समय: Photo और Signature की Scan फाइल। कोई Certificate नहीं लगाना है",
-    "MP के मूल निवासी SC, ST, OBC, PwBD जो कहीं नौकरी में नहीं हैं और यात्रा खर्च चाहते हैं: Bank Passbook का पहला Page और आधार कार्ड की Scan कॉपी, Form के साथ। Exam के दिन टिकट और जाति या Disability Certificate की कॉपी भी देनी होगी",
-    "Exam के दिन: Admit Card और एक Original Photo ID, जैसे आधार कार्ड, वोटर कार्ड, Driving Licence, PAN कार्ड या Passport",
-    "नीचे के कागज़ Mains पास करने के बाद, Interview से पहले भेजने होंगे",
-    "10वीं की Marksheet (जन्मतिथि इसी से मानी जाएगी) और 12वीं की Marksheet",
-    "Graduation के सभी साल या Semester की Marksheet। Notice में एक जगह लिखा है कि Degree लगाना ज़रूरी नहीं, पर कागज़ों की सूची में उसका नाम है, इसलिए हो तो उसकी कॉपी भी रखें",
-    "MP के मूल निवासी: मूल निवासी Certificate और रोज़गार कार्यालय का चालू Registration",
-    "MP के SC, ST, OBC: MP सरकार के अधिकारी का जाति Certificate। दूसरे राज्य का नहीं चलेगा। शादीशुदा महिला का Certificate पिता के नाम वाला हो",
-    "MP के OBC: जाति Certificate में Creamy Layer में न होने की बात लिखी हो, और साथ में इसका घोषणा पत्र",
-    "MP के EWS: साल 2026-27 का Certificate",
-    "MP के PwBD: 40% या ज़्यादा स्थायी Disability का Certificate। 1 जून 2021 या उसके बाद बना हो तो UDID Portal वाला ही चलेगा",
-    "सरकारी कर्मचारी: विभाग का NOC, या NOC के लिए 12 जनवरी 2027 तक दिए गए आवेदन की कॉपी",
+    "When you fill the form: the scanned file of photo and signature. No certificate has to be attached",
+    "SC, ST, OBC and PwBD who are original residents of MP, have no job and want travel money: scanned copies of the first page of the bank passbook and the Aadhaar card, with the form. On the exam day they must also give the ticket and a copy of the caste or disability certificate",
+    "On the exam day: the admit card and one original photo ID, such as Aadhaar card, voter card, driving licence, PAN card or passport",
+    "The papers below have to be sent after you pass the Mains, before the interview",
+    "10th marksheet (the date of birth is taken from this) and 12th marksheet",
+    "Graduation marksheets of all years or semesters. In one place the notice says that attaching the degree is not necessary, but the list of papers names it, so if you have it, keep a copy of it too",
+    "Original residents of MP: original resident (mool niwasi) certificate and a live registration of the employment exchange",
+    "SC, ST, OBC of MP: caste certificate from an officer of the MP government. One from another state is not accepted. The certificate of a married woman must be in her father's name",
+    "OBC of MP: the caste certificate must say that you are not in the Creamy Layer, along with a declaration of this",
+    "EWS of MP: certificate for the year 2026-27",
+    "PwBD of MP: certificate of 40% or more permanent disability. If it was made on or after 1 June 2021, only the one from the UDID portal is accepted",
+    "Government employees: NOC of the department, or a copy of the application for the NOC given by 12 January 2027",
     "Ex-Servicemen: Discharge Certificate",
-    "शादी के बाद उपनाम बदला हो तो शपथ पत्र"
+    "If the surname changed after marriage, an affidavit"
   ],
-  "body": "## MP से बाहर के लोग पहले यह समझ लें\n- Bihar, UP या किसी भी दूसरे राज्य के लोग Form भर सकते हैं। Notice में MP का मूल निवासी होने की शर्त नहीं है।\n- आप SC, ST, OBC, EWS, PwBD, महिला या Ex-Servicemen हों, तब भी General माने जाएँगे। आपके राज्य का जाति Certificate यहाँ नहीं चलेगा।\n- आपके लिए 361 नहीं, सिर्फ General (UR) के 144 पद हैं। इनमें भी 49 पद MP की महिलाओं और 6 पद MP के Ex-Servicemen के लिए हैं।\n- MP के आरक्षित वर्ग वाले भी, अगर कोई छूट न लें, General पदों पर चुने जा सकते हैं।\n- उम्र 40 साल पूरी न हुई हो, वर्दी वाले पदों में 33 साल। महिलाओं के लिए भी यही सीमा है।\n- रोज़गार कार्यालय में Registration आपसे नहीं माँगा जाएगा। यह सिर्फ MP के मूल निवासियों के लिए है।\n- Exam MP के शहरों में होगा। आपका शहर आयोग तय करेगा, आप नहीं चुन सकते।\n- आने-जाने का खर्च आपको नहीं मिलेगा।\n## Qualification\n- किसी भी विषय में Graduation। कम से कम प्रतिशत की कोई शर्त Notice में नहीं दी गई।\n- Final Year वाले और जिनका Result बाकी है, वे Prelims दे सकते हैं। पर Mains के Form की Last Date तक Graduation पास होना ज़रूरी है।\n## वर्दी वाले पद\n- Notice में पुलिस, आबकारी, जेल और परिवहन विभाग के वर्दी वाले पदों के लिए कद-सीना और 33 साल की सीमा दी गई है।\n- इस भर्ती में इन विभागों के पद ये हैं: DSP, जिला आबकारी अधिकारी, आबकारी उप निरीक्षक और सहायक क्षेत्रीय परिवहन अधिकारी। हर पद के सामने अलग से \"वर्दी वाला\" नहीं लिखा है।\n## कौन Form नहीं भर सकता\n- जिसे किसी चयन संस्था ने भर्ती Exam से रोका (Debar किया) हो, वह उस समय तक नहीं भर सकता।\n- महिलाओं के खिलाफ किसी अपराध में दोषी पाए गए व्यक्ति की नियुक्ति नहीं होगी।\n- गलत जानकारी पकड़ी गई तो Form रद्द होगा और आगे के Exam से भी रोका जा सकता है।\n## Exam के दिन\n- 90 मिनट पहले पहुँचें। Exam शुरू होने से 15 मिनट पहले Entry बंद हो जाएगी।\n- जूते-मोज़े, घड़ी, बेल्ट, पर्स, मोबाइल और बैग अंदर नहीं जाएँगे।\n- काला Ball Pen वहीं मिलेगा। Pencil, रबर या Whitener पास मिला तो नकल का मामला बनेगा।\n- Roll Number और Paper Set (A, B, C, D) का गोला सही भरें, नहीं तो OMR Sheet नहीं जाँची जाएगी।\n- सवाल के हिंदी और अंग्रेज़ी में फर्क हो तो हिंदी वाला माना जाएगा।\n- जिन PwBD को लिखने वाला साथी (Scribe) चाहिए, वे यह बात Form में ही भरें। साथी खुद लाना होगा और उसकी पढ़ाई Graduation से कम हो। 2 घंटे के Paper में 40 मिनट ज़्यादा मिलेंगे।\n## और बातें\n- पदों की संख्या घट-बढ़ सकती है। पदों का बँटवारा Supreme Court में चल रहे एक मामले के आदेश पर भी निर्भर है।\n- Pay के ऊपर महँगाई भत्ता और दूसरे भत्ते मिलेंगे। चुने गए लोग पहले परिवीक्षा (Probation) पर रहेंगे; कितने समय, यह Notice में नहीं दिया गया।\n- 2027 का Exam Plan और Syllabus MPPSC ने 26 नवंबर 2026 को जारी किया था। उसकी PDF का Link नीचे है। पहले के साल का Syllabus देखकर तैयारी न करें।\n- Form भरने वाला Kiosk Fee से ज़्यादा पैसे माँगे तो MPOnline की Helpline 0755-6720200 पर शिकायत करें।",
-  "en": {
-    "title": "MPPSC State Service Exam 2027: 361 posts, last date 8 January 2027",
-    "org": "Madhya Pradesh Public Service Commission (MPPSC)",
-    "lead": "People from outside Madhya Pradesh (MP) can also fill in the form, but they are treated as General: no reservation, no age relaxation and the full fee. There are 361 posts of 18 kinds, including Deputy Collector, DSP and Naib Tehsildar; graduates and final-year students can apply. The form is open until 12 midnight on 8 January 2027 (until 12 January with a late fee of ₹3,000), and the Prelims is on 7 February 2027.",
-    "points": [
-      "Naib Tehsildar has the most posts, 117. There are 13 posts of Deputy Collector and 22 of DSP. Out of the 361 posts, 119 are only for women, 11 for ex-servicemen and 22 for PwBD (persons with disabilities), all of them original residents (mool niwasi) of MP. The number of posts can go up or down, and the division of posts also depends on the order in a case running in the Supreme Court.",
-      "If you are from Bihar, UP or any other state, only the 144 General (UR) posts are for you, even if you are SC, ST, OBC, EWS, PwBD, a woman or an ex-serviceman. Of these 144, 49 are for women of MP and 6 for ex-servicemen of MP, and reserved-category people of MP who take no relaxation can also be selected on them. The caste certificate of your state is not accepted, the Commission decides your exam city in MP, and you get no travel money.",
-      "You need graduation in any subject; the notice gives no minimum percentage. Final-year students and those waiting for their result can sit the Prelims, but they must have passed graduation by the last date of the Mains form. Anyone debarred from recruitment exams by a selection body cannot apply for that period, and a person found guilty of an offence against women will not be appointed.",
-      "On 1 January 2027 you must have completed 21 years. You must not have completed 40 years for posts without uniform, or 33 years for uniformed posts. Relaxation is only for original residents of MP: 5 years for SC, ST, OBC (Non-Creamy Layer), women and PwBD, but PwBD is not named in the list for uniformed posts. EWS is not named in the relaxation list.",
-      "These also get 5 years, but not if they are from outside MP: employees of the government, corporations, boards and autonomous bodies, Nagar Sainiks, Vikram Award sportspersons, and the upper-caste partner of a couple awarded under the inter-caste marriage scheme. MP government employees get it only if they stay in the job without a break from the last date of the form to the interview day.",
-      "For ex-servicemen of MP, the whole army service is subtracted from the age, and what is left may be at most 3 years above the limit. With all relaxations together nobody may be above 45 years, or above 38 years for uniformed posts.",
-      "The fee is ₹500 + ₹40 portal fee; original residents of MP who are SC, ST, OBC, EWS or PwBD pay ₹250 + ₹40. The notice has no separate fee relaxation for women. From 9 to 12 January 2027 a late fee of ₹3,000 applies; the notice does not say clearly if the normal fee is included in it, so check the total before you pay. The fee comes back only if the advertisement itself is cancelled, and the ₹40 not even then.",
-      "Prelims: two papers on one day, each with 100 questions, 2 hours and 300 marks. A right answer gives 3 marks, a wrong one cuts 1 mark. In each paper General candidates and everyone from outside MP need 40%; SC, ST, OBC, EWS and PwBD of MP need 30%. Paper 2 only has to be passed. Paper 1 marks decide who goes to the Mains: at most 20 times the posts in each category, plus those with equal marks. Prelims marks are not added to the final result.",
-      "The Mains has 6 written papers of 1,500 marks in all, with the same 40% or 30% needed in each. Paper 5 (General Hindi and grammar) and Paper 6 (Hindi essay and drafting) are only in Hindi. It has its own form and fee; if you miss the form, your candidature ends. At the interview stage (185 marks) you choose posts online: a post you do not choose is not considered, and the choice cannot be changed. The final merit adds Mains and interview marks.",
-      "Uniformed posts: men need a height of 168 cm and a chest of 84 cm, and 89 cm when fully expanded; women need 155 cm and the chest is not checked. In this recruitment the police, excise and transport posts are DSP, District Excise Officer, Excise Sub Inspector and Assistant Regional Transport Officer, but the notice does not mark each post as uniformed. If you get a uniformed post and fail the physical test, your other choices are not considered.",
-      "On mppsc.mponline.gov.in open the State Service Preliminary Examination 2027 part, press the button next to \"Application Form\", tick the declaration and press \"I Accept\". Fill in the names and date of birth exactly as in the 10th marksheet; your name cannot be corrected later. A form number alone is not enough: press \"Proceed to Payment\", pay, and keep the print that shows the amount and \"Payment Done\".",
-      "Print the photo and signature format from the form page, paste a colour passport-size photo, sign below it and scan it as a JPG of 25 KB to 200 KB. The photo must carry your name and the date it was taken, with a light or white background; no selfie, cap or dark glasses. The notice says up to 3 months old in one place and up to 10 days old in another, so a new photo is safer.",
-      "No certificate goes with the form. Only SC, ST, OBC and PwBD residents of MP who have no job and want travel money add the first page of the bank passbook and the Aadhaar card. The other papers are sent after passing the Mains, before the interview; residents of MP then need a live employment exchange registration, or an NOC or job certificate if they are in a job. Caste, residence and EWS certificates must be made by 12 January 2027.",
-      "If money is deducted but no receipt comes, do not fill in a new form: pay for the same form through \"Pay for Unpaid Application Form\". Corrections cost ₹50 each time and are open until 13 January 2027; after that category, date of birth and gender cannot be changed. On exam day entry closes 15 minutes before the start. If the Hindi and the English of a question differ, the Hindi counts. The notice gives no date for the Mains or the interview."
-    ]
-  },
+  "body": "## People from outside MP, understand this first\n- People from Bihar, UP or any other state can fill the form. The notice has no condition that you must be an original resident of MP.\n- Even if you are SC, ST, OBC, EWS, PwBD, a woman or an Ex-Serviceman, you are treated as General. The caste certificate of your state is not accepted here.\n- For you there are not 361 posts, but only the 144 General (UR) posts. Of these too, 49 posts are for women of MP and 6 posts for Ex-Servicemen of MP.\n- Reserved-category people of MP can also be selected on General posts, if they take no relaxation.\n- You must not have completed 40 years, or 33 years for uniformed posts. The same limit is for women too.\n- You are not asked for a registration at the employment exchange. That is only for original residents of MP.\n- The exam is held in cities of MP. The commission decides your city; you cannot choose it.\n- You do not get travel money.\n## Qualification\n- Graduation in any subject. The notice gives no condition of a minimum percentage.\n- Final-year students and those whose result is pending can take the Prelims. But they must have passed graduation by the last date of the Mains form.\n## Uniformed posts\n- The notice gives a height-chest measure and the limit of 33 years for uniformed posts of the police, excise, jail and transport departments.\n- In this recruitment the posts of these departments are: DSP, District Excise Officer, Excise Sub Inspector and Assistant Regional Transport Officer. The notice does not mark each post separately as \"uniformed\".\n## Who cannot apply\n- Anyone debarred from recruitment exams by a selection body cannot apply for that period.\n- A person found guilty of any offence against women will not be appointed.\n- If wrong information is found, the form is cancelled and you can also be barred from later exams.\n## On the day of the exam\n- Reach 90 minutes early. Entry closes 15 minutes before the exam starts.\n- Shoes and socks, watch, belt, purse, mobile and bag are not allowed inside.\n- You get a black ball pen there. If a pencil, eraser or whitener is found on you, it becomes a case of cheating.\n- Fill the circles of the Roll Number and Paper Set (A, B, C, D) correctly, otherwise the OMR sheet is not checked.\n- If the Hindi and the English of a question differ, the Hindi counts.\n- PwBD who need a scribe must fill this in the form itself. You have to bring the scribe yourself, and his or her education must be below graduation. You get 40 minutes more in a 2-hour paper.\n## More points\n- The number of posts can go up or down. The division of posts also depends on the order in a case running in the Supreme Court.\n- Dearness allowance and other allowances come on top of the pay. Selected people are first on probation; the notice does not say for how long.\n- MPPSC released the exam plan and syllabus for 2027 on 26 November 2026. The link to its PDF is below. Do not prepare from the syllabus of an earlier year.\n- If a kiosk that fills the form asks for more money than the fee, complain to the MPOnline helpline 0755-6720200.",
   "links": [
     {
       "kind": "apply",
-      "label": "Online Form, Fee और सुधार (MPOnline)",
+      "label": "Online form, fee and correction (MPOnline)",
       "url": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/Attestation/Home/Home.aspx",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, विज्ञापन 15/2026 (PDF, हिंदी, Hindi)",
+      "label": "Full notice, advertisement 15/2026 (PDF, Hindi)",
       "url": "https://mppsc.mp.gov.in/uploads/files/Advt_State_Service_Exam_2027_Dated_24_12_2026.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "राज्य वन सेवा परीक्षा 2027 का Notice, विज्ञापन 16/2026 (PDF)",
+      "label": "Notice of the State Forest Service Exam 2027, advertisement 16/2026 (PDF)",
       "url": "https://mppsc.mp.gov.in/uploads/files/Advt_State_Forest_Service_Examination_2027_Dated_24_12_2026.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "2027 का Exam Plan और Syllabus (PDF)",
+      "label": "Exam plan and syllabus for 2027 (PDF)",
       "url": "https://mppsc.mp.gov.in/uploads/files/Exam_Plan_and_Syllabus_State_Service_Examination_2027_Dated_26_11_2026.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "MPPSC की Website",
+      "label": "MPPSC website",
       "url": "https://mppsc.mp.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या Bihar और UP के लोग MPPSC का Form भर सकते हैं?",
-      "a": "हाँ। पर SC, ST, OBC, EWS, PwBD, महिला और Ex-Servicemen को भी General माना जाएगा। न आरक्षण मिलेगा, न उम्र की छूट, और Fee ₹500 + ₹40 लगेगी। विचार सिर्फ General पदों पर होगा।"
+      "q": "Can people from Bihar and UP fill the MPPSC form?",
+      "a": "Yes. But SC, ST, OBC, EWS, PwBD, women and Ex-Servicemen are also treated as General. They get no reservation and no age relaxation, and the fee is ₹500 + ₹40. They are considered only for General posts."
     },
     {
-      "q": "क्या रोज़गार कार्यालय में Registration ज़रूरी है?",
-      "a": "दूसरे राज्यों के लोगों के लिए नहीं, High Court के आदेश के बाद उन्हें इससे छूट है। MP के मूल निवासियों को Form भरते समय नहीं चाहिए, पर Interview के कागज़ भेजने की Last Date तक चालू Registration देना होगा। नौकरी कर रहे MP के लोग इसकी जगह NOC या नौकरी का Certificate दे सकते हैं।"
+      "q": "Is registration at the employment exchange necessary?",
+      "a": "Not for people of other states; they are exempt from it after an order of the High Court. Original residents of MP do not need it when they fill the form, but they must give a live registration by the last date for sending the interview papers. People of MP who have a job can give an NOC or job certificate in its place."
     },
     {
-      "q": "8 जनवरी तक Form नहीं भर पाए तो?",
-      "a": "9 से 12 जनवरी 2027 की रात 12 बजे तक ₹3,000 Late Fee के साथ भर सकते हैं। Notice में साफ नहीं लिखा कि इसमें Form की आम Fee शामिल है या वह अलग से लगेगी, इसलिए Payment से पहले कुल रकम देख लें।"
+      "q": "What if I cannot fill the form by 8 January?",
+      "a": "You can fill it from 9 January until 12 midnight on 12 January 2027 with a late fee of ₹3,000. The notice does not say clearly whether the normal form fee is included in this or comes on top, so check the total amount before the payment."
     },
     {
-      "q": "Final Year में हूँ, क्या Form भर सकता हूँ?",
-      "a": "हाँ, Prelims दे सकते हैं। पर Mains के Form की Last Date तक Graduation पास होना चाहिए, नहीं तो Mains का Form नहीं भर पाएँगे।"
+      "q": "I am in the final year. Can I fill the form?",
+      "a": "Yes, you can take the Prelims. But you must have passed graduation by the last date of the Mains form, otherwise you cannot fill the Mains form."
     },
     {
-      "q": "क्या Bihar या UP में Exam Centre मिलेगा?",
-      "a": "नहीं। Notice की सूची में सभी 55 शहर MP के हैं। MP के लोग अपना गृह जिला चुनेंगे, बाहर वालों का शहर आयोग तय करेगा। वह Admit Card में देखें, जो 28 जनवरी 2027 से मिलेगा।"
+      "q": "Will I get an exam centre in Bihar or UP?",
+      "a": "No. All 55 cities in the list of the notice are in MP. People of MP choose their home district; the commission decides the city of people from outside. See it on the admit card, which comes from 28 January 2027."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "MPPSC का पूरा विज्ञापन 15/2026",
+      "name": "Full advertisement 15/2026 of MPPSC",
       "url": "https://mppsc.mp.gov.in/uploads/files/Advt_State_Service_Exam_2027_Dated_24_12_2026.pdf",
       "date": "2026-12-24"
     },
     {
-      "name": "MPPSC State Service Exam 2027 का Exam Plan और Syllabus",
+      "name": "Exam plan and syllabus of MPPSC State Service Exam 2027",
       "url": "https://mppsc.mp.gov.in/uploads/files/Exam_Plan_and_Syllabus_State_Service_Examination_2027_Dated_26_11_2026.pdf",
       "date": "2026-11-26"
     },
     {
-      "name": "MPOnline पर MPPSC का Form Page (तारीखें और Fee के निर्देश)",
+      "name": "MPPSC form page on MPOnline (dates and fee instructions)",
       "url": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/Attestation/Home/Home.aspx"
     },
     {
-      "name": "Form से पहले की घोषणा और निर्देश",
+      "name": "Declaration and instructions before the form",
       "url": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/2027/SS27/Declaration.aspx"
     }
   ],

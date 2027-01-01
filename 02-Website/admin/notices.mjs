@@ -57,7 +57,7 @@ export function createNotices({ root, listed, rows, find, log }) {
         return {
           id: x.id,
           state: s.state,
-          place: s.hi,
+          place: s.name,
           body: s.body ?? '',
           title: text(x.title, 300),
           more: text(x.more, 500),
@@ -86,7 +86,7 @@ export function createNotices({ root, listed, rows, find, log }) {
       const conf = readSites(root),
         mem = memory(),
         groups = {},
-        name = (s) => `${s.hi}${s.body ? ` ${s.body}` : ''} (${STATES[s.state] ?? s.state})`;
+        name = (s) => `${s.name}${s.body ? ` ${s.body}` : ''} (${STATES[s.state] ?? s.state})`;
       let read = 0,
         never = 0,
         partly = 0;
@@ -112,7 +112,7 @@ export function createNotices({ root, listed, rows, find, log }) {
         missing: conf.missing.map(name),
         trouble: Object.entries(groups)
           .map(([k, names]) => ({
-            why: (k.startsWith('part ') ? 'पढ़ी गई, पर अधूरी: ' : '') + (WHY[k.replace('part ', '')] ?? 'वजह पता नहीं'),
+            why: (k.startsWith('part ') ? 'Read, but not completely: ' : '') + (WHY[k.replace('part ', '')] ?? 'Reason not known'),
             names,
           }))
           .sort((a, b) => b.names.length - a.names.length),
@@ -140,7 +140,7 @@ export function createNotices({ root, listed, rows, find, log }) {
     mark(ids, done) {
       const all = new Set(memory().items.map((x) => x.id)),
         want = Array.isArray(ids) ? [...new Set(ids)].filter((x) => typeof x === 'string' && all.has(x)) : [];
-      if (!want.length) throw Object.assign(new Error('यह नोटिस अब सूची में नहीं है। पन्ना दोबारा खोलें'), { code: 409 });
+      if (!want.length) throw Object.assign(new Error('This notice is no longer in the list. Open the page again'), { code: 409 });
       const m = marks(),
         left = Object.fromEntries(Object.entries(m.done).filter(([k]) => all.has(k)));
       for (const id of want)
@@ -155,7 +155,7 @@ export function createNotices({ root, listed, rows, find, log }) {
     },
     /** Starts the reading and does not wait for it: a full round takes a quarter of an hour. */
     start() {
-      if (!there()) throw new Error('जिलों की साइटों वाली फाइल (district-sites.json) नहीं मिली');
+      if (!there()) throw new Error('The file with the district sites (district-sites.json) was not found');
       if (now()) return { started: false };
       last = '';
       job = find()
@@ -168,11 +168,11 @@ export function createNotices({ root, listed, rows, find, log }) {
                     .trim()
                     .split('\n')
                     .at(-1)
-                    .slice(0, 300) || 'काम बीच में रुक गया।';
-            log('नए नोटिस ढूँढे', r.code === 0 ? 'ठीक' : 'रुका');
+                    .slice(0, 300) || 'The work stopped midway.';
+            log('New notices searched', r.code === 0 ? 'OK' : 'stopped');
           },
           (e) => {
-            last = 'प्रोग्राम नहीं चला।';
+            last = 'The program did not run.';
             console.error(e);
           },
         )

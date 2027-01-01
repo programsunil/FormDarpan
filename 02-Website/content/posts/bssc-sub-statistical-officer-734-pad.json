@@ -6,10 +6,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "BSSC सांख्यिकी पदाधिकारी (BSO): अब 734 पद, वर्गवार सूची",
-  "titleHi": "अवर सांख्यिकी पदाधिकारी / प्रखंड सांख्यिकी पदाधिकारी, विज्ञापन 01/25",
-  "shortTitle": "BSSC BSO: अब 734 पद",
-  "org": "बिहार कर्मचारी चयन आयोग (BSSC)",
+  "title": "BSSC Statistical Officer (BSO): now 734 Posts, list by category",
+  "subtitle": "Sub Statistical Officer / Block Statistical Officer, advertisement 01/25",
+  "shortTitle": "BSSC BSO: now 734 Posts",
+  "org": "Bihar Staff Selection Commission (BSSC)",
   "advtNo": "01/25",
   "state": "bihar",
   "quals": [
@@ -17,7 +17,7 @@
   ],
   "exam": "bssc-bso-2025",
   "totalPosts": 734,
-  "summary": "BSSC के विज्ञापन 01/25 में अवर / प्रखंड सांख्यिकी पदाधिकारी के 52 पद और जुड़े हैं। अब कुल 734 पद हैं। Form 21 अप्रैल 2025 को बंद हो चुका है और 18 दिसंबर 2026 के शुद्धि पत्र में नए Form की कोई बात नहीं है।",
+  "summary": "In BSSC advertisement 01/25, 52 more posts of Sub / Block Statistical Officer have been added. The total is now 734 posts. The form closed on 21 April 2025, and the correction notice of 18 December 2026 says nothing about new forms.",
   "dates": {
     "applyStart": "2025-04-01",
     "applyEnd": "2025-04-21",
@@ -30,57 +30,57 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "अयोग्य लोगों की सूची पर आपत्ति",
-      "text": "16 मई से 4 जून 2026 तक (समय बीत चुका है)"
+      "label": "Objections to the list of ineligible people",
+      "text": "16 May to 4 June 2026 (the time is over)"
     },
     {
-      "label": "लिखित परीक्षा",
-      "text": "27 दिसंबर 2026 तक सूचना पट्ट पर तारीख नहीं आई"
+      "label": "Written exam",
+      "text": "Until 27 December 2026 no date had come on the notice board"
     }
   ],
   "fees": [
     {
-      "label": "सामान्य, पिछड़ा और अत्यंत पिछड़ा वर्ग के पुरुष",
+      "label": "Men of the General, Backward and Extremely Backward Class",
       "amount": "₹540"
     },
     {
-      "label": "SC / ST (बिहार के स्थायी निवासी)",
+      "label": "SC / ST (permanent residents of Bihar)",
       "amount": "₹135"
     },
     {
-      "label": "सभी वर्ग के दिव्यांग (SC / ST के समान)",
+      "label": "Persons with disabilities of all categories (same as SC / ST)",
       "amount": "₹135"
     },
     {
-      "label": "सभी वर्ग की महिलाएँ (बिहार की स्थायी निवासी)",
+      "label": "Women of all categories (permanent residents of Bihar)",
       "amount": "₹135"
     },
     {
-      "label": "बिहार से बाहर के सभी उम्मीदवार, पुरुष और महिला",
+      "label": "All candidates from outside Bihar, men and women",
       "amount": "₹540"
     }
   ],
-  "feeNote": "प्रोसेसिंग चार्ज और सेवा कर इससे अलग थे। Fee की Last Date 19 अप्रैल 2025 थी। विज्ञापन में लिखा है कि Fee किसी हाल में वापस नहीं होगी। पर 14 मई 2026 की सूचना के अनुसार B.E, B.Tech, BCA, BBA और B.Sc (Ag) जैसी डिग्री वाले Fee वापसी के लिए आवेदन दे सकते हैं, क्योंकि वे इस पद के योग्य नहीं माने गए। वे प्रपत्र ख भरकर डाक से या आयोग के काउंटर पर दें। साथ में आधार कार्ड की फोटोकॉपी, Fee की रसीद और बैंक पासबुक की फोटोकॉपी लगती है। इसकी Last Date सूचना में नहीं लिखी है।",
+  "feeNote": "Processing charge and service tax were extra. The last date for the fee was 19 April 2025. The advertisement says that the fee will not be returned in any case. But by the notice of 14 May 2026, people with degrees such as B.E, B.Tech, BCA, BBA and B.Sc (Ag) can apply for a refund of the fee, because they were not found eligible for this post. They have to fill in the refund form (Prapatra Kha) and give it by post or at the counter of the commission. With it they give photocopies of the Aadhaar card and bank passbook, and the fee receipt. The notice gives no last date for this.",
   "age": {
     "asOn": "2024-08-01",
     "maxOn": "",
     "min": 21,
     "max": 37,
-    "note": "पिछड़ा और अत्यंत पिछड़ा वर्ग (पुरुष, महिला): 40 साल। अनारक्षित महिला: 40 साल। SC/ST: 42 साल। EWS की अलग उम्र नहीं लिखी। दिव्यांग: 10 साल और। बिहार सरकार के कर्मचारी: 5 साल और, अगर 5 मौके पूरे न हुए हों। भूतपूर्व सैनिक: 3 साल + सेवा की अवधि, असली उम्र 53 से ज़्यादा न हो (Page 3 पर एक अलग शर्त भी है: 5 साल तक की छूट उन भूतपूर्व सैनिकों और कमीशंड अफसरों को, जिन्होंने लगातार कम से कम 5 साल सैनिक सेवा की हो और सेवा की अवधि पूरी करके छूटे हों या 6 महीने के अंदर छूटने वाले हों। कदाचार, अयोग्यता, शारीरिक अक्षमता या अपंगता के कारण छूटे हों तो यह छूट नहीं है)। संविदा वाले कनीय सांख्यिकी सहायक, प्रखंड सांख्यिकी पर्यवेक्षक और अन्वेषक: जितने समय काम किया उतनी छूट, 31 मार्च 2025 तक का काम गिनकर। जो 1 अगस्त 2010 को अधिकतम उम्र के अंदर थे और तब तक पढ़ाई की शर्त पूरी कर चुके थे, वे भी पात्र हैं।"
+    "note": "Backward and Extremely Backward Class (men, women): 40 years. Unreserved women: 40 years. SC/ST: 42 years. No separate age is written for EWS. Persons with disabilities: 10 years more. Bihar government employees: 5 years more, if they have not completed 5 chances. Ex-servicemen: 3 years + period of service, real age not more than 53. (Page 3 also has a separate condition: up to 5 years for ex-servicemen and commissioned officers who gave at least 5 unbroken years of military service and were released on completing their term, or will be released within 6 months. Those released for misconduct, unfitness, physical incapacity or disability do not get this.) Contract Junior Statistical Assistants, Block Statistical Supervisors and Investigators: as much relaxation as the time they worked, counting work up to 31 March 2025. Those who were within the maximum age on 1 August 2010 and had met the study condition by then are also eligible."
   },
   "tables": [
     {
-      "title": "अब किस वर्ग के कितने पद",
+      "title": "How many posts for each category now",
       "head": [
-        "वर्ग",
-        "पहले",
-        "नए जुड़े",
-        "अब कुल",
-        "इनमें महिलाओं का 35% आरक्षण"
+        "Category",
+        "Before",
+        "Newly added",
+        "Total now",
+        "Of these, 35% reservation for women"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "313",
           "18",
           "331",
@@ -101,25 +101,25 @@
           "2"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग (EBC)",
+          "Extremely Backward Class (EBC)",
           "112",
           "3",
           "115",
           "40"
         ],
         [
-          "पिछड़ा वर्ग (BC)",
+          "Backward Class (BC)",
           "62",
           "22",
           "84",
           "28"
         ],
         [
-          "पिछड़े वर्गों की महिलाएँ",
+          "Women of backward classes",
           "22",
           "0",
           "22",
-          "अलग से नहीं (यह वर्ग ही महिलाओं का है)"
+          "Not separate (this category itself is for women)"
         ],
         [
           "EWS",
@@ -129,7 +129,7 @@
           "26"
         ],
         [
-          "कुल",
+          "Total",
           "682",
           "52",
           "734",
@@ -138,182 +138,161 @@
       ]
     },
     {
-      "title": "लिखित परीक्षा का तरीका",
+      "title": "Pattern of the written exam",
       "head": [
-        "बात",
-        "विज्ञापन में क्या लिखा है"
+        "Note",
+        "What the advertisement says"
       ],
       "rows": [
         [
-          "सवाल",
-          "150, सभी वस्तुनिष्ठ। PT और मुख्य परीक्षा के लिए अलग गिनती नहीं लिखी है"
+          "Questions",
+          "150, all objective. No separate count is given for the PT and the main exam"
         ],
         [
-          "सही जवाब",
-          "4 अंक"
+          "Right answer",
+          "4 marks"
         ],
         [
-          "गलत जवाब",
-          "1 अंक कटेगा"
+          "Wrong answer",
+          "1 mark is cut"
         ],
         [
-          "समय",
-          "2 घंटे 15 मिनट"
+          "Time",
+          "2 hours 15 minutes"
         ],
         [
-          "परीक्षा कैसे होगी",
-          "Online (कंप्यूटर पर) या Offline, दोनों में से किसी भी तरह हो सकती है"
+          "How the exam will be held",
+          "It can be held in either way, online (on computer) or offline"
         ],
         [
-          "भाषा",
-          "हिंदी और अंग्रेज़ी। दोनों में फर्क हो तो अंग्रेज़ी वाला सवाल माना जाएगा"
+          "Language",
+          "Hindi and English. If the two differ, the English question counts"
         ],
         [
-          "PT के विषय",
-          "सामान्य अध्ययन, सामान्य विज्ञान एवं गणित, मानसिक क्षमता जाँच"
+          "Subjects of the PT",
+          "General Studies, General Science and Maths, Mental Ability Test"
         ],
         [
-          "मुख्य परीक्षा के Paper",
-          "Paper 1 हिंदी (कम से कम 30%, तभी दूसरा Paper जाँचा जाएगा)। Paper 2 में वही तीन विषय जो PT में हैं"
+          "Papers of the main exam",
+          "Paper 1 is Hindi (at least 30%; only then is the second paper checked). Paper 2 has the same three subjects as the PT"
         ]
       ]
     },
     {
-      "title": "लिखित परीक्षा में कम से कम कितने अंक चाहिए",
+      "title": "Minimum marks needed in the written exam",
       "head": [
-        "वर्ग",
-        "न्यूनतम"
+        "Category",
+        "Minimum"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "40%"
         ],
         [
-          "पिछड़ा वर्ग",
+          "Backward Class",
           "36.5%"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग",
+          "Extremely Backward Class",
           "34%"
         ],
         [
-          "SC, ST, महिला और दिव्यांग",
+          "SC, ST, women and persons with disabilities",
           "32%"
         ]
       ]
     }
   ],
   "selection": [
-    "40 हज़ार से ज़्यादा आवेदन आने पर पहले प्रारंभिक परीक्षा (PT) होगी। कुल कितने आवेदन आए, यह इन सूचनाओं में नहीं लिखा है।",
-    "PT से हर वर्ग के पदों के पाँच गुना उम्मीदवार मुख्य परीक्षा के लिए चुने जाएँगे। मुख्य परीक्षा का विज्ञापन अलग से निकलेगा। परीक्षा कई चरणों में हुई तो अंक बराबर करने का तरीका (समानीकरण) लगेगा।",
-    "Merit 100 अंक की बनेगी: लिखित परीक्षा के 75 और इसी पद पर संविदा के काम के ज़्यादा से ज़्यादा 25 अंक (हर साल के 5)। संविदा वाले अंक PT और मुख्य परीक्षा दोनों में जुड़ेंगे।",
-    "अंक बराबर हों तो ज़्यादा उम्र वाले का नाम ऊपर रहेगा। जन्मतिथि भी एक हो तो नाम अंग्रेज़ी वर्णमाला के क्रम से लगेगा।",
-    "काउंसिलिंग के समय सभी प्रमाणपत्र मूल रूप में दिखाने होंगे। वही प्रमाणपत्र चलेंगे जो Form में Upload किए थे।"
+    "If more than 40 thousand applications come, a preliminary exam (PT) is held first. These notices do not say how many applications came.",
+    "From the PT, five times as many candidates as posts in each category are chosen for the main exam. The advertisement for the main exam will come separately. If the exam is held in several phases, a method to make the marks equal (normalisation) is used.",
+    "The merit is out of 100 marks: 75 for the written exam, and at most 25 marks for contract work on this same post (5 for each year). The contract marks are added in both the PT and the main exam.",
+    "If marks are equal, the older candidate is placed higher. If the date of birth is also the same, names are placed in the order of the English alphabet.",
+    "At counselling all certificates must be shown in original. Only those certificates are accepted that were uploaded with the form."
   ],
   "howTo": [
-    "यह Form 21 अप्रैल 2025 की रात 11:59 बजे बंद हो चुका है। नीचे के कदम उसी समय के हैं और सिर्फ जानकारी के लिए हैं।",
-    "आयोग की Website पर Online Registration करना था। चालू मोबाइल नंबर और ईमेल ज़रूरी थे।",
-    "इसके बाद Fee Online जमा करनी थी: कार्ड, UPI या नेट बैंकिंग से।",
-    "सभी प्रमाणपत्र Upload करके उनकी संख्या और तारीख लिखनी थी।",
-    "Photo वेबकैम से उसी समय खींचनी थी। हिंदी और अंग्रेज़ी के Signature स्कैन करके डालने थे।",
-    "Submit से पहले Preview देखकर गलती सुधारनी थी। Submit के बाद सुधार नहीं हो सकता था।",
-    "एक उम्मीदवार एक ही Form भर सकता था। एक से ज़्यादा भरने पर सभी Form रद्द होने की बात लिखी है।",
-    "जिन्होंने Form भरा है, वे भरे हुए Form की कॉपी और Registration नंबर सँभालकर रखें। आयोग दूसरा (डुप्लीकेट) नंबर या प्रवेश पत्र नहीं देगा। Form की कॉपी आयोग को भेजने की ज़रूरत नहीं है।"
+    "This form closed at 11:59 pm on 21 April 2025. The steps below are from that time and are only for information.",
+    "You had to register online on the website of the commission. A working mobile number and email were required.",
+    "After this the fee had to be paid online: by card, UPI or net banking.",
+    "All certificates had to be uploaded, and their number and date written.",
+    "The photo had to be taken by webcam at that moment. Hindi and English signatures had to be scanned and added.",
+    "Mistakes had to be corrected in the Preview before Submit. No correction was possible after Submit.",
+    "One candidate could fill only one form. The advertisement says that if a person filled more than one, all the forms are cancelled.",
+    "If you filled the form, keep the copy of the filled form and your registration number safe. The commission will not give a second (duplicate) number or admit card. You do not need to send the copy of the form to the commission."
   ],
   "documents": [
-    "मैट्रिक का अंकपत्र और मूल प्रमाणपत्र (जन्मतिथि इसी से मानी जाएगी)",
-    "अर्थशास्त्र, गणित या सांख्यिकी में Graduation का अंकपत्र और मूल प्रमाणपत्र",
-    "स्थायी निवास प्रमाणपत्र (अस्थायी निवास प्रमाणपत्र नहीं माना जाएगा)",
-    "जाति, क्रीमीलेयर रहित या EWS प्रमाणपत्र, जिस पर जो लागू हो। विवाहित महिला का जाति और क्रीमीलेयर रहित प्रमाणपत्र पिता के नाम और पते से बना हो",
-    "संविदा पर काम का अनुभव प्रमाणपत्र, अगर उसके अंक या उम्र की छूट चाहिए। यह निदेशक, अर्थ एवं सांख्यिकी निदेशालय, बिहार से बना हो",
-    "स्वतंत्रता सेनानी के पोता, पोती, नाती या नतीनी होने का प्रमाणपत्र, अगर दावा है",
-    "दिव्यांगता प्रमाणपत्र, अगर दावा है",
-    "सरकारी सेवक या भूतपूर्व सैनिक का प्रमाणपत्र, अगर उम्र में छूट चाहिए",
-    "ध्यान दें: प्रमाणपत्र Form की Last Date (21 अप्रैल 2025) तक के बने हों। उसके बाद बने प्रमाणपत्र नहीं माने जाएँगे"
+    "Matric marksheet and original certificate (the date of birth is taken from this)",
+    "Graduation marksheet and original certificate in Economics, Mathematics or Statistics",
+    "Permanent residence certificate (a temporary residence certificate is not accepted)",
+    "Caste, non-creamy-layer or EWS certificate, whichever applies to you. The caste and non-creamy-layer certificates of a married woman must be made with her father's name and address",
+    "Experience certificate of contract work, if you want marks or age relaxation for it. It must be from the Director, Directorate of Economics and Statistics, Bihar",
+    "Certificate of being a grandchild of a freedom fighter, if you claim it",
+    "Disability certificate, if you claim it",
+    "Certificate of a government employee or ex-serviceman, if you want age relaxation",
+    "Please note: certificates must be made by the last date of the form (21 April 2025). Certificates made after that are not accepted"
   ],
-  "body": "## पहले यह समझ लें\n- नया Form अभी नहीं भर सकते। आवेदन 1 से 21 अप्रैल 2025 तक लिए गए थे।\n- शुद्धि पत्र में सिर्फ विज्ञापन 01/25 के पदों की संख्या बदली गई है। उसमें नए आवेदन या दोबारा Form भरने की कोई बात या तारीख नहीं है।\n- विज्ञापन की बाकी सभी शर्तें वही रहेंगी।\n- सबसे ज़्यादा बढ़ोतरी पिछड़ा वर्ग (22) और अनारक्षित (18) में हुई है।\n\n## कौन योग्य है\n- मान्यता प्राप्त विश्वविद्यालय से अर्थशास्त्र, गणित या सांख्यिकी में से किसी एक विषय में Graduate।\n- पास कोर्स में ये विषय हों या पूरक विषय (subsidiary) के रूप में पढ़े हों, तब भी योग्य हैं।\n- B.E, B.Tech, BCA, BBA और B.Sc (Ag) जैसी डिग्री वाले योग्य नहीं हैं। यह बात आयोग ने 14 मई 2026 की सूचना में साफ की है।\n- जिसके पास माँगी गई डिग्री नहीं है, उसकी उम्मीदवारी चयन के किसी भी चरण पर रद्द कर दी जाएगी।\n- वेतन: स्तर 7।\n\n## इन्हीं 734 पदों में से इनके लिए आरक्षित\n- स्वतंत्रता सेनानी के पोता-पोती, नाती-नतीनी: 15\n- दिव्यांग: दृष्टि 8, मूक-बधिर 7, चलने में दिव्यांग 7, मानसिक या बहु दिव्यांग 7\n- जाति के आधार पर आरक्षण सिर्फ बिहार के स्थायी निवासियों को मिलेगा। बिहार से बाहर के उम्मीदवारों को आरक्षण का लाभ नहीं मिलेगा।\n\nये पद अर्थ एवं सांख्यिकी निदेशालय, योजना एवं विकास विभाग, बिहार के हैं।",
-  "en": {
-    "title": "BSSC Sub / Block Statistical Officer (BSO), Advt 01/25: now 734 posts, form already closed",
-    "org": "Bihar Staff Selection Commission (BSSC)",
-    "lead": "In BSSC advertisement 01/25, 52 more posts of Sub Statistical Officer / Block Statistical Officer have been added. The total is now 734 posts. The form closed on 21 April 2025, and the correction notice of 18 December 2026 says nothing about new forms.",
-    "points": [
-      "You cannot fill a new form now. Forms were taken from 1 to 21 April 2025. The correction notice only changes the number of posts in advertisement 01/25. It says nothing, and gives no date, about new forms or filling the form again. All other conditions of the advertisement stay the same.",
-      "Posts now, with the added ones in brackets: Unreserved 331 (18), SC 102 (4), ST 7 (0), EBC 115 (3), BC 84 (22), women of backward classes 22 (0) and EWS 73 (5). Inside these, the 35% reservation for women comes to 247 posts; the 22 posts for women of backward classes are not part of this count. Pay: Level 7. The posts are in the Directorate of Economics and Statistics, Planning and Development Department, Bihar.",
-      "Of the same 734 posts, 15 are for grandchildren of freedom fighters. For persons with disabilities there are: vision 8, deaf and mute 7, difficulty in walking 7, and mental or multiple disability 7. Reservation by caste is only for permanent residents of Bihar. Candidates from outside Bihar do not get the benefit of reservation.",
-      "Qualification: a degree from a recognised university in any one of Economics, Mathematics or Statistics. You are also eligible if you had these subjects in a pass course or as a subsidiary subject. Degrees such as B.E, B.Tech, BCA, BBA and B.Sc (Ag) are not accepted; the notice of 14 May 2026 made this clear. Without the required degree, your candidature is cancelled at any stage of selection.",
-      "Age is counted on 1 August 2024: 21 to 37 years. The limit is 40 for BC and EBC (men and women) and for unreserved women, and 42 for SC/ST. No separate age is written for EWS. Persons with disabilities get 10 years more. Bihar government employees get 5 years more, if their 5 chances are not used up.",
-      "Ex-servicemen: 3 years plus the period of service, and the real age must not be more than 53 (page 3 allows up to 5 years after 5 unbroken years of service, if the term was completed; read its conditions there). Contract Junior Statistical Assistants, Block Statistical Supervisors and Investigators get as much relaxation as the time they worked, counted up to 31 March 2025. Those who were within the upper age limit on 1 August 2010 and had met the study condition by then are also eligible.",
-      "The fee was ₹540 for men of the General, BC and EBC groups and for all candidates from outside Bihar, men and women. It was ₹135 for SC/ST and for women of all groups, if they are permanent residents of Bihar, and for persons with disabilities of all groups. Processing charge and service tax were extra. The last date for the fee was 19 April 2025.",
-      "The advertisement says the fee is never returned. But by the notice of 14 May 2026, people with degrees such as B.E, B.Tech, BCA, BBA and B.Sc (Ag) can apply for a refund, because they are not eligible. Fill the refund form (Prapatra Kha) and give it by post or at the counter of the commission, with a copy of the Aadhaar card, the fee receipt and a copy of the bank passbook. The notice gives no last date for this.",
-      "If more than 40 thousand forms come, a preliminary test (PT) is held first; these notices do not say how many came. From the PT, five times as many candidates as posts in each group are chosen for the main exam, which will have its own advertisement. If the exam is held in several phases, the marks are levelled by a method called normalisation.",
-      "Written exam: 150 objective questions in 2 hours 15 minutes, 4 marks for a right answer and 1 mark cut for a wrong one. No separate count is given for PT and main exam. PT: General Studies, General Science and Maths, and Mental Ability. Main exam: Paper 1 is Hindi (at least 30%, only then is the second paper checked); Paper 2 has the same three subjects as the PT. It can be online (on computer) or offline.",
-      "Minimum marks in the written exam: Unreserved 40%, BC 36.5%, EBC 34%, and SC, ST, women and persons with disabilities 32%. Merit is out of 100: written exam 75, and at most 25 for contract work on this same post (5 for each year). The contract marks are added in both the PT and the main exam. If marks are equal, the older candidate is placed higher. Questions are in Hindi and English; if the two differ, the English one counts.",
-      "At counselling all original certificates must be shown, and only those uploaded with the form are accepted. They must have been made by 21 April 2025. A temporary residence certificate is not accepted. The caste and non-creamy-layer certificate of a married woman must be in the name and address of her father. For contract work marks or age relaxation, the certificate must be from the Director, Directorate of Economics and Statistics, Bihar.",
-      "If you filled the form, keep its copy and your registration number safe: the commission will not give a duplicate number or admit card. You do not have to send the copy to the commission. The advertisement says that if one person filled more than one form, all of them are cancelled.",
-      "Until 27 December 2026 no exam date had come on the notice board of the commission. The time for objections to the list of ineligible people, 16 May to 4 June 2026, is over."
-    ]
-  },
+  "body": "## Understand this first\n- You cannot fill a new form now. Applications were taken from 1 to 21 April 2025.\n- The correction notice only changes the number of posts in advertisement 01/25. It says nothing, and gives no date, about new applications or filling the form again.\n- All other conditions of the advertisement stay the same.\n- The biggest increase is in Backward Class (22) and Unreserved (18).\n\n## Who is eligible\n- A graduate from a recognised university in any one of Economics, Mathematics or Statistics.\n- You are also eligible if you had these subjects in a pass course or studied them as a subsidiary subject.\n- People with degrees such as B.E, B.Tech, BCA, BBA and B.Sc (Ag) are not eligible. The commission made this clear in its notice of 14 May 2026.\n- If a person does not have the required degree, the candidature is cancelled at any stage of selection.\n- Pay: Level 7.\n\n## Reserved within these same 734 posts\n- Grandchildren of freedom fighters: 15\n- Persons with disabilities: vision 8, deaf-mute 7, disability in walking 7, mental or multiple disability 7\n- Reservation by caste is only for permanent residents of Bihar. Candidates from outside Bihar do not get the benefit of reservation.\n\nThese posts are in the Directorate of Economics and Statistics, Planning and Development Department, Bihar.",
   "links": [
     {
       "kind": "notification",
-      "label": "शुद्धि पत्र, 18 दिसंबर",
+      "label": "Correction notice, 18 December",
       "url": "https://bssc.bihar.gov.in/Advertisement/5604_BSO_Cor.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा विज्ञापन 01/25",
+      "label": "Full advertisement 01/25",
       "url": "https://bssc.bihar.gov.in/Advertisement/Advt_0125.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "कौन-सी डिग्री नहीं चलेगी, 14 मई 2026 की सूचना (PDF)",
+      "label": "Which degrees are not accepted, notice of 14 May 2026 (PDF)",
       "url": "https://bssc.bihar.gov.in/Advertisement/2187_01_25_notice.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Fee वापसी का प्रपत्र ख (PDF)",
+      "label": "Fee refund form, Prapatra Kha (PDF)",
       "url": "https://bssc.bihar.gov.in/Advertisement/prapatra_2.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BSSC की Website",
+      "label": "BSSC website",
       "url": "https://bssc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या अब नया Form भर सकते हैं?",
-      "a": "नहीं। Form 21 अप्रैल 2025 को बंद हो चुका है। 18 दिसंबर 2026 के शुद्धि पत्र में सिर्फ पदों की संख्या बदली गई है, नए आवेदन की बात नहीं है।"
+      "q": "Can I fill a new form now?",
+      "a": "No. The form closed on 21 April 2025. The correction notice of 18 December 2026 only changes the number of posts; it does not speak of new applications."
     },
     {
-      "q": "B.Tech या BCA वाले इस पद के लिए योग्य हैं?",
-      "a": "नहीं। आयोग की 14 मई 2026 की सूचना के अनुसार B.E, B.Tech, BCA, BBA और B.Sc (Ag) जैसी डिग्री वाले योग्य नहीं हैं। वे Fee वापस पाने के लिए आवेदन दे सकते हैं।"
+      "q": "Are people with B.Tech or BCA eligible for this post?",
+      "a": "No. By the commission's notice of 14 May 2026, people with degrees such as B.E, B.Tech, BCA, BBA and B.Sc (Ag) are not eligible. They can apply to get the fee back."
     },
     {
-      "q": "परीक्षा कब होगी?",
-      "a": "27 दिसंबर 2026 तक आयोग के सूचना पट्ट पर इस विज्ञापन की परीक्षा की तारीख नहीं आई है।"
+      "q": "When will the exam be held?",
+      "a": "Until 27 December 2026 no exam date for this advertisement had come on the notice board of the commission."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "BSSC का शुद्धि पत्र, ज्ञापांक 5604, 18-12-2026",
+      "name": "BSSC correction notice, memo no. 5604, 18-12-2026",
       "url": "https://bssc.bihar.gov.in/Advertisement/5604_BSO_Cor.pdf",
       "date": "2026-12-18"
     },
     {
-      "name": "BSSC का पूरा विज्ञापन 01/25, 11-03-2025",
+      "name": "BSSC full advertisement 01/25, 11-03-2025",
       "url": "https://bssc.bihar.gov.in/Advertisement/Advt_0125.pdf",
       "date": "2025-03-11"
     },
     {
-      "name": "BSSC की आवश्यक सूचना, ज्ञापांक 2187, 14-05-2026",
+      "name": "BSSC important notice, memo no. 2187, 14-05-2026",
       "url": "https://bssc.bihar.gov.in/Advertisement/2187_01_25_notice.pdf",
       "date": "2026-05-14"
     }
@@ -326,11 +305,11 @@
   "changes": [
     {
       "on": "2026-12-27",
-      "text": "पूरे विज्ञापन से Qualification, उम्र, Fee, परीक्षा का तरीका और Fee वापसी की जानकारी जोड़ी"
+      "text": "Added the qualification, age, fee, exam pattern and fee refund from the full advertisement"
     },
     {
       "on": "2026-12-29",
-      "text": "भूतपूर्व सैनिकों की 5 साल वाली अलग शर्त पूरी लिखी।"
+      "text": "Wrote out in full the separate 5-year condition for ex-servicemen."
     }
   ]
 }

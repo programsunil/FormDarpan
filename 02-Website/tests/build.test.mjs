@@ -12,12 +12,12 @@ const EVIL = '"><script>alert(1)</script><img src=x onerror=alert(1)>';
 test('the build stops instead of publishing a wrong post, and leaves the old site alone', (t) => {
   const dir = sandbox(t, { posts: [post()] }); build({ root: dir, out: join(dir, 'dist'), today: TODAY }); const before = read(dir, 'index.html');
   writeFileSync(join(dir, 'content/posts/test-board-clerk.json'), JSON.stringify(post({ dates: { applyStart: '2027-02-01', applyEnd: '2027-01-01' } })));
-  assert.throws(() => build({ root: dir, out: join(dir, 'dist'), today: TODAY }), /पहले की है/); assert.equal(read(dir, 'index.html'), before);
+  assert.throws(() => build({ root: dir, out: join(dir, 'dist'), today: TODAY }), /is before/); assert.equal(read(dir, 'index.html'), before);
 });
 test('a post whose only source is a private site is never published; a draft with it waits outside, a sample is checked where it is shown', (t) => {
-  const sources = [{ name: 'खबर', url: 'https://sarkariresult.com/x' }], go = (o, production) => { const dir = sandbox(t, { posts: [post({ sources, ...o })] }); return build({ root: dir, write: false, production, today: TODAY }).posts; };
-  for (const production of [true, false]) { assert.throws(() => go({}, production), /एक भी सरकारी या जाँची हुई/); assert.equal(go({ status: 'draft' }, production), 0); }
-  assert.equal(go({ sample: true }, true), 0); assert.throws(() => go({ sample: true }, false), /एक भी सरकारी/);
+  const sources = [{ name: 'News', url: 'https://sarkariresult.com/x' }], go = (o, production) => { const dir = sandbox(t, { posts: [post({ sources, ...o })] }); return build({ root: dir, write: false, production, today: TODAY }).posts; };
+  for (const production of [true, false]) { assert.throws(() => go({}, production), /None of the sources is a government or checked site/); assert.equal(go({ status: 'draft' }, production), 0); }
+  assert.equal(go({ sample: true }, true), 0); assert.throws(() => go({ sample: true }, false), /None of the sources is a government/);
 });
 test('removed posts disappear; unknown files in the folder are kept; unchanged files are not rewritten', (t) => {
   const dir = sandbox(t, { posts: [post(), post({ slug: 'second-post' })] }); const go = () => build({ root: dir, out: join(dir, 'dist'), today: TODAY });
@@ -30,7 +30,7 @@ test('live build refuses unfinished settings and sample posts', (t) => {
 });
 test('ads appear only when switched on, never on policy pages', (t) => {
   const ads = { mode: 'live', client: 'ca-pub-1234567890123456', slots: { postTop: '444444', postMid: '555555', postEnd: '666666' }, extraAdsTxt: [] };
-  const dir = sandbox(t, { posts: [post({ faq: [{ q: 'क्या?', a: 'हाँ' }] })], config: { ads } }); build({ root: dir, out: join(dir, 'dist'), production: true, today: TODAY });
+  const dir = sandbox(t, { posts: [post({ faq: [{ q: 'What?', a: 'Yes' }] })], config: { ads } }); build({ root: dir, out: join(dir, 'dist'), production: true, today: TODAY });
   assert.match(read(dir, 'test-board-clerk/index.html'), /adsbygoogle/); assert.equal(read(dir, 'ads.txt').trim(), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
   for (const p of ['privacy-policy', 'contact', 'search', 'mere-liye']) assert.ok(!read(dir, p + '/index.html').includes('adsbygoogle'), p);
   const off = sandbox(t, { posts: [post()] }); build({ root: off, out: join(off, 'dist'), today: TODAY }); assert.ok(!read(off, 'test-board-clerk/index.html').includes('googlesyndication'));

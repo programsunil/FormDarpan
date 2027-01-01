@@ -1,37 +1,37 @@
-# 21 बिंदुओं की जाँच-सूची
+# Checklist Of The 21 Points
 
-**हाल:** 29 दिसंबर 2026, सुबह। सूची में 2,447 भर्तियाँ, 49 छपी पोस्ट, Exam Calendar में 326 परीक्षाएँ; सारे टेस्ट पास, असली साइट के स्कैन में 0 गड़बड़। नीचे की बड़ी जाँच 27 दिसंबर, सुबह 4:44 की है। पहले मैंने खुद देखा, फिर सात अलग जाँचकर्ताओं ने एक-एक बिंदु चलाकर जाँचा। उन्होंने करीब 170 कमियाँ निकालीं। जो मेरे हाथ में थीं वे ठीक कीं; जो बाकी हैं वे नीचे साफ लिखी हैं।
+**Status:** 29 December 2026, Morning. 2,447 Recruitments In The List, 49 Published Posts, 326 Exams In The Exam Calendar; All Tests Passed, 0 Problems In The Scan Of The Real Site. The Big Check Below Is Of 27 December, 4:44 In The Morning. First I Looked Myself, Then Seven Separate Checkers Checked One Point Each By Running It. They Found About 170 Shortcomings. Those That Were In My Hands I Fixed; Those That Remain Are Written Clearly Below.
 
-**पूरा** = चलाकर या नापकर देखा। **अधूरा** = कुछ हिस्सा बाकी। **आप पर** = सिर्फ मालिक कर सकता है। नंबर और तारीख के साथ नतीजे: [टेस्ट रिपोर्ट](06-test-report.md)। मास्टर प्रॉम्प्ट की हर माँग, सबूत के साथ: [बड़ी सूची](../docs/REQUIREMENTS_TRACEABILITY.md)।
+**Done** = Seen By Running Or Measuring. **Partial** = Some Part Remains. **On You** = Only The Owner Can Do It. Results With Numbers And Dates: [Test Report](06-test-report.md). Every Demand Of The Master Prompt, With Proof: [Big List](../docs/REQUIREMENTS_TRACEABILITY.md).
 
-| # | बिंदु | हाल | सबूत | बाकी |
+| # | Point | Status | Proof | Remaining |
 |---|---|---|---|---|
-| 1 | योजना | पूरा | [लिखित योजना](01-kya-bana-rahe-hain.md), तीन सूचियों के साथ; [ढाँचा](04-dhaancha.md); [चरण और जोखिम](04-charan-jokhim-hisab.md) | - |
-| 2 | नाम और मालिकाना | **आप पर** | [खातों की सूची](03-khaton-ki-suchi.md) तैयार; साइट दूसरी होस्टिंग पर चलाकर देखी | डोमेन चालू होना, ट्रेडमार्क देखना, सूची भरना |
-| 3 | जानकारी की बनावट | पूरा | राज्य, पढ़ाई, स्तर, काम, प्रकार और तारीख से छँटाई; हिंदी, अंग्रेज़ी और अंग्रेज़ी अक्षरों वाली हिंदी से खोज; हर पेज पर वापसी का रास्ता | - |
-| 4 | डिज़ाइन | पूरा | शब्द Hindi और English दोनों में ([नियम](../docs/WORDS.md)); तय रंग और फॉन्ट एक जगह; रात का रंग भी; कोई पॉपअप नहीं | - |
-| 5 | मोबाइल और सबके लिए | अधूरा | 320 से 1920 पिक्सल, दुगने अक्षर, सिर्फ कीबोर्ड, रंग का अंतर कम से कम 4.5:1: सब नापा, 0 गड़बड़ | असली सस्ता फोन, iPhone और बोलकर पढ़ने वाला (आप, 10 मिनट) |
-| 6 | हर फीचर की स्थितियाँ | पूरा | लोडिंग संकेत, इंटरनेट टूटने पर कारण और "फिर कोशिश करें", खाली सूची पर सुझाव; पैनल में हटाई पोस्ट की वापसी, अधूरा काम सुरक्षित, "पहले जैसा करें" | - |
-| 7 | कोड की बनावट | पूरा | एक ढाँचा, एक पंक्ति, एक हेडर; बाहरी पैकेज शून्य | - |
-| 8 | सर्वर | पूरा | पाठकों के लिए कोई सर्वर नहीं; पैनल हर अनुरोध पर लॉगिन और डेटा जाँचता है, रोकी गई कोशिशें लिखता है | - |
-| 9 | डेटा की बनावट | पूरा | हर रिकॉर्ड की अपनी पहचान, स्रोत, मिलान की तारीख, किसने मिलाया, कब जुड़ी; डेटा का रूप-नंबर, पुराना रूप खुद नया होता है | - |
-| 10 | एडमिन पैनल | पूरा | "आज" पन्ना, छापने से पहले देखना, Excel से लाना-ले जाना, एक साथ बदलना और वापस लेना, हटाई हुई की वापसी, भेजना बाकी है तो निशान, आखिरी बार कब भेजी और लाइव जाँच का नतीजा, बैकअप न बने तो चेतावनी; Excel से जोड़ने से पहले हर नई साइट का पता; छोटी सूची में बदली बात पाठक को उसी भर्ती में दिखती है | - |
-| 11 | बाहरी सुरक्षा | **आप पर** | Windows के अपडेट और फोल्डर का ताला 27 दिसंबर को पूरे; बाकी कदम लिखे हैं: [शुरुआती सुरक्षा](../06-Security/01-shuruaati-suraksha.md) | खातों पर दो-स्तर वाला लॉगिन, डिस्क का ताला |
-| 12 | अंदर की सुरक्षा | पूरा | पासवर्ड Argon2id से, नाम, नारे, गिनती और करीब 390 मशहूर वाक्यों वाले पासवर्ड पर रोक, पासवर्ड बदलते समय भी मोबाइल कोड, 5 गलत कोशिश पर ताला, 15 मिनट में लॉगआउट, मोबाइल कोड, नया लॉगिन पुराने को खत्म करता है; [OWASP की 43 बातों से मिलान](../06-Security/05-asvs.md) | चाहें तो: चोरी हुए पासवर्डों की बाहरी सूची (फाइल इंटरनेट से उतारनी होगी) |
-| 13 | कोड की कमज़ोरियाँ | पूरा | बाहर के दो औज़ार (Gitleaks, Semgrep) भी चले, कोई असली कमी नहीं; हर खाने में हमले वाला लिखा डालकर टेस्ट; दोनों सुरक्षा स्कैन में 0 गड़बड़ | बाहर के किसी विशेषज्ञ की जाँच नहीं हुई |
-| 14 | प्राइवेसी | पूरा | पाठक का कोई खाता या फॉर्म नहीं; [डेटा का नक्शा](../05-Legal/04-data-ka-naksha.md); नीति नए फीचर के हिसाब से | विज्ञापन चालू करने से पहले सहमति वाली पट्टी |
-| 15 | कानूनी पेज | **आप पर** | 11 पेज तैयार, नाम और शहर छप गए (27 दिसंबर), हर पोस्ट पर बदलाव का इतिहास | ईमेल का डिब्बा (डोमेन के बाद); वकील; [48 साइटों से लिंक की इजाज़त](../05-Legal/05-link-ki-anumati.md) |
-| 16 | होस्टिंग और स्पीड | अधूरा | धीमे फोन और धीमे 4G पर हर पेज करीब 1 सेकंड में (सीमा 2.5); एक साथ 1,500 माँगों पर हर पन्ना सही | खोज वाली फाइल 477 से घटकर 357 KB (अपनी सीमा 450); करीब 2,750 भर्तियों पर उसे राज्यों में बाँटना होगा; असली नाप साइट खुलने के बाद |
-| 17 | बैकअप और निगरानी | अधूरा | रोज़ बैकअप, ताले वाली पूरी कॉपी (खोलने वाले प्रोग्राम के साथ), वापसी का टेस्ट पास | USB पर पहली कॉपी (आप); साइट बंद होने की घंटी, डोमेन के बाद |
-| 18 | Google में दिखना | पूरा | हर पेज का अलग शीर्षक और विवरण, साइटमैप, मिलते-जुलते पेज Google से बाहर, बंद फॉर्म पर साफ लिखा | डोमेन के बाद Search Console (आप) |
-| 19 | बढ़त और कमाई | अधूरा | उम्र कैलकुलेटर, फोटो का टूल, "मेरे लिए भर्ती", मेरी सूची, AEDO पेज पर अपने बनाए 10 अभ्यास प्रश्न, Exam Calendar 2027; YouTube, Instagram, X, LinkedIn, Telegram और WhatsApp के खाते; [अगले 90 दिन की सूची](../04-Updates/07-90-din-ki-suchi.md); [90 दिन की योजना](../docs/GROWTH_AND_MONEY.md) | 30 से 50 पूरी पोस्ट के बाद AdSense |
-| 20 | टेस्टिंग | अधूरा | सारे टेस्ट एक बटन से: `9-poori-jaanch.bat`, और उसकी लिखी रिपोर्ट | Firefox, iPhone और असली Excel पर एक बार (आप) |
-| 21 | AI से काम | पूरा | योजना पहले, छोटे-छोटे बदलाव सहेजे जाते हैं, जाँचने वाला अलग; [नियम](05-kai-agent-se-kaam.md) | - |
+| 1 | Plan | Done | [Written Plan](01-kya-bana-rahe-hain.md), With Three Lists; [Structure](04-dhaancha.md); [Stages And Risks](04-charan-jokhim-hisab.md) | - |
+| 2 | Name And Ownership | **On You** | [List Of Accounts](03-khaton-ki-suchi.md) Ready; Site Run And Seen On Other Hosting | Domain Becoming Active, Checking The Trademark, Filling The List |
+| 3 | Arrangement Of Information | Done | Filtering By State, Education, Level, Work, Type And Date; Search In Hindi, English And Hindi Typed In English Letters; A Way Back On Every Page | - |
+| 4 | Design | Done | Words In Both Hindi And English ([Rules](../docs/WORDS.md)); Fixed Colours And Fonts In One Place; Night Colours Too; No Popup | - |
+| 5 | Mobile And For Everyone | Partial | 320 To 1920 Pixels, Double-Size Letters, Keyboard Only, Colour Difference At Least 4.5:1: All Measured, 0 Problems | A Real Cheap Phone, iPhone And A Screen Reader (You, 10 Minutes) |
+| 6 | States Of Every Feature | Done | Loading Sign, Reason And "Try Again" When The Internet Breaks, Suggestion On An Empty List; In The Panel Return Of A Removed Post, Unfinished Work Kept Safe, "Make As Before" | - |
+| 7 | Structure Of The Code | Done | One Structure, One Line, One Header; Zero Outside Packages | - |
+| 8 | Server | Done | No Server For Readers; The Panel Checks Login And Data On Every Request, Writes Down Blocked Attempts | - |
+| 9 | Structure Of The Data | Done | Every Record Has Its Own Identity, Source, Date Of Checking, Who Checked, When Added; Version Number Of The Data, An Old Form Updates Itself | - |
+| 10 | Admin Panel | Done | "Today" Page, Preview Before Publishing, Taking In And Out Through Excel, Changing Many Together And Undoing, Return Of Removed Items, A Mark If Sending Is Pending, When It Was Last Sent And The Result Of The Live Check, Warning If The Backup Is Not Made; The Address Of Every New Site Before Adding From Excel; A Change Made In The Short List Shows To The Reader In That Same Recruitment | - |
+| 11 | Outer Security | **On You** | Windows Updates And The Folder Lock Done On 27 December; The Remaining Steps Are Written: [Starting Security](../06-Security/01-shuruaati-suraksha.md) | Two-Step Login On Accounts, Disk Lock |
+| 12 | Inner Security | Done | Password With Argon2id, Block On Passwords Made Of Names, Slogans, Counting And About 390 Famous Sentences, Mobile Code Even While Changing The Password, Lock On 5 Wrong Attempts, Logout In 15 Minutes, Mobile Code, A New Login Ends The Old One; [Checked Against 43 Points Of OWASP](../06-Security/05-asvs.md) | If You Wish: An Outside List Of Stolen Passwords (A File Has To Be Downloaded From The Internet) |
+| 13 | Weaknesses Of The Code | Done | Two Outside Tools (Gitleaks, Semgrep) Were Also Run, No Real Shortcoming; Tests By Putting Attack Text In Every Field; 0 Problems In Both Security Scans | No Check By An Outside Expert Was Done |
+| 14 | Privacy | Done | No Account Or Form Of The Reader; [Data Map](../05-Legal/04-data-ka-naksha.md); Policy Matches The New Features | A Consent Bar Before Turning On Advertisements |
+| 15 | Legal Pages | **On You** | 11 Pages Ready, Name And City Published (27 December), History Of Changes On Every Post | Email Box (After The Domain); Lawyer; [Link Permission From 48 Sites](../05-Legal/05-link-ki-anumati.md) |
+| 16 | Hosting And Speed | Partial | Every Page In About 1 Second On A Slow Phone And Slow 4G (Limit 2.5); Every Page Correct With 1,500 Requests At Once | The Search File Came Down From 477 To 357 KB (Own Limit 450); At About 2,750 Recruitments It Will Have To Be Split By States; Real Measurement After The Site Opens |
+| 17 | Backup And Monitoring | Partial | Daily Backup, Locked Full Copy (With The Program That Opens It), Restore Test Passed | First Copy On USB (You); Alarm For The Site Being Down, After The Domain |
+| 18 | Showing In Google | Done | Separate Title And Description For Every Page, Sitemap, Similar Pages Kept Out Of Google, Clearly Written On A Closed Form | Search Console After The Domain (You) |
+| 19 | Growth And Earning | Partial | Age Calculator, Photo Tool, "Recruitment For Me", My List, 10 Practice Questions Made By Us On The AEDO Page, Exam Calendar 2027; Accounts On YouTube, Instagram, X, LinkedIn, Telegram And WhatsApp; [List For The Next 90 Days](../04-Updates/07-90-din-ki-suchi.md); [90 Day Plan](../docs/GROWTH_AND_MONEY.md) | AdSense After 30 To 50 Full Posts |
+| 20 | Testing | Partial | All Tests With One Button: `9-poori-jaanch.bat`, And Its Written Report | Once On Firefox, iPhone And Real Excel (You) |
+| 21 | Work With AI | Done | Plan First, Small Changes Are Saved, The Checker Is Separate; [Rules](05-kai-agent-se-kaam.md) | - |
 
-## जो जानबूझकर नहीं किया
+## What We Deliberately Did Not Do
 
-| क्या | क्यों |
+| What | Why |
 |---|---|
-| हर छोटी भर्ती का अलग पेज | 1,500 से ज़्यादा मशीन से बने पतले पेज Google स्पैम मानता है। बड़ी भर्तियों की पूरी पोस्ट बेहतर है |
-| डेटाबेस, पाठकों का लॉगिन, कमेंट | खर्च और हैक होने का रास्ता, बदले में कुछ नहीं |
-| (हटाए पेज का नया पता) | 27 दिसंबर को बन गया: छपी पोस्ट हटाते समय पैनल पूछता है कि पुराना लिंक कहाँ जाए |
+| A Separate Page For Every Small Recruitment | Google Considers More Than 1,500 Thin Machine-Made Pages As Spam. Full Posts For Big Recruitments Are Better |
+| Database, Reader Login, Comments | Cost And A Way To Get Hacked, Nothing In Return |
+| (New Address Of A Removed Page) | Made On 27 December: While Removing A Published Post The Panel Asks Where The Old Link Should Go |

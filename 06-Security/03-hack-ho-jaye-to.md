@@ -1,127 +1,127 @@
-# हैक हो जाए तो: यह पेज प्रिंट करके रखें
+# If Hacked: Print This Page And Keep It
 
-**ज़रूरी नंबर**
-- CERT-In: **incident@cert-in.org.in**, फोन **1800-11-4949**
-- साइबर ठगी में पैसे गए हों: **1930**, cybercrime.gov.in
+**Important Numbers**
+- CERT-In: **incident@cert-in.org.in**, Phone **1800-11-4949**
+- If Money Has Gone In Cyber Cheating: **1930**, cybercrime.gov.in
 
-नीचे के बटन Cloudflare के हैं। साइट Hostinger पर हो तो उसे तुरंत बंद करने का तरीका: [Hostinger के कदम](../03-Hosting/06-hostinger-ke-kadam.md), भाग "साइट तुरंत बंद करनी हो"।
+The Buttons Below Are Of Cloudflare. If The Site Is On Hostinger, The Way To Shut It At Once: [Hostinger's Steps](../03-Hosting/06-hostinger-ke-kadam.md), Part "If The Site Has To Be Shut At Once".
 
-**मेरी जानकारी (हाथ से भरें, पासवर्ड न लिखें)**
-- डोमेन कंपनी: ______________ सपोर्ट का पता: ______________
-- वकील: ______________ फोन: ______________
-- Backup code वाला कागज़ कहाँ है: ______________
-- "साइट की घंटी" वाला दूसरा आदमी: ______________ फोन: ______________
+**My Information (Fill By Hand, Do Not Write Passwords)**
+- Domain Company: ______________ Support Address: ______________
+- Lawyer: ______________ Phone: ______________
+- Where The Backup Code Paper Is: ______________
+- Second Person Of The "Site Alarm": ______________ Phone: ______________
 
 ---
 
-## पहले 15 मिनट
+## First 15 Minutes
 
-1. घबराकर कुछ मिटाएँ नहीं। स्क्रीन की फोटो लें और समय लिखें।
-2. शक वाले कंप्यूटर से काम बंद करें। किसी दूसरे साफ फोन या कंप्यूटर से आगे बढ़ें।
-3. **Cloudflare → Workers & Pages → project → Deployments** खोलें। सबसे ऊपर वाली, यानी **गड़बड़ वाली**, लाइन का पता (`….pages.dev`) और समय लिख लें। फिर आखिरी सही वाली लाइन के **तीन बिंदु (…)** → **Rollback to this deployment** → Confirm। साइट साफ हो जाएगी।
-4. **साफ साइट वापस न आए, या आपका नाम किसी और की साइट खोल रहा हो**, तो नाम को साइट से काट दें। बंद साइट हमलावर के पेज से अच्छी है:
-   - **DNS → Records** की फोटो लें।
-   - `formdarpan.com` और `www` वाली लाइनों पर **Edit → Delete**।
-   - **Workers & Pages → project → Custom domains** में `formdarpan.com` के तीन बिंदु → **Remove domain**।
-   - चैनल पर लिखें: "हमारी साइट कुछ समय के लिए बंद है। इस बीच हमारे नाम से आए किसी लिंक पर कुछ न भरें।"
-   - बाद में वापस जोड़ने का तरीका: [03-Hosting की गाइड](../03-Hosting/02-site-live-karne-ke-kadam.md) के भाग घ का कदम 2, और `www` के लिए कदम 7।
+1. Do Not Erase Anything In Panic. Take A Photo Of The Screen And Write The Time.
+2. Stop Working On The Suspect Computer. Go On From Another Clean Phone Or Computer.
+3. Open **Cloudflare → Workers & Pages → Project → Deployments**. Note The Address (`….pages.dev`) And Time Of The Top Line, That Is The **Bad** One. Then **Three Dots (…)** Of The Last Correct Line → **Rollback To This Deployment** → Confirm. The Site Will Become Clean.
+4. **If The Clean Site Does Not Come Back, Or Your Name Is Opening Someone Else's Site**, Cut The Name From The Site. A Closed Site Is Better Than An Attacker's Page:
+   - Take A Photo Of **DNS → Records**.
+   - **Edit → Delete** On The Lines Of `formdarpan.com` And `www`.
+   - In **Workers & Pages → Project → Custom Domains**, Three Dots Of `formdarpan.com` → **Remove Domain**.
+   - Write On The Channel: "Our Site Is Closed For Some Time. Meanwhile Do Not Fill Anything On Any Link That Comes In Our Name."
+   - The Way To Add It Back Later: Step 2 Of Part D Of The [03-Hosting Guide](../03-Hosting/02-site-live-karne-ke-kadam.md), And Step 7 For `www`.
 
-**Cloudflare का खाता ही न खुले** तो टिकट भी नहीं खुलेगा, क्योंकि वह खाते के अंदर से खुलता है। पहले नीचे कदम 6 से गुप्त ईमेल बचाएँ, फिर `dash.cloudflare.com/account-recovery` खोलें। ईमेल पर भी चिट्ठी न आए तो `dash.cloudflare.com/login-help` ([उनकी गाइड](https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/))। खाता खुल जाए तो **Support** में [टिकट](../03-Hosting/04-cloudflare-ticket.md) भी डालें।
+**If The Cloudflare Account Itself Does Not Open**, A Ticket Will Not Open Either, Because It Opens From Inside The Account. First Save The Secret Email With Step 6 Below, Then Open `dash.cloudflare.com/account-recovery`. If No Letter Comes On The Email Either, `dash.cloudflare.com/login-help` ([Their Guide](https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/)). If The Account Opens, Also Put A [Ticket](../03-Hosting/04-cloudflare-ticket.md) In **Support**.
 
-## सबूत बचाएँ, सफाई से पहले (10 मिनट)
+## Save The Proof, Before Cleaning (10 Minutes)
 
-"सब जगह से logout" दबाते ही यह सूची मिट जाती है कि कौन अंदर था। इसलिए पहले फोटो। **हमलावर अभी आपके सामने कुछ बदल रहा हो तो यह छोड़ें और कदम 6 पर जाएँ।**
+As Soon As You Press "Log Out Everywhere", The List Of Who Was Inside Is Erased. So Photo First. **If The Attacker Is Changing Something Right In Front Of You, Leave This And Go To Step 6.**
 
-5. इन पन्नों की फोटो लें:
-   - **Cloudflare → Manage Account → Audit Logs**: किसने कब क्या बदला। **Download** का बटन दिखे तो वह फाइल भी
-   - **Cloudflare → DNS → Records**, और Pages की **Deployments** सूची
-   - **GitHub → Settings → Sessions**, और **Settings → Security log**
-   - **Search Console → Settings → Users and permissions**
+5. Take Photos Of These Pages:
+   - **Cloudflare → Manage Account → Audit Logs**: Who Changed What When. If A **Download** Button Shows, That File Too
+   - **Cloudflare → DNS → Records**, And The **Deployments** List Of Pages
+   - **GitHub → Settings → Sessions**, And **Settings → Security Log**
+   - **Search Console → Settings → Users And Permissions**
 
-   फिर एक **खाली USB** में पूरा `D:\Research Website` फोल्डर कॉपी करें, `data` के साथ। हिसाब की डायरी (`data\audit.jsonl`) और बदली हुई फाइलें उसी में हैं। USB पर "सबूत, न खोलें" और तारीख लिखें। इसमें से कोई फाइल वापस काम में न लाएँ।
+   Then Copy The Whole `D:\Research Website` Folder, With `data`, Into An **Empty USB**. The Record Diary (`data\audit.jsonl`) And The Changed Files Are In It. Write "Proof, Do Not Open" And The Date On The USB. Do Not Bring Any File From It Back Into Use.
 
-GitHub यह रिकॉर्ड सिर्फ 90 दिन रखता है। Cloudflare 18 महीने रखता है, पर पन्ने पर पिछले 90 दिन ही दिखाता है। इसलिए फोटो उसी दिन लें ([GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log), [Cloudflare](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/))।
+GitHub Keeps This Record Only 90 Days. Cloudflare Keeps It 18 Months, But Shows Only The Last 90 Days On The Page. So Take The Photo The Same Day ([GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log), [Cloudflare](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/)).
 
-## पहला 1 घंटा: चाबियाँ बदलें
+## First 1 Hour: Change The Keys
 
-6. इसी क्रम में हर खाते का पासवर्ड बदलें और "सब जगह से logout" करें:
-   **ईमेल → डोमेन → Cloudflare → GitHub → Google → Telegram**
-   Cloudflare में लॉगआउट **My Profile → Sessions → Revoke** में है, GitHub में **Settings → Sessions → Revoke session** में।
-7. हर खाते में अनजान passkey, फोन नंबर, ईमेल या सदस्य हटाएँ। ईमेल में "forwarding" और "filter" भी देखें: चोर अक्सर चिट्ठियाँ अपने पास भिजवाने का नियम छोड़ जाता है।
-8. GitHub और Cloudflare के सारे token रद्द करें। token वह चाबी है जिससे कोई प्रोग्राम बिना पासवर्ड आपके खाते में काम करता है।
-   - GitHub: **Settings → Applications → Authorized OAuth Apps → Revoke all**। फिर **Settings → Developer settings → Personal access tokens** में जो भी हो, **Delete**।
-   - Cloudflare: **My Profile → API Tokens**। अनजान token मिटाएँ। अपने बनाए token के तीन बिंदु → **Roll**, इससे पुराना बेकार हो जाता है।
-9. **Telegram का bot token बदलें।** token जिसके पास है वह आपके चैनल पर कुछ भी लिख सकता है, और सिर्फ पैनल से मिटाने पर वह बंद नहीं होता।
-   - जल्दी हो तो पहले चैनल के **Administrators** में से bot को हटा दें।
-   - Telegram में **@BotFather** खोलें, `/token` भेजें, अपना bot चुनें और नया token बनाएँ। सूची में `/revoke` दिखे तो वही चुनें ([Telegram की गाइड](https://core.telegram.org/bots/features#generating-an-authentication-token))।
-   - नया token पैनल की **सेटिंग** में तब डालें, जब कंप्यूटर साफ हो चुका हो (कदम 10 के बाद)।
-10. **पैनल का लॉगिन नया बनाएँ**, साफ कंप्यूटर पर और सबूत वाली USB बन जाने के बाद: पैनल की काली खिड़की बंद करें, `6-password-bhool-gaye.bat` चलाकर `RESET` लिखें, फिर `1-admin-kholen.bat` से नया पासवर्ड, नया QR और नए recovery code। पुराना पासवर्ड दोबारा न रखें। आखिर में `02-Website\data` में से `admin.old-` से शुरू होने वाली फाइल मिटा दें; उसमें पुराना लॉगिन है।
-11. DNS, nameserver, Search Console के users और `formdarpan.com/ads.txt` देखें। ads.txt में सिर्फ आपकी लाइन हो। "साइट की घंटी" वाली सेवा में भी देखें कि सूचना आपके ही नंबर पर जा रही है।
-12. कंप्यूटर में वायरस का शक हो तो उसका इंटरनेट बंद करें। बाद में Windows नए सिरे से डालें, **पर सबूत वाली USB बनाने के बाद ही**, वरना सब मिट जाएगा।
+6. In This Order Change The Password Of Every Account And "Log Out Everywhere":
+   **Email → Domain → Cloudflare → GitHub → Google → Telegram**
+   In Cloudflare Logout Is In **My Profile → Sessions → Revoke**, In GitHub In **Settings → Sessions → Revoke Session**.
+7. In Every Account Remove Unknown Passkeys, Phone Numbers, Emails Or Members. In Email Also Look At "Forwarding" And "Filter": A Thief Often Leaves A Rule To Get Letters Sent To Themselves.
+8. Cancel All Tokens Of GitHub And Cloudflare. A Token Is A Key With Which A Program Works In Your Account Without A Password.
+   - GitHub: **Settings → Applications → Authorized OAuth Apps → Revoke All**. Then **Delete** Whatever Is In **Settings → Developer Settings → Personal Access Tokens**.
+   - Cloudflare: **My Profile → API Tokens**. Erase Unknown Tokens. Three Dots Of Tokens You Made → **Roll**, This Makes The Old One Useless.
+9. **Change Telegram's Bot Token.** Whoever Has The Token Can Write Anything On Your Channel, And Only Erasing It From The Panel Does Not Stop It.
+   - If In A Hurry, First Remove The Bot From The Channel's **Administrators**.
+   - Open **@BotFather** In Telegram, Send `/token`, Choose Your Bot And Make A New Token. If `/revoke` Shows In The List, Choose That ([Telegram's Guide](https://core.telegram.org/bots/features#generating-an-authentication-token)).
+   - Put The New Token In The Panel's **Settings** Only When The Computer Is Clean (After Step 10).
+10. **Make The Panel Login New**, On A Clean Computer And After The Proof USB Is Made: Close The Panel's Black Window, Run `6-password-bhool-gaye.bat` And Write `RESET`, Then With `1-admin-kholen.bat` A New Password, New QR And New Recovery Codes. Do Not Keep The Old Password Again. At The End Erase From `02-Website\data` The File Starting With `admin.old-`; It Has The Old Login.
+11. Look At DNS, Nameservers, Search Console's Users And `formdarpan.com/ads.txt`. ads.txt Should Have Only Your Line. In The "Site Alarm" Service Too See That The Notification Is Going Only To Your Number.
+12. If You Suspect A Virus In The Computer, Turn Off Its Internet. Later Install Windows Fresh, **But Only After Making The Proof USB**, Otherwise All Will Be Erased.
 
-## 6 घंटे के अंदर: CERT-In
+## Within 6 Hours: CERT-In
 
-**यह नियम किस पर है?** CERT-In के [निर्देश](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf) और [सवाल-जवाब](https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf) (सवाल 7 और 25) के मुताबिक आम नागरिक इसमें नहीं आता, पर कारोबार करने वाला अकेला मालिक आता है। इसलिए:
+**Whom Does This Rule Apply To?** According To CERT-In's [Directions](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf) And [Questions And Answers](https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf) (Questions 7 And 25) An Ordinary Citizen Does Not Come Under It, But A Sole Owner Doing Business Does. So:
 
-| हाल | क्या करें |
+| Situation | What To Do |
 |---|---|
-| अभी कोई कमाई नहीं | सूचना देना अपनी मर्ज़ी से है। फिर भी भेजें |
-| पहला विज्ञापन लग चुका | मान लें कि नियम हम पर है: **पता चलने के 6 घंटे में** भेजें |
+| No Earning Yet | Giving Information Is Your Own Choice. Still Send It |
+| The First Advertisement Has Been Placed | Take It That The Rule Applies To Us: Send **Within 6 Hours Of Finding Out** |
 
-यह मेरी समझ है, आखिरी बात [वकील से पूछी जाएगी](../05-Legal/01-launch-se-pehle.md)। हमले के बीच में यह तय करने न बैठें, भेज दें।
+This Is My Understanding; The Final Word [Will Be Asked Of A Lawyer](../05-Legal/01-launch-se-pehle.md). In The Middle Of An Attack Do Not Sit To Decide This, Send It.
 
-13. CERT-In को ईमेल करें। पूरी बात पता न हो तो जितना पता है उतना ही भेजें, बाकी बाद में भेज सकते हैं (सवाल 30)। उनका [फॉर्म](https://www.cert-in.org.in/PDF/certinirform.pdf) भरना ज़रूरी नहीं है, सादा ईमेल चलता है:
+13. Email CERT-In. If You Do Not Know The Whole Thing, Send Only As Much As You Know; The Rest Can Be Sent Later (Question 30). Filling Their [Form](https://www.cert-in.org.in/PDF/certinirform.pdf) Is Not Necessary, A Plain Email Works:
 
-> विषय: Cyber incident report: [वेबसाइट का पता]
-> 1. मेरा नाम, फोन और वेबसाइट
-> 2. कब हुआ और कब पता चला (तारीख, समय)
-> 3. क्या हुआ (पेज बदले गए / खाता चोरी / वायरस / डेटा लीक)
-> 4. अभी क्या असर है
-> 5. अब तक क्या किया
-> 6. फोटो साथ में लगी है
+> Subject: Cyber Incident Report: [Website Address]
+> 1. My Name, Phone And Website
+> 2. When It Happened And When It Was Found Out (Date, Time)
+> 3. What Happened (Pages Changed / Account Stolen / Virus / Data Leak)
+> 4. What Is The Effect Now
+> 5. What Has Been Done So Far
+> 6. Photos Are Attached
 
-वे रिकॉर्ड माँगें तो सबूत वाली USB की कॉपी दें। निर्देश 180 दिन का रिकॉर्ड रखने को कहते हैं ([हमारे पास क्या रहता है](02-niyamit-jaanch.md))।
+If They Ask For Records, Give A Copy Of The Proof USB. The Directions Say To Keep Records For 180 Days ([What We Keep](02-niyamit-jaanch.md)).
 
-## पाठकों की चिट्ठियाँ खुल गई हों तो
+## If Readers' Letters Have Been Opened
 
-यह तब है जब **चिट्ठी वाला ईमेल** या शिकायतों का हिसाब किसी और ने देख लिया हो। साइट पर पाठकों का और कोई डेटा नहीं है ([डेटा का नक्शा](../05-Legal/04-data-ka-naksha.md))।
+This Is When Someone Else Has Seen The **Letters Email** Or The Complaint Records. There Is No Other Reader Data On The Site ([Data Map](../05-Legal/04-data-ka-naksha.md)).
 
-14. सूची बनाएँ कि किन लोगों की चिट्ठियाँ उसमें थीं। **हर एक को बिना देर, अलग-अलग** लिखें। एक ही चिट्ठी में सबके पते न डालें।
+14. Make A List Of The People Whose Letters Were In It. Write To **Every One Without Delay, Separately**. Do Not Put Everyone's Address In One Letter.
 
-> नमस्ते,
-> आपने [तारीख] को हमें ईमेल किया था। [तारीख, समय] को किसी ने हमारा ईमेल खाता खोल लिया। उसमें आपका नाम, ईमेल पता और आपकी चिट्ठी थी।
-> इससे यह हो सकता है: कोई हमारे नाम से आपको नकली ईमेल भेजे।
-> हमने पासवर्ड बदल दिया है, सब जगह से लॉगआउट किया है और [जो और किया]।
-> आप यह करें: हमारे नाम से पैसे, OTP या आधार माँगने वाले किसी ईमेल का जवाब न दें। चिट्ठी में कोई पासवर्ड लिखा था तो उसे बदल लें।
-> सवाल हो तो यहाँ लिखें: [ईमेल]
-> [आपका नाम], [साइट का नाम]
+> Hello,
+> You Emailed Us On [Date]. On [Date, Time] Someone Opened Our Email Account. It Had Your Name, Email Address And Your Letter.
+> This Can Happen Because Of It: Someone Sends You A Fake Email In Our Name.
+> We Have Changed The Password, Logged Out Everywhere And [What Else Was Done].
+> You Should Do This: Do Not Reply To Any Email In Our Name Asking For Money, OTP Or Aadhaar. If Any Password Was Written In The Letter, Change It.
+> If You Have A Question, Write Here: [Email]
+> [Your Name], [Site Name]
 
-15. **13 मई 2027 से** डेटा कानून (DPDP) का यह हिस्सा लागू होगा। तब Data Protection Board को भी बताना होगा: **पहली सूचना तुरंत, पूरी रिपोर्ट पता चलने के 72 घंटे में** ([नियम 7](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf), [तारीख, सवाल 3](https://dpbi.gov.in/faqs/))। रिपोर्ट में ये लिखें:
-    - क्या हुआ, कितना, कब और कहाँ, और क्या असर हो सकता है (पहली सूचना में बस यही)
-    - वजह क्या थी
-    - नुकसान कम करने के लिए क्या किया
-    - किसने किया, अगर पता हो
-    - दोबारा न हो, इसके लिए क्या किया
-    - लोगों को कब और कैसे बताया
+15. **From 13 May 2027** This Part Of The Data Law (DPDP) Will Apply. Then The Data Protection Board Also Has To Be Told: **First Information At Once, Full Report Within 72 Hours Of Finding Out** ([Rule 7](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf), [Date, Question 3](https://dpbi.gov.in/faqs/)). Write These In The Report:
+    - What Happened, How Much, When And Where, And What The Effect Can Be (Only This In The First Information)
+    - What Was The Reason
+    - What Was Done To Reduce The Harm
+    - Who Did It, If Known
+    - What Was Done So That It Does Not Happen Again
+    - When And How The People Were Told
 
-    कहाँ भेजना है, यह उसी दिन [बोर्ड के पन्ने](https://dpbi.gov.in/reporting-data-breach/) पर देखें। 27 दिसंबर 2026 को वहाँ सिर्फ आम बातें थीं, कोई फॉर्म या ईमेल नहीं था।
+    Look The Same Day On The [Board's Page](https://dpbi.gov.in/reporting-data-breach/) For Where To Send. On 27 December 2026 There Were Only General Things There, No Form Or Email.
 
-मई 2027 से पहले भी लोगों को बताएँ: हमारी प्राइवेसी पॉलिसी में यह वादा पहले से लिखा है।
+Tell People Even Before May 2027: This Promise Is Already Written In Our Privacy Policy.
 
-## अगला दिन
+## The Next Day
 
-16. कंप्यूटर साफ होने के बाद [बैकअप](04-backup-aur-wapsi.md) से साइट बनाएँ और भेजें। Windows नया डाला हो, या GitHub पर किसी और का बदलाव हो, तो उसी गाइड के **"नया कंप्यूटर लेना पड़े"** वाले कदम अपनाएँ।
-17. Search Console → **Security Issues** देखें। **सब** ठीक होने के बाद ही Request Review दबाएँ।
-18. साइट पर छोटा और सच्चा नोटिस डालें: क्या हुआ, कब हुआ, पाठक क्या करें।
-19. लिखें कि हैकर किस रास्ते से आया और वह रास्ता बंद करें।
+16. After The Computer Is Clean, Make The Site From The [Backup](04-backup-aur-wapsi.md) And Send It. If Windows Was Installed Fresh, Or There Is Someone Else's Change On GitHub, Follow The **"If You Have To Take A New Computer"** Steps Of That Same Guide.
+17. Look At Search Console → **Security Issues**. Press Request Review Only After **Everything** Is Fine.
+18. Put A Small And True Notice On The Site: What Happened, When, What Readers Should Do.
+19. Write By Which Path The Hacker Came And Close That Path.
 
-## आपके नाम की नकली साइट दिखे तो
+## If A Fake Site Of Your Name Is Seen
 
-1. फोटो लें और उसका पता लिखें।
-2. `safebrowsing.google.com/safebrowsing/report_phish/` पर रिपोर्ट करें।
-3. CERT-In को ईमेल करें।
-4. अपनी साइट और चैनल पर चेतावनी डालें: "हमारा असली पता सिर्फ यह है। हम कभी फीस या OTP नहीं माँगते।"
+1. Take A Photo And Write Its Address.
+2. Report On `safebrowsing.google.com/safebrowsing/report_phish/`.
+3. Email CERT-In.
+4. Put A Warning On Your Site And Channel: "Our Real Address Is Only This. We Never Ask For A Fee Or OTP."
 
 ---
 
-नंबर, पते और नियम 27 दिसंबर 2026 को सरकारी पन्नों से मिलाए गए। साल में एक बार दोबारा मिलाकर नया प्रिंट निकालें।
+The Numbers, Addresses And Rules Were Checked Against Government Pages On 27 December 2026. Check Again Once A Year And Take A New Print.

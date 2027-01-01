@@ -5,16 +5,16 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "RRB Station Master 2026: Exam Pattern, परीक्षा फरवरी में (संभावित)",
-  "titleHi": "रेलवे स्टेशन मास्टर (CEN 08/2026), परीक्षा का तरीका और समय",
-  "shortTitle": "RRB Station Master 2026 पैटर्न",
-  "org": "रेलवे भर्ती बोर्ड (RRB)",
+  "title": "RRB Station Master 2026: Exam Pattern, Exam in February (expected)",
+  "subtitle": "Railway Station Master (CEN 08/2026), pattern and time of the exam",
+  "shortTitle": "RRB Station Master 2026 Pattern",
+  "org": "Railway Recruitment Board (RRB)",
   "advtNo": "CEN 08/2026",
   "state": "all-india",
   "quals": [],
   "exam": "rrb-station-master-2026",
   "totalPosts": 1265,
-  "summary": "RRB स्टेशन मास्टर (CEN 08/2026) की कंप्यूटर परीक्षा फरवरी 2027 के पहले हफ्ते से शुरू हो सकती है। 100 सवाल, 120 मिनट और गलत जवाब पर 1/3 अंक कटेगा। इसके बाद CBAT होगी। कुल 1,265 पद हैं।",
+  "summary": "The computer exam for RRB Station Master (CEN 08/2026) may start from the first week of February 2027. It has 100 questions in 120 minutes, and 1/3 mark is cut for a wrong answer. After it comes the CBAT. There are 1,265 posts in all.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -27,16 +27,16 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "CBT शुरू (संभावित)",
-      "text": "फरवरी 2027 का पहला हफ्ता"
+      "label": "CBT starts (tentative)",
+      "text": "First week of February 2027"
     },
     {
-      "label": "CBT की असली तारीखें",
-      "text": "बोर्ड अलग Notice में बताएगा"
+      "label": "Actual dates of the CBT",
+      "text": "The board will give them in a separate notice"
     },
     {
-      "label": "आवेदन",
-      "text": "25 नवंबर 2026 को बंद हो चुका"
+      "label": "Application",
+      "text": "Closed on 25 November 2026"
     }
   ],
   "fees": [],
@@ -50,40 +50,40 @@
   },
   "tables": [
     {
-      "title": "CBT में कहाँ से कितने सवाल",
+      "title": "Number of questions from each part in the CBT",
       "head": [
-        "हिस्सा",
-        "सवाल",
-        "अंक"
+        "Part",
+        "Questions",
+        "Marks"
       ],
       "rows": [
         [
-          "बेसिक साइंस, गणित और डेटा समझना",
+          "Basic science, maths and data interpretation",
           "60",
           "60"
         ],
         [
-          "लॉजिकल रीज़निंग और अंग्रेज़ी पैराग्राफ",
+          "Logical reasoning and English paragraph",
           "20",
           "20"
         ],
         [
-          "मेंटल रीज़निंग",
+          "Mental reasoning",
           "20",
           "20"
         ],
         [
-          "कुल (120 मिनट)",
+          "Total (120 minutes)",
           "100",
           "100"
         ]
       ]
     },
     {
-      "title": "कम से कम इतने प्रतिशत ज़रूरी (आगे का चुनाव Merit से होगा)",
+      "title": "Minimum percentage required (further selection is by merit)",
       "head": [
-        "वर्ग",
-        "प्रतिशत"
+        "Category",
+        "Percentage"
       ],
       "rows": [
         [
@@ -110,54 +110,35 @@
     }
   ],
   "selection": [
-    "एक ही CBT: 100 सवाल, 120 मिनट। हर गलत जवाब पर 1/3 अंक कटेगा।",
-    "CBAT: पदों के 8 गुना उम्मीदवार बुलाए जाएँगे।",
-    "Merit: CBT के 70% और CBAT के 30% अंक जोड़कर",
-    "Document सत्यापन और मेडिकल (A-2 स्तर)"
+    "Only one CBT: 100 questions, 120 minutes. 1/3 mark is cut for each wrong answer.",
+    "CBAT: 8 times as many candidates as posts are called.",
+    "Merit: 70% of the CBT marks and 30% of the CBAT marks added together",
+    "Document verification and medical (A-2 standard)"
   ],
   "howTo": [],
   "documents": [],
-  "body": "## CBT में क्या पढ़ें\n- **बेसिक साइंस और गणित (30 अंक):** संख्या पद्धति, अनुपात, औसत, प्रतिशत, लाभ-हानि और छूट, समय-चाल-दूरी, कार्य, बीजगणित, रैखिक समीकरण, समांतर श्रेणी, LCM-HCF, ज्यामिति और त्रिकोणमिति, क्षेत्रफल-आयतन, प्रायिकता और सांख्यिकी (शुरुआती स्तर), इकाइयाँ और माप, द्रव्यमान-भार-घनत्व, कार्य-शक्ति-ऊर्जा, गतिज ऊर्जा, घर्षण, चाल, वेग और सापेक्ष वेग, ताप, बिजली की शुरुआती बातें, उत्तोलक और सरल मशीनें।\n- **डेटा समझना (30 अंक):** लिखी हुई जानकारी और तालिका से नतीजा निकालना, ग्राफ, स्कैटर प्लॉट, पाई चार्ट, सांख्यिकीय वक्र, वेन आरेख, डेटा की पर्याप्तता और डेटा को क्रम में लगाना।\n- **लॉजिकल (20 अंक):** बाइनरी लॉजिक, न्याय वाक्य, घड़ी-कैलेंडर, मान्यताएँ, रक्त संबंध और वंश-वृक्ष, पहेलियाँ और अंग्रेज़ी में पैराग्राफ पढ़कर जवाब।\n- **मेंटल रीज़निंग (20 अंक):** समानता, श्रृंखला, कोडिंग-डिकोडिंग, क्रम और बैठने की व्यवस्था।\n\nबोर्ड ने लिखा है कि यह सूची सिर्फ उदाहरण है। इससे बाहर के सवाल भी आ सकते हैं।\n\n## CBAT के नियम\n- हर टेस्ट में कम से कम **42 का T-Score** चाहिए। इसमें किसी वर्ग को छूट नहीं है।\n- CBAT में अंक नहीं कटते। सवाल हिंदी और अंग्रेज़ी में आते हैं।\n- उस दिन आँख का असली प्रमाणपत्र (Annexure VI या VI-A) न होने पर बैठने नहीं देंगे।\n\n## पद कितने हैं\nविज्ञापन में 1,215 छपा था। 27 अक्टूबर 2026 के शुद्धि पत्र में इसे **1,265** किया गया है। लेवल 6, शुरुआती वेतन ₹35,400 है।\n\n## दलालों से बचें\nबोर्ड ने साफ लिखा है कि चुनाव सिर्फ कंप्यूटर परीक्षा और Merit से होता है। पैसे लेकर नौकरी दिलाने की बात करने वाले से दूर रहें।",
-  "en": {
-    "title": "RRB Station Master 2026 (CEN 08/2026): exam pattern, exam in February 2027 (tentative)",
-    "org": "Railway Recruitment Board (RRB)",
-    "lead": "The computer based test (CBT) for RRB Station Master (CEN 08/2026) may start in the first week of February 2027. It has 100 questions in 120 minutes, and 1/3 mark is cut for a wrong answer. After it comes the CBAT. There are 1,265 posts in all.",
-    "points": [
-      "The exact exam date has not come yet. The notice of 16 December 2026 only says \"first week of February 2027\", and that too is tentative. The board will give the actual CBT dates in a separate notice. The form closed on 25 November 2026, so you cannot apply now.",
-      "There is only one CBT. It has 60 questions on basic science, maths and data interpretation, 20 on logical reasoning and an English paragraph, and 20 on mental reasoning. The total is 100 questions for 100 marks in 120 minutes, and 1/3 mark is cut for every wrong answer.",
-      "Basic science and maths carry 30 marks. Topics: number system; ratio; average; percentage; profit, loss and discount; time, speed and distance; work; algebra; linear equations; arithmetic progression; LCM and HCF; geometry and trigonometry; area and volume; probability and statistics (elementary level).",
-      "More topics of basic science and maths: units and measurement; mass, weight and density; work, power and energy; kinetic energy; friction; speed, velocity and relative velocity; heat; basics of electricity; levers and simple machines. They are part of the same 30 marks.",
-      "Data interpretation carries 30 marks: drawing conclusions from written information and tables, graphs, scatter plot, pie chart, statistical curves, Venn diagram, data sufficiency and putting data in order.",
-      "Logical reasoning (20 marks): binary logic, syllogism, clock and calendar, assumptions, blood relations and family tree, puzzles, and answers after reading a paragraph in English. Mental reasoning (20 marks): analogy, series, coding-decoding, order and seating arrangement.",
-      "The board writes that this list of topics is only an example. Questions from outside it can also come.",
-      "Minimum percentage: UR and EWS 40%, OBC (NCL) and SC 30%, ST 25%. This is only the minimum; further selection is by merit.",
-      "For the CBAT, 8 times as many candidates as posts are called. You need a T-Score of at least 42 in every test, with no relaxation for any category. No marks are cut for wrong answers in the CBAT, and the questions are in Hindi and English.",
-      "On the CBAT day you must have the original eye certificate (Annexure VI or VI-A). Without it you will not be allowed to sit.",
-      "Merit is made by adding 70% of the CBT marks and 30% of the CBAT marks. After that come document verification and the medical (A-2 standard).",
-      "The advertisement printed 1,215 posts, but the corrigendum of 27 October 2026 made it 1,265. The post is in level 6 with a starting pay of ₹35,400. The board says selection is only by computer exam and merit, so stay away from anyone who offers a job for money."
-    ]
-  },
+  "body": "## What to study for the CBT\n- **Basic science and maths (30 marks):** number system, ratio, average, percentage, profit, loss and discount, time, speed and distance, work, algebra, linear equations, arithmetic progression, LCM and HCF, geometry and trigonometry, area and volume, probability and statistics (elementary level), units and measurement, mass, weight and density, work, power and energy, kinetic energy, friction, speed, velocity and relative velocity, heat, basics of electricity, levers and simple machines.\n- **Data interpretation (30 marks):** drawing conclusions from written information and tables, graphs, scatter plot, pie chart, statistical curves, Venn diagram, data sufficiency and putting data in order.\n- **Logical (20 marks):** binary logic, syllogism, clock and calendar, assumptions, blood relations and family tree, puzzles, and answers after reading a paragraph in English.\n- **Mental reasoning (20 marks):** analogy, series, coding-decoding, order and seating arrangement.\n\nThe board writes that this list is only an example. Questions from outside it can also come.\n\n## Rules of the CBAT\n- You need a **T-Score of at least 42** in every test. No category gets relaxation in this.\n- No marks are cut in the CBAT. The questions are in Hindi and English.\n- If you do not have the original eye certificate (Annexure VI or VI-A) on that day, you will not be allowed to sit.\n\n## How many posts are there\nThe advertisement printed 1,215. The corrigendum of 27 October 2026 made it **1,265**. Level 6, starting pay ₹35,400.\n\n## Stay away from job agents\nThe board says clearly that selection is only by computer exam and merit. Stay away from anyone who offers a job for money.",
   "links": [
     {
       "kind": "official",
-      "label": "RRB पटना का Page (सभी Notice और Link)",
+      "label": "RRB Patna page (all notices and links)",
       "url": "https://rrb.indianrailways.gov.in/patna",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "परीक्षा की पक्की तारीख क्या है?",
-      "a": "अभी नहीं आई। 16 दिसंबर 2026 के Notice में सिर्फ \"फरवरी 2027 का पहला हफ्ता\" लिखा है और वह भी संभावित है।"
+      "q": "What is the exact date of the exam?",
+      "a": "It has not come yet. The notice of 16 December 2026 only says \"first week of February 2027\", and that too is tentative."
     },
     {
-      "q": "क्या अब Form भर सकते हैं?",
-      "a": "नहीं। आवेदन 25 नवंबर 2026 को बंद हो गए।"
+      "q": "Can I still fill in the form?",
+      "a": "No. Applications closed on 25 November 2026."
     }
   ],
   "sources": [
     {
-      "name": "RRB के नोटिस: CBT का संभावित समय (16-12-2026), विज्ञापन CEN 08/2026 (26-10-2026) और शुद्धि पत्र 1 (27-10-2026)",
+      "name": "RRB notices: expected time of the CBT (16-12-2026), advertisement CEN 08/2026 (26-10-2026) and corrigendum 1 (27-10-2026)",
       "url": "https://rrb.indianrailways.gov.in/patna"
     }
   ],

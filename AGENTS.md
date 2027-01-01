@@ -1,9 +1,9 @@
-# FormDarpan (फॉर्म दर्पण) — Antigravity Workspace Rules
+# FormDarpan — Antigravity Workspace Rules
 
 This workspace (`d:\Research Website`) contains the **FormDarpan** project repository inside `Research Website/` (`d:\Research Website\Research Website`).
 
 ## Project Overview
-- **What it is**: Hindi + English bilingual static government vacancy & exam portal (**फॉर्म दर्पण / FormDarpan**) with a local-only admin panel. Not online yet.
+- **What it is**: English static government vacancy & exam portal (**FormDarpan**) with a local-only admin panel. Not online yet.
 - **Tech stack**: Plain Node.js (`>= 24.7`, tested on `v26.15.0`), **zero npm packages**, zero CDN dependencies, zero reader login/database/trackers.
 - **Key directories** (under `Research Website/`):
   - `00-Yojana/`: Product plan (`01-kya-bana-rahe-hain.md`), 21-point checklist, all-India vacancy report, accounts list.
@@ -27,7 +27,7 @@ This workspace (`d:\Research Website`) contains the **FormDarpan** project repos
    - Send reader filter choices to a server (must stay behind `#` or in browser).
    - Do per-page work that iterates over all posts (`tests/load.test.mjs` benchmarks 5,000 posts).
 3. **Always**:
-   - Keep every page bilingual (Hindi + English headings, everyday job terms in English letters, `en` field on posts).
+   - Every text of the project is in English only since 2 January 2027, by order of the owner. Only the chat with the owner stays in Hindi. Write plain, simple English. Every word that people see begins with a capital letter (docs/WORDS.md, rule 11).
    - Run `node tools/run-tests.mjs` inside `Research Website/02-Website/` before merging to `main` (use `node` directly instead of `npm` if PowerShell blocks `npm.ps1`).
    - Update `docs/PROJECT_STATUS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, and `CHANGELOG.md` when completing a batch or changing behavior (also update privacy policy + date if behavior changes).
    - Communicate with the owner in simple Hindi.

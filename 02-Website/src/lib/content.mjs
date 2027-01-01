@@ -3,11 +3,11 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { raise, SHAPE } from './shape.mjs';
-import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateHi, dateEn, daysBetween, bodyLinks, plainHosts, isLate, lastDay, HI_MONTHS } from './util.mjs';
-import { daysIn, strangers, EN_MON } from './english.mjs';
+import { SPAM, isSlug, isDate, safeUrl, publicUrl, hostOf, dateEn, daysBetween, bodyLinks, plainHosts, isLate, lastDay, EN_MONTHS, INDIAN } from './util.mjs';
+import { daysIn, EN_MON } from './english.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, MUST_BE_OFFICIAL, DATE_FIELDS, officialKind, movedTo, unsafe, SHORTENERS } from './taxonomy.mjs';
 
-const LIM = { enLead: 800, enPoint: 500, title: 140, titleHi: 160, org: 160, summary: 600, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
+const LIM = { title: 140, subtitle: 160, org: 160, summary: 800, advtNo: 80, line: 600, age: 1000, body: 12000, cell: 400 };
 const MAX = {
   otherDates: 12,
   fees: 12,
@@ -21,7 +21,6 @@ const MAX = {
   links: 25,
   faq: 12,
   sources: 10,
-  enPoints: 14,
 };
 /** True only while wholePost() runs: the panel gets the text as it lies in the file, so that the owner shortens it himself. */
 let whole = false;
@@ -59,7 +58,7 @@ export function cleanPost(p) {
     cancelled: p.cancelled === true,
     noExam: p.noExam === true, // chosen from marks or an interview: nobody is told to wait for an admit card
     title: str(p.title, LIM.title),
-    titleHi: str(p.titleHi, LIM.titleHi),
+    subtitle: str(p.subtitle, LIM.subtitle),
     shortTitle: str(p.shortTitle, 80),
     org: str(p.org, LIM.org),
     advtNo: str(p.advtNo, LIM.advtNo),
@@ -103,15 +102,6 @@ export function cleanPost(p) {
       .map((s) => str(s, LIM.line))
       .filter(Boolean),
     body: many(p.body, LIM.body),
-    // The same post in English. Days, posts, age and qualification are not written here: the page takes them from the fields above.
-    en: {
-      title: str(p.en?.title, LIM.title),
-      org: str(p.en?.org, LIM.org),
-      lead: str(p.en?.lead, LIM.enLead),
-      points: arr(p.en?.points, MAX.enPoints)
-        .map((s) => str(s, LIM.enPoint))
-        .filter(Boolean),
-    },
     links: arr(p.links, MAX.links)
       .map((l) => ({ kind: pick(LINK_KINDS, l?.kind, 'other'), label: str(l?.label, 140), url: str(l?.url, 900), from: str(l?.from, 10) }))
       .filter((l) => l.url || l.label || l.from),
@@ -134,7 +124,7 @@ export function cleanPost(p) {
       .map((s) => ({ name: str(s?.name, 160), url: str(s?.url, 900), date: str(s?.date, 10) }))
       .filter((s) => s.name || s.url || s.date),
     checkedOn: str(p.checkedOn, 10),
-    reviseOn: str(p.reviseOn, 10), // the day on which sentences of this post grow old; said on the page "आज" and by the build
+    reviseOn: str(p.reviseOn, 10), // the day on which sentences of this post grow old; said on the page "Today" and by the build
     checkedBy: p.checkedBy === 'owner' ? 'owner' : '',
     createdOn: str(p.createdOn, 10),
     publishedOn: str(p.publishedOn, 10),
@@ -160,15 +150,15 @@ export function wholePost(p) {
 export function oddNames(p) {
   const list = (v) => (Array.isArray(v) ? v : []),
     few = (v) => str(String(v ?? ''), 200).slice(0, 50),
-    names = (l, map, what) => l.filter((x) => x && !(typeof x === 'string' && Object.hasOwn(map, x))).map((x) => `${what}: "${few(x)}" हम नहीं जानते`);
+    names = (l, map, what) => l.filter((x) => x && !(typeof x === 'string' && Object.hasOwn(map, x))).map((x) => `${what}: "${few(x)}" is not known to us`);
   return [
-    ...names(list(p?.tentative), DATE_FIELDS, 'संभावित तारीख'),
-    ...names(list(p?.quals), QUALS, 'योग्यता'),
-    ...names(Object.keys(p?.dates && typeof p.dates === 'object' ? p.dates : {}), DATE_FIELDS, 'तारीख का नाम'),
+    ...names(list(p?.tentative), DATE_FIELDS, 'expected date'),
+    ...names(list(p?.quals), QUALS, 'Qualification'),
+    ...names(Object.keys(p?.dates && typeof p.dates === 'object' ? p.dates : {}), DATE_FIELDS, 'name of the date'),
     ...names(
       list(p?.links).map((l) => l?.kind),
       LINK_KINDS,
-      'लिंक का प्रकार',
+      'kind of link',
     ),
   ];
 }
@@ -180,104 +170,98 @@ export function lost(p) {
     t = (v) => String(v ?? '').trim(),
     few = (v) => (t(v).length > 50 ? t(v).slice(0, 50) + '…' : t(v));
   const long = (v, max, what) => {
-    if (t(v).length > max) out.push(`${what}: ${t(v).length} अक्षर हैं, ${max} से ज़्यादा नहीं चलते`);
+    if (t(v).length > max) out.push(`${what}: ${t(v).length} letters, more than ${max} do not fit`);
   };
   const many = (v, max, what) => {
-    if (list(v).length > max) out.push(`${what}: ${list(v).length} हैं, ${max} से ज़्यादा नहीं चलते`);
+    if (list(v).length > max) out.push(`${what}: ${list(v).length} entries, more than ${max} are not possible`);
   };
   const both = (a, b, what) => {
     if (!!t(a) !== !!t(b)) out.push(`${what}: ${few(a) || few(b)}`);
   };
   for (const [k, max, what] of [
-    ['title', LIM.title, 'शीर्षक'],
-    ['titleHi', LIM.titleHi, 'हिंदी शीर्षक'],
-    ['shortTitle', 80, 'छोटा नाम'],
-    ['org', LIM.org, 'विभाग'],
-    ['advtNo', LIM.advtNo, 'विज्ञापन संख्या'],
-    ['summary', LIM.summary, 'छोटी जानकारी'],
-    ['feeNote', LIM.line, 'फीस की और बात'],
-    ['body', LIM.body, 'और जानकारी'],
+    ['title', LIM.title, 'Title'],
+    ['subtitle', LIM.subtitle, 'Subtitle'],
+    ['shortTitle', 80, 'Short name'],
+    ['org', LIM.org, 'Office'],
+    ['advtNo', LIM.advtNo, 'Notice number'],
+    ['summary', LIM.summary, 'Summary'],
+    ['feeNote', LIM.line, 'More about the fee'],
+    ['body', LIM.body, 'More information'],
   ])
     long(p?.[k], max, what);
-  long(p?.age?.note, LIM.age, 'उम्र में छूट की बात');
-  long(p?.en?.title, LIM.title, 'English शीर्षक');
-  long(p?.en?.org, LIM.org, 'English में विभाग');
-  long(p?.en?.lead, LIM.enLead, 'English में छोटी जानकारी');
-  long(p?.exam, 60, 'भर्ती का कोड');
-  out.push(...oddNames(p), ...list(p?.odd).map((x) => `${t(x).slice(0, 120)}। सही चीज़ चुनें, फिर ऊपर "देख लिया" पर निशान लगाएँ`));
-  for (const [k, what] of Object.entries(DATE_FIELDS)) if (t(p?.dates?.[k]).length > 10) out.push(`${what}: "${few(p.dates[k])}" में तारीख के बाद कुछ और भी लिखा है`);
-  list(p?.changes).forEach((c) => long(c?.text, 300, 'बदलाव की लाइन'));
+  long(p?.age?.note, LIM.age, 'Age relaxation');
+  long(p?.exam, 60, 'Exam code');
+  out.push(...oddNames(p), ...list(p?.odd).map((x) => `${t(x).slice(0, 120)}. Choose the right one above, then tick "I have seen it" `));
+  for (const [k, what] of Object.entries(DATE_FIELDS)) if (t(p?.dates?.[k]).length > 10) out.push(`${what}: "${few(p.dates[k])}" has something else behind the date`);
+  list(p?.changes).forEach((c) => long(c?.text, 300, 'Line of changes'));
   for (const [v, what] of [
-    [p?.age?.min, 'न्यूनतम उम्र'],
-    [p?.age?.max, 'अधिकतम उम्र'],
-    [p?.totalPosts, 'कुल पद'],
+    [p?.age?.min, 'Minimum age'],
+    [p?.age?.max, 'Maximum age'],
+    [p?.totalPosts, 'Total posts'],
   ])
     if (t(v) && intOrNull(v) === null)
       out.push(
-        `${what}: "${few(v)}" नहीं चलता, पूरा अंक लिखें${what === 'कुल पद' ? '' : ' (साढ़े सत्रह के लिए 17) और महीने "छूट की बात" में बताएँ'}`,
+        `${what}: "${few(v)}" is not possible, write a whole number${what === 'Total posts' ? '' : ' (17 for seventeen and a half) and put the months under "Age relaxation" '}`,
       );
   list(p?.links).forEach((l) => {
-    long(l?.label, 140, 'लिंक का नाम');
-    long(l?.url, 900, 'लिंक का पता');
+    long(l?.label, 140, 'Name of the link');
+    long(l?.url, 900, 'Address of the link');
   });
   list(p?.sources).forEach((s) => {
-    long(s?.name, 160, 'स्रोत का नाम');
-    long(s?.url, 900, 'स्रोत का पता');
-    long(s?.date, 10, 'स्रोत के नोटिस की तारीख');
+    long(s?.name, 160, 'Name of the source');
+    long(s?.url, 900, 'Address of the source');
+    long(s?.date, 10, 'Date of the source notice');
   });
   for (const [k, what] of [
-    ['selection', 'चयन प्रक्रिया की लाइनें'],
-    ['howTo', 'फॉर्म भरने के कदम'],
-    ['documents', 'कागज़ों की लाइनें'],
+    ['selection', 'Lines of the selection process'],
+    ['howTo', 'Steps to fill in the form'],
+    ['documents', 'Lines of documents'],
   ]) {
     const l = list(p?.[k]).filter((x) => t(x));
     many(l, MAX[k], what);
     l.forEach((x) => long(x, LIM.line, `${what} ("${few(x)}")`));
   }
-  const points = list(p?.en?.points).filter((x) => t(x));
-  many(points, MAX.enPoints, 'English की लाइनें');
-  points.forEach((x) => long(x, LIM.enPoint, `English की लाइन ("${few(x)}")`));
-  many(p?.links, MAX.links, 'लिंक');
-  many(p?.sources, MAX.sources, 'स्रोत');
-  many(p?.fees, MAX.fees, 'फीस की लाइनें');
-  many(p?.otherDates, MAX.otherDates, 'दूसरी तारीखें');
-  many(p?.faq, MAX.faq, 'सवाल');
-  many(p?.tables, MAX.tables, 'टेबल');
+  many(p?.links, MAX.links, 'Link');
+  many(p?.sources, MAX.sources, 'Source');
+  many(p?.fees, MAX.fees, 'Lines of the fee');
+  many(p?.otherDates, MAX.otherDates, 'Other dates');
+  many(p?.faq, MAX.faq, 'Question');
+  many(p?.tables, MAX.tables, 'Table');
   list(p?.fees).forEach((f) => {
-    both(f?.label, f?.amount, 'फीस की इस लाइन में "नाम | रकम" पूरा नहीं है');
-    long(f?.label, 160, 'फीस का नाम');
-    long(f?.amount, 80, 'फीस की रकम');
+    both(f?.label, f?.amount, 'This line of the fee is not complete as "name | amount" ');
+    long(f?.label, 160, 'Name of the fee');
+    long(f?.amount, 80, 'Amount of the fee');
   });
   list(p?.otherDates).forEach((d) => {
-    both(d?.label, d?.text, 'दूसरी तारीखें की इस लाइन में "नाम | तारीख" पूरा नहीं है');
-    long(d?.label, 120, 'तारीख का नाम');
-    long(d?.text, 160, 'तारीख की बात');
+    both(d?.label, d?.text, 'This line of other dates is not complete as "name | date" ');
+    long(d?.label, 120, 'name of the date');
+    long(d?.text, 160, 'Text of the date');
   });
   list(p?.faq).forEach((f) => {
-    both(f?.q, f?.a, 'इस सवाल या जवाब का दूसरा हिस्सा खाली है');
-    long(f?.q, 240, 'सवाल');
-    long(f?.a, 900, 'जवाब');
+    both(f?.q, f?.a, 'The other half of this question or answer is empty');
+    long(f?.q, 240, 'Question');
+    long(f?.a, 900, 'Answer');
   });
-  many(p?.practice, MAX.practice, 'अभ्यास प्रश्न');
+  many(p?.practice, MAX.practice, 'Practice question');
   list(p?.practice).forEach((x) => {
-    long(x?.q, 400, 'अभ्यास प्रश्न');
-    long(x?.why, 600, 'अभ्यास प्रश्न की वजह');
-    many(x?.options, 5, 'अभ्यास प्रश्न के विकल्प');
-    list(x?.options).forEach((o) => long(o, 200, 'अभ्यास प्रश्न का विकल्प'));
+    long(x?.q, 400, 'Practice question');
+    long(x?.why, 600, 'Reason of a practice question');
+    many(x?.options, 5, 'Options of a practice question');
+    list(x?.options).forEach((o) => long(o, 200, 'Option of a practice question'));
   });
   list(p?.tables).forEach((x, i) => {
-    const what = `टेबल "${few(x?.title) || i + 1}"`,
+    const what = `Table "${few(x?.title) || i + 1}"`,
       head = list(x?.head),
       rows = list(x?.rows).filter((r) => list(r).some((c) => t(c)));
-    long(x?.title, 160, `${what} का नाम`);
-    if ((t(x?.title) || head.some((c) => t(c))) && !rows.length) out.push(`${what}: खानों के नाम के नीचे कम से कम एक लाइन लिखें`);
-    if (rows.length > MAX.rows) out.push(`${what}: ${rows.length} लाइनें हैं, ${MAX.rows} से ज़्यादा नहीं चलतीं। दो टेबल बनाएँ`);
+    long(x?.title, 160, `Name of ${what}`);
+    if ((t(x?.title) || head.some((c) => t(c))) && !rows.length) out.push(`${what}: write at least one line below the column names`);
+    if (rows.length > MAX.rows) out.push(`${what}: ${rows.length} lines, more than ${MAX.rows} are not possible. Make two tables`);
     const cols = head.findLastIndex((c) => t(c)) + 1;
-    if (cols > MAX.cols) out.push(`${what}: ${cols} खाने हैं, ${MAX.cols} से ज़्यादा नहीं चलते`);
+    if (cols > MAX.cols) out.push(`${what}: ${cols} columns, more than ${MAX.cols} are not possible`);
     const wide = rows.find((r) => r.length > head.length && r.slice(head.length).some((c) => t(c)));
-    if (wide) out.push(`${what}: इस लाइन में ऊपर के नामों से ज़्यादा खाने हैं: ${few(wide.join(' | '))}`);
-    if (head.some((c) => t(c).length > 120)) out.push(`${what}: खाने का नाम 120 अक्षर से लंबा है`);
-    if (rows.some((r) => r.some((c) => t(c).length > LIM.cell))) out.push(`${what}: एक खाने में ${LIM.cell} से ज़्यादा अक्षर हैं`);
+    if (wide) out.push(`${what}: this line has more cells than there are column names: ${few(wide.join(' | '))}`);
+    if (head.some((c) => t(c).length > 120)) out.push(`${what}: a column name is longer than 120 letters`);
+    if (rows.some((r) => r.some((c) => t(c).length > LIM.cell))) out.push(`${what}: a cell has more than ${LIM.cell} letters`);
   });
   return out;
 }
@@ -353,36 +337,17 @@ export const RESERVED = new Set([
   'offline',
 ]); // tests/safety.test.mjs compares this with the pages that are really built
 
-/** Everything typed in English, as one text. */
-export const enText = (en) => [en?.title, en?.org, en?.lead, ...(en?.points ?? [])].filter(Boolean).join('\n');
-/** A translation may say nothing new: every number and every day of the English part has to stand in the Hindi post too. A wrong last date in one of two
-    languages is worse than a missing one. */
-export function enFaults(p) {
-  const out = [],
-    en = enText(p.en),
-    { en: _, changes, createdOn, updatedOn, publishedOn, checkedOn, reviseOn, ...rest } = p,
-    // an address on the internet is full of numbers that say nothing about the post
-    hi = JSON.stringify({ ...rest, links: p.links.map(({ url, ...l }) => l), sources: p.sources.map(({ url, ...l }) => l) });
-  if (!p.en.lead) out.push('English हिस्से में छोटी जानकारी (Lead) लिखें');
-  if (/[\u0900-\u097f]/.test(en)) out.push('English हिस्से में हिंदी के अक्षर हैं');
-  if (/[<>]/.test(en)) out.push('English हिस्से में < या > नहीं चलता; "below" या "more than" लिखें');
-  out.push(...strangers(en, hi).map((x) => `English हिस्से में ${x}`));
-  for (const x of staleDays(p, `${p.en.title}. ${p.en.lead}`)) out.push(`English में Last Date की जगह "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; Last Date बदली हो तो English भी बदलें; किसी और काम की आखिरी तारीख हो तो उसे "दूसरी तारीखें" में भी लिखें`);
-  return [...new Set(out)];
-}
 /** Words that announce the end of a form. "closed" is missing on purpose: "It closed on 7 March" may speak of something else. */
 const END = new RegExp(
   `\\b(?:last (?:date|day)|deadline|apply (?:by|before) (?=\\d|${EN_MON})|closes?|closing date|(?:open|filled?|apply|accepted|forms?) [^.;]{0,40}\\b(?:until|till|up to|from [^.;]{0,40} to))\\b`,
   'i',
 );
 /** A last date was moved in its field, and a sentence still names the old one. Of the days in a sentence about the end of the form one has to be a day of the post ("moved from 22 January to 5 February" is fine). */
-export function staleDays(p, en = '') {
+export function staleDays(p, en = `${p.title}. ${p.shortTitle}. ${p.subtitle}. ${p.summary}`) {
   const own = ['applyEnd', 'lateEnd', 'feeEnd', 'correctionEnd'].map((k) => p.dates[k]).filter(isDate).map((d) => d.slice(5)),
     other = p.otherDates.map((d) => d.text).join('\n'),
-    fits = (d, i) => own.includes(`${String(i + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`) || new RegExp(`(?<!\\d)0?${d}(?!\\d)[^\\n]{0,24}?(?:${HI_MONTHS[i]}|[./-]0?${i + 1}[./-])`).test(other),
-    hiDays = new RegExp(`(?<!\\d)(\\d{1,2}) (${HI_MONTHS.join('|')})`, 'g');
-  if (en)
-    return en
+    fits = (d, i) => own.includes(`${String(i + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`) || new RegExp(`(?<!\\d)0?${d}(?!\\d)[^\\n]{0,24}?(?:${EN_MONTHS[i]}|[./-]0?${i + 1}[./-])`).test(other);
+  return en
       .split(/(?<=[.;]) /)
       .flatMap((s) => {
         // the days behind the word, and one that "is the last date": "between 1 April 2026 and the last date" says nothing about the last date
@@ -390,34 +355,25 @@ export function staleDays(p, en = '') {
           l = at < 0 ? [] : daysIn(s).filter((x) => x[1] && (x[4] > at || /^ (?:is|was) (?:now )?the (?:last|closing) da/.test(s.slice(x[4] + x[0].length))));
         return l.length && !l.some((x) => fits(x[1], x[2])) ? [l.map((x) => x[0]).join(', ')] : [];
       });
-  return `${p.title}। ${p.shortTitle}। ${p.titleHi}। ${p.summary}`
-    .split(/(?<=।) /)
-    .filter((s) => /Last Date/.test(s))
-    .flatMap((s) => {
-      const l = [...s.matchAll(hiDays)];
-      return l.length && !l.some((m) => fits(Number(m[1]), HI_MONTHS.indexOf(m[2]))) ? [l[0][0]] : [];
-    });
 }
 
-/** A day was moved in its field, and a heading or short text still names only the old one, in Hindi or in English. `old`: the post as it was stored. Quiet when a text names both days ("moved from 23 December to 7 January"). */
+/** A day was moved in its field, and a heading or short text still names only the old one, `old`: the post as it was stored. Quiet when a text names both days ("moved from 23 December to 7 January"). */
 export function oldDays(old, p) {
   const out = [],
     texts = [
-      ['शीर्षक', p.title, dateHi],
-      ['हिंदी शीर्षक', p.titleHi, dateHi],
-      ['छोटा नाम', p.shortTitle, dateHi],
-      ['छोटी जानकारी', p.summary, dateHi],
-      ['English शीर्षक', p.en.title, dateEn],
-      ['English की छोटी जानकारी', p.en.lead, dateEn],
+      ['Title', p.title],
+      ['Subtitle', p.subtitle],
+      ['Short name', p.shortTitle],
+      ['Summary', p.summary],
     ];
   for (const k of old ? Object.keys(DATE_FIELDS) : []) {
     const was = old.dates?.[k],
       now = p.dates[k];
     if (!isDate(was) || !isDate(now) || was === now) continue;
-    for (const [name, text, say] of texts) {
-      const bare = (d) => say(d).replace(/ \d{4}$/, ''),
+    for (const [name, text] of texts) {
+      const bare = (d) => dateEn(d).replace(/ \d{4}$/, ''),
         has = (d) => new RegExp(`(?<!\\d)${bare(d)}`).test(text || '');
-      if (has(was) && !has(now)) out.push(`"${name}" में अभी पुरानी तारीख ${bare(was)} लिखी है; "${DATE_FIELDS[k]}" अब ${dateHi(now)} है। वहाँ नई तारीख भी लिखें, और English की लाइनें भी देख लें`);
+      if (has(was) && !has(now)) out.push(`"${name}" still has the old date ${bare(was)}; "${DATE_FIELDS[k]}" is now ${dateEn(now)}. Write the new date there too`);
     }
   }
   return [...new Set(out)];
@@ -427,46 +383,46 @@ export function oldDays(old, p) {
 export function checkPost(p, { today, listed = [] } = {}) {
   const errors = [],
     warnings = [];
-  if (!isSlug(p.slug)) errors.push('पेज का पता (slug) सिर्फ छोटे अंग्रेज़ी अक्षर, अंक और - से बने, जैसे bpsc-tre-5-bharti');
-  else if (RESERVED.has(p.slug)) errors.push(`पता "${p.slug}" वेबसाइट के अपने पेज का है, दूसरा चुनें`);
+  if (!isSlug(p.slug)) errors.push('The page address (slug) may only have small English letters, digits and -, for example bpsc-tre-5-bharti');
+  else if (RESERVED.has(p.slug)) errors.push(`The address "${p.slug}" belongs to a page of the website itself, choose another`);
   const spam = SPAM.exec(JSON.stringify(p));
-  if (spam) errors.push(`पोस्ट में "${spam[0]}" मिला। हैक हुई साइटों में यही भरा जाता है; पोस्ट जाँचें`);
+  if (spam) errors.push(`The post contains "${spam[0]}" . Hacked sites are filled with this; check the post`);
   for (const d of sharedOf(listed))
-    errors.push(`"जाँची हुई साइट" की सूची में ${d} है, जहाँ कोई भी अपना पेज बना सकता है। पैनल की "सेटिंग" में उसे हटाएँ`);
-  if (!p.type) errors.push('पोस्ट का प्रकार चुनें');
-  if (p.noExam && p.dates.examDate) errors.push('"लिखित परीक्षा नहीं है" पर निशान है, पर Exam की तारीख भी लिखी है; दोनों में से एक गलत है');
-  if (p.title.length < 10) errors.push('शीर्षक बहुत छोटा है (कम से कम 10 अक्षर)');
-  if (p.title.length > 75) warnings.push(`शीर्षक ${p.title.length} अक्षर का है; Google में लगभग 60 के बाद कट सकता है`);
-  if (/[<>]/.test(p.title + p.shortTitle)) errors.push('शीर्षक या छोटे नाम में < या > नहीं चलता; "से कम" या "से ज़्यादा" लिखें');
-  if (!p.org) errors.push('विभाग / बोर्ड का नाम लिखें');
-  if (!p.state) errors.push('राज्य चुनें');
-  if (p.summary.length < 40) errors.push('छोटी जानकारी कम से कम 40 अक्षर की लिखें');
-  if (enText(p.en)) errors.push(...enFaults(p));
-  else if (p.status === 'published') warnings.push('English वाला हिस्सा खाली है; साइट हिंदी और English दोनों में है');
-  for (const x of staleDays(p)) warnings.push(`शीर्षक या छोटी जानकारी में Last Date के साथ "${x}" लिखा है, पर पोस्ट की तारीखों में यह नहीं है; वहाँ भी नई तारीख लिखें`);
+    errors.push(`"Checked sites" has ${d} in its list, where anybody can make a page. Remove it in the "Settings" of the panel`);
+  if (!p.type) errors.push('Choose the kind of post');
+  if (p.noExam && p.dates.examDate) errors.push('"No written exam" is ticked, but an exam date is written too; one of the two is wrong');
+  if (p.title.length < 10) errors.push('The title is too short (at least 10 letters)');
+  if (p.title.length > 75) warnings.push(`The title has ${p.title.length} letters; Google may cut it after about 60`);
+  if (/[<>]/.test(p.title + p.shortTitle)) errors.push('The title or short name cannot hold < or >; write "less than" or "more than"');
+  if (!p.org) errors.push('Write the name of the office or board');
+  if (!p.state) errors.push('Choose the state');
+  if (p.summary.length < 40) errors.push('Write a summary of at least 40 letters');
+  const { links: _l, sources: _s, ...own } = p;
+  if (INDIAN.test(JSON.stringify([own, p.links.map((l) => l.label), p.sources.map((x) => x.name)]))) errors.push('The post still has Indian letters; every text is in English');
+  for (const x of staleDays(p)) warnings.push(`The title or summary names as Last Date "${x}" , but the dates of the post do not have it; write the new date there too`);
 
   p.practice.forEach((x, i) => {
-    const n = `अभ्यास प्रश्न ${i + 1}`;
-    if (!x.q) errors.push(`${n}: सवाल खाली है`);
-    if (x.options.length < 2) errors.push(`${n}: कम से कम दो विकल्प लिखें`);
-    else if (new Set(x.options).size !== x.options.length) errors.push(`${n}: दो विकल्प एक जैसे हैं`);
-    if (!(x.answer < x.options.length) || x.answer === null) errors.push(`${n}: सही विकल्प का नंबर चुनें`);
-    if (!x.why) warnings.push(`${n}: सही उत्तर की वजह नहीं लिखी`);
+    const n = `Practice question ${i + 1}`;
+    if (!x.q) errors.push(`${n}: the question is empty`);
+    if (x.options.length < 2) errors.push(`${n}: write at least two options`);
+    else if (new Set(x.options).size !== x.options.length) errors.push(`${n}: two options are the same`);
+    if (!(x.answer < x.options.length) || x.answer === null) errors.push(`${n}: choose the number of the right option`);
+    if (!x.why) warnings.push(`${n}: the reason for the right answer is missing`);
   });
   const D = p.dates;
-  for (const [k, label] of Object.entries(DATE_FIELDS)) if (D[k] && !isDate(D[k])) errors.push(`"${label}" की तारीख सही नहीं है: ${D[k]}`);
+  for (const [k, label] of Object.entries(DATE_FIELDS)) if (D[k] && !isDate(D[k])) errors.push(`"${label}" is not a correct date: ${D[k]}`);
   const ok = (k) => isDate(D[k]);
   const order = (a, b, hard) => {
     if (ok(a) && ok(b) && D[a] > D[b])
       (hard ? errors : warnings).push(
-        `"${DATE_FIELDS[b]}" (${dateHi(D[b])}) "${DATE_FIELDS[a]}" (${dateHi(D[a])}) से पहले की है; साल जाँचें${b === 'resultDate' ? '। अगले चरण की परीक्षा हो तो उसे "दूसरी तारीखें" में लिखें' : ''}`,
+        `"${DATE_FIELDS[b]}" (${dateEn(D[b])}) is before "${DATE_FIELDS[a]}" (${dateEn(D[a])}); check the year${b === 'resultDate' ? '. If it is the exam of the next stage, write it under "Other dates" ' : ''}`,
       );
   };
   order('applyStart', 'applyEnd', true);
-  if (D.lateEnd && !D.applyEnd) errors.push('"Late Fee के साथ Form की Last Date" लिखी है, पर बिना Late Fee वाली Last Date खाली है');
+  if (D.lateEnd && !D.applyEnd) errors.push('"Last Date of the form with late fee" is written, but the Last Date without late fee is empty');
   if (ok('applyEnd') && ok('lateEnd') && D.lateEnd <= D.applyEnd)
-    errors.push(`Late Fee वाली Last Date (${dateHi(D.lateEnd)}) आम Last Date (${dateHi(D.applyEnd)}) के बाद की होनी चाहिए`);
-  else if (ok('applyEnd') && ok('lateEnd') && daysBetween(D.applyEnd, D.lateEnd) > 200) errors.push(`Late Fee वाली Last Date (${dateHi(D.lateEnd)}) आम Last Date से बहुत दूर है; साल जाँचें`);
+    errors.push(`The Last Date with late fee (${dateEn(D.lateEnd)}) must be after the usual Last Date (${dateEn(D.applyEnd)})`);
+  else if (ok('applyEnd') && ok('lateEnd') && daysBetween(D.applyEnd, D.lateEnd) > 200) errors.push(`The Last Date with late fee (${dateEn(D.lateEnd)}) is very far from the usual Last Date; check the year`);
   order('applyStart', 'feeEnd', true);
   order('lateEnd', 'examDate', false);
   order('applyStart', 'examDate', true);
@@ -477,107 +433,107 @@ export function checkPost(p, { today, listed = [] } = {}) {
   if (today)
     for (const [k, label] of Object.entries(DATE_FIELDS))
       if (ok(k) && Math.abs(daysBetween(today, D[k])) > 730)
-        warnings.push(`"${label}" आज से 2 साल से ज़्यादा दूर है (${dateHi(D[k])}); साल जाँचें`);
-  if (p.type === 'job' && !p.noExam && !D.examDate && /apprentic|अप्रेंटिस|शिक्षु/i.test(`${p.title} ${p.titleHi}`))
-    warnings.push('यह Apprentice की पोस्ट है। लिखित परीक्षा न हो तो "इस भर्ती में लिखित परीक्षा नहीं है" पर निशान लगाएँ, वरना पाठक Admit Card का इंतज़ार करेंगे');
-  if (p.type === 'job' && !D.applyEnd) warnings.push('आवेदन की आखिरी तारीख खाली है');
-  if (p.reviseOn && !isDate(p.reviseOn)) errors.push(`"लेख दोबारा देखने का दिन" सही नहीं है: ${p.reviseOn}`);
+        warnings.push(`"${label}" is more than 2 years away (${dateEn(D[k])}); check the year`);
+  if (p.type === 'job' && !p.noExam && !D.examDate && /apprentic/i.test(`${p.title} ${p.subtitle}`))
+    warnings.push('This is an apprentice post. If there is no written exam, tick "This recruitment has no written exam" , or readers will wait for an admit card');
+  if (p.type === 'job' && !D.applyEnd) warnings.push('The last date to apply is empty');
+  if (p.reviseOn && !isDate(p.reviseOn)) errors.push(`"The day to read the article again" is not correct: ${p.reviseOn}`);
   else if (today && p.reviseOn && p.reviseOn <= today)
-    warnings.push(`लेख दोबारा देखने का दिन आ गया (${dateHi(p.reviseOn)}): जो वाक्य अब पुराने हैं उन्हें बदलें, फिर अगला दिन लिखें या खाना खाली करें`);
+    warnings.push(`The day to read the article again has come (${dateEn(p.reviseOn)}): change the sentences that are old by now, then write the next day or empty the field`);
 
   const { min, max, asOn, maxOn } = p.age;
-  if (min !== null && max !== null && min > max) errors.push('न्यूनतम उम्र अधिकतम उम्र से ज़्यादा है');
+  if (min !== null && max !== null && min > max) errors.push('The minimum age is higher than the maximum age');
   for (const [v, n] of [
-    [min, 'न्यूनतम'],
-    [max, 'अधिकतम'],
+    [min, 'Minimum'],
+    [max, 'Maximum'],
   ])
-    if (v !== null && (v < 5 || v > 80)) warnings.push(`${n} उम्र ${v} अजीब लग रही है`);
-  if ((asOn && !isDate(asOn)) || (maxOn && !isDate(maxOn))) errors.push('उम्र की गणना की तारीख सही नहीं है');
+    if (v !== null && (v < 5 || v > 80)) warnings.push(`${n} age ${v} looks strange`);
+  if ((asOn && !isDate(asOn)) || (maxOn && !isDate(maxOn))) errors.push('The date on which age is counted is not correct');
   if (isDate(asOn) && isDate(maxOn) && maxOn > asOn)
-    warnings.push('अधिकतम उम्र वाली तारीख न्यूनतम उम्र वाली तारीख के बाद की है; नोटिस दोबारा देखें');
+    warnings.push('The date for the maximum age is after the date for the minimum age; look at the notice again');
   if (['job', 'admission'].includes(p.type) && !p.quals.length)
-    warnings.push('योग्यता नहीं चुनी; "मेरे लिए Jobs" में यह पोस्ट नहीं दिखेगी');
+    warnings.push('No qualification chosen; this post will not be shown in "Jobs for me" ');
 
   const old = (h, what) => {
     const m = movedTo(h);
     if (m)
       (m.dead ? errors : warnings).push(
-        `${what}: ${h} पुराना पता है${m.dead ? ' और अब बंद है या किसी और के पास है' : ''}। नया पता ${m.to} है; वहीं से लिंक लें`,
+        `${what}: ${h} is an old address${m.dead ? ' and is closed now or belongs to somebody else' : ''}. The new address is ${m.to}; take the link from there`,
       );
   };
   for (const l of p.links) {
     const name = l.label || LINK_KINDS[l.kind];
-    if (l.from && !isDate(l.from)) errors.push(`लिंक "${name}": चालू होने की तारीख सही नहीं है`);
+    if (l.from && !isDate(l.from)) errors.push(`Link "${name}": the date from which it works is not correct`);
     if (!l.url) {
-      if (!l.from) errors.push(`लिंक "${name}" का पता खाली है`);
+      if (!l.from) errors.push(`Link "${name}" has no address`);
       continue;
     }
     const u = publicUrl(l.url);
     if (!u) {
-      errors.push(`लिंक "${name}" का पता सही नहीं है (https:// से शुरू होना चाहिए)`);
+      errors.push(`Link "${name}" has a wrong address (it must begin with https://)`);
       continue;
     }
     const h = hostOf(u);
-    if (h === 'wa.me') errors.push(`लिंक "${name}": WhatsApp नंबर का लिंक नहीं चलता। नंबर ज़रूरी हो तो सादे शब्दों में लिखें`);
-    else if (SHORTENERS.has(h)) errors.push(`लिंक "${name}": छोटा किया हुआ लिंक (${h}) मना है, असली पता डालें`);
+    if (h === 'wa.me') errors.push(`Link "${name}": a link with a WhatsApp number is not allowed. If the number is needed, write it in plain words`);
+    else if (SHORTENERS.has(h)) errors.push(`Link "${name}": a shortened link (${h}) is not allowed, give the real address`);
     else if (MUST_BE_OFFICIAL.has(l.kind) && !officialKind(h, listed))
-      errors.push(`लिंक "${name}": ${h} सरकारी पता या जाँची हुई सूची में नहीं है। सही साइट हो तो यहीं नीचे "जाँचकर सूची में जोड़ें" दबाएँ`);
-    old(h, `लिंक "${name}"`);
-    if (twoInOne(l.url)) warnings.push(`लिंक "${name}" के पते में दो पते जुड़े हुए लगते हैं; खोलकर देखें और एक ही पता रखें`);
-    if (u.startsWith('http://')) warnings.push(`लिंक "${name}" http:// है; https:// चलता हो तो वही डालें`);
+      errors.push(`Link "${name}": ${h} is not a government address and not in the checked list. If the site is right, press "Check and add to the list" below`);
+    old(h, `Link "${name}"`);
+    if (twoInOne(l.url)) warnings.push(`Link "${name}" seems to have two addresses joined together; open it and keep one`);
+    if (u.startsWith('http://')) warnings.push(`Link "${name}" is http://; if https:// works, use that`);
   }
-  if (!p.links.some((l) => l.url)) warnings.push('कोई चालू लिंक नहीं है');
-  if (!p.sources.length) errors.push('कम से कम एक आधिकारिक स्रोत लिखें (जानकारी कहाँ से ली)');
+  if (!p.links.some((l) => l.url)) warnings.push('There is no working link');
+  if (!p.sources.length) errors.push('Write at least one official source (where the information was taken from)');
   else if (!p.sources.some((s) => officialKind(hostOf(publicUrl(s.url) ?? ''), listed)))
     errors.push(
-      'स्रोतों में एक भी सरकारी या जाँची हुई साइट नहीं है। आधिकारिक नोटिस का पता डालें; संस्था की अपनी साइट हो तो यहीं नीचे "जाँचकर सूची में जोड़ें" दबाएँ',
+      'None of the sources is a government or checked site. Give the address of the official notice; if it is the site of the office itself, press "Check and add to the list" below',
     );
   for (const s of p.sources) {
     const h = hostOf(publicUrl(s.url) ?? '');
     if (!h)
       errors.push(
-        s.name || s.url ? `स्रोत "${s.name || s.url}" का पता सही नहीं है` : 'एक स्रोत में सिर्फ तारीख है; नोटिस का नाम और पता भी लिखें',
+        s.name || s.url ? `Source "${s.name || s.url}" has a wrong address` : 'One source has only a date; write the name and address of the notice too',
       );
-    else if (h === 'wa.me' || SHORTENERS.has(h)) errors.push(`स्रोत "${s.name || h}": छोटा किया हुआ लिंक (${h}) मना है, असली पता डालें`);
-    else if (!officialKind(h, listed)) warnings.push(`स्रोत "${s.name || h}": ${h} सरकारी पता या जाँची हुई सूची में नहीं है`);
-    old(h, `स्रोत "${s.name || h}"`);
+    else if (h === 'wa.me' || SHORTENERS.has(h)) errors.push(`Source "${s.name || h}": a shortened link (${h}) is not allowed, give the real address`);
+    else if (!officialKind(h, listed)) warnings.push(`Source "${s.name || h}": ${h} is not a government address and not in the checked list`);
+    old(h, `Source "${s.name || h}"`);
     if (h) {
       const u = publicUrl(s.url),
-        what = `स्रोत "${s.name || h}"`;
-      if (twoInOne(s.url)) warnings.push(`${what} के पते में दो पते जुड़े हुए लगते हैं; खोलकर देखें और एक ही पता रखें`);
-      if (frontDoor(u)) warnings.push(`${what} सिर्फ साइट का पहला पन्ना है; जिस नोटिस या पेज से जानकारी ली, उसी का पता डालें`);
-      if (u.startsWith('http://')) warnings.push(`${what} http:// है; https:// चलता हो तो वही डालें`);
+        what = `Source "${s.name || h}"`;
+      if (twoInOne(s.url)) warnings.push(`${what} seems to have two addresses joined together; open it and keep one`);
+      if (frontDoor(u)) warnings.push(`${what} is only the first page of the site; give the address of the notice or page where the information was taken from`);
+      if (u.startsWith('http://')) warnings.push(`${what} is http://; if https:// works, use that`);
     }
     if (!s.date) continue;
-    const what = `स्रोत "${s.name || h}": नोटिस पर छपी तारीख`;
-    if (!isDate(s.date)) errors.push(`${what} सही नहीं है: ${s.date}`);
-    else if (s.date < '2000-01-01') errors.push(`${what} (${dateHi(s.date)}) साल 2000 से पहले की है; साल जाँचें`);
-    else if (today && s.date > today) errors.push(`${what} (${dateHi(s.date)}) आगे की नहीं हो सकती`);
+    const what = `Source "${s.name || h}": date printed on the notice`;
+    if (!isDate(s.date)) errors.push(`${what} is not correct: ${s.date}`);
+    else if (s.date < '2000-01-01') errors.push(`${what} (${dateEn(s.date)}) is before the year 2000; check the year`);
+    else if (today && s.date > today) errors.push(`${what} (${dateEn(s.date)}) cannot be in the future`);
     else if (isDate(p.checkedOn) && s.date > p.checkedOn)
-      warnings.push(`${what} (${dateHi(s.date)}) मिलान की तारीख (${dateHi(p.checkedOn)}) के बाद की है; नोटिस से दोबारा मिलाएँ`);
+      warnings.push(`${what} (${dateEn(s.date)}) is after the day of checking (${dateEn(p.checkedOn)}); compare with the notice again`);
     else if (isDate(p.checkedOn) && s.date < `${p.checkedOn.slice(0, 4) - 3}${p.checkedOn.slice(4)}`)
-      warnings.push(`${what} (${dateHi(s.date)}) मिलान की तारीख (${dateHi(p.checkedOn)}) से 3 साल से ज़्यादा पुरानी है; साल जाँचें`);
+      warnings.push(`${what} (${dateEn(s.date)}) is more than 3 years older than the day of checking (${dateEn(p.checkedOn)}); check the year`);
   }
   if (bodyLinks(p.body).some((u) => /^mailto:/i.test(u) || hostOf(u) === 'wa.me'))
-    errors.push('पोस्ट के अंदर ईमेल या WhatsApp का लिंक नहीं चलता; पता सादे शब्दों में लिखें');
-  for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) old(hostOf(u), 'पोस्ट के अंदर का लिंक');
+    errors.push('A link to e-mail or WhatsApp does not work inside a post; write the address in plain words');
+  for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi)) old(hostOf(u), 'Link inside the post');
   for (const [u] of p.body.matchAll(/https?:\/\/[^\s)]+/gi))
-    if (SHORTENERS.has(hostOf(u))) errors.push(`पोस्ट के अंदर छोटा किया हुआ लिंक (${hostOf(u)}) है, असली पता डालें`);
-  for (const u of bodyLinks(p.body)) if (safeUrl(u) && !publicUrl(u)) errors.push(`पोस्ट के अंदर का यह पता सही नहीं है: ${u.slice(0, 80)}`);
+    if (SHORTENERS.has(hostOf(u))) errors.push(`There is a shortened link (${hostOf(u)}) inside the post, give the real address`);
+  for (const u of bodyLinks(p.body)) if (safeUrl(u) && !publicUrl(u)) errors.push(`This address inside the post is not correct: ${u.slice(0, 80)}`);
   // Official sites themselves still print addresses that belong to strangers now, so a copied line can carry one.
   for (const h of plainHosts(JSON.stringify(p).replace(/\\[nrt]/g, ' ')))
-    if (unsafe(h)) warnings.push(`पोस्ट में यह पता लिखा है: ${h}। ${unsafe(h)}, सादे अक्षरों में भी नहीं`);
+    if (unsafe(h)) warnings.push(`The post contains this address: ${h}. ${unsafe(h)}, not even in plain letters`);
   for (const l of [...p.links, ...p.sources])
     if (l.url && sharedHost(hostOf(l.url)) && !SHORTENERS.has(hostOf(l.url)))
-      warnings.push(`${l.url.slice(0, 90)}: इस साइट पर कोई भी अपना पेज या चैनल बना सकता है। खोलकर देखें कि यह सही संस्था का है`);
-  if (!isDate(p.checkedOn)) errors.push('आधिकारिक साइट से मिलान की तारीख भरें');
-  else if (today && p.checkedOn > today) errors.push('मिलान की तारीख आगे की नहीं हो सकती');
+      warnings.push(`${l.url.slice(0, 90)}: anybody can make a page or channel on this site. Open it and see that it belongs to the right office`);
+  if (!isDate(p.checkedOn)) errors.push('Fill in the day it was compared with the official site');
+  else if (today && p.checkedOn > today) errors.push('The day of checking cannot be in the future');
   for (const [k, n] of [
-    ['createdOn', 'पोस्ट की तारीख'],
-    ['publishedOn', 'छपने की तारीख'],
-    ['updatedOn', 'अपडेट की तारीख'],
+    ['createdOn', 'Date of the post'],
+    ['publishedOn', 'Date of publishing'],
+    ['updatedOn', 'Date of update'],
   ])
-    if (p[k] && !isDate(p[k])) errors.push(`${n} सही नहीं है`);
+    if (p[k] && !isDate(p[k])) errors.push(`${n} is not correct`);
   return { errors, warnings };
 }
 
@@ -594,10 +550,10 @@ export function loadPosts(dir, broken = null, cut = null) {
         try {
           data = JSON.parse(readFileSync(join(dir, f), 'utf8'));
         } catch (e) {
-          throw new Error(`${f}: फाइल पढ़ी नहीं जा सकी (${e.syscall ? e.code : e.message})`);
+          throw new Error(`${f}: the file could not be read (${e.syscall ? e.code : e.message})`);
         }
         const p = cleanPost(data);
-        if (p.slug + '.json' !== f) throw new Error(`${f}: फाइल का नाम और slug (${p.slug}) अलग हैं`);
+        if (p.slug + '.json' !== f) throw new Error(`${f}: the file name and the slug (${p.slug}) are different`);
         const gone = cut ? lost(data) : [];
         if (gone.length) cut(p.slug, gone, p.status !== 'published');
         return [p];
@@ -611,21 +567,21 @@ export function loadPosts(dir, broken = null, cut = null) {
 
 /** Where a post stands today. The browser repeats this with app.js, so an old build still shows the truth. */
 export function stage(p, today) {
-  if (p.cancelled) return { key: 'closed', text: 'भर्ती रद्द' };
+  if (p.cancelled) return { key: 'closed', text: 'Cancelled' };
   const { applyStart: a } = p.dates,
     e = lastDay(p.dates, today),
     fee = isLate(p.dates, today) ? 'Late Fee: ' : '';
   if (!['job', 'admission', 'yojana'].includes(p.type) || (!a && !e)) return null;
   if (isDate(a) && today < a)
-    return { key: 'soon', text: `${dateHi(a)}${p.tentative?.includes('applyStart') ? ' (संभावित)' : ''} से शुरू` };
+    return { key: 'soon', text: `${dateEn(a)}${p.tentative?.includes('applyStart') ? ' (expected)' : ''} onwards` };
   if (isDate(e)) {
     const n = daysBetween(today, e);
-    if (n < 0) return { key: 'closed', text: 'आवेदन बंद' };
-    if (n === 0) return { key: 'last', text: fee + 'आज आखिरी दिन' };
-    if (n <= 5) return { key: 'last', text: `${fee}${n} दिन बाकी` };
-    return { key: 'open', text: `${fee}${n} दिन बाकी` };
+    if (n < 0) return { key: 'closed', text: 'Form closed' };
+    if (n === 0) return { key: 'last', text: fee + 'Last day today' };
+    if (n <= 5) return { key: 'last', text: `${fee}${n} ${n === 1 ? 'day' : 'days'} left` };
+    return { key: 'open', text: `${fee}${n} days left` };
   }
-  return { key: 'open', text: 'आवेदन चालू' };
+  return { key: 'open', text: 'Form open' };
 }
 
 export const byNewest = (a, b) => (b.updatedOn || b.createdOn).localeCompare(a.updatedOn || a.createdOn) || a.slug.localeCompare(b.slug);

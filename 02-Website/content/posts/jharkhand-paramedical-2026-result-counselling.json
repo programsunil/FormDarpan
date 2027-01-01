@@ -6,10 +6,10 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "Jharkhand Paramedical Result 2026: काउंसलिंग की तारीखें",
-  "titleHi": "पारा-मेडिकल प्रवेश प्रतियोगिता परीक्षा 2026 (मैट्रिक और इंटर स्तर)",
+  "title": "Jharkhand Paramedical Result 2026: counselling dates",
+  "subtitle": "Para-Medical Entrance Competitive Examination 2026 (Matric and Inter level)",
   "shortTitle": "Jharkhand Paramedical Result 2026",
-  "org": "झारखंड संयुक्त प्रवेश प्रतियोगिता परीक्षा पर्षद (JCECEB)",
+  "org": "Jharkhand Combined Entrance Competitive Examination Board (JCECEB)",
   "advtNo": "05/26-135",
   "state": "jharkhand",
   "quals": [
@@ -18,7 +18,7 @@
   ],
   "exam": "jceceb-paramedical-2026",
   "totalPosts": null,
-  "summary": "झारखंड पारा-मेडिकल प्रवेश परीक्षा 2026 (13 दिसंबर) का Result आ गया है। काउंसलिंग के पहले राउंड का Registration 27 दिसंबर को बंद हो गया। Registration की अगली तारीखें: दूसरा राउंड 4 से 7 जनवरी 2027, तीसरा राउंड 18 से 21 जनवरी 2027।",
+  "summary": "The result of the Jharkhand Para-Medical entrance exam 2026 (13 December) is out. Registration for the first round of counselling closed on 27 December. The next registration dates are 4 to 7 January 2027 for the second round and 18 to 21 January 2027 for the third round.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -31,29 +31,29 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "पहला राउंड: Registration और पसंद भरना",
-      "text": "23 से 27 दिसंबर 2026, शाम 5 बजे तक (बंद)"
+      "label": "First round: registration and choice filling",
+      "text": "23 to 27 December 2026, until 5 pm (closed)"
     },
     {
-      "label": "दूसरा राउंड: Registration और पसंद भरना",
-      "text": "4 से 7 जनवरी 2027, शाम 5 बजे तक"
+      "label": "Second round: registration and choice filling",
+      "text": "4 to 7 January 2027, until 5 pm"
     },
     {
-      "label": "तीसरा (आखिरी) राउंड: Registration और पसंद भरना (आखिरी दिन का समय Notice में नहीं लिखा)",
-      "text": "18 से 21 जनवरी 2027"
+      "label": "Third (last) round: registration and choice filling (the notice gives no time for the last day)",
+      "text": "18 to 21 January 2027"
     }
   ],
   "fees": [
     {
-      "label": "सामान्य, EWS, BC-I और BC-II",
+      "label": "General, EWS, BC-I and BC-II",
       "amount": "₹400"
     },
     {
-      "label": "SC, ST और सभी वर्ग की महिलाएँ",
+      "label": "SC, ST and women of all categories",
       "amount": "₹250"
     }
   ],
-  "feeNote": "यह काउंसलिंग की Fee है। क्रेडिट कार्ड, डेबिट कार्ड, नेट बैंकिंग या UPI से जमा होती है और वापस नहीं होती।",
+  "feeNote": "This is the counselling fee. It is paid by credit card, debit card, net banking or UPI and is not returned.",
   "age": {
     "asOn": "",
     "maxOn": "",
@@ -63,124 +63,105 @@
   },
   "tables": [
     {
-      "title": "तीनों राउंड की तारीखें",
+      "title": "Dates of all three rounds",
       "head": [
-        "काम",
-        "पहला राउंड",
-        "दूसरा राउंड",
-        "तीसरा राउंड"
+        "What",
+        "First round",
+        "Second round",
+        "Third round"
       ],
       "rows": [
         [
-          "खाली सीटों की सूची",
-          "नहीं लिखी",
-          "4 जनवरी 2027",
-          "18 जनवरी 2027"
+          "List of vacant seats",
+          "Not given",
+          "4 January 2027",
+          "18 January 2027"
         ],
         [
-          "Registration और पसंद भरना",
-          "23 से 27 दिसंबर 2026 (शाम 5 बजे तक)",
-          "4 से 7 जनवरी 2027 (शाम 5 बजे तक)",
-          "18 से 21 जनवरी 2027"
+          "Registration and choice filling",
+          "23 to 27 December 2026 (until 5 pm)",
+          "4 to 7 January 2027 (until 5 pm)",
+          "18 to 21 January 2027"
         ],
         [
-          "भरी हुई पसंद में सुधार",
-          "27 दिसंबर, शाम 5:01 से रात 11:59",
-          "7 जनवरी, शाम 5:01 से रात 11:59",
-          "22 जनवरी 2027"
+          "Correction of filled choices",
+          "27 December, 5:01 pm to 11:59 pm",
+          "7 January, 5:01 pm to 11:59 pm",
+          "22 January 2027"
         ],
         [
-          "सीट का अस्थायी पत्र",
-          "28 दिसंबर से 2 जनवरी 2027",
-          "8 से 16 जनवरी 2027",
-          "24 से 31 जनवरी 2027"
+          "Provisional seat letter",
+          "28 December to 2 January 2027",
+          "8 to 16 January 2027",
+          "24 to 31 January 2027"
         ],
         [
-          "कागज़ों की जाँच और एडमिशन",
-          "29 दिसंबर से 2 जनवरी 2027",
-          "9 से 16 जनवरी 2027",
-          "25 से 31 जनवरी 2027"
+          "Document check and admission",
+          "29 December to 2 January 2027",
+          "9 to 16 January 2027",
+          "25 to 31 January 2027"
         ]
       ]
     }
   ],
   "selection": [],
   "howTo": [
-    "JCECEB की Website का \"Download\" Page खोलें। सबसे ऊपर इंटर स्तर और मैट्रिक स्तर के Result की अलग-अलग PDF हैं। अपने स्तर की PDF खोलकर अपना रोल नंबर खोजें। (Notice में \"Result\" वाला हिस्सा लिखा है, पर 27 दिसंबर की सुबह तक वहाँ इस परीक्षा का नाम नहीं था।)",
-    "JCECEB के Home Page पर \"Click Here for All Online Counselling - 2026\" वाला Link खोलें, वहाँ Para-Medical के सामने \"Click Here\" दबाएँ और Registration करें।",
-    "कॉलेज और कोर्स अपनी पसंद के क्रम में भरें। गिनती की कोई सीमा नहीं है। पर्षद की सलाह है कि जहाँ-जहाँ एडमिशन लेना चाहें, वे सारे विकल्प ज़्यादा से ज़्यादा भरें।",
-    "काउंसलिंग Fee Online जमा करें।",
-    "सीट मिलने पर पत्र निकालें और तय तारीख के अंदर असली कागज़ लेकर उसी कॉलेज में एडमिशन कराएँ।"
+    "Open the \"Download\" page of the JCECEB website. At the top there are separate result PDFs for the Inter level and the Matric level. Open the PDF of your level and search for your roll number. (The notice speaks of the \"Result\" section, but until the morning of 27 December this exam was not listed there.)",
+    "On the JCECEB home page open the link \"Click Here for All Online Counselling - 2026\", press \"Click Here\" in front of Para-Medical there and register.",
+    "Fill in the colleges and courses in the order of your choice. There is no limit on the number. The board advises you to fill as many options as possible, for all the places where you want admission.",
+    "Pay the counselling fee online.",
+    "When you get a seat, take out the letter and take admission in that college with your original papers within the fixed dates."
   ],
   "documents": [
-    "सभी ज़रूरी प्रमाणपत्रों की असली कॉपी। न दिखाने पर एडमिशन नहीं मिलेगा।",
-    "प्रमाणपत्रों के प्रारूप JCECEB की Website के \"Download\" हिस्से और सूचना-विवरणिका में हैं।"
+    "Originals of all necessary certificates. If you do not show them, you do not get admission.",
+    "The formats of the certificates are in the \"Download\" section of the JCECEB website and in the prospectus."
   ],
-  "body": "## ये बातें ध्यान रखें\n- सीट उन्हीं को मिलेगी जिनके अंक शून्य से ज़्यादा हैं। क्रम अंक और भरी हुई पसंद से बनेगा।\n- तय समय में एडमिशन नहीं कराया तो सीट अपने आप रद्द हो जाएगी।\n- पहले या दूसरे राउंड में एडमिशन ले चुके हैं और कॉलेज या कोर्स बदलना है, तो अगले राउंड में शामिल हो सकते हैं। नई सीट मिली तो पुराना एडमिशन अपने आप रद्द हो जाएगा और नई सीट पर ही एडमिशन लेना होगा।\n\n## D.Pharm वालों के लिए\nपर्षद ने फार्मेसी परिषद से एडमिशन की Last Date 31 जनवरी 2027 तक बढ़ाने को कहा है। जवाब आने के बाद ही Diploma इन फार्मेसी की सीटों पर आगे की कार्रवाई होगी।\n\n## मदद\nपर्षद का फोन 9264473891, ईमेल jceceboard@gmail.com",
-  "en": {
-    "title": "Jharkhand Paramedical Result 2026: counselling dates",
-    "org": "Jharkhand Combined Entrance Competitive Examination Board (JCECEB)",
-    "lead": "The result of the Jharkhand Para-Medical entrance exam 2026 (13 December) is out. Registration for the first round of counselling closed on 27 December. The next registration dates are 4 to 7 January 2027 for the second round and 18 to 21 January 2027 for the third round.",
-    "points": [
-      "To see the result, open the \"Download\" page of the JCECEB website. At the top there are separate PDF files for the Inter level and the Matric level. Open the PDF of your level and search for your roll number. The notice speaks of the \"Result\" section, but till the morning of 27 December this exam was not listed there.",
-      "Second round: the list of vacant seats comes on 4 January 2027. Registration and choice filling run from 4 January to 5 pm on 7 January 2027. Choices can be corrected on 7 January from 5:01 pm to 11:59 pm. The provisional seat letter comes from 8 to 16 January 2027, and document checking and admission are from 9 to 16 January 2027.",
-      "Third and last round: the list of vacant seats comes on 18 January 2027. Registration and choice filling run from 18 to 21 January 2027 (the notice gives no closing time for the last day), and choices can be corrected on 22 January 2027. The provisional seat letter comes from 24 to 31 January 2027, and document checking and admission are from 25 to 31 January 2027.",
-      "First round: registration is closed. The provisional seat letter is given from 28 December to 2 January 2027, and document checking and admission are from 29 December to 2 January 2027. If you missed this round, you can take part in the second or third round, where the remaining seats are given.",
-      "The counselling fee is ₹400 for General, EWS, BC-I and BC-II, and ₹250 for SC, ST and women of all categories. It is paid by credit card, debit card, net banking or UPI and is not returned.",
-      "On the JCECEB home page open the link \"Click Here for All Online Counselling - 2026\", press \"Click Here\" next to Para-Medical and register. Then fill the colleges and courses in the order of your choice and pay the fee online.",
-      "There is no limit on the number of choices. The board advises you to fill as many options as possible, for all the places where you want admission.",
-      "Seats are given only to those whose marks are more than zero. The order is decided by the marks and the choices filled.",
-      "When you get a seat, print the letter and go to that college with your original papers within the fixed dates. If you do not take admission in time, the seat is cancelled automatically. If you do not show the original certificates, you will not get admission. The formats of the certificates are in the \"Download\" section of the JCECEB website and in the prospectus.",
-      "If you have already taken admission in the first or second round and want to change the college or course, you can join the next round. But if you get a new seat, the old admission is cancelled automatically and you must take admission on the new seat.",
-      "For D.Pharm, the board has asked the pharmacy council to extend the last date of admission to 31 January 2027. Further action on the Diploma in Pharmacy seats will be taken only after the reply comes.",
-      "Objections to the answer key are closed. The time ended on 16 December 2026, and the board did not receive any objection. For help, the phone number of the board is 9264473891 and the email is jceceboard@gmail.com."
-    ]
-  },
+  "body": "## Keep these points in mind\n- Seats are given only to those whose marks are more than zero. The order is decided by the marks and the choices filled.\n- If you do not take admission in the fixed time, the seat is cancelled automatically.\n- If you have already taken admission in the first or second round and want to change the college or course, you can join the next round. If you get a new seat, the old admission is cancelled automatically and you must take admission on the new seat.\n\n## For D.Pharm\nThe board has asked the pharmacy council to extend the last date of admission to 31 January 2027. Further action on the Diploma in Pharmacy seats will be taken only after the reply comes.\n\n## Help\nPhone of the board 9264473891, email jceceboard@gmail.com",
   "links": [
     {
       "kind": "result",
-      "label": "Result की PDF (JCECEB का Download Page)",
+      "label": "Result PDF (Download page of JCECEB)",
       "url": "https://jceceb.jharkhand.gov.in/Links/download.aspx",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Online काउंसलिंग (JCECEB)",
+      "label": "Online counselling (JCECEB)",
       "url": "https://cap.jceceb.co.in/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "Notice, 21 दिसंबर 2026 (PDF)",
+      "label": "Notice, 21 December 2026 (PDF)",
       "url": "https://jceceb.jharkhand.gov.in/IMP_l/1478.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "JCECEB की Website",
+      "label": "JCECEB website",
       "url": "https://jceceb.jharkhand.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "पहला राउंड छूट गया तो?",
-      "a": "दूसरे राउंड की तारीख 4 से 7 जनवरी और तीसरे की 18 से 21 जनवरी 2027 है। उनमें बची हुई सीटें मिलती हैं।"
+      "q": "What if I missed the first round?",
+      "a": "The dates are 4 to 7 January for the second round and 18 to 21 January 2027 for the third. The remaining seats are given in them."
     },
     {
-      "q": "क्या Answer Key पर अब भी आपत्ति कर सकते हैं?",
-      "a": "नहीं। आपत्ति का समय 16 दिसंबर 2026 को खत्म हो गया और पर्षद को कोई आपत्ति नहीं मिली।"
+      "q": "Can I still object to the answer key?",
+      "a": "No. The time for objections ended on 16 December 2026, and the board did not receive any objection."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "JCECEB की सूचना 05/26-135, 21-12-2026",
+      "name": "JCECEB notice 05/26-135, 21-12-2026",
       "url": "https://jceceb.jharkhand.gov.in/IMP_l/1478.pdf",
       "date": "2026-12-21"
     },
     {
-      "name": "JCECEB का Download पेज (रिजल्ट की PDF)",
+      "name": "JCECEB Download page (result PDF)",
       "url": "https://jceceb.jharkhand.gov.in/Links/download.aspx"
     }
   ],
@@ -193,7 +174,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "तीसरे राउंड के आखिरी दिन का समय Notice में नहीं लिखा है, यह जोड़ा।"
+      "text": "Added that the notice gives no time for the last day of the third round."
     }
   ]
 }

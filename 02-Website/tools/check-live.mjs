@@ -11,10 +11,10 @@ import { plain } from '../src/lib/util.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PHONE = 'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36';
 const WAYS = {
-  कंप्यूटर: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' },
-  मोबाइल: { 'User-Agent': PHONE },
-  'Google से आया': { 'User-Agent': PHONE, Referer: 'https://www.google.com/' },
-  'Google खुद': { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
+  computer: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' },
+  mobile: { 'User-Agent': PHONE },
+  'coming from Google': { 'User-Agent': PHONE, Referer: 'https://www.google.com/' },
+  'Google itself': { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
 };
 const PRIVATE = ['/.git/config', '/data/admin.json', '/site.config.json', '/admin/', '/wp-login.php', '/_worker.js', '/_headers', '/default.php'];
 /** The trial addresses of the two hosts we have a guide for. */
@@ -51,10 +51,10 @@ export async function checkLive({
   const sentFile = join(root, 'data', 'sent.json'),
     sent = existsSync(sentFile) ? JSON.parse(readFileSync(sentFile, 'utf8')).files : null,
     markOf = (f) => (sent ? sent[f][0] : sha256(readFileSync(join(dir, f))));
-  if (!sent && !existsSync(dir + '.build-files.json')) throw new Error('पहले live फोल्डर तैयार करें (node tools/publish.mjs)');
+  if (!sent && !existsSync(dir + '.build-files.json')) throw new Error('First prepare the live folder (node tools/publish.mjs)');
   if (!sent)
     note.push(
-      'इस कंप्यूटर से भेजने का रिकॉर्ड नहीं है, इसलिए तैयार फोल्डर से मिलाया। आखिरी बार भेजना पूरा न हुआ हो तो फर्क दिखना हैक नहीं है।',
+      'There is no record of sending from this computer, so the prepared folder was used for comparing. If the last sending was not finished, a difference does not mean a hack.',
     );
   const made = sent ? Object.keys(sent) : JSON.parse(readFileSync(dir + '.build-files.json', 'utf8')),
     list = made.filter((f) => !NOT_SERVED.has(f));
@@ -81,45 +81,45 @@ export async function checkLive({
       soft.add(m);
       tell(bad, m);
     },
-    busy = () => hold('होस्टिंग ने एक साथ बहुत सारे सवाल रोक दिए (429)। यह अक्सर हैक नहीं होता; 15 मिनट बाद दोबारा जाँचें।'),
+    busy = () => hold('The hosting refused because there were too many questions at once (429). Often this is not a hack; check again after 15 minutes.'),
     waiting = (where) => {
-      hold(`${where}: हमारे पेज की जगह "${WAITING}" लिखा पन्ना आया`);
+      hold(`${where}: a page with "${WAITING}" came instead of our page`);
       hold(
-        'यह होस्टिंग का अपना पन्ना हो सकता है, या किसी हैकर का नकली पन्ना। ' +
+        'This can be a page of the hosting itself, or a false page of a hacker. ' +
           (base.endsWith('.hostingersite.com')
-            ? 'इस परीक्षण वाले पते पर CDN बंद नहीं किया जा सकता; 15 मिनट बाद दोबारा जाँचें।'
-            : 'होस्टिंग के पैनल में देखें कि CDN बंद है, फिर दोबारा जाँचें। CDN बंद होने पर भी यही आए तो इसे हैक मानें।'),
+            ? 'The CDN cannot be switched off on this trial address; check again after 15 minutes.'
+            : 'See in the panel of the hosting that the CDN is off, then check again. If the same comes with the CDN off, take it as a hack.'),
       );
     };
   let asked = 0,
     looked = 0;
   try {
-    await get('/', WAYS['मोबाइल']);
+    await get('/', WAYS['mobile']);
   } catch {
     return {
       ok: false,
       asked: 1,
       looked: 0,
-      bad: [`${base} खुली ही नहीं। तीन बातें देखें: इंटरनेट चालू है, सेटिंग में पता सही लिखा है, और साइट एक बार लाइव भेजी जा चुकी है।`],
+      bad: [`${base} did not open at all. Look at three things: the internet is on, the address in Settings is correct, and the site was sent live once.`],
       note,
     };
   }
 
   const headers = (h, path, isPage) => {
     if (h.get('refresh'))
-      tell(bad, `${path}: सर्वर लोगों को अपने-आप कहीं और भेज रहा है (Refresh: ${plain(h.get('refresh')).slice(0, 80)})`);
+      tell(bad, `${path}: the server sends people somewhere else by itself (Refresh: ${plain(h.get('refresh')).slice(0, 80)})`);
     if (h.get('set-cookie'))
-      tell(bad, `कुकी रखी जा रही है, हमारी साइट कोई कुकी नहीं रखती: ${plain(h.get('set-cookie').split('=')[0]).slice(0, 40)}`);
+      tell(bad, `A cookie is being set, our site sets no cookie: ${plain(h.get('set-cookie').split('=')[0]).slice(0, 40)}`);
     // A page kept for long goes on showing an old last date, and nothing we send later can call it back.
     if ((isPage || path === '/sw.js') && kept(h.get('cache-control') || '') > 3600)
-      tell(bad, `पेज ब्राउज़र में बहुत देर तक रखा जाएगा, इसलिए नई तारीखें पाठक तक नहीं पहुँचेंगी (Cache-Control: ${plain(h.get('cache-control')).slice(0, 60)})`);
-    if (real && /noindex|none/i.test(h.get('x-robots-tag') || '')) tell(bad, 'सर्वर Google को साइट दिखाने से मना कर रहा है (X-Robots-Tag)');
+      tell(bad, `The browser will keep the page for a very long time, so new dates will not reach the reader (Cache-Control: ${plain(h.get('cache-control')).slice(0, 60)})`);
+    if (real && /noindex|none/i.test(h.get('x-robots-tag') || '')) tell(bad, 'The server forbids Google to show the site (X-Robots-Tag)');
     if (isPage)
       for (const [k, v] of Object.entries(headersFor(site, path))) {
         const got = h.get(k);
-        if (!got) tell(bad, `सुरक्षा हेडर नहीं मिला: ${k}`);
+        if (!got) tell(bad, `Security header not found: ${k}`);
         else if (k === 'Content-Security-Policy' ? !sameRule(got, v) : got.trim() !== v)
-          tell(k === 'Content-Security-Policy' ? bad : note, `सुरक्षा हेडर अलग है: ${k}`);
+          tell(k === 'Content-Security-Policy' ? bad : note, `Security header is different: ${k}`);
       }
   };
   const check = async (f) => {
@@ -127,7 +127,7 @@ export async function checkLive({
       want = markOf(f),
       path = '/' + f.replace(/index\.html$/, '');
     looked++;
-    for (const [way, h] of Object.entries(isPage ? WAYS : { कंप्यूटर: WAYS['कंप्यूटर'] })) {
+    for (const [way, h] of Object.entries(isPage ? WAYS : { computer: WAYS.computer })) {
       asked++;
       try {
         const r = await get(path, h);
@@ -141,7 +141,7 @@ export async function checkLive({
           continue;
         }
         if (r.status !== 200) {
-          bad.push(`${path} (${way}): ${r.status} आया, पेज नहीं खुला`);
+          bad.push(`${path} (${way}): ${r.status} came, the page did not open`);
           continue;
         }
         if (sha256(body) !== want) {
@@ -150,11 +150,11 @@ export async function checkLive({
             !real &&
             base.endsWith('.hostingersite.com') &&
             (f.endsWith('.png') || (f === 'robots.txt' && body.toString().trim().split(/\s*\n\s*/).join('|') === TRIAL_ROBOTS));
-          (known ? note : bad).push(`${path} (${way}): हमारी बनाई फाइल से अलग है`);
+          (known ? note : bad).push(`${path} (${way}): different from the file we built`);
         }
         headers(r.headers, path, isPage);
       } catch (e) {
-        bad.push(`${path} (${way}): नहीं खुला (${e.message})`);
+        bad.push(`${path} (${way}): did not open (${e.message})`);
       }
     }
   };
@@ -168,7 +168,7 @@ export async function checkLive({
   try {
     const lost = markOf('404.html'),
       read = async (p) => {
-        const r = await get(p, WAYS['मोबाइल']),
+        const r = await get(p, WAYS['mobile']),
           body = Buffer.from(await r.arrayBuffer());
         // Only this one answer is left out, never the whole check: else one false waiting page would hide the rest.
         if (r.status === 429) return busy();
@@ -177,13 +177,13 @@ export async function checkLive({
       };
     const none = await read(`/aisa-koi-page-nahin-${Math.floor(pick() * 1e9)}/`);
     if (none && (none.code !== 404 || !none.same))
-      bad.push(`जो पेज है ही नहीं उस पर भी कुछ और खुल रहा है (${none.code})। हैक हुई साइट में ऐसे ही नकली पेज दिखते हैं।`);
-    const gone = await get('/assets/nahin.0123456789.css', WAYS['मोबाइल']);
+      bad.push(`Something opens even for a page that does not exist (${none.code}). This is how false pages look on a hacked site.`);
+    const gone = await get('/assets/nahin.0123456789.css', WAYS['mobile']);
     if (gone.status !== 200 && kept(gone.headers.get('cache-control') || '') > 3600)
-      bad.push('जो फाइल है ही नहीं उसका जवाब भी ब्राउज़र लंबे समय तक रखेगा; भेजते समय पेज बिना डिज़ाइन के अटक सकते हैं');
+      bad.push('The browser would also keep for a long time the answer for a file that does not exist; during a sending, pages can get stuck without their design');
     for (const p of PRIVATE) {
       const r = await read(p);
-      if (r?.code === 200 && !r.same) bad.push(`${p}: यह पता खुलना नहीं चाहिए`);
+      if (r?.code === 200 && !r.same) bad.push(`${p}: this address must not open`);
     }
     // Both side doors are tried in every way: a changed one is often shown to phones or to people from Google only.
     const host = new URL(base).host,
@@ -198,8 +198,8 @@ export async function checkLive({
         r = await door(from, h),
         to = goes(r, from);
       if (r.status === 429) busy();
-      else if (to && !ours.has(to.host)) bad.push(`${from} (${way}): किसी और की साइट पर भेज रहा है: ${plain(to.host).slice(0, 80)}`);
-      else if (to?.protocol !== 'https:') tell(bad, 'http:// वाला पता https:// पर नहीं भेज रहा');
+      else if (to && !ours.has(to.host)) bad.push(`${from} (${way}): leads to the site of somebody else: ${plain(to.host).slice(0, 80)}`);
+      else if (to?.protocol !== 'https:') tell(bad, 'The http:// address does not lead to https://');
     }
     if (real && !host.startsWith('www.')) {
       const www = base.replace('https://', 'https://www.'),
@@ -208,39 +208,39 @@ export async function checkLive({
         const r = await door(from, h).catch(() => null),
           to = r && goes(r, from),
           body = r?.status === 200 ? Buffer.from(await r.arrayBuffer()) : null;
-        if (!r) tell(note, `${www} नहीं खुला। जो लोग www लिखकर आएँगे वे साइट तक नहीं पहुँचेंगे।`);
+        if (!r) tell(note, `${www} did not open. People who type www will not reach the site.`);
         else if (r.status === 429) busy();
-        else if (to && !ours.has(to.host)) bad.push(`${www} (${way}): किसी और की साइट पर भेज रहा है: ${plain(to.host).slice(0, 80)}`);
+        else if (to && !ours.has(to.host)) bad.push(`${www} (${way}): leads to the site of somebody else: ${plain(to.host).slice(0, 80)}`);
         else if (to?.href === base + '/privacy-policy/') continue;
         else if (to || (body && sha256(body) === markOf('privacy-policy/index.html')))
-          tell(note, `${www} मुख्य पते पर नहीं भेज रहा, इसलिए साइट दो पतों पर दिखेगी।`);
+          tell(note, `${www} does not lead to the main address, so the site will be seen at two addresses.`);
         else if (body?.includes(WAITING)) waiting(`${www} (${way})`);
-        else if (body) bad.push(`${www} (${way}): हमारा पेज नहीं, कुछ और खुल रहा है`);
-        else tell(note, `${www} नहीं खुला (${r.status})। जो लोग www लिखकर आएँगे वे साइट तक नहीं पहुँचेंगे।`);
+        else if (body) bad.push(`${www} (${way}): something else opens, not our page`);
+        else tell(note, `${www} did not open (${r.status}). People who type www will not reach the site.`);
       }
     }
   } catch (e) {
-    bad.push('बाकी जाँच पूरी नहीं हुई: ' + e.message);
+    bad.push('The rest of the check was not finished: ' + e.message);
   }
 
   if (real && bad.length && bad.every((x) => /^\/\S+\.png \(/.test(x)))
-    note.push('सिर्फ तस्वीरें अलग हैं। पहले देखें कि होस्टिंग का CDN बंद है, क्योंकि वह तस्वीरें अपने-आप छोटी कर देता है।');
+    note.push('Only pictures are different. First see that the CDN of the hosting is off, because it makes pictures smaller by itself.');
 
   // A stolen GitHub login shows up as files there that we never made.
   if (existsSync(join(dir, '.git'))) {
     const planted = plantedIn(dir);
     if (planted.length) {
-      bad.push(`live फोल्डर की git सेटिंग में ऐसी चीज़ है जो हमने नहीं डाली: ${planted.join(', ')}`);
+      bad.push(`The git settings of the live folder have something we did not put there: ${planted.join(', ')}`);
       return { ok: false, asked, looked, bad, note };
     } // git is not started with such settings
     const got = git(['fetch', '-q'], dir),
       all = new Map(made.map((f) => [f, sent ? sent[f][1] : readFileSync(join(dir, f))])),
       t = got.code ? null : compareTree(git, dir, '@{u}', all);
-    if (!t) note.push('GitHub की कॉपी से मिलान नहीं हो पाया: ' + plain(got.out.trim()).slice(0, 200));
+    if (!t) note.push('Could not compare with the copy on GitHub: ' + plain(got.out.trim()).slice(0, 200));
     else {
-      if (t.extra.length) bad.push(`GitHub पर ऐसी फाइलें हैं जो हमने नहीं बनाईं: ${t.extra.slice(0, 10).join(', ')}`);
+      if (t.extra.length) bad.push(`GitHub has files that we did not make: ${t.extra.slice(0, 10).join(', ')}`);
       if (t.changed.length || t.missing.length)
-        bad.push(`GitHub की कॉपी हमारी कॉपी से अलग है: ${[...t.changed, ...t.missing].slice(0, 10).join(', ')}`);
+        bad.push(`The copy on GitHub is different from our copy: ${[...t.changed, ...t.missing].slice(0, 10).join(', ')}`);
     }
   }
   return { ok: !bad.length, unfinished: bad.length > 0 && bad.every((x) => soft.has(x)), asked, looked, bad, note };
@@ -251,7 +251,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     // --base: the trial address of the host, before the real one is connected. Only such an address is taken.
     const i = process.argv.indexOf('--base'),
       base = i > 0 ? process.argv[i + 1] : undefined;
-    if (i > 0 && !TRIAL.test(base ?? '')) throw new Error('--base में https://कुछ-नाम.pages.dev या https://कुछ-नाम.hostingersite.com जैसा पता दें');
+    if (i > 0 && !TRIAL.test(base ?? '')) throw new Error('Give --base an address such as https://some-name.pages.dev or https://some-name.hostingersite.com');
     const r = await checkLive({ base }),
       log = join(ROOT, 'data', 'releases.jsonl');
     if (existsSync(log))
@@ -259,24 +259,24 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         log,
         JSON.stringify({
           at: new Date().toISOString(),
-          what: 'जाँचा',
+          what: 'checked',
           url: base ?? 'site',
           ok: r.ok,
           looked: r.looked,
           bad: r.bad.length,
         }) + '\n',
       );
-    r.note.forEach((x) => console.log('ध्यान दें: ' + x));
+    r.note.forEach((x) => console.log('Note: ' + x));
     console.log(
       r.ok
-        ? `जाँचे गए सभी ${r.looked} पेज और फाइलें ठीक हैं (${r.asked} बार देखा)। हर बार अलग पेज चुने जाते हैं।\nकिसी ने बिल्कुल नए पते पर पेज जोड़ा हो तो वह यहाँ नहीं दिखेगा; उसके लिए Google Search Console में "Pages" और "Security issues" भी देखें।`
+        ? `All ${r.looked} pages and files that were checked are fine (looked ${r.asked} times). Other pages are chosen each time.\nIf somebody added a page under a completely new address, it is not seen here; for that, also look at "Pages" and "Security issues" in Google Search Console.`
         : r.unfinished
-          ? `जाँच पूरी नहीं हुई, इसलिए अभी न ठीक कह सकते हैं न खराब:\n${r.bad.slice(0, 30).join('\n')}\n\n15 मिनट बाद दोबारा जाँचें। दूसरी बार भी यही आए तो Claude को दिखाएँ।`
-          : `गड़बड़ी मिली:\n${r.bad.slice(0, 30).join('\n')}\n\nअभी-अभी भेजा है तो 5 मिनट बाद दोबारा जाँचें। फिर भी यही आए तो 06-Security की "हैक हो जाए तो" गाइड खोलें।`,
+          ? `The check was not finished, so it can be called neither fine nor bad now:\n${r.bad.slice(0, 30).join('\n')}\n\nCheck again after 15 minutes. If the same comes the second time, show it to Claude.`
+          : `Trouble found:\n${r.bad.slice(0, 30).join('\n')}\n\nIf you have sent it just now, check again after 5 minutes. If the same still comes, open the guide "If you are hacked" in 06-Security.`,
     );
     process.exitCode = r.ok ? 0 : 1;
   } catch (e) {
-    console.error('जाँच नहीं हुई: ' + e.message);
+    console.error('The check did not run: ' + e.message);
     process.exitCode = 1;
   }
 }

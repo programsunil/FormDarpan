@@ -1,78 +1,78 @@
-# मेरे सुझाव: बेहतर से भी बेहतर
+# My Suggestions: Even Better Than Better
 
-रिसर्च पढ़ने के बाद जो करने लायक लगा, वह यहाँ काम के क्रम में है। हर बात का सबूत [01-Research](../01-Research/) में है।
+What Seemed Worth Doing After Reading The Research Is Here In Order Of Work. The Proof Of Every Point Is In [01-Research](../01-Research/).
 
-## सबसे पहले ये पाँच
+## These Five First Of All
 
-1. **नाम अपना रखें।** "Sarkari Result" नाम पर दो पक्षों का मुकदमा चल रहा है और मिलते नाम वाले एक डोमेन का मालिकाना अक्टूबर 2026 में छिन चुका है। साइट का नाम अब **फॉर्म दर्पण / FormDarpan** है ([जाँच और खरीदने के कदम](../03-Hosting/01-naam-aur-domain.md))।
-2. **बिहार से शुरू करें।** यहाँ मुकाबले की साइटें छोटी हैं। BPSC, BSSC, BTSC, CSBC, BPSSC और बिहार बोर्ड पहले; साथ में SSC और रेलवे।
-3. **साइट अभी की 49 पोस्ट से खोल सकते हैं (28 दिसंबर 2026)। AdSense 30 से 50 पूरी पोस्ट होने पर ही माँगें, यानी साइट ऑनलाइन होते ही रास्ता खुला है।** [15 ड्राफ्ट](../04-Updates/03-taiyar-draft.md) और हैं, जो अनुमति या साइट की जाँच पर रुके हैं। छापने से पहले हर एक की तारीख नोटिस से दोबारा मिलाएँ। साइट जितनी जल्दी खुलेगी, Google उसे उतनी जल्दी पहचानना शुरू करेगा। 500 हल्के पेज से Google सज़ा देता है, 50 पूरे पेज से भरोसा बनता है।
-4. **Telegram और WhatsApp चैनल पहले दिन से।** बड़ी साइटों पर ज़्यादातर लोग नाम याद करके सीधे आते हैं। पर सिर्फ एक चैनल के भरोसे न रहें: जून 2026 में भारत में Telegram करीब एक हफ्ते बंद रहा और जुलाई में उसके लिंक 19 घंटे नहीं चले। हर संदेश में साइट का पता ज़रूर हो।
-5. **बोर्ड रिज़ल्ट का पेज फरवरी तक तैयार रखें।** मार्च के आखिर में सबसे ज़्यादा भीड़ आती है।
+1. **Keep Your Own Name.** A Case Between Two Parties Is Going On Over The Name "Sarkari Result", And The Ownership Of A Domain With A Similar Name Was Taken Away In October 2026. The Site's Name Is Now **FormDarpan** ([Check And Steps To Buy](../03-Hosting/01-naam-aur-domain.md)).
+2. **Start From Bihar.** The Competing Sites Here Are Small. BPSC, BSSC, BTSC, CSBC, BPSSC And Bihar Board First; Along With Them SSC And Railway.
+3. **You Can Open The Site With The Present 49 Posts (28 December 2026). Ask For AdSense Only When There Are 30 To 50 Full Posts, That Is, The Way Is Open As Soon As The Site Is Online.** There Are [15 Drafts](../04-Updates/03-taiyar-draft.md) More, Which Are Held For Permission Or A Check Of The Site. Before Publishing, Match The Date Of Each With The Notice Again. The Sooner The Site Opens, The Sooner Google Starts Recognising It. Google Punishes 500 Light Pages; 50 Full Pages Build Trust.
+4. **Telegram And WhatsApp Channels From The First Day.** On Big Sites Most People Come Directly By Remembering The Name. But Do Not Depend On Only One Channel: In June 2026 Telegram Was Shut In India For About A Week And In July Its Links Did Not Work For 19 Hours. Every Message Must Have The Site's Address.
+5. **Keep The Board Result Page Ready By February.** The Biggest Crowd Comes At The End Of March.
 
-## हमारी साइट में जो बाकी जगह कम मिलता है
+## What Our Site Has That Is Found Less Elsewhere
 
-| चीज़ | फायदा |
+| Thing | Benefit |
 |---|---|
-| हर पोस्ट पर असली नोटिस का लिंक और मिलान की तारीख | लोगों की सबसे बड़ी शिकायत झूठे alert हैं |
-| **मेरे लिए कौन-सी भर्ती है** | जन्मतिथि और पढ़ाई से छाँटता है; जानकारी फोन से बाहर नहीं जाती |
-| "फॉर्म छूटने वाले हैं" वाली सूची | आखिरी तारीख के क्रम में, अपने-आप |
-| उम्र कैलकुलेटर, फोटो छोटा करने का टूल | फॉर्म भरते समय दोबारा आने की वजह |
-| हर परीक्षा का पक्का पेज | हर साल वही पता, इसलिए भरोसा जुड़ता जाता है |
-| सरकारी लिंक की हफ्ते वाली जाँच | लिंक किसी और साइट पर जाने लगे तो आपको पहले पता चलेगा |
-| कोई popup नहीं, सरकारी लिंक सीधे | ज़्यादा ऐड वाली साइटों से अलग पहचान |
+| Link Of The Original Notice And Date Of Checking On Every Post | People's Biggest Complaint Is False Alerts |
+| **Which Recruitment Is For Me** | Filters By Date Of Birth And Education; Information Does Not Leave The Phone |
+| "Forms About To Be Missed" List | In Order Of Last Date, By Itself |
+| Age Calculator, Photo Shrinking Tool | A Reason To Come Again While Filling A Form |
+| A Fixed Page For Every Exam | Same Address Every Year, So Trust Keeps Adding Up |
+| Weekly Check Of Government Links | If A Link Starts Going To Some Other Site, You Will Know First |
+| No Popup, Government Links Direct | A Separate Identity From Sites With Many Ads |
 
-## आगे क्या जोड़ें, और कब
+## What To Add Next, And When
 
-| कब | क्या | क्यों |
+| When | What | Why |
 |---|---|---|
-| साइट खुलने के बाद पहला महीना | हर पोस्ट की अपनी तस्वीर (शेयर करने पर दिखे) | WhatsApp पर ज़्यादा लोग दबाते हैं |
-| **हो गया** | **"असली सरकारी साइट पहचानें"** पेज: बदले हुए पते और नकली साइटों की सूची | बड़ी साइटों पर ऐसा पेज नहीं दिखा |
-| **हो गया** | **Exam Calendar** पेज, हर लाइन के साथ सरकारी नोटिस | 326 परीक्षाएँ, दो बार मिलाई हुई; महीने में एक बार नई करनी है |
-| पहला महीना | IndexNow (Bing को तुरंत सूचना) | मुफ्त है, पर भारत में Bing पर करीब 1% खोज होती है |
-| पहला महीना | पोस्ट के नीचे "Google पर पसंदीदा बनाएँ" और दोनों चैनलों का सादा लिंक | लौटकर आने वाले लोग ही असली पूँजी हैं |
-| दूसरा महीना | राज्य और श्रेणी के अलग RSS, और news sitemap | चैनल चलाने वाले और Google दोनों जल्दी उठाते हैं |
-| दूसरा-तीसरा महीना | 5 बड़ी परीक्षाओं के सिलेबस और पिछले सालों का cut off | साल भर पढ़े जाते हैं |
-| चौथे महीने से | YouTube पर "फॉर्म कैसे भरें", अपनी आवाज़ में | बिहार की बड़ी साइटों के सबसे ज़्यादा लोग यहीं हैं |
-| छठे महीने के बाद | "इस परीक्षा की सूचना दो" वाला बटन (web push) | माँगने वाले को ही भेजें, सबको नहीं |
-| एक साल बाद | Android ऐप | पहले साइट जम जाए |
+| First Month After The Site Opens | Each Post's Own Picture (Shows On Sharing) | More People Press On WhatsApp |
+| **Done** | **"Identify The Real Government Site"** Page: List Of Changed Addresses And Fake Sites | No Such Page Was Seen On Big Sites |
+| **Done** | **Exam Calendar** Page, With A Government Notice On Every Line | 326 Exams, Checked Twice; To Be Updated Once A Month |
+| First Month | IndexNow (Instant Information To Bing) | It Is Free, But About 1% Of Search In India Is On Bing |
+| First Month | "Make Preferred On Google" Below The Post And Plain Links To Both Channels | People Who Come Back Are The Real Capital |
+| Second Month | Separate RSS Of State And Category, And News Sitemap | Channel Runners And Google Both Pick Up Quickly |
+| Second-Third Month | Syllabus And Cut Off Of Past Years Of 5 Big Exams | Read All Year |
+| From The Fourth Month | "How To Fill The Form" On YouTube, In Your Own Voice | Most People Of Bihar's Big Sites Are Here |
+| After The Sixth Month | A "Tell Me About This Exam" Button (Web Push) | Send Only To The One Who Asks, Not To Everyone |
+| After One Year | Android App | First Let The Site Settle |
 
-इनमें से जो चाहिए, उसका नाम लेकर कहें, मैं बना दूँगा।
+Whichever Of These You Want, Say Its Name, I Will Make It.
 
-## ये कभी न करें
+## Never Do These
 
-- दूसरी साइट की पोस्ट या टेबल उठाना, चाहे AI से शब्द बदलकर
-- "रिजल्ट जारी" लिखना जब जारी नहीं हुआ
-- लीक पेपर या "पक्के सवाल" का कोई दावा
-- पुराने नामी डोमेन, backlink या नकली traffic खरीदना
-- डाउनलोड बटन के नाम पर विज्ञापन या चैनल खोलना
-- WhatsApp **group** चलाना: उसमें सबके नंबर एक-दूसरे को दिखते हैं। **Channel** चलाएँ
+- Lifting Another Site's Post Or Table, Even By Changing Words With AI
+- Writing "Result Declared" When It Is Not
+- Any Claim Of A Leaked Paper Or "Sure Questions"
+- Buying Old Famous Domains, Backlinks Or Fake Traffic
+- Opening Advertisements Or Channels In The Name Of A Download Button
+- Running A WhatsApp **Group**: In It Everyone's Number Is Visible To Each Other. Run A **Channel**
 
-## उम्मीद कितनी रखें
+## How Much To Expect
 
-ये अनुमान हैं, वादा नहीं। शर्त: रोज़ 2 से 5 सही पोस्ट।
+These Are Estimates, Not A Promise. Condition: 2 To 5 Correct Posts Daily.
 
-| समय | सामान्य हाल में महीने की विज़िट |
+| Time | Monthly Visits In A Normal Case |
 |---|---|
-| पहले 3 महीने | 100 से 2,000 |
-| 4 से 6 महीने | 1,000 से 10,000 |
-| 7 से 12 महीने | 5,000 से 50,000 |
+| First 3 Months | 100 To 2,000 |
+| 4 To 6 Months | 1,000 To 10,000 |
+| 7 To 12 Months | 5,000 To 50,000 |
 
-तुलना के लिए: 5 साल पुरानी rojgarbihar.com पर महीने में करीब 65 हज़ार विज़िट का अनुमान है। इसलिए पहले साल घर का खर्च इस साइट की कमाई पर मत टिकाएँ।
+For Comparison: The 5 Year Old rojgarbihar.com Is Estimated At About 65 Thousand Visits A Month. So In The First Year Do Not Rest The House Expenses On This Site's Earning.
 
-**पैसा कितना?** यह भी अनुमान है:
+**How Much Money?** This Is Also An Estimate:
 
-| महीने में पेज खुले | कम | बीच | ज़्यादा |
+| Pages Opened In A Month | Low | Middle | High |
 |---:|---:|---:|---:|
-| 10 हज़ार | ₹200 | ₹500 | ₹1,500 |
-| 1 लाख | ₹2,000 | ₹5,000 | ₹15,000 |
-| 10 लाख | ₹20,000 | ₹50,000 | ₹1,50,000 |
+| 10 Thousand | ₹200 | ₹500 | ₹1,500 |
+| 1 Lakh | ₹2,000 | ₹5,000 | ₹15,000 |
+| 10 Lakh | ₹20,000 | ₹50,000 | ₹1,50,000 |
 
-इस क्षेत्र की दो बड़ी साइटों ने मुकदमों में जो कमाई बताई, उससे हर 1,000 पाठकों पर करीब ₹53 और ₹79 निकलता है। खर्च हमेशा "कम" वाले खाने से तय करें। हिसाब और स्रोत: [रिपोर्ट 03](../01-Research/03-ads-aur-kamai.md)
+From The Earning That Two Big Sites Of This Field Stated In Court Cases, It Comes To About ₹53 And ₹79 Per 1,000 Readers. Always Decide Expenses From The "Low" Column. Calculation And Sources: [Report 03](../01-Research/03-ads-aur-kamai.md)
 
-## पहले साल का असली लक्ष्य
+## The Real Target Of The First Year
 
-1. रोज़ की सही पोस्ट
-2. शून्य गलत तारीख
-3. चैनल पर बढ़ते लोग
-4. लोग Google में **आपकी साइट का नाम** लिखकर खोजने लगें
+1. Correct Posts Daily
+2. Zero Wrong Dates
+3. Growing People On The Channel
+4. People Start Searching On Google By Writing **Your Site's Name**

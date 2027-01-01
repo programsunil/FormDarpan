@@ -1,33 +1,33 @@
-# नोटिस कैसे पढ़ें, ताकि गलती न हो
+# How To Read A Notice, So That There Is No Mistake
 
-पहली 13 पोस्ट बनाते समय असली नोटिसों में ये बातें मिलीं। हर नई पोस्ट में इन्हें देखें।
+While Making The First 13 Posts These Things Were Found In The Original Notices. Look For Them In Every New Post.
 
-## सात जगह जहाँ गलती होती है
+## Seven Places Where Mistakes Happen
 
-1. **फीस की आखिरी तारीख अलग हो सकती है।** BPSC AEDO में फीस 30 दिसंबर तक है और फॉर्म 31 दिसंबर तक। दोनों अलग लिखें।
-2. **कम से कम और ज़्यादा से ज़्यादा उम्र अलग तारीख से गिनी जा सकती है।** इसके लिए "अधिकतम उम्र की तारीख" वाला खाना है।
-3. **पदों का जोड़ खुद करें।** एक असली नोटिस की अपनी जोड़ वाली लाइन गलत निकली। जोड़ न मिले तो पोस्ट में यही साफ लिखें।
-4. **महिला वाले पद अलग नहीं जुड़ते।** वे ज़्यादातर कुल पदों के अंदर ही होते हैं।
-5. **"बिहार का निवासी" वाली शर्त।** आरक्षण और उम्र की छूट अक्सर सिर्फ राज्य के निवासी को मिलती है।
-6. **"चुने गए" और "अगले चरण के लिए बुलाए गए" में फर्क है।** मेडिकल या दस्तावेज़ जाँच की सूची को "फाइनल रिजल्ट" न लिखें।
-7. **जो नोटिस में नहीं है, वह न लिखें।** "इस नोटिस में तारीख नहीं दी गई" लिखना सही है, अंदाज़ा लिखना गलत।
+1. **The Last Date Of The Fee Can Be Different.** In BPSC AEDO The Fee Is Till 30 December And The Form Till 31 December. Write Both Separately.
+2. **Minimum And Maximum Age Can Be Counted From Different Dates.** There Is A Field "Date For The Maximum Age" For This.
+3. **Add Up The Posts Yourself.** One Real Notice's Own Total Line Turned Out Wrong. If The Total Does Not Match, Write Exactly That Clearly In The Post.
+4. **Women's Posts Are Not Added Separately.** They Are Mostly Within The Total Posts.
+5. **The Condition "Resident Of Bihar".** Reservation And Age Relaxation Are Often Given Only To Residents Of The State.
+6. **There Is A Difference Between "Selected" And "Called For The Next Stage".** Do Not Write The List Of Medical Or Document Check As "Final Result".
+7. **Do Not Write What Is Not In The Notice.** It Is Right To Write "This Notice Does Not Give A Date"; Writing A Guess Is Wrong.
 
-## PDF खुले पर कॉपी न हो
+## The PDF Opens But Cannot Be Copied
 
-कई नोटिस स्कैन की हुई फोटो होते हैं। उन्हें देखकर टाइप करना पड़ता है। नंबर लिखने के बाद दोबारा मिलाएँ, खासकर 1/7, 3/8 और 0/6।
+Many Notices Are Scanned Photos. You Have To Type By Looking At Them. After Writing Numbers Check Again, Especially 1/7, 3/8 And 0/6.
 
-## असली साइट की पहचान
+## Identifying The Real Site
 
-- पता `.gov.in`, `.nic.in` या `.सरकार.भारत` पर **खत्म** हो। `bpsc-gov.in.com` जैसा पता नकली है।
-- IBPS, LIC जैसी कुछ संस्थाओं का पता `.gov.in` नहीं होता। उनका पता किसी सरकारी नोटिस में छपा हुआ देखकर ही जोड़ें: पोस्ट में लिंक डालने पर दाईं तरफ **जाँचकर सूची में जोड़ें** बटन दिखेगा।
-- सरकारी साइटें पता बदलती हैं। पुराना पता डालने पर एडमिन रोकेगा या नया पता बताएगा ([पूरी सूची](../01-Research/04-sarkari-source-list.md), हिस्सा 3)।
-- सरकारी पेज पर मिला लिंक भी एक बार खोलकर देखें। पूर्व रेलवे के पेज का एक लिंक आज भी ऐसी साइट पर जाता है जो अब रेलवे की नहीं है।
-- WhatsApp पर आई PDF से पोस्ट कभी न बनाएँ। वही PDF आधिकारिक साइट पर ढूँढें।
+- The Address Should **End** In `.gov.in`, `.nic.in` Or `.sarkar.bharat` (Written In Hindi Letters). An Address Like `bpsc-gov.in.com` Is Fake.
+- Some Organisations Like IBPS And LIC Do Not Have A `.gov.in` Address. Add Their Address Only After Seeing It Printed In A Government Notice: On Putting The Link In A Post, The Button **Check And Add To The List** Will Show On The Right.
+- Government Sites Change Addresses. On Putting An Old Address The Admin Will Stop You Or Tell The New Address ([Full List](../01-Research/04-sarkari-source-list.md), Part 3).
+- Open And See Once Even A Link Found On A Government Page. One Link On The Eastern Railway's Page Still Goes To A Site That No Longer Belongs To The Railway.
+- Never Make A Post From A PDF That Came On WhatsApp. Find That Same PDF On The Official Site.
 
-## छापने से पहले पाँच सवाल
+## Five Questions Before Publishing
 
-- [ ] आखिरी तारीख नोटिस से मिलाई?
-- [ ] कुल पद नोटिस से मिलाए?
-- [ ] फीस सही वर्ग के सामने है?
-- [ ] आवेदन वाला लिंक खोलकर देखा?
-- [ ] सारे वाक्य अपने शब्दों में हैं?
+- [ ] Checked The Last Date Against The Notice?
+- [ ] Checked The Total Posts Against The Notice?
+- [ ] Is The Fee Next To The Right Category?
+- [ ] Opened And Seen The Application Link?
+- [ ] Are All Sentences In Your Own Words?

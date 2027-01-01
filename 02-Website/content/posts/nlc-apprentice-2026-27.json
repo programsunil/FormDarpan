@@ -5,9 +5,9 @@
   "noExam": true,
   "sample": false,
   "featured": false,
-  "title": "NLC Apprentice 2026-27: 544 पद, Last Date 6 जनवरी",
-  "titleHi": "NLC India में B.E./B.Tech और Diploma वालों की Training, सिर्फ दक्षिण के 5 राज्यों और पुडुचेरी के लिए",
-  "shortTitle": "NLC Apprentice 2026-27 (544 पद)",
+  "title": "NLC Apprentice 2026-27: 544 Posts, Last Date 6 January",
+  "subtitle": "Training in NLC India for people with B.E./B.Tech and Diploma, only for 5 southern states and Puducherry",
+  "shortTitle": "NLC Apprentice 2026-27 (544 Posts)",
   "org": "NLC India Limited (NLC)",
   "advtNo": "L&DC/05/2026",
   "state": "all-india",
@@ -17,7 +17,7 @@
   ],
   "exam": "nlc-apprentice-2026",
   "totalPosts": 544,
-  "summary": "यह Form सिर्फ तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक, केरल और पुडुचेरी के उम्मीदवार भर सकते हैं, बिहार और UP के नहीं। NLC India में Engineering Degree वालों के लिए 394 और Diploma वालों के लिए 150, कुल 544 Apprentice Seat हैं। Online Form 6 जनवरी 2027 को शाम 5 बजे तक भरा जाएगा; यह 1 साल की Training है, पक्की नौकरी नहीं।",
+  "summary": "Only candidates from Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala and Puducherry can fill in this form, not those from Bihar and UP. NLC India has 394 apprentice seats for engineering degree holders and 150 for diploma holders, 544 in all. The online form can be filled in up to 5 pm on 6 January 2027. This is training for 1 year, not a permanent job.",
   "dates": {
     "applyStart": "2026-12-23",
     "applyEnd": "2027-01-06",
@@ -32,44 +32,44 @@
   ],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "23 दिसंबर 2026, सुबह 10:00 बजे"
+      "label": "Time when the form opens",
+      "text": "23 December 2026, 10:00 am"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "6 जनवरी 2027, शाम 5:00 बजे"
+      "label": "Time when the form closes",
+      "text": "6 January 2027, 5:00 pm"
     },
     {
-      "label": "चुने गए लोगों की List",
-      "text": "27 जनवरी 2027 (Notice में Tentative लिखा है)"
+      "label": "List of selected people",
+      "text": "27 January 2027 (the notice says tentative)"
     },
     {
       "label": "Joining",
-      "text": "2 फरवरी 2027 (यह भी Tentative है)"
+      "text": "2 February 2027 (this is tentative too)"
     }
   ],
   "fees": [
     {
-      "label": "सभी वर्ग",
-      "amount": "Notice में Fee का ज़िक्र नहीं है"
+      "label": "All categories",
+      "amount": "The notice does not mention a fee"
     }
   ],
-  "feeNote": "Notice के 5 Page में कहीं नहीं लिखा कि Fee लगेगी या नहीं लगेगी। Form भरते समय पैसा माँगा जाए तो पहले देख लें कि आप nlcindia.in पर ही हैं, और शक हो तो NLC के फोन नंबर 04142-215062 पर पूछ लें।",
+  "feeNote": "The 5 pages of the notice do not say anywhere whether there is a fee or not. If you are asked for money while you fill in the form, first check that you are really on nlcindia.in, and if in doubt ask NLC on the phone number 04142-215062.",
   "age": {
     "asOn": "",
     "maxOn": "",
     "min": null,
     "max": null,
-    "note": "Notice में उम्र की कोई संख्या नहीं दी गई। उसमें सिर्फ इतना लिखा है कि Age Limit Apprenticeship Rules के अनुसार होगी। उम्र किस दिन गिनी जाएगी और किस वर्ग को कितनी छूट मिलेगी, यह भी Notice में नहीं दिया गया। जन्मतिथि 10वीं की Marksheet से देखी जाएगी।"
+    "note": "The notice gives no age in figures. It says only that the age limit will be as per the Apprenticeship Rules. The notice also does not give the day on which age is counted or how much relaxation each category gets. The birth date is checked from the 10th marksheet."
   },
   "tables": [
     {
-      "title": "किस Branch में कितनी Seat",
+      "title": "Seats in each branch",
       "head": [
         "Branch",
         "Graduate Apprentice (Degree)",
         "Technician Apprentice (Diploma)",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
@@ -133,7 +133,7 @@
           "4"
         ],
         [
-          "कुल",
+          "Total",
           "394",
           "150",
           "544"
@@ -141,30 +141,30 @@
       ]
     },
     {
-      "title": "Stipend और Training",
+      "title": "Stipend and training",
       "head": [
-        "किसके लिए",
-        "हर महीने Stipend",
-        "इसमें सरकार का हिस्सा (DBT से)",
-        "समय"
+        "For whom",
+        "Stipend every month",
+        "Government's share in it (by DBT)",
+        "Time"
       ],
       "rows": [
         [
           "Graduate Apprentice",
           "₹16,678",
           "₹6,150",
-          "1 साल"
+          "1 year"
         ],
         [
           "Technician Apprentice",
           "₹13,974",
           "₹5,450",
-          "1 साल"
+          "1 year"
         ]
       ]
     },
     {
-      "title": "Upload करने वाली File और उनका Size",
+      "title": "Files to upload and their size",
       "head": [
         "Document",
         "File",
@@ -172,7 +172,7 @@
       ],
       "rows": [
         [
-          "Passport साइज़ रंगीन Photo (3.5 cm चौड़ी, 4.5 cm ऊँची)",
+          "Passport size colour photo (3.5 cm wide, 4.5 cm high)",
           "JPEG",
           "50 KB"
         ],
@@ -183,148 +183,127 @@
         ],
         [
           "Transfer Certificate (TC)",
-          "PDF या JPEG",
+          "PDF or JPEG",
           "50 KB"
         ],
         [
           "Aadhaar Card",
-          "PDF या JPEG",
+          "PDF or JPEG",
           "250 KB"
         ],
         [
-          "10वीं और 12वीं की Marksheet",
-          "PDF या JPEG",
+          "10th and 12th marksheets",
+          "PDF or JPEG",
           "250 KB"
         ],
         [
-          "Degree, Diploma या Provisional Certificate और सभी Marksheet",
-          "एक ही PDF में जोड़कर",
+          "Degree, diploma or provisional certificate and all marksheets",
+          "Joined into one PDF",
           "250 KB"
         ],
         [
-          "CGPA/OGPA को प्रतिशत में बदलने का Certificate",
-          "PDF या JPEG",
+          "Certificate that changes CGPA/OGPA into a percentage",
+          "PDF or JPEG",
           "250 KB"
         ],
         [
-          "SC, ST, OBC या EWS का Certificate",
-          "PDF या JPEG",
+          "SC, ST, OBC or EWS certificate",
+          "PDF or JPEG",
           "250 KB"
         ],
         [
-          "Disability Certificate (जिस पर लागू हो)",
-          "PDF या JPEG",
+          "Disability certificate (if it applies to you)",
+          "PDF or JPEG",
           "250 KB"
         ],
         [
-          "Ex-Servicemen Certificate (जिस पर लागू हो)",
-          "PDF या JPEG",
+          "Ex-servicemen certificate (if it applies to you)",
+          "PDF or JPEG",
           "250 KB"
         ]
       ]
     }
   ],
   "selection": [
-    "चयन Degree या Diploma में मिले अंकों के प्रतिशत से होगा। लिखित Exam या Interview का ज़िक्र Notice में नहीं है।",
-    "प्रतिशत उसी तरीके से निकलेगा जो आपकी University या Institute अपनाती है। CGPA या Grade मिला है तो उसे भी आपकी University के नियम से बदला जाएगा।",
-    "University का अपना कोई नियम न हो तभी यह तरीका लगेगा: CGPA या Grade को 10 से गुणा। अंक Semester या साल के हिसाब से मिले हों तो दूसरे साल से आखिरी साल तक के प्रतिशत का औसत।",
-    "Cut Off पर दो लोगों का प्रतिशत बराबर हो तो ज़्यादा उम्र वाले को पहले रखा जाएगा।",
-    "चुने गए लोगों की List 27 जनवरी 2027 को और Joining 2 फरवरी 2027 को रखी गई है। दोनों तारीखें Tentative हैं, यानी बदल सकती हैं।"
+    "Selection is by the percentage of marks in the degree or diploma. The notice does not mention a written exam or interview.",
+    "The percentage is worked out in the way your own university or institute does it. If you have a CGPA or grade, it is also changed by the rule of your university.",
+    "Only if the university has no rule of its own, this way is used: CGPA or grade multiplied by 10. If marks are given by semester or year, the average of the percentages from the second year to the last year.",
+    "If two people have the same percentage at the cut off, the older one is placed first.",
+    "The list of selected people is planned for 27 January 2027 and the joining for 2 February 2027. Both dates are tentative, so they can change."
   ],
   "howTo": [
-    "पहले तीन बातें पक्की करें: आप ऊपर लिखे 5 राज्यों या पुडुचेरी से हैं, Degree या Diploma 2022 से 2026 के बीच पास किया है, और NAPS, NATS या PM Internship Scheme में न पहले Training की है, न अभी कर रहे हैं।",
-    "www.nlcindia.in खोलें। Careers में जाकर \"Trainees & Apprentices\" दबाएँ।",
-    "Advt.No. L&DC/05/2026 के नीचे \"Apply Online (Graduate & Technician Apprentices)\" वाला Link दबाएँ।",
-    "Photo तैयार रखें: हाल की, रंगीन, Passport साइज़, 3.5 cm चौड़ी और 4.5 cm ऊँची, JPEG, 50 KB। Signature की Scan कॉपी भी JPEG में, 50 KB।",
-    "TC की File 50 KB की और बाकी Document 250 KB के बनाएँ। पूरी List ऊपर की Table में है। Scan असली कागज़ का करें, Photocopy का नहीं।",
-    "Degree या Diploma Certificate और सभी Semester की Marksheet जोड़कर एक ही PDF बनाएँ। पूरी PDF 250 KB की हो।",
-    "अंक CGPA या OGPA में हैं तो अपनी University या Institute से प्रतिशत वाला Certificate बनवाकर Upload करें।",
-    "आरक्षण चाहिए तो सही Certificate लगाएँ। Certificate नहीं लगाया तो Form General में गिना जाएगा।",
-    "सब कुछ मिलाकर Form 6 जनवरी 2027 को शाम 5 बजे से पहले Submit करें। हमारी सलाह: जमा किए Form की कॉपी अपने पास रखें। Form के अंदर के बाकी चरण Notice में नहीं दिए गए।",
-    "Registration में दिक्कत हो तो Notice में दिया नंबर 04142-215062 है।"
+    "First make sure of three things: you are from the 5 states named above or Puducherry, you passed the degree or diploma between 2022 and 2026, and you have not done training under NAPS, NATS or the PM Internship Scheme before and are not doing it now.",
+    "Open www.nlcindia.in. Go to Careers and press \"Trainees & Apprentices\".",
+    "Press the link \"Apply Online (Graduate & Technician Apprentices)\" under Advt.No. L&DC/05/2026.",
+    "Keep the photo ready: recent, in colour, passport size, 3.5 cm wide and 4.5 cm high, JPEG, 50 KB. The scan of the signature too in JPEG, 50 KB.",
+    "Make the TC file of 50 KB and the other documents of 250 KB. The full list is in the table above. Scan the original papers, not photocopies.",
+    "Join the degree or diploma certificate and the marksheets of all semesters into one PDF. The whole PDF must be of 250 KB.",
+    "If your marks are in CGPA or OGPA, get a percentage certificate from your university or institute and upload it.",
+    "If you want reservation, add the right certificate. Without the certificate your form is counted as General.",
+    "Check everything and submit the form before 5 pm on 6 January 2027. Our advice: keep a copy of the submitted form. The notice does not give the other steps inside the form.",
+    "If you have trouble with the registration, the number given in the notice is 04142-215062."
   ],
   "documents": [
-    "10वीं (SSLC) की Marksheet, जन्मतिथि के लिए",
-    "12वीं (HSC) की Marksheet। Diploma 10वीं के बाद किया हो और 12वीं न की हो तो क्या लगाना है, यह Notice में नहीं दिया गया",
-    "Degree या Diploma की सभी Semester की Marksheet, या एक Consolidated Marksheet",
-    "Degree, Diploma या Provisional Certificate",
-    "2026 में Course पूरा किया पर Provisional Certificate नहीं मिला: Temporary Provisional Certificate। इसका Format Notice के Page 5 पर है। यह College के Letterhead पर हो और Principal के Signature और मुहर हों",
-    "CGPA/OGPA को प्रतिशत में बदलने का Certificate, University या Institute से",
+    "10th (SSLC) marksheet, for the birth date",
+    "12th (HSC) marksheet. The notice does not say what to add if you did the diploma after 10th and have not done 12th",
+    "Marksheets of all semesters of the degree or diploma, or one consolidated marksheet",
+    "Degree, diploma or provisional certificate",
+    "If you completed the course in 2026 but have no provisional certificate: Temporary Provisional Certificate. Its format is on page 5 of the notice. It must be on the college letterhead with the principal's signature and seal",
+    "Certificate that changes CGPA/OGPA into a percentage, from the university or institute",
     "Transfer Certificate (TC)",
     "Aadhaar Card",
-    "SC, ST या EWS का Certificate, सरकार के तय Format में",
-    "OBC (Non-Creamy Layer) का Certificate, जो 1 अप्रैल 2026 से 31 मार्च 2027 तक मान्य हो",
-    "PwBD के लिए Disability Certificate",
-    "Ex-Servicemen कोटे का दावा हो तो उसका Certificate (Notice में Wards of Ex-Servicemen लिखा है, यानी भूतपूर्व सैनिक के बच्चे)",
-    "रंगीन Photo और Signature"
+    "SC, ST or EWS certificate, in the format fixed by the government",
+    "OBC (Non-Creamy Layer) certificate, valid from 1 April 2026 to 31 March 2027",
+    "Disability certificate for PwBD",
+    "If you claim the ex-servicemen quota, its certificate (the notice says Wards of Ex-Servicemen, that is, the children of ex-servicemen)",
+    "Colour photo and signature"
   ],
-  "body": "## पहले यह समझ लें\n- यह भर्ती पूरे देश के लिए खुली नहीं है। Notice में दो जगह लिखा है कि उम्मीदवार तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक, केरल या पुडुचेरी से होने चाहिए।\n- यह 1 साल की Apprentice Training है। Notice साफ कहता है कि Training पूरी करने से NLC में पक्की या अस्थायी, किसी नौकरी का हक नहीं बनता।\n\n- Notice की Table में जोड़ अलग-अलग छपा है: Degree वालों की 394 और Diploma वालों की 150 Seat। कुल 544 हमने जोड़कर लिखा है।\n\n## Qualification\n- Graduate Apprentice: अपनी Branch में Engineering या Technology की Bachelor Degree, Regular और Full-time।\n- Technician Apprentice: अपनी Branch में Engineering या Technology का Diploma, Regular और Full-time।\n- Exam 2022, 2023, 2024, 2025 या 2026 में पास किया हो।\n- कम से कम कितने अंक चाहिए, यह Notice में नहीं दिया गया। चयन अंकों से होना है, इसलिए ज़्यादा प्रतिशत वाले पहले आएँगे।\n- Pharmacist की 4 Seat Diploma वालों में हैं, पर Pharmacy की पढ़ाई की शर्त Notice में अलग से नहीं लिखी है।\n\n## कौन Form नहीं भर सकता\n- इन 5 राज्यों और पुडुचेरी से बाहर के उम्मीदवार।\n- जिन्होंने 2022 से पहले Degree या Diploma पास किया।\n- जिनकी पढ़ाई Regular और Full-time नहीं थी।\n- जो NAPS, NATS या PM Internship Scheme में Training कर चुके हैं या अभी कर रहे हैं, चाहे NLC में या कहीं और।\n\n## वर्ग और आरक्षण\n- SC, ST, OBC, EWS, PwBD और Ex-Servicemen को आरक्षण Apprentices Act के अनुसार मिलेगा।\n- किस वर्ग की कितनी Seat है, यह Notice में नहीं दिया गया।\n\n## Notice में ये बातें नहीं हैं\n- Training किस शहर या किस खदान में होगी।\n- रहने की जगह या Hostel मिलेगा या नहीं।\n- Form जमा होने के बाद सुधार का मौका मिलेगा या नहीं।",
-  "en": {
-    "title": "NLC Apprentice 2026-27: 544 seats, last date 6 January 2027",
-    "org": "NLC India Limited (NLC)",
-    "lead": "Only candidates from Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala and Puducherry can fill this form, not those from Bihar and UP. NLC India has 394 apprentice seats for engineering degree holders and 150 for diploma holders, 544 in all. The online form can be filled up to 5 pm on 6 January 2027. This is training for 1 year, not a permanent job.",
-    "points": [
-      "Graduate Apprentice seats (degree): Mechanical 88, Electrical 86, Computer Science 59, Mining 46, Civil 30, Electronics & Communication 26, Information Technology 24, Chemical 20 and Instrumentation 15.",
-      "Technician Apprentice seats (diploma): Mechanical 47, Electrical 44, Mining 16, Civil 10, Instrumentation 10, Electronics & Communication 10, Computer Science 9 and Pharmacist 4. The notice does not state separately that pharmacy study is needed for the Pharmacist seats.",
-      "Graduate Apprentices need a Bachelor degree and Technician Apprentices a diploma in Engineering or Technology in their own branch. The course must have been regular and full-time, and the exam passed in 2022, 2023, 2024, 2025 or 2026. The notice gives no minimum marks.",
-      "The notice says only that candidates must be from the 5 states or Puducherry. It does not say whether having only studied there is enough. If you are from another state but did your course there, ask NLC on 04142-215062 before you fill the form.",
-      "The notice gives no age in figures. It says only that the age limit will be as per the Apprenticeship Rules. The day on which age is counted and the relaxation for each category are also not given. The date of birth will be checked from the 10th marksheet.",
-      "The notice does not say anywhere whether there is a fee or not. If you are asked for money while filling the form, first check that you are really on nlcindia.in, and if in doubt ask NLC on 04142-215062.",
-      "Selection is by the percentage of marks in the degree or diploma; the notice mentions no written exam or interview. If two people have the same percentage at the cut off, the older one is placed first. The list of selected people (27 January 2027) and the joining (2 February 2027) are tentative and can change.",
-      "The percentage is worked out in the way your own university or institute does it, also for CGPA or grades. Only if the university has no rule of its own, the CGPA or grade is multiplied by 10. If marks are given by semester or year, the average is then taken from the second year to the last year.",
-      "The stipend is ₹16,678 a month for Graduate Apprentices and ₹13,974 a month for Technician Apprentices, for 1 year. In this the government's share, paid through DBT, is ₹6,150 and ₹5,450. The notice says clearly that finishing the training gives no right to any job in NLC, permanent or temporary.",
-      "Open www.nlcindia.in, go to Careers, then \"Trainees & Apprentices\", and press \"Apply Online (Graduate & Technician Apprentices)\" under Advt.No. L&DC/05/2026. Submit the form before 5 pm on 6 January 2027. The notice does not say whether you get a chance to correct it later.",
-      "Photo (recent, in colour, 3.5 cm wide and 4.5 cm high) and signature: JPEG, 50 KB each. Transfer Certificate: 50 KB. The other documents, such as Aadhaar and the 10th and 12th marksheets: 250 KB each, PDF or JPEG. The degree or diploma certificate and all marksheets must be joined into one PDF of 250 KB. If your marks are in CGPA or OGPA, add the percentage certificate of your university or institute. Scan the original papers, not photocopies.",
-      "Reservation for SC, ST, OBC, EWS, PwBD and ex-servicemen follows the Apprentices Act, but the notice does not give the seats of each category. Without the right certificate your form is counted as General. The OBC (Non-Creamy Layer) certificate must be valid from 1 April 2026 to 31 March 2027. For the ex-servicemen quota the notice speaks of wards of ex-servicemen, that is, their children.",
-      "If you completed the course in 2026 but have no provisional certificate, you can upload a Temporary Provisional Certificate in the format on page 5 of the notice, on the college letterhead with the principal's signature and seal. This relief is not written for those who are still in the last semester and have not passed.",
-      "You cannot apply if you passed the degree or diploma before 2022, if your study was not regular and full-time, or if you have done or are now doing training under NAPS, NATS or the PM Internship Scheme, at NLC or anywhere else. The notice does not say in which city or mine the training will be, or whether a place to stay is given."
-    ]
-  },
+  "body": "## Understand this first\n- This recruitment is not open to the whole country. The notice says in two places that candidates must be from Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala or Puducherry.\n- This is apprentice training for 1 year. The notice says clearly that finishing the training gives no right to any job in NLC, permanent or temporary.\n\n- The table of the notice prints the totals separately: 394 seats for degree holders and 150 for diploma holders. We added them up to get 544.\n\n## Qualification\n- Graduate Apprentice: Bachelor degree in Engineering or Technology in your own branch, regular and full-time.\n- Technician Apprentice: diploma in Engineering or Technology in your own branch, regular and full-time.\n- The exam must have been passed in 2022, 2023, 2024, 2025 or 2026.\n- The notice does not give the minimum marks. Selection is by marks, so people with a higher percentage come first.\n- The 4 Pharmacist seats are among those for diploma holders, but the notice does not state separately that pharmacy study is needed.\n\n## Who cannot fill in the form\n- Candidates from outside these 5 states and Puducherry.\n- People who passed the degree or diploma before 2022.\n- People whose study was not regular and full-time.\n- People who have done or are now doing training under NAPS, NATS or the PM Internship Scheme, at NLC or anywhere else.\n\n## Category and reservation\n- SC, ST, OBC, EWS, PwBD and ex-servicemen get reservation according to the Apprentices Act.\n- The notice does not give the seats of each category.\n\n## Not in the notice\n- In which city or which mine the training will be.\n- Whether a place to stay or a hostel is given.\n- Whether you get a chance to correct the form after submitting it.",
   "links": [
     {
       "kind": "apply",
-      "label": "Apply Online: NLC की Website, Careers में \"Trainees & Apprentices\"",
+      "label": "Apply Online: NLC website, \"Trainees & Apprentices\" under Careers",
       "url": "https://www.nlcindia.in/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 5 Page)",
+      "label": "Full notice, English (PDF, 5 pages)",
       "url": "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/100925",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "NLC India की Website",
+      "label": "Website of NLC India",
       "url": "https://www.nlcindia.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या बिहार या UP के लोग NLC Apprentice का Form भर सकते हैं?",
-      "a": "नहीं। Notice के अनुसार उम्मीदवार तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक, केरल या पुडुचेरी से होने चाहिए।"
+      "q": "Can people from Bihar or UP fill in the NLC Apprentice form?",
+      "a": "No. According to the notice, candidates must be from Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala or Puducherry."
     },
     {
-      "q": "मैं बिहार से हूँ पर B.Tech तमिलनाडु से किया है। क्या मैं भर सकता हूँ?",
-      "a": "Notice में सिर्फ इतना लिखा है कि उम्मीदवार इन राज्यों से हों। सिर्फ वहाँ पढ़ाई करना काफी है या नहीं, यह नहीं दिया गया। Form भरने से पहले NLC से 04142-215062 पर पूछ लें।"
+      "q": "I am from Bihar but did my B.Tech in Tamil Nadu. Can I apply?",
+      "a": "The notice says only that candidates must be from these states. It does not say whether having only studied there is enough. Ask NLC on 04142-215062 before you fill in the form."
     },
     {
-      "q": "Apprentice के बाद NLC में नौकरी मिलेगी?",
-      "a": "Notice में इसका कोई वादा नहीं है। उसमें लिखा है कि Training पूरी करने से पक्की या अस्थायी नौकरी का हक नहीं बनता।"
+      "q": "Will I get a job in NLC after the apprenticeship?",
+      "a": "The notice makes no promise of this. It says that finishing the training gives no right to a permanent or temporary job."
     },
     {
-      "q": "2026 में पास किया है पर Certificate नहीं मिला। क्या करूँ?",
-      "a": "College से Temporary Provisional Certificate बनवाकर लगा सकते हैं। Format Notice के Page 5 पर है। यह College के Letterhead पर हो और Principal के Signature और मुहर हों। जो अभी आखिरी Semester में हैं और पास नहीं हुए, उनके लिए यह छूट नहीं लिखी है।"
+      "q": "I passed in 2026 but have no certificate yet. What should I do?",
+      "a": "You can get a Temporary Provisional Certificate from your college and add it. The format is on page 5 of the notice. It must be on the college letterhead with the principal's signature and seal. This relief is not written for those who are still in the last semester and have not passed."
     },
     {
-      "q": "चयन कैसे होगा, Exam देना पड़ेगा?",
-      "a": "चयन Degree या Diploma के प्रतिशत से होगा। Exam या Interview का ज़िक्र Notice में नहीं है। दो लोगों का प्रतिशत बराबर हो तो ज़्यादा उम्र वाला पहले आएगा।"
+      "q": "How is the selection done? Is there an exam?",
+      "a": "Selection is by the percentage in the degree or diploma. The notice does not mention an exam or interview. If two people have the same percentage, the older one comes first."
     }
   ],
   "sources": [
     {
-      "name": "NLC India का Notice L&DC/05/2026 (English)",
+      "name": "NLC India notice L&DC/05/2026 (English)",
       "url": "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/100925",
       "date": "2026-12-30"
     }

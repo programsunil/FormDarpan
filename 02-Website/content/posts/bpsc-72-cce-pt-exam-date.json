@@ -4,16 +4,16 @@
   "status": "published",
   "sample": false,
   "featured": true,
-  "title": "BPSC 72वीं PT 17 जनवरी 2027 को, 12 से 2 बजे: Admit Card अभी नहीं आया",
-  "titleHi": "एकीकृत 72वीं संयुक्त (प्रारंभिक) प्रतियोगिता परीक्षा",
-  "shortTitle": "BPSC 72वीं PT की तारीख",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "title": "BPSC 72nd PT on 17 January 2027, 12 noon to 2 pm: Admit Card not out yet",
+  "subtitle": "Integrated 72nd Combined (Preliminary) Competitive Examination",
+  "shortTitle": "BPSC 72nd PT date",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "",
   "state": "bihar",
   "quals": [],
   "exam": "bpsc-72-cce",
   "totalPosts": null,
-  "summary": "BPSC की एकीकृत 72वीं संयुक्त प्रारंभिक परीक्षा 17 जनवरी 2027 को दोपहर 12 से 2 बजे तक होगी। Admit Card का Link और तारीख आयोग ने इस सूचना में नहीं दी है।",
+  "summary": "The Integrated 72nd Combined Preliminary Exam of BPSC will be held on 17 January 2027, from 12 noon to 2 pm. In this notice the commission has not given the link or the date of the admit card.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -25,12 +25,12 @@
   },
   "otherDates": [
     {
-      "label": "परीक्षा का समय",
-      "text": "दोपहर 12:00 से 2:00 बजे"
+      "label": "Time of the exam",
+      "text": "12:00 noon to 2:00 pm"
     },
     {
       "label": "Admit Card",
-      "text": "तारीख अभी नहीं बताई गई"
+      "text": "Date not announced yet"
     }
   ],
   "fees": [],
@@ -46,20 +46,7 @@
   "selection": [],
   "howTo": [],
   "documents": [],
-  "body": "## अभी क्या करें\n- [BPSC के Login Page](https://bpsconline.bihar.gov.in/candidate/login) पर अपना पासवर्ड अभी जाँच लें, ताकि Admit Card वाले दिन दिक्कत न हो।\n- Form की कॉपी और अपना Photo वाला पहचान पत्र ढूँढकर रखें।\n- Admit Card सिर्फ आयोग की साइट से निकालें। WhatsApp पर आई PDF या \"एडमिट कार्ड ऐप\" पर भरोसा मत करें।\n\nAdmit Card आते ही इसी Page पर सीधा Link लगेगा। यह Page सेव कर लें।",
-  "en": {
-    "title": "BPSC 72nd PT on 17 January 2027, 12 noon to 2 pm: admit card not out yet",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "The Integrated 72nd Combined Preliminary Exam of BPSC will be held on 17 January 2027, from 12 noon to 2 pm. In this notice the commission has not given the link or the date of the admit card.",
-    "points": [
-      "The admit card has not come yet, and its date has not been announced. When it comes, the direct link will be put on this page, so save this page.",
-      "The notice says that the exam will be held in the districts of the state. You will find your own centre on the admit card.",
-      "Check your password on the BPSC Login page now, so that you have no trouble on the day the admit card comes.",
-      "Find the copy of your form and your photo identity card and keep them ready.",
-      "Take the admit card only from the website of the commission. Do not trust a PDF that comes on WhatsApp or an \"admit card app\".",
-      "This page is about the preliminary exam (PT), whose full name is the Integrated 72nd Combined (Preliminary) Competitive Examination."
-    ]
-  },
+  "body": "## What to do now\n- Check your password on the [BPSC Login page](https://bpsconline.bihar.gov.in/candidate/login) now, so that you have no trouble on the day the admit card comes.\n- Find the copy of your form and your photo identity card and keep them ready.\n- Take the admit card only from the website of the commission. Do not trust a PDF that comes on WhatsApp or an \"admit card app\".\n\nAs soon as the admit card comes, the direct link will be put on this page. Save this page.",
   "links": [
     {
       "kind": "login",
@@ -69,26 +56,26 @@
     },
     {
       "kind": "notification",
-      "label": "परीक्षा की तारीख वाली सूचना (PDF)",
+      "label": "Notice with the exam date (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "परीक्षा कहाँ होगी?",
-      "a": "सूचना में लिखा है कि परीक्षा राज्य के जिलों में होगी। आपका केंद्र Admit Card पर मिलेगा।"
+      "q": "Where will the exam be held?",
+      "a": "The notice says that the exam will be held in the districts of the state. You will find your centre on the admit card."
     }
   ],
   "sources": [
     {
-      "name": "BPSC की आवश्यक सूचना",
+      "name": "Important notice of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
       "date": "2026-12-22"
     }

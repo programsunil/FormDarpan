@@ -23,36 +23,36 @@ const RED = [230, 30, 30],
 /** `from` = the picture that goes in, [w, h, kb] = what is asked for, `edge` and `mid` = colours that must come out at the left edge and in the middle. */
 export const CASES = [
   {
-    name: 'छोटी फोटो, बड़ी करनी है',
+    name: 'small photo, to be made larger',
     from: { w: 60, h: 40, kind: 'thirds', type: 'image/jpeg' },
     ask: [200, 230, 50],
     edge: RED,
     mid: GREEN,
   },
-  { name: 'बड़ी फोटो (4000 × 3000)', from: { w: 4000, h: 3000, kind: 'noise', type: 'image/jpeg' }, ask: [600, 800, 100], most: 0.6 },
-  { name: 'बड़ी फोटो, बहुत कम KB', from: { w: 4000, h: 3000, kind: 'noise', type: 'image/jpeg' }, ask: [200, 230, 10], most: 0.6 },
-  { name: 'बहुत चौड़ी फोटो', from: { w: 5000, h: 400, kind: 'thirds', type: 'image/png' }, ask: [200, 230, 20], edge: GREEN, mid: GREEN },
+  { name: 'large photo (4000 × 3000)', from: { w: 4000, h: 3000, kind: 'noise', type: 'image/jpeg' }, ask: [600, 800, 100], most: 0.6 },
+  { name: 'large photo, very few KB', from: { w: 4000, h: 3000, kind: 'noise', type: 'image/jpeg' }, ask: [200, 230, 10], most: 0.6 },
+  { name: 'very wide photo', from: { w: 5000, h: 400, kind: 'thirds', type: 'image/png' }, ask: [200, 230, 20], edge: GREEN, mid: GREEN },
   {
-    name: 'हस्ताक्षर, चौड़ा साइज़',
+    name: 'signature, wide size',
     from: { w: 900, h: 900, kind: 'thirds', type: 'image/webp' },
     ask: [400, 100, 20],
     edge: RED,
     mid: GREEN,
   },
   {
-    name: 'PNG, पीछे कुछ नहीं (पारदर्शी)',
+    name: 'PNG with nothing behind (transparent)',
     from: { w: 800, h: 800, kind: 'clear', type: 'image/png' },
     ask: [300, 300, 30],
     edge: WHITE,
     mid: RED,
   },
   {
-    name: 'नामुमकिन माँग (2000 × 2000, 3 KB)',
+    name: 'impossible wish (2000 × 2000, 3 KB)',
     from: { w: 1500, h: 1500, kind: 'noise', type: 'image/jpeg' },
     ask: [2000, 2000, 3],
-    refuse: /KB में यह साइज़ नहीं बन रहा/,
+    refuse: /size is not possible in so few KB/,
   },
-  { name: 'फोटो नहीं, दूसरी फाइल', from: { kind: 'text', type: 'image/jpeg' }, ask: [200, 230, 50], refuse: /फोटो नहीं खुली/ },
+  { name: 'not a photo, another file', from: { kind: 'text', type: 'image/jpeg' }, ask: [200, 230, 50], refuse: /photo did not open/ },
 ];
 
 /** Runs inside the page: makes the picture, fills in the form, presses the button, brings back what came out. */
@@ -70,7 +70,7 @@ const tryOne = async ({ from, ask }) => {
       return u;
     };
   }
-  let blob = new Blob(['यह फोटो नहीं है'], { type: from.type });
+  let blob = new Blob(['this is not a photo'], { type: from.type });
   if (from.kind !== 'text') {
     const c = document.createElement('canvas'),
       g = c.getContext('2d');
@@ -144,28 +144,28 @@ function jpegSize(b) {
 }
 function judge({ ask: [w, h, kb], refuse, edge, mid, most }, r) {
   const bad = [];
-  if (!r) return ['जाँच नहीं चली'];
+  if (!r) return ['the check did not run'];
   if (refuse) {
-    if (!refuse.test(r.said) || r.good) bad.push(`साफ मना नहीं किया: "${r.said}"`);
-    if (r.shown || r.link) bad.push('मना करने पर भी फोटो या डाउनलोड दिखता है');
+    if (!refuse.test(r.said) || r.good) bad.push(`it did not clearly refuse: "${r.said}"`);
+    if (r.shown || r.link) bad.push('a photo or a download is shown although it refused');
     return bad;
   }
-  if (!r.bytes) return [`फोटो नहीं बनी: "${r.said}"`];
+  if (!r.bytes) return [`no photo was made: "${r.said}"`];
   const b = Buffer.from(r.bytes, 'base64'),
     size = jpegSize(b),
     far = (a, c) => a.some((v, i) => Math.abs(v - c[i]) > 45);
-  if (b.length > kb * 1024) bad.push(`${kb} KB माँगे थे, फाइल ${(b.length / 1024).toFixed(1)} KB की है`);
+  if (b.length > kb * 1024) bad.push(`${kb} KB were asked for, the file has ${(b.length / 1024).toFixed(1)} KB`);
   if (most && b.length < kb * 1024 * most)
-    bad.push(`${kb} KB तक की छूट थी, फाइल सिर्फ ${(b.length / 1024).toFixed(1)} KB की है: फोटो बेवजह खराब हुई`);
-  if (size?.[0] !== w || size?.[1] !== h) bad.push(`${w} × ${h} माँगा था, फाइल ${size ? size.join(' × ') : 'JPG नहीं'} है`);
+    bad.push(`up to ${kb} KB were allowed, the file has only ${(b.length / 1024).toFixed(1)} KB: the photo was spoiled without need`);
+  if (size?.[0] !== w || size?.[1] !== h) bad.push(`${w} × ${h} was asked for, the file is ${size ? size.join(' × ') : 'not a JPG'}`);
   if (!r.good || !r.said.includes(`${w} × ${h}`) || !r.said.includes(`${(b.length / 1024).toFixed(1)} KB`))
-    bad.push(`पेज कुछ और बता रहा है: "${r.said}"`);
-  if (!r.shown || !r.same || !/\.jpe?g$/.test(r.name)) bad.push('दिखी हुई फोटो और डाउनलोड वाली फाइल एक नहीं, या नाम .jpg नहीं');
+    bad.push(`the page says something else: "${r.said}"`);
+  if (!r.shown || !r.same || !/\.jpe?g$/.test(r.name)) bad.push('the photo that is shown and the file to download are not the same, or the name is not .jpg');
   for (const [where, want, got] of [
-    ['किनारे', edge, r.edge],
-    ['बीच', mid, r.mid],
+    ['edge', edge, r.edge],
+    ['middle', mid, r.mid],
   ])
-    if (want && far(got, want)) bad.push(`${where} में रंग ${got} है, ${want} होना था`);
+    if (want && far(got, want)) bad.push(`the colour at the ${where} is ${got}, it should be ${want}`);
   return bad;
 }
 const freePort = async () => {
@@ -178,8 +178,8 @@ const freePort = async () => {
 };
 
 export async function checkPhoto({ dir = join(ROOT, 'dist'), cases = CASES, browser = EDGE } = {}) {
-  if (!browser) throw Object.assign(new Error('Edge या Chrome नहीं मिला, इसलिए फोटो वाला टूल नहीं जाँचा गया'), { code: 'NO_BROWSER' });
-  if (!existsSync(join(dir, PAGE, 'index.html'))) throw new Error(`${dir} में ${PAGE} नहीं है। पहले node build.mjs चलाएँ`);
+  if (!browser) throw Object.assign(new Error('Edge or Chrome was not found, so the photo tool was not checked'), { code: 'NO_BROWSER' });
+  if (!existsSync(join(dir, PAGE, 'index.html'))) throw new Error(`${dir} does not have ${PAGE}. First run node build.mjs`);
   const port = await freePort(),
     site = previewServer({ dir, port }),
     sent = [];
@@ -226,10 +226,10 @@ export async function checkPhoto({ dir = join(ROOT, 'dist'), cases = CASES, brow
         });
       }),
       20000,
-      'ब्राउज़र नहीं खुला',
+      'the browser did not open',
     );
     c = new WebSocket((await (await fetch(`http://${new URL(ws).host}/json`)).json()).find((x) => x.type === 'page').webSocketDebuggerUrl);
-    await soon(once(c, 'open'), 5000, 'ब्राउज़र से बात नहीं हुई');
+    await soon(once(c, 'open'), 5000, 'could not talk to the browser');
     let id = 0,
       loaded = () => {};
     const wait = new Map();
@@ -249,14 +249,14 @@ export async function checkPhoto({ dir = join(ROOT, 'dist'), cases = CASES, brow
           c.send(JSON.stringify({ id: k, method, params }));
         }),
         20000,
-        'ब्राउज़र ने जवाब नहीं दिया',
+        'the browser did not answer',
       );
     await go('Page.enable');
     const ready = new Promise((r) => {
       loaded = r;
     });
     await go('Page.navigate', { url: `http://127.0.0.1:${port}${PAGE}` });
-    await soon(ready, 10000, 'पेज नहीं खुला');
+    await soon(ready, 10000, 'the page did not open');
     const out = [];
     for (const x of cases) {
       const a = await go('Runtime.evaluate', {
@@ -271,7 +271,7 @@ export async function checkPhoto({ dir = join(ROOT, 'dist'), cases = CASES, brow
         bad: e ? [e.exception?.description ?? e.text] : judge(x, a.result?.result?.value),
       });
     }
-    if (sent.length) out.push({ name: 'फोटो बाहर नहीं जाती', said: '', bad: sent });
+    if (sent.length) out.push({ name: 'the photo does not go out', said: '', bad: sent });
     return out;
   } finally {
     c?.close();
@@ -291,8 +291,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const out = await checkPhoto(process.argv[2] ? { dir: process.argv[2] } : {}),
       bad = out.filter((x) => x.bad.length);
     for (const x of out)
-      console.log(`${x.bad.length ? 'गड़बड़' : 'ठीक'}: ${x.name}${x.said ? ` (${x.said})` : ''}${x.bad.map((b) => '\n  - ' + b).join('')}`);
-    console.log(bad.length ? `\n${bad.length} जगह गड़बड़ है।` : '\nसब ठीक है।');
+      console.log(`${x.bad.length ? 'TROUBLE' : 'OK'}: ${x.name}${x.said ? ` (${x.said})` : ''}${x.bad.map((b) => '\n  - ' + b).join('')}`);
+    console.log(bad.length ? `\nTrouble in ${bad.length} places.` : '\nEverything is fine.');
     process.exitCode = bad.length ? 1 : 0;
   } catch (e) {
     console.error(e.message);

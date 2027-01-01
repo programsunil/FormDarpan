@@ -74,7 +74,7 @@ shutil.copytree(SRC + "/.claude/agents", B + "/agents")
 for t in TOOLS:
     os.makedirs(os.path.dirname(f"{B}/khoj-ke-auzaar/{t}"), exist_ok=True)
     shutil.copy2(f"{SRC}/08-Khoj/{t}", f"{B}/khoj-ke-auzaar/{t}")
-fill = {"{DATE}": f"{now.day} दिसंबर {now.year}" if now.month == 12 else now.strftime("%d-%m-%Y"), "{HEAD}": head}
+fill = {"{DATE}": f"{now.day} December {now.year}" if now.month == 12 else now.strftime("%d-%m-%Y"), "{HEAD}": head}
 for name, to in (("PEHLE-PADHEN.txt", OUT + "/0-PEHLE-PADHEN.txt"), ("KAISE-LAGAYEN.txt", B + "/KAISE-LAGAYEN.txt")):
     s = open(f"{HERE}/{name}", encoding="utf-8").read()
     for a, b in fill.items():

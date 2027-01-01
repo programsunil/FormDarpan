@@ -18,7 +18,7 @@ const start = (t) => {
 
 test('changed content goes to GitHub by itself; a changed program stays and is named; a second time nothing happens', (t) => {
   const { top, home, git, put, there, files } = start(t); put('02-Website/content/vacancies.json', '{"a":1}'); put('02-Website/content/posts/nayi.json', '{}'); put('02-Website/src/a.mjs', '2'); put('02-Website/data/admin.json', 'x');
-  const before = there(), dry = daily({ top, home, dry: true }); assert.ok(dry.ok); assert.equal(there(), before); assert.match(dry.say.join(), /2 फाइलें सहेजी जाएँगी/);
+  const before = there(), dry = daily({ top, home, dry: true }); assert.ok(dry.ok); assert.equal(there(), before); assert.match(dry.say.join(), /2 files of content and documents will be saved/);
   const r = daily({ top, home, day: '2027-01-02' }); assert.ok(r.ok, r.say.join()); assert.equal(r.sent, 1); assert.equal(there(), git('rev-parse', 'HEAD')); assert.match(git('log', '-1', '--format=%s'), /2027-01-02/);
   assert.match(files(), /posts\/nayi\.json/); assert.doesNotMatch(files(), /admin\.json/); assert.match(r.say.join(), /src\/a\.mjs/); assert.match(git('status', '--porcelain'), /src\/a\.mjs/);
   assert.equal(daily({ top, home }).sent, 0);
@@ -26,10 +26,10 @@ test('changed content goes to GitHub by itself; a changed program stays and is n
 
 test('it stops before a private file, something like a key, another address, another branch or a change that came from elsewhere', (t) => {
   const { top, home, git, put, there } = start(t), before = there(), no = (word, o = {}) => { const r = daily({ top, home, ...o }); assert.equal(r.ok, false, word); assert.match(r.say.join(), word); assert.equal(there(), before); };
-  no(/पता वह नहीं/, { home: 'https://github.com/x/y.git' }); git('switch', '-qc', 'aur'); no(/main नहीं/); git('switch', '-q', 'main');
-  put('09-Niji/khate.md', 'x'); git('add', '-A'); no(/आधा रखा/); git('commit', '-qm', 'zwei'); git('rm', '-q', '09-Niji/khate.md'); git('commit', '-qm', 'weg'); no(/निजी फाइल/); git('reset', '-q', '--hard', before);
-  put('02-Website/content/vacancies.json', JSON.stringify({ k: 'ghp_' + 'a1B2'.repeat(9) })); no(/चाबी/); git('reset', '-q', '--hard', before);
-  put('02-Website/src/a.mjs', '3'); git('commit', '-qam', 'fremd'); git('push', '-q', 'origin', 'main'); git('reset', '-q', '--hard', before); const r = daily({ top, home }); assert.equal(r.ok, false); assert.match(r.say.join(), /इस कंप्यूटर पर नहीं/);
+  no(/is not the one it should be/, { home: 'https://github.com/x/y.git' }); git('switch', '-qc', 'aur'); no(/is not main/); git('switch', '-q', 'main');
+  put('09-Niji/khate.md', 'x'); git('add', '-A'); no(/half prepared/); git('commit', '-qm', 'zwei'); git('rm', '-q', '09-Niji/khate.md'); git('commit', '-qm', 'weg'); no(/private file/); git('reset', '-q', '--hard', before);
+  put('02-Website/content/vacancies.json', JSON.stringify({ k: 'ghp_' + 'a1B2'.repeat(9) })); no(/key/); git('reset', '-q', '--hard', before);
+  put('02-Website/src/a.mjs', '3'); git('commit', '-qam', 'fremd'); git('push', '-q', 'origin', 'main'); git('reset', '-q', '--hard', before); const r = daily({ top, home }); assert.equal(r.ok, false); assert.match(r.say.join(), /not on this computer/);
 });
 
 test('a changed document goes along, a new one and the rules for Claude wait; after a commit only what is committed is sent', (t) => {

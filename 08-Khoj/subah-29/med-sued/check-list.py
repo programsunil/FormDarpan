@@ -5,5 +5,6 @@ L=d if isinstance(d,list) else next(v for v in d.values() if isinstance(v,list) 
 print(len(L))
 for r in L:
     s=json.dumps(r,ensure_ascii=False)
-    if re.search(r"apnmc|nurses and midwives|nurses & midwives|gmc-kollam|gmckollam|simet|SI-MET|child development therapist|dme\.ap|Registrar.*Nurs",s,re.I) or (r.get("state")=="kerala" and re.search("kollam|कोल्लम",s,re.I)):
+    # Escaped Hindi: the place name Kollam
+    if re.search(r"apnmc|nurses and midwives|nurses & midwives|gmc-kollam|gmckollam|simet|SI-MET|child development therapist|dme\.ap|Registrar.*Nurs",s,re.I) or (r.get("state")=="kerala" and re.search("kollam|\u0915\u094b\u0932\u094d\u0932\u092e",s,re.I)):
         print(json.dumps(r,ensure_ascii=False,indent=0)); print()

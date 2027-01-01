@@ -21,7 +21,7 @@ for q in R["rows"]:
         q[f["field"]]=a
     q.pop("savedAs",None); q["checkedOn"]="2026-12-29"
     if len(q["proof"])>400: print("PROOF TOO LONG",i,len(q["proof"])); q["proof"]=q["proof"][:397].rsplit(" ",1)[0]+"..."
-    for n,m in (("note",220),("noteEn",330)):
+    for n,m in (("note",330)):
         if len(q[n])>m: print("TOO LONG",i,n,len(q[n]))
     ok.append(q)
 fix={}

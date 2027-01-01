@@ -5,10 +5,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "NTPC Assistant Officer Recruitment 2026: 20 पद, 12 जनवरी तक",
-  "titleHi": "एनटीपीसी में Assistant Officer (Corporate Communication) के 20 पद",
-  "shortTitle": "NTPC Assistant Officer भर्ती 2026 (20 पद)",
-  "org": "एनटीपीसी लिमिटेड (NTPC)",
+  "title": "NTPC Assistant Officer Recruitment 2026: 20 Posts, until 12 January",
+  "subtitle": "20 posts of Assistant Officer (Corporate Communication) in NTPC",
+  "shortTitle": "NTPC Assistant Officer Recruitment 2026 (20 Posts)",
+  "org": "NTPC Limited",
   "advtNo": "20/26",
   "state": "all-india",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "ntpc-assistant-officer-corporate-communication-20-26",
   "totalPosts": 20,
-  "summary": "बिजली बनाने वाली भारत सरकार की कंपनी NTPC Limited में Assistant Officer (Corporate Communication), Grade E0 के 20 पद हैं। Online Form 29 दिसंबर 2026 से 12 जनवरी 2027 की शाम 6 बजे तक भरे जाएँगे। किसी भी विषय में कम से कम 60% अंकों से Graduation के साथ Media Management, Mass Communication, Journalism, Corporate Communication, Public Relations या Advertising में 2 साल की PG Degree या PG Diploma (60% अंक, SC/ST/PwBD के लिए 55%) ज़रूरी है। अधिकतम उम्र 29 साल है।",
+  "summary": "NTPC Limited, a Government of India company that makes electricity, has 20 posts of Assistant Officer (Corporate Communication) in Grade E0. Online forms can be filled in from 29 December 2026 to 6 pm on 12 January 2027. You must have a graduation in any subject with at least 60% marks and a 2-year PG Degree or PG Diploma in Media Management, Mass Communication, Journalism, Corporate Communication, Public Relations or Advertising (60% marks, 55% for SC/ST/PwBD). The maximum age is 29 years.",
   "dates": {
     "applyStart": "2026-12-29",
     "applyEnd": "2027-01-12",
@@ -29,20 +29,20 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "पूरा विज्ञापन (Advt. 20/26) NTPC की Website पर",
-      "text": "careers.ntpc.co.in पर जारी"
+      "label": "Full advertisement (Advt. 20/26) on the NTPC website",
+      "text": "Out on careers.ntpc.co.in"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "12 जनवरी 2027, शाम 6 बजे"
+      "label": "Time when the form closes",
+      "text": "12 January 2027, 6 pm"
     },
     {
-      "label": "उम्र और Qualification की गिनती की तारीख",
-      "text": "12 जनवरी 2027 (Online Form की आखिरी तारीख)"
+      "label": "Day on which age and qualification are counted",
+      "text": "12 January 2027 (last date of the online form)"
     },
     {
-      "label": "Admit Card और Exam Date",
-      "text": "अभी तय नहीं (NTPC Website पर सूचना आएगी)"
+      "label": "Admit Card and Exam Date",
+      "text": "Not fixed yet (news will come on the NTPC website)"
     }
   ],
   "fees": [
@@ -51,30 +51,30 @@
       "amount": "₹500"
     },
     {
-      "label": "SC / ST / PwBD / XSM / महिला (Female)",
-      "amount": "₹0 (कोई Fee नहीं)"
+      "label": "SC / ST / PwBD / XSM / Female",
+      "amount": "₹0 (no fee)"
     }
   ],
-  "feeNote": "Fee Online (Net Banking, Debit Card, Credit Card) या SBI की किसी पास की शाखा में Pay-in-slip के ज़रिए जमा कर सकते हैं। एक बार भरी गई Fee वापस नहीं होगी।",
+  "feeNote": "The fee can be paid online (Net Banking, Debit Card, Credit Card) or with a pay-in-slip at any nearby branch of SBI. A fee once paid is not returned.",
   "age": {
     "asOn": "2027-01-12",
     "maxOn": "2027-01-12",
     "min": null,
     "max": 29,
-    "note": "अधिकतम उम्र 29 साल (12 जनवरी 2027 के अनुसार)। SC/ST को 5 साल, OBC-NCL को 3 साल और PwBD को 10 साल की छूट (जहाँ उस वर्ग के लिए पद है)। Ex-Servicemen को सरकारी नियम के अनुसार छूट।"
+    "note": "Maximum age 29 years (as on 12 January 2027). Relaxation of 5 years for SC/ST, 3 years for OBC-NCL and 10 years for PwBD (where there is a post for that category). Ex-servicemen get relaxation according to government rules."
   },
   "tables": [
     {
-      "title": "पद, वर्ग-वार पद और Pay Scale",
+      "title": "Posts, posts by category and Pay Scale",
       "head": [
-        "पद",
+        "Post",
         "Grade",
         "UR",
         "EWS",
         "OBC",
         "SC",
         "ST",
-        "कुल पद",
+        "Total Posts",
         "Pay Scale"
       ],
       "rows": [
@@ -87,117 +87,103 @@
           "3",
           "1",
           "20",
-          "₹30,000 से ₹1,20,000 (IDA)"
+          "₹30,000 to ₹1,20,000 (IDA)"
         ]
       ]
     }
   ],
   "selection": [
-    "चयन कई चरणों में हो सकता है: Application Shortlisting/Screening, Online Written/Computer-Based Test और Personal Interview।",
-    "यदि चयन Online Written Test और Interview से होता है, तो Written Test का Weightage 85% और Interview का Weightage 15% रहेगा।",
-    "Online Written Test के दो हिस्से होंगे: Subject Knowledge Test (SKT) और Executive Aptitude Test (EAT)। दोनों हिस्सों में अलग-अलग पास होना ज़रूरी है, और Written Test व Interview दोनों में अलग-अलग पास होना ज़रूरी है।",
-    "चयन के बाद NTPC Medical Board/Officer द्वारा Medical Examination होगा।"
+    "Selection can have several stages: Application Shortlisting/Screening, Online Written/Computer-Based Test and Personal Interview.",
+    "If selection is by online written test and interview, the written test has a weightage of 85% and the interview 15%.",
+    "The online written test has two parts: Subject Knowledge Test (SKT) and Executive Aptitude Test (EAT). You must pass in each part separately, and you must also pass the written test and the interview separately.",
+    "After selection there is a medical examination by the NTPC Medical Board/Officer."
   ],
   "howTo": [
-    "नीचे दिए Link से NTPC का Recruitment Page खोलें और \"Notice Board\" में Advt.20/26 (Adv English / Adv Hindi) पूरा विज्ञापन पढ़ें।",
-    "NTPC के Portal पर पहली बार आए हैं तो \"Register\" दबाएँ। पहले से Registration है तो सीधे Login कर सकते हैं।",
-    "Registration में अपना नाम, Gender, जन्म तिथि और Aadhaar नंबर (दो बार) डालकर \"Verify Aadhaar\" दबाएँ। फिर वर्ग, माता-पिता की जानकारी, पता, ईमेल और मोबाइल नंबर भरें और \"Next\" दबाएँ।",
-    "\"Send OTP\" दबाएँ। ईमेल और मोबाइल के अलग-अलग OTP भरकर \"Verify OTP\" और फिर \"Save & Register\" दबाएँ।",
-    "\"Login/ Apply\" दबाएँ। User ID और Registration वाला ईमेल डालें, वहाँ पूछे गए छोटे हिसाब का जवाब लिखें और \"Login\" दबाएँ। User ID लिखकर संभाल लें।",
-    "Form भरें, सभी ज़रूरी कागज़ Upload करें और Test Centre का विकल्प चुनें (बाद में Test Centre नहीं बदलेगा)।",
-    "General/EWS/OBC उम्मीदवार ₹500 Fee Online या SBI Pay-in-slip (A/C No. 30987919993) से जमा करें।",
-    "Form 12 जनवरी 2027 की शाम 6 बजे से पहले पूरा करें और Application Slip डाउनलोड कर लें। कोई कागज़ डाक से नहीं भेजना है।"
+    "Open the recruitment page of NTPC from the link below and read the full advertisement at Advt.20/26 (Adv English / Adv Hindi) in the \"Notice Board\".",
+    "If you are on the NTPC portal for the first time, press \"Register\". If you are already registered, you can log in directly.",
+    "In the registration fill in your name, gender, birth date and Aadhaar number (twice) and press \"Verify Aadhaar\". Then fill in category, parents' details, address, email and mobile number and press \"Next\".",
+    "Press \"Send OTP\". Fill in the separate OTPs of the email and the mobile, press \"Verify OTP\" and then \"Save & Register\".",
+    "Press \"Login/ Apply\". Fill in the User ID and the email of your registration, write the answer to the small sum asked there and press \"Login\". Write down your User ID and keep it safe.",
+    "Fill in the form, upload all required papers and choose your test centre (the test centre cannot be changed later).",
+    "General/EWS/OBC candidates pay the fee of ₹500 online or by SBI pay-in-slip (A/C No. 30987919993).",
+    "Complete the form before 6 pm on 12 January 2027 and download the application slip. No paper has to be sent by post."
   ],
   "documents": [
-    "10वीं (Class X) की Marksheet/Certificate, PAN Card और Aadhaar Card (तीनों में नाम और जन्म तिथि एक जैसी होनी चाहिए)",
-    "Graduation Degree Certificate और संबंधित विषय में 2 साल की PG Degree या PG Diploma Certificate (Final या Provisional)",
-    "Graduation और PG दोनों के सभी सेमेस्टर की Consolidated Marksheet / Transcript, जिसमें कुल प्रतिशत (%) साफ दिखे",
-    "यदि अंक CGPA/CGPI/DGPA/CPI में हैं, तो University/Institute का Marks Conversion Formula",
-    "आरक्षण का प्रमाण पत्र (यदि लागू हो): SC/ST/OBC-NCL (FY 2026-27 का Central Format) / EWS (FY 2025-26 की आय पर FY 2026-27 का Income & Asset Certificate) / PwBD (Swavalamban / UDID Portal से जारी)"
+    "10th (Class X) marksheet/certificate, PAN Card and Aadhaar Card (name and birth date must be the same in all three)",
+    "Graduation degree certificate and certificate of the 2-year PG Degree or PG Diploma in a related subject (final or provisional)",
+    "Consolidated marksheet / transcript of all semesters for both graduation and PG, which clearly shows the total percentage (%)",
+    "If your marks are in CGPA/CGPI/DGPA/CPI, the marks conversion formula of the university/institute",
+    "Reservation certificate (if it applies to you): SC/ST/OBC-NCL (Central format of FY 2026-27) / EWS (Income & Asset Certificate of FY 2026-27 on the income of FY 2025-26) / PwBD (issued by the Swavalamban / UDID Portal)"
   ],
-  "body": "## मुख्य बातें (Advt. No. 20/26)\n- **संस्था:** NTPC Limited (भारत सरकार का उद्यम), कुल 20 पद, Grade E0, Pay Scale ₹30,000 से ₹1,20,000 (IDA)।\n- **Qualification:** मान्यता प्राप्त University/Institute से किसी भी विषय में कम से कम 60% अंकों के साथ Full-time Bachelor's Degree और Media Management / Mass Communication / Corporate Communication / Journalism / Advertising & Communication / Public Relations में कम से कम 60% अंकों के साथ 2 साल की Full-time PG Degree या PG Diploma। SC/ST/PwBD उम्मीदवारों के लिए 55% अंक (जहाँ उस वर्ग के लिए पद है)।\n- **नतीजा:** 12 जनवरी 2027 तक Final Result घोषित / Final Marksheet जारी हो चुकी होनी चाहिए।\n- **Posting:** भारत में NTPC के किसी भी Office, Station, Project, JV या Subsidiary में हो सकती है।\n## इसी पद की पिछली भर्ती (12/26) रद्द हुई थी\n- इसी पद के लिए पिछला विज्ञापन 12/26 (21 सितंबर से 5 अक्टूबर 2026) प्रशासनिक कारणों से 21 नवंबर 2026 की सूचना में रद्द कर दिया गया था।\n- उस भर्ती की Fee सिर्फ उन लोगों को वापस होगी जिन्होंने Fee भरी थी (जानकारी Registration ईमेल पर)।\n## PDF का सीधा Link क्यों नहीं है\n- NTPC के Page पर PDF का Token बदलता रहता है। इसलिए नीचे के Link NTPC के Recruitment Page पर जाते हैं, जहाँ \"Adv English\" और \"Adv Hindi\" से पूरा PDF खुलता है।",
-  "en": {
-    "title": "NTPC Assistant Officer (Corporate Communication) Recruitment 2026: 20 posts, last date 12 January 2027",
-    "org": "NTPC Limited",
-    "lead": "NTPC Limited, a Government of India enterprise, has 20 posts of Assistant Officer (Corporate Communication) in Grade E0 (pay scale ₹30,000 to ₹1,20,000 IDA). Online applications are open from 29 December 2026 to 6 pm on 12 January 2027. Candidates need a full-time Bachelor's degree (60% marks) and a 2-year full-time PG Degree or PG Diploma in Mass Communication, Journalism, Corporate Communication, Public Relations, Media Management or Advertising (60% marks; 55% for SC/ST/PwBD). Upper age limit is 29 years.",
-    "points": [
-      "Advertisement No. 20/26 has 20 posts in Grade E0: UR 10, EWS 1, OBC 5, SC 3, ST 1 (PwBD reservation as per Government of India guidelines). Pay scale is ₹30,000 to ₹1,20,000 (IDA).",
-      "Qualification: Full-time Bachelor's degree in any discipline with at least 60% marks, plus a full-time 2-year PG Degree or PG Diploma in Media Management, Mass Communication, Corporate Communication, Journalism, Advertising & Communication, or Public Relations with at least 60% marks (55% for SC/ST/PwBD where vacancies exist). Final result/marksheet must be issued on or before 12 January 2027.",
-      "Upper age limit is 29 years as on 12 January 2027, with relaxation of 5 years for SC/ST, 3 years for OBC-NCL and 10 years for PwBD (where vacancies exist for the category); Ex-Servicemen relaxation as per rules.",
-      "Application fee: ₹500 (non-refundable) for General, EWS and OBC candidates; nil for SC, ST, PwBD, XSM and Female candidates. Pay online (Net Banking, Debit Card, Credit Card) or offline through SBI pay-in-slip (A/C No. 30987919993, CAG branch New Delhi).",
-      "Selection process may include shortlisting/screening, an online written/computer-based test and personal interview. Where selection is by written test and interview, written test carries 85% weightage and interview 15%. The online test has two parts: Subject Knowledge Test (SKT) and Executive Aptitude Test (EAT); candidates must qualify separately in each part and in written test and interview.",
-      "Open careers.ntpc.co.in/recruitment/ and read \"Adv English\" or \"Adv Hindi\" under Advt. 20/26. Register with Aadhaar, email and mobile OTPs, log in through \"Login/ Apply\", upload all required certificates/marksheets (Class X, PAN, Aadhaar, Graduation & PG degrees/consolidated marksheets, CGPA conversion formula if applicable, and FY 2026-27 category/EWS/UDID certificate), and submit before 6 pm on 12 January 2027. Do not send any form by post.",
-      "An earlier recruitment for the same post (Advt. 12/26) was cancelled on 21 November 2026 for administrative reasons; fee refund applies only to those who paid for 12/26."
-    ]
-  },
+  "body": "## Main points (Advt. No. 20/26)\n- **Organisation:** NTPC Limited (a Government of India enterprise), 20 posts in all, Grade E0, Pay Scale ₹30,000 to ₹1,20,000 (IDA).\n- **Qualification:** Full-time Bachelor's Degree in any subject with at least 60% marks from a recognised university/institute, and a 2-year full-time PG Degree or PG Diploma with at least 60% marks in Media Management / Mass Communication / Corporate Communication / Journalism / Advertising & Communication / Public Relations. 55% marks for SC/ST/PwBD candidates (where there is a post for that category).\n- **Result:** The final result must be declared / the final marksheet must be issued by 12 January 2027.\n- **Posting:** It can be in any office, station, project, JV or subsidiary of NTPC in India.\n## The earlier recruitment for this post (12/26) was cancelled\n- The earlier advertisement 12/26 for the same post (21 September to 5 October 2026) was cancelled for administrative reasons in a notice of 21 November 2026.\n- The fee of that recruitment is returned only to those who had paid it (details come to the registration email).\n## Why there is no direct link to the PDF\n- The token of the PDF on the NTPC page keeps changing. So the links below go to the recruitment page of NTPC, where the full PDF opens from \"Adv English\" and \"Adv Hindi\".",
   "links": [
     {
       "kind": "apply",
-      "label": "NTPC का Recruitment Page: Online Form के लिए ऊपर Login/ Apply",
+      "label": "Recruitment page of NTPC: for the online form press Login/ Apply at the top",
       "url": "https://careers.ntpc.co.in/recruitment/",
       "from": "2026-12-29"
     },
     {
       "kind": "notification",
-      "label": "पूरा विज्ञापन (Adv English / Adv Hindi): NTPC Page पर Advt.20/26",
+      "label": "Full advertisement (Adv English / Adv Hindi): Advt.20/26 on the NTPC page",
       "url": "https://careers.ntpc.co.in/recruitment/",
       "from": "2026-12-30"
     },
     {
       "kind": "other",
-      "label": "NTPC Portal पर नया Registration",
+      "label": "New registration on the NTPC portal",
       "url": "https://careers.ntpc.co.in/recruitment/register.php",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Certificate के Format (NTPC का Norms & Formats Page)",
+      "label": "Formats of the certificates (Norms & Formats page of NTPC)",
       "url": "https://careers.ntpc.co.in/recruitment/norms_formats.php",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "NTPC Recruitment का Help Page (फोन और ईमेल)",
+      "label": "Help page of NTPC recruitment (phone and email)",
       "url": "https://careers.ntpc.co.in/recruitment/help.php",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "NTPC Assistant Officer (Corporate Communication) के लिए क्या Qualification चाहिए?",
-      "a": "किसी भी विषय में कम से कम 60% अंकों से Full-time Graduation और Media Management, Mass Communication, Corporate Communication, Journalism, Advertising & Communication या Public Relations में कम से कम 60% अंकों के साथ 2 साल की Full-time PG Degree या PG Diploma (SC/ST/PwBD के लिए 55%)।"
+      "q": "What qualification is needed for NTPC Assistant Officer (Corporate Communication)?",
+      "a": "Full-time graduation in any subject with at least 60% marks, and a 2-year full-time PG Degree or PG Diploma with at least 60% marks in Media Management, Mass Communication, Corporate Communication, Journalism, Advertising & Communication or Public Relations (55% for SC/ST/PwBD)."
     },
     {
-      "q": "उम्र कितनी होनी चाहिए और Fee कितनी है?",
-      "a": "अधिकतम उम्र 29 साल (12 जनवरी 2027 के अनुसार; SC/ST को 5 साल, OBC-NCL को 3 साल, PwBD को 10 साल छूट)। Fee General/EWS/OBC के लिए ₹500 है; SC/ST/PwBD/XSM और महिला उम्मीदवारों के लिए कोई Fee नहीं है।"
+      "q": "What is the age limit and how much is the fee?",
+      "a": "The maximum age is 29 years (as on 12 January 2027; relaxation of 5 years for SC/ST, 3 years for OBC-NCL, 10 years for PwBD). The fee is ₹500 for General/EWS/OBC; SC/ST/PwBD/XSM and female candidates pay no fee."
     },
     {
-      "q": "चयन कैसे होगा?",
-      "a": "Online Written Test (Subject Knowledge Test और Executive Aptitude Test) और Personal Interview से। Written Test का 85% और Interview का 15% Weightage रहेगा; दोनों में अलग-अलग पास होना ज़रूरी है।"
+      "q": "How is the selection done?",
+      "a": "By an online written test (Subject Knowledge Test and Executive Aptitude Test) and a personal interview. The written test has a weightage of 85% and the interview 15%; you must pass both separately."
     },
     {
-      "q": "क्या Bihar और UP के लोग भर सकते हैं?",
-      "a": "हाँ, किसी भी भारतीय नागरिक के लिए यह भर्ती खुली है (All India)।"
+      "q": "Can people from Bihar and UP apply?",
+      "a": "Yes, this recruitment is open to every citizen of India (All India)."
     },
     {
-      "q": "क्या Form डाक से भेज सकते हैं?",
-      "a": "नहीं। सिर्फ Online Form 29 दिसंबर 2026 से 12 जनवरी 2027 की शाम 6 बजे तक careers.ntpc.co.in पर स्वीकार किए जाएँगे।"
+      "q": "Can I send the form by post?",
+      "a": "No. Only online forms are accepted, from 29 December 2026 to 6 pm on 12 January 2027 on careers.ntpc.co.in."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "NTPC का पूरा विज्ञापन, Advt No 20/26 (Adv English / Adv Hindi), careers.ntpc.co.in/recruitment/ पर",
+      "name": "Full advertisement of NTPC, Advt No 20/26 (Adv English / Adv Hindi), on careers.ntpc.co.in/recruitment/",
       "url": "https://careers.ntpc.co.in/recruitment/",
       "date": "2026-12-30"
     },
     {
-      "name": "NTPC की सूचना: Advt No 12/26 की चयन प्रक्रिया रद्द, उसी Page पर",
+      "name": "NTPC notice: selection process of Advt No 12/26 cancelled, on the same page",
       "url": "https://careers.ntpc.co.in/recruitment/",
       "date": "2026-11-21"
     },
     {
-      "name": "NTPC Portal का Registration Page (भरने वाले खाने और बटन)",
+      "name": "Registration page of the NTPC portal (boxes to fill in and buttons)",
       "url": "https://careers.ntpc.co.in/recruitment/register.php"
     }
   ],

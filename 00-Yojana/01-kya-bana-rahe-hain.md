@@ -1,118 +1,118 @@
-# हम क्या बना रहे हैं (लिखित योजना)
+# What We Are Building (Written Plan)
 
-**रूप:** 2, 27 दिसंबर 2026। कोई नया फीचर जोड़ने से पहले यह पन्ना देखें। फैसला बदले तो पहले यहाँ बदलें, फिर कोड में। कौन सा पेज कहाँ है और पोस्ट में कौन से खाने हैं, यह [ढाँचे वाले पन्ने](04-dhaancha.md) पर है।
+**Version:** 2, 27 December 2026. Look At This Page Before Adding Any New Feature. If A Decision Changes, Change It Here First, Then In The Code. Which Page Is Where And Which Fields A Post Has Is On The [Structure Page](04-dhaancha.md).
 
-## एक वाक्य में
+## In One Sentence
 
-**फॉर्म दर्पण** हिंदी और English, दोनों में बताता है कि कौन सा सरकारी फॉर्म अभी खुला है, किस दिन बंद होगा और असली नोटिस कहाँ है। पंचायत से केंद्र सरकार तक, एक ही जगह।
+**FormDarpan** Tells Which Government Form Is Open Now, On Which Day It Will Close And Where The Original Notice Is. From Panchayat To The Central Government, All In One Place.
 
-## किसके लिए
+## For Whom
 
 | | |
 |---|---|
-| कौन | 10वीं से पोस्ट ग्रेजुएट तक के नौकरी खोजने वाले, ज़्यादातर 18 से 35 साल |
-| भाषा | आसान हिंदी, और हर पेज पर वही बात English में भी। पद और संस्था के नाम वैसे ही, जैसे नोटिस में हैं |
-| किस पर | सस्ता Android फोन, 360 पिक्सल चौड़ी स्क्रीन, धीमा 4G। कंप्यूटर बाद में |
-| कहाँ के | पहले बिहार, फिर UP, झारखंड और पूरा भारत |
+| Who | Job Seekers From Class 10 To Post Graduate, Mostly 18 To 35 Years Old |
+| Language | Plain, Simple English. Names Of Posts And Organisations Stay As They Are In The Notice |
+| On What | A Cheap Android Phone, A 360 Pixel Wide Screen, Slow 4G. Computer Later |
+| From Where | First Bihar, Then UP, Jharkhand And All Of India |
 
-## कौन सी समस्या हल करते हैं
+## Which Problems We Solve
 
-1. **तारीख निकल जाती है।** इसलिए हर जगह सबसे बड़ा अक्षर "कितने दिन बाकी" का है, और सूची उसी क्रम में है।
-2. **झूठी और पुरानी सूचना।** इसलिए हर भर्ती के साथ असली सरकारी नोटिस और मिलान की तारीख है।
-3. **"यह मेरे लिए है या नहीं" समझ नहीं आता।** इसलिए पढ़ाई, राज्य, उम्र और स्तर से छाँटना।
-4. **गाँव और जिले की छोटी भर्तियाँ कहीं नहीं मिलतीं।** इसलिए आँगनवाड़ी, कोतवाल, पंचायत और नगर निकाय भी।
-5. **नकली डाउनलोड बटन और पॉपअप।** हमारे यहाँ नहीं हैं।
+1. **The Date Passes.** So Everywhere The Biggest Letters Are "How Many Days Left", And The List Is In That Order.
+2. **False And Old Information.** So Every Recruitment Has The Original Government Notice And The Date Of Checking.
+3. **"Is This For Me Or Not" Is Hard To Understand.** So Filtering By Education, State, Age And Level.
+4. **Small Village And District Recruitments Are Not Found Anywhere.** So Anganwadi, Kotwal, Panchayat And Municipal Bodies Too.
+5. **Fake Download Buttons And Popups.** We Do Not Have Them.
 
-## पढ़ने वाला क्या करेगा
+## What The Reader Will Do
 
-होम → अपनी पढ़ाई या राज्य चुने → भर्ती की पर्ची खोले → नोटिस पढ़े → सरकारी साइट पर फॉर्म भरे।
-किसी भी भर्ती तक तीन बार दबाने में पहुँचना चाहिए।
+Home → Choose Your Education Or State → Open The Recruitment Slip → Read The Notice → Fill The Form On The Government Site.
+Any Recruitment Should Be Reachable In Three Taps.
 
-## तीन सूचियाँ
+## Three Lists
 
-### 1. इनके बिना साइट नहीं खुलेगी
+### 1. Without These The Site Will Not Open
 
-- [x] सूचना के पेज, भर्तियों की सूची, खोज, छँटाई, 404 पेज
-- [x] एडमिन पैनल: ड्राफ्ट, देखना, छापना, सुधारना, हटाना, बैकअप
-- [x] नीति और जानकारी वाले 11 पेज
-- [x] छापने से पहले सुरक्षा स्कैन
-- [x] **Windows के सारे अपडेट और फोल्डर का ताला** (27 दिसंबर 2026 को पूरे, [कदम](../06-Security/01-shuruaati-suraksha.md))
-- [ ] **गुप्त ईमेल**, दो-स्तर वाले लॉगिन के साथ (आपका काम, [कदम](../06-Security/01-shuruaati-suraksha.md))
-- [ ] **नाम की ट्रेडमार्क जाँच** (आपका काम, [कदम](../03-Hosting/01-naam-aur-domain.md))
-- [ ] **डोमेन चालू होना** (आपका काम, [कदम](../03-Hosting/01-naam-aur-domain.md))
-- [x] **आपका नाम, शहर और ईमेल** सेटिंग में (27 दिसंबर 2026)
-- [x] **पैनल का लॉगिन** मोबाइल कोड के साथ (27 दिसंबर 2026 को बना, [कदम](../04-Updates/00-pehli-post-chhapen.md))
-- [ ] **USB पर पहली पूरी कॉपी** (आपका काम, [कदम](../06-Security/04-backup-aur-wapsi.md))
-- [ ] **वकील से एक बार बात** ([सूची](../05-Legal/01-launch-se-pehle.md))
+- [X] Information Pages, List Of Recruitments, Search, Filtering, 404 Page
+- [X] Admin Panel: Draft, Preview, Publish, Correct, Remove, Backup
+- [X] 11 Policy And Information Pages
+- [X] Security Scan Before Publishing
+- [X] **All Windows Updates And The Folder Lock** (Done On 27 December 2026, [Steps](../06-Security/01-shuruaati-suraksha.md))
+- [ ] **Secret Email**, With Two-Step Login (Your Job, [Steps](../06-Security/01-shuruaati-suraksha.md))
+- [ ] **Trademark Check Of The Name** (Your Job, [Steps](../03-Hosting/01-naam-aur-domain.md))
+- [ ] **Domain Becoming Active** (Your Job, [Steps](../03-Hosting/01-naam-aur-domain.md))
+- [X] **Your Name, City And Email** In The Settings (27 December 2026)
+- [X] **Panel Login** With Mobile Code (Made On 27 December 2026, [Steps](../04-Updates/00-pehli-post-chhapen.md))
+- [ ] **First Full Copy On USB** (Your Job, [Steps](../06-Security/04-backup-aur-wapsi.md))
+- [ ] **Talk To A Lawyer Once** ([List](../05-Legal/01-launch-se-pehle.md))
 
-### 2. साइट खुलने के बाद, जल्दी
+### 2. After The Site Opens, Soon
 
-- [ ] साइट बंद होने पर फोन पर सूचना देने वाली सेवा जोड़ना, पहले ही दिन ([कदम](../03-Hosting/03-live-hone-ke-baad.md))
-- [ ] Cloudflare की छह सूचनाएँ चालू करना, पहले ही दिन ([वही पन्ना](../03-Hosting/03-live-hone-ke-baad.md))
+- [ ] Add A Service That Sends An Alert To The Phone When The Site Is Down, On The Very First Day ([Steps](../03-Hosting/03-live-hone-ke-baad.md))
+- [ ] Turn On The Six Cloudflare Notifications, On The Very First Day ([Same Page](../03-Hosting/03-live-hone-ke-baad.md))
 - [ ] Google Search Console
-- [x] Telegram, WhatsApp, YouTube, Instagram, X और LinkedIn चैनल (27 दिसंबर 2026 को बने, हर पेज के नीचे जुड़े; पहला संदेश साइट खुलने के बाद)
-- [x] "असली सरकारी साइट पहचानें" और "परीक्षा कैलेंडर" पेज
-- [x] जिलों के नए नोटिस रोज़ अपने आप ढूँढकर पैनल में दिखाना ([तरीका](../04-Updates/05-bharti-suchi.md))
-- [ ] बड़ी पोस्टों के साथ अपने बनाए अभ्यास प्रश्न
+- [X] Telegram, WhatsApp, YouTube, Instagram, X And LinkedIn Channels (Made On 27 December 2026, Linked At The Bottom Of Every Page; First Message After The Site Opens)
+- [X] "Identify The Real Government Site" And "Exam Calendar" Pages
+- [X] Find New District Notices Every Day Automatically And Show Them In The Panel ([Method](../04-Updates/05-bharti-suchi.md))
+- [ ] Our Own Practice Questions With Big Posts
 
-### 3. भविष्य में, तभी जब पढ़ने वाले माँगें
+### 3. In Future, Only When Readers Ask
 
-- [ ] परीक्षा की सूचना फोन पर (web push), सिर्फ माँगने वाले को
-- [ ] अपना मॉक टेस्ट या नोट्स, शुल्क के साथ
-- [ ] Android ऐप
+- [ ] Exam Information On The Phone (Web Push), Only To Those Who Ask
+- [ ] Our Own Mock Test Or Notes, For A Fee
+- [ ] Android App
 
-## जो जानबूझकर नहीं बनाया
+## What We Deliberately Did Not Build
 
-| चीज़ | क्यों नहीं |
+| Thing | Why Not |
 |---|---|
-| पाठकों का लॉगिन | सूचना पढ़ने के लिए खाता नहीं चाहिए। खाता नहीं होगा तो चोरी होने लायक डेटा भी नहीं होगा |
-| भुगतान | अभी बेचने को कुछ नहीं। जोड़ेंगे तो भरोसेमंद गेटवे से, कार्ड की जानकारी कभी अपने पास नहीं |
-| चैटबॉट, कमेंट | रोज़ की निगरानी और गलत सूचना का खतरा |
-| अलग डेटाबेस सर्वर | सारे पेज पहले से बने होते हैं। डेटाबेस नहीं है, तो उस पर हमला भी नहीं हो सकता और किराया भी नहीं |
-| Next.js, Tailwind, बाहरी पैकेज | सादे कोड से काम चल रहा है। बाहर का एक भी पैकेज नहीं, इसलिए उनकी कमज़ोरी यहाँ नहीं आती |
+| Login For Readers | No Account Is Needed To Read Information. If There Is No Account, There Is Also No Data Worth Stealing |
+| Payment | Nothing To Sell Yet. If We Add It, Then Through A Trusted Gateway, Card Details Never With Us |
+| Chatbot, Comments | Daily Watching And The Risk Of Wrong Information |
+| Separate Database Server | All Pages Are Built In Advance. There Is No Database, So It Cannot Be Attacked And There Is No Rent |
+| Next.js, Tailwind, Outside Packages | Plain Code Is Doing The Job. Not A Single Outside Package, So Their Weaknesses Do Not Come Here |
 
-## रोज़ आपका काम
+## Your Daily Work
 
-**रोज़ 45 से 60 मिनट रखें।** बँटवारा:
+**Keep 45 To 60 Minutes A Day.** The Split:
 
-- **5 मिनट:** पैनल का **आज** वाला पन्ना। आज और कल क्या बंद हो रहा है, कौन से ड्राफ्ट रखे हैं, कौन सा लिंक टूटा है, साइट आखिरी बार कब भेजी और बैकअप ठीक बना या नहीं, सब वहीं दिखता है
-- **30 से 45 मिनट:** नई सूचना का ड्राफ्ट, नोटिस से मिलान, छापना ([तरीका](../04-Updates/01-roz-ka-kaam.md))
-- **10 मिनट:** भर्तियों की सूची: जो जल्दी बंद होने वाली हैं उनका नोटिस दोबारा खोलना, नई भर्तियाँ जोड़ना ([तरीका](../04-Updates/05-bharti-suchi.md))
+- **5 Minutes:** The **Today** Page Of The Panel. What Closes Today And Tomorrow, Which Drafts Are Saved, Which Link Is Broken, When The Site Was Last Sent And Whether The Backup Was Made Properly, All Show There
+- **30 To 45 Minutes:** Draft Of A New Notice, Checking Against The Notice, Publishing ([Method](../04-Updates/01-roz-ka-kaam.md))
+- **10 Minutes:** The List Of Recruitments: Open Again The Notice Of Those Closing Soon, Add New Recruitments ([Method](../04-Updates/05-bharti-suchi.md))
 
-**हफ्ते में एक बार:** सारे लिंक की जाँच और USB पर पूरी कॉपी (`8-poori-copy-USB.bat`)।
+**Once A Week:** Check Of All Links And A Full Copy On USB (`8-poori-copy-USB.bat`).
 
-## चीज़ें किसकी हैं
+## Whose Things Are These
 
-सब कुछ आपके खाते में रहेगा: डोमेन, GitHub, Cloudflare, Google और ईमेल। कौन सा खाता किस काम का है, कब नया करना है और रास्ता बंद हो तो क्या करना है, यह [खातों की सूची](03-khaton-ki-suchi.md) में है।
+Everything Will Be In Your Account: Domain, GitHub, Cloudflare, Google And Email. Which Account Is For What, When To Renew It And What To Do If Access Is Blocked Is In The [List Of Accounts](03-khaton-ki-suchi.md).
 
-**कल मैं या कोई और मदद करने वाला न रहे, तब भी साइट चलती रहेगी।** पूरा कोड और सारी सामग्री इसी फोल्डर में है, और तैयार पेज किसी भी साधारण होस्टिंग पर रखे जा सकते हैं।
+**Even If I Or Some Other Helper Is Not There Tomorrow, The Site Will Keep Running.** The Full Code And All Material Are In This Folder, And The Ready Pages Can Be Put On Any Ordinary Hosting.
 
-## कुछ बिगड़े तो कितना नुकसान मंज़ूर है
+## How Much Loss Is Acceptable If Something Goes Wrong
 
-| | लक्ष्य |
+| | Target |
 |---|---|
-| गलती से कुछ मिटा या हैक हुआ, तो कितना काम खोएगा | ज़्यादा से ज़्यादा 1 दिन (जिस दिन पैनल खुलता है, उस दिन का बैकअप अपने-आप बनता है) |
-| कंप्यूटर की डिस्क खराब या चोरी हुई, तो कितना काम खोएगा | ज़्यादा से ज़्यादा 7 दिन, **तभी जब USB पर पूरी कॉपी हर हफ्ते बने**। C: और D: एक ही डिस्क के दो हिस्से हैं, इसलिए दोनों साथ जाएँगे |
-| साइट कितनी देर में लौटे | होस्टिंग की गड़बड़ी में 2 घंटे, नया कंप्यूटर लेना पड़े तो 1 दिन |
+| If Something Is Deleted By Mistake Or Hacked, How Much Work Will Be Lost | At Most 1 Day (On The Day The Panel Is Opened, That Day's Backup Is Made Automatically) |
+| If The Computer's Disk Fails Or Is Stolen, How Much Work Will Be Lost | At Most 7 Days, **Only If A Full Copy Is Made On USB Every Week**. C: And D: Are Two Parts Of The Same Disk, So Both Will Go Together |
+| In How Much Time The Site Should Come Back | 2 Hours For A Hosting Problem, 1 Day If A New Computer Has To Be Bought |
 
-कितनी देर चालू रहना चाहिए और कब क्या करना है: [लक्ष्य](../03-Hosting/05-email-dns-aur-nigrani.md)।
+How Long It Should Stay Up And What To Do When: [Targets](../03-Hosting/05-email-dns-aur-nigrani.md).
 
-## कैसे पता चलेगा कि ठीक चल रहा है
+## How To Know It Is Working Well
 
-इन्हें देखें, सिर्फ विज़िट की गिनती को नहीं:
+Look At These, Not Only The Count Of Visits:
 
-1. गलत तारीख की शिकायतें: **शून्य**
-2. Google से कितने लोग आए और क्या खोजकर आए (Search Console)
-3. पाठक ईमेल में क्या माँगते हैं जो हमारे यहाँ नहीं मिलता
-4. कितने लोग Google में साइट का नाम लिखकर आते हैं (Search Console)
+1. Complaints Of Wrong Dates: **Zero**
+2. How Many People Came From Google And What They Searched For (Search Console)
+3. What Readers Ask For By Email That They Do Not Find With Us
+4. How Many People Come By Typing The Name Of The Site In Google (Search Console)
 
-कौन सा बटन कितने लोगों ने दबाया, यह हम **नहीं** गिनते। हम पाठक का पीछा नहीं करते, इसलिए ऐसी गिनती आ भी नहीं सकती।
+We Do **Not** Count Which Button Was Pressed By How Many People. We Do Not Follow The Reader, So Such A Count Cannot Even Come.
 
-## नियम जो नहीं बदलेंगे
+## Rules That Will Not Change
 
-- तारीख, पद और योग्यता सिर्फ असली नोटिस से
-- सरकारी पहचान का दावा नहीं, सरकारी निशान नहीं
-- पाठक से उतनी ही जानकारी, जितनी काम के लिए ज़रूरी है। अभी: कुछ नहीं
-- नया फीचर तभी, जब ऊपर की पाँच समस्याओं में से एक हल करे
-- साइट सबके पढ़ने लायक रहे। लक्ष्य W3C का **[WCAG 2.2](https://www.w3.org/TR/WCAG22/), स्तर AA** है: अक्षर और पीछे के रंग में साफ फर्क, बिना माउस के भी सब चले, अक्षर बड़े करने पर कुछ कटे नहीं, हर खाने का नाम हो। नया पेज इसी पर परखा जाए
-- पाठकों का लॉगिन या भुगतान कभी जोड़ा जाए तो पहले बाहर वाले से सुरक्षा की पूरी जाँच (audit)
+- Date, Posts And Qualification Only From The Original Notice
+- No Claim Of Government Identity, No Government Symbol
+- Take From The Reader Only As Much Information As Is Necessary For The Work. Right Now: Nothing
+- A New Feature Only When It Solves One Of The Five Problems Above
+- The Site Should Stay Readable For Everyone. The Target Is W3C's **[WCAG 2.2](https://www.w3.org/TR/WCAG22/), Level AA**: Clear Difference Between Letter Colour And Background Colour, Everything Works Without A Mouse, Nothing Gets Cut When Letters Are Made Bigger, Every Field Has A Name. Test A New Page Against This
+- If Login Or Payment For Readers Is Ever Added, First Get A Full Security Check (Audit) From An Outsider

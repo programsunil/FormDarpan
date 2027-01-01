@@ -1,37 +1,26 @@
-# Accessibility | सबके लिए आसान Website
-> {{name}} को हर कोई पढ़ और चला सके, इसके लिए हमने क्या किया है, क्या बाकी है और दिक्कत हो तो कहाँ बताएँ।
+# Accessibility
+> What we have done so that everyone can read and use {{name}}, what is still open, and where to tell us about a problem.
 
-हम चाहते हैं कि कम दिखने वाले, सिर्फ Keyboard से चलाने वाले और Screen Reader से सुनने वाले लोग भी यहाँ हर सूचना तक पहुँचें। हमारा लक्ष्य WCAG 2.2 का AA स्तर है। यह हमारा अपना लक्ष्य है, किसी संस्था का दिया हुआ प्रमाणपत्र नहीं।
+We want people with low vision, people who use only a keyboard and people who listen with a screen reader to reach every piece of information here too. Our aim is level AA of WCAG 2.2. This is our own aim, not a certificate given by any body.
 
-## अभी क्या है
+## What is there now
 
-- हर बटन और Link तक Keyboard की Tab कुंजी से पहुँचा जा सकता है, और जहाँ आप हैं वह जगह घेरे से दिखती है।
-- हर Page के शुरू में "सीधे जानकारी पर जाएँ" Link है।
-- हर खाने का नाम उसके साथ लिखा है, और नतीजा Screen Reader को भी बताया जाता है।
-- बचे हुए दिन रंग के साथ शब्दों और गिनती में भी लिखे हैं।
-- फोन या कंप्यूटर में गहरा रंग चुना हो तो साइट भी गहरी हो जाती है।
-- अपने आप चलने वाला वीडियो, चमकता बैनर और पॉपअप नहीं हैं।
+- Every button and link can be reached with the Tab key of the keyboard, and a ring shows the place where you are.
+- Every page begins with a link "Skip to the information".
+- Every field has its name written with it, and the result is also told to the screen reader.
+- Days left are written in words and numbers too, along with the colour.
+- If dark colours are chosen on your phone or computer, the site also turns dark.
+- There is no video that plays by itself, no flashing banner and no pop-up.
 
-## एक बात जानबूझकर
+## One thing is on purpose
 
-जन्मतिथि वाले खाने में ब्राउज़र अपने-आप कुछ नहीं भरता। बहुत लोग दूसरे का फोन या साइबर कैफे इस्तेमाल करते हैं, और किसी की जन्मतिथि अगले आदमी को नहीं दिखनी चाहिए।
+The browser fills in nothing by itself in the date of birth field. Many people use somebody else's phone or a cyber cafe, and the next person must not see someone's date of birth.
 
-## क्या बाकी है
+## What is still open
 
-- असली Screen Reader (NVDA और TalkBack) पर पूरी जाँच अभी नहीं हुई है।
-- सरकारी Notice की PDF हमारी नहीं होती। उनमें से कई स्कैन की हुई Photo हैं, जिन्हें Screen Reader नहीं पढ़ पाता। इसलिए बड़ी सूचनाओं की ज़रूरी बातें हम Page पर शब्दों में लिखते हैं।
+- A full test with real screen readers (NVDA and TalkBack) has not been done yet.
+- The PDFs of government notices are not ours. Many of them are scanned pictures that a screen reader cannot read. So we write the important points of larger notices in words on the page.
 
-## दिक्कत हो तो बताएँ
+## Tell us if you have a problem
 
-Page का Link, आपका फोन या कंप्यूटर और क्या नहीं हो पाया, यह लिखकर {{email}} पर भेजें। बाकी पते [संपर्क Page](/contact/) पर हैं।
-
-## In English
-
-We want people with low vision, people who use only a keyboard and people who listen with a screen reader to reach every piece of information here. Our own aim is level AA of WCAG 2.2; it is not a certificate from any body.
-
-- Every button and link can be reached with the Tab key, and a ring shows where you are.
-- Every page begins with a link that leads straight to the content, every field has a name, and days left are given in words and numbers, not only in colour.
-- The site turns dark when your phone or computer is set to dark. Nothing plays or flashes by itself.
-- Still open: a full test with real screen readers (NVDA and TalkBack). Many official PDF notices are scanned pictures that a screen reader cannot read, so we write the important points of larger notices on the page.
-
-If something does not work, send the page link, your device and what went wrong to {{email}}.
+Send the link of the page, your phone or computer and what did not work to {{email}}. The other addresses are on the [Contact page](/contact/).

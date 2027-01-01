@@ -29,7 +29,7 @@ const one = (f) =>
     let out = '';
     const p = spawn(process.execPath, ['--test', `--test-timeout=${LIMIT}`, join('tests', f)], { cwd: ROOT, windowsHide: true });
     const end = setTimeout(() => {
-      out += `\n${f}: ${Math.round((LIMIT * 1.25) / 1000)} सेकंड में पूरा नहीं हुआ, इसलिए रोक दिया। इसमें कोई टेस्ट अटका है।\n`;
+      out += `\n${f}: not finished in ${Math.round((LIMIT * 1.25) / 1000)} seconds, so it was stopped. A test in it is stuck.\n`;
       // its children too: the tests themselves run in one of them
       if (process.platform === 'win32') spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => p.kill());
       else p.kill('SIGKILL');
@@ -45,8 +45,8 @@ const one = (f) =>
         none = !n || out.split(/\r?\n/).some((l) => l.startsWith(`✔ ${join('tests', f)} (`)),
         ok = code === 0 && !none;
       pass += n;
-      if (code === 0 && none) out += `\n${f}: एक भी टेस्ट नहीं चला।\n`;
-      console.log(`${ok ? 'ठीक' : 'गड़बड़'}: ${f.replace('.test.mjs', '')}`);
+      if (code === 0 && none) out += `\n${f}: not a single test ran.\n`;
+      console.log(`${ok ? 'OK' : 'TROUBLE'}: ${f.replace('.test.mjs', '')}`);
       if (!ok) bad.push([f, out]); // the code is null when the file was ended
       done();
     });
@@ -60,13 +60,13 @@ await Promise.all(
 );
 for (const [f, out] of bad) console.log(`\n${f}\n${out.slice(-3000)}`);
 if (bad.length) {
-  console.log(`\n${bad.length} फाइलों में गड़बड़ है। साइट न भेजें।`);
+  console.log(`\nTrouble in ${bad.length} files. Do not send the site.`);
   process.exitCode = 1;
 } else if (JSON.stringify(now()) !== JSON.stringify(before)) {
-  console.log('\nटेस्ट के बीच में प्रोग्राम या कोई टेस्ट बदल गया। दोबारा चलाएँ।');
+  console.log('\nThe program or a test was changed while the tests were running. Run them again.');
   process.exitCode = 1;
 } else {
   mkdirSync(dirname(note), { recursive: true });
   writeFileSync(note, JSON.stringify({ at: new Date().toISOString(), pass, ...before }));
-  console.log(`\nसब ठीक है: ${pass} टेस्ट पास।`);
+  console.log(`\nEverything is fine: ${pass} tests passed.`);
 }

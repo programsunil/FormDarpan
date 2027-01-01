@@ -1,54 +1,54 @@
-# सुरक्षा: कब क्या देखना है
+# Security: What To Look At When
 
-| कब | क्या | समय |
+| When | What | Time |
 |---|---|---|
-| हर बार भेजने से पहले | अपने-आप स्कैन होता है। "ये साइटें पहली बार हमारे पेजों में आई हैं" पूछे तो हर एक खोलकर देखें, बिना देखे आगे न बढ़ें | 1 मिनट |
-| भेजने के 2 मिनट बाद | एडमिन में **लाइव साइट जाँचें** | 1 मिनट |
-| रोज़ | पैनल का **आज** वाला पन्ना: टूटे लिंक, आखिरी बैकअप की तारीख, आखिरी लाइव जाँच का नतीजा। "बैकअप में गड़बड़ी" लिखा हो तो वहीं लिखा कदम उसी दिन करें। फिर गुप्त ईमेल, Search Console का ईमेल, और विज्ञापन हों तो AdSense में click का अचानक उछाल | 3 मिनट |
-| हफ्ते में एक बार | Google में `site:formdarpan.com casino` और `site:formdarpan.com satta` खोजें। कुछ नहीं आना चाहिए | 2 मिनट |
-| हफ्ते में एक बार | एडमिन में **सारे लिंक जाँचें** (या `7-link-janchen.bat`)। सरकारी साइटें पता बदलती हैं और पुराना नाम कभी-कभी किसी और के हाथ लग जाता है | 3 मिनट |
-| हफ्ते में एक बार, विज्ञापन चालू हों तो | AdSense का **Ad review center** और **Policy center**। फिर `formdarpan.com/ads.txt` खोलें: एक ही लाइन होनी चाहिए | 5 मिनट |
-| हफ्ते में एक बार | USB लगाएँ, **`8-poori-copy-USB.bat`** चलाएँ, "dobara parhakar dekh li" (दोबारा पढ़कर देख ली) लिखा आए तब USB **निकाल लें** ([क्यों](04-backup-aur-wapsi.md)) | 5 मिनट |
-| **महीने की पहली तारीख** | नीचे वाली सूची | 40 मिनट |
-| 3 महीने में एक बार | बैकअप अलग फोल्डर में खोलकर देखें। "साइट की घंटी" वाली सेवा में एक झूठी घंटी बजाकर देखें। [बाहर की दो मुफ्त जाँच](../03-Hosting/03-live-hone-ke-baad.md) दोबारा चलाएँ | 20 मिनट |
-| साल में एक बार | डोमेन की तारीख, backup code वाले कागज़, नीति वाले पेज, [हैक वाला कागज़](03-hack-ho-jaye-to.md) नया प्रिंट, [ASVS की सूची](05-asvs.md) | 45 मिनट |
+| Every Time Before Sending | The Scan Happens By Itself. If It Asks "These Sites Are In Our Pages For The First Time", Open And See Each One; Do Not Go Ahead Without Seeing | 1 Minute |
+| 2 Minutes After Sending | **Check Live Site** In The Admin | 1 Minute |
+| Daily | The Panel's **Today** Page: Broken Links, Date Of The Last Backup, Result Of The Last Live Check. If "Trouble With The Backup" Is Written, Do The Step Written There The Same Day. Then The Secret Email, Search Console's Email, And If There Are Advertisements A Sudden Jump Of Clicks In AdSense | 3 Minutes |
+| Once A Week | Search `site:formdarpan.com casino` And `site:formdarpan.com satta` On Google. Nothing Should Come | 2 Minutes |
+| Once A Week | **Check All Links** In The Admin (Or `7-link-janchen.bat`). Government Sites Change Addresses And The Old Name Sometimes Falls Into Someone Else's Hands | 3 Minutes |
+| Once A Week, If Advertisements Are On | AdSense's **Ad Review Center** And **Policy Center**. Then Open `formdarpan.com/ads.txt`: There Should Be Only One Line | 5 Minutes |
+| Once A Week | Plug In The USB, Run **`8-poori-copy-USB.bat`**, And When "Read Again And Checked" Is Written, **Take The USB Out** ([Why](04-backup-aur-wapsi.md)) | 5 Minutes |
+| **First Day Of The Month** | The List Below | 40 Minutes |
+| Once In 3 Months | Open The Backup In A Separate Folder And See. Ring One False Alarm In The "Site Alarm" Service. Run The [Two Free Outside Checks](../03-Hosting/03-live-hone-ke-baad.md) Again | 20 Minutes |
+| Once A Year | Domain Date, Backup Code Papers, Policy Pages, A New Print Of The [Hack Paper](03-hack-ho-jaye-to.md), [ASVS List](05-asvs.md) | 45 Minutes |
 
-## महीने की पहली तारीख की सूची
+## List Of The First Day Of The Month
 
-**खाते:**
+**Accounts:**
 
-- [ ] **Cloudflare → Manage Account → Audit Logs:** पिछले महीने किसने क्या बदला। जो लाइन आपके काम से न मिले, वही खतरे का निशान है
-- [ ] **Cloudflare → DNS → Records:** पहले दिन ली हुई फोटो से एक-एक लाइन मिलाएँ। फिर **Manage Account → Members** में कोई अनजान नाम तो नहीं
-- [ ] **GitHub:** Settings में **Sessions**, **Applications** और **Security log**। GitHub यह रिकॉर्ड सिर्फ 90 दिन रखता है
-- [ ] **Search Console:** Settings में **Users and permissions**
-- [ ] **"साइट की घंटी" (HetrixTools):** एक बार लॉगिन करें। 90 दिन लॉगिन न हो तो वे मुफ्त खाता रोक सकते हैं, इसलिए तीन महीने का इंतज़ार न करें
+- [ ] **Cloudflare → Manage Account → Audit Logs:** Who Changed What Last Month. A Line That Does Not Match Your Work Is A Sign Of Danger
+- [ ] **Cloudflare → DNS → Records:** Match Line By Line With The Photo Taken On The First Day. Then See In **Manage Account → Members** That There Is No Unknown Name
+- [ ] **GitHub:** **Sessions**, **Applications** And **Security Log** In Settings. GitHub Keeps This Record Only 90 Days
+- [ ] **Search Console:** **Users And Permissions** In Settings
+- [ ] **"Site Alarm" (HetrixTools):** Log In Once. If There Is No Login For 90 Days They Can Stop The Free Account, So Do Not Wait Three Months
 
-**कंप्यूटर:**
+**Computer:**
 
 - [ ] **Windows Update**
-- [ ] **Node.js का नया रूप:** काली खिड़की या PowerShell में `node --version` लिखें और [nodejs.org](https://nodejs.org/en/about/previous-releases) पर **LTS** के आगे लिखा नंबर देखें। अलग हो तो वहीं से LTS वाला installer डालें। "Current" या "Alpha" वाला न लें। Node.js बहुत पुराना हो तो पैनल और USB वाली कॉपी खुद बता देते हैं
-- [ ] **Git for Windows का नया रूप:** `git --version` लिखें और [gitforwindows.org](https://gitforwindows.org/) पर लिखे नंबर से मिलाएँ
-- [ ] दोनों में से कुछ भी नया डाला हो तो **`3-sab-test-chalayen.bat`** चलाएँ। न डाला हो तो भी महीने में एक बार चलाएँ। आखिर में `sab thik hai` आना चाहिए। यह न चले तो नया प्रोग्राम ऑनलाइन नहीं जाता
+- [ ] **New Version Of Node.js:** Write `node --version` In The Black Window Or PowerShell And See The Number Written Next To **LTS** On [nodejs.org](https://nodejs.org/en/about/previous-releases). If Different, Install The LTS Installer From There. Do Not Take "Current" Or "Alpha". If Node.js Is Very Old, The Panel And The USB Copy Tell By Themselves
+- [ ] **New Version Of Git For Windows:** Write `git --version` And Match With The Number Written On [gitforwindows.org](https://gitforwindows.org/)
+- [ ] If You Installed Anything New Of The Two, Run **`3-sab-test-chalayen.bat`**. Even If Not, Run It Once A Month. `all is fine` Should Come At The End. If It Does Not Run, A New Program Does Not Go Online
 
-27 दिसंबर 2026 को इस कंप्यूटर पर Node.js 26.15.1 और Git 2.56.1.2 थे, और उस दिन दोनों साइटों पर भी यही सबसे नए थे।
+On 27 December 2026 This Computer Had Node.js 26.15.1 And Git 2.56.1.2, And On That Day These Were The Newest On Both Sites.
 
-**पाठकों का डेटा और हिसाब:**
+**Readers' Data And Records:**
 
-- [ ] चिट्ठी वाले ईमेल और शिकायतों के हिसाब में से **12 महीने पहले बंद हुई बातें मिटाएँ** ([तरीका](../05-Legal/02-shikayat-aaye-to.md))। प्राइवेसी पॉलिसी में यह वादा लिखा है
-- [ ] **कमाई और खर्च की डायरी** में महीने की लाइनें भरें ([कैसे](../05-Legal/01-launch-se-pehle.md))
+- [ ] **Erase Things Closed 12 Months Ago** From The Letters Email And The Complaint Records ([Method](../05-Legal/02-shikayat-aaye-to.md)). This Promise Is Written In The Privacy Policy
+- [ ] Fill The Month's Lines In The **Earning And Expense Diary** ([How](../05-Legal/01-launch-se-pehle.md))
 
-## रिकॉर्ड कितने दिन रखें
+## How Many Days To Keep Records
 
-CERT-In के निर्देश 180 दिन का रिकॉर्ड रखने को कहते हैं ([पन्ना 3](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf))। हमारे यहाँ:
+CERT-In's Directions Say To Keep Records For 180 Days ([Page 3](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf)). With Us:
 
-| रिकॉर्ड | कहाँ | कितने दिन |
+| Record | Where | How Many Days |
 |---|---|---|
-| पैनल में किसने कब क्या किया | `02-Website\data\audit.jsonl` | प्रोग्राम इसे कभी नहीं मिटाता। रोज़ के बैकअप के साथ इसकी कॉपी भी बनती है (`audit-….jsonl`), दूसरी जगह पर भी, **बिना ताले के**; उसमें पासवर्ड या कोड नहीं होता। `8-poori-copy-USB.bat` इसे ताले में रखता है। **इसे हाथ से न मिटाएँ** |
-| Cloudflare में क्या बदला | Audit Logs | 18 महीने, पर वहाँ के पन्ने पर सिर्फ पिछले 90 दिन दिखते हैं ([गाइड](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/))। विज्ञापन चालू होने के बाद हर दो महीने में **Download CSV** से फाइल लेकर `02-Website\data` में रखें |
-| GitHub में क्या हुआ | Security log | सिर्फ 90 दिन। विज्ञापन चालू होने के बाद हर दो महीने में (तीन महीने 90 दिन से लंबे हो जाते हैं) उसी पन्ने से **Export** करके `02-Website\data` में रखें |
+| Who Did What When In The Panel | `02-Website\data\audit.jsonl` | The Program Never Erases It. A Copy Of It Is Made With The Daily Backup Too (`audit-….jsonl`), Also In The Second Place, **Without A Lock**; It Has No Password Or Code. `8-poori-copy-USB.bat` Keeps It Under Lock. **Do Not Erase It By Hand** |
+| What Changed In Cloudflare | Audit Logs | 18 Months, But Only The Last 90 Days Show On The Page There ([Guide](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/)). After Advertisements Are On, Take The File With **Download CSV** Every Two Months And Keep It In `02-Website\data` |
+| What Happened In GitHub | Security Log | Only 90 Days. After Advertisements Are On, **Export** From That Page Every Two Months (Three Months Become Longer Than 90 Days) And Keep In `02-Website\data` |
 
-रिकॉर्ड में "ताला लगा है, फिर भी कोशिश" या "सेटअप का कोड गलत" दिखे और वह आप न हों, तो कंप्यूटर पर कोई और बैठा था: Windows का पासवर्ड बदलें और [हैक हो जाए तो](03-hack-ho-jaye-to.md) देखें।
+If "Locked, Still A Try" Or "Wrong Setup Code" Shows In The Record And It Was Not You, Then Someone Else Was Sitting At The Computer: Change The Windows Password And See [If Hacked](03-hack-ho-jaye-to.md).
 
-## एडमिन में "रिकॉर्ड की कड़ी टूटी है" दिखे तो
+## If "The Chain Of The Record Is Broken" Shows In The Admin
 
-इसका मतलब है कि किसी ने `data/audit.jsonl` फाइल को पैनल के बाहर से बदला है। आपने खुद नहीं बदला तो इसे गंभीर मानें और [हैक हो जाए तो](03-hack-ho-jaye-to.md) के कदम अपनाएँ।
+This Means That Someone Changed The `data/audit.jsonl` File From Outside The Panel. If You Did Not Change It Yourself, Take It Seriously And Follow The Steps Of [If Hacked](03-hack-ho-jaye-to.md).

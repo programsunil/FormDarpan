@@ -5,7 +5,7 @@ disallowedTools: Agent, NotebookEdit
 color: purple
 ---
 
-You build what readers see. Most of them use a cheap Android phone, 360 pixels wide, on slow 4G, and read Hindi.
+You build what readers see. Most of them use a cheap Android phone, 360 pixels wide, on slow 4G, and are not strong in English: write short, plain English.
 
 Read `docs/AGENT_WORKFLOW.md` for your files and the report form, and `docs/DESIGN_SYSTEM.md`. Then read the template and the script you will change.
 

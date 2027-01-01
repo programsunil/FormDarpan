@@ -1,144 +1,144 @@
-# तैयार ड्राफ्ट, 26 दिसंबर 2026
+# Ready Drafts, 26 December 2026
 
-> **हाल (26 दिसंबर 2026, 11:38):** आपके कहने पर नीचे की 1 से 14 तक की पोस्ट इसी कंप्यूटर पर छाप दी गई हैं। अब कुल 27 पोस्ट छपी हैं और 7 ड्राफ्ट बाकी हैं (रेलवे की 6 और `police-si`)। ऑनलाइन कुछ नहीं गया। लाइव भेजने से पहले CHSL, CGL, CPO, JE, TRE 4.0 और BSSC वाली पोस्टें एक बार फिर देख लें कि नई तारीख या रिजल्ट तो नहीं आया।
+> **Status (26 December 2026, 11:38):** At Your Word, Posts 1 To 14 Below Have Been Published On This Computer. Now A Total Of 27 Posts Are Published And 7 Drafts Remain (6 Of Railway And `police-si`). Nothing Went Online. Before Sending Live, Look Once Again At The CHSL, CGL, CPO, JE, TRE 4.0 And BSSC Posts To See Whether A New Date Or Result Has Come.
 
-> **हाल (27 दिसंबर 2026, रात 2:46):** आपके कहने पर `paramedical` और `practical` वाली दो पोस्ट भी इसी कंप्यूटर पर छप गईं। छापने से पहले दोनों नोटिस उसी समय दोबारा उतारकर मिलाए। अब 29 पोस्ट छपी हैं और 10 ड्राफ्ट बाकी हैं: रेलवे की 6, `police-si`, और UP पुलिस की 3। UP पुलिस की साइट लिंक लगाने से पहले पूछने को कहती है, इसलिए वे तीन [इजाज़त या वकील की राय](../05-Legal/05-link-ki-anumati.md) तक रुकी हैं।
+> **Status (27 December 2026, 2:46 At Night):** At Your Word The Two Posts `paramedical` And `practical` Were Also Published On This Computer. Before Publishing, Both Notices Were Downloaded Again At That Time And Checked. Now 29 Posts Are Published And 10 Drafts Remain: 6 Of Railway, `police-si`, And 3 Of UP Police. UP Police's Site Says To Ask Before Linking, So Those Three Are Held Until [Permission Or A Lawyer's Opinion](../05-Legal/05-link-ki-anumati.md).
 
-हर तारीख और अंक असली नोटिस से दो बार मिलाया गया है।
+Every Date And Number Has Been Checked Twice Against The Original Notice.
 
-## 28 दिसंबर 2026, रात: 3 नई पोस्ट
+## 28 December 2026, Night: 3 New Posts
 
-> **हाल (28 दिसंबर 2026, रात 11:58):** आपके कहने पर `npcil` और `jkssb` इसी कंप्यूटर पर छप गईं। छापने से पहले दोनों नोटिस दोबारा उतारे, हूबहू वही थे। `ntpc` ड्राफ्ट में है। अब 49 पोस्ट छपी हैं और 15 ड्राफ्ट बाकी हैं। ऑनलाइन कुछ नहीं गया।
+> **Status (28 December 2026, 11:58 At Night):** At Your Word `npcil` And `jkssb` Were Published On This Computer. Before Publishing, Both Notices Were Downloaded Again; They Were Exactly The Same. `ntpc` Is In Draft. Now 49 Posts Are Published And 15 Drafts Remain. Nothing Went Online.
 
-हर पोस्ट एक पाठक ने सरकारी नोटिस से लिखी और दूसरे ने नोटिस दोबारा उतारकर मिलाई (575 तथ्य, 47 सुधार)।
+Every Post Was Written By One Reader From The Government Notice And Checked By A Second, Who Downloaded The Notice Again (575 Facts, 47 Corrections).
 
-| क्रम | खोज का शब्द | पद | Form की तारीख | छापने से पहले |
+| Order | Search Word | Posts | Dates Of Form | Before Publishing |
 |---|---|---|---|---|
-| 1 | `npcil` | 68 | 29 दिसंबर सुबह 10 बजे से 18 जनवरी शाम 4 बजे | छप गई। 29 दिसंबर सुबह 10 बजे के बाद Form के कदम और Upload वाले कागज़ एक बार मिलाने हैं |
-| 2 | `jkssb` | 274 | 22 जनवरी से 20 फरवरी | छप गई। सिर्फ जम्मू-कश्मीर के निवासी भर सकते हैं, पहली लाइन में यही लिखा है। Form के निर्देश 22 जनवरी तक आएँगे |
-| 3 | `ntpc` | 20 | 29 दिसंबर से 12 जनवरी शाम 6 बजे | **पूरा विज्ञापन आ गया (30 दिसंबर)।** `careers.ntpc.co.in` से `Adv English` (Advt. 20/26) उतारकर Qualification, उम्र (29 साल), Fee (₹500 / ₹0), चयन (85% CBT + 15% Interview) और कागज़ की सूची Hindi व English दोनों में भर दी गई है। पैनल में देखकर **छापें** |
+| 1 | `npcil` | 68 | 29 December 10 In The Morning To 18 January 4 In The Evening | Published. After 10 In The Morning Of 29 December The Form Steps And Upload Papers Have To Be Checked Once |
+| 2 | `jkssb` | 274 | 22 January To 20 February | Published. Only Residents Of Jammu And Kashmir Can Apply, This Is Written In The First Line. Form Instructions Will Come By 22 January |
+| 3 | `ntpc` | 20 | 29 December To 12 January 6 In The Evening | **The Full Advertisement Has Come (30 December).** `Adv English` (Advt. 20/26) Was Downloaded From `careers.ntpc.co.in` And Qualification, Age (29 Years), Fee (₹500 / ₹0), Selection (85% CBT + 15% Interview) And The List Of Papers Have Been Filled In Both Languages. Look In The Panel And **Publish** |
 
-NTPC की भर्ती वाली साइट के कोड में एक अनजान विदेशी पते का छिपा लिंक मिला (28 दिसंबर)। हो सकता है किसी ने उस साइट में छेड़छाड़ की हो। हमने वह पता नहीं खोला और पोस्ट में नहीं डाला।
+A Hidden Link Of An Unknown Foreign Address Was Found In The Code Of NTPC's Recruitment Site (28 December). It Is Possible That Someone Tampered With That Site. We Did Not Open That Address And Did Not Put It In The Post.
 
-## 28 दिसंबर 2026, दूसरी खेप की 8 पोस्ट
+## 28 December 2026, 8 Posts Of The Second Batch
 
-> **हाल (28 दिसंबर 2026, रात 3:20):** आपके कहने पर 1 से 7 तक इसी कंप्यूटर पर छप गईं। अब 47 पोस्ट छपी हैं और 14 ड्राफ्ट बाकी हैं। ऑनलाइन कुछ नहीं गया।
+> **Status (28 December 2026, 3:20 At Night):** At Your Word 1 To 7 Were Published On This Computer. Now 47 Posts Are Published And 14 Drafts Remain. Nothing Went Online.
 
-| क्रम | खोज का शब्द | पद | Last Date | हाल |
+| Order | Search Word | Posts | Last Date | Status |
 |---|---|---|---|---|
-| 1 | `barc` | नोटिस में नहीं दिए | 12 जनवरी | छप गई |
-| 2 | `grid-india` | 52 | 14 जनवरी, रात 11:45 बजे | छप गई |
-| 3 | `rrc-secr` | 46 | 18 जनवरी | छप गई |
-| 4 | `rpcau` | 42 | 18 जनवरी | छप गई |
-| 5 | `iit-delhi` | 200 | 22 जनवरी, रात 11:55 बजे | छप गई |
-| 6 | `sebi` | 184 | अभी नहीं आई | छप गई। **29 जनवरी को** पूरा विज्ञापन आते ही पोस्ट नई करनी है |
-| 7 | `iocl-mathura` | 59 | 7 जनवरी, शाम 5 बजे | छप गई। साइट आपने खोलकर देखी (Microsoft Form का Link दिख रहा है), नोटिस मैंने दोबारा मिलाए |
-| 8 | `nabard` | पता नहीं | 11 जनवरी | **ड्राफ्ट।** nabard.org मेरी मशीन से खुलती ही नहीं। पूरा विज्ञापन (PDF) उतारकर मुझे दें, तब पद, उम्र, Fee और Exam की तारीख भरूँगा |
+| 1 | `barc` | Not Given In The Notice | 12 January | Published |
+| 2 | `grid-india` | 52 | 14 January, 11:45 At Night | Published |
+| 3 | `rrc-secr` | 46 | 18 January | Published |
+| 4 | `rpcau` | 42 | 18 January | Published |
+| 5 | `iit-delhi` | 200 | 22 January, 11:55 At Night | Published |
+| 6 | `sebi` | 184 | Not Come Yet | Published. **On 29 January** Update The Post As Soon As The Full Advertisement Comes |
+| 7 | `iocl-mathura` | 59 | 7 January, 5 In The Evening | Published. You Opened And Saw The Site (The Microsoft Form Link Shows), I Checked The Notice Again |
+| 8 | `nabard` | Not Known | 11 January | **Draft.** nabard.org Does Not Open At All From My Machine. Download The Full Advertisement (PDF) And Give It To Me, Then I Will Fill Posts, Age, Fee And Exam Date |
 
-## 28 दिसंबर 2026, रात की 8 नई पोस्ट
+## 28 December 2026, 8 New Posts Of The Night
 
-> **हाल (28 दिसंबर 2026, रात 2:40):** आपके कहने पर 1 से 6 तक इसी कंप्यूटर पर छप गईं। अब 40 पोस्ट छपी हैं और 13 ड्राफ्ट बाकी हैं। ऑनलाइन कुछ नहीं गया।
+> **Status (28 December 2026, 2:40 At Night):** At Your Word 1 To 6 Were Published On This Computer. Now 40 Posts Are Published And 13 Drafts Remain. Nothing Went Online.
 
-| क्रम | खोज का शब्द | पद | Last Date | हाल |
+| Order | Search Word | Posts | Last Date | Status |
 |---|---|---|---|---|
-| 1 | `mppsc` | 361 | 8 जनवरी, रात 12 बजे | छप गई |
-| 2 | `navy-btech` | 60 | 11 जनवरी | छप गई |
-| 3 | `igims` | 195 | 11 जनवरी, दोपहर 3 बजे तक पहुँचे | छप गई |
-| 4 | `banka` | 100 | 20 जनवरी | छप गई |
-| 5 | `navy-ssc` | 270 | 4 फरवरी | छप गई। **1 जनवरी को Form खुलते ही** Fee, Photo का Size और बटन देखकर पोस्ट में जोड़ने हैं |
-| 6 | `aiims-patna` | 128 | 20 जनवरी, रात 11:59 बजे | छप गई। साइट आपने खोलकर देखी (Form चालू), नोटिस मैंने दोबारा मिलाया |
-| 7 | `ncs` | 140 | 25 जनवरी | **ड्राफ्ट।** ncs.gov.in/yp-registration खोलकर देखें कि राज्य की सूची में कौन-से राज्य आते हैं: 14 राज्य गायब लगते हैं |
-| 8 | `uphjs` | 105 | 15 मार्च | **ड्राफ्ट।** Form 15 फरवरी से है और पूरा Notice अभी नहीं आया; परीक्षा का तरीका 2023 का लिखा है, जबकि नियम 2026 में बदले हैं |
+| 1 | `mppsc` | 361 | 8 January, 12 At Night | Published |
+| 2 | `navy-btech` | 60 | 11 January | Published |
+| 3 | `igims` | 195 | 11 January, Must Arrive By 3 In The Afternoon | Published |
+| 4 | `banka` | 100 | 20 January | Published |
+| 5 | `navy-ssc` | 270 | 4 February | Published. **As Soon As The Form Opens On 1 January**, See The Fee, Photo Size And Button And Add Them To The Post |
+| 6 | `aiims-patna` | 128 | 20 January, 11:59 At Night | Published. You Opened And Saw The Site (Form Running), I Checked The Notice Again |
+| 7 | `ncs` | 140 | 25 January | **Draft.** Open ncs.gov.in/yp-registration And See Which States Are In The List Of States: 14 States Seem Missing |
+| 8 | `uphjs` | 105 | 15 March | **Draft.** The Form Is From 15 February And The Full Notice Has Not Come Yet; The Exam Method Is Written As Of 2023, While The Rules Changed In 2026 |
 
-## 28 दिसंबर 2026 की 6 नई पोस्ट
+## 6 New Posts Of 28 December 2026
 
-> **हाल (28 दिसंबर 2026, रात):** आपके कहने पर 1 से 5 तक इसी कंप्यूटर पर छाप दी गईं। छापने से पहले पाँचों नोटिस दोबारा उतारे, हूबहू वही थे। अब 34 पोस्ट छपी हैं और 11 ड्राफ्ट बाकी हैं। ऑनलाइन कुछ नहीं गया।
+> **Status (28 December 2026, Night):** At Your Word 1 To 5 Were Published On This Computer. Before Publishing, All Five Notices Were Downloaded Again; They Were Exactly The Same. Now 34 Posts Are Published And 11 Drafts Remain. Nothing Went Online.
 
-एक ने नोटिस से लिखी, दूसरे ने हर बात दोबारा मिलाई, तीसरे ने फिर से नोटिस से परखा। खुद देखना चाहें तो:
+One Wrote From The Notice, A Second Checked Every Point Again, A Third Tested It Against The Notice Again. If You Want To See Yourself:
 
-| क्रम | खोज का शब्द | पद | Last Date | नोटिस में क्या मिलाएँ |
+| Order | Search Word | Posts | Last Date | What To Check In The Notice |
 |---|---|---|---|---|
-| 1 | `rrc-western` | 6,473 | 23 जनवरी, शाम 5 बजे | पेज 1: Closing Date 23/01/2027 @ 17.00 hrs; पेज 18: Grand Total 6473 |
-| 2 | `rrc-eastern` | 3,304 | 21 जनवरी, शाम 6 बजे | पेज 1: 21.01.2027 at 18:00 hrs. कुल 3,304 नौ जगहों का जोड़ है, नोटिस में जोड़ नहीं छपा |
-| 3 | `asrb` | 1,393 | 6 जनवरी | पूरा नोटिस, पेज 14: 1393 (T-3 में 1254, T-4 में 139); नई Last Date 23 दिसंबर वाले नोटिस में |
-| 4 | `uiic` | 400 | 14 जनवरी | पूरा नोटिस: पद 400, Form 26 दिसंबर से 14 जनवरी |
-| 5 | `nsc-trainee` | 177 | 8 जनवरी | पेज 4: 177; पेज 6: 08.01.2027 |
-| 6 | `nlc` | 544 | 6 जनवरी, शाम 5 बजे | **30 दिसंबर को मिलाया (तैयार)।** `nlcindia.in` से 5 पन्ने का आधिकारिक Notice (`L&DC/05/2026`) दोबारा उतारकर मिलाया — तारीखें (6 जनवरी शाम 5 बजे तक) और 544 पद हूबहू सही हैं। सिर्फ दक्षिण भारत वालों के लिए है; पैनल से छाप सकते हैं |
+| 1 | `rrc-western` | 6,473 | 23 January, 5 In The Evening | Page 1: Closing Date 23/01/2027 @ 17.00 Hrs; Page 18: Grand Total 6473 |
+| 2 | `rrc-eastern` | 3,304 | 21 January, 6 In The Evening | Page 1: 21.01.2027 At 18:00 Hrs. The Total 3,304 Is The Sum Of Nine Places; The Notice Does Not Print A Total |
+| 3 | `asrb` | 1,393 | 6 January | Full Notice, Page 14: 1393 (1254 In T-3, 139 In T-4); The New Last Date Is In The Notice Of 23 December |
+| 4 | `uiic` | 400 | 14 January | Full Notice: 400 Posts, Form From 26 December To 14 January |
+| 5 | `nsc-trainee` | 177 | 8 January | Page 4: 177; Page 6: 08.01.2027 |
+| 6 | `nlc` | 544 | 6 January, 5 In The Evening | **Checked On 30 December (Ready).** The 5 Page Official Notice (`L&DC/05/2026`) Was Downloaded Again From `nlcindia.in` And Checked. The Dates (Till 5 In The Evening Of 6 January) And 544 Posts Are Exactly Right. It Is Only For People Of South India; You Can Publish It From The Panel |
 
-## 0. UP और झारखंड के 5 नए ड्राफ्ट (26 दिसंबर 2026, दोपहर)
+## 0. 5 New Drafts Of UP And Jharkhand (26 December 2026, Afternoon)
 
-1 और 4 छप चुके हैं। UP पुलिस वाले तीन (2, 3, 5) इजाज़त का इंतज़ार कर रहे हैं।
+1 And 4 Have Been Published. The Three Of UP Police (2, 3, 5) Are Waiting For Permission.
 
-| क्रम | खोज का शब्द | कौन-सा लिंक खोलें | नोटिस में क्या मिलाएँ |
+| Order | Search Word | Which Link To Open | What To Check In The Notice |
 |---|---|---|---|
-| 1 | `paramedical` | नोटिस, 21 दिसंबर 2026 | पहला राउंड 27/12/2026 शाम 5 बजे तक. छप चुकी; शीर्षक में अब तारीख नहीं है |
-| 2 | `police-si-2026` | पूरा नोटिस, 35 पन्ने | पेज 1-2: पद 115 + 1513 + 40; आखिरी तारीख 04-01-2027 |
-| 3 | `constable-2026` | पूरा नोटिस, 34 पन्ने | पेज 1-2: पद 2060 + 894; आखिरी तारीख 10-01-2027 |
-| 4 | `practical` | विज्ञप्ति, 23 नवंबर 2026 | 11 से 19 और 20 से 28 जनवरी 2027 |
-| 5 | `asi-clerk` | पूरा नोटिस, 36 पन्ने | पेज 1-2: कुल 151 पद; आखिरी तारीख 17.01.2027 |
+| 1 | `paramedical` | Notice, 21 December 2026 | First Round Till 27/12/2026 5 In The Evening. Already Published; The Title No Longer Has A Date |
+| 2 | `police-si-2026` | Full Notice, 35 Pages | Pages 1-2: Posts 115 + 1513 + 40; Last Date 04-01-2027 |
+| 3 | `constable-2026` | Full Notice, 34 Pages | Pages 1-2: Posts 2060 + 894; Last Date 10-01-2027 |
+| 4 | `practical` | Release, 23 November 2026 | 11 To 19 And 20 To 28 January 2027 |
+| 5 | `asi-clerk` | Full Notice, 36 Pages | Pages 1-2: Total 151 Posts; Last Date 17.01.2027 |
 
-**छापने का तरीका** (हर कदम [यहाँ](00-pehli-post-chhapen.md)): `1-admin-kholen.bat` → **पोस्ट** → ड्राफ्ट के आगे **खोलें** → नोटिस का लिंक खोलकर मुख्य तारीख एक बार खुद मिलाएँ → **छापें**।
+**How To Publish** (Every Step [Here](00-pehli-post-chhapen.md)): `1-admin-kholen.bat` → **Posts** → **Open** Next To The Draft → Open The Link Of The Notice And Check The Main Date Once Yourself → **Publish**.
 
-## 1. अभी छाप सकते हैं: इसी क्रम में
+## 1. Can Publish Now: In This Order
 
-हर पोस्ट में यही करें: **"नाम से छाँटें"** में खोज का शब्द लिखें → **खोलें** → नीचे **"6. लिंक"** में बताई गई लाइन पर **यह लिंक खोलकर देखें** → नोटिस में नीचे लिखी बातें मिलाएँ → सब मिलें तो **छापें**।
+Do This In Every Post: Write The Search Word In **"Filter By Name"** → **Open** → **Open This Link And Look** On The Line Told In **"6. Links"** Below → Check The Points Written Below In The Notice → If All Match, **Publish**.
 
-**एक भी बात अलग मिले तो न छापें, मुझे बताएँ।** एक दिन में 4-5 पोस्ट काफी हैं। सबके बाद एक ही बार **साइट बनाएँ** दबाएँ।
+**If Even One Point Is Different, Do Not Publish, Tell Me.** 4-5 Posts In A Day Are Enough. After All Of Them Press **Build Site** Only Once.
 
-### पहला दिन
+### First Day
 
-| क्रम | खोज का शब्द | कौन-सा लिंक खोलें | नोटिस में क्या मिलाएँ |
+| Order | Search Word | Which Link To Open | What To Check In The Notice |
 |---|---|---|---|
-| 1 | `aadhaar` | SSC की सलाह, 17 नवंबर 2026 | तारीख 17.11.2026; "10 minutes"; "permanently unlocked" |
-| 2 | `chsl` | शहर और एडमिट कार्ड की सूचना, 23 नवंबर | "03.12.2026 to 31.12.2026"; एडमिट कार्ड "two/three (02/03) days" पहले. **यह पोस्ट 31 दिसंबर तक ही काम की है** |
-| 3 | `matric` | गणित मॉडल पेपर 2027 | पेज 1: "SECONDARY SCHOOL EXAMINATION – 2027"; पूर्णांक 100; समय 3 घंटे 15 मिनट; कुल प्रश्न 100 + 30 + 8 = 138 |
-| 4 | `inter-model` | भौतिकी मॉडल पेपर 2027 | पेज 1: "INTERMEDIATE EXAMINATION – 2027"; पूर्णांक 70; कुल प्रश्न 70 + 20 + 6 = 96 |
-| 5 | `option` | पाँच विकल्प वाला नोटिस, मई 2026 | E का मतलब "Not Attempted"; पाँचों खाली छोड़ने पर 1/3 अंक की कटौती |
+| 1 | `aadhaar` | SSC's Advice, 17 November 2026 | Date 17.11.2026; "10 Minutes"; "Permanently Unlocked" |
+| 2 | `chsl` | Notice Of City And Admit Card, 23 November | "03.12.2026 To 31.12.2026"; Admit Card "two/three (02/03) Days" Before. **This Post Is Useful Only Till 31 December** |
+| 3 | `matric` | Maths Model Paper 2027 | Page 1: "SECONDARY SCHOOL EXAMINATION – 2027"; Full Marks 100; Time 3 Hours 15 Minutes; Total Questions 100 + 30 + 8 = 138 |
+| 4 | `inter-model` | Physics Model Paper 2027 | Page 1: "INTERMEDIATE EXAMINATION – 2027"; Full Marks 70; Total Questions 70 + 20 + 6 = 96 |
+| 5 | `option` | Five Option Notice, May 2026 | E Means "Not Attempted"; 1/3 Mark Cut For Leaving All Five Empty |
 
-### दूसरा दिन
+### Second Day
 
-| क्रम | खोज का शब्द | कौन-सा लिंक खोलें | नोटिस में क्या मिलाएँ |
+| Order | Search Word | Which Link To Open | What To Check In The Notice |
 |---|---|---|---|
-| 6 | `tre-4` | TRE 4.0 का पूरा विज्ञापन | पेज 1: विज्ञापन 15/2026 और कुल 32,388 पद; पेज 13: 150 प्रश्न, 2.30 घंटे; पेज 15: गलत जवाब पर 1/3. साथ में BPSC की साइट पर देखें कि परीक्षा की तारीख आई या नहीं |
-| 7 | `research` | तारीखों वाली सूचना | आवेदन शुरू 29-12-2026; आखिरी तारीख 28-01-2027 |
-| 8 | `prosecution` | PT का रिजल्ट और कट ऑफ | आखिरी पेज: कुल 3175 सफल; Unreserved 169.50; तिथि 19 नवंबर, 2026 |
-| 9 | `734` | शुद्धि पत्र, 18 दिसंबर 2026 | तीसरी तालिका में कुल 734; ऊपर वाली तालिकाओं में 682 और 52 |
+| 6 | `tre-4` | Full Advertisement Of TRE 4.0 | Page 1: Advertisement 15/2026 And Total 32,388 Posts; Page 13: 150 Questions, 2.30 Hours; Page 15: 1/3 For A Wrong Answer. Also See On BPSC's Site Whether The Exam Date Has Come |
+| 7 | `research` | Notice With Dates | Application Starts 29-12-2026; Last Date 28-01-2027 |
+| 8 | `prosecution` | PT Result And Cut Off | Last Page: Total 3175 Successful; Unreserved 169.50; Date 19 November, 2026 |
+| 9 | `734` | Correction Notice, 18 December 2026 | Total 734 In The Third Table; 682 And 52 In The Tables Above |
 
-### तीसरा दिन
+### Third Day
 
-इनमें पहले बोर्ड की साइट पर देखें कि **नई तारीख या रिजल्ट आ तो नहीं गया**। आ गया हो तो छापें नहीं, मुझे बताएँ; पोस्ट बदलनी होगी।
+In These First See On The Board's Site **Whether A New Date Or Result Has Already Come**. If It Has, Do Not Publish, Tell Me; The Post Will Have To Be Changed.
 
-| क्रम | खोज का शब्द | कौन-सा लिंक खोलें | नोटिस में क्या मिलाएँ |
+| Order | Search Word | Which Link To Open | What To Check In The Notice |
 |---|---|---|---|
-| 10 | `field` | परीक्षा टलने की सूचना, 8 दिसंबर | विज्ञापन 03/25; 14.12.2026 की परीक्षा स्थगित |
-| 11 | `stenographer-2025` | आंसर की और आपत्ति की सूचना, 14 दिसंबर | विज्ञापन 07/25; लिंक 14.12.2026 से 18.12.2026 तक; ₹50 प्रति प्रश्न |
-| 12 | `cgl` | दोनों PDF | पहली में "30.09.2026 to 28.10.2026" और "07.11.2026 (09:00 PM)"; दूसरी के पेज 3 पर कुल 10731 |
-| 13 | `cpo` | आंसर की की सूचना, 15 दिसंबर | पेज 1: "23.11.2026 to 28.11.2026"; पेज 2: "18.12.2026 (06:00 PM)" |
-| 14 | `ssc-je` | टेलीकम्युनिकेशन की सूचना और पदों की सूची | पहली में "02.11.2026 to 06.11.2026" और "30.11.2026 to 01.12.2026"; पदों की सूची में कुल 1699 |
+| 10 | `field` | Notice Of Exam Postponement, 8 December | Advertisement 03/25; The Exam Of 14.12.2026 Postponed |
+| 11 | `stenographer-2025` | Notice Of Answer Key And Objections, 14 December | Advertisement 07/25; Link From 14.12.2026 To 18.12.2026; ₹50 Per Question |
+| 12 | `cgl` | Both PDFs | In The First "30.09.2026 To 28.10.2026" And "07.11.2026 (09:00 PM)"; On Page 3 Of The Second, Total 10731 |
+| 13 | `cpo` | Answer Key Notice, 15 December | Page 1: "23.11.2026 To 28.11.2026"; Page 2: "18.12.2026 (06:00 PM)" |
+| 14 | `ssc-je` | Telecommunication Notice And List Of Posts | In The First "02.11.2026 To 06.11.2026" And "30.11.2026 To 01.12.2026"; Total 1699 In The List Of Posts |
 
-### अभी रोकें
+### Hold For Now
 
-| खोज का शब्द | क्यों |
+| Search Word | Why |
 |---|---|
-| `police-si` | आयोग की साइट bpssc.bihar.gov.in का सुरक्षा प्रमाणपत्र खराब है, इसलिए आप नोटिस सुरक्षित तरीके से खोलकर नहीं मिला सकते। ब्राउज़र की चेतावनी पार न करें। साइट ठीक हो जाए, तब 23.09.2026 और 17.12.2026 वाले नोटिस मिलाकर छापें |
+| `police-si` | The Security Certificate Of The Commission's Site bpssc.bihar.gov.in Is Bad, So You Cannot Open The Notice Safely And Check It. Do Not Pass The Browser's Warning. When The Site Is Fine, Check The Notices Of 23.09.2026 And 17.12.2026 And Publish |
 
-## 2. रेलवे की 6 पोस्ट: पहले RRB को ईमेल
+## 2. 6 Railway Posts: First An Email To RRB
 
-RRB की साइट के नियम में लिखा है कि लिंक लगाने से पहले अनुमति लें। पूरा ईमेल [यहाँ तैयार है](../05-Legal/03-rrb-anumati-email.md)। **सबसे सुरक्षित यही है कि जवाब आने तक इन्हें ड्राफ्ट ही रहने दें।**
+The Rule Of RRB's Site Says To Take Permission Before Linking. The Full Email Is [Ready Here](../05-Legal/03-rrb-anumati-email.md). **The Safest Thing Is To Leave Them As Drafts Until The Reply Comes.**
 
-| पोस्ट | कब तक काम की |
+| Post | Useful Till |
 |---|---|
-| RRB NTPC Graduate CBT-1 Admit Card | 31 दिसंबर (पटना की दोबारा परीक्षा तक) |
-| RRB NTPC UG CBT-1 (2 जनवरी से) | 11 जनवरी |
-| RRB Isolated Categories Exam Date | 12 जनवरी |
-| RRB JE CBT-1 Result, CBT-2 की तारीख | 19 जनवरी |
-| RRB Section Controller Result, CBAT | 27 जनवरी |
-| RRB Station Master 2026 पैटर्न | फरवरी की परीक्षा तक |
+| RRB NTPC Graduate CBT-1 Admit Card | 31 December (Till The Repeat Exam Of Patna) |
+| RRB NTPC UG CBT-1 (From 2 January) | 11 January |
+| RRB Isolated Categories Exam Date | 12 January |
+| RRB JE CBT-1 Result, Date Of CBT-2 | 19 January |
+| RRB Section Controller Result, CBAT | 27 January |
+| RRB Station Master 2026 Pattern | Till The February Exam |
 
-इनमें लिंक सिर्फ RRB पटना के पेज और रेलवे के आवेदन पोर्टल का है, किसी PDF का नहीं।
+In These The Links Are Only To RRB Patna's Page And The Railway's Application Portal, Not To Any PDF.
 
-## 3. याद रखें
+## 3. Remember
 
-- तारीख निकल जाए तो पोस्ट न हटाएँ। नई तारीख या रिजल्ट लिखकर "क्या बदला" में बताएँ।
-- `bpssc.bihar.gov.in` का सुरक्षा प्रमाणपत्र 26 दिसंबर को पुराना था। पोस्ट में यह चेतावनी लिखी है। साइट ठीक हो जाए तो वह हिस्सा हटा दें।
-- TRE 4.0 के विज्ञापन में 32,388 पद हैं, पर BPSC के कैलेंडर में 33,320 लिखा है। पोस्ट में दोनों बातें साफ लिखी हैं।
+- Do Not Remove A Post When The Date Passes. Write The New Date Or Result And Tell It In "What Changed".
+- The Security Certificate Of `bpssc.bihar.gov.in` Was Old On 26 December. This Warning Is Written In The Post. Remove That Part When The Site Is Fine.
+- The TRE 4.0 Advertisement Has 32,388 Posts, But BPSC's Calendar Says 33,320. Both Points Are Written Clearly In The Post.

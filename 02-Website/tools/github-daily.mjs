@@ -19,25 +19,25 @@ const HOME = 'https://github.com/programsunil/FormDarpan.git';
 export function daily({ top = TOP, home = HOME, dry = false, commit = true, day = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10) } = {}) {
   const say = [], git = (...a) => { const r = spawnSync('git', ['-c', 'core.quotePath=false', ...a], { cwd: top, encoding: 'utf8', windowsHide: true, timeout: 300e3, maxBuffer: 256e6, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', FD_DAILY: '1' } }); return { ok: r.status === 0, out: r.stdout || '', err: (r.stderr || '') + (r.error?.message ?? '') }; };
   const stop = (why) => ({ ok: false, say: [...say, why] }), lines = (s) => s.split('\n').filter(Boolean);
-  if (git('symbolic-ref', '--short', 'HEAD').out.trim() !== 'main') return stop('अभी शाखा main नहीं है। कुछ नहीं भेजा।');
-  if (git('remote', 'get-url', '--push', 'origin').out.trim() !== home) return stop('GitHub का पता वह नहीं है जो होना चाहिए। कुछ नहीं भेजा।');
-  if (lines(git('diff', '--cached', '--name-only').out).length) return stop('कोई बदलाव आधा रखा हुआ है (git add)। पहले उसे पूरा करें। कुछ नहीं भेजा।');
-  const got = git('fetch', '--quiet', 'origin', 'main'); if (!got.ok) return stop('GitHub तक नहीं पहुँचा: ' + got.err.trim().slice(0, 200));
-  if (Number(git('rev-list', '--count', 'HEAD..FETCH_HEAD').out)) return stop('GitHub पर ऐसा बदलाव है जो इस कंप्यूटर पर नहीं है। पहले उसे देखें। कुछ नहीं भेजा।');
+  if (git('symbolic-ref', '--short', 'HEAD').out.trim() !== 'main') return stop('The branch is not main now. Nothing was sent.');
+  if (git('remote', 'get-url', '--push', 'origin').out.trim() !== home) return stop('The GitHub address is not the one it should be. Nothing was sent.');
+  if (lines(git('diff', '--cached', '--name-only').out).length) return stop('A change is half prepared (git add). First finish it. Nothing was sent.');
+  const got = git('fetch', '--quiet', 'origin', 'main'); if (!got.ok) return stop('Could not reach GitHub: ' + got.err.trim().slice(0, 200));
+  if (Number(git('rev-list', '--count', 'HEAD..FETCH_HEAD').out)) return stop('GitHub has a change that is not on this computer. First look at it. Nothing was sent.');
   const there = lines(git('ls-files', '--', ...CONTENT).out).map((f) => CONTENT.find((c) => f === c || f.startsWith(c + '/'))), known = CONTENT.filter((c) => there.includes(c));
   const papers = lines(git('status', '--porcelain').out).filter((l) => PAPER.test(l) && !known.some((c) => l.slice(3).startsWith(c))), changed = commit ? [...(known.length ? lines(git('status', '--porcelain', '--untracked-files=all', '--', ...known).out) : []), ...papers] : [];
   if (changed.length && !dry) {
-    git('add', '-A', '--', ...known, ...papers.map((l) => l.slice(3))); const c = git('commit', '-m', `रोज़ का अपडेट: ${day}`); if (!c.ok) { git('reset', '-q'); return stop('सामग्री सहेजी नहीं गई: ' + (c.err || c.out).trim().slice(0, 300)); }
+    git('add', '-A', '--', ...known, ...papers.map((l) => l.slice(3))); const c = git('commit', '-m', `Daily update: ${day}`); if (!c.ok) { git('reset', '-q'); return stop('The content was not saved: ' + (c.err || c.out).trim().slice(0, 300)); }
   }
-  if (changed.length) say.push(`सामग्री और दस्तावेज़ की ${changed.length} फाइलें ${dry ? 'सहेजी जाएँगी' : 'सहेजीं'}।`);
-  const rest = lines(git('status', '--porcelain').out).filter((l) => !dry || !changed.includes(l)); if (rest.length) say.push(`${rest.length} और बदली फाइलें अपने आप नहीं जातीं (प्रोग्राम या नई फाइल): ${rest.slice(0, 5).map((l) => l.slice(3)).join(', ')}`);
-  const n = Number(git('rev-list', '--count', 'FETCH_HEAD..HEAD').out); if (!n) return { ok: true, sent: 0, say: [...say, 'GitHub पहले से ताज़ा है।'] };
+  if (changed.length) say.push(`${changed.length} files of content and documents ${dry ? 'will be saved' : 'were saved'}.`);
+  const rest = lines(git('status', '--porcelain').out).filter((l) => !dry || !changed.includes(l)); if (rest.length) say.push(`${rest.length} more changed files do not go by themselves (program or new file): ${rest.slice(0, 5).map((l) => l.slice(3)).join(', ')}`);
+  const n = Number(git('rev-list', '--count', 'FETCH_HEAD..HEAD').out); if (!n) return { ok: true, sent: 0, say: [...say, 'GitHub is already up to date.'] };
   // Everything that would become public is looked at once more, commit by commit: what was added and taken away again would be public too.
-  const files = [...new Set(lines(git('log', '--format=', '--name-only', 'FETCH_HEAD..HEAD').out))], bad = files.filter((f) => PRIVATE.test(f)); if (bad.length) return stop('निजी फाइल बीच में है, इसलिए रोका: ' + bad.slice(0, 5).join(', '));
-  if (SECRET.test(git('log', '-p', '--no-color', '--format=%B', 'FETCH_HEAD..HEAD').out)) return stop('चाबी जैसी कोई चीज़ मिली, इसलिए रोका। Claude को बताएँ।');
-  if (dry) return { ok: true, sent: 0, say: [...say, `${n} बदलाव भेजे जाएँगे।`] };
-  const p = git('push', 'origin', 'HEAD:refs/heads/main'); if (!p.ok) return stop('GitHub ने नहीं लिया: ' + p.err.trim().slice(0, 300));
-  return { ok: true, sent: n, say: [...say, `${n} बदलाव GitHub पर पहुँचे।`] };
+  const files = [...new Set(lines(git('log', '--format=', '--name-only', 'FETCH_HEAD..HEAD').out))], bad = files.filter((f) => PRIVATE.test(f)); if (bad.length) return stop('A private file is among them, so it was stopped: ' + bad.slice(0, 5).join(', '));
+  if (SECRET.test(git('log', '-p', '--no-color', '--format=%B', 'FETCH_HEAD..HEAD').out)) return stop('Something that looks like a key was found, so it was stopped. Tell Claude.');
+  if (dry) return { ok: true, sent: 0, say: [...say, `${n} changes will be sent.`] };
+  const p = git('push', 'origin', 'HEAD:refs/heads/main'); if (!p.ok) return stop('GitHub did not take it: ' + p.err.trim().slice(0, 300));
+  return { ok: true, sent: n, say: [...say, `${n} changes reached GitHub.`] };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

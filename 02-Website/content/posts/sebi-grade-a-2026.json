@@ -5,10 +5,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "SEBI Grade A Recruitment 2026: 184 पद, Form 29 जनवरी से",
-  "titleHi": "सेबी में Officer Grade A (Assistant Manager) के 184 पद",
-  "shortTitle": "SEBI Grade A भर्ती 2026 (184 पद)",
-  "org": "भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI)",
+  "title": "SEBI Grade A Recruitment 2026: 184 Posts, form from 29 January",
+  "subtitle": "184 posts of Officer Grade A (Assistant Manager) in SEBI",
+  "shortTitle": "SEBI Grade A Recruitment 2026 (184 Posts)",
+  "org": "Securities and Exchange Board of India (SEBI)",
   "advtNo": "",
   "state": "all-india",
   "quals": [
@@ -19,7 +19,7 @@
   ],
   "exam": "sebi-grade-a-2026",
   "totalPosts": 184,
-  "summary": "SEBI Grade A का Form अभी खुला नहीं है। अभी सिर्फ पहले से दी गई सूचना आई है; पूरा विज्ञापन और Form का Link 29 जनवरी 2027 को आएगा, और SEBI यह तारीख बदल भी सकता है। 7 Stream में Officer Grade A (Assistant Manager) के 184 पद हैं, जिनमें 125 पद General Stream के हैं। Last Date अभी नहीं बताई गई।",
+  "summary": "The SEBI Grade A form is not open yet. So far only an advance notice has come; the full advertisement and the form link are to come on 29 January 2027, and SEBI may change this date. There are 184 posts of Officer Grade A (Assistant Manager) in 7 streams, 125 of them in the General stream. The last date has not been announced yet.",
   "dates": {
     "applyStart": "2027-01-29",
     "applyEnd": "",
@@ -34,24 +34,24 @@
   ],
   "otherDates": [
     {
-      "label": "पहले से दी गई सूचना Website पर आई",
-      "text": "23 दिसंबर 2026"
+      "label": "Advance notice came on the website",
+      "text": "23 December 2026"
     },
     {
-      "label": "पूरा विज्ञापन और Online Form का Link",
-      "text": "29 जनवरी 2027 को SEBI की Website पर। SEBI ने लिखा है कि यह तारीख बदल सकती है"
+      "label": "Full advertisement and link of the online form",
+      "text": "29 January 2027 on the SEBI website. SEBI has written that this date can change"
     },
     {
-      "label": "Form और Fee की Last Date",
-      "text": "इस Notice में नहीं दी गई, पूरे विज्ञापन में आएगी"
+      "label": "Last Date of the form and fee",
+      "text": "Not given in this notice; it will come in the full advertisement"
     },
     {
-      "label": "उम्र किस दिन की गिनी जाएगी",
-      "text": "31 दिसंबर 2026"
+      "label": "The day on which age is counted",
+      "text": "31 December 2026"
     },
     {
-      "label": "Phase I, Phase II और Interview",
-      "text": "इस Notice में तारीख नहीं दी गई"
+      "label": "Phase I, Phase II and interview",
+      "text": "This notice gives no date"
     }
   ],
   "fees": [
@@ -64,70 +64,70 @@
       "amount": "₹100 + Tax"
     }
   ],
-  "feeNote": "₹1,000 में Application Fee और सूचना भेजने का खर्च (Intimation Charges) दोनों हैं। SC, ST और PwBD से सिर्फ Intimation Charges के ₹100 लिए जाएँगे। Tax कितना लगेगा, यह Notice में नहीं दिया गया। Fee वापस नहीं होगी। महिलाओं के लिए Fee में अलग छूट इस Notice में नहीं लिखी है।",
+  "feeNote": "The ₹1,000 includes both the application fee and the cost of sending information (intimation charges). SC, ST and PwBD pay only the intimation charges of ₹100. The notice does not say how much the tax is. The fee is not returned. This notice writes no separate fee relaxation for women.",
   "age": {
     "asOn": "2026-12-31",
     "maxOn": "",
     "min": null,
     "max": 30,
-    "note": "जन्म 1 जनवरी 1997 को या उसके बाद हुआ हो। कम से कम उम्र इस Notice में नहीं दी गई। उम्र की छूट के लिए सिर्फ इतना लिखा है कि वह लागू नियमों के अनुसार मिलेगी। किस वर्ग को कितने साल की छूट है, यह पूरे विज्ञापन में देखना होगा।"
+    "note": "You must be born on or after 1 January 1997. This notice gives no minimum age. On age relaxation it only says that it is given according to the rules that apply. How many years each category gets has to be seen in the full advertisement."
   },
   "tables": [
     {
-      "title": "किस Stream में कितने पद और क्या Qualification",
+      "title": "How many posts in which stream, and what qualification",
       "head": [
         "Stream",
-        "पद",
+        "Posts",
         "Qualification"
       ],
       "rows": [
         [
           "General",
           "125",
-          "किसी भी विषय में कम से कम 60% अंकों के साथ Graduation; या किसी भी विषय में PG या PG Diploma (कम से कम 2 साल का); या CA, CFA, CS या Cost Accountant"
+          "Graduation in any subject with at least 60% marks; or a PG or PG Diploma in any subject (of at least 2 years); or CA, CFA, CS or Cost Accountant"
         ],
         [
           "Legal",
           "26",
-          "Law में Bachelor's Degree"
+          "Bachelor's Degree in Law"
         ],
         [
           "Information Technology",
           "10",
-          "किसी भी Branch में Engineering की Bachelor's Degree; या किसी भी विषय में Bachelor's Degree के साथ Computer Science, Computer Application या IT में PG Qualification (कम से कम 2 साल की)"
+          "Bachelor's Degree in Engineering in any branch; or a Bachelor's Degree in any subject with a PG qualification in Computer Science, Computer Application or IT (of at least 2 years)"
         ],
         [
           "Research",
           "10",
-          "Economics, Commerce, Finance, Business Administration, Statistics, Data Science जैसे तय विषयों में PG या PG Diploma (कम से कम 2 साल का)। पूरी सूची नीचे है"
+          "PG or PG Diploma (of at least 2 years) in fixed subjects such as Economics, Commerce, Finance, Business Administration, Statistics and Data Science. The full list is below"
         ],
         [
           "Official Language",
           "5",
-          "Hindi या Hindi Translation में PG, Graduation में English एक विषय; या Sanskrit, English, Economics या Commerce में PG, Graduation में Hindi एक विषय; या English और Hindi (या Hindi Translation) दोनों में PG"
+          "PG in Hindi or Hindi Translation, with English as a subject in graduation; or PG in Sanskrit, English, Economics or Commerce, with Hindi as a subject in graduation; or PG in both English and Hindi (or Hindi Translation)"
         ],
         [
           "Engineering (Electrical)",
           "4",
-          "Electrical Engineering में Bachelor's Degree"
+          "Bachelor's Degree in Electrical Engineering"
         ],
         [
           "Engineering (Civil)",
           "4",
-          "Civil Engineering में Bachelor's Degree"
+          "Bachelor's Degree in Civil Engineering"
         ],
         [
-          "कुल",
+          "Total",
           "184",
           "-"
         ]
       ]
     },
     {
-      "title": "CGPA को प्रतिशत में कैसे गिनेंगे (जब University का अपना नियम न हो)",
+      "title": "How CGPA is counted as a percentage (when the university has no rule of its own)",
       "head": [
-        "10 में से CGPA, OGPA या CPI",
-        "बराबर प्रतिशत"
+        "CGPA, OGPA or CPI out of 10",
+        "Equal percentage"
       ],
       "rows": [
         [
@@ -142,104 +142,83 @@
     }
   ],
   "selection": [
-    "Phase I: Online Exam, इसमें दो Paper होंगे।",
-    "Phase II: Phase I में चुने गए लोगों का Online Exam, इसमें भी दो Paper होंगे।",
-    "Phase III: Phase II में चुने गए लोगों का Interview।",
-    "सवाल कितने होंगे, कितने अंक के होंगे, गलत जवाब पर अंक कटेंगे या नहीं और Syllabus क्या है, यह इस Notice में नहीं दिया गया। पूरे विज्ञापन में देखें।",
-    "SEBI ने लिखा है कि ज़रूरत लगने पर वह चयन का तरीका बदल सकता है।"
+    "Phase I: online exam with two papers.",
+    "Phase II: online exam for the people selected in Phase I, also with two papers.",
+    "Phase III: interview of the people selected in Phase II.",
+    "This notice does not say how many questions there are, how many marks they have, whether marks are cut for a wrong answer and what the syllabus is. See the full advertisement.",
+    "SEBI has written that it can change the method of selection if it feels the need."
   ],
   "howTo": [
-    "29 जनवरी 2027 को SEBI की Website पर Careers वाले हिस्से में Vacancies का Page खोलें। Link नीचे दिया है। पूरा विज्ञापन और Form का Link वहीं आएगा।",
-    "तारीख बदल सकती है। उस दिन Link न मिले तो यही Page अगले दिनों में भी देखते रहें।",
-    "पहले पूरा विज्ञापन पढ़ें। Last Date, हर वर्ग के पद, उम्र की छूट और Syllabus उसी में मिलेंगे।",
-    "ऊपर की Table देखकर तय करें कि आपकी Degree किस Stream में आती है। एक से ज़्यादा Stream में Form भर सकते हैं या नहीं, यह इस Notice में नहीं लिखा है।",
-    "Form सिर्फ SEBI के Online Link से भरा जाएगा। डाक से या किसी और तरीके से भेजा गया Form नहीं माना जाएगा।",
-    "SC, ST, OBC (Non-Creamy Layer) और PwBD को मुफ्त Online Training चाहिए तो Form में उसका कॉलम भरना ज़रूरी है। बाद में माँगने पर नहीं मिलेगी।",
-    "Photo और Signature की Size, Form के बटन और Fee भरने का तरीका इस Notice में नहीं दिया गया। ये बातें पूरे विज्ञापन में देखें।"
+    "On 29 January 2027 open the Vacancies page in the Careers part of the SEBI website. The link is given below. The full advertisement and the form link will come there.",
+    "The date can change. If you do not find the link on that day, keep looking at the same page in the next days.",
+    "First read the full advertisement. It will have the last date, posts of each category, age relaxation and syllabus.",
+    "Use the table above to decide which stream your degree fits. This notice does not say whether you can apply in more than one stream.",
+    "The form is filled only through the online link of SEBI. A form sent by post or in any other way is not accepted.",
+    "If SC, ST, OBC (Non-Creamy Layer) and PwBD want the free online training, they must fill in its column in the form. It is not given on a later request.",
+    "This notice does not give the photo and signature size, the buttons of the form and the way to pay the fee. See these in the full advertisement."
   ],
   "documents": [
-    "Form के साथ कौन से कागज़ Upload करने हैं, इसकी सूची इस Notice में नहीं दी गई",
-    "Interview के समय: Qualification पूरी होने का प्रमाण। जिन्होंने Final Exam दिया है या देने वाले हैं, उनके लिए यह ज़रूरी शर्त है",
-    "SC, ST, OBC (Non-Creamy Layer), EWS और PwBD के Certificate का Format इस Notice में नहीं दिया गया, पूरे विज्ञापन में देखें"
+    "This notice gives no list of papers to upload with the form",
+    "At the interview: proof that the qualification is complete. This is a necessary condition for those who have taken or will take the final exam",
+    "This notice does not give the format of the SC, ST, OBC (Non-Creamy Layer), EWS and PwBD certificates; see the full advertisement"
   ],
-  "body": "## अभी क्या नहीं बताया गया\n- Form की Last Date और Exam की तारीखें।\n- 184 पदों में से SC, ST, OBC, EWS और PwBD के लिए कितने हैं। Notice में सिर्फ Stream के हिसाब से पद हैं। कुल जोड़ भी Notice में नहीं छपा, 184 सातों Stream को जोड़कर निकला है।\n- किस वर्ग को उम्र में कितने साल की छूट है।\n- Exam का Pattern, Syllabus और शहरों की सूची। Notice में बस इतना है कि Exam और Interview देश के कई शहरों में होंगे।\n- इस Page पर पिछले सालों की कोई बात नहीं जोड़ी गई है।\n## Qualification की ज़रूरी बातें\n- General Stream में Graduation 12th के बाद की और कम से कम 3 साल की हो। PG या PG Diploma Graduation के बाद किया हुआ हो और कम से कम 2 साल का हो।\n- General Stream में Degree ऐसी University की हो जो केंद्र या राज्य के कानून से बनी है, या संसद के कानून से बने संस्थान की, या Deemed University की।\n- General Stream में SC, ST और PwBD को Graduation में 60% की जगह 50% अंक चाहिए, पर सिर्फ तब जब पद उनके वर्ग के लिए आरक्षित हों। OBC और EWS के लिए अंकों की छूट नहीं लिखी है।\n- 60% की शर्त Graduation वाले रास्ते में लिखी है। PG, PG Diploma, CA, CFA, CS और Cost Accountant वाले रास्ते में Notice ने कोई प्रतिशत नहीं लिखा।\n- प्रतिशत या CGPA पूरे Course का गिना जाएगा, सिर्फ आखिरी साल का नहीं। University ने CGPA बदलने का अपना नियम बनाया है तो वही चलेगा, नहीं तो ऊपर की Table लगेगी। CGPA 10 की जगह किसी और अंक में से हो तो पहले उसे 10 में से बदला जाएगा।\n- Final Exam दे चुके या देने वाले लोग भी Form भर सकते हैं। Interview के समय Degree पूरी होने का प्रमाण देना होगा।\n- Engineering (Electrical) और Engineering (Civil) में अनुभव Desirable लिखा है, यानी हो तो अच्छा है, पर ज़रूरी शर्त सिर्फ Degree की है।\n- विदेश की PG Degree तब मानी जाएगी जब उसका बराबरी वाला Certificate हो: UGC का, या UGC के 2025 वाले नियम लागू होने से पहले AIU का दिया हुआ। यह बात General और Research Stream में लिखी है।\n## Research Stream में कौन से विषय चलेंगे\n- Economics, Commerce, Business Administration, Econometrics, Quantitative Economics, Financial Economics, Business Economics, Mathematical Economics, Agricultural Economics, Industrial Economics, Public Policy, Business Analytics, Securities Market, Capital Markets।\n- Finance (CA, CFA, CS और Cost Accountant भी), Quantitative Finance, Mathematical Finance, Quantitative Techniques, International Finance, Business Finance, International and Trade Finance, Project and Infrastructure Finance, Agri Business Finance।\n- Statistics, Mathematical Statistics, Applied Statistics, Data Science, Artificial Intelligence, Machine Learning, Big Data Analytics।\n- Mathematics में PG (कम से कम 2 साल का) तभी चलेगा जब साथ में Statistics का कम से कम 1 साल का PG Diploma हो।\n## वेतन और नौकरी की शर्तें\n- Pay Scale ₹62,500 से ₹1,26,100 (17 साल में)।\n- Mumbai में शुरुआत में सब जोड़कर करीब ₹1,93,000 महीना, अगर SEBI का मकान न लें। मकान लेने पर करीब ₹1,78,000 महीना। इसमें भत्ते और NPS में SEBI का हिस्सा भी गिना गया है, इसलिए यह हाथ में आने वाला वेतन नहीं है।\n- मकान तभी मिलेगा जब खाली हो।\n- Notice में इलाज का खर्च, बच्चों की पढ़ाई का भत्ता, आने-जाने का खर्च, छुट्टी में यात्रा की सुविधा और सस्ता Lunch जैसी सुविधाएँ भी लिखी हैं।\n- Probation 2 साल का है।\n- Posting और Transfer भारत में कहीं भी हो सकता है जहाँ SEBI का Office है। Stream कोई भी हो, काम किसी भी विभाग में मिल सकता है।\n- इस Notice में किसी Bond का ज़िक्र नहीं है।\n## और बातें\n- Form भारत के नागरिक भर सकते हैं। किसी एक राज्य का निवासी होने की शर्त नहीं लिखी है।\n- आरक्षण OBC (Non-Creamy Layer), EWS, SC, ST और PwBD को नियमों के अनुसार मिलेगा।\n- SEBI ने लिखा है कि वह चाहे तो पद न भी भरे।",
-  "en": {
-    "title": "SEBI Grade A Recruitment 2026: 184 posts, form from 29 January 2027 (date may change)",
-    "org": "Securities and Exchange Board of India (SEBI)",
-    "lead": "The SEBI Grade A form is not open yet. So far only an advance notice has come; the full advertisement and the form link are to come on 29 January 2027, and SEBI may change this date. There are 184 posts of Officer Grade A (Assistant Manager) in 7 streams, 125 of them in the General stream. The last date has not been announced yet.",
-    "points": [
-      "Posts by stream: General 125, Legal 26, Information Technology 10, Research 10, Official Language 5, Engineering (Electrical) 4 and Engineering (Civil) 4. The notice does not print the total; 184 comes from adding the seven streams. It also does not say how many posts are for SC, ST, OBC, EWS and PwBD (persons with disabilities). SEBI has written that it may leave posts unfilled if it wants.",
-      "General stream, any one of these: graduation in any subject with at least 60% marks; a PG or PG Diploma of at least 2 years in any subject, done after graduation; or CA, CFA, CS or Cost Accountant. Graduation must be after 12th and at least 3 years long. SC, ST and PwBD need 50% in graduation instead of 60%, but only when the posts are reserved for their category. No relaxation in marks is written for OBC and EWS.",
-      "More on the General stream: the degree must be from a university made by a central or state law, from an institute made by an Act of Parliament, or from a deemed university. For the PG, PG Diploma, CA, CFA, CS and Cost Accountant routes the notice writes no percentage. A foreign PG (General and Research streams) counts only with an equivalence certificate from UGC, or one given by AIU before the 2025 rules of UGC came into force.",
-      "Legal: Bachelor's Degree in Law. Information Technology: Bachelor's Degree in Engineering in any branch, or a Bachelor's Degree in any subject with a PG qualification of at least 2 years in Computer Science, Computer Application or IT. Engineering (Electrical) and Engineering (Civil): Bachelor's Degree in that same branch; experience is only desirable, not compulsory. This notice writes no percentage for these streams.",
-      "Research: a PG or PG Diploma of at least 2 years in one of the fixed subjects: Economics, Commerce, Business Administration, Econometrics, Quantitative, Financial, Business, Mathematical, Agricultural or Industrial Economics, Public Policy, Business Analytics, Securities Market or Capital Markets. A PG in Mathematics (at least 2 years) counts only together with a PG Diploma in Statistics of at least 1 year. More subjects are in the next line.",
-      "These subjects also count for Research: Finance (also CA, CFA, CS and Cost Accountant), Quantitative Finance, Mathematical Finance, Quantitative Techniques, International Finance, Business Finance, International and Trade Finance, Project and Infrastructure Finance, Agri Business Finance, Statistics, Mathematical Statistics, Applied Statistics, Data Science, Artificial Intelligence, Machine Learning and Big Data Analytics.",
-      "Official Language, any one of these: PG in Hindi or Hindi Translation, with English as a subject in graduation; PG in Sanskrit, English, Economics or Commerce, with Hindi as a subject in graduation; or PG in both English and Hindi (or Hindi Translation). This notice writes no percentage for Research and Official Language either.",
-      "Marks are counted over the whole course, not only the last year. If the university has its own rule to change CGPA into percentage, that rule applies; if not, 6.75 out of 10 counts as 60% and 5.75 as 50%. Those who have sat their final exam by the last date of the form, or are still going to sit it, can apply, but at the interview they must prove that the degree is complete.",
-      "You must be born on or after 1 January 1997; the age is counted on 31 December 2026. This notice gives no minimum age. On relaxation it only says that it will be given according to the rules that apply. How many years each category gets has to be seen in the full advertisement.",
-      "The fee is ₹1,000 + tax for General, OBC and EWS; this includes the application fee and the intimation charges. SC, ST and PwBD pay only the intimation charges of ₹100 + tax. The notice does not say how much the tax is. The fee is not returned, and no separate fee relaxation for women is written.",
-      "Phase I is an online exam with two papers. Those selected in it sit Phase II, again an online exam with two papers, and those selected there are called to the interview (Phase III). The number of questions, the marks, negative marking and the syllabus are not in this notice. SEBI has written that it may change the method of selection if it feels the need.",
-      "On 29 January 2027 open the Vacancies page in the Careers part of the SEBI website. If the link is not there, keep looking at the same page in the next days. The form is filled only through the online link of SEBI; a form sent by post or in any other way is not accepted. SC, ST, OBC (Non-Creamy Layer) and PwBD who want the free online training must fill in its column in the form, it is not given on a later request.",
-      "The pay scale is ₹62,500 to ₹1,26,100 (in 17 years). In Mumbai the total at the start is about ₹1,93,000 a month without a house from SEBI and about ₹1,78,000 with one; a house is given only if one is vacant. This total includes allowances and the NPS share of SEBI, so it is not the pay in hand. Probation is 2 years, and you can be posted anywhere in India where SEBI has an office.",
-      "This notice does not yet give the last date, the exam dates, the list of exam cities, the photo and signature size, the way to pay, the papers to upload or the format of the category certificates. It also does not say if you can apply in more than one stream. Citizens of India can apply, and no condition of being a resident of any one state is written. Check everything again when the full advertisement comes."
-    ]
-  },
+  "body": "## What has not been told yet\n- The last date of the form and the exam dates.\n- How many of the 184 posts are for SC, ST, OBC, EWS and PwBD. The notice has only the posts by stream. It does not print the total either; 184 comes from adding the seven streams.\n- How many years of age relaxation each category gets.\n- The exam pattern, syllabus and list of cities. The notice only says that the exam and interview will be in many cities of the country.\n- Nothing from earlier years has been added on this page.\n## Important points about the qualification\n- In the General stream, graduation must be after 12th and of at least 3 years. The PG or PG Diploma must be done after graduation and be of at least 2 years.\n- In the General stream, the degree must be from a university made by a central or state law, or from an institute made by an Act of Parliament, or from a deemed university.\n- In the General stream, SC, ST and PwBD need 50% marks in graduation in place of 60%, but only when the posts are reserved for their category. No relaxation in marks is written for OBC and EWS.\n- The 60% condition is written for the graduation route. For the PG, PG Diploma, CA, CFA, CS and Cost Accountant route the notice has written no percentage.\n- The percentage or CGPA is counted for the whole course, not only for the last year. If the university has made its own rule to change CGPA, that rule applies; if not, the table above applies. If the CGPA is out of some number other than 10, it is first changed to out of 10.\n- People who have taken or will take the final exam can also fill the form. At the interview they have to give proof that the degree is complete.\n- In Engineering (Electrical) and Engineering (Civil), experience is written as desirable, that is, good to have, but the only required condition is the degree.\n- A foreign PG degree is accepted only if it has an equivalence certificate: from UGC, or one given by AIU before the 2025 rules of UGC came into force. This is written for the General and Research streams.\n## Which subjects count in the Research stream\n- Economics, Commerce, Business Administration, Econometrics, Quantitative Economics, Financial Economics, Business Economics, Mathematical Economics, Agricultural Economics, Industrial Economics, Public Policy, Business Analytics, Securities Market, Capital Markets.\n- Finance (also CA, CFA, CS and Cost Accountant), Quantitative Finance, Mathematical Finance, Quantitative Techniques, International Finance, Business Finance, International and Trade Finance, Project and Infrastructure Finance, Agri Business Finance.\n- Statistics, Mathematical Statistics, Applied Statistics, Data Science, Artificial Intelligence, Machine Learning, Big Data Analytics.\n- A PG in Mathematics (of at least 2 years) counts only together with a PG Diploma in Statistics of at least 1 year.\n## Pay and job conditions\n- Pay scale ₹62,500 to ₹1,26,100 (in 17 years).\n- In Mumbai about ₹1,93,000 a month in total at the start, if you do not take a house from SEBI. About ₹1,78,000 a month if you take the house. This also counts allowances and the NPS share of SEBI, so it is not the pay in hand.\n- A house is given only if one is vacant.\n- The notice also lists benefits such as medical expenses, education allowance for children, travel expenses, leave travel facility and cheap lunch.\n- Probation is 2 years.\n- Posting and transfer can be anywhere in India where SEBI has an office. Whatever the stream, you can be given work in any department.\n- This notice does not mention a bond.\n## More points\n- Citizens of India can fill the form. No condition of being a resident of any one state is written.\n- Reservation for OBC (Non-Creamy Layer), EWS, SC, ST and PwBD is given by the rules.\n- SEBI has written that it may leave posts unfilled if it wants.",
   "links": [
     {
       "kind": "apply",
-      "label": "Online Form, SEBI की Website पर",
+      "label": "Online form, on the SEBI website",
       "url": "",
       "from": "2027-01-29"
     },
     {
       "kind": "notification",
-      "label": "पहले से दी गई सूचना (PDF, 4 Page, English में)",
+      "label": "Advance notice (PDF, 4 pages, in English)",
       "url": "https://www.sebi.gov.in/sebi_data/careerfiles/dec-2026/1798022178792.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "SEBI का Vacancies Page (पूरा विज्ञापन और Form यहीं आएगा)",
+      "label": "SEBI Vacancies page (the full advertisement and form will come here)",
       "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "SEBI की Website पर इस सूचना का Page",
+      "label": "Page of this notice on the SEBI website",
       "url": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp?careerId=448",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या SEBI Grade A का Form अभी भर सकते हैं?",
-      "a": "नहीं। अभी सिर्फ पहले से दी गई सूचना आई है। पूरा विज्ञापन और Form का Link 29 जनवरी 2027 को SEBI की Website पर आएगा। SEBI ने लिखा है कि वह यह तारीख बदल सकता है।"
+      "q": "Can I fill the SEBI Grade A form now?",
+      "a": "No. So far only an advance notice has come. The full advertisement and the form link are to come on 29 January 2027 on the SEBI website. SEBI has written that it can change this date."
     },
     {
-      "q": "क्या Bihar और UP के लोग भर सकते हैं?",
-      "a": "हाँ, Form भारत के नागरिकों के लिए है और किसी राज्य का निवासी होने की शर्त नहीं लिखी है। चुने जाने पर Posting भारत में कहीं भी हो सकती है जहाँ SEBI का Office है।"
+      "q": "Can people from Bihar and UP apply?",
+      "a": "Yes, the form is for citizens of India, and no condition of being a resident of any state is written. If you are selected, the posting can be anywhere in India where SEBI has an office."
     },
     {
-      "q": "Graduation में 60% से कम अंक हैं, तब क्या होगा?",
-      "a": "General Stream में सिर्फ Graduation के आधार पर 60% चाहिए (आरक्षित पद पर SC, ST, PwBD को 50%)। 60% न हों, पर Graduation के बाद कम से कम 2 साल का PG या PG Diploma, या CA, CFA, CS या Cost Accountant हो, तो उस रास्ते में Notice ने प्रतिशत की शर्त नहीं लिखी है। Legal, IT, Research, Official Language और Engineering Stream में भी इस Notice में प्रतिशत नहीं लिखा है। पूरा विज्ञापन आने पर इसे दोबारा मिला लें।"
+      "q": "I have less than 60% marks in graduation. What happens then?",
+      "a": "In the General stream, 60% is needed on the basis of graduation alone (50% for SC, ST, PwBD on a reserved post). If you do not have 60%, but have a PG or PG Diploma of at least 2 years after graduation, or CA, CFA, CS or Cost Accountant, the notice has written no percentage condition for that route. This notice writes no percentage for the Legal, IT, Research, Official Language and Engineering streams either. Check this again when the full advertisement comes."
     },
     {
-      "q": "Final Year वाले भर सकते हैं?",
-      "a": "हाँ। Form की Last Date तक जिनका Final Exam हो चुका हो या होने वाला हो, वे भर सकते हैं। Interview तक पहुँचे तो उस समय Degree पूरी होने का प्रमाण देना होगा।"
+      "q": "Can final-year students apply?",
+      "a": "Yes. People whose final exam is over or will be held by the last date of the form can apply. If you reach the interview, you have to give proof at that time that the degree is complete."
     },
     {
-      "q": "मेरा जन्म दिसंबर 1996 का है, क्या मैं भर सकता हूँ?",
-      "a": "बिना छूट के नहीं। जन्म 1 जनवरी 1997 को या उसके बाद का होना चाहिए। उम्र की छूट नियमों के अनुसार मिलेगी, पर कितने साल की, यह इस Notice में नहीं है। पूरे विज्ञापन में अपने वर्ग की छूट देखें।"
+      "q": "I was born in December 1996. Can I apply?",
+      "a": "Not without relaxation. You must be born on or after 1 January 1997. Age relaxation is given by the rules, but this notice does not say how many years. See the relaxation for your category in the full advertisement."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "SEBI की पहले से दी गई सूचना: Recruitment of Officer Grade A (Assistant Manager) 2026",
+      "name": "SEBI advance notice: Recruitment of Officer Grade A (Assistant Manager) 2026",
       "url": "https://www.sebi.gov.in/sebi_data/careerfiles/dec-2026/1798022178792.pdf"
     },
     {
-      "name": "SEBI की Website, Careers में इस सूचना का Page",
+      "name": "SEBI website, page of this notice in Careers",
       "url": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp?careerId=448"
     }
   ],

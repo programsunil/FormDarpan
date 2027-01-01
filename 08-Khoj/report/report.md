@@ -1,729 +1,729 @@
-# पूरे भारत की भर्ती रिपोर्ट
+# All-India recruitment report
 
-सूची की गिनती  की है। खोज 25 से 27 दिसंबर 2026 तक चली। हर भर्ती सरकारी नोटिस से दो बार मिलाई गई: एक ने खोजी, दूसरे ने जाँची।
+The search ran from 25 to 27 December 2026. Every recruitment was matched twice against the government notice: one person found it, another checked it.
 
-**सूची में 2,177 खुली भर्तियाँ हैं, जिनमें 74,052 पद लिखे हैं।** 201 नोटिसों में पदों की गिनती छपी ही नहीं है, वे इस जोड़ में नहीं हैं।
+**The list has 2,177 open recruitments, with 74,052 posts written.** 201 notices do not print the number of posts at all; they are not in this total.
 
 
 
-## राज्य और स्तर के हिसाब से
+## By state and level
 
-"केंद्र" का मतलब है वह भर्ती जो केंद्र सरकार की संस्था ने उस राज्य में निकाली। आखिरी तीन खानों में लिखा है कि उस स्तर की साइटें कितनी पढ़ी जा सकीं।
+"Central" means a recruitment that a central government body issued in that state. The last three columns say how much of that level's sites could be read.
 
-| राज्य | भर्तियाँ | पद | केंद्र | राज्य | जिला | गाँव, ब्लॉक, आँगनवाड़ी | नगर निकाय | जिला साइटें | नगर साइटें | गाँव स्तर |
+| State | Recruitments | Posts | Central | State | District | Village, block, Anganwadi | Municipal body | District sites | City sites | Village level |
 |---|---|---|---|---|---|---|---|---|---|---|
-| पूरा भारत | 102 | 16,424 | 102 | 0 | 0 | 0 | 0 | लागू नहीं | लागू नहीं | लागू नहीं |
-| महाराष्ट्र | 260 | 3,580 | 58 | 36 | 30 | 129 | 7 | अच्छा | कमज़ोर | आधा |
-| दिल्ली | 215 | 1,393 | 177 | 32 | 2 | 0 | 4 | अच्छा | अच्छा | कमज़ोर |
-| केरल | 188 | 817 | 31 | 84 | 45 | 19 | 9 | अच्छा | अच्छा | अच्छा |
-| उत्तर प्रदेश | 162 | 12,024 | 66 | 59 | 34 | 3 | 0 | अच्छा | आधा | अच्छा |
-| गुजरात | 90 | 993 | 31 | 33 | 22 | 0 | 4 | आधा | आधा | आधा |
-| छत्तीसगढ़ | 87 | 1,288 | 17 | 7 | 14 | 49 | 0 | अच्छा | कमज़ोर | अच्छा |
-| कर्नाटक | 86 | 5,987 | 28 | 32 | 22 | 3 | 1 | अच्छा | अच्छा | आधा |
-| तमिलनाडु | 82 | 1,816 | 21 | 20 | 40 | 0 | 1 | अच्छा | आधा | आधा |
-| पश्चिम बंगाल | 81 | 2,572 | 36 | 22 | 15 | 6 | 2 | आधा | आधा | कमज़ोर |
-| तेलंगाना | 77 | 1,105 | 35 | 14 | 27 | 1 | 0 | आधा | आधा | कमज़ोर |
-| पंजाब | 76 | 4,787 | 33 | 31 | 12 | 0 | 0 | अच्छा | आधा | कमज़ोर |
-| ओडिशा | 67 | 2,710 | 28 | 24 | 7 | 7 | 1 | अच्छा | कमज़ोर | आधा |
-| आंध्र प्रदेश | 63 | 1,785 | 20 | 18 | 23 | 1 | 1 | आधा | कमज़ोर | कमज़ोर |
-| मध्य प्रदेश | 56 | 699 | 33 | 15 | 6 | 0 | 2 | अच्छा | आधा | आधा |
-| बिहार | 55 | 2,137 | 15 | 24 | 14 | 1 | 1 | अच्छा | कमज़ोर | आधा |
-| असम | 49 | 409 | 17 | 17 | 11 | 1 | 3 | अच्छा | कमज़ोर | आधा |
-| जम्मू-कश्मीर | 48 | 1,787 | 11 | 14 | 1 | 22 | 0 | आधा | कमज़ोर | आधा |
-| हरियाणा | 42 | 467 | 26 | 8 | 8 | 0 | 0 | अच्छा | आधा | आधा |
-| उत्तराखंड | 42 | 2,622 | 21 | 18 | 2 | 0 | 1 | आधा | कमज़ोर | आधा |
-| झारखंड | 37 | 365 | 17 | 10 | 10 | 0 | 0 | अच्छा | अच्छा | आधा |
-| हिमाचल प्रदेश | 32 | 1,713 | 10 | 19 | 3 | 0 | 0 | आधा | कमज़ोर | कमज़ोर |
-| राजस्थान | 31 | 117 | 17 | 12 | 2 | 0 | 0 | नहीं हुआ | कमज़ोर | नहीं हुआ |
-| चंडीगढ़ | 27 | 91 | 22 | 5 | 0 | 0 | 0 | आधा | अच्छा | कमज़ोर |
-| पुदुचेरी | 21 | 135 | 20 | 1 | 0 | 0 | 0 | अच्छा | नहीं हुआ | कमज़ोर |
-| गोवा | 20 | 1,103 | 10 | 8 | 2 | 0 | 0 | अच्छा | कमज़ोर | कमज़ोर |
-| मिजोरम | 19 | 129 | 2 | 7 | 10 | 0 | 0 | अच्छा | कमज़ोर | कमज़ोर |
-| मेघालय | 14 | 886 | 6 | 5 | 3 | 0 | 0 | आधा | कमज़ोर | आधा |
-| अंडमान-निकोबार | 9 | 387 | 2 | 7 | 0 | 0 | 0 | अच्छा | नहीं हुआ | नहीं हुआ |
-| मणिपुर | 8 | 2,877 | 2 | 6 | 0 | 0 | 0 | कमज़ोर | नहीं हुआ | नहीं हुआ |
-| सिक्किम | 7 | 97 | 3 | 4 | 0 | 0 | 0 | आधा | नहीं हुआ | कमज़ोर |
-| अरुणाचल प्रदेश | 6 | 30 | 5 | 0 | 0 | 1 | 0 | आधा | नहीं हुआ | नहीं हुआ |
-| दादरा-नगर हवेली और दमन-दीव | 6 | 241 | 0 | 2 | 4 | 0 | 0 | आधा | कमज़ोर | नहीं हुआ |
-| लद्दाख | 4 | 452 | 0 | 2 | 1 | 1 | 0 | अच्छा | कमज़ोर | कमज़ोर |
-| त्रिपुरा | 4 | 8 | 2 | 2 | 0 | 0 | 0 | आधा | कमज़ोर | आधा |
-| नागालैंड | 2 | 2 | 2 | 0 | 0 | 0 | 0 | कमज़ोर | कमज़ोर | कमज़ोर |
-| लक्षद्वीप | 2 | 17 | 0 | 1 | 1 | 0 | 0 | अच्छा | नहीं हुआ | नहीं हुआ |
-| **कुल** | **2,177** | **74,052** | **926** | **599** | **371** | **244** | **37** | | | |
+| All India | 102 | 16,424 | 102 | 0 | 0 | 0 | 0 | Not applicable | Not applicable | Not applicable |
+| Maharashtra | 260 | 3,580 | 58 | 36 | 30 | 129 | 7 | Good | Weak | Half |
+| Delhi | 215 | 1,393 | 177 | 32 | 2 | 0 | 4 | Good | Good | Weak |
+| Kerala | 188 | 817 | 31 | 84 | 45 | 19 | 9 | Good | Good | Good |
+| Uttar Pradesh | 162 | 12,024 | 66 | 59 | 34 | 3 | 0 | Good | Half | Good |
+| Gujarat | 90 | 993 | 31 | 33 | 22 | 0 | 4 | Half | Half | Half |
+| Chhattisgarh | 87 | 1,288 | 17 | 7 | 14 | 49 | 0 | Good | Weak | Good |
+| Karnataka | 86 | 5,987 | 28 | 32 | 22 | 3 | 1 | Good | Good | Half |
+| Tamil Nadu | 82 | 1,816 | 21 | 20 | 40 | 0 | 1 | Good | Half | Half |
+| West Bengal | 81 | 2,572 | 36 | 22 | 15 | 6 | 2 | Half | Half | Weak |
+| Telangana | 77 | 1,105 | 35 | 14 | 27 | 1 | 0 | Half | Half | Weak |
+| Punjab | 76 | 4,787 | 33 | 31 | 12 | 0 | 0 | Good | Half | Weak |
+| Odisha | 67 | 2,710 | 28 | 24 | 7 | 7 | 1 | Good | Weak | Half |
+| Andhra Pradesh | 63 | 1,785 | 20 | 18 | 23 | 1 | 1 | Half | Weak | Weak |
+| Madhya Pradesh | 56 | 699 | 33 | 15 | 6 | 0 | 2 | Good | Half | Half |
+| Bihar | 55 | 2,137 | 15 | 24 | 14 | 1 | 1 | Good | Weak | Half |
+| Assam | 49 | 409 | 17 | 17 | 11 | 1 | 3 | Good | Weak | Half |
+| Jammu and Kashmir | 48 | 1,787 | 11 | 14 | 1 | 22 | 0 | Half | Weak | Half |
+| Haryana | 42 | 467 | 26 | 8 | 8 | 0 | 0 | Good | Half | Half |
+| Uttarakhand | 42 | 2,622 | 21 | 18 | 2 | 0 | 1 | Half | Weak | Half |
+| Jharkhand | 37 | 365 | 17 | 10 | 10 | 0 | 0 | Good | Good | Half |
+| Himachal Pradesh | 32 | 1,713 | 10 | 19 | 3 | 0 | 0 | Half | Weak | Weak |
+| Rajasthan | 31 | 117 | 17 | 12 | 2 | 0 | 0 | Not done | Weak | Not done |
+| Chandigarh | 27 | 91 | 22 | 5 | 0 | 0 | 0 | Half | Good | Weak |
+| Puducherry | 21 | 135 | 20 | 1 | 0 | 0 | 0 | Good | Not done | Weak |
+| Goa | 20 | 1,103 | 10 | 8 | 2 | 0 | 0 | Good | Weak | Weak |
+| Mizoram | 19 | 129 | 2 | 7 | 10 | 0 | 0 | Good | Weak | Weak |
+| Meghalaya | 14 | 886 | 6 | 5 | 3 | 0 | 0 | Half | Weak | Half |
+| Andaman and Nicobar | 9 | 387 | 2 | 7 | 0 | 0 | 0 | Good | Not done | Not done |
+| Manipur | 8 | 2,877 | 2 | 6 | 0 | 0 | 0 | Weak | Not done | Not done |
+| Sikkim | 7 | 97 | 3 | 4 | 0 | 0 | 0 | Half | Not done | Weak |
+| Arunachal Pradesh | 6 | 30 | 5 | 0 | 0 | 1 | 0 | Half | Not done | Not done |
+| Dadra and Nagar Haveli and Daman and Diu | 6 | 241 | 0 | 2 | 4 | 0 | 0 | Half | Weak | Not done |
+| Ladakh | 4 | 452 | 0 | 2 | 1 | 1 | 0 | Good | Weak | Weak |
+| Tripura | 4 | 8 | 2 | 2 | 0 | 0 | 0 | Half | Weak | Half |
+| Nagaland | 2 | 2 | 2 | 0 | 0 | 0 | 0 | Weak | Weak | Weak |
+| Lakshadweep | 2 | 17 | 0 | 1 | 1 | 0 | 0 | Good | Not done | Not done |
+| **Total** | **2,177** | **74,052** | **926** | **599** | **371** | **244** | **37** | | | |
 
 
 
-## हर राज्य में क्या पढ़ा और क्या नहीं पढ़ा जा सका
+## What was read and what could not be read in each state
 
-### पूरा भारत: 102 भर्तियाँ
+### All India: 102 recruitments
 
-**पढ़ा गया:** संघ लोक सेवा आयोग, कर्मचारी चयन आयोग, मंत्रालय, सेना और अर्धसैनिक बल, बैंक और बीमा, 22 रेल ज़ोन व कारखाने, बंदरगाह और बड़ी सरकारी कंपनियों की साइटें पढ़ी गईं। एम्स, आईआईटी, एनआईटी, केंद्रीय विश्वविद्यालय और शोध संस्थान भी देखे गए। करीब 60 छावनी बोर्ड, पूर्व सैनिक अस्पतालों की पूरी सूची, 1277 केंद्रीय विद्यालय और ज़्यादातर सैनिक स्कूल भी देखे गए।
+**Read:** the sites of the Union Public Service Commission, Staff Selection Commission, ministries, army and paramilitary forces, banks and insurance, 22 railway zones and factories, ports and big government companies were read. AIIMS, IITs, NITs, central universities and research institutes were also checked. About 60 Cantonment Boards, the full list of ex-servicemen hospitals, 1277 Kendriya Vidyalayas and most Sainik Schools were also checked.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| रेलवे भर्ती बोर्ड की सारी भर्तियाँ: एनटीपीसी, ग्रुप डी, सहायक लोको पायलट, तकनीशियन, जूनियर इंजीनियर (rrb.indianrailways.gov.in) | साइट ने रोका; ज़ोन की साइटों पर भी आखिरी तारीख वाला खुला नोटिस नहीं दिखा | आप ब्राउज़र में खोलकर देखें |
-| रेलवे भर्ती सेल उत्तर रेलवे (rrcnr.org) और उत्तर मध्य रेलवे (rrcpryj.org); नौकरी साइटों पर 21 खेल पद 30 दिसंबर तक और 8 स्काउट पद 31 दिसंबर तक | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| नाबार्ड, बैंक ऑफ महाराष्ट्र, बैंक ऑफ इंडिया, पंजाब ग्रामीण बैंक, इंडियन बैंक, आईएफसीआई | पहले दो ने जवाब नहीं दिया, अगले दो ने रोका, आखिरी दो का पन्ना खाली आया | आप ब्राउज़र में खोलकर देखें |
-| टाटा मेमोरियल अस्पताल, एम्स दिल्ली का परीक्षा पन्ना (जूनियर रेजिडेंट 220 पद, नौकरी साइट पर 30 दिसंबर तक) और निमहांस बेंगलुरु | टाटा और एम्स के पन्नों ने रोका; निमहांस की लंबी सूची का सिर्फ पहला पन्ना पढ़ा गया | आप ब्राउज़र में खोलकर देखें |
-| एनएलसी (नर्सिंग और सहायक स्वास्थ्य पद, नौकरी साइट पर 4 जनवरी तक), सेंट्रल कोलफील्ड्स, मंगलौर रिफाइनरी और मद्रास फर्टिलाइज़र्स (32 पद, नौकरी साइट पर 12 जनवरी तक) | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| आरईसी, ईस्टर्न, वेस्टर्न और नॉर्दर्न कोलफील्ड्स, हिंदुस्तान उर्वरक, मिधानी, नीपको, कॉनकॉर, कोचीन बंदरगाह | साइट ने जवाब नहीं दिया, या भर्ती की सूची खाली या गायब थी | दिन में दोबारा |
-| रोजगार समाचार, कृषि सांख्यिकी संस्थान, आयुर्वेद अनुसंधान परिषद, दिव्यांगजन वित्त निगम, भारतीय खेल प्राधिकरण, मुरगाँव बंदरगाह | सुरक्षा प्रमाणपत्र खराब; रोजगार समाचार का सिर्फ पहला पन्ना एक बार पढ़ा गया | दिन में दोबारा, या फोन से पूछना |
-| करीब 650 नवोदय विद्यालय, 58 नए केंद्रीय विद्यालय, और कपूरथला, चित्तौड़गढ़, रीवा, कज़ाकूटम, बीजापुर के सैनिक स्कूल | नवोदय के पन्ने एक-एक कर नहीं खोले गए; बाकी का पता नहीं मिला, पन्ना खाली आया या साइट ने रोका | फोन से पूछना |
+| All recruitments of the Railway Recruitment Boards: NTPC, Group D, Assistant Loco Pilot, Technician, Junior Engineer (rrb.indianrailways.gov.in) | The site blocked; no open notice with a last date was seen on the zone sites either | Open it in your browser and check |
+| Railway Recruitment Cell Northern Railway (rrcnr.org) and North Central Railway (rrcpryj.org); job sites show 21 sports posts up to 30 December and 8 scout posts up to 31 December | The site blocked | Open it in your browser and check |
+| NABARD, Bank of Maharashtra, Bank of India, Punjab Gramin Bank, Indian Bank, IFCI | The first two did not respond, the next two blocked, the page of the last two came up empty | Open it in your browser and check |
+| Tata Memorial Hospital, the exam page of AIIMS Delhi (Junior Resident 220 posts, up to 30 December on a job site) and NIMHANS Bengaluru | The Tata and AIIMS pages blocked; only the first page of the long NIMHANS list was read | Open it in your browser and check |
+| NLC (nursing and assistant health posts, up to 4 January on a job site), Central Coalfields, Mangalore Refinery and Madras Fertilizers (32 posts, up to 12 January on a job site) | The site blocked | Open it in your browser and check |
+| REC, Eastern, Western and Northern Coalfields, Hindustan Urvarak, MIDHANI, NEEPCO, CONCOR, Cochin Port | The site did not respond, or the recruitment list was empty or missing | Again later in the day |
+| Employment News, agricultural statistics institute, Ayurveda research council, disabled persons' finance corporation, Sports Authority of India, Mormugao Port | Bad security certificate; only the first page of Employment News was read once | Again later in the day, or ask by phone |
+| About 650 Navodaya Vidyalayas, 58 new Kendriya Vidyalayas, and the Sainik Schools of Kapurthala, Chittorgarh, Rewa, Kazhakootam, Bijapur | The Navodaya pages were not opened one by one; for the rest, the address was not found, the page came up empty or the site blocked | Ask by phone |
 
-**नज़र रखें:**
-- ओरिएंटल इंश्योरेंस में 596 प्रशासनिक अधिकारी: फॉर्म 29 दिसंबर 2026 से 12 जनवरी 2027 तक बताए गए हैं; 29 दिसंबर की शाम सरकारी साइट देखें।
-- एनपीसीआईएल कलपक्कम में 68 पद (18 जनवरी 2027 तक) और एनटीपीसी में 20 पद (12 जनवरी 2027 तक): दोनों 29 दिसंबर को खुलने की खबर है।
-- सेना का तकनीकी अधिकारी 69वाँ कोर्स: नौकरी साइट के अनुसार महिला 4 जनवरी से, पुरुष 5 जनवरी से, 3 फरवरी 2027 तक; सेना की साइट पर अभी नहीं है।
-- निमहांस बेंगलुरु: 21 सीनियर रेजिडेंट (परीक्षा 5 जनवरी 2027) और 8 जूनियर रेजिडेंट (7 जनवरी 2027); नोटिस की फाइलें सरकारी पते पर नहीं हैं।
+**Keep watch:**
+- 596 Administrative Officers at Oriental Insurance: the forms are said to run from 29 December 2026 to 12 January 2027; check the government site on the evening of 29 December.
+- 68 posts at NPCIL Kalpakkam (up to 18 January 2027) and 20 posts at NTPC (up to 12 January 2027): both are reported to open on 29 December.
+- Army Technical Officer 69th course: according to a job site, women from 4 January, men from 5 January, up to 3 February 2027; not yet on the Army site.
+- NIMHANS Bengaluru: 21 Senior Residents (exam 5 January 2027) and 8 Junior Residents (7 January 2027); the notice files are not on the government address.
 
-### महाराष्ट्र: 260 भर्तियाँ
+### Maharashtra: 260 recruitments
 
-**पढ़ा गया:** लगभग सभी जिला साइटें, 26 जिला परिषदों की भर्ती सूची, जिला अदालतें और कोतवाल व पुलिस पाटील के सौ से ज़्यादा नोटिस पढ़े गए। बिजली कंपनियाँ, औद्योगिक निगम, आवास बोर्ड, स्वास्थ्य मिशन और बड़े विश्वविद्यालय भी देखे गए। मुंबई, पुणे, पिंपरी-चिंचवड़, कोल्हापुर, सोलापुर, ठाणे, नांदेड़ जैसे नगर निगमों की सूची पढ़ी गई।
+**Read:** almost all district sites, the recruitment lists of 26 Zilla Parishads, district courts, and more than a hundred notices for Kotwal and Police Patil were read. Power companies, industrial corporations, the housing board, the health mission and big universities were also checked. The lists of municipal corporations such as Mumbai, Pune, Pimpri-Chinchwad, Kolhapur, Solapur, Thane and Nanded were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| महाराष्ट्र लोक सेवा आयोग (mpsc.gov.in) और स्वास्थ्य विज्ञान विश्वविद्यालय नाशिक (muhs.ac.in) | सूची या फाइल सिर्फ बटन के पीछे खुलती है | आप ब्राउज़र में खोलकर देखें |
-| बाकी तहसीलों की कोतवाल भर्ती: सातारा, रायगढ़, पुणे, सोलापुर, चंद्रपुर, गढ़चिरोली, वर्धा, ठाणे, कोल्हापुर | जिला साइट पर और नोटिस नहीं मिला; नोटिस सिर्फ तहसील के बोर्ड पर हो सकता है | फोन से पूछना, 31 दिसंबर 2026 से पहले |
-| नगर निगम: कल्याण-डोंबिवली, मीरा-भायंदर, वसई-विरार, धुले, मालेगांव, लातूर, परभणी, अहिल्यानगर, अमरावती, जालना, इचलकरंजी, चंद्रपुर; नागपुर की सूची खाली आई | ज़्यादातर साइटों ने जवाब नहीं दिया | दिन में दोबारा; अमरावती का पुराना पता amtcorp.org अब किसी और का है, उसे न खोलें |
-| नगर परिषदें और नगर पंचायतें (करीब 385 शहर) | साइट के पते नहीं मिले; सिर्फ 11 के पहले पन्ने खुले | फोन से पूछना |
-| जिला परिषद अकोला, छत्रपति संभाजीनगर और पुणे; धुले, वाशिम और सिंधुदुर्ग का सिर्फ पहला पन्ना | चलती हुई साइट या भर्ती सूची नहीं मिली | दिन में दोबारा, नहीं तो फोन से पूछना |
-| जिला परिषद धाराशिव | पुराने पते पर खतरे की चेतावनी है; नए सरकारी पते पर भर्ती सूची एक बार पढ़ी गई थी, उसके बाद साइट नहीं खोली गई | साइट न खोलें; फोन से पूछना |
-| बॉम्बे हाई कोर्ट और ज़्यादातर सरकारी मेडिकल कॉलेज | हाई कोर्ट के भर्ती पन्ने खाली आए; कॉलेज एक-एक करके नहीं देखे गए | दिन में दोबारा |
-| महिला एवं बाल विकास विभाग, पुणे की बस सेवा (पीएमपीएमएल), सड़क विकास निगम | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
+| Maharashtra Public Service Commission (mpsc.gov.in) and University of Health Sciences Nashik (muhs.ac.in) | The list or file opens only behind a button | Open it in your browser and check |
+| Kotwal recruitment of the remaining tehsils: Satara, Raigad, Pune, Solapur, Chandrapur, Gadchiroli, Wardha, Thane, Kolhapur | No more notices found on the district site; the notice may be only on the tehsil notice board | Ask by phone, before 31 December 2026 |
+| Municipal corporations: Kalyan-Dombivli, Mira-Bhayandar, Vasai-Virar, Dhule, Malegaon, Latur, Parbhani, Ahilyanagar, Amravati, Jalna, Ichalkaranji, Chandrapur; the Nagpur list came up empty | Most sites did not respond | Again later in the day; Amravati's old address amtcorp.org now belongs to someone else, do not open it |
+| Municipal Councils and Nagar Panchayats (about 385 towns) | Site addresses not found; only the first pages of 11 opened | Ask by phone |
+| Zilla Parishads of Akola, Chhatrapati Sambhajinagar and Pune; only the first page of Dhule, Washim and Sindhudurg | No working site or recruitment list found | Again later in the day, otherwise ask by phone |
+| Zilla Parishad Dharashiv | The old address has a danger warning; the recruitment list on the new government address was read once, after that the site was not opened | Do not open the site; ask by phone |
+| Bombay High Court and most government medical colleges | The High Court recruitment pages came up empty; the colleges were not checked one by one | Again later in the day |
+| Women and Child Development Department, Pune bus service (PMPML), Road Development Corporation | Bad security certificate | Ask by phone |
 
-**नज़र रखें:**
-- स्वास्थ्य विज्ञान विश्वविद्यालय नाशिक में सहायक कंप्यूटर प्रोग्रामर के 2 पद, एक नौकरी साइट के अनुसार 11 जनवरी 2027 तक।
-- महावितरण में प्रशिक्षु: लातूर 46 पद (31 दिसंबर 2026) और अमरावती 11 पद (5 जनवरी 2027), सिर्फ नौकरी साइट पर दिखे।
-- मुंबई विश्वविद्यालय में 18 पद, एक नौकरी साइट के अनुसार 8 जनवरी 2027 तक; विश्वविद्यालय की साइट पर नहीं मिले।
-- पुलिस पाटील के 2,172 खाली पद नए साल में भरने की खबर है, इसलिए जनवरी 2027 में जिला साइटें फिर देखें।
+**Keep watch:**
+- 2 posts of Assistant Computer Programmer at University of Health Sciences Nashik, up to 11 January 2027 according to one job site.
+- Apprentices at Mahavitaran: Latur 46 posts (31 December 2026) and Amravati 11 posts (5 January 2027), seen only on a job site.
+- 18 posts at Mumbai University, up to 8 January 2027 according to one job site; not found on the university's site.
+- 2,172 vacant posts of Police Patil are reported to be filled in the new year, so check the district sites again in January 2027.
 
-### दिल्ली: 215 भर्तियाँ
+### Delhi: 215 recruitments
 
-**पढ़ा गया:** अधीनस्थ सेवा चयन बोर्ड, पुलिस, उच्च न्यायालय, जिला अदालतें, सरकारी अस्पतालों की भर्ती सूची, जल बोर्ड, परिवहन और बिजली कंपनियाँ पढ़ी गईं। दिल्ली विश्वविद्यालय और उसके करीब 42 कॉलेज, दूसरे राज्य विश्वविद्यालय और करीब 60 विभागों के पन्ने देखे गए। सभी 13 जिलों की साइटें, नगर निगम, नई दिल्ली नगर परिषद, विकास प्राधिकरण और छावनी भी पढ़ी गईं।
+**Read:** the Subordinate Services Selection Board, Police, High Court, district courts, recruitment lists of government hospitals, Jal Board, transport and power companies were read. Delhi University and about 42 of its colleges, other state universities and the pages of about 60 departments were checked. The sites of all 13 districts, the Municipal Corporation, New Delhi Municipal Council, Development Authority and Cantonment were also read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| दिल्ली प्रौद्योगिकी विश्वविद्यालय (डीटीयू) | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| इंदिरा गांधी महिला तकनीकी विश्वविद्यालय और कौशल एवं उद्यमिता विश्वविद्यालय | महिला विश्वविद्यालय की सूची खुलते-खुलते अटक जाती है; कौशल विश्वविद्यालय की साइट में गड़बड़ी | आप ब्राउज़र में खोलकर देखें |
-| दिल्ली विश्वविद्यालय के 10 कॉलेज: शहीद सुखदेव, शिवाजी, शहीद भगत सिंह, स्वामी श्रद्धानंद, डीसीएसी, अदिति, दीन दयाल उपाध्याय, दौलत राम, देशबंधु, इंदिरा गांधी शारीरिक शिक्षा | साइट नहीं खुली; कई का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा; विश्वविद्यालय की साझा नौकरी सूची देखते रहें |
-| शहरी आश्रय सुधार बोर्ड, औद्योगिक विकास निगम, प्रदूषण नियंत्रण समिति, अनुसूचित जाति वित्त निगम | औद्योगिक निगम ने जवाब नहीं दिया; बाकी का सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| दिल्ली होमगार्ड का भर्ती पोर्टल | साइट में गड़बड़ी | दिन में दोबारा |
-| नेताजी सुभाष प्रौद्योगिकी विश्वविद्यालय में बाकी विभागों के अतिथि शिक्षक साक्षात्कार | साइट खुली, पर बाकी विभागों की सूचनाएँ पढ़ी नहीं गईं | आप ब्राउज़र में खोलकर देखें |
-| दिल्ली राज्य सहकारी बैंक | सही पता नहीं मिला | फोन से पूछना |
-| दिल्ली के गाँव या पंचायत स्तर की कोई साइट | खोली नहीं गई; सिर्फ महिला एवं बाल विकास विभाग का पन्ना पढ़ा गया | विभाग से फोन पर पूछना |
+| Delhi Technological University (DTU) | The site blocked | Open it in your browser and check |
+| Indira Gandhi Delhi Technical University for Women and the Skill and Entrepreneurship University | The women's university list gets stuck while opening; the skill university's site is faulty | Open it in your browser and check |
+| 10 colleges of Delhi University: Shaheed Sukhdev, Shivaji, Shaheed Bhagat Singh, Swami Shraddhanand, DCAC, Aditi, Deen Dayal Upadhyaya, Daulat Ram, Deshbandhu, Indira Gandhi Physical Education | Site did not open; several have a bad security certificate | Again later in the day; keep watching the university's common job list |
+| Urban Shelter Improvement Board, Industrial Development Corporation, Pollution Control Committee, Scheduled Caste Finance Corporation | The Industrial Corporation did not respond; the others have a bad security certificate | Ask by phone |
+| Delhi Home Guard recruitment portal | The site is faulty | Again later in the day |
+| Guest teacher interviews of the remaining departments at Netaji Subhas University of Technology | The site opened, but the notices of the remaining departments were not read | Open it in your browser and check |
+| Delhi State Cooperative Bank | The right address was not found | Ask by phone |
+| Any village or panchayat level site of Delhi | Not opened; only the Women and Child Development Department page was read | Ask the department by phone |
 
-**नज़र रखें:**
-- एम्स दिल्ली में जूनियर रेजिडेंट की 220 जगहें, नौकरी साइट के अनुसार 30 दिसंबर 2026 तक; सरकारी नोटिस नहीं खुला।
-- लोक नायक अस्पताल में सीनियर रेजिडेंट का साक्षात्कार हर महीने के दूसरे मंगलवार को होता है; गिनती से अगला 12 जनवरी 2027 को होगा।
-- 27 नवंबर 2026 की खबर के अनुसार महापौर ने 2,500 दैनिक सफाई कर्मियों की घोषणा की; नगर निगम का नोटिस अभी नहीं आया।
-- अंबेडकर विश्वविद्यालय में 2 शोध सहायक: नोटिस में अंतिम तारीख 6 जनवरी 2026 छपी है, शायद 2027 होनी थी; विश्वविद्यालय से पूछना होगा।
+**Keep watch:**
+- 220 Junior Resident seats at AIIMS Delhi, up to 30 December 2026 according to a job site; the government notice did not open.
+- The Senior Resident interview at Lok Nayak Hospital is held on the second Tuesday of every month; by count the next one will be on 12 January 2027.
+- According to news of 27 November 2026, the Mayor announced 2,500 daily wage sanitation workers; the Municipal Corporation's notice has not come yet.
+- 2 Research Assistants at Ambedkar University: the notice prints the last date as 6 January 2026, it was probably meant to be 2027; the university will have to be asked.
 
-### केरल: 188 भर्तियाँ
+### Kerala: 188 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, हाई कोर्ट, विश्वविद्यालय, मेडिकल और शोध संस्थान, और सभी 14 जिलों के स्वास्थ्य मिशन के पन्ने पढ़े गए। 908 ग्राम पंचायतें, 140 ब्लॉक पंचायतें, सभी 14 जिला पंचायतें और 84 नगर निकायों की साइटें देखी गईं। सरकार की दिसंबर की प्रेस विज्ञप्तियों से छोटे स्थानीय पद भी मिले।
+**Read:** the pages of the Public Service Commission, High Court, universities, medical and research institutes, and the health mission of all 14 districts were read. The sites of 908 Gram Panchayats, 140 Block Panchayats, all 14 District Panchayats and 84 municipal bodies were checked. Small local posts were also found in the government's December press releases.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| महिला एवं बाल विकास विभाग (wcd.kerala.gov.in), आँगनवाड़ी की राज्य सूची | साइट ने दो बार संपर्क नहीं होने दिया | दिन में दोबारा |
-| कोल्लम और तिरुवनंतपुरम नगर निगम; ओट्टप्पालम, चित्तूर, कट्टप्पना, वडक्कांचेरी, पय्यन्नूर नगरपालिकाएँ | साइट का सही पता नहीं मिला | फोन से पूछना |
-| करीब 15 ग्राम पंचायतें (मडवूर, पल्लिक्कल, अंचुतेंगु, कल्लारा, विलवूर्कल आदि) और कुछ ब्लॉक पंचायतें | साइट का सही पता नहीं मिला | फोन से पूछना |
-| देवस्वम भर्ती बोर्ड, पशुपालन, ग्रामीण विकास और स्वच्छता मिशन | सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, या फोन से पूछना |
-| वन विभाग और मलाबार कैंसर केंद्र | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| महाराजा कॉलेज, यूनिवर्सिटी कॉलेज, कॉलेज शिक्षा विभाग, विधि विश्वविद्यालय और मानव संसाधन संस्थान (ihrd) | पहले तीन का सुरक्षा प्रमाणपत्र खराब, बाकी दो साइटों ने रोका | फोन से पूछना |
-| क्लीन केरल कंपनी का नौकरी वाला पन्ना | साइट पर खतरे की चेतावनी | कुछ नहीं, साइट न खोलें |
-| केरल बैंक का नौकरी वाला पन्ना | यह पन्ना अब किसी बाहरी साइट पर भेज देता है | कुछ नहीं, पन्ना न खोलें |
+| Women and Child Development Department (wcd.kerala.gov.in), state list of Anganwadi | The site did not allow a connection twice | Again later in the day |
+| Kollam and Thiruvananthapuram Municipal Corporations; Ottappalam, Chittur, Kattappana, Wadakkanchery, Payyanur Municipalities | The correct site address was not found | Ask by phone |
+| About 15 Gram Panchayats (Madavoor, Pallickal, Anchuthengu, Kallara, Vilavoorkkal etc.) and some Block Panchayats | The correct site address was not found | Ask by phone |
+| Devaswom Recruitment Board, Animal Husbandry, Rural Development and Sanitation Mission | Bad security certificate | Again later in the day, or ask by phone |
+| Forest Department and Malabar Cancer Centre | The site did not respond | Again later in the day |
+| Maharaja's College, University College, College Education Department, law university and the human resources institute (ihrd) | The first three have a bad security certificate, the other two sites blocked | Ask by phone |
+| Job page of Clean Kerala Company | Danger warning on the site | Nothing, do not open the site |
+| Job page of Kerala Bank | This page now sends you to an outside site | Nothing, do not open the page |
 
-**नज़र रखें:**
-- सरकार की प्रेस विज्ञप्ति में सभी 14 जिलों के नए छोटे पद रोज छपते हैं; दिसंबर 2026 तक की पढ़ी गई हैं, अब रोज देखना काम का है।
-- ग्राम पंचायतों की साइटों पर लगभग रोज नए पद आते हैं, अक्सर सिर्फ 'नोटिस' नाम से; आखिरी बार 27 दिसंबर 2026 तक देखी गईं।
+**Keep watch:**
+- The government's press releases print new small posts of all 14 districts every day; they have been read up to December 2026, and it is now useful to check daily.
+- New posts appear on Gram Panchayat sites almost every day, often under the name 'Notice' only; last checked up to 27 December 2026.
 
-### उत्तर प्रदेश: 162 भर्तियाँ
+### Uttar Pradesh: 162 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, अधीनस्थ सेवा चयन आयोग, पुलिस भर्ती बोर्ड, शिक्षा सेवा चयन आयोग, उच्च न्यायालय की भर्ती सूची, बिजली निगम, मेट्रो और रोडवेज पढ़े गए। दो दर्जन से ज़्यादा विश्वविद्यालय, लखनऊ और दूसरे शहरों के बड़े चिकित्सा संस्थान, जिलों की साइटें और जिला अदालतें देखी गईं। आँगनवाड़ी पोर्टल की सभी 210 सूचनाएँ, 12 नगर निगम, करीब 60 नगर पालिकाएँ और कई विकास प्राधिकरण पढ़े गए।
+**Read:** the Public Service Commission, Subordinate Services Selection Commission, Police Recruitment Board, Education Service Selection Commission, the High Court recruitment list, Power Corporation, Metro and Roadways were read. More than two dozen universities, big medical institutes of Lucknow and other cities, district sites and district courts were checked. All 210 notices of the Anganwadi portal, 12 Municipal Corporations, about 60 Municipal Councils and several Development Authorities were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| स्वशासी सरकारी मेडिकल कॉलेजों में से ज़्यादातर; अयोध्या, सिद्धार्थनगर और प्रयागराज भी | ज़्यादातर का सही पता नहीं मिला; अयोध्या का सुरक्षा प्रमाणपत्र खराब, सिद्धार्थनगर की साइट ने रोका, प्रयागराज ने जवाब नहीं दिया | फोन से पूछना; सिद्धार्थनगर की साइट आप ब्राउज़र में खोलकर देखें |
-| नगर निगम गाज़ियाबाद, अलीगढ़, फ़िरोज़ाबाद और ग्रेटर नोएडा प्राधिकरण | साइट ने जवाब नहीं दिया; फ़िरोज़ाबाद का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा |
-| बाकी छोटी नगर पालिकाएँ और नगर पंचायतें; अमरोहा, बड़ौत, मैनपुरी, सीतापुर, रामपुर भी | कई की अपनी साइट नहीं मिली; बाकी में सुरक्षा प्रमाणपत्र खराब या साइट ने जवाब नहीं दिया | दिन में दोबारा, फिर फोन से पूछना |
-| बिजली पारेषण निगम की भर्ती सूची; आगरा, वाराणसी और लखनऊ की बिजली वितरण कंपनियाँ; केस्को कानपुर | पारेषण और लखनऊ की साइट गड़बड़ी दिखाती है, आगरा और वाराणसी की साइट नहीं खुली, केस्को का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा |
-| भू-संपदा अपीलीय अधिकरण, मानवाधिकार आयोग, डीएलएड वाली साइट | अधिकरण का सुरक्षा प्रमाणपत्र खराब; बाकी दोनों ने जवाब नहीं दिया | अधिकरण से फोन पर पूछना; बाकी दिन में दोबारा |
-| राज्य डेयरी संघ, भंडारण निगम, खादी बोर्ड, बीज निगम | सही पता नहीं मिला | फोन से पूछना |
-| जल निगम और लखीमपुर, मुबारकपुर, रुदौली, बेवर के नगर निकाय | इनके पुराने पतों पर अब दूसरों का कब्ज़ा है | इन पतों को न खोलें, न जोड़ें; ज़रूरत हो तो फोन से पूछना |
-| ब्लॉक और ग्राम पंचायत के वे नोटिस जो किसी साइट पर नहीं चढ़ते | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Most of the autonomous government medical colleges; also Ayodhya, Siddharthnagar and Prayagraj | The correct address of most was not found; Ayodhya has a bad security certificate, the Siddharthnagar site blocked, Prayagraj did not respond | Ask by phone; open the Siddharthnagar site in your browser and check |
+| Municipal Corporations of Ghaziabad, Aligarh, Firozabad and the Greater Noida Authority | The site did not respond; Firozabad has a bad security certificate | Again later in the day |
+| The other small Municipal Councils and Nagar Panchayats; also Amroha, Baraut, Mainpuri, Sitapur, Rampur | Many had no site of their own; the rest had a bad security certificate or the site did not respond | Again later in the day, then ask by phone |
+| Recruitment list of the Power Transmission Corporation; power distribution companies of Agra, Varanasi and Lucknow; KESCO Kanpur | The Transmission and Lucknow sites show a fault, the Agra and Varanasi sites did not open, KESCO has a bad security certificate | Again later in the day |
+| Real Estate Appellate Tribunal, Human Rights Commission, the DElEd site | The Tribunal has a bad security certificate; the other two did not respond | Ask the Tribunal by phone; the rest again later in the day |
+| State Dairy Federation, Warehousing Corporation, Khadi Board, Seed Corporation | The right address was not found | Ask by phone |
+| Jal Nigam and the municipal bodies of Lakhimpur, Mubarakpur, Rudauli, Bewar | Others have now taken over their old addresses | Do not open or add these addresses; if needed, ask by phone |
+| Those Block and Gram Panchayat notices that are not put on any site | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- राज्य आजीविका मिशन ने 16 दिसंबर 2026 की चिट्ठी में जिलों को लेखाकार और एमआईएस सहायक रखने को कहा है; मेरठ और महराजगंज के बाद दूसरे जिलों के नोटिस भी आ सकते हैं।
-- कानपुर कृषि विश्वविद्यालय के विज्ञापन 15/2026 की तारीख 30 दिसंबर 2026 तक बढ़ी है, पर पद और योग्यता वाला मूल विज्ञापन नहीं मिला।
-- भू-संपदा अपीलीय अधिकरण में विधि लिपिक सह शोध सहायक की 1 जगह, नौकरी साइट के अनुसार 31 दिसंबर 2026 तक; सरकारी साइट नहीं खुली।
-- रोडवेज के संविदा चालक मेले नोएडा, आगरा, गाज़ियाबाद और अलीगढ़ में 28 दिसंबर 2026 को बताए गए हैं; सरकारी नोटिस नहीं मिला।
+**Keep watch:**
+- In a letter of 16 December 2026 the State Livelihood Mission asked districts to engage accountants and MIS assistants; after Meerut and Maharajganj, notices of other districts may also come.
+- The date of advertisement 15/2026 of Kanpur Agriculture University is extended to 30 December 2026, but the original advertisement with posts and qualification was not found.
+- 1 seat of Law Clerk cum Research Assistant at the Real Estate Appellate Tribunal, up to 31 December 2026 according to a job site; the government site did not open.
+- Contract driver fairs of Roadways are said to be in Noida, Agra, Ghaziabad and Aligarh on 28 December 2026; no government notice was found.
 
-### गुजरात: 90 भर्तियाँ
+### Gujarat: 90 recruitments
 
-**पढ़ा गया:** राज्य की भर्ती साइट ओजस, लोक सेवा आयोग, पुलिस भर्ती बोर्ड, हाई कोर्ट, बिजली और गैस कंपनियाँ और करीब सत्रह विश्वविद्यालय पढ़े गए। सूरत, वडोदरा, भावनगर, जामनगर, राजकोट और मेहसाणा के नगर निगम देखे गए। 32 जिला पंचायतों के पहले पन्ने, कई जिलों के नोटिस और जिला अदालतें भी पढ़ी गईं।
+**Read:** the state recruitment site OJAS, Public Service Commission, Police Recruitment Board, High Court, power and gas companies and about seventeen universities were read. The Municipal Corporations of Surat, Vadodara, Bhavnagar, Jamnagar, Rajkot and Mehsana were checked. The first pages of 32 District Panchayats, notices of several districts and district courts were also read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| सरकारी मेडिकल कॉलेजों की संस्था जीएमईआरएस (10 कॉलेजों के लिए अनुबंध पर शिक्षक) | सूची दिखी, पर उसकी फाइलें नहीं खुलीं और साइट ने रोका | दिन में दोबारा, नहीं तो फोन से पूछना |
-| अहमदाबाद, जूनागढ़ और गांधीनगर के नगर निगम | अहमदाबाद और जूनागढ़ का सुरक्षा प्रमाणपत्र खराब; गांधीनगर की साइट ने रोका | फोन से पूछना; गांधीनगर की साइट आप ब्राउज़र में खोलकर देखें |
-| राष्ट्रीय स्वास्थ्य मिशन, गुजरात (nhm.gujarat.gov.in) | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| कई जिला साइटों का भर्ती वाला पन्ना (पहली जाँच में 33 में से 27 पर नहीं मिला था) | सामान्य पते पर यह पन्ना नहीं मिला; बाद में जामनगर, मेहसाणा और बनासकांठा की सूची पढ़ी गई, और सभी राज्यों की 595 जिला साइटों के पहले पन्ने देखे गए, पर उनमें गुजरात के कौन-से जिले थे यह नहीं लिखा | जिन जिलों का नाम रिपोर्ट में नहीं है, उन्हें दिन में दोबारा देखना |
-| जिला पंचायतों के भर्ती वाले भीतरी पन्ने; खेड़ा और बनासकांठा की जिला पंचायत | भीतरी पन्ने खोले नहीं गए; खेड़ा का पता नहीं मिला, बनासकांठा ने बीच में जवाब देना बंद किया | दिन में दोबारा |
-| ज़्यादातर नगरपालिकाएँ | पाटण को छोड़कर अपनी साइट नहीं मिली; सिर्फ राज्य की नगर साइट पर नोटिस दिखते हैं | फोन से पूछना |
-| पुलिस की साइटें, बिजली पारेषण कंपनी, समुद्री बोर्ड, नागरिक आपूर्ति निगम, जेल और सैनिक कल्याण | साइट ने जवाब नहीं दिया; पुलिस भर्ती बोर्ड पहले एक बार पढ़ा गया था | दिन में दोबारा |
-| सौराष्ट्र विश्वविद्यालय, आंबेडकर मुक्त विश्वविद्यालय, शिक्षक शिक्षा संस्थान | सौराष्ट्र का पता नहीं मिला, बाकी दो नहीं देखे गए | दिन में दोबारा |
+| GMERS, the body of government medical colleges (teachers on contract for 10 colleges) | The list was seen, but its files did not open and the site blocked | Again later in the day, otherwise ask by phone |
+| Municipal Corporations of Ahmedabad, Junagadh and Gandhinagar | Ahmedabad and Junagadh have a bad security certificate; the Gandhinagar site blocked | Ask by phone; open the Gandhinagar site in your browser and check |
+| National Health Mission, Gujarat (nhm.gujarat.gov.in) | The site did not respond | Again later in the day |
+| Recruitment page of many district sites (in the first check it was not found on 27 of 33) | This page was not found at the usual address; later the lists of Jamnagar, Mehsana and Banaskantha were read, and the first pages of 595 district sites of all states were checked, but it is not written which Gujarat districts were among them | Check again later in the day the districts not named in the report |
+| Inner recruitment pages of District Panchayats; District Panchayats of Kheda and Banaskantha | The inner pages were not opened; Kheda's address was not found, Banaskantha stopped responding midway | Again later in the day |
+| Most Municipalities | No site of their own was found except for Patan; notices are seen only on the state's city site | Ask by phone |
+| Police sites, power transmission company, Maritime Board, Civil Supplies Corporation, Jail and Sainik Welfare | The site did not respond; the Police Recruitment Board had been read once earlier | Again later in the day |
+| Saurashtra University, Ambedkar Open University, teacher education institute | Saurashtra's address was not found, the other two were not checked | Again later in the day |
 
-**नज़र रखें:**
-- जीएमईआरएस की 22 दिसंबर 2026 की खाली पदों की सूची में 10 मेडिकल कॉलेजों के शिक्षक पद हैं, अंतिम तारीख पता नहीं।
-- आयकर विभाग गुजरात में सरकारी वकीलों का पैनल, एक नौकरी साइट के अनुसार 31 दिसंबर 2026 तक।
-- सरकारी पॉलिटेक्निक अहमदाबाद में अतिथि शिक्षक: नोटिस में प्रकाशन से 10 दिन लिखा है, तारीख नहीं छपी (27 दिसंबर 2026 को देखा गया)।
-- कृभको में सुरक्षा नायक 1 और ऑपरेटर 3 पद, एक नौकरी साइट के अनुसार 12 जनवरी 2027 तक; यह सहकारी संस्था है।
+**Keep watch:**
+- The GMERS vacancy list of 22 December 2026 has teaching posts of 10 medical colleges; the last date is not known.
+- Panel of government advocates in the Income Tax Department Gujarat, up to 31 December 2026 according to one job site.
+- Guest teachers at Government Polytechnic Ahmedabad: the notice says 10 days from publication, no date is printed (checked on 27 December 2026).
+- 1 Security Naik and 3 Operator posts at KRIBHCO, up to 12 January 2027 according to one job site; it is a cooperative body.
 
-### छत्तीसगढ़: 87 भर्तियाँ
+### Chhattisgarh: 87 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, कर्मचारी चयन मंडल (पुराना व्यापम), उच्च न्यायालय, बिजली कंपनियाँ, पुलिस और विश्वविद्यालय पढ़े गए। तीन को छोड़कर लगभग सभी जिलों की साइटें, आँगनवाड़ी का आवेदन पोर्टल, पंचायत विभाग और आजीविका मिशन 'बिहान' देखे गए; गाँव और ब्लॉक की सबसे ज़्यादा भर्तियाँ यहीं से मिलीं। नगर निकायों में सिर्फ रायपुर और बिलासपुर पढ़े जा सके।
+**Read:** the Public Service Commission, Staff Selection Board (earlier Vyapam), High Court, power companies, police and universities were read. The sites of almost all districts except three, the Anganwadi application portal, the Panchayat Department and the livelihood mission 'Bihan' were checked; most village and block recruitments were found here. Among municipal bodies only Raipur and Bilaspur could be read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| तीन नए जिले: खैरागढ़-छुईखदान-गंडई, सारंगढ़-बिलाईगढ़, गौरेला-पेंड्रा-मरवाही | खैरागढ़ का पता नहीं मिला, सारंगढ़ की साइट ने जवाब नहीं दिया, गौरेला का पन्ना खोला नहीं गया | दिन में दोबारा; खैरागढ़ के लिए फोन से पूछना |
-| नगर निगम भिलाई और भिलाई-चरौदा | साइट पर खतरे की चेतावनी | साइट न खोलें, फोन से पूछना |
-| नगर निगम रायगढ़, जगदलपुर, चिरमिरी, बीरगाँव और ज़्यादातर छोटे नगर निकाय | साइट ने रोका या गड़बड़ी दिखाई; छोटे निकायों की अपनी साइट नहीं मिली | दिन में दोबारा, फिर फोन से पूछना |
-| अंबिकापुर नगर निगम का पुराना पता | इस पते पर अब दूसरों का कब्ज़ा है | पता न खोलें, न जोड़ें; फोन से पूछना |
-| राज्य स्वास्थ्य मिशन | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| जनसंपर्क विभाग (dprcg.gov.in), जहाँ कुछ आँगनवाड़ी नोटिस छपते हैं | साइट ने जवाब नहीं दिया | दिन में दोबारा; आप ब्राउज़र में खोलकर देखें |
-| मेडिकल कॉलेज रायगढ़ और महासमुंद | रायगढ़ का सुरक्षा प्रमाणपत्र खराब; महासमुंद की साइट ने जवाब नहीं दिया | फोन से पूछना |
-| कृषि विभाग का पोर्टल, जेल विभाग, होमगार्ड, बीज निगम, खादी बोर्ड, ग्रामीण बैंक | साइट ने जवाब नहीं दिया या पता नहीं मिला; होमगार्ड का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, फिर फोन से पूछना |
+| Three new districts: Khairagarh-Chhuikhadan-Gandai, Sarangarh-Bilaigarh, Gaurela-Pendra-Marwahi | Khairagarh's address was not found, the Sarangarh site did not respond, the Gaurela page was not opened | Again later in the day; for Khairagarh ask by phone |
+| Municipal Corporations of Bhilai and Bhilai-Charoda | Danger warning on the site | Do not open the site, ask by phone |
+| Municipal Corporations of Raigarh, Jagdalpur, Chirmiri, Birgaon and most small municipal bodies | The site blocked or showed a fault; no own site of the small bodies was found | Again later in the day, then ask by phone |
+| Old address of Ambikapur Municipal Corporation | Others have now taken over this address | Do not open or add the address; ask by phone |
+| State Health Mission | The site did not respond | Again later in the day |
+| Public Relations Department (dprcg.gov.in), where some Anganwadi notices are printed | The site did not respond | Again later in the day; open it in your browser and check |
+| Medical Colleges of Raigarh and Mahasamund | Raigarh has a bad security certificate; the Mahasamund site did not respond | Ask by phone |
+| Agriculture Department portal, Jail Department, Home Guard, Seed Corporation, Khadi Board, Gramin Bank | The site did not respond or the address was not found; Home Guard has a bad security certificate | Again later in the day, then ask by phone |
 
-**नज़र रखें:**
-- मैनपाट (सरगुजा) में आँगनवाड़ी सहायिका की भर्ती 31 दिसंबर 2026 तक बताई गई है; नोटिस वाली साइट नहीं खुली।
-- सक्ती मंडी समिति में सहायक ग्रेड-3 की भर्ती 15 जनवरी 2027 तक बताई गई है; सरकारी साइट नहीं खुली।
-- आरक्षक, जेल प्रहरी आदि की 5,659 जगहों की परीक्षा खबरों में 4 अप्रैल 2027 को बताई गई है; आवेदन की तारीख अभी पता नहीं।
-- जगदलपुर मेडिकल कॉलेज में शिक्षक और रेजिडेंट का साक्षात्कार हर महीने के आखिरी हफ्ते में होता है; जनवरी 2027 में दोबारा देखें।
+**Keep watch:**
+- Recruitment of an Anganwadi Helper in Mainpat (Surguja) is said to run up to 31 December 2026; the site with the notice did not open.
+- Recruitment of Assistant Grade-3 in the Sakti Mandi Committee is said to run up to 15 January 2027; the government site did not open.
+- The exam for 5,659 seats of Constable, Jail Guard etc. is reported in the news to be on 4 April 2027; the application date is not yet known.
+- Interviews of teachers and residents at Jagdalpur Medical College are held in the last week of every month; check again in January 2027.
 
-### कर्नाटक: 86 भर्तियाँ
+### Karnataka: 86 recruitments
 
-**पढ़ा गया:** परीक्षा प्राधिकरण, लोक सेवा आयोग, पुलिस, बिजली कंपनी, कई विश्वविद्यालय, जिला अदालतें और विधिक सेवा प्राधिकरण की साइटें पढ़ी गईं। नगर निकायों की 315 साइटें और 28 जिला पंचायतों की साइटें देखी गईं। जिला साइटें भी देखी गईं; पंचायत विभाग और आजीविका मिशन पढ़े गए। बेंगलुरु नगर प्राधिकरण का पहला पन्ना 27 दिसंबर को देखा गया; वहाँ लगी सेवानिवृत्त कर्मचारियों की भर्ती 14 अक्टूबर 2026 को बंद हो चुकी है।
+**Read:** the sites of the Examinations Authority, Public Service Commission, police, power company, several universities, district courts and Legal Services Authority were read. 315 sites of municipal bodies and the sites of 28 Zilla Panchayats were checked. District sites were also checked; the Panchayat Department and livelihood mission were read. The first page of the Bengaluru city authority was checked on 27 December; the recruitment of retired employees posted there closed on 14 October 2026.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| आँगनवाड़ी भर्ती की सरकारी सूची (karnemakaone) | सूची बटन के पीछे है, जिला चुनने पर ही दिखती है | आप ब्राउज़र में खोलकर देखें |
-| कर्नाटक हाई कोर्ट के भर्ती वाले पन्ने | पहला पन्ना खुला, भर्ती वाले दोनों पन्नों ने जवाब नहीं दिया | दिन में दोबारा |
-| आदिवासी आवासीय विद्यालय शिक्षक भर्ती का नोटिस (परीक्षा प्राधिकरण) | नोटिस अपने पते पर नहीं मिला, दूसरे नोटिस की कड़ी ही नहीं है | दिन में दोबारा, कुछ दिन बाद |
-| बेंगलुरु, बेलगावी, बीदर, बल्लारी, कारवार, कोडगु, चामराजनगर और हुबली के मेडिकल कॉलेज | साइट का सही पता नहीं मिला; हुबली कॉलेज का पुराना पता अब किसी बाहरी साइट का है | फोन से पूछना; हुबली वाला पुराना पता न खोलें |
-| मैसूर, महिला, मुक्त, रानी चेन्नम्मा और शिवमोग्गा कृषि-बागवानी विश्वविद्यालय | पहले दो का सुरक्षा प्रमाणपत्र खराब, बाकी साइटों ने रोका | दिन में दोबारा, या फोन से पूछना |
-| बीदर, बेंगलुरु ग्रामीण, रामनगर और रायचूर की जिला पंचायतें | पहली तीन की साइट नहीं मिली; रायचूर का नोटिस वाला पन्ना नहीं खुला | फोन से पूछना |
-| हासन, मैसूरु, मांड्या और चामराजनगर के दूध संघ | पहले तीन का पता नहीं मिला, चामराजनगर की साइट ने रोका | फोन से पूछना |
-| बेंगलुरु विकास प्राधिकरण और ग्रामीण ढाँचा विकास निगम (kridl) | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
+| Government list of Anganwadi recruitment (karnemakaone) | The list is behind a button and shows only on choosing a district | Open it in your browser and check |
+| Recruitment pages of the Karnataka High Court | The first page opened, both recruitment pages did not respond | Again later in the day |
+| Notice of teacher recruitment for tribal residential schools (Examinations Authority) | The notice was not found at its address; the link to the other notice does not exist at all | Again later in the day, after a few days |
+| Medical colleges of Bengaluru, Belagavi, Bidar, Ballari, Karwar, Kodagu, Chamarajanagar and Hubballi | The correct site address was not found; the Hubballi college's old address now belongs to an outside site | Ask by phone; do not open the old Hubballi address |
+| Mysore, Women's, Open, Rani Channamma universities and Shivamogga Agriculture-Horticulture University | The first two have a bad security certificate, the other sites blocked | Again later in the day, or ask by phone |
+| Zilla Panchayats of Bidar, Bengaluru Rural, Ramanagara and Raichur | The sites of the first three were not found; Raichur's notice page did not open | Ask by phone |
+| Milk unions of Hassan, Mysuru, Mandya and Chamarajanagar | The addresses of the first three were not found, the Chamarajanagar site blocked | Ask by phone |
+| Bangalore Development Authority and Rural Infrastructure Development Corporation (kridl) | Bad security certificate | Ask by phone |
 
-**नज़र रखें:**
-- आदिवासी आवासीय विद्यालयों में 13 शिक्षक पद (56/2026), नौकरी साइट के अनुसार 20 जनवरी 2027 तक; फॉर्म 23 दिसंबर से खुला है, नोटिस नहीं खुला।
-- ग्राम पंचायत पुस्तकालय पर्यवेक्षक और बिल वसूलने वालों के पद जिला-दर-जिला आ रहे हैं; 3 जनवरी 2027 के आसपास जिला पंचायतों की साइटें फिर देखें।
-- धारवाड़ के मानसिक स्वास्थ्य संस्थान में 2 चिकित्सा अधिकारी, हर शुक्रवार इंटरव्यू, पद भरने तक; आखिरी तारीख नहीं छपी।
-- वन विभाग की पर्यावरण सुधार संस्था में सलाहकारों के कागज 19 और 21 दिसंबर 2026 के हैं, पर आखिरी तारीख नहीं छपी।
+**Keep watch:**
+- 13 teacher posts in tribal residential schools (56/2026), up to 20 January 2027 according to a job site; the form has been open since 23 December, the notice did not open.
+- Posts of Gram Panchayat Library Supervisor and bill collectors are coming district by district; check the Zilla Panchayat sites again around 3 January 2027.
+- 2 Medical Officers at the mental health institute in Dharwad, interview every Friday until the posts are filled; no last date is printed.
+- The papers for consultants in the Forest Department's environment improvement body are dated 19 and 21 December 2026, but no last date is printed.
 
-### तमिलनाडु: 82 भर्तियाँ
+### Tamil Nadu: 82 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, चिकित्सा, शिक्षक और पुलिस भर्ती बोर्ड, मद्रास हाई कोर्ट, चेन्नई मेट्रो और कई विश्वविद्यालयों की साइटें पढ़ी गईं। जिला साइटों से पंचायत सचिव, स्वास्थ्य मिशन, बाल संरक्षण और वन के नोटिस पढ़े गए। नगरपालिका और नगर निगमों की 166 साइटें और ग्रामीण विकास विभाग का आवेदन पन्ना भी देखा गया।
+**Read:** the sites of the Public Service Commission, medical, teacher and police recruitment boards, Madras High Court, Chennai Metro and several universities were read. Notices for Panchayat Secretary, health mission, child protection and forest were read from district sites. 166 sites of Municipalities and Municipal Corporations and the application page of the Rural Development Department were also checked.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| नगर पंचायतें (छोटे कस्बे) | उनकी साइटों की सूची वाला पन्ना अब नहीं है, इसलिए एक भी नहीं खुली | फोन से पूछना |
-| मदुरै नगर निगम (maduraicorporation.co.in) | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| चिकित्सा शिक्षा और जन स्वास्थ्य निदेशालय, सरकारी मेडिकल कॉलेज (कोयंबटूर, सेलम, तिरुनेलवेली आदि) | कुछ साइटों ने रोका, कुछ ने जवाब नहीं दिया | आप ब्राउज़र में खोलकर देखें, या फोन से पूछना |
-| तमिलनाडु कृषि विश्वविद्यालय (tnau.ac.in) | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| भारतीदासन, मदुरै कामराज, तिरुवल्लुवर और अंबेडकर विधि विश्वविद्यालय | भारतीदासन का सुरक्षा प्रमाणपत्र खराब, मदुरै कामराज से सुरक्षित संपर्क नहीं बना, बाकी दो ने रोका | दिन में दोबारा, या फोन से पूछना |
-| जेल विभाग (prisons.tn.gov.in) | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| समग्र शिक्षा और कौशल विकास निगम | पहले का पता नहीं मिला, दूसरे का पन्ना लगभग खाली आया | दिन में दोबारा |
-| गाँव और ब्लॉक के छोटे नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Town Panchayats (small towns) | The page listing their sites no longer exists, so not a single one opened | Ask by phone |
+| Madurai Municipal Corporation (maduraicorporation.co.in) | The site blocked | Open it in your browser and check |
+| Directorates of Medical Education and Public Health, government medical colleges (Coimbatore, Salem, Tirunelveli etc.) | Some sites blocked, some did not respond | Open it in your browser and check, or ask by phone |
+| Tamil Nadu Agricultural University (tnau.ac.in) | The site did not respond | Again later in the day |
+| Bharathidasan, Madurai Kamaraj, Thiruvalluvar and Ambedkar Law Universities | Bharathidasan has a bad security certificate, no secure connection could be made with Madurai Kamaraj, the other two blocked | Again later in the day, or ask by phone |
+| Prison Department (prisons.tn.gov.in) | Bad security certificate | Ask by phone |
+| Samagra Shiksha and Skill Development Corporation | The address of the first was not found, the page of the second came up almost empty | Again later in the day |
+| Small notices of villages and blocks | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- सेलम नगर स्वास्थ्य समिति में 28 एएनएम, 1 लैब तकनीशियन और 1 अस्पताल कर्मी; नोटिस 18 नवंबर 2026 का है, आखिरी तारीख नहीं छपी।
-- वन विभाग में हर जिले के लिए एक प्रकृति-मार्गदर्शक (आदेश 4 नवंबर 2026): कुछ जिलों के नोटिस मिले, बाकी जिलों में भी आ सकते हैं।
-- विल्लुपुरम का प्रकृति-मार्गदर्शक नोटिस साइट पर 31 दिसंबर 2026 तक है, पर उसमें आखिरी तारीख नहीं छपी।
+**Keep watch:**
+- 28 ANMs, 1 Lab Technician and 1 hospital worker in the Salem City Health Society; the notice is of 18 November 2026, no last date is printed.
+- One nature guide for every district in the Forest Department (order of 4 November 2026): notices of some districts were found, they may come in the other districts too.
+- The Villupuram nature guide notice is on the site until 31 December 2026, but no last date is printed in it.
 
-### पश्चिम बंगाल: 81 भर्तियाँ
+### West Bengal: 81 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, स्कूल, पुलिस, स्वास्थ्य और नगर भर्ती बोर्ड, हाई कोर्ट, बिजली कंपनियाँ और करीब बीस विश्वविद्यालय पढ़े गए। स्वास्थ्य विभाग की सारी खुली भर्तियाँ, कई जिलों के नोटिस और जिला अदालतें भी देखी गईं। कोलकाता, हावड़ा, सिलीगुड़ी, विधाननगर, दुर्गापुर और करीब 28 शहरों की साइटें खोली गईं।
+**Read:** the Public Service Commission, school, police, health and municipal recruitment boards, High Court, power companies and about twenty universities were read. All open recruitments of the Health Department, notices of several districts and district courts were also checked. The sites of Kolkata, Howrah, Siliguri, Bidhannagar, Durgapur and about 28 towns were opened.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| पंचायत भर्ती की साइट (wbprms.in) और ग्रामीण आजीविका मिशन आनंदधारा | पहली साइट ने रोका; दूसरी से सुरक्षित संपर्क नहीं बना | आप पहली साइट ब्राउज़र में खोलकर देखें; दूसरी के लिए फोन से पूछना |
-| ब्लॉक स्तर की आँगनवाड़ी भर्ती और महिला-बाल विकास विभाग | विभाग की साइट ने जवाब नहीं दिया या पता नहीं मिला; ब्लॉक स्तर पर सिर्फ वेब खोज हुई | दिन में दोबारा, नहीं तो फोन से पूछना |
-| सहकारी सेवा आयोग (webcsc.org) | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| स्वास्थ्य विभाग की आवेदन साइट (wbhealth.gov.in) | सुरक्षा प्रमाणपत्र खराब; भर्ती के नोटिस दूसरी सरकारी साइट पर पढ़े गए | दिन में दोबारा |
-| करीब आधी नगरपालिकाएँ, चंदननगर नगर निगम भी | पता नहीं मिला या साइट ने जवाब नहीं दिया | फोन से पूछना |
-| आसनसोल नगर निगम का एक पता और पश्चिम बर्धमान आँगनवाड़ी की पुरानी साइट | इन पतों पर अब बाहरी लोगों का कब्ज़ा है | साइट न खोलें; फोन से पूछना |
-| स्वास्थ्य विज्ञान विश्वविद्यालय, तकनीकी विश्वविद्यालय, काजी नजरुल विश्वविद्यालय, आरजी कर मेडिकल कॉलेज, कलकत्ता विश्वविद्यालय | सुरक्षा प्रमाणपत्र खराब; कलकत्ता विश्वविद्यालय का पन्ना बिना सामग्री के आया | दिन में दोबारा |
-| राज्य की दो बस कंपनियाँ और वन विभाग | साइट ने जवाब नहीं दिया | दिन में दोबारा |
+| Panchayat recruitment site (wbprms.in) and the rural livelihood mission Anandadhara | The first site blocked; no secure connection could be made with the second | Open the first site in your browser and check; for the second ask by phone |
+| Block level Anganwadi recruitment and the Women and Child Development Department | The department's site did not respond or the address was not found; at block level only a web search was done | Again later in the day, otherwise ask by phone |
+| Cooperative Service Commission (webcsc.org) | Bad security certificate | Ask by phone |
+| Health Department's application site (wbhealth.gov.in) | Bad security certificate; the recruitment notices were read on another government site | Again later in the day |
+| About half the Municipalities, also Chandernagore Municipal Corporation | The address was not found or the site did not respond | Ask by phone |
+| One address of Asansol Municipal Corporation and the old Paschim Bardhaman Anganwadi site | Outsiders have now taken over these addresses | Do not open the site; ask by phone |
+| University of Health Sciences, University of Technology, Kazi Nazrul University, RG Kar Medical College, Calcutta University | Bad security certificate; the Calcutta University page came up without content | Again later in the day |
+| The state's two bus companies and the Forest Department | The site did not respond | Again later in the day |
 
-**नज़र रखें:**
-- पुलिस भर्ती बोर्ड ने 21 और 24 दिसंबर 2026 को उम्मीदवारों से कागज़ तैयार रखने को कहा है, बड़ी भर्ती पास लगती है।
-- नदिया जिला अदालत ने 14 दिसंबर 2026 के नोटिस में लिखा है कि कई पदों की भर्ती बहुत जल्द शुरू होगी।
-- उत्तर दिनाजपुर ने स्वास्थ्य मिशन के 114 पद 25 नवंबर 2026 को रद्द किए, नया नोटिस आना है।
-- कोलकाता विधिक सेवा प्राधिकरण के वकील पैनल में अंतिम तारीख 15 जनवरी 2026 छपी है, शायद 2027 होनी चाहिए।
+**Keep watch:**
+- On 21 and 24 December 2026 the Police Recruitment Board asked candidates to keep their papers ready; a big recruitment seems near.
+- The Nadia district court has written in a notice of 14 December 2026 that recruitment for several posts will start very soon.
+- Uttar Dinajpur cancelled 114 posts of the health mission on 25 November 2026; a new notice is to come.
+- The Kolkata Legal Services Authority's advocate panel prints the last date as 15 January 2026; it should probably be 2027.
 
-### तेलंगाना: 77 भर्तियाँ
+### Telangana: 77 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, पुलिस और स्वास्थ्य भर्ती बोर्ड, हाई कोर्ट, जिला अदालतें, निम्स अस्पताल और कई विश्वविद्यालयों की साइटें पढ़ी गईं। जिला साइटें तीन को छोड़कर देखी गईं; दिव्यांग पदों और मंचेरियाल आँगनवाड़ी के नोटिस वहीं मिले। नगर निकायों की सरकारी सूची से 126 साइटें देखी गईं, पर उनमें नौकरी का हिस्सा नहीं है। हैदराबाद नगर निगम का पहला पन्ना 27 दिसंबर को देखा गया; वहाँ लगी भर्ती 25 जुलाई 2026 को बंद हो चुकी है।
+**Read:** the sites of the Public Service Commission, police and health recruitment boards, High Court, district courts, NIMS hospital and several universities were read. District sites were checked except three; notices for disabled posts and Mancherial Anganwadi were found there. 126 sites from the government list of municipal bodies were checked, but they have no job section. The first page of the Hyderabad Municipal Corporation was checked on 27 December; the recruitment posted there closed on 25 July 2026.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| नागरकुरनूल, नारायणपेट और सिद्दीपेट की जिला साइटें | सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा; तब भी न खुले तो फोन से पूछना |
-| लोक सेवा आयोग का मंडल योजना एवं सांख्यिकी अधिकारी का नोटिस (07/G/ES/2026) | नोटिस अपने पते पर नहीं मिला, आखिरी तारीख नहीं पढ़ी गई | आप ब्राउज़र में खोलकर देखें |
-| लोक स्वास्थ्य निदेशालय, परिवार कल्याण विभाग और चिकित्सा सामग्री निगम | पहले ने जवाब नहीं दिया, बाकी दो का सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| नगर प्रशासन निदेशालय (cdma.telangana.gov.in) और करीमनगर नगर निगम | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| आदिवासी और पिछड़ा वर्ग आवासीय विद्यालय समितियाँ, समग्र शिक्षा | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| ग्रामीण विकास विभाग (rd.telangana.gov.in), विजया डेयरी और राज्य सहकारी बैंक | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| हैदराबाद मेट्रो (hmrl.co.in) | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| गाँव और ब्लॉक के छोटे नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| District sites of Nagarkurnool, Narayanpet and Siddipet | Bad security certificate | Again later in the day; if they still do not open, ask by phone |
+| Public Service Commission's notice for Mandal Planning and Statistical Officer (07/G/ES/2026) | The notice was not found at its address, the last date was not read | Open it in your browser and check |
+| Public Health Directorate, Family Welfare Department and Medical Supplies Corporation | The first did not respond, the other two have a bad security certificate | Ask by phone |
+| Municipal Administration Directorate (cdma.telangana.gov.in) and Karimnagar Municipal Corporation | Bad security certificate | Ask by phone |
+| Tribal and Backward Classes Residential School Societies, Samagra Shiksha | The site did not respond | Again later in the day |
+| Rural Development Department (rd.telangana.gov.in), Vijaya Dairy and State Cooperative Bank | The site did not respond | Again later in the day |
+| Hyderabad Metro (hmrl.co.in) | The site blocked | Open it in your browser and check |
+| Small notices of villages and blocks | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- नलगोंडा मेडिकल कॉलेज में 43 संविदा पद, आवेदन 30 और 31 दिसंबर 2026 को; नोटिस सरकारी पते पर नहीं मिला, कॉलेज से फोन पर पूछें।
-- मंचेरियाल में आँगनवाड़ी के 144 पद 10 जनवरी 2027 तक हैं; दूसरे जिलों में भी यही भर्ती चल रही हो सकती है।
-- आईआईआईटी हैदराबाद में शोध सहयोगी, 15 जनवरी 2027 तक; संस्थान आधा सरकारी है, रखना है या नहीं यह तय करें।
-- यंग इंडिया कौशल विश्वविद्यालय में वित्त प्रबंधक का पद खुला है, पर नोटिस में आखिरी तारीख नहीं है।
+**Keep watch:**
+- 43 contract posts at Nalgonda Medical College, applications on 30 and 31 December 2026; the notice was not found on the government address, ask the college by phone.
+- 144 Anganwadi posts in Mancherial run up to 10 January 2027; the same recruitment may be going on in other districts too.
+- Research Associate at IIIT Hyderabad, up to 15 January 2027; the institute is half government, decide whether to keep it or not.
+- The post of Finance Manager at Young India Skills University is open, but the notice has no last date.
 
-### पंजाब: 76 भर्तियाँ
+### Punjab: 76 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, अधीनस्थ सेवा चयन बोर्ड, राज्य सरकार की भर्ती सूची, लुधियाना कृषि और पशु चिकित्सा विश्वविद्यालय, जालंधर का तकनीकी विश्वविद्यालय और अमृतसर, पटियाला के मेडिकल कॉलेज पढ़े गए। मानसा को छोड़कर जिलों की साइटें और जिला अदालतें देखी गईं। नगर निकायों में 16 शहरों के पोर्टल, अमृतसर, लुधियाना, जालंधर, बठिंडा समेत 8 बड़े शहर और विकास प्राधिकरण पढ़े गए।
+**Read:** the Public Service Commission, Subordinate Services Selection Board, the state government's recruitment list, Ludhiana Agriculture and Veterinary University, the Technical University of Jalandhar and the medical colleges of Amritsar and Patiala were read. District sites except Mansa and district courts were checked. Among municipal bodies, portals of 16 towns, 8 big cities including Amritsar, Ludhiana, Jalandhar, Bathinda, and Development Authorities were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| शिक्षक भर्ती बोर्ड (educationrecruitmentboard.com) | साइट ने जवाब नहीं दिया | दिन में दोबारा; आप ब्राउज़र में खोलकर देखें |
-| मानसा जिला | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| बाबा फरीद स्वास्थ्य विज्ञान विश्वविद्यालय और गुरु गोबिंद सिंह मेडिकल कॉलेज, फरीदकोट | विश्वविद्यालय का पता नहीं खुला; कॉलेज की साइट ने रोका | आप ब्राउज़र में खोलकर देखें, फिर फोन से पूछना |
-| स्वास्थ्य विभाग और एड्स नियंत्रण समिति | विभाग का सही पता नहीं मिला; समिति की साइट ने रोका या जवाब नहीं दिया | दिन में दोबारा, फिर फोन से पूछना |
-| सैनिक स्कूल कपूरथला | साइट हर बार गड़बड़ी दिखाती है | दिन में दोबारा, फिर फोन से पूछना |
-| बाकी छोटी नगर परिषदें और नगर पंचायतें; खन्ना भी | ज़्यादातर की अपनी चालू साइट नहीं मिली; खन्ना का सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| मार्कफेड, बीज निगम, कौशल मिशन, खेल विभाग, मानवाधिकार आयोग, पंजाब ग्रामीण बैंक | साइट ने जवाब नहीं दिया या पता नहीं मिला; ग्रामीण बैंक की साइट ने रोका | दिन में दोबारा; ग्रामीण बैंक आप ब्राउज़र में खोलकर देखें |
-| ब्लॉक और ग्राम पंचायत के नोटिस | पंचायत विभाग पढ़े जाने की बात किसी रिपोर्ट में नहीं; कई नोटिस सिर्फ बोर्ड पर | दिन में दोबारा, फिर फोन से पूछना |
+| Teacher recruitment board (educationrecruitmentboard.com) | The site did not respond | Again later in the day; open it in your browser and check |
+| Mansa district | The site did not respond | Again later in the day |
+| Baba Farid University of Health Sciences and Guru Gobind Singh Medical College, Faridkot | The university's address did not open; the college site blocked | Open it in your browser and check, then ask by phone |
+| Health Department and AIDS Control Society | The correct address of the department was not found; the Society's site blocked or did not respond | Again later in the day, then ask by phone |
+| Sainik School Kapurthala | The site shows a fault every time | Again later in the day, then ask by phone |
+| The other small Municipal Councils and Nagar Panchayats; Khanna too | Most had no working site of their own; Khanna has a bad security certificate | Ask by phone |
+| Markfed, Seed Corporation, Skill Mission, Sports Department, Human Rights Commission, Punjab Gramin Bank | The site did not respond or the address was not found; the Gramin Bank site blocked | Again later in the day; open the Gramin Bank in your browser and check |
+| Block and Gram Panchayat notices | No report says that the Panchayat Department was read; many notices are only on the notice board | Again later in the day, then ask by phone |
 
-**नज़र रखें:**
-- सैनिक स्कूल कपूरथला में शिक्षक, लिपिक और मेट्रन की 6 जगहें, नौकरी साइट के अनुसार 11 जनवरी 2027 तक; स्कूल की साइट नहीं खुली।
-- लुधियाना के मक्का अनुसंधान संस्थान में 2 यंग प्रोफेशनल, नौकरी साइट के अनुसार 28 दिसंबर 2026 तक; सरकारी साइट ने रोका।
+**Keep watch:**
+- 6 seats of teacher, clerk and matron at Sainik School Kapurthala, up to 11 January 2027 according to a job site; the school's site did not open.
+- 2 Young Professionals at the Maize Research Institute in Ludhiana, up to 28 December 2026 according to a job site; the government site blocked.
 
-### ओडिशा: 67 भर्तियाँ
+### Odisha: 67 recruitments
 
-**पढ़ा गया:** सभी 30 जिला साइटों की भर्ती सूची एक-एक पंक्ति पढ़ी गई। लोक सेवा आयोग, दोनों कर्मचारी चयन आयोग, हाई कोर्ट, चिकित्सा शिक्षा विभाग, मुख्य विश्वविद्यालय और सरकारी कंपनियाँ भी देखी गईं। पंचायत विभाग, मिशन शक्ति, आजीविका मिशन और भुवनेश्वर व बरहमपुर के नगर निगम पढ़े गए।
+**Read:** the recruitment lists of all 30 district sites were read line by line. The Public Service Commission, both Staff Selection Commissions, High Court, Medical Education Department, main universities and government companies were also checked. The Panchayat Department, Mission Shakti, livelihood mission and the Municipal Corporations of Bhubaneswar and Berhampur were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| आँगनवाड़ी की राज्य साइट (engagement-awc.odisha.gov.in) | साइट खुलती है, पर सिर्फ लॉगिन दिखता है, भर्ती की सूची नहीं | फोन से जिला या परियोजना कार्यालय से पूछना |
-| मेडिकल कॉलेज: बुर्ला, बलांगीर, बारीपदा और कालाहांडी | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| ओडिशा पुलिस (odishapolice.gov.in) | साइट ने हर कोशिश में जवाब नहीं दिया | दिन में दोबारा |
-| कटक और संबलपुर के नगर निगम, और पानी की कंपनी वाटको | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| छोटी नगरपालिकाएँ और राज्य का नगर विभाग | विभाग का भर्ती पन्ना खाली है; नगर निकायों की साझा साइट ने जवाब नहीं दिया | फोन से पूछना |
-| जल विद्युत निगम, बिजली उत्पादन निगम, प्रदूषण बोर्ड और पर्यटन निगम | सूची बटन के पीछे या खाली; उत्पादन निगम का सुरक्षा प्रमाणपत्र खराब; बाकी दो ने जवाब नहीं दिया | दिन में दोबारा |
-| फकीर मोहन विश्वविद्यालय और राज्य विधिक सेवा प्राधिकरण | सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा |
-| ग्राम पंचायत और ब्लॉक के नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| State Anganwadi site (engagement-awc.odisha.gov.in) | The site opens, but only a login is seen, not the recruitment list | Ask the district or project office by phone |
+| Medical Colleges: Burla, Balangir, Baripada and Kalahandi | The site did not respond | Again later in the day |
+| Odisha Police (odishapolice.gov.in) | The site did not respond on any attempt | Again later in the day |
+| Municipal Corporations of Cuttack and Sambalpur, and the water company WATCO | Bad security certificate | Ask by phone |
+| Small Municipalities and the state's urban department | The department's recruitment page is empty; the common site of municipal bodies did not respond | Ask by phone |
+| Hydro Power Corporation, Power Generation Corporation, Pollution Board and Tourism Corporation | The list is behind a button or empty; the Generation Corporation has a bad security certificate; the other two did not respond | Again later in the day |
+| Fakir Mohan University and State Legal Services Authority | Bad security certificate | Again later in the day |
+| Gram Panchayat and Block notices | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- विक्रम देव विश्वविद्यालय जयपुर (कोरापुट) में अंशकालिक शिक्षकों का साक्षात्कार 31 दिसंबर 2026 तक दिख रहा था, नोटिस खोला नहीं गया।
-- राउरकेला सरकारी अस्पताल में डॉक्टरों का साक्षात्कार हर महीने की 10 तारीख को होता है; नोटिस साइट पर 31 दिसंबर 2026 तक ही है।
-- केंद्रापड़ा के डेल्टा उच्च माध्यमिक विद्यालय में 1 शिक्षक पद, साक्षात्कार 28 दिसंबर 2026; साफ नहीं कि विद्यालय सरकारी है।
+**Keep watch:**
+- Interviews for part-time teachers at Vikram Deb University, Jeypore (Koraput) were showing up to 31 December 2026, the notice was not opened.
+- Doctor interviews at Rourkela Government Hospital are held on the 10th of every month; the notice is on the site only up to 31 December 2026.
+- 1 teacher post at Delta Higher Secondary School, Kendrapara, interview 28 December 2026; it is not clear that the school is government.
 
-### आंध्र प्रदेश: 63 भर्तियाँ
+### Andhra Pradesh: 63 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, पुलिस भर्ती बोर्ड, हाई कोर्ट, जिला अदालतें, सड़क परिवहन, राजधानी विकास और खनिज निगम की साइटें पढ़ी गईं। आंध्र और कृषि विश्वविद्यालय, तिरुपति का स्विम्स अस्पताल, तिरुमला देवस्थानम और केंद्रीय संस्थान भी देखे गए। जिला साइटें तीन को छोड़कर देखी गईं; शहरों में विशाखापत्तनम नगर निगम और पाँच कस्बों की साइटें खुलीं।
+**Read:** the sites of the Public Service Commission, Police Recruitment Board, High Court, district courts, road transport, capital development and mineral corporations were read. Andhra and agriculture universities, SVIMS hospital of Tirupati, Tirumala Devasthanam and central institutes were also checked. District sites except three were checked; among cities, the sites of Visakhapatnam Municipal Corporation and five towns opened.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| गुंटूर, नेल्लूर और श्रीकाकुलम की जिला साइटें | सुरक्षा प्रमाणपत्र खराब (तारीख निकल चुकी) | दिन में दोबारा; तब भी न खुले तो फोन से पूछना |
-| राज्य का स्वास्थ्य विभाग (hmfw.ap.gov.in) | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| चिकित्सा सेवा भर्ती बोर्ड | पन्ना खाली आया, सूची साधारण तरीके से नहीं दिखती | आप ब्राउज़र में खोलकर देखें |
-| विजयवाड़ा नगर निगम (vmc.ap.gov.in) और विशाखापत्तनम विकास प्राधिकरण | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| बाकी शहरों और कस्बों के नगर निकाय | सिर्फ पाँच कस्बों की साइटें खुलीं; उनके पद जिला साइट पर आते हैं | दिन में दोबारा, जिला साइटों पर |
-| बिजली पारेषण कंपनी (aptransco.co.in) और कौशल विकास निगम (apssdc.in) | सुरक्षित संपर्क नहीं बना | दिन में दोबारा |
-| आदिकवि नन्नय विश्वविद्यालय और कुरनूल मेडिकल कॉलेज | पहले का सुरक्षा प्रमाणपत्र खराब, दूसरे की साइट ने रोका | फोन से पूछना |
-| गाँव और वार्ड स्तर के नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| District sites of Guntur, Nellore and Srikakulam | Bad security certificate (expired) | Again later in the day; if they still do not open, ask by phone |
+| State Health Department (hmfw.ap.gov.in) | Bad security certificate | Ask by phone |
+| Medical Services Recruitment Board | The page came up empty, the list does not show in the ordinary way | Open it in your browser and check |
+| Vijayawada Municipal Corporation (vmc.ap.gov.in) and Visakhapatnam Development Authority | The site did not respond | Again later in the day |
+| Municipal bodies of the other cities and towns | Only the sites of five towns opened; their posts come on the district site | Again later in the day, on district sites |
+| Power Transmission Company (aptransco.co.in) and Skill Development Corporation (apssdc.in) | A secure connection could not be made | Again later in the day |
+| Adikavi Nannaya University and Kurnool Medical College | The first has a bad security certificate, the site of the second blocked | Ask by phone |
+| Village and ward level notices | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- नर्सिंग परिषद के रजिस्ट्रार का 1 पद, नौकरी साइट के अनुसार 29 दिसंबर 2026 तक; सरकारी नोटिस अपने पते पर नहीं मिला।
-- स्विम्स तिरुपति के 76 पद: नोटिस में एक जगह 20 जनवरी 2027 और एक जगह 25 दिसंबर 2026 छपा है, तारीख पक्की कर लें।
-- शिक्षक पात्रता परीक्षा 2027 का फॉर्म जनवरी 2027 में आने की बात नौकरी साइटें लिखती हैं; सरकारी सूचना नहीं मिली।
-- बिजली कंपनी APCPDCL में 2 कार्यक्रम प्रबंधक: आवेदन की तारीख अलग से बताई जाएगी, अभी नहीं आई।
+**Keep watch:**
+- 1 post of Registrar of the Nursing Council, up to 29 December 2026 according to a job site; the government notice was not found at its address.
+- 76 posts of SVIMS Tirupati: the notice prints 20 January 2027 in one place and 25 December 2026 in another, confirm the date.
+- Job sites write that the form of the Teacher Eligibility Test 2027 will come in January 2027; no government notice was found.
+- 2 Programme Managers at the power company APCPDCL: the application date will be told separately, it has not come yet.
 
-### मध्य प्रदेश: 56 भर्तियाँ
+### Madhya Pradesh: 56 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, कर्मचारी चयन मंडल, एमपी ऑनलाइन की फॉर्म सूची, उच्च न्यायालय, स्वास्थ्य मिशन, सड़क विकास निगम और बिजली कंपनियाँ पढ़ी गईं। लगभग सभी जिलों की साइटें, जिला अदालतें, कृषि और दूसरे विश्वविद्यालय, पंचायत विभाग की रिक्ति सूची और आँगनवाड़ी के चयन पोर्टल देखे गए। नगर निकायों में इंदौर, भोपाल, उज्जैन और करीब एक दर्जन दूसरे शहर पढ़े गए।
+**Read:** the Public Service Commission, Staff Selection Board, MP Online's form list, High Court, health mission, Road Development Corporation and power companies were read. The sites of almost all districts, district courts, agriculture and other universities, the Panchayat Department's vacancy list and the Anganwadi selection portals were checked. Among municipal bodies, Indore, Bhopal, Ujjain and about a dozen other cities were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| नगर निगम जबलपुर, सागर, छिंदवाड़ा और ग्वालियर | जबलपुर और सागर की साइट ने जवाब नहीं दिया, छिंदवाड़ा में गड़बड़ी, ग्वालियर का पन्ना खाली | दिन में दोबारा; ग्वालियर के लिए फोन से पूछना |
-| छोटी नगर पालिकाएँ और नगर परिषदें, ज़्यादातर | अपनी चालू साइट नहीं मिली | फोन से पूछना |
-| देवी अहिल्या विश्वविद्यालय, इंदौर | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| उच्च शिक्षा विभाग (अतिथि विद्वान), जनजातीय कार्य विभाग, राज्य मुक्त विद्यालय | उच्च शिक्षा की साइट पुराने ढंग की है और हमसे नहीं खुली; बाकी दोनों ने जवाब नहीं दिया | आप ब्राउज़र में खोलकर देखें |
-| मेडिकल कॉलेज जबलपुर, विदिशा, सागर और चिकित्सा विज्ञान विश्वविद्यालय, जबलपुर | जबलपुर और विदिशा की साइट ने रोका; बाकी दोनों का सुरक्षा प्रमाणपत्र खराब | जबलपुर और विदिशा आप ब्राउज़र में खोलकर देखें; बाकी से फोन पर पूछना |
-| पुलिस, होमगार्ड और इंदौर की पश्चिम क्षेत्र बिजली कंपनी | पुलिस की साइट पर भर्ती की सूची नहीं, होमगार्ड ने जवाब नहीं दिया, बिजली कंपनी का पन्ना लगभग खाली | आप ब्राउज़र में खोलकर देखें |
-| राज्य आजीविका मिशन; जनपद और ग्राम पंचायत के अपने नोटिस | मिशन का सुरक्षा प्रमाणपत्र खराब; पंचायत के कई नोटिस सिर्फ बोर्ड पर | फोन से पूछना |
-| जबलपुर स्मार्ट सिटी | साइट पर खतरे की चेतावनी | साइट न खोलें, फोन से पूछना |
+| Municipal Corporations of Jabalpur, Sagar, Chhindwara and Gwalior | The Jabalpur and Sagar sites did not respond, a fault in Chhindwara, the Gwalior page empty | Again later in the day; for Gwalior ask by phone |
+| Small Municipal Councils and Nagar Parishads, most of them | No working site of their own was found | Ask by phone |
+| Devi Ahilya University, Indore | Bad security certificate | Ask by phone |
+| Higher Education Department (guest faculty), Tribal Affairs Department, State Open School | The higher education site is old-style and did not open for us; the other two did not respond | Open it in your browser and check |
+| Medical Colleges of Jabalpur, Vidisha, Sagar and the Medical Science University, Jabalpur | The Jabalpur and Vidisha sites blocked; the other two have a bad security certificate | Open Jabalpur and Vidisha in your browser and check; ask the others by phone |
+| Police, Home Guard and the West Zone power company of Indore | The police site has no recruitment list, Home Guard did not respond, the power company's page is almost empty | Open it in your browser and check |
+| State Livelihood Mission; the own notices of Janpad and Gram Panchayats | The Mission has a bad security certificate; many Panchayat notices are only on the notice board | Ask by phone |
+| Jabalpur Smart City | Danger warning on the site | Do not open the site, ask by phone |
 
-**नज़र रखें:**
-- इंदौर के देवी अहिल्या विश्वविद्यालय में अतिथि शिक्षक: नौकरी साइटों के अनुसार जैव प्रौद्योगिकी 28 दिसंबर 2026 और समाज विज्ञान 30 दिसंबर 2026 तक; सरकारी साइट नहीं खुली।
-- बिजली उत्पादन कंपनी की चचाई ताप बिजलीघर वाली अप्रेंटिस सूचनाएँ 21 अक्टूबर 2026 की हैं और खोली नहीं गईं; अंतिम तारीख देखनी बाकी है।
+**Keep watch:**
+- Guest teachers at Devi Ahilya University, Indore: according to job sites, biotechnology up to 28 December 2026 and social science up to 30 December 2026; the government site did not open.
+- The apprentice notices of the Power Generating Company's Chachai Thermal Power Station are dated 21 October 2026 and were not opened; the last date remains to be seen.
 
-### बिहार: 55 भर्तियाँ
+### Bihar: 55 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, कर्मचारी चयन आयोग, तकनीकी सेवा आयोग, सिपाही चयन पर्षद, उच्च न्यायालय और राज्य सरकार के करीब 45 विभागों के सूचना पन्ने पढ़े गए। सभी जिलों की साइटें, लगभग सभी जिला अदालतें, बिजली कंपनियाँ, राज्य सहकारी बैंक, एक दर्जन के करीब विश्वविद्यालय और तीन मेडिकल कॉलेज (भागलपुर, मुज़फ्फरपुर, पावापुरी) देखे गए। नगर निकायों में पटना, भागलपुर और तीन छोटे शहर ही पढ़े जा सके।
+**Read:** the Public Service Commission, Staff Selection Commission, Technical Service Commission, Constable Selection Board, High Court and the notice pages of about 45 state government departments were read. The sites of all districts, almost all district courts, power companies, State Cooperative Bank, about a dozen universities and three medical colleges (Bhagalpur, Muzaffarpur, Pawapuri) were checked. Among municipal bodies only Patna, Bhagalpur and three small towns could be read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| बिहार पुलिस अवर सेवा आयोग (bpssc.bihar.gov.in), यानी दारोगा वाली भर्ती | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना; प्रमाणपत्र ठीक होने पर दोबारा देखना |
-| ज़्यादातर नगर परिषद और नगर पंचायत; मोतिहारी, औरंगाबाद, सासाराम, सहरसा और बाढ़ के निकाय भी | ज़्यादातर की अपनी चालू साइट नहीं मिली; बाकी ने जवाब नहीं दिया या गड़बड़ी दिखाई, बाढ़ का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, फिर फोन से पूछना |
-| मेडिकल कॉलेज: पटना, नालंदा (पटना), दरभंगा, गया, बेतिया, पूर्णिया | सही सरकारी पता नहीं मिला; पटना का सुरक्षा प्रमाणपत्र खराब, पूर्णिया का पन्ना खाली, बेतिया का पुराना पता अब किसी बाहरी साइट पर ले जाता है | फोन से पूछना |
-| दरभंगा के दो विश्वविद्यालय: ललित नारायण मिथिला और कामेश्वर सिंह संस्कृत | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| विश्वविद्यालय भागलपुर (तिलकामाँझी), मुज़फ्फरपुर (बीआरए बिहार) और मधेपुरा (बीएन मंडल) | भागलपुर का चालू पता नहीं मिला; मुज़फ्फरपुर की साइट संपर्क काट देती है; मधेपुरा की साइट बंद बताई जा रही है | दिन में दोबारा, फिर फोन से पूछना |
-| बिहार पुलिस की अपनी भर्ती सूची और गृह रक्षा वाहिनी (होमगार्ड) | पुलिस की साइट खुली पर भर्ती की सूची नहीं दिखी; होमगार्ड का सही पता नहीं मिला | आप ब्राउज़र में खोलकर देखें; होमगार्ड के लिए फोन से पूछना |
-| राज्य विधिक सेवा प्राधिकरण, मानवाधिकार आयोग, बुडको, पटना मेट्रो, शिक्षा परियोजना परिषद | विधिक सेवा की साइट ने जवाब नहीं दिया; शिक्षा परियोजना का सिर्फ पहला पन्ना आया; बाकी का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, फिर फोन से पूछना |
-| प्रखंड और ग्राम पंचायत के वे नोटिस जो किसी साइट पर नहीं चढ़ते | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Bihar Police Sub-ordinate Services Commission (bpssc.bihar.gov.in), that is, the Daroga recruitment | Bad security certificate | Ask by phone; check again when the certificate is fixed |
+| Most Nagar Parishads and Nagar Panchayats; also the bodies of Motihari, Aurangabad, Sasaram, Saharsa and Barh | Most had no working site of their own; the rest did not respond or showed a fault, Barh has a bad security certificate | Again later in the day, then ask by phone |
+| Medical Colleges: Patna, Nalanda (Patna), Darbhanga, Gaya, Bettiah, Purnea | The correct government address was not found; Patna has a bad security certificate, the Purnea page is empty, Bettiah's old address now takes you to an outside site | Ask by phone |
+| The two universities of Darbhanga: Lalit Narayan Mithila and Kameshwar Singh Sanskrit | The site blocked | Open it in your browser and check |
+| Universities of Bhagalpur (Tilka Manjhi), Muzaffarpur (BRA Bihar) and Madhepura (BN Mandal) | Bhagalpur's working address was not found; the Muzaffarpur site cuts the connection; the Madhepura site is reported to be closed | Again later in the day, then ask by phone |
+| Bihar Police's own recruitment list and Home Guard | The police site opened but no recruitment list was seen; the correct Home Guard address was not found | Open it in your browser and check; for Home Guard ask by phone |
+| State Legal Services Authority, Human Rights Commission, BUDCO, Patna Metro, Education Project Council | The Legal Services site did not respond; only the first page of the Education Project came up; the rest have a bad security certificate | Again later in the day, then ask by phone |
+| Those Block and Gram Panchayat notices that are not put on any site | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- राज्य खाद्य निगम में कंपनी सचिव की 1 जगह, अंतिम तारीख 28 दिसंबर 2026 शाम 5 बजे; सरकारी नोटिस पढ़ा गया, पर वह सिर्फ असुरक्षित (http) पते पर है।
-- सरकारी इंजीनियरिंग कॉलेज बक्सर में अतिथि सहायक प्राध्यापक, प्रयोगशाला सहायक और सर्वेयर का साक्षात्कार 12 जनवरी 2027 को बताया गया है; कॉलेज की साइट पर नोटिस नहीं मिला।
-- मधुबनी के मधेपुर में आँगनवाड़ी केंद्र 223 का पुराना विज्ञापन रद्द हुआ और नया चयन होना है; नई तारीख अभी नहीं आई (26 दिसंबर 2026 तक)।
+**Keep watch:**
+- 1 seat of Company Secretary at the State Food Corporation, last date 28 December 2026 at 5 pm; the government notice was read, but it is only at an insecure (http) address.
+- The interview for Guest Assistant Professor, Laboratory Assistant and Surveyor at Government Engineering College Buxar is said to be on 12 January 2027; no notice was found on the college site.
+- The old advertisement of Anganwadi centre 223 in Madhepur, Madhubani was cancelled and a new selection is to be held; the new date has not come yet (up to 26 December 2026).
 
-### असम: 49 भर्तियाँ
+### Assam: 49 recruitments
 
-**पढ़ा गया:** सभी 35 जिला साइटें पढ़ी गईं और 20 नवंबर 2026 के बाद डाली गई फाइलें देखी गईं। लोक सेवा आयोग, पुलिस भर्ती बोर्ड, गुवाहाटी हाई कोर्ट, स्वास्थ्य मिशन, राज्य के विश्वविद्यालय और पंचायत विभाग भी पढ़े गए। कार्बी आंगलोंग और डिमा हसाओ परिषद तथा नगर निदेशालय भी देखा गया।
+**Read:** all 35 district sites were read and files put up after 20 November 2026 were checked. The Public Service Commission, Police Recruitment Board, Gauhati High Court, health mission, state universities and the Panchayat Department were also read. The Karbi Anglong and Dima Hasao Councils and the Municipal Directorate were also checked.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| मेडिकल कॉलेज: गुवाहाटी, सिलचर, जोरहाट, तेजपुर, बरपेटा, दीफू, लखीमपुर, धुबरी, नलबाड़ी, नगांव, कोकराझार | गुवाहाटी की साइट ने जवाब नहीं दिया; बाकी के सही पते नहीं मिले | दिन में दोबारा, नहीं तो फोन से पूछना |
-| बिजली वितरण और बिजली उत्पादन कंपनियाँ | पन्ना खुला, पर भर्ती की सूची खाली आई या बटन के पीछे है | आप ब्राउज़र में खोलकर देखें |
-| नगरपालिका बोर्ड और नगर विकास विभाग | बोर्डों की अपनी साइट या नोटिस नहीं मिले; विभाग की साइट ने जवाब नहीं दिया | फोन से पूछना |
-| बोडोलैंड परिषद और दूसरी छोटी परिषदें | बोडोलैंड का पन्ना नहीं मिला; बाकी की साइट या नोटिस नहीं मिले | दिन में दोबारा |
-| सरकारी सहायता वाले कॉलेज | सिर्फ एक अखबार की दिसंबर सूची वाले देखे गए; कई नोटिस में तारीख नहीं छपती | फोन से पूछना |
-| माधवदेव विश्वविद्यालय | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| महिला एवं बाल विकास विभाग की राज्य साइट | पता नहीं मिला; आँगनवाड़ी नोटिस जिला साइटों पर देखे गए | कुछ नहीं |
-| गाँव पंचायत के नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Medical Colleges: Guwahati, Silchar, Jorhat, Tezpur, Barpeta, Diphu, Lakhimpur, Dhubri, Nalbari, Nagaon, Kokrajhar | The Guwahati site did not respond; the correct addresses of the others were not found | Again later in the day, otherwise ask by phone |
+| Power Distribution and Power Generation Companies | The page opened, but the recruitment list came up empty or is behind a button | Open it in your browser and check |
+| Municipal Boards and the Urban Development Department | The boards' own sites or notices were not found; the department's site did not respond | Ask by phone |
+| Bodoland Council and other small councils | The Bodoland page was not found; sites or notices of the others were not found | Again later in the day |
+| Government-aided colleges | Only those in one newspaper's December list were checked; many notices print no date | Ask by phone |
+| Madhabdev University | The site blocked | Open it in your browser and check |
+| State site of the Women and Child Development Department | Address not found; Anganwadi notices were seen on district sites | Nothing |
+| Village Panchayat notices | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- मुख्यमंत्री ने छह विभागों में 5,734 पद बताए हैं, शुरुआत 1 फरवरी 2027 से; अधिसूचना अभी नहीं आई।
-- सामागुड़ी कॉलेज नगांव में सहायक प्राध्यापक 1 पद (5 जनवरी 2027) और नौबोइचा कॉलेज लखीमपुर में प्राचार्य (6 जनवरी 2027); तारीखें समाचार साइट से हैं।
-- कोकराझार विधि कॉलेज में प्राचार्य और 8 सहायक प्राध्यापक, 15 जनवरी 2027 तक; साफ नहीं कि कॉलेज सरकारी है।
-- सामागुड़ी के पाक-कला संस्थान में लेखाकार, समाचार साइट के अनुसार 29 दिसंबर 2026 तक; सरकारी फाइल नहीं खुली।
+**Keep watch:**
+- The Chief Minister has announced 5,734 posts in six departments, starting from 1 February 2027; the notification has not come yet.
+- 1 post of Assistant Professor at Samaguri College, Nagaon (5 January 2027) and Principal at Nowboicha College, Lakhimpur (6 January 2027); the dates are from a news site.
+- Principal and 8 Assistant Professors at Kokrajhar Law College, up to 15 January 2027; it is not clear that the college is government.
+- Accountant at the food craft institute of Samaguri, up to 29 December 2026 according to a news site; the government file did not open.
 
-### जम्मू-कश्मीर: 48 भर्तियाँ
+### Jammu and Kashmir: 48 recruitments
 
-**पढ़ा गया:** सेवा चयन बोर्ड, लोक सेवा आयोग, हाई कोर्ट, विश्वविद्यालय, सौरा का आयुर्विज्ञान संस्थान, डोडा मेडिकल कॉलेज और जम्मू-कश्मीर बैंक के पन्ने पढ़े गए। बारामूला, बांदीपोरा, गांदरबल, कठुआ, पुंछ और सांबा जैसे जिलों की साइट, जिला अदालतें और आँगनवाड़ी की राज्य साइट भी पढ़ी गई। नगर निकायों में श्रीनगर, दोनों शहरों के विकास प्राधिकरण, जम्मू स्मार्ट सिटी और राज्य का नगर विभाग देखा गया।
+**Read:** the pages of the Services Selection Board, Public Service Commission, High Court, universities, the Institute of Medical Sciences at Soura, Doda Medical College and J&K Bank were read. Sites of districts such as Baramulla, Bandipora, Ganderbal, Kathua, Poonch and Samba, district courts and the state Anganwadi site were also read. Among municipal bodies, Srinagar, the Development Authorities of both cities, Jammu Smart City and the state's urban department were checked.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| राष्ट्रीय स्वास्थ्य मिशन, जम्मू-कश्मीर (jknhm.com) | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| जम्मू, श्रीनगर और राजौरी के सरकारी मेडिकल कॉलेज | सही पता नहीं मिला, पन्ना खाली आया या साइट से सुरक्षित संपर्क नहीं बना | फोन से सही पता पूछना |
-| बिजली कंपनियाँ (जम्मू, कश्मीर और राज्य की बिजली निगम) | जो पते आज़माए गए, वे मिले ही नहीं | फोन से पूछना |
-| लोक सेवा आयोग (jkpsc.nic.in) | आखिरी कोशिश में सुरक्षा प्रमाणपत्र खराब; पहले एक बार पन्ना पढ़ा गया था और कुछ खुला नहीं दिखा था | दिन में दोबारा |
-| सड़क परिवहन निगम, खादी बोर्ड, वन निगम और वन विभाग | साइट ने जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| स्कूल शिक्षा बोर्ड और सामान्य प्रशासन विभाग | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| जम्मू के नगर निकायों की पुरानी साइट (ulbjammu.org) और छोटी नगर समितियाँ | पुरानी साइट पर बाहरी लोगों का कब्ज़ा है; छोटी समितियों के पढ़े जाने का ज़िक्र नहीं है | वह साइट न खोलें; फोन से पूछना |
-| ग्राम पंचायत और ब्लॉक के नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| National Health Mission, Jammu and Kashmir (jknhm.com) | The site blocked | Open it in your browser and check |
+| Government Medical Colleges of Jammu, Srinagar and Rajouri | The right address was not found, the page came up empty or no secure connection could be made with the site | Ask the right address by phone |
+| Power companies (Jammu, Kashmir and the state Power Corporation) | The addresses tried were not found at all | Ask by phone |
+| Public Service Commission (jkpsc.nic.in) | Bad security certificate on the last attempt; the page had been read once earlier and nothing open was seen | Again later in the day |
+| Road Transport Corporation, Khadi Board, Forest Corporation and Forest Department | The site did not respond | Again later in the day, otherwise ask by phone |
+| School Education Board and General Administration Department | The site did not respond | Again later in the day |
+| The old site of Jammu's municipal bodies (ulbjammu.org) and small Municipal Committees | Outsiders have taken over the old site; there is no mention of the small committees being read | Do not open that site; ask by phone |
+| Gram Panchayat and Block notices | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- बारामूला की आँगनवाड़ी भर्तियाँ बोनियार (22 दिसंबर 2026), कुंजर (23 दिसंबर) और रफियाबाद (26 दिसंबर) बंद हुईं, पर इनकी तारीख अक्सर बढ़ती है।
-- उड़ी आँगनवाड़ी (1 कार्यकर्ता, 1 सहायिका) की तारीख गिनती से 26 दिसंबर 2026 को पूरी हुई, यह भी बढ़ सकती है।
-- हाजिन आँगनवाड़ी की अंतिम तारीख 31 दिसंबर 2026 गिनकर निकाली गई है, नोटिस में छपी नहीं है।
+**Keep watch:**
+- The Anganwadi recruitments of Baramulla closed at Boniyar (22 December 2026), Kunzar (23 December) and Rafiabad (26 December), but their dates are often extended.
+- By count, the date of the Uri Anganwadi (1 Worker, 1 Helper) was over on 26 December 2026; this too may be extended.
+- The last date 31 December 2026 of Hajin Anganwadi is worked out by counting; it is not printed in the notice.
 
-### हरियाणा: 42 भर्तियाँ
+### Haryana: 42 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, कर्मचारी चयन आयोग, स्वास्थ्य मिशन, बिजली कंपनियाँ और हिसार कृषि, करनाल स्वास्थ्य, गुरुग्राम जैसे विश्वविद्यालय पढ़े गए। जिलों की साइटें, जिला अदालतें, ग्रामीण विकास और आजीविका मिशन देखे गए। नगर निकायों में गुरुग्राम, करनाल, पानीपत, रोहतक, सोनीपत, अंबाला समेत करीब 18 शहर और राज्य का शहरी निकाय पोर्टल पढ़ा गया।
+**Read:** the Public Service Commission, Staff Selection Commission, health mission, power companies and universities such as Hisar Agriculture, Karnal Health and Gurugram were read. District sites, district courts, rural development and the livelihood mission were checked. Among municipal bodies, about 18 towns including Gurugram, Karnal, Panipat, Rohtak, Sonipat, Ambala and the state's urban body portal were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| लोक निर्माण विभाग (भवन एवं सड़क) का भर्ती पोर्टल | सूची सिर्फ लॉगिन के पीछे; साइट पर खुला नोटिस नहीं | फोन से पूछना |
-| कुरुक्षेत्र विश्वविद्यालय और चौधरी रणबीर सिंह विश्वविद्यालय, जींद | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| भगत फूल सिंह महिला विश्वविद्यालय; गुरु जंभेश्वर विश्वविद्यालय, हिसार; महर्षि दयानंद विश्वविद्यालय, रोहतक; रोहतक चिकित्सा संस्थान | महिला विश्वविद्यालय और चिकित्सा संस्थान की साइट नहीं खुली; हिसार का भर्ती पन्ना गायब; रोहतक की नौकरी सूची पढ़ी नहीं जा सकी | दिन में दोबारा; आप ब्राउज़र में खोलकर देखें |
-| फरीदाबाद नगर निगम की सूचना सूची और फरीदाबाद विकास प्राधिकरण का विज्ञापन 06/2026 | सूची खाली आई; विज्ञापन की फाइल बटन के पीछे | आप ब्राउज़र में खोलकर देखें |
-| बाकी छोटी नगर परिषदें और नगर पालिकाएँ | ज़्यादातर की अपनी चालू साइट नहीं मिली; सिर्फ राज्य की सूची पढ़ी गई | फोन से पूछना |
-| राज्य विधिक सेवा प्राधिकरण और हारट्रॉन | विधिक सेवा की साइट नहीं खुली; हारट्रॉन का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, फिर फोन से पूछना |
-| भंडारण निगम, बीज निगम, वीटा डेयरी, राज्य सहकारी बैंक, होमगार्ड, अग्निशमन | सही पता नहीं मिला; सहकारी बैंक का सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| ब्लॉक और ग्राम पंचायत के वे नोटिस जो किसी साइट पर नहीं चढ़ते | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Recruitment portal of the Public Works Department (Buildings and Roads) | The list is only behind a login; no open notice on the site | Ask by phone |
+| Kurukshetra University and Chaudhary Ranbir Singh University, Jind | The site blocked | Open it in your browser and check |
+| Bhagat Phool Singh Women's University; Guru Jambheshwar University, Hisar; Maharshi Dayanand University, Rohtak; Rohtak Medical Institute | The Women's University and Medical Institute sites did not open; Hisar's recruitment page is missing; Rohtak's job list could not be read | Again later in the day; open it in your browser and check |
+| Notice list of Faridabad Municipal Corporation and advertisement 06/2026 of the Faridabad development authority | The list came up empty; the advertisement file is behind a button | Open it in your browser and check |
+| The other small Municipal Councils and Municipalities | Most had no working site of their own; only the state's list was read | Ask by phone |
+| State Legal Services Authority and HARTRON | The Legal Services site did not open; HARTRON has a bad security certificate | Again later in the day, then ask by phone |
+| Warehousing Corporation, Seed Corporation, Vita Dairy, State Cooperative Bank, Home Guard, Fire Service | The right address was not found; the Cooperative Bank has a bad security certificate | Ask by phone |
+| Those Block and Gram Panchayat notices that are not put on any site | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- लोक निर्माण विभाग में गेट परीक्षा से 130 सहायक अभियंता, कई नौकरी साइटों के अनुसार 12 जनवरी 2027 तक; सरकारी नोटिस नहीं मिला।
-- स्वास्थ्य मिशन में 195 विशेषज्ञ डॉक्टर, साक्षात्कार हर बुधवार; नोटिस में अंतिम तारीख नहीं है (26 दिसंबर 2026 को देखा गया)।
-- गुरुग्राम महानगर विकास प्राधिकरण में जनसंपर्क अधिकारी की 1 जगह, विज्ञापन 24 दिसंबर 2026 का; अंतिम तारीख नहीं छपी, पूछनी होगी।
-- फरीदाबाद विकास प्राधिकरण में विशेषज्ञों का विज्ञापन 18 नवंबर 2026 को निकला; अंतिम तारीख पढ़ी नहीं जा सकी।
+**Keep watch:**
+- 130 Assistant Engineers through the GATE exam in the Public Works Department, up to 12 January 2027 according to several job sites; the government notice was not found.
+- 195 specialist doctors in the health mission, interview every Wednesday; the notice has no last date (checked on 26 December 2026).
+- 1 seat of Public Relations Officer at the Gurugram Metropolitan Development Authority, advertisement dated 24 December 2026; the last date is not printed, it will have to be asked.
+- The advertisement for experts in the Faridabad development authority came out on 18 November 2026; the last date could not be read.
 
-### उत्तराखंड: 42 भर्तियाँ
+### Uttarakhand: 42 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, अधीनस्थ सेवा चयन आयोग, चिकित्सा सेवा चयन बोर्ड, उच्च न्यायालय, स्वास्थ्य मिशन, वन विभाग, बिजली निगम और आजीविका मिशन पढ़े गए। राज्य के ज़्यादातर विश्वविद्यालय और देहरादून, श्रीनगर गढ़वाल, अल्मोड़ा के मेडिकल कॉलेज देखे गए। नगर निकायों में सिर्फ देहरादून, हरिद्वार, ऋषिकेश और रुद्रपुर पढ़े जा सके।
+**Read:** the Public Service Commission, Subordinate Services Selection Commission, Medical Services Selection Board, High Court, health mission, Forest Department, power corporations and livelihood mission were read. Most state universities and the Medical Colleges of Dehradun, Srinagar Garhwal and Almora were checked. Among municipal bodies only Dehradun, Haridwar, Rishikesh and Rudrapur could be read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| करीब 75 नगर पालिकाओं, नगर पंचायतों और नगर निगमों की सरकारी साइटें | साइट ने जवाब नहीं दिया; ये सब एक ही कंप्यूटर पर चलती हैं | दिन में दोबारा |
-| राज्य प्रदूषण नियंत्रण बोर्ड | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| मेडिकल कॉलेज हल्द्वानी, हरिद्वार और रुद्रपुर | सही सरकारी पता नहीं मिला | फोन से पूछना |
-| कुमाऊँ विश्वविद्यालय, नैनीताल | भर्ती वाला पन्ना मरम्मत में है और खाली है | कुछ दिन बाद दोबारा |
-| होमगार्ड, राज्य कौशल मिशन, राज्य सहकारी बैंक, एड्स नियंत्रण समिति | सही पता नहीं मिला या साइट ने जवाब नहीं दिया | फोन से पूछना |
-| राज्य दुग्ध संघ (आँचल) और डेयरी विकास विभाग | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| अल्मोड़ा नगर पालिका का पुराना पता | इस पते पर अब दूसरों का कब्ज़ा है | पता न खोलें, न जोड़ें; फोन से पूछना |
-| ब्लॉक और ग्राम पंचायत के वे नोटिस जो किसी साइट पर नहीं चढ़ते | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Government sites of about 75 Municipalities, Nagar Panchayats and Municipal Corporations | The sites did not respond; all of them run on one computer | Again later in the day |
+| State Pollution Control Board | Bad security certificate | Ask by phone |
+| Medical Colleges of Haldwani, Haridwar and Rudrapur | The right government address was not found | Ask by phone |
+| Kumaun University, Nainital | The recruitment page is under repair and empty | Again after a few days |
+| Home Guard, State Skill Mission, State Cooperative Bank, AIDS Control Society | The right address was not found or the site did not respond | Ask by phone |
+| State Milk Federation (Aanchal) and Dairy Development Department | The site blocked | Open it in your browser and check |
+| Old address of Almora Municipality | Others have now taken over this address | Do not open or add the address; ask by phone |
+| Those Block and Gram Panchayat notices that are not put on any site | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- प्रदूषण नियंत्रण बोर्ड में 6 कनिष्ठ शोध अध्येता, नौकरी साइट के अनुसार सीधा साक्षात्कार 2 जनवरी 2027; सरकारी साइट नहीं खुली।
-- मसूरी वन प्रभाग की संविदा भर्ती: नोटिस में 26 दिसंबर 2026 और विभाग की सूची में 30 दिसंबर 2026 छपा है; सही तारीख पूछनी होगी।
-- श्रीनगर गढ़वाल मेडिकल कॉलेज में शिक्षकों का साक्षात्कार दिसंबर 2026 तक हर शुक्रवार था; जनवरी 2027 का नया नोटिस आ सकता है।
-- मसूरी की लाल बहादुर शास्त्री अकादमी में प्रशासनिक अधिकारी की भर्ती 20 फरवरी 2027 तक बताई गई है; साइट ने जवाब नहीं दिया।
+**Keep watch:**
+- 6 Junior Research Fellows at the Pollution Control Board, walk-in interview 2 January 2027 according to a job site; the government site did not open.
+- Contract recruitment of the Mussoorie Forest Division: the notice prints 26 December 2026 and the department's list 30 December 2026; the right date will have to be asked.
+- Teacher interviews at Srinagar Garhwal Medical College were every Friday up to December 2026; a new notice for January 2027 may come.
+- Recruitment of an Administrative Officer at the Lal Bahadur Shastri Academy, Mussoorie is said to run up to 20 February 2027; the site did not respond.
 
-### झारखंड: 37 भर्तियाँ
+### Jharkhand: 37 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, उच्च न्यायालय, राज्य सरकार की भर्ती सूची, 33 विभागों और 12 संस्थाओं के पन्ने, बिजली कंपनियाँ और स्वास्थ्य मिशन पढ़े गए। सभी जिलों और जिला अदालतों की साइटें तथा राँची, हज़ारीबाग, चाईबासा, धनबाद और पलामू के विश्वविद्यालय देखे गए। राज्य के नगर विकास पोर्टल पर 49 नगर निकायों के सूचना पन्ने भी देखे गए, वहाँ कुछ नया नहीं था।
+**Read:** the Public Service Commission, High Court, the state government's recruitment list, the pages of 33 departments and 12 institutions, power companies and the health mission were read. The sites of all districts and district courts and the universities of Ranchi, Hazaribagh, Chaibasa, Dhanbad and Palamu were checked. The notice pages of 49 municipal bodies on the state's urban development portal were also checked; there was nothing new there.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| झारखंड कर्मचारी चयन आयोग की विज्ञापन सूची और दूसरी सूचनाएँ | साइट ने जवाब नहीं दिया; सिर्फ 'नया क्या है' और आवेदन वाले पन्ने खुले, उनमें कुछ खुला नहीं था | दिन में दोबारा; आप ब्राउज़र में खोलकर देखें |
-| रिम्स, राँची | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| मेडिकल कॉलेज जमशेदपुर, धनबाद, हज़ारीबाग और पलामू | सही सरकारी पता नहीं मिला | फोन से पूछना |
-| जमशेदपुर अधिसूचित क्षेत्र समिति | साइट पर खतरे की चेतावनी | साइट न खोलें, फोन से पूछना |
-| आदित्यपुर नगर निगम; सिदो-कान्हू मुर्मू विश्वविद्यालय, दुमका; रक्षा शक्ति विश्वविद्यालय, राँची | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| ग्रामीण विकास का आवेदन पोर्टल, जिस पर पूर्वी सिंहभूम की आवास योजना वाली भर्ती का फॉर्म है | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| राज्य कौशल विकास मिशन, एड्स नियंत्रण समिति, झारखंड ग्रामीण बैंक | साइट ने जवाब नहीं दिया या चालू पता नहीं मिला | दिन में दोबारा |
-| जिला परिषद, प्रखंड और ग्राम पंचायत के अपने नोटिस | जिला परिषदों की अलग साइट नहीं मिली; कई नोटिस सिर्फ बोर्ड पर | फोन से पूछना |
+| Advertisement list and other notices of the Jharkhand Staff Selection Commission | The site did not respond; only the 'What is new' and application pages opened, nothing in them was open | Again later in the day; open it in your browser and check |
+| RIMS, Ranchi | Bad security certificate | Ask by phone |
+| Medical Colleges of Jamshedpur, Dhanbad, Hazaribagh and Palamu | The right government address was not found | Ask by phone |
+| Jamshedpur Notified Area Committee | Danger warning on the site | Do not open the site, ask by phone |
+| Adityapur Municipal Corporation; Sido Kanhu Murmu University, Dumka; Raksha Shakti University, Ranchi | Bad security certificate | Ask by phone |
+| The rural development application portal, which has the form of East Singhbhum's housing scheme recruitment | Bad security certificate | Ask by phone |
+| State Skill Development Mission, AIDS Control Society, Jharkhand Gramin Bank | The site did not respond or a working address was not found | Again later in the day |
+| Own notices of Zilla Parishad, Block and Gram Panchayat | No separate site of the Zilla Parishads was found; many notices only on the notice board | Ask by phone |
 
-**नज़र रखें:**
-- रिम्स राँची में आयुष्मान मित्र, संचालन प्रबंधक आदि की 113 जगहें एक नौकरी साइट पर दिखीं (26 दिसंबर 2026); अंतिम तारीख पता नहीं, सरकारी साइट नहीं खुली।
-- पूर्वी सिंहभूम की आवास योजना वाली भर्ती 31 दिसंबर 2026 तक है, पर उसका आवेदन पोर्टल नहीं खुला; फॉर्म चल रहा है या नहीं, पूछना होगा।
-- राँची विश्वविद्यालय की अप्रेंटिस भर्ती हमारी सूची में 5 जनवरी 2027 तक है, पर राज्य का अप्रेंटिस पोर्टल 27 दिसंबर को कोई विज्ञापन नहीं दिखाता।
+**Keep watch:**
+- 113 seats of Ayushman Mitra, Operations Manager etc. at RIMS Ranchi were seen on one job site (26 December 2026); the last date is not known, the government site did not open.
+- The East Singhbhum housing scheme recruitment runs up to 31 December 2026, but its application portal did not open; whether the form is running or not will have to be asked.
+- The Ranchi University apprentice recruitment is in our list up to 5 January 2027, but the state's apprentice portal shows no advertisement on 27 December.
 
-### हिमाचल प्रदेश: 32 भर्तियाँ
+### Himachal Pradesh: 32 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, राज्य चयन आयोग (हमीरपुर), स्वास्थ्य मिशन, स्कूल शिक्षा बोर्ड, पालमपुर कृषि विश्वविद्यालय, तकनीकी विश्वविद्यालय और राज्य सहकारी बैंक पढ़े गए। कुल्लू, मंडी, शिमला और लाहौल-स्पीति समेत जिलों की साइटें और जिला अदालतें देखी गईं। नगर निकायों में शिमला, सोलन, पालमपुर, मनाली और ठियोग ही पढ़े जा सके।
+**Read:** the Public Service Commission, State Selection Commission (Hamirpur), health mission, Board of School Education, Palampur Agriculture University, Technical University and State Cooperative Bank were read. The sites of districts including Kullu, Mandi, Shimla and Lahaul-Spiti and district courts were checked. Among municipal bodies only Shimla, Solan, Palampur, Manali and Theog could be read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| उच्च न्यायालय और राज्य विधिक सेवा प्राधिकरण | न्यायालय का सुरक्षा प्रमाणपत्र खराब; प्राधिकरण का पता नहीं खुला | फोन से पूछना |
-| हिमाचल प्रदेश विश्वविद्यालय, शिमला | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| महिला एवं बाल विकास (आँगनवाड़ी) और आजीविका मिशन | सही पता नहीं मिला; सिर्फ वेब पर खोज हुई, सरकारी सूची नहीं पढ़ी जा सकी | फोन से पूछना |
-| नगर निकाय चंबा, नाहन, ऊना, नालागढ़ और बंजार के पुराने पते | इन पतों पर अब दूसरों का कब्ज़ा है | पते न खोलें, न जोड़ें; फोन से पूछना |
-| चंबा मेडिकल कॉलेज और नगर एवं ग्राम नियोजन विभाग | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| समग्र शिक्षा, वन विभाग और हिमऊर्जा | पहले दो ने जवाब नहीं दिया; हिमऊर्जा का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा |
-| होमगार्ड, अग्निशमन और राज्य दुग्ध संघ | सही पता नहीं मिला | फोन से पूछना |
-| ब्लॉक और ग्राम पंचायत के नोटिस | जिला परिषदों की अलग साइट नहीं मिली; कई नोटिस सिर्फ बोर्ड पर | फोन से पूछना |
+| High Court and State Legal Services Authority | The court has a bad security certificate; the Authority's address did not open | Ask by phone |
+| Himachal Pradesh University, Shimla | The site blocked | Open it in your browser and check |
+| Women and Child Development (Anganwadi) and the livelihood mission | The right address was not found; only a web search was done, the government list could not be read | Ask by phone |
+| Old addresses of the municipal bodies of Chamba, Nahan, Una, Nalagarh and Banjar | Others have now taken over these addresses | Do not open or add the addresses; ask by phone |
+| Chamba Medical College and the Town and Country Planning Department | The site blocked | Open it in your browser and check |
+| Samagra Shiksha, Forest Department and Himurja | The first two did not respond; Himurja has a bad security certificate | Again later in the day |
+| Home Guard, Fire Service and State Milk Federation | The right address was not found | Ask by phone |
+| Block and Gram Panchayat notices | No separate site of the Zilla Parishads was found; many notices only on the notice board | Ask by phone |
 
-**नज़र रखें:**
-- पशु फार्मासिस्ट की 12 जगहें (जनजातीय क्षेत्र के लिए 25 जनवरी 2027 तक) सिर्फ पहले से काम कर रहे, कम सुनने वाले पंचायत पशु सहायकों के लिए हैं; हमारी सूची की टिप्पणी ठीक करनी है।
+**Keep watch:**
+- The 12 seats of Animal Pharmacist (up to 25 January 2027 for the tribal area) are only for already working, hard of hearing Panchayat Animal Assistants; the note in our list has to be corrected.
 
-### राजस्थान: 31 भर्तियाँ
+### Rajasthan: 31 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, उच्च न्यायालय, स्वास्थ्य विभाग और मिशन, पंचायती राज, वन, रोडवेज, डेयरी, जेल और आवासन मंडल जैसे राज्य स्तर के पन्ने पढ़े गए। करीब 13 विश्वविद्यालय, 36 जिला अदालतें और जयपुर, जोधपुर, बीकानेर, उदयपुर, कोटा, ब्यावर, माउंट आबू के नगर निकाय देखे गए। जिला प्रशासन की एक भी साइट नहीं खुली, इसलिए जिले, ब्लॉक, गाँव और आँगनवाड़ी की भर्तियों का यहाँ कुछ पता नहीं।
+**Read:** state level pages such as the Public Service Commission, High Court, Health Department and Mission, Panchayati Raj, Forest, Roadways, Dairy, Jail and Housing Board were read. About 13 universities, 36 district courts and the municipal bodies of Jaipur, Jodhpur, Bikaner, Udaipur, Kota, Beawar and Mount Abu were checked. Not a single district administration site opened, so nothing is known here about district, block, village and Anganwadi recruitments.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| सभी 40 जिलों की सरकारी साइटें, यानी जिला प्रशासन की भर्तियाँ | साइट ने जवाब नहीं दिया; सब एक ही कंप्यूटर पर हैं जो इस इंटरनेट से नहीं खुलता | दिन में दोबारा, किसी दूसरे इंटरनेट से; आप ब्राउज़र में खोलकर देखें |
-| राजस्थान कर्मचारी चयन बोर्ड और राज्य का भर्ती पोर्टल | दोनों साइटें हर बार गड़बड़ी दिखाती हैं | दिन में दोबारा; आप ब्राउज़र में खोलकर देखें |
-| महिला एवं बाल विकास (आँगनवाड़ी), राजीविका, सामाजिक न्याय विभाग | आँगनवाड़ी और राजीविका की साइट ने जवाब नहीं दिया; सामाजिक न्याय की साइट ने रोका | दिन में दोबारा, किसी दूसरे इंटरनेट से |
-| बिजली कंपनियाँ: उत्पादन, प्रसारण और वितरण निगम | साइट ने रोका या जवाब नहीं दिया; जयपुर वितरण निगम का सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, फिर फोन से पूछना |
-| मेडिकल कॉलेज जयपुर, अजमेर, जोधपुर, बीकानेर, उदयपुर, कोटा; राज्य चिकित्सा शिक्षा सोसायटी; स्वास्थ्य विज्ञान विश्वविद्यालय | सही पता नहीं मिला या पन्ना गड़बड़ी दिखाता है; विश्वविद्यालय का सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| बाकी सभी नगर परिषद और नगर पालिकाएँ | अपनी चालू साइट नहीं मिली; राज्य के साझा पोर्टल का सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| विश्वविद्यालय: कोटा तकनीकी, जोधपुर (जय नारायण व्यास), बीकानेर तकनीकी, सीकर (शेखावाटी) | कोटा और जोधपुर की साइट ने रोका, बीकानेर की साइट में गड़बड़ी, सीकर का सुरक्षा प्रमाणपत्र खराब | कोटा और जोधपुर आप ब्राउज़र में खोलकर देखें; बाकी दिन में दोबारा |
-| माध्यमिक शिक्षा बोर्ड, सहकारी भर्ती बोर्ड, रीको, भंडारण निगम, पर्यटन निगम | साइट ने रोका या जवाब नहीं दिया | दिन में दोबारा |
+| Government sites of all 40 districts, that is, recruitments of district administrations | The sites did not respond; all are on one computer which does not open from this internet connection | Again later in the day, from another internet connection; open it in your browser and check |
+| Rajasthan Staff Selection Board and the state recruitment portal | Both sites show a fault every time | Again later in the day; open it in your browser and check |
+| Women and Child Development (Anganwadi), Rajeevika, Social Justice Department | The Anganwadi and Rajeevika sites did not respond; the Social Justice site blocked | Again later in the day, from another internet connection |
+| Power companies: generation, transmission and distribution corporations | The site blocked or did not respond; the Jaipur distribution corporation has a bad security certificate | Again later in the day, then ask by phone |
+| Medical Colleges of Jaipur, Ajmer, Jodhpur, Bikaner, Udaipur, Kota; State Medical Education Society; University of Health Sciences | The right address was not found or the page shows a fault; the university has a bad security certificate | Ask by phone |
+| All the other Municipal Councils and Municipalities | No working site of their own was found; the state's common portal has a bad security certificate | Ask by phone |
+| Universities: Kota Technical, Jodhpur (Jai Narain Vyas), Bikaner Technical, Sikar (Shekhawati) | The Kota and Jodhpur sites blocked, a fault on the Bikaner site, Sikar has a bad security certificate | Open Kota and Jodhpur in your browser and check; the others again later in the day |
+| Board of Secondary Education, Cooperative Recruitment Board, RIICO, Warehousing Corporation, Tourism Corporation | The site blocked or did not respond | Again later in the day |
 
-**नज़र रखें:**
-- 183 नगर निकायों में 24,752 सफाई कर्मियों की भर्ती: 22 दिसंबर 2026 की खबरों के अनुसार उच्च न्यायालय ने भर्ती रद्द करने वाला आदेश रोका; नई तारीख या सरकारी नोटिस नहीं मिला।
-- बिजली उत्पादन निगम में डॉक्टर की 1 जगह, नौकरी साइट के अनुसार 31 दिसंबर 2026 तक; सरकारी फाइल नहीं खुली।
-- सैनिक स्कूल चित्तौड़गढ़ में महिला शारीरिक शिक्षक सह मेट्रन, नौकरी साइट के अनुसार सीधा साक्षात्कार 7 जनवरी 2027; स्कूल की साइट ने रोका।
-- जोधपुर के काजरी संस्थान में क्षेत्र सहायक का 28 दिसंबर 2026 वाला साक्षात्कार टल गया है; नई तारीख आनी है।
+**Keep watch:**
+- Recruitment of 24,752 sanitation workers in 183 municipal bodies: according to news of 22 December 2026 the High Court stayed the order that cancelled the recruitment; no new date or government notice was found.
+- 1 doctor seat in the Power Generation Corporation, up to 31 December 2026 according to a job site; the government file did not open.
+- Woman Physical Teacher cum Matron at Sainik School Chittorgarh, walk-in interview 7 January 2027 according to a job site; the school's site blocked.
+- The 28 December 2026 interview for Field Assistant at the CAZRI institute, Jodhpur is put off; a new date is to come.
 
-### चंडीगढ़: 27 भर्तियाँ
+### Chandigarh: 27 recruitments
 
-**पढ़ा गया:** चंडीगढ़ प्रशासन के नोटिस, नगर निगम, आवास बोर्ड, औद्योगिक एवं पर्यटन निगम (सिटको), शिक्षा विभाग और सेक्टर 32 वाला सरकारी मेडिकल कॉलेज पढ़े गए। पीजीआई के करीब 55 नोटिस पढ़े गए और वहाँ से 20 भर्तियाँ मिलीं। महिला एवं बाल विकास का पन्ना भी देखा गया, वहाँ कुछ खुला नहीं था।
+**Read:** notices of the Chandigarh Administration, Municipal Corporation, Housing Board, Industrial and Tourism Corporation (CITCO), Education Department and the Government Medical College of Sector 32 were read. About 55 notices of PGI were read and 20 recruitments were found there. The Women and Child Development page was also checked, nothing was open there.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| स्वास्थ्य विभाग, सरकारी बहु-विशेषज्ञ अस्पताल (जीएमएसएच) और स्वास्थ्य मिशन | साइट ने जवाब नहीं दिया | दिन में दोबारा, फिर फोन से पूछना |
-| चंडीगढ़ पुलिस, वन और अग्निशमन की भर्ती | इनके पन्ने ठीक से पढ़े नहीं गए | आप ब्राउज़र में खोलकर देखें |
-| तकनीकी शिक्षा विभाग और सरकारी महिला पॉलिटेक्निक | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| सूचना प्रौद्योगिकी संवर्धन संस्था (स्पिक) | सही पता नहीं खुला | फोन से पूछना |
-| उपभोक्ता आयोग | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| सीमा शुल्क एवं अप्रत्यक्ष कर अकादमी (नासिन), चंडीगढ़ | भर्ती सिर्फ नौकरी साइट पर दिखी; सरकारी नोटिस नहीं देखा गया | आप ब्राउज़र में खोलकर देखें |
+| Health Department, Government Multi Specialty Hospital (GMSH) and health mission | The site did not respond | Again later in the day, then ask by phone |
+| Recruitment of Chandigarh Police, Forest and Fire Service | Their pages were not read properly | Open it in your browser and check |
+| Technical Education Department and Government Women's Polytechnic | The site did not respond | Again later in the day |
+| Society for Promotion of IT (SPIC) | The right address did not open | Ask by phone |
+| Consumer Commission | Bad security certificate | Ask by phone |
+| National Academy of Customs and Indirect Taxes (NACIN), Chandigarh | The recruitment was seen only on a job site; the government notice was not seen | Open it in your browser and check |
 
-**नज़र रखें:**
-- पीजीआई में समूह ख और ग की 47 जगहें, अंतिम तारीख 30 जनवरी 2027; पूरा विज्ञापन नहीं मिला, इसलिए योग्यता देखनी बाकी है।
+**Keep watch:**
+- 47 Group B and C seats at PGI, last date 30 January 2027; the full advertisement was not found, so the qualification remains to be checked.
 
-### पुदुचेरी: 21 भर्तियाँ
+### Puducherry: 21 recruitments
 
-**पढ़ा गया:** प्रशासन की दोनों भर्ती सूचियाँ (py.gov.in और recruitment.py.gov.in) और पुदुच्चेरी व कराईकल की जिला साइटें पढ़ी गईं; वहाँ कुछ नया खुला नहीं था। स्कूल शिक्षा और महिला एवं बाल विकास विभाग भी देखे गए। सरकारी मेडिकल कॉलेज, जिपमेर, पांडिचेरी विश्वविद्यालय और एनआईटी के नोटिस भी पढ़े गए।
+**Read:** both recruitment lists of the administration (py.gov.in and recruitment.py.gov.in) and the district sites of Puducherry and Karaikal were read; nothing new was open there. The School Education and Women and Child Development Departments were also checked. Notices of the Government Medical College, JIPMER, Pondicherry University and NIT were also read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| पुदुच्चेरी के नगर निकाय | साइट ने जवाब नहीं दिया, एक भी नहीं खुली | दिन में दोबारा, या फोन से पूछना |
-| जिला ग्रामीण विकास एजेंसी (drda.py.gov.in) | सुरक्षा प्रमाणपत्र खराब (तारीख निकल चुकी) | फोन से पूछना |
-| पंचायतों के नोटिस | पंचायत की कोई साइट नहीं खोली गई | फोन से पूछना |
-| पुदुच्चेरी का ग्रामीण बैंक | साइट का चालू पता नहीं मिला | दिन में दोबारा |
+| Municipal bodies of Puducherry | The sites did not respond, not one opened | Again later in the day, or ask by phone |
+| District Rural Development Agency (drda.py.gov.in) | Bad security certificate (expired) | Ask by phone |
+| Panchayat notices | No Panchayat site was opened | Ask by phone |
+| Puducherry's Gramin Bank | The working address of the site was not found | Again later in the day |
 
-### गोवा: 20 भर्तियाँ
+### Goa: 20 recruitments
 
-**पढ़ा गया:** कर्मचारी चयन आयोग, लोक सेवा आयोग, राज्य की भर्ती सूची, स्वास्थ्य सेवा, पुलिस, गोवा विश्वविद्यालय, आवास बोर्ड और पर्यटन निगम पढ़े गए। उत्तर गोवा, दक्षिण गोवा और कुशावती की जिला साइटें देखी गईं। नगर निकायों में सिर्फ पणजी और मडगांव पढ़े गए।
+**Read:** the Staff Selection Commission, Public Service Commission, state recruitment list, Health Services, Police, Goa University, Housing Board and Tourism Corporation were read. The district sites of North Goa, South Goa and Kushavati were checked. Among municipal bodies only Panaji and Margao were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| गोवा मेडिकल कॉलेज (gmc.goa.gov.in) | साइट ने हर कोशिश में जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| महिला एवं बाल विकास विभाग, जहाँ आँगनवाड़ी के नोटिस आते हैं (dwcd.goa.gov.in) | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| नगर परिषदें: म्हापसा, मुरगांव, फोंडा, कुडचडे और बाकी | साइट के सही पते नहीं मिले | फोन से पूछना |
-| ग्राम पंचायतें और ग्रामीण आजीविका मिशन | पंचायत साइट का सिर्फ पहला पन्ना पढ़ा गया; मिशन का पता नहीं मिला | फोन से पूछना |
-| मुरगांव बंदरगाह | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| सात औद्योगिक प्रशिक्षण संस्थान (आईटीआई) और पणजी स्मार्ट सिटी | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
+| Goa Medical College (gmc.goa.gov.in) | The site did not respond on any attempt | Again later in the day, otherwise ask by phone |
+| Women and Child Development Department, where Anganwadi notices come (dwcd.goa.gov.in) | The site did not respond | Again later in the day |
+| Municipal Councils: Mapusa, Mormugao, Ponda, Curchorem and others | The correct site addresses were not found | Ask by phone |
+| Gram Panchayats and the rural livelihood mission | Only the first page of the Panchayat site was read; the mission's address was not found | Ask by phone |
+| Mormugao Port | Bad security certificate | Ask by phone |
+| Seven Industrial Training Institutes (ITI) and Panaji Smart City | Bad security certificate | Ask by phone |
 
-**नज़र रखें:**
-- मुरगांव बंदरगाह में हिंदी अनुवादक का 1 पद (अनुबंध), एक नौकरी साइट के अनुसार 11 जनवरी 2027 तक।
-- एनआईटी गोवा में शिक्षकों का साक्षात्कार (5 जनवरी 2027) और चिकित्सा अधिकारी (15 जनवरी 2027) का सुराग था; मिला लें कि ये हमारी सूची में हैं या नहीं।
+**Keep watch:**
+- 1 post of Hindi Translator (contract) at Mormugao Port, up to 11 January 2027 according to one job site.
+- There was a clue about teacher interviews (5 January 2027) and a Medical Officer (15 January 2027) at NIT Goa; check whether these are in our list or not.
 
-### मिजोरम: 19 भर्तियाँ
+### Mizoram: 19 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, हाई कोर्ट, स्वास्थ्य मिशन, पुलिस, जेल, शिक्षा विभाग और सैनिक स्कूल छिंगछिप की साइटें देखी गईं। आठ जिलों की नई साइटें (आइज़ोल, चम्फाई, नाहथियाल, ख्वाज़ोल, कोलासिब, साइतुअल, सेरछिप, लुंगलेई) पढ़ी गईं और मामित, सियाहा व लॉन्गतलाई के नोटिस भी मिले। लाई और चकमा परिषद, आइज़ोल नगर निकाय और ग्रामीण विकास विभाग भी देखे गए।
+**Read:** the sites of the Public Service Commission, High Court, health mission, Police, Jail, Education Department and Sainik School Chhingchhip were checked. New sites of eight districts (Aizawl, Champhai, Hnahthial, Khawzawl, Kolasib, Saitual, Serchhip, Lunglei) were read and notices of Mamit, Siaha and Lawngtlai were also found. Lai and Chakma Councils, Aizawl municipal body and the Rural Development Department were also checked.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| राज्य सरकार की साइट का नौकरी वाला पन्ना (mizoram.gov.in) | पन्ना खुला, पर उस पर सूची नहीं आई | दिन में दोबारा, या आप ब्राउज़र में खोलकर देखें |
-| महिला एवं बाल विकास विभाग की आँगनवाड़ी भर्ती | सिर्फ पहला पन्ना पढ़ा गया, भर्ती की सूची नहीं पढ़ी गई | दिन में दोबारा |
-| मिज़ोरम विश्वविद्यालय के भीतर के पन्ने | सिर्फ पहला या एक सूची वाला पन्ना पढ़ा गया | दिन में दोबारा |
-| समग्र शिक्षा मिज़ोरम (ssmizoram.gov.in) | साइट का सही पता नहीं मिला | फोन से पूछना |
-| गाँव और ब्लॉक के छोटे नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Job page of the state government's site (mizoram.gov.in) | The page opened, but no list came on it | Again later in the day, or open it in your browser and check |
+| Anganwadi recruitment of the Women and Child Development Department | Only the first page was read, the recruitment list was not read | Again later in the day |
+| Inner pages of Mizoram University | Only the first page or one list page was read | Again later in the day |
+| Samagra Shiksha Mizoram (ssmizoram.gov.in) | The correct site address was not found | Ask by phone |
+| Small notices of villages and blocks | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- फोकस 2.0 के पद 10 जिलों और राज्य इकाई में 6 जनवरी 2027 तक खुले हैं; सूची में आ चुके हैं, पर ख्वाज़ोल का पद शायद दो बार लिखा है।
+**Keep watch:**
+- The Focus 2.0 posts in 10 districts and the state unit are open up to 6 January 2027; they are in the list, but the Khawzawl post is perhaps written twice.
 
-### मेघालय: 14 भर्तियाँ
+### Meghalaya: 14 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, राज्य की भर्ती सूची (पहले दो पन्ने), स्वास्थ्य, शिक्षा और महिला एवं बाल विकास विभाग की साइटें पढ़ी गईं। पूर्वी जयंतिया हिल्स की साइट और री-भोई, पश्चिमी जयंतिया व दक्षिण-पश्चिम खासी हिल्स के नोटिस देखे गए। खासी, गारो और जयंतिया परिषद, नगर विकास विभाग, शिलांग, आजीविका मिशन और दो केंद्रीय संस्थान भी देखे गए।
+**Read:** the sites of the Public Service Commission, state recruitment list (first two pages), Health, Education and Women and Child Development Departments were read. The East Jaintia Hills site and notices of Ri-Bhoi, West Jaintia and South West Khasi Hills were checked. Khasi, Garo and Jaintia Councils, the Urban Affairs Department, Shillong, the livelihood mission and two central institutes were also checked.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| पूर्वोत्तर पर्वतीय विश्वविद्यालय, शिलांग | समय की कमी से नहीं पढ़ा गया; बाद की रिपोर्टों में भी नाम नहीं है | दिन में दोबारा |
-| मेघालय का राज्य सहकारी बैंक और ग्रामीण बैंक | साइट का चालू पता नहीं मिला या साइट नहीं खुली | दिन में दोबारा |
-| होमगार्ड और अग्निशमन | अनुमान से डाले गए पते नहीं मिले | फोन से पूछना |
-| राज्य कौशल विकास संस्था (mssds.meghalaya.gov.in) | साइट का सही पता नहीं मिला | फोन से पूछना |
-| गाँव, ब्लॉक और आँगनवाड़ी के छोटे नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| North-Eastern Hill University, Shillong | Not read for lack of time; not named in later reports either | Again later in the day |
+| Meghalaya's State Cooperative Bank and Rural Bank | The working address of the site was not found or the site did not open | Again later in the day |
+| Home Guard and Fire Service | The guessed addresses were not found | Ask by phone |
+| State skill development society (mssds.meghalaya.gov.in) | The correct site address was not found | Ask by phone |
+| Small notices of villages, blocks and Anganwadi | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- प्रशासनिक प्रशिक्षण संस्थान (MATI) के चतुर्थ श्रेणी पदों की तारीख बढ़कर 10 जनवरी 2027 हुई है; सूची में यही तारीख रहे।
-- स्टाफ नर्स के 713 पद 5 जनवरी 2027 तक हैं; आवेदन का पन्ना खुला, पर फॉर्म जाँचा नहीं गया।
+**Keep watch:**
+- The date of the Class IV posts of the Administrative Training Institute (MATI) is extended to 10 January 2027; keep this date in the list.
+- The 713 posts of Staff Nurse run up to 5 January 2027; the application page opened, but the form was not checked.
 
-### अंडमान-निकोबार: 9 भर्तियाँ
+### Andaman and Nicobar: 9 recruitments
 
-**पढ़ा गया:** प्रशासन की पूरी रिक्ति सूची, स्वास्थ्य विभाग, अंडमान का मेडिकल कॉलेज, पुलिस और शिक्षा भर्ती की साइटें पढ़ी गईं। निकोबार और उत्तर-मध्य अंडमान की जिला साइटें आखिरी कोशिश में खुलीं; वहाँ कुछ नया नहीं था। श्री विजयपुरम (पोर्ट ब्लेयर) नगर परिषद का पहला पन्ना 27 दिसंबर को देखा गया; वहाँ कोई भर्ती नहीं दिखी।
+**Read:** the full vacancy list of the administration, Health Department, Andaman's Medical College, police and education recruitment sites were read. The district sites of Nicobar and North and Middle Andaman opened on the last attempt; there was nothing new there. The first page of the Sri Vijaya Puram (Port Blair) Municipal Council was checked on 27 December; no recruitment was seen there.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| ऑनलाइन भर्ती साइट (erecruitment.andamannicobar.gov.in) | पहले एक बार खुली थी, बाद की कोशिश में साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| आँगनवाड़ी और महिला एवं बाल विकास | विभाग की साइट का सही पता नहीं मिला | फोन से पूछना |
-| पंचायतें और ग्रामीण विकास | पंचायत की कोई साइट नहीं खोली गई | फोन से पूछना |
+| Online recruitment site (erecruitment.andamannicobar.gov.in) | It had opened once earlier, on a later attempt the site did not respond | Again later in the day |
+| Anganwadi and Women and Child Development | The correct address of the department's site was not found | Ask by phone |
+| Panchayats and rural development | No Panchayat site was opened | Ask by phone |
 
-**नज़र रखें:**
-- मेडिकल कॉलेज में विशेषज्ञ शिक्षकों का इंटरव्यू हर महीने के तीसरे सोमवार को होता है; अगला 18 जनवरी 2027 गिनकर निकाला गया है, पक्का कर लें।
+**Keep watch:**
+- Interviews of specialist teachers at the Medical College are held on the third Monday of every month; the next, 18 January 2027, is worked out by counting, confirm it.
 
-### मणिपुर: 8 भर्तियाँ
+### Manipur: 8 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, कर्मचारी चयन आयोग, शिक्षा विभाग, हाई कोर्ट और इंफाल पूर्व की जिला साइट पढ़ी गई। पुलिस की 2,698 पदों की भर्ती और इंफाल के क्षेत्रीय आयुर्विज्ञान संस्थान का नोटिस मिला। स्वास्थ्य के पन्ने कुछ ही पढ़े गए।
+**Read:** the Public Service Commission, Staff Selection Commission, Education Department, High Court and the Imphal East district site were read. The police recruitment of 2,698 posts and the notice of the Regional Institute of Medical Sciences, Imphal were found. Only a few health pages were read.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| इंफाल पूर्व को छोड़कर बाकी जिले | रिपोर्टों में इनकी साइट का नाम लेकर पढ़ा जाना नहीं लिखा है | दिन में दोबारा |
-| आँगनवाड़ी और महिला-बाल विकास | राज्य या विभाग का सिर्फ पहला पन्ना पढ़ा गया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| जवाहरलाल नेहरू आयुर्विज्ञान संस्थान, इंफाल | साइट का पता नहीं मिला | फोन से पूछना |
-| इंफाल नगर निगम | अपनी साइट या उस पर नोटिस नहीं मिला | फोन से पूछना |
-| ग्रामीण आजीविका मिशन | साइट का पता नहीं मिला | फोन से पूछना |
-| स्वास्थ्य विभाग और स्वास्थ्य मिशन | सिर्फ कुछ पन्ने पढ़े गए | दिन में दोबारा |
-| मणिपुर विश्वविद्यालय | सिर्फ पहला पन्ना या एक सूची पढ़ी गई | दिन में दोबारा |
+| The districts other than Imphal East | The reports do not say by name that their sites were read | Again later in the day |
+| Anganwadi and Women and Child Development | Only the first page of the state or department was read | Again later in the day, otherwise ask by phone |
+| Jawaharlal Nehru Institute of Medical Sciences, Imphal | The site address was not found | Ask by phone |
+| Imphal Municipal Corporation | No own site or notices on it were found | Ask by phone |
+| Rural livelihood mission | The site address was not found | Ask by phone |
+| Health Department and health mission | Only a few pages were read | Again later in the day |
+| Manipur University | Only the first page or one list was read | Again later in the day |
 
-**नज़र रखें:**
-- पुलिस के 2,698 पदों की अंतिम तारीख 31 दिसंबर 2026 है; पुलिस की अपनी साइट एक रिपोर्ट में चार बार नहीं खुली, इसलिए तारीख एक बार फिर देख लें।
+**Keep watch:**
+- The last date of the 2,698 police posts is 31 December 2026; the police's own site did not open four times in one report, so check the date once more.
 
-### सिक्किम: 7 भर्तियाँ
+### Sikkim: 7 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, हाई कोर्ट, शिक्षा विभाग, पंचायत विभाग और राज्य का रोज़गार समाचार पन्ना पढ़ा गया। गंगटोक, ग्यालशिंग, नामची और सोरेंग की जिला साइटें खुलीं, पर उनकी भर्ती सूची खाली थी।
+**Read:** the Public Service Commission, High Court, Education Department, Panchayat Department and the state's employment news page were read. The district sites of Gangtok, Gyalshing, Namchi and Soreng opened, but their recruitment lists were empty.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| स्वास्थ्य विभाग (health.sikkim.gov.in) | साइट ने तीन अलग रिपोर्टों में जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| पाक्योंग जिला | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| गंगटोक नगर निगम का पुराना पता (gmcsikkim.in) | इस पते पर अब जुए की साइट है | साइट न खोलें; फोन से पूछना |
-| ग्रामीण आजीविका मिशन | साइट का पता नहीं मिला | फोन से पूछना |
-| दो सरकारी पॉलिटेक्निक (attc.skmpoly.edu.in, ccct.skmpoly.edu.in) | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| वन विभाग | साइट ने जवाब नहीं दिया | दिन में दोबारा |
+| Health Department (health.sikkim.gov.in) | The site did not respond in three separate reports | Again later in the day, otherwise ask by phone |
+| Pakyong district | The site did not respond | Again later in the day |
+| Old address of Gangtok Municipal Corporation (gmcsikkim.in) | This address now has a gambling site | Do not open the site; ask by phone |
+| Rural livelihood mission | The site address was not found | Ask by phone |
+| Two government polytechnics (attc.skmpoly.edu.in, ccct.skmpoly.edu.in) | Bad security certificate | Ask by phone |
+| Forest Department | The site did not respond | Again later in the day |
 
-### अरुणाचल प्रदेश: 6 भर्तियाँ
+### Arunachal Pradesh: 6 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग और कर्मचारी चयन बोर्ड पढ़े गए। तवांग, पापुम पारे, लोअर सुबनसिरी, वेस्ट सियांग, ईस्ट कामेंग और वेस्ट कामेंग की जिला साइटें देखी गईं। स्वास्थ्य के पन्ने कुछ ही पढ़े गए और राज्य की साइट का सिर्फ पहला पन्ना।
+**Read:** the Public Service Commission and Staff Selection Board were read. The district sites of Tawang, Papum Pare, Lower Subansiri, West Siang, East Kameng and West Kameng were checked. Only a few health pages were read, and only the first page of the state's site.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| महिला एवं बाल विकास विभाग, जहाँ आँगनवाड़ी के नोटिस आते हैं (wcd.arunachal.gov.in) | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| ग्रामीण आजीविका मिशन | एक पता नहीं मिला, दूसरे से सुरक्षित संपर्क नहीं बना | फोन से पूछना |
-| शिक्षा विभाग (education.arunachal.gov.in) | सुरक्षा प्रमाणपत्र खराब | दिन में दोबारा, नहीं तो फोन से पूछना |
-| नए जिले: बिचोम, केई पान्योर, लेपारादा, लोअर सियांग और पक्के केसांग | इनकी कोई चलती साइट नहीं मिली; इनके पुराने जिलों की साइट पढ़ी गई | अभी कुछ नहीं |
-| राज्य की मुख्य साइट (arunachal.gov.in) | आखिरी कोशिश में साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| ईटानगर नगर निगम | अपनी साइट या उस पर नोटिस नहीं मिला | फोन से पूछना |
-| राज्य विश्वविद्यालय (apu.ac.in) और राजीव गांधी विश्वविद्यालय | पहले का पता नहीं मिला; दूसरे का सिर्फ एक पन्ना पढ़ा गया | दिन में दोबारा |
+| Women and Child Development Department, where Anganwadi notices come (wcd.arunachal.gov.in) | Bad security certificate | Ask by phone |
+| Rural livelihood mission | One address was not found, no secure connection could be made with the other | Ask by phone |
+| Education Department (education.arunachal.gov.in) | Bad security certificate | Again later in the day, otherwise ask by phone |
+| New districts: Bichom, Keyi Panyor, Lepa-Rada, Lower Siang and Pakke Kessang | No working site of these was found; the sites of their old districts were read | Nothing for now |
+| State's main site (arunachal.gov.in) | The site did not respond on the last attempt | Again later in the day |
+| Itanagar Municipal Corporation | No own site or notices on it were found | Ask by phone |
+| State university (apu.ac.in) and Rajiv Gandhi University | The first was not found; only one page of the second was read | Again later in the day |
 
-### दादरा-नगर हवेली और दमन-दीव: 6 भर्तियाँ
+### Dadra and Nagar Haveli and Daman and Diu: 6 recruitments
 
-**पढ़ा गया:** प्रशासन की मुख्य साइट की भर्ती सूची पढ़ी गई और उसके चारों नोटिस हमारी सूची में हैं। दादरा-नगर हवेली और दीव की जिला साइटें भी पढ़ी गईं। सिलवासा के एक सरकारी कॉलेज और दीव के स्वास्थ्य मिशन के नोटिस भी मिले थे।
+**Read:** the recruitment list of the administration's main site was read and all four of its notices are in our list. The district sites of Dadra and Nagar Haveli and Diu were also read. Notices of a government college in Silvassa and of Diu's health mission had also been found.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| सिलवासा नगर परिषद (smcdnh.in) | साइट ने जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| दमन की जिला साइट | एक पता खाली आया, दूसरे ने जवाब नहीं दिया; उसकी जगह प्रशासन की मुख्य साइट पढ़ी गई | दिन में दोबारा |
-| दमन नगर परिषद | पहला पन्ना खुला, पर नौकरी की कोई कड़ी नहीं मिली | फोन से पूछना |
-| पंचायत, गाँव और आँगनवाड़ी के नोटिस | पंचायत या गाँव की कोई साइट खोली ही नहीं गई | दिन में दोबारा, नहीं तो फोन से पूछना |
+| Silvassa Municipal Council (smcdnh.in) | The site did not respond | Again later in the day, otherwise ask by phone |
+| Daman district site | One address came up empty, the other did not respond; the administration's main site was read instead | Again later in the day |
+| Daman Municipal Council | The first page opened, but no job link was found | Ask by phone |
+| Panchayat, village and Anganwadi notices | No Panchayat or village site was opened at all | Again later in the day, otherwise ask by phone |
 
-### लद्दाख: 4 भर्तियाँ
+### Ladakh: 4 recruitments
 
-**पढ़ा गया:** लेह और कारगिल की जिला साइटें, लद्दाख प्रशासन की साइट, अधीनस्थ सेवा चयन बोर्ड के दो बड़े विज्ञापन और आँगनवाड़ी विभाग का पन्ना पढ़ा गया। कारगिल का नगर निकाय भी देखा गया। अग्निशमन और जेल की भर्ती 8 नवंबर 2026 को पूरी हो चुकी है।
+**Read:** the district sites of Leh and Kargil, the Ladakh Administration's site, two big advertisements of the Subordinate Services Selection Board and the Anganwadi department page were read. Kargil's municipal body was also checked. The Fire Service and Jail recruitment was over on 8 November 2026.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| स्वास्थ्य विभाग (health.ladakh.gov.in) | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| राष्ट्रीय स्वास्थ्य मिशन, लद्दाख (nhmladakh.in) | साइट ने रोका | आप ब्राउज़र में खोलकर देखें |
-| लद्दाख विश्वविद्यालय (uol.ac.in) | साइट ने जवाब नहीं दिया | दिन में दोबारा |
-| नए जिले: चांगथांग, द्रास, नुब्रा, सांकू, शाम और जांस्कर | इनकी अपनी साइट नहीं मिली; लेह और कारगिल की साइट पढ़ी गई | अभी कुछ नहीं |
-| गाँव और ब्लॉक के नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Health Department (health.ladakh.gov.in) | The site did not respond | Again later in the day |
+| National Health Mission, Ladakh (nhmladakh.in) | The site blocked | Open it in your browser and check |
+| University of Ladakh (uol.ac.in) | The site did not respond | Again later in the day |
+| New districts: Changthang, Drass, Nubra, Sankoo, Sham and Zanskar | Their own sites were not found; the sites of Leh and Kargil were read | Nothing for now |
+| Village and block notices | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- अधीनस्थ सेवा चयन बोर्ड ने बताया है कि दसवीं पास वालों का विज्ञापन अभी आना है; 26 दिसंबर 2026 तक वह नहीं आया था।
+**Keep watch:**
+- The Subordinate Services Selection Board has said that the advertisement for Class 10 pass candidates is still to come; it had not come up to 26 December 2026.
 
-### त्रिपुरा: 4 भर्तियाँ
+### Tripura: 4 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, शिक्षक भर्ती बोर्ड, हाई कोर्ट, स्कूल शिक्षा और महिला एवं बाल विकास विभाग की साइटें पढ़ी गईं। पंचायत विभाग, आजीविका मिशन, जनजातीय परिषद और अगरतला नगर निकाय भी देखे गए। जिला साइटें पूरे देश की बड़ी जाँच में देखी गईं।
+**Read:** the sites of the Public Service Commission, Teacher Recruitment Board, High Court, School Education and Women and Child Development Departments were read. The Panchayat Department, livelihood mission, Tribal Council and Agartala municipal body were also checked. District sites were checked in the big all-India check.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| त्रिपुरा पुलिस (tripurapolice.gov.in) | यह पता दो बार की कोशिश में नहीं मिला | फोन से पूछना |
-| त्रिपुरा विश्वविद्यालय | सिर्फ एक पन्ना पढ़ा गया; भर्ती का नोटिस अपने पते पर नहीं मिला | दिन में दोबारा, या आप ब्राउज़र में खोलकर देखें |
-| राज्य स्वास्थ्य मिशन (tripuranrhm.gov.in) और महाराजा बीर बिक्रम विश्वविद्यालय | सुरक्षा प्रमाणपत्र खराब | फोन से पूछना |
-| अगरतला का सरकारी मेडिकल कॉलेज (agmc.nic.in) और समग्र शिक्षा त्रिपुरा | साइट का सही पता नहीं मिला | फोन से पूछना |
-| राज्य सहकारी बैंक और त्रिपुरा ग्रामीण बैंक | आखिरी कोशिश में साइट का चालू पता नहीं मिला | दिन में दोबारा |
-| गाँव और ब्लॉक के छोटे नोटिस | नोटिस सिर्फ बोर्ड पर या स्थानीय अखबार में | फोन से पूछना |
+| Tripura Police (tripurapolice.gov.in) | This address was not found on two attempts | Ask by phone |
+| Tripura University | Only one page was read; the recruitment notice was not found at its address | Again later in the day, or open it in your browser and check |
+| State Health Mission (tripuranrhm.gov.in) and Maharaja Bir Bikram University | Bad security certificate | Ask by phone |
+| Agartala Government Medical College (agmc.nic.in) and Samagra Shiksha Tripura | The correct site address was not found | Ask by phone |
+| State Cooperative Bank and Tripura Gramin Bank | The working address of the site was not found on the last attempt | Again later in the day |
+| Small notices of villages and blocks | Notices only on the notice board or in the local newspaper | Ask by phone |
 
-**नज़र रखें:**
-- शिक्षक पात्रता परीक्षा 2026 के फॉर्म की तारीखें (28 दिसंबर से 5 जनवरी) 24 दिसंबर 2026 को रद्द हुईं; नई तारीख आएगी।
-- त्रिपुरा विश्वविद्यालय में 4 गैर-शिक्षण पद, नौकरी साइट के अनुसार 10 जनवरी 2027 तक; सरकारी नोटिस नहीं खुला।
-- कर्मचारी बीमा संस्था में चिकित्सा अधिकारी का इंटरव्यू 5 जनवरी 2027 को है, पर नोटिस पहले आवेदन कर चुके लोगों के लिए लगता है।
+**Keep watch:**
+- The form dates of the Teacher Eligibility Test 2026 (28 December to 5 January) were cancelled on 24 December 2026; new dates will come.
+- 4 non-teaching posts at Tripura University, up to 10 January 2027 according to a job site; the government notice did not open.
+- The Medical Officer interview at the Employees' Insurance body is on 5 January 2027, but the notice seems to be for people who have already applied.
 
-### नागालैंड: 2 भर्तियाँ
+### Nagaland: 2 recruitments
 
-**पढ़ा गया:** लोक सेवा आयोग, राज्य की साइट, आँगनवाड़ी विभाग, ग्रामीण विकास और आजीविका मिशन के पन्ने पढ़े गए, खुला कुछ नहीं मिला। फेक जिला और कोहिमा का नगर निकाय देखा गया। पुलिस सिपाही भर्ती 30 नवंबर 2026 को बंद हो चुकी है।
+**Read:** the pages of the Public Service Commission, state site, Anganwadi department, rural development and livelihood mission were read, nothing open was found. Phek district and Kohima's municipal body were checked. The Police Constable recruitment closed on 30 November 2026.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| कर्मचारी चयन बोर्ड (nssb.nagaland.gov.in) | पहले सुरक्षा प्रमाणपत्र की गड़बड़ी, फिर साइट ने जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| कार्मिक विभाग (dpar.nagaland.gov.in) | सुरक्षा प्रमाणपत्र खराब या सुरक्षित संपर्क नहीं बना | दिन में दोबारा |
-| स्वास्थ्य विभाग और राज्य का मेडिकल कॉलेज | विभाग का सुरक्षा प्रमाणपत्र खराब; कॉलेज की साइट ने जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| स्कूल शिक्षा विभाग, कृषि विभाग और जल संसाधन विभाग | साइट से सुरक्षित संपर्क नहीं बना | आप ब्राउज़र में खोलकर देखें; चेतावनी आए तो आगे न बढ़ें |
-| दीमापुर नगर परिषद | साइट ने जवाब नहीं दिया | दिन में दोबारा, नहीं तो फोन से पूछना |
-| ग्राम विकास बोर्ड | इनकी अपनी साइट या नोटिस नहीं मिले | फोन से पूछना |
-| फेक को छोड़कर बाकी जिले | रिपोर्टों में इनका नाम लेकर पढ़ा जाना नहीं लिखा है | दिन में दोबारा |
-| नागालैंड विश्वविद्यालय और वन विभाग | विश्वविद्यालय का सिर्फ एक पन्ना पढ़ा गया; वन विभाग ने जवाब नहीं दिया | दिन में दोबारा |
+| Staff Selection Board (nssb.nagaland.gov.in) | First a security certificate fault, then the site did not respond | Again later in the day, otherwise ask by phone |
+| Personnel Department (dpar.nagaland.gov.in) | Bad security certificate or no secure connection could be made | Again later in the day |
+| Health Department and the state's Medical College | The department has a bad security certificate; the college site did not respond | Again later in the day, otherwise ask by phone |
+| School Education Department, Agriculture Department and Water Resources Department | No secure connection could be made with the site | Open it in your browser and check; if a warning comes, do not go further |
+| Dimapur Municipal Council | The site did not respond | Again later in the day, otherwise ask by phone |
+| Village Development Boards | Their own sites or notices were not found | Ask by phone |
+| The districts other than Phek | The reports do not say by name that these were read | Again later in the day |
+| Nagaland University and Forest Department | Only one page of the university was read; the Forest Department did not respond | Again later in the day |
 
-### लक्षद्वीप: 2 भर्तियाँ
+### Lakshadweep: 2 recruitments
 
-**पढ़ा गया:** प्रशासन की साइट (lakshadweep.gov.in) की भर्ती सूची पढ़ी गई। उसमें दो खुले नोटिस मिले: कवरत्ती का वन स्टॉप सेंटर और स्वास्थ्य विभाग के डॉक्टर। दोनों सूची में आ चुके हैं।
+**Read:** the recruitment list of the administration's site (lakshadweep.gov.in) was read. Two open notices were found in it: the One Stop Centre of Kavaratti and doctors of the Health Department. Both are now in the list.
 
-| नहीं पढ़ा जा सका | क्यों | आगे क्या |
+| Could not be read | Why | What next |
 |---|---|---|
-| द्वीपों की पंचायतें और ग्रामीण विकास | पंचायत की कोई साइट नहीं खोली गई | फोन से पूछना |
-| पुलिस, अग्निशमन, होमगार्ड और वन विभाग | इनकी साइटें नहीं खोली गईं, सिर्फ नौकरी साइटों की सूची देखी गई | दिन में दोबारा |
+| Panchayats of the islands and rural development | No Panchayat site was opened | Ask by phone |
+| Police, Fire Service, Home Guard and Forest Department | Their sites were not opened, only the list on job sites was checked | Again later in the day |
 
-**नज़र रखें:**
-- कवरत्ती वन स्टॉप सेंटर: नोटिस में 21 जनवरी 2026 छपा है, साइट पर 21 जनवरी 2027 है; फोन से तारीख पक्की कर लें।
-- स्वास्थ्य विभाग के डॉक्टर: आवेदन गूगल फॉर्म से है और उसका पता नोटिस में साफ नहीं पढ़ा जाता; तारीख रिपोर्ट में नहीं है, फोन से पूछें।
+**Keep watch:**
+- Kavaratti One Stop Centre: the notice prints 21 January 2026, the site has 21 January 2027; confirm the date by phone.
+- Health Department doctors: application is by Google Form and its address cannot be read clearly in the notice; the date is not in the report, ask by phone.

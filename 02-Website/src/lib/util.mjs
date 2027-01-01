@@ -54,8 +54,8 @@ export function slugify(s) {
 
 /** What hacked sites get filled with: betting pages and Japanese / Chinese shop text. Neither belongs in a post or a vacancy here. */
 export const SPAM =
-  /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|कैसीनो|सट्टा|मटका|[\u3040-\u30ff\u4e00-\u9fff]/i;
-export const HI_MONTHS = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+  /casino|\bsatta\b|satta ?matka|\brummy\b|teen ?patti|1x ?bet|\bbetting\b|\u0915\u0948\u0938\u0940\u0928\u094b|\u0938\u091f\u094d\u091f\u093e|\u092e\u091f\u0915\u093e|[\u3040-\u30ff\u4e00-\u9fff]/i;
+
 
 /** True only for a real calendar date written YYYY-MM-DD. */
 export function isDate(s) {
@@ -71,17 +71,14 @@ export const lastDay = (x, today) => (isLate(x, today) ? x.lateEnd : x.applyEnd)
 export const lastKey = (x, today) => (isLate(x, today) ? 'lateEnd' : 'applyEnd');
 /** The form can no longer be filled in, not even with a late fee. */
 export const isShut = (x, today) => !!x.applyEnd && x.applyEnd < today && isDate(x.applyEnd) && !(x.lateEnd >= today && isDate(x.lateEnd)); // the plain comparison first: every page of a post asks this of all the others
-export function dateHi(s) {
-  if (!isDate(s)) return String(s ?? '');
-  const [y, m, d] = s.split('-').map(Number);
-  return `${d} ${HI_MONTHS[m - 1]} ${y}`;
-}
 export const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function dateEn(s) {
   if (!isDate(s)) return String(s ?? '');
   const [y, m, d] = s.split('-').map(Number);
   return `${d} ${EN_MONTHS[m - 1]} ${y}`;
 }
+/** Letters of Indian scripts: since 2 January 2027 every text of the project is English. */
+export const INDIAN = /[\u0900-\u0dff]/;
 /** Today's date in India, whatever the clock zone of the computer that builds the site. */
 export const todayIST = (now = new Date()) => new Date(now.getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
 export const daysBetween = (from, to) => Math.round((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 864e5);
@@ -134,12 +131,10 @@ export const brief = (t, n = 155) => {
     : s
         .slice(0, n)
         .replace(/\s+\S*$/, '')
-        .replace(/[\s,;:।.-]+$/, '') + '…';
+        .replace(/[\s,;:.-]+$/, '') + '…';
 };
 export const inr = (n) => Number(n).toLocaleString('en-IN');
 
-/** ' lang="en"' for a text without a single Hindi letter, so that a screen reader does not read English with a Hindi voice. */
-export const langOf = (t) => raw(/[a-z]{3}/i.test(t) && !/[\u0900-\u097f]/.test(t) ? ' lang="en"' : '');
 /** Every site name written anywhere in a text, linked or not. */
 export const plainHosts = (text) => [
   ...new Set(
@@ -148,3 +143,10 @@ export const plainHosts = (text) => [
       .match(/[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/g) ?? [],
   ),
 ];
+
+/** An address of a website or an e-mail inside a text: it keeps its small letters. */
+const ADDRESS = String.raw`(?:https?:\/\/)?(?:[\w.+-]+@)?\.?(?:[a-z0-9-]+\.)+(?:in|com|org|net|edu|me|gov|nic|mil)\b(?:\/[^\s<"]*)?`;
+/** Every Word Begins With A Capital Letter (the owner's wish of 2 January 2027). On the pages style.css does it; this is for titles, which have no style. */
+export const eachWord = (t) => String(t).replace(/\S+/g, (w) => (new RegExp(ADDRESS).test(w) ? w : w.replace(/^([^\p{L}\p{N}]*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())));
+/** Marks the addresses in the visible text of a page, so that the capital letters of style.css leave them alone. */
+export const keepAddresses = (page) => page.replace(/>([^<]*\.[a-z][^<]*)</g, (_, t) => `>${t.replace(new RegExp(ADDRESS, 'g'), '<span class="lc">$&</span>')}<`);

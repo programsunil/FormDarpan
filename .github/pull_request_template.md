@@ -1,10 +1,10 @@
-## क्या बदला · What changed
+## What Changed
 
-## कैसे जाँचा · How it was checked
+## How It Was Checked
 
-- [ ] `node tools/run-tests.mjs` passes
-- [ ] New logic has a test
-- [ ] Facts match the official notice (link it here)
-- [ ] No packages, trackers, keys or personal data added
+- [ ] `node tools/run-tests.mjs` Passes
+- [ ] New Logic Has A Test
+- [ ] Facts Match The Official Notice (Link It Here)
+- [ ] No Packages, Trackers, Keys Or Personal Data Added
 
-## क्या नहीं जाँचा · Not checked
+## Not Checked

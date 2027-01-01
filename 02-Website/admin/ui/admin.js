@@ -5,6 +5,9 @@ let csrf = '',
   dirty = false,
   current = null,
   stash = null;
+/** An address, a file name or a code inside a text keeps its small letters; admin.css begins every other word with a capital one. */
+const CODE = /(\S*(?:https?:|[a-z0-9]\.(?:in|com|org|net|dev|mjs|bat|json|md|txt|pdf|html)\b|[a-z]-[a-z0-9-]*\d)\S*)/,
+  small = (t) => t.split(CODE).map((x, i) => (i % 2 ? Object.assign(document.createElement('span'), { className: 'lc', textContent: x }) : x)).filter((x) => x !== '');
 const h = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -13,7 +16,7 @@ const h = (tag, props = {}, ...kids) => {
     else if (k in e && k !== 'list') e[k] = v;
     else e.setAttribute(k, v === true ? '' : v);
   }
-  e.append(...kids.flat(3).filter((x) => x !== null && x !== undefined && x !== false));
+  e.append(...kids.flat(3).filter((x) => x !== null && x !== undefined && x !== false).flatMap((x) => (typeof x === 'string' && tag !== 'option' ? small(x) : x)));
   return e;
 };
 let tt;
@@ -52,15 +55,15 @@ async function call(name, body) {
       ? {}
       : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(body) },
   ).catch(() => {
-    throw new Error('पैनल से जुड़ाव टूट गया। काली विंडो खुली है या नहीं, देखें; बंद हो तो 1-admin-kholen.bat दोबारा चलाएँ।');
+    throw new Error('The connection to the panel is lost. See whether the black window is open; if it is closed, run 1-admin-kholen.bat again.');
   });
-  const j = await r.json().catch(() => ({ error: 'जवाब नहीं मिला' }));
+  const j = await r.json().catch(() => ({ error: 'No answer' }));
   if (r.status === 401 && !['login', 'hello'].includes(name)) {
     if (dirty && current) stash = current();
     dirty = false;
-    gate('समय पूरा हो गया। फिर से लॉगिन करें।' + (stash ? ' आपका अधूरा काम सुरक्षित है, यह पेज बंद न करें।' : ''));
+    gate('The time is over. Log in again.' + (stash ? ' Your unfinished work is safe, do not close this page.' : ''));
   }
-  if (!r.ok) throw new Error(j.error || 'गड़बड़ी');
+  if (!r.ok) throw new Error(j.error || 'trouble');
   beside(j.notice);
   return j;
 }
@@ -85,7 +88,7 @@ function beside(m) {
             mine.remove();
           },
         },
-        'पढ़ लिया',
+        'I have read it',
       ),
     ),
   ));
@@ -136,7 +139,7 @@ const field = (label, input, hint) =>
   h('div', { className: 'f' }, h('label', {}, label, hint && h('span', { className: 'hint' }, hint), input));
 const copy = async (t) => {
   await navigator.clipboard.writeText(t);
-  toast('कॉपी हो गया');
+  toast('Copied');
 };
 addEventListener('beforeunload', (e) => {
   if (dirty) e.preventDefault();
@@ -168,10 +171,10 @@ function maker(...inputs) {
             show.textContent = p;
             show.setAttribute('role', 'status');
             hint.textContent =
-              'दोनों खानों में भर दिया है। इसे अभी कागज़ पर लिख लें, लकीरों (-) के साथ; आगे बढ़ने पर यह दोबारा नहीं दिखेगा। फोटो न खींचें, किसी चैट में न लिखें।';
+              'It is filled in both boxes. Write it on paper now, with the dashes (-); it is not shown again after you go on. Do not take a photo and do not write it in any chat.';
           },
         },
-        'मज़बूत पासवर्ड बना दो',
+        'Make a strong password',
       ),
       show,
       hint,
@@ -182,7 +185,7 @@ function maker(...inputs) {
   return box;
 }
 function gate(msg) {
-  const pw = h('input', { type: 'password', autocomplete: 'current-password', required: true, autofocus: true, placeholder: 'Enter your password', 'aria-label': 'Password पासवर्ड' }),
+  const pw = h('input', { type: 'password', autocomplete: 'current-password', required: true, autofocus: true, placeholder: 'Enter your password', 'aria-label': 'Password' }),
     code = h('input', {
       className: 'otp-input',
       inputMode: 'numeric',
@@ -190,7 +193,7 @@ function gate(msg) {
       required: true,
       maxLength: 20,
       placeholder: '000000 or recovery code',
-      'aria-label': 'Authenticator Code 6 अंकों का कोड',
+      'aria-label': 'Authenticator Code (6 digits)',
     });
   const eye = h(
     'button',
@@ -221,7 +224,7 @@ function gate(msg) {
           'div',
           { className: 'gate-logo' },
           h('div', { className: 'gate-mark', 'aria-hidden': 'true' }, 'FD'),
-          h('div', {}, h('div', { className: 'gate-name' }, 'FormDarpan'), h('div', { className: 'gate-name-hi' }, 'फॉर्म दर्पण · Admin Console')),
+          h('div', {}, h('div', { className: 'gate-name' }, 'FormDarpan'), h('div', { className: 'gate-name-hi' }, 'Admin Console')),
         ),
         h('div', { className: 'gate-pill' }, h('span', { className: 'gate-dot' }), 'Local Workstation Only'),
         h(
@@ -232,7 +235,7 @@ function gate(msg) {
           h('li', {}, h('b', {}, 'Offline Recovery'), '10 single-use backup codes if your phone changes.'),
         ),
       ),
-      h('div', { className: 'gate-aside-foot' }, 'सरकारी भर्ती, एडमिट कार्ड और रिजल्ट पोर्टल'),
+      h('div', { className: 'gate-aside-foot' }, 'Portal for government jobs, Admit Card and Result'),
     );
   const showForgot = (focusTab = '') => {
     app.replaceChildren(
@@ -247,17 +250,17 @@ function gate(msg) {
             'div',
             { className: 'gate-main' },
             h('h1', {}, 'Account Recovery'),
-            h('p', { className: 'gate-sub' }, 'पासवर्ड या फोन रीसेट · No posts or data are lost'),
+            h('p', { className: 'gate-sub' }, 'Reset password or phone · No posts or data are lost'),
             h(
               'div',
               { className: 'fp-box', style: focusTab === 'phone' ? 'border-color:var(--link)' : '' },
-              h('h2', {}, 'Lost or Changed Phone? · फोन खो गया या बदल गया?'),
+              h('h2', {}, 'Lost or Changed Phone?'),
               h('p', {}, 'Enter any one of your 10 saved Recovery Codes directly in the Authenticator Code field on Sign In.'),
             ),
             h(
               'div',
               { className: 'fp-box', style: focusTab === 'pw' ? 'border-color:var(--link)' : '' },
-              h('h2', {}, 'Forgot Password? · पासवर्ड भूल गए?'),
+              h('h2', {}, 'Forgot Password?'),
               h(
                 'ol',
                 {},
@@ -266,7 +269,7 @@ function gate(msg) {
                 h('li', {}, 'Run 1-admin-kholen.bat to set a new password and scan a new QR code.'),
               ),
             ),
-            h('button', { type: 'button', className: 'main gate-btn', onclick: () => gate(msg) }, '← Back to Sign In · वापस लॉगिन पर जाएँ'),
+            h('button', { type: 'button', className: 'main gate-btn', onclick: () => gate(msg) }, '← Back to Sign In'),
           ),
         ),
       ),
@@ -283,7 +286,7 @@ function gate(msg) {
           onsubmit: act(async () => {
             const r = await call('login', { password: pw.value, code: code.value });
             csrf = r.csrf;
-            if (r.recoveryLeft < 3) toast(`सिर्फ ${r.recoveryLeft} रिकवरी कोड बचे हैं`, true);
+            if (r.recoveryLeft < 3) toast(`Only ${r.recoveryLeft} recovery codes are left`, true);
             await home();
           }),
         },
@@ -292,14 +295,14 @@ function gate(msg) {
           'div',
           { className: 'gate-main' },
           h('h1', {}, 'Sign In'),
-          h('p', { className: msg ? 'wrn' : 'gate-sub' }, msg || 'एडमिन पैनल में लॉगिन करें'),
+          h('p', { className: msg ? 'wrn' : 'gate-sub' }, msg || 'Log in to the admin panel'),
           h(
             'div',
             { className: 'gate-field' },
             h(
               'div',
               { className: 'lbl-row' },
-              h('label', {}, 'Password', h('span', { className: 'lbl-hi' }, 'पासवर्ड')),
+              h('label', {}, 'Password'),
               h('button', { type: 'button', className: 'link-btn', tabIndex: -1, onclick: () => showForgot('pw') }, 'Forgot password?'),
             ),
             h('div', { className: 'pw-box' }, pw, eye),
@@ -310,13 +313,13 @@ function gate(msg) {
             h(
               'div',
               { className: 'lbl-row' },
-              h('label', {}, 'Authenticator Code', h('span', { className: 'lbl-hi' }, '6 अंकों का कोड')),
+              h('label', {}, 'Authenticator Code (6 digits)'),
               h('button', { type: 'button', className: 'link-btn', tabIndex: -1, onclick: () => showForgot('phone') }, 'Lost phone?'),
             ),
             code,
           ),
-          h('button', { className: 'main gate-btn' }, 'Sign In · लॉगिन करें'),
-          h('div', { className: 'gate-foot' }, 'Want to change your password? Update it inside the Security tab after signing in. · लॉगिन के बाद सुरक्षा टैब से पासवर्ड बदलें।'),
+          h('button', { className: 'main gate-btn' }, 'Sign In'),
+          h('div', { className: 'gate-foot' }, 'Want to change your password? Update it inside the Security tab after signing in.'),
         ),
       ),
     ),
@@ -344,27 +347,27 @@ function setup(msg) {
         {
           className: 'box gate-card',
           onsubmit: act(async () => {
-            if (pw.value !== pw2.value) throw new Error('दोनों पासवर्ड अलग हैं');
+            if (pw.value !== pw2.value) throw new Error('The two passwords are different');
             if (refused && sc.value === refused)
-              throw new Error('यही कोड अभी गलत निकला है। काली विंडो से मिलाकर ठीक करें; कुल 10 मौके मिलते हैं।');
+              throw new Error('This very code was wrong just now. Compare it with the black window and correct it; you get 10 tries in total.');
             const r = await call('setup-start', { code: sc.value, password: pw.value }).catch((e) => {
-              if (/सेटअप कोड गलत/.test(e.message)) refused = sc.value;
+              if (/setup code is wrong/.test(e.message)) refused = sc.value;
               throw e;
             });
             setup2(r);
           }),
         },
-        h('h1', {}, 'पहली बार का सेटअप'),
-        h('p', msg ? { className: 'wrn' } : {}, msg || 'पहला कदम: अपना पासवर्ड बनाएँ।'),
-        field('सेटअप कोड', sc, handed ? 'अपने आप भर गया है, इसे छेड़ना नहीं है।' : 'काली विंडो में SETUP CODE के आगे लिखा है'),
+        h('h1', {}, 'First-time setup'),
+        h('p', msg ? { className: 'wrn' } : {}, msg || 'First step: make your password.'),
+        field('Setup code', sc, handed ? 'It is filled in by itself, do not touch it.' : 'It is written in the black window after SETUP CODE'),
         maker(pw, pw2),
         field(
-          'नया पासवर्ड',
+          'New password',
           pw,
-          'ऊपर वाला बटन दबाएँ, या अपना लिखें: कम से कम 12 अक्षर, चार-पाँच बेमेल शब्द; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।',
+          'Press the button above, or write your own: at least 12 letters, four or five words that do not belong together; names, gods, slogans or counting are not allowed.',
         ),
-        field('वही पासवर्ड दोबारा', pw2),
-        h('button', { className: 'main' }, 'आगे बढ़ें'),
+        field('The same password again', pw2),
+        h('button', { className: 'main' }, 'Go on'),
       ),
     ),
   );
@@ -372,7 +375,7 @@ function setup(msg) {
 function setup2(r) {
   const code = h('input', { inputMode: 'numeric', autocomplete: 'one-time-code', required: true, maxLength: 6 }),
     ok = h('input', { type: 'checkbox', required: true });
-  const img = h('img', { className: 'qr', alt: 'QR कोड' });
+  const img = h('img', { className: 'qr', alt: 'QR code' });
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(r.qr);
   app.replaceChildren(
     h(
@@ -385,9 +388,9 @@ function setup2(r) {
           onsubmit: act(async () => {
             // After 30 minutes or too many wrong codes this page is dead; going back to the start is the only way on.
             const x = await call('setup-finish', { code: code.value }).catch((e) => {
-              if (/फिर से शुरू/.test(e.message)) {
+              if (/Start the setup again/.test(e.message)) {
                 setup(
-                  'समय निकल गया या बहुत बार गलत कोड डला। फिर से शुरू करें: कागज़ पर लिखे रिकवरी कोड काट दें और मोबाइल ऐप से "Portal Admin" हटा दें। अब सब नए बनेंगे।',
+                  'The time is over or a wrong code was entered too often. Start again: cross out the recovery codes on the paper and remove "Portal Admin" from the mobile app. Everything will now be made new.',
                 );
                 return null;
               }
@@ -398,20 +401,20 @@ function setup2(r) {
             loginMade();
           }),
         },
-        h('h1', {}, 'दूसरा कदम: फोन जोड़ें'),
-        h('p', { className: 'wrn' }, 'लॉगिन अभी नहीं बना है। सबसे नीचे का हरा बटन "सेटअप पूरा करें" दबाने पर ही बनेगा।'),
-        h('p', {}, 'फोन में Google Authenticator (या ऐसा कोई ऐप) खोलें, + दबाएँ और यह QR स्कैन करें।'),
+        h('h1', {}, 'Second step: connect the phone'),
+        h('p', { className: 'wrn' }, 'The login is not made yet. It is made only when you press the green button "Finish setup" at the very bottom.'),
+        h('p', {}, 'Open Google Authenticator (or a similar app) on the phone, press + and scan this QR.'),
         img,
-        h('p', { className: 'hint' }, 'स्कैन न हो तो यह लिखें: ', h('b', {}, r.secret.replace(/(.{4})/g, '$1 '))),
-        h('p', {}, h('b', {}, 'रिकवरी कोड: '), 'फोन खो जाए तो इनसे लॉगिन होगा। हर कोड एक बार चलता है। कागज़ पर लिख लें।'),
+        h('p', { className: 'hint' }, 'If it cannot be scanned, type this: ', h('b', {}, r.secret.replace(/(.{4})/g, '$1 '))),
+        h('p', {}, h('b', {}, 'Recovery codes: '), 'If the phone is lost, you log in with these. Each code works once. Write them on paper.'),
         h(
           'ul',
           { className: 'codes' },
           r.codes.map((c) => h('li', {}, c)),
         ),
-        h('p', {}, h('label', { className: 'ck' }, ok, 'मैंने रिकवरी कोड कागज़ पर लिख लिए')),
-        field('ऐप में "Portal Admin" के नीचे दिख रहा 6 अंकों का कोड', code),
-        h('button', { className: 'main' }, 'सेटअप पूरा करें'),
+        h('p', {}, h('label', { className: 'ck' }, ok, 'I have written the recovery codes on paper')),
+        field('The 6-digit code shown under "Portal Admin" in the app', code),
+        h('button', { className: 'main' }, 'Finish setup'),
       ),
     ),
   );
@@ -425,10 +428,10 @@ function loginMade() {
       h(
         'div',
         { className: 'box', role: 'status' },
-        h('h1', {}, 'लॉगिन बन गया'),
-        h('p', { className: 'fine' }, 'सेटअप पूरा हुआ और सहेज लिया गया।'),
-        h('p', {}, 'अब पैनल खोलने पर हर बार दो चीज़ें लगेंगी: कागज़ पर लिखा पासवर्ड और फोन वाला 6 अंकों का कोड।'),
-        h('p', {}, h('b', {}, 'अगला काम: '), 'सेटिंग में अपना नाम, शहर और ईमेल भरें। यही साइट पर छपेगा।'),
+        h('h1', {}, 'The login is made'),
+        h('p', { className: 'fine' }, 'The setup is finished and saved.'),
+        h('p', {}, 'From now on, opening the panel always needs two things: the password on the paper and the 6-digit code from the phone.'),
+        h('p', {}, h('b', {}, 'Next task: '), 'Fill in your name, city and email in Settings. They will be printed on the site.'),
         h(
           'button',
           {
@@ -439,10 +442,10 @@ function loginMade() {
               go('settings', settings);
             }),
           },
-          'नाम और शहर भरें',
+          'Fill in name and city',
         ),
         ' ',
-        h('button', { type: 'button', onclick: act(home) }, 'पैनल खोलें'),
+        h('button', { type: 'button', onclick: act(home) }, 'Open the panel'),
       ),
     ),
   );
@@ -450,20 +453,20 @@ function loginMade() {
 
 /* ---------- frame ---------- */
 const TABS = [
-  ['today', 'आज', 'Today', today],
-  ['posts', 'पोस्ट', 'Posts', posts],
-  ['vacancies', 'भर्ती सूची', 'Vacancies', vacancies],
-  ['notices', 'नए नोटिस', 'New Notices', notices],
-  ['trash', 'हटाई हुई', 'Trash', trash],
-  ['site', 'साइट बनाएँ और भेजें', 'Build & Publish', sitePage],
-  ['settings', 'सेटिंग', 'Settings', settings],
-  ['safety', 'सुरक्षा और बैकअप', 'Security & Backup', safety],
+  ['today', 'Today', today],
+  ['posts', 'Posts', posts],
+  ['vacancies', 'Job list', vacancies],
+  ['notices', 'New notices', notices],
+  ['trash', 'Deleted', trash],
+  ['site', 'Build and send the site', sitePage],
+  ['settings', 'Settings', settings],
+  ['safety', 'Security and backup', safety],
 ];
 let main;
 /** Leaving a form with "yes, throw it away" also empties its copy in the browser. Only a form with `current` has one; what a power cut left of another form stays. */
 function go(id, fn, ...a) {
   if (dirty) {
-    if (!confirm('बदलाव सेव नहीं हुए हैं। छोड़ दें? जो लिखा था वह मिट जाएगा।')) return;
+    if (!confirm('The changes are not saved. Leave? What you wrote will be lost.')) return;
     if (current) clearDesk();
   }
   dirty = false;
@@ -493,12 +496,12 @@ async function home() {
         'div',
         { className: 'bar-brand' },
         h('div', { className: 'bar-mark', 'aria-hidden': 'true' }, 'FD'),
-        h('h1', {}, S.site.name, h('span', { className: 'bar-en' }, 'FormDarpan · Admin')),
+        h('h1', {}, S.site.name, h('span', { className: 'bar-en' }, 'Admin')),
       ),
       h(
         'nav',
         { className: 'tabs' },
-        TABS.map(([id, t, en, fn]) =>
+        TABS.map(([id, t, fn]) =>
           h(
             'button',
             {
@@ -510,7 +513,6 @@ async function home() {
               }),
             },
             t,
-            h('span', { className: 'tab-en' }, en),
           ),
         ),
       ),
@@ -520,15 +522,14 @@ async function home() {
           type: 'button',
           className: 'bar-out',
           onclick: act(async () => {
-            if ((dirty || readDesk()) && !confirm('बदलाव सेव नहीं हुए हैं। छोड़ दें? जो लिखा था वह मिट जाएगा।')) return;
+            if ((dirty || readDesk()) && !confirm('The changes are not saved. Leave? What you wrote will be lost.')) return;
             dirty = false;
             clearDesk();
             await call('logout', {});
-            gate('लॉगआउट हो गया। Signed out.');
+            gate('Signed out.');
           }),
         },
-        'लॉगआउट',
-        h('span', { className: 'tab-en' }, 'Sign Out'),
+        'Logout',
       ),
     ),
     main,
@@ -538,7 +539,7 @@ async function home() {
     const x = stash;
     stash = null;
     again(x);
-    toast('आपका अधूरा काम वापस आ गया। अब सेव कर लें।');
+    toast('Your unfinished work is back. Save it now.');
   }
 }
 
@@ -572,10 +573,10 @@ const farewell = (p, title, after, yes) =>
     const to = h(
       'select',
       {},
-      h('option', { value: '' }, 'कहीं नहीं ("पेज नहीं मिला" दिखे)'),
-      list('इसी भर्ती की पोस्ट', of(posts.filter(kin))),
-      list('सूचियाँ', Object.entries(S.goals ?? {})),
-      list('दूसरी छपी हुई पोस्ट', of(posts.filter((x) => !kin(x)))),
+      h('option', { value: '' }, 'Nowhere (shows "Page not found")'),
+      list('Posts of the same recruitment', of(posts.filter(kin))),
+      list('Lists', Object.entries(S.goals ?? {})),
+      list('Other published posts', of(posts.filter((x) => !kin(x)))),
     );
     const box = h(
       'dialog',
@@ -591,14 +592,14 @@ const farewell = (p, title, after, yes) =>
       h(
         'p',
         {},
-        'यह पोस्ट छप चुकी है। हटाने के बाद Google, WhatsApp और दूसरी जगह के इसके पुराने लिंक खोलने वालों को "पेज नहीं मिला" दिखेगा, जब तक आप नीचे कोई दूसरा पेज न चुनें।',
+        'This post was already published. After you remove it, people who open its old links from Google, WhatsApp and other places will see "Page not found", until you choose another page below.',
       ),
       h(
         'p',
         {},
-        'भर्ती रद्द हुई हो तो हटाएँ नहीं: "यह भर्ती रद्द हो गई" पर निशान लगाकर "बदलाव छापें" दबाएँ। तब पेज रहेगा और ऊपर "भर्ती रद्द" लिखा आएगा। तारीख निकल गई हो तो भी हटाने की ज़रूरत नहीं।',
+        'If the recruitment was cancelled, do not remove it: tick "This recruitment was cancelled" and press "Publish changes". Then the page stays and says "Recruitment cancelled" at the top. If the date has passed, you do not need to remove it either.',
       ),
-      field('पुराना लिंक खोलने वाले कहाँ पहुँचें', to, 'इसी भर्ती का दूसरा पेज हो तो उसे चुनें। मेल का पेज न हो तो "कहीं नहीं" ही ठीक है।'),
+      field('Where should people who open the old link go', to, 'If there is another page for the same recruitment, choose it. If no page fits, "Nowhere" is fine.'),
       h('p', {}, after),
       h(
         'div',
@@ -615,7 +616,7 @@ const farewell = (p, title, after, yes) =>
           },
           yes,
         ),
-        h('button', { type: 'button', onclick: () => box.close() }, 'रहने दें'),
+        h('button', { type: 'button', onclick: () => box.close() }, 'Leave it'),
       ),
     );
     app.append(box);
@@ -623,10 +624,10 @@ const farewell = (p, title, after, yes) =>
   });
 
 /* ---------- today ---------- */
-const when = (t) => new Date(t).toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' });
+const when = (t) => new Date(t).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 const saveBackup = async () => {
   const r = await call('backup', {});
-  toast(`बैकअप बन गया: ${r.files} फाइलें। ${r.second}`, !!r.problem);
+  toast(`Backup made: ${r.files} files. ${r.second}`, !!r.problem);
   S = await call('state');
 };
 /** Last sending and last live check, in words. */
@@ -637,54 +638,54 @@ function onlineWords(T) {
       h(
         'p',
         { className: 'hint' },
-        'साइट अभी इंटरनेट पर नहीं भेजी गई है। जब तक आप खुद न भेजें, यह सामान्य है; आपका काम इसी कंप्यूटर में सुरक्षित है।',
+        'The site has not been sent to the internet yet. This is normal until you send it yourself; your work is safe on this computer.',
       ),
     ];
-  const ask = '"भेजने वाला पन्ना" खोलकर "लाइव साइट जाँचें" दबाएँ (भेजने के करीब दो मिनट बाद)।';
+  const ask = 'Open the "Sending page" and press "Check Live Site" (about two minutes after sending).';
   // Until the real address has passed once, nobody knows here whether the domain is connected: both ways are named.
   const both = [
     h(
       'p',
       {},
-      'डोमेन (असली पता) अभी नहीं जुड़ा है तो परीक्षण वाला पता जाँचें। 02-Website फोल्डर में ऊपर पते वाली पट्टी में powershell लिखकर Enter दबाएँ और यह चलाएँ, "कुछ-नाम" की जगह अपना नाम डालकर (पूरा तरीका 03-Hosting की दूसरी गाइड में, "पूर्वाभ्यास"):',
+      'If the domain (real address) is not connected yet, check the trial address. In the 02-Website folder, type powershell in the address bar at the top, press Enter and run this, with your own name in place of "some-name" (the full way is in the second guide of 03-Hosting, "rehearsal"):',
     ),
-    h('pre', {}, 'node --import ./src/lib/black-window.mjs tools/check-live.mjs --base https://कुछ-नाम.pages.dev'),
-    h('p', {}, 'होस्टिंग Hostinger की हो तो परीक्षण वाला पता .pages.dev की जगह .hostingersite.com पर खत्म होता है।'),
-    h('p', {}, 'डोमेन जुड़ चुका है तो ' + ask),
+    h('pre', {}, 'node tools/check-live.mjs --base https://some-name.pages.dev'),
+    h('p', {}, 'If the hosting is Hostinger, the trial address ends with .hostingersite.com instead of .pages.dev.'),
+    h('p', {}, 'If the domain is already connected, ' + ask),
   ];
   return [
     h(
       'p',
       {},
       sent
-        ? `आखिरी बार भेजी: ${when(sent.at)} (${sent.pages} पेज, ${sent.posts} पोस्ट)`
-        : 'आखिरी बार कब भेजी, इसका रिकॉर्ड इस कंप्यूटर पर नहीं मिला।',
+        ? `Last sent: ${when(sent.at)} (${sent.pages} pages, ${sent.posts} posts)`
+        : 'No record was found on this computer of when it was last sent.',
     ),
     c &&
       h(
         'p',
         { className: !c.ok ? (trialOk ? 'wrn' : 'err') : due && !trialOk ? '' : 'fine' },
-        `आखिरी लाइव जाँच: ${when(c.at)}${c.trial ? `, परीक्षण वाले पते पर (${c.trial})` : ''}: ${c.ok ? `सब ठीक (${c.looked} पेज और फाइलें)` : `गड़बड़ी मिली (${c.bad})`}${c.before ? '। यह पिछली बार भेजने से पहले की है' : ''}।`,
+        `Last live check: ${when(c.at)}${c.trial ? `, on the trial address (${c.trial})` : ''}: ${c.ok ? `all fine (${c.looked} pages and files)` : `trouble found (${c.bad})`}${c.before ? '. This is from before the last sending' : ''}.`,
       ),
     trialOk &&
       h(
         'p',
         {},
-        `परीक्षण वाला पता ठीक है। असली पते${/CHANGE-ME/.test(S.site.url) ? '' : ` (${S.site.url.replace(/^https:\/\//, '')})`} की जाँच डोमेन जुड़ने के बाद होगी, अभी कुछ नहीं करना है। डोमेन जुड़ चुका हो तो "भेजने वाला पन्ना" खोलकर "लाइव साइट जाँचें" दबाएँ।`,
+        `The trial address is fine. The real address${/CHANGE-ME/.test(S.site.url) ? '' : ` (${S.site.url.replace(/^https:\/\//, '')})`} will be checked after the domain is connected, nothing to do now. If the domain is already connected, open the "Sending page" and press "Check Live Site".`,
       ),
     trialOk
       ? !c.ok &&
         h(
           'p',
           {},
-          'असली पता खुला ही नहीं। डोमेन अभी नहीं जुड़ा है तो यह डोमेन जुड़ने से पहले सामान्य है। जुड़ चुका है तो जाँच एक बार और चलाएँ।',
+          'The real address did not open at all. If the domain is not connected yet, this is normal before the domain is connected. If it is connected, run the check once more.',
         )
       : c && !c.ok && !c.before
         ? [
             h(
               'p',
               { className: 'wrn' },
-              'दोबारा जाँचें: ' + (passed ? ask : 'नीचे के दो में से अपना तरीका चुनें।') + ' फिर भी गड़बड़ी आए तो वहीं लिखा नतीजा पढ़ें।',
+              'Check again: ' + (passed ? ask : 'Choose your way from the two below.') + ' If there is still trouble, read the result written there.',
             ),
             !passed && both,
           ]
@@ -692,15 +693,15 @@ function onlineWords(T) {
             h(
               'p',
               { className: 'wrn' },
-              'भेजने के बाद असली साइट की जाँच बाकी है। ' + (passed ? ask : 'नीचे के दो में से अपना तरीका चुनें।'),
+              'After sending, the check of the real site is still to be done. ' + (passed ? ask : 'Choose your way from the two below.'),
             ),
             !passed && both,
           ],
-    !c && !sent && h('p', { className: 'wrn' }, 'लाइव जाँच का भी रिकॉर्ड नहीं मिला। ' + ask),
+    !c && !sent && h('p', { className: 'wrn' }, 'No record of a live check was found either. ' + ask),
   ];
 }
 async function today() {
-  const box = h('div', {}, h('p', { className: 'hint' }, 'देख रहे हैं…'));
+  const box = h('div', {}, h('p', { className: 'hint' }, 'Looking…'));
   main.append(box);
   const T = await call('today');
   S.today = T.today;
@@ -748,16 +749,16 @@ async function today() {
               h(
                 'li',
                 {},
-                h('button', { type: 'button', className: 'sm', onclick: act(() => open(p.slug)) }, 'खोलें'),
+                h('button', { type: 'button', className: 'sm', onclick: act(() => open(p.slug)) }, 'Open'),
                 h('span', {}, p.title, say && h('span', { className: 'hint' }, say(p))),
               ),
             ),
         ),
-      l.length > 12 && h('p', { className: 'hint' }, `और ${l.length - 12}, "पोस्ट" में देखें`),
+      l.length > 12 && h('p', { className: 'hint' }, `and ${l.length - 12} more, see "Posts"`),
     );
   const days = (d) => {
       const n = until(d);
-      return n === 0 ? 'आज आखिरी दिन' : `${n} दिन बाकी`;
+      return n === 0 ? 'last day today' : `${n} ${n === 1 ? 'day' : 'days'} left`;
     },
     L = T.links;
   const desk = readDesk();
@@ -770,12 +771,12 @@ async function today() {
           h(
             'p',
             { className: 'wrn' },
-            `एक अधूरा काम रखा है: "${(desk.vac ? desk.vac.titleHi || desk.vac.title : desk.post.shortTitle || desk.post.title) || 'बिना नाम का'}" (${new Date(desk.at).toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' })})`,
+            `An unfinished work is kept: "${(desk.vac ? desk.vac.title : desk.post.shortTitle || desk.post.title) || 'without a name'}" (${new Date(desk.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })})`,
           ),
           h(
             'div',
             { className: 'acts' },
-            h('button', { type: 'button', className: 'main', onclick: () => again(desk) }, 'वापस लाएँ'),
+            h('button', { type: 'button', className: 'main', onclick: () => again(desk) }, 'Bring back'),
             h(
               'button',
               {
@@ -785,7 +786,7 @@ async function today() {
                   go('today', today);
                 },
               },
-              'फेंक दें',
+              'Throw away',
             ),
           ),
         ),
@@ -796,7 +797,7 @@ async function today() {
             h(
               'p',
               { className: 'err' },
-              `${T.broken.length} पोस्ट की फाइल टूटी है: ${T.broken.join('; ')}। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ।`,
+              `The file of ${T.broken.length} posts is damaged: ${T.broken.join('; ')}. Bring the old version back with "5-backup-wapas-layen.bat".`,
             ),
           )
         : '',
@@ -804,20 +805,20 @@ async function today() {
         h(
           'div',
           { className: 'box' },
-          h('h2', {}, 'बैकअप में गड़बड़ी'),
+          h('h2', {}, 'Trouble with the backup'),
           T.trouble.own && h('p', { className: 'err' }, T.trouble.own),
           T.trouble.own &&
             h(
               'p',
               {},
-              'क्या करें: ऊपर किसी फाइल का नाम लिखा हो तो पहले उसे ठीक करें या content फोल्डर से हटाएँ। वरना देखें कि डिस्क में जगह है। फिर नीचे का बटन दबाएँ।',
+              'What to do: if the name of a file is written above, first correct it or remove it from the content folder. Otherwise see that the disk has space. Then press the button below.',
             ),
           T.trouble.second && h('p', { className: 'wrn' }, T.trouble.second),
           T.trouble.second &&
             h(
               'p',
               {},
-              `क्या करें: पेन ड्राइव लगाएँ और देखें कि उसमें ${S.prefs.backupDir} फोल्डर है। पता बदल गया हो तो "सेटिंग" में ठीक करें। फिर नीचे का बटन दबाएँ।`,
+              `What to do: plug in the USB stick and see that it has the folder ${S.prefs.backupDir}. If the address has changed, correct it in "Settings". Then press the button below.`,
             ),
           h(
             'button',
@@ -829,19 +830,19 @@ async function today() {
                 go('today', today);
               }),
             },
-            'अभी बैकअप बनाएँ',
+            'Make a backup now',
           ),
         ),
       T.trouble?.late &&
         h(
           'div',
           { className: 'box' },
-          h('h2', {}, 'पेन ड्राइव पर नई कॉपी का समय'),
+          h('h2', {}, 'Time for a new copy on the USB stick'),
           h('p', {}, T.trouble.late),
           h(
             'p',
             {},
-            `क्या करें: पेन ड्राइव लगाएँ और "8-poori-copy-USB.bat" चलाएँ। "बन गई" लिखा आए तब यहाँ "मैंने कॉपी बना ली" दबाएँ, फिर पेन ड्राइव निकाल लें। जगह: ${S.prefs.backupDir}`,
+            `What to do: plug in the USB stick and run "8-poori-copy-USB.bat". When it says that the copy is made, press "I have made the copy" here, then take the USB stick out. Place: ${S.prefs.backupDir}`,
           ),
           h(
             'button',
@@ -849,29 +850,29 @@ async function today() {
               type: 'button',
               onclick: act(async () => {
                 if ((await call('today')).trouble.late)
-                  throw new Error('नई कॉपी अभी नहीं दिखी। पेन ड्राइव लगी रहने दें, देखें कि कॉपी इसी जगह बनी है: ' + S.prefs.backupDir);
+                  throw new Error('A new copy is not seen yet. Leave the USB stick in, see that the copy was made in this very place: ' + S.prefs.backupDir);
                 go('today', today);
               }),
             },
-            'मैंने कॉपी बना ली',
+            'I have made the copy',
           ),
         ),
       h(
         'div',
         { className: 'box accent-blue' },
-        h('h2', {}, 'भर्ती सूची: ', roll(h('span', {}, T.open.toLocaleString('en-IN')), T.open), ' खुली', h('span', { className: 'sub-en' }, 'Open Vacancies')),
+        h('h2', {}, 'Job list: ', roll(h('span', {}, T.open.toLocaleString('en-IN')), T.open), ' open'),
         h(
           'div',
           { className: 'counts' },
-          count(T.ends[0], 'आज बंद होंगी · Closing Today', 'soon', true),
-          count(T.ends[1], 'कल बंद होंगी · Tomorrow', 'soon'),
-          count(T.ends[2], '7 दिन में बंद · In 7 Days', 'soon'),
-          count(T.stale, '14 दिन से नहीं मिलाईं · Unchecked 14d+', 'old', true),
-          count(T.wrong, 'में गलती, साइट पर नहीं · Errors', 'bad', true),
-          count(T.hidden, 'छिपाई हुई · Hidden', 'hidden'),
-          count(T.over, 'की तारीख निकल गई · Expired', 'over'),
+          count(T.ends[0], 'Closing today', 'soon', true),
+          count(T.ends[1], 'Closing tomorrow', 'soon'),
+          count(T.ends[2], 'Closing in 7 days', 'soon'),
+          count(T.stale, 'Not checked for 14 days', 'old', true),
+          count(T.wrong, 'With a mistake, not on the site', 'bad', true),
+          count(T.hidden, 'Hidden jobs', 'hidden'),
+          count(T.over, 'Date has passed', 'over'),
         ),
-        h('p', { className: 'hint' }, `आज सूची में जुड़ीं: ${T.added.rows}। आज नोटिस से मिलाईं: ${T.added.checked}। (Added / Checked today)`),
+        h('p', { className: 'hint' }, `Added to the list today: ${T.added.rows}. Checked with the notice today: ${T.added.checked}.`),
         h(
           'div',
           { className: 'acts' },
@@ -885,17 +886,17 @@ async function today() {
                 editor(null, [], '');
               },
             },
-            'नई पोस्ट · New Post',
+            'New Post',
           ),
-          h('button', { type: 'button', onclick: () => vacancy({}) }, 'नई भर्ती जोड़ें · Add Vacancy'),
-          h('button', { type: 'button', onclick: () => excel() }, 'Excel से जोड़ें · Import Excel'),
+          h('button', { type: 'button', onclick: () => vacancy({}) }, 'Add Job'),
+          h('button', { type: 'button', onclick: () => excel() }, 'Import from Excel'),
         ),
       ),
       findsBox(T.finds),
       h(
         'div',
         { className: 'box accent-purple' },
-        h('h2', {}, 'पाठकों को क्या नहीं दिख रहा', h('span', { className: 'sub-en' }, 'Pending Publish')),
+        h('h2', {}, 'What readers do not see yet'),
         onlineWords(T),
         T.waiting.never
           ? ''
@@ -903,19 +904,19 @@ async function today() {
             ? h(
                 'p',
                 { className: T.waiting.gone ? 'err' : 'wrn' },
-                `${T.waiting.n} बदलाव भेजने बाकी हैं।${T.waiting.gone ? ` इनमें ${T.waiting.gone} पोस्ट आपने हटाई हैं, पर इंटरनेट पर अभी भी दिख रही हैं। तुरंत "लाइव भेजें" दबाएँ।` : ''}`,
+                `${T.waiting.n} changes are still to be sent.${T.waiting.gone ? ` Among them are ${T.waiting.gone} posts that you removed, but they can still be seen on the internet. Press "Send live" at once.` : ''}`,
               )
-            : h('p', { className: 'fine' }, 'सब भेजा जा चुका है। (All changes live)'),
-        h('button', { type: 'button', onclick: sendPage[1] }, 'भेजने वाला पन्ना · Publish Page'),
+            : h('p', { className: 'fine' }, 'Everything has been sent.'),
+        h('button', { type: 'button', onclick: sendPage[1] }, 'Sending page'),
       ),
-      T.fresh.length > 0 && list('आज छपी पोस्ट · Published Today', T.fresh, 'एक बार साइट पर खोलकर देख लें।', null, 'accent-green'),
-      list('ड्राफ्ट, जो अभी छपे नहीं · Drafts', T.drafts, 'नोटिस से मिलाकर छापें, या काम के न हों तो हटा दें।', null, 'accent-gold'),
-      list('3 दिन में बंद होने वाली पोस्ट · Closing in 3 Days', T.closing, 'आखिरी दिनों में तारीख अक्सर बढ़ती है। नोटिस पेज एक बार खोल लें।', (p) =>
+      T.fresh.length > 0 && list('Posts published today', T.fresh, 'Open them once on the site and look.', null, 'accent-green'),
+      list('Drafts, not published yet', T.drafts, 'Check them with the notice and publish them, or remove them if they are of no use.', null, 'accent-gold'),
+      list('Posts that close in 3 days', T.closing, 'The date is often extended in the last days. Open the notice page once.', (p) =>
         days(p.end), 'accent-red',
       ),
-      T.revise?.length > 0 && list('वाक्य बदलने वाली पोस्ट · Needs Text Update', T.revise, 'इनमें कोई वाक्य आज से पुराना हो गया है। बदलें, फिर अगला दिन लिखें या खाना खाली करें।', (p) => nice(p.revise), 'accent-purple'),
-      list('दोबारा मिलाने वाली पोस्ट · Recheck Needed', T.recheck, 'इन्हें 14 दिन से नोटिस से नहीं मिलाया।', (p) =>
-        p.checked ? 'पिछली बार ' + nice(p.checked) : 'कभी नहीं मिलाई', 'accent-gold',
+      T.revise?.length > 0 && list('Posts with a sentence to change', T.revise, 'A sentence in these is out of date since today. Change it, then write the next day or empty the box.', (p) => nice(p.revise), 'accent-purple'),
+      list('Posts to check again', T.recheck, 'These were not checked with the notice for 14 days.', (p) =>
+        p.checked ? 'last time ' + nice(p.checked) : 'never checked', 'accent-gold',
       ),
       h(
         'div',
@@ -923,15 +924,14 @@ async function today() {
         h(
           'h2',
           {},
-          `टूटे हुए लिंक (${L ? L.bad.length : '?'}${L?.never ? `, और ${L.never.toLocaleString('en-IN')} अभी एक बार भी नहीं देखे` : ''})`,
-          h('span', { className: 'sub-en' }, 'Broken Links'),
+          `Broken links (${L ? L.bad.length : '?'}${L?.never ? `, and ${L.never.toLocaleString('en-IN')} not looked at even once` : ''})`,
         ),
         !L
-          ? h('p', { className: 'wrn' }, 'लिंक की जाँच अभी एक बार भी नहीं हुई है।')
+          ? h('p', { className: 'wrn' }, 'The links have not been checked even once.')
           : h(
               'p',
               { className: 'hint' },
-              `पिछली जाँच ${nice(L.on)}: ${L.total} लिंक खोले।${L.skipped ? ` ${L.skipped} छूट गए।` : ''}${L.note ? ` ${L.note} को एक बार देख लें।` : ''}`,
+              `Last check ${nice(L.on)}: ${L.total} links opened.${L.skipped ? ` ${L.skipped} were left out.` : ''}${L.note ? ` Look at ${L.note} once.` : ''}`,
             ),
         L &&
           L.bad.length > 0 &&
@@ -942,7 +942,7 @@ async function today() {
               h(
                 'li',
                 {},
-                h('button', { type: 'button', className: 'sm', onclick: () => visit(b.url) }, 'लिंक देखें'),
+                h('button', { type: 'button', className: 'sm', onclick: () => visit(b.url) }, 'See link'),
                 h('span', {}, b.at, h('span', { className: 'hint' }, b.m)),
               ),
             ),
@@ -952,25 +952,25 @@ async function today() {
           {
             type: 'button',
             onclick: act(async (e) => {
-              toast('लिंक खोलकर देख रहे हैं, करीब दो मिनट लगेंगे। जितने हो सके उतने देखे जाएँगे, पहले वे जो सबसे पुराने हैं।');
+              toast('The links are being opened, it takes about two minutes. As many as possible are looked at, those not checked for the longest time first.');
               const r = await call('check-links', {});
-              toast(r.ok ? 'जाँच पूरी हुई' : 'जाँच पूरी हुई, कुछ लिंक ठीक करने हैं', !r.ok);
+              toast(r.ok ? 'The check is finished' : 'The check is finished, some links must be corrected', !r.ok);
               go('today', today);
             }),
           },
-          L?.never ? `अगले लिंक जाँचें (${L.never.toLocaleString('en-IN')} बाकी)` : 'लिंक जाँचें',
+          L?.never ? `Check the next links (${L.never.toLocaleString('en-IN')} left)` : 'Check links',
         ),
       ),
       h(
         'div',
         { className: 'box accent-green' },
-        h('h2', {}, 'बैकअप', h('span', { className: 'sub-en' }, 'Backup Status')),
+        h('h2', {}, 'Backup'),
         h(
           'p',
           !T.trouble?.own && T.backup >= T.today ? { className: 'fine' } : { className: 'wrn' },
-          T.backup ? `पिछला बैकअप: ${nice(T.backup)}` : 'अभी कोई बैकअप नहीं है। "सुरक्षा और बैकअप" में बनाएँ।',
+          T.backup ? `Last backup: ${nice(T.backup)}` : 'There is no backup yet. Make one in "Security and backup".',
         ),
-        !S.prefs.backupDir && h('p', { className: 'hint' }, 'दूसरी जगह (पेन ड्राइव) की कॉपी अभी नहीं बनती। "सेटिंग" में फोल्डर बताएँ।'),
+        !S.prefs.backupDir && h('p', { className: 'hint' }, 'No copy is made in the second place (USB stick) yet. Name the folder in "Settings".'),
       ),
     ].filter(Boolean),
   );
@@ -979,33 +979,33 @@ async function today() {
 /* ---------- new notices of the district sites ---------- */
 const NV = { view: 'new', state: '', q: '', n: 50, y: 0 };
 const FIND = {
-  new: 'नए, पढ़ने बाकी',
-  after: 'रिजल्ट, सूची और परीक्षा वाले',
-  listed: 'जिनकी भर्ती हमारी सूची में है',
-  done: 'जो आपने हटाए',
-  over: 'जो साइट से हट चुके',
+  new: 'New, still to read',
+  after: 'With result, list and exam',
+  listed: 'Their job is in our list',
+  done: 'Removed by you',
+  over: 'Gone from the site',
 };
 const findWords = (r) =>
   r.all
-    ? `साइटें पढ़ी जा रही हैं: ${r.all} में से ${r.done}, अब तक ${r.found} नए नोटिस। आप बाकी काम करते रहें, बस काली विंडो बंद न करें।`
-    : 'काम शुरू हो रहा है…';
+    ? `The sites are being read: ${r.done} of ${r.all}, ${r.found} new notices so far. You can go on with other work, only do not close the black window.`
+    : 'The work is starting…';
 function findsBox(f) {
   if (!f) return '';
   const old = f.on && Date.now() - Date.parse(f.on) > 2 * 864e5;
   return h(
     'div',
     { className: 'box accent-gold' },
-    h('h2', {}, `जिलों के नए नोटिस (${f.n})`, h('span', { className: 'sub-en' }, 'District Notices')),
+    h('h2', {}, `New notices of the districts (${f.n})`),
     f.running
       ? h('p', { className: 'hint' }, findWords(f.running))
       : f.on
         ? h(
             'p',
             { className: old ? 'wrn' : 'hint' },
-            `पिछली बार ढूँढे: ${when(f.on)}।${f.unread ? ` ${f.all} में से ${f.unread} साइटें पढ़ी नहीं जा सकीं।` : ''}${f.partly ? ` ${f.partly} अधूरी पढ़ी गईं।` : ''}`,
+            `Last searched: ${when(f.on)}.${f.unread ? ` ${f.unread} of ${f.all} sites could not be read.` : ''}${f.partly ? ` ${f.partly} were read only in part.` : ''}`,
           )
-        : h('p', { className: 'wrn' }, 'जिलों की साइटें अभी एक बार भी पूरी नहीं पढ़ी गईं।'),
-    f.last && h('p', { className: 'err' }, 'पिछली खोज पूरी नहीं हुई: ' + f.last),
+        : h('p', { className: 'wrn' }, 'The sites of the districts have not been read completely even once.'),
+    f.last && h('p', { className: 'err' }, 'The last search was not finished: ' + f.last),
     h(
       'button',
       {
@@ -1015,12 +1015,12 @@ function findsBox(f) {
           go('notices', notices);
         },
       },
-      f.n ? 'नोटिस देखें' : 'पन्ना खोलें',
+      f.n ? 'See notices' : 'Open page',
     ),
   );
 }
 async function notices() {
-  const box = h('div', {}, h('p', { className: 'wait' }, 'नोटिस खुल रहे हैं…'));
+  const box = h('div', {}, h('p', { className: 'wait' }, 'The notices are opening…'));
   main.append(box);
   const L = S.lists;
   let R = await call('notices');
@@ -1030,7 +1030,7 @@ async function notices() {
       h(
         'div',
         { className: 'box' },
-        h('p', { className: 'err' }, 'जिलों की साइटों वाली फाइल (district-sites.json) नहीं मिली। पूरा प्रोजेक्ट दोबारा कॉपी करें।'),
+        h('p', { className: 'err' }, 'The file with the district sites (district-sites.json) was not found. Copy the whole project again.'),
       ),
     );
     return;
@@ -1054,13 +1054,13 @@ async function notices() {
         draw();
       },
     });
-  const vw = h('select', { 'aria-label': 'कौन से नोटिस' }),
-    st = h('select', { 'aria-label': 'राज्य' }),
+  const vw = h('select', { 'aria-label': 'Which notices' }),
+    st = h('select', { 'aria-label': 'State' }),
     q = h('input', {
       type: 'search',
       value: NV.q,
-      placeholder: 'जिला या नोटिस के शब्द से खोजें',
-      'aria-label': 'जिला या नोटिस के शब्द से खोजें',
+      placeholder: 'Search by district or by a word of the notice',
+      'aria-label': 'Search by district or by a word of the notice',
     });
   const reload = async () => {
       R = await call('notices');
@@ -1071,11 +1071,11 @@ async function notices() {
     const ids = l.map((x) => x.id);
     await call('notices-mark', { ids, done });
     toast(
-      done ? (ids.length > 1 ? `${ids.length} नोटिस हटाए।` : 'हटा दिया।') : 'वापस आ गया।',
+      done ? (ids.length > 1 ? `${ids.length} notices removed.` : 'Removed.') : 'It is back.',
       false,
       done
         ? [
-            'वापस लाएँ',
+            'Bring back',
             async () => {
               await call('notices-mark', { ids, done: false });
               await reload();
@@ -1107,53 +1107,53 @@ async function notices() {
           {},
           h('b', {}, x.place + (x.body ? ' ' + x.body : '')),
           `, ${L.STATES[x.state] ?? x.state}`,
-          x.again && h('span', { className: 'hint' }, 'पहले से देखे नोटिस में नई फाइल जुड़ी है'),
+          x.again && h('span', { className: 'hint' }, 'A new file was added to a notice you have already seen'),
         ),
         h('p', {}, x.title),
         x.more &&
-          h('details', { open: x.title.length < 60 }, h('summary', {}, 'साइट पर लिखा विवरण'), h('p', { className: 'hint' }, x.more)),
+          h('details', { open: x.title.length < 60 }, h('summary', {}, 'Description on the site'), h('p', { className: 'hint' }, x.more)),
         h(
           'p',
           { className: 'hint' },
           [
-            x.start && `साइट पर डाला: ${nice(x.start)}`,
-            x.down && `साइट से हटेगा: ${nice(x.down)} (यह आवेदन की आखिरी तारीख नहीं है)`,
-            `हमें मिला: ${nice(x.found)}`,
-            x.longer && `${nice(x.longer)} को दिखा कि इसका समय बढ़ा है`,
+            x.start && `Put on the site: ${nice(x.start)}`,
+            x.down && `Goes off the site: ${nice(x.down)} (this is not the Last Date to apply)`,
+            `Found by us: ${nice(x.found)}`,
+            x.longer && `Seen on ${nice(x.longer)} that its time was extended`,
           ]
             .filter(Boolean)
-            .join('। '),
+            .join('. '),
         ),
         x.ask &&
           h(
             'p',
             { className: 'wrn' },
-            `${x.ask} लिंक लगाने से पहले अनुमति माँगती है। भर्ती बनाएँगे तो अनुमति मिलने तक वह ऑनलाइन नहीं जाएगी।`,
+            `${x.ask} asks for permission before anybody links to it. If you add the job, it will not go online until the permission is there.`,
           ),
-        x.strange > 0 && h('p', { className: 'wrn' }, `इसके ${x.strange} लिंक किसी अनजान या असुरक्षित साइट के हैं, इसलिए यहाँ नहीं दिखाए।`),
+        x.strange > 0 && h('p', { className: 'wrn' }, `${x.strange} of its links are of an unknown or unsafe site, so they are not shown here.`),
         x.row &&
           h(
             'p',
             { className: x.again ? 'wrn' : 'fine' },
             x.again
-              ? `इसकी भर्ती हमारी सूची में है (${x.row})। देखें कि नई फाइल से तारीख या पद तो नहीं बदले।`
-              : `हमारी सूची में है: ${x.row}`,
+              ? `Its job is in our list (${x.row}). See whether the new file has changed the date or the posts.`
+              : `It is in our list: ${x.row}`,
           ),
       ),
       h(
         'div',
         { className: 'mini' },
-        x.links.map((u, i) => btn(x.links.length > 1 ? `फाइल ${i + 1}` : 'नोटिस खोलें', () => visit(u))),
-        x.page && x.page !== x.links[0] && btn('साइट की सूची', () => visit(x.page)),
-        !x.row && btn('भर्ती बनाएँ', () => make(x)),
+        x.links.map((u, i) => btn(x.links.length > 1 ? `File ${i + 1}` : 'Open notice', () => visit(u))),
+        x.page && x.page !== x.links[0] && btn('List of the site', () => visit(x.page)),
+        !x.row && btn('Add job', () => make(x)),
         !have(x) &&
           (x.done
             ? btn(
-                'वापस लाएँ',
+                'Bring back',
                 act(() => mark([x], false)),
               )
             : btn(
-                'काम का नहीं',
+                'Of no use',
                 act(() => mark([x], true)),
               )),
       ),
@@ -1168,7 +1168,7 @@ async function notices() {
       ),
     );
     st.replaceChildren(
-      h('option', { value: '' }, 'सभी राज्य'),
+      h('option', { value: '' }, 'All states'),
       ...states.map((s) =>
         h('option', { value: s, selected: s === NV.state }, `${L.STATES[s] ?? s} (${all.filter((x) => x.state === s).length})`),
       ),
@@ -1184,14 +1184,14 @@ async function notices() {
       h(
         'div',
         { className: 'box' },
-        h('h2', {}, 'जिलों के नए नोटिस'),
+        h('h2', {}, 'New notices of the districts'),
         h(
           'p',
           {},
-          'यह सूची सिर्फ बताती है कि जिले की सरकारी साइट पर कुछ नया आया है। इनमें से कुछ भी अपने आप वेबसाइट पर नहीं जाता। नोटिस खोलकर पढ़ें; काम का हो तो "भर्ती बनाएँ" दबाएँ, वरना "काम का नहीं"।',
+          'This list only tells that something new has come on the official site of a district. Nothing from it goes to the website by itself. Open and read the notice; if it is useful, press "Add job", otherwise "Of no use".',
         ),
-        R.broken && h('p', { className: 'err' }, 'नए नोटिस की फाइल खराब है। "अभी ढूँढें" दबाएँ, नई बन जाएगी।'),
-        R.last && h('p', { className: 'err' }, 'पिछली खोज पूरी नहीं हुई: ' + R.last),
+        R.broken && h('p', { className: 'err' }, 'The file with the new notices is damaged. Press "Search now", a new one will be made.'),
+        R.last && h('p', { className: 'err' }, 'The last search was not finished: ' + R.last),
         (R.notes ?? []).map((m) => h('p', { className: 'wrn' }, m)),
         R.running
           ? h('p', { className: 'wrn' }, findWords(R.running))
@@ -1199,18 +1199,18 @@ async function notices() {
               'p',
               { className: R.on ? 'hint' : 'wrn' },
               R.on
-                ? `पिछली बार ढूँढे: ${when(R.on)}। ${R.all} में से ${R.read} साइटें पढ़ी गईं${R.partly ? `, इनमें ${R.partly} अधूरी` : ''}।${R.never ? ` ${R.never} अभी एक बार भी नहीं पढ़ीं।` : ''}`
-                : 'साइटें अभी एक बार भी पूरी नहीं पढ़ी गईं। "अभी ढूँढें" दबाएँ; करीब 15 मिनट लगेंगे।',
+                ? `Last searched: ${when(R.on)}. ${R.read} of ${R.all} sites were read${R.partly ? `, ${R.partly} of them only in part` : ''}.${R.never ? ` ${R.never} have not been read even once.` : ''}`
+                : 'The sites have not been read completely even once. Press "Search now"; it takes about 15 minutes.',
             ),
         h(
           'div',
           { className: 'acts' },
           !R.running &&
             btn(
-              'अभी ढूँढें',
+              'Search now',
               act(async () => {
                 await call('notices-find', {});
-                toast('ढूँढना शुरू हुआ। करीब 15 मिनट लगेंगे, आप दूसरा काम करते रहें।');
+                toast('The search has started. It takes about 15 minutes, you can do other work.');
                 await reload();
                 follow();
               }),
@@ -1226,35 +1226,35 @@ async function notices() {
                 const on = e.target.checked;
                 await call('notices-auto', { on });
                 R.auto = on;
-                toast(on ? 'रोज़ पैनल खुलते ही अपने आप ढूँढेगा।' : 'अब सिर्फ बटन दबाने पर ढूँढेगा।');
+                toast(on ? 'It will search by itself every day when the panel opens.' : 'Now it searches only when you press the button.');
               }),
             }),
-            'रोज़ पैनल खुलते ही अपने आप ढूँढे',
+            'Search by itself every day when the panel opens',
           ),
         ),
         (R.trouble.length > 0 || R.missing.length > 0) &&
           h(
             'details',
             {},
-            h('summary', {}, 'कौन सी साइटें नहीं पढ़ी जा सकीं'),
-            h('p', { className: 'hint' }, 'इन जिलों में नया नोटिस हो सकता है जो यहाँ न दिखे। ज़रूरत हो तो साइट खुद खोलकर देखें।'),
+            h('summary', {}, 'Which sites could not be read'),
+            h('p', { className: 'hint' }, 'These districts may have a new notice that is not shown here. If needed, open the site yourself and look.'),
             R.trouble.map((t) => h('p', {}, h('b', {}, `${t.why} (${t.names.length}): `), t.names.join(', '))),
-            R.missing.length > 0 && h('p', {}, h('b', {}, `इनकी साइट का पता नहीं मिला (${R.missing.length}): `), R.missing.join(', ')),
+            R.missing.length > 0 && h('p', {}, h('b', {}, `The address of their site was not found (${R.missing.length}): `), R.missing.join(', ')),
           ),
       ),
     );
     sum.textContent = l.length
-      ? `${l.length} नोटिस${l.length > shown.length ? `, इनमें से ${shown.length} दिख रहे हैं` : ''}`
+      ? `${l.length} notices${l.length > shown.length ? `, ${shown.length} of them are shown` : ''}`
       : NV.view === 'new' && !NV.q && !NV.state
-        ? 'अभी पढ़ने के लिए कोई नया नोटिस नहीं है।'
-        : 'यहाँ कुछ नहीं है।';
+        ? 'There is no new notice to read now.'
+        : 'There is nothing here.';
     acts.replaceChildren(
       ...(['new', 'after'].includes(NV.view) && shown.length > 1
         ? [
             btn(
-              `दिख रहे ${shown.length} को एक साथ हटाएँ`,
+              `Remove the ${shown.length} shown at once`,
               act(async () => {
-                if (confirm(`${shown.length} नोटिस इस सूची से हट जाएँगे। "जो आपने हटाए" में मिलते रहेंगे। हटाएँ?`)) await mark(shown, true);
+                if (confirm(`${shown.length} notices will go out of this list. You still find them in "Removed by you". Remove?`)) await mark(shown, true);
               }),
             ),
           ]
@@ -1262,7 +1262,7 @@ async function notices() {
     );
     body.replaceChildren(h('ul', { className: 'todo' }, shown.map(item)));
     more.hidden = l.length <= shown.length;
-    more.textContent = 'और दिखाएँ';
+    more.textContent = 'Show more';
   }
   const follow = () => {
     if (R.running)
@@ -1316,50 +1316,50 @@ async function trash() {
       go('trash', trash);
     });
   const T = await call('trash'),
-    when = (d) => new Date(d).toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+    when = (d) => new Date(d).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
     table = (rows, none) =>
       rows.length ? h('div', { className: 'tw' }, h('table', {}, h('tbody', {}, rows))) : h('p', { className: 'hint' }, none);
   box.append(
     h(
       'div',
       { className: 'box accent-red' },
-      h('h2', {}, 'हटाई हुई पोस्ट', h('span', { className: 'sub-en' }, 'Deleted Posts')),
+      h('h2', {}, 'Deleted posts'),
       h(
         'p',
         { className: 'hint' },
-        'यहाँ से कुछ भी अपने-आप नहीं मिटता। एक दिन से पुरानी पोस्ट ड्राफ्ट बनकर लौटती है, ताकि तारीखें देखकर ही छपे।',
+        'Nothing is erased from here by itself. A post older than one day comes back as a draft, so that it is published only after looking at the dates.',
       ),
       table(
         T.posts.map((x) =>
           h(
             'tr',
             {},
-            h('td', {}, x.title, h('span', { className: 'hint' }, x.slug)),
+            h('td', {}, x.title, h('span', { className: 'hint lc' }, x.slug)),
             h('td', {}, when(x.at)),
             h(
               'td',
               {},
               x.there
-                ? h('span', { className: 'hint' }, 'इसी पते की पोस्ट मौजूद है')
+                ? h('span', { className: 'hint' }, 'A post with the same address exists')
                 : h(
                     'button',
                     {
                       type: 'button',
                       className: 'sm',
-                      onclick: back('posts', x, (r) => (r.draft ? 'पोस्ट ड्राफ्ट बनकर लौट आई। तारीखें देखकर छापें।' : 'पोस्ट वापस आ गई।')),
+                      onclick: back('posts', x, (r) => (r.draft ? 'The post came back as a draft. Look at the dates, then publish it.' : 'The post is back.')),
                     },
-                    'वापस लाएँ',
+                    'Bring back',
                   ),
             ),
           ),
         ),
-        'कोई पोस्ट हटाई नहीं गई है।',
+        'No post has been deleted.',
       ),
     ),
     h(
       'div',
       { className: 'box accent-gold' },
-      h('h2', {}, 'सूची से हटाई हुई भर्तियाँ', h('span', { className: 'sub-en' }, 'Deleted Vacancies')),
+      h('h2', {}, 'Jobs removed from the list'),
       table(
         T.vacancies.map((x) =>
           h(
@@ -1368,8 +1368,8 @@ async function trash() {
             h(
               'td',
               {},
-              x.titles.join('; ') + (x.n > x.titles.length ? ` और ${x.n - x.titles.length}` : ''),
-              x.n > 1 && h('span', { className: 'hint' }, `एक साथ ${x.n}`),
+              x.titles.join('; ') + (x.n > x.titles.length ? ` and ${x.n - x.titles.length} more` : ''),
+              x.n > 1 && h('span', { className: 'hint' }, `${x.n} at once`),
             ),
             h('td', {}, when(x.at)),
             h(
@@ -1380,14 +1380,14 @@ async function trash() {
                 {
                   type: 'button',
                   className: 'sm',
-                  onclick: back('vacancies', x, (r) => `${r.n} भर्तियाँ सूची में वापस आईं।${r.left ? ` ${r.left} पहले से थीं।` : ''}`),
+                  onclick: back('vacancies', x, (r) => `${r.n} jobs came back to the list.${r.left ? ` ${r.left} were already there.` : ''}`),
                 },
-                x.n > 1 ? `सभी ${x.n} वापस लाएँ` : 'वापस लाएँ',
+                x.n > 1 ? `Bring all ${x.n} back` : 'Bring back',
               ),
             ),
           ),
         ),
-        'कोई भर्ती हटाई नहीं गई है।',
+        'No job has been removed.',
       ),
     ),
   );
@@ -1396,17 +1396,17 @@ async function trash() {
 /* ---------- list ---------- */
 function posts() {
   const L = S.lists,
-    q = h('input', { type: 'search', placeholder: 'नाम से छाँटें · Filter by title or slug', 'aria-label': 'नाम से छाँटें' }),
+    q = h('input', { type: 'search', placeholder: 'Filter by title or slug', 'aria-label': 'Filter by name' }),
     ty = h(
       'select',
-      { 'aria-label': 'प्रकार' },
-      h('option', { value: '' }, 'सभी प्रकार · All Types'),
+      { 'aria-label': 'Type' },
+      h('option', { value: '' }, 'All types'),
       Object.entries(L.TYPES).map(([k, t]) => h('option', { value: k }, t.hi)),
     );
   const how = h(
       'select',
-      { 'aria-label': 'कौन सी पोस्ट' },
-      Object.entries({ '': 'सब · All', draft: 'ड्राफ्ट · Draft', published: 'छपी हुई · Published', bad: 'गलती वाली · Errors', old: 'दोबारा मिलाने वाली · Recheck' }).map(([k, t]) =>
+      { 'aria-label': 'Which posts' },
+      Object.entries({ '': 'All', draft: 'Draft', published: 'Published', bad: 'With mistakes', old: 'To check again' }).map(([k, t]) =>
         h('option', { value: k }, t),
       ),
     ),
@@ -1420,7 +1420,7 @@ function posts() {
         h(
           'p',
           { className: 'wrn' },
-          `${S.broken.length} पोस्ट की फाइल टूटी है, इसलिए सूची में नहीं दिख रही: ${S.broken.join('; ')}। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ।`,
+          `The file of ${S.broken.length} posts is damaged, so they are not shown in the list: ${S.broken.join('; ')}. Bring the old version back with "5-backup-wapas-layen.bat".`,
         ),
       ),
     );
@@ -1450,28 +1450,28 @@ function posts() {
         h(
           'tr',
           {},
-          h('td', {}, h('button', { type: 'button', className: 'sm', onclick: act(() => open(p.slug)) }, 'खोलें')),
-          h('td', {}, p.title, p.sample && ' (नमूना)', h('span', { className: 'hint' }, p.slug)),
+          h('td', {}, h('button', { type: 'button', className: 'sm', onclick: act(() => open(p.slug)) }, 'Open')),
+          h('td', {}, p.title, p.sample && ' (sample)', h('span', { className: 'hint lc' }, p.slug)),
           h('td', {}, L.TYPES[p.type]?.one || '?'),
           h(
             'td',
             { className: 'st ' + (p.status === 'published' ? 'p' : 'd') },
-            p.status === 'published' ? 'छपी' : 'ड्राफ्ट',
-            p.bad ? h('span', { className: 'hint' }, `${p.bad} गलती`) : '',
+            p.status === 'published' ? 'Published' : 'Draft',
+            p.bad ? h('span', { className: 'hint' }, `${p.bad} ${p.bad === 1 ? 'mistake' : 'mistakes'}`) : '',
           ),
-          h('td', {}, p.end || '–', p.end && p.end < S.today ? h('span', { className: 'hint' }, 'बंद') : p.late ? h('span', { className: 'hint' }, 'Late Fee के साथ') : ''),
+          h('td', {}, p.end || '–', p.end && p.end < S.today ? h('span', { className: 'hint' }, 'off') : p.late ? h('span', { className: 'hint' }, 'with late fee') : ''),
           h(
             'td',
             {},
             p.checked || '–',
             p.status === 'published' && (!p.end || p.end >= S.today) && old(p.checked)
-              ? h('span', { className: 'hint' }, 'दोबारा मिलाएँ')
+              ? h('span', { className: 'hint' }, 'Check again')
               : '',
           ),
         ),
       ),
     );
-    if (!rows.length) tb.append(h('tr', {}, h('td', { colSpan: 6 }, 'यहाँ कोई पोस्ट नहीं है। "नई पोस्ट" दबाकर शुरू करें।')));
+    if (!rows.length) tb.append(h('tr', {}, h('td', { colSpan: 6 }, 'There is no post here. Press "New Post" to start.')));
   };
   q.oninput = ty.onchange = how.onchange = draw;
   draw();
@@ -1482,7 +1482,7 @@ function posts() {
       h(
         'div',
         { className: 'acts' },
-        h('button', { type: 'button', className: 'main', onclick: () => editor(null, [], '') }, 'नई पोस्ट'),
+        h('button', { type: 'button', className: 'main', onclick: () => editor(null, [], '') }, 'New post'),
         h('div', {}, q),
         h('div', {}, ty),
         h('div', {}, how),
@@ -1499,7 +1499,7 @@ function posts() {
             h(
               'tr',
               {},
-              ['', 'शीर्षक', 'प्रकार', 'हाल', 'आखिरी तारीख', 'मिलान'].map((t) => h('th', {}, t)),
+              ['', 'Title', 'Type', 'Status', 'Last Date', 'Checked'].map((t) => h('th', {}, t)),
             ),
           ),
           tb,
@@ -1542,17 +1542,17 @@ const cells = (x) =>
 // Every link has to be opened and read before a post goes out, so the button sits right under the address.
 // A link element, not window.open: this file's own open(slug) takes that name.
 const visit = (v) => {
-  if (!/^https?:\/\/[^\s]+$/i.test(v)) return toast('पहले https:// से शुरू होने वाला पता डालें', true);
+  if (!/^https?:\/\/[^\s]+$/i.test(v)) return toast('First enter an address that starts with https://', true);
   h('a', { href: v, target: '_blank', rel: 'noopener noreferrer' }).click();
 };
 const see = (u) =>
-  h('div', {}, u, h('button', { type: 'button', className: 'sm', onclick: () => visit(u.value.trim()) }, 'यह लिंक खोलकर देखें'));
+  h('div', {}, u, h('button', { type: 'button', className: 'sm', onclick: () => visit(u.value.trim()) }, 'Open this link and look'));
 /** What the automatic check says. An outside address can go on the checked list from here; `again` repeats the check. */
 const verdict = (r, again) => [
   ...r.errors.map((e) => h('p', { className: 'err' }, e)),
   ...r.warnings.map((e) => h('p', { className: 'wrn' }, e)),
   ...(!r.errors.length
-    ? [h('p', { className: 'fine' }, r.warnings.length ? 'छप सकती है। पीली बातें एक बार देख लें।' : 'सब ठीक है, छप सकती है।')]
+    ? [h('p', { className: 'fine' }, r.warnings.length ? 'It can be published. Look at the yellow points once.' : 'Everything is fine, it can be published.')]
     : []),
   ...Object.entries(r.hosts)
     .filter(([, k]) => !k)
@@ -1560,20 +1560,20 @@ const verdict = (r, again) => [
       h(
         'p',
         { className: 'wrn' },
-        `${x} सरकारी सूची में नहीं है। `,
+        `${x} is not in the official list. `,
         h(
           'button',
           {
             type: 'button',
             className: 'sm',
             onclick: act(async () => {
-              const note = prompt(`${x} आधिकारिक है, यह कहाँ से पक्का किया? (जैसे: Employment News में यही पता छपा है)`);
+              const note = prompt(`${x} is official: where did you make sure of this? (for example: the same address is printed in Employment News)`);
               if (!note) return;
               S.domains = (await call('domain', { domain: x, note })).domains;
               again();
             }),
           },
-          'जाँचकर सूची में जोड़ें',
+          'Check and add to the list',
         ),
       ),
     ),
@@ -1630,7 +1630,7 @@ function editor(p, versions, was, rev = '') {
               changed();
             },
           },
-          'हटाएँ',
+          'Remove',
         ),
       );
       rows[key].push(r);
@@ -1664,25 +1664,25 @@ function editor(p, versions, was, rev = '') {
     (d) => {
       const k = h(
           'select',
-          { 'aria-label': 'लिंक का प्रकार' },
+          { 'aria-label': 'Kind of link' },
           Object.entries(L.LINK_KINDS).map(([a, b]) => h('option', { value: a, selected: a === (d.kind || 'apply') }, b)),
         ),
-        l = one(d.label, 'नाम (खाली छोड़ सकते हैं)'),
+        l = one(d.label, 'Name (can be left empty)'),
         u = one(d.url, 'https://…', { type: 'url' }),
-        f = one(d.from, 'कब चालू होगा', { type: 'date', title: 'लिंक बाद में चालू होगा तो तारीख' });
+        f = one(d.from, 'When it will open', { type: 'date', title: 'Date, if the link opens later' });
       const also = h(
         'button',
         {
           type: 'button',
           className: 'sm',
           onclick: () => {
-            if (!u.value.trim()) return toast('पहले पता डालें', true);
+            if (!u.value.trim()) return toast('First enter the address', true);
             addSource({ name: l.value || L.LINK_KINDS[k.value], url: u.value.trim() });
             changed();
-            toast('स्रोत में भी डल गया');
+            toast('Also added to the sources');
           },
         },
-        'यही स्रोत में भी डालें',
+        'Also add this to the sources',
       );
       return {
         cls: 'l',
@@ -1690,58 +1690,58 @@ function editor(p, versions, was, rev = '') {
         get: () => ({ kind: k.value, label: l.value, url: u.value, from: f.value }),
       };
     },
-    '+ लिंक जोड़ें',
+    '+ Add link',
   );
   const sources = group(
     'sources',
     (d) => {
-      const n = one(d.name, 'नोटिस का नाम'),
+      const n = one(d.name, 'Name of the notice'),
         u = one(d.url, 'https://…', { type: 'url' }),
         on = h('input', { type: 'date', value: d.date ?? '', min: '2000-01-01', max: S.today });
       return {
         cls: 's',
-        els: [n, h('div', {}, see(u), field('नोटिस पर छपी तारीख', on, 'नोटिस में लिखी हो तभी भरें, अंदाज़े से नहीं'))],
+        els: [n, h('div', {}, see(u), field('Date printed on the notice', on, 'Fill it in only if the notice says it, do not guess'))],
         get: () => ({ name: n.value, url: u.value, date: on.value }),
       };
     },
-    '+ स्रोत जोड़ें',
+    '+ Add source',
   );
   const faq = group(
     'faq',
     (d) => {
-      const q = one(d.q, 'सवाल'),
-        a = one(d.a, 'जवाब', { area: true, rows: 2 });
+      const q = one(d.q, 'Question'),
+        a = one(d.a, 'Answer', { area: true, rows: 2 });
       return { cls: 's', els: [q, a], get: () => ({ q: q.value, a: a.value }) };
     },
-    '+ सवाल जोड़ें',
+    '+ Add question',
   );
   const practice = group(
     'practice',
     (d) => {
-      const q = one(d.q, 'सवाल', { area: true, rows: 2 }),
-        o = one((d.options || []).join('\n'), 'विकल्प, हर लाइन में एक', { area: true, rows: 4 }),
+      const q = one(d.q, 'Question', { area: true, rows: 2 }),
+        o = one((d.options || []).join('\n'), 'Options, one in each line', { area: true, rows: 4 }),
         a = h(
           'select',
-          { 'aria-label': 'सही विकल्प' },
-          h('option', { value: '' }, 'सही कौन सा?'),
-          ['पहला', 'दूसरा', 'तीसरा', 'चौथा', 'पाँचवाँ'].map((t, i) => h('option', { value: String(i), selected: d.answer === i }, t)),
+          { 'aria-label': 'Correct option' },
+          h('option', { value: '' }, 'Which one is correct?'),
+          ['First', 'Second', 'Third', 'Fourth', 'Fifth'].map((t, i) => h('option', { value: String(i), selected: d.answer === i }, t)),
         ),
-        w = one(d.why, 'सही क्यों है', { area: true, rows: 2 });
+        w = one(d.why, 'Why it is correct', { area: true, rows: 2 });
       return {
         cls: 's',
         els: [h('div', {}, q, o), h('div', {}, a, w)],
         get: () => ({ q: q.value, options: lines(o.value), answer: a.value, why: w.value }),
       };
     },
-    '+ अभ्यास प्रश्न जोड़ें',
+    '+ Add practice question',
   );
   const tables = group(
     'tables',
     (d) => {
-      const t = one(d.title, 'टेबल का नाम, जैसे: पदों का विवरण'),
+      const t = one(d.title, 'Name of the table, for example: Details of the posts'),
         b = one(
           d.head ? [d.head, ...d.rows].map((r) => (r[0] && r.at(-1) ? r.join(' | ') : `| ${r.join(' | ')} |`)).join('\n') : '',
-          'पद | संख्या | योग्यता',
+          'Post | Number | Qualification',
           { area: true, rows: 6 },
         );
       return {
@@ -1756,7 +1756,7 @@ function editor(p, versions, was, rev = '') {
         },
       };
     },
-    '+ टेबल जोड़ें',
+    '+ Add table',
   );
 
   const quals = Object.entries(L.QUALS).map(([k, q]) => {
@@ -1776,7 +1776,7 @@ function editor(p, versions, was, rev = '') {
     type: F.type.value,
     state: F.state.value,
     title: F.title.value,
-    titleHi: F.titleHi.value,
+    subtitle: F.subtitle.value,
     shortTitle: F.shortTitle.value,
     org: F.org.value,
     advtNo: F.advtNo.value,
@@ -1800,7 +1800,6 @@ function editor(p, versions, was, rev = '') {
     howTo: lines(F.howTo.value),
     documents: lines(F.documents.value),
     body: F.body.value,
-    en: { title: F.enTitle.value, org: F.enOrg.value, lead: F.enLead.value, points: lines(F.enPoints.value) },
     links: rows.links.map((r) => r.get()),
     sources: rows.sources.map((r) => r.get()),
     faq: rows.faq.map((r) => r.get()),
@@ -1819,7 +1818,7 @@ function editor(p, versions, was, rev = '') {
   });
   const changed = () => {
     dirty = true;
-    status.textContent = 'बदलाव सेव नहीं हुआ';
+    status.textContent = 'The change is not saved';
     keepDesk();
     clearTimeout(timer);
     timer = setTimeout(verify, 700);
@@ -1828,7 +1827,7 @@ function editor(p, versions, was, rev = '') {
     act(async () => {
       const to =
         p.status === 'published' && st !== 'published'
-          ? await farewell(p, 'यह पोस्ट साइट से हटाएँ?', 'पोस्ट ड्राफ्ट बनकर यहीं रहेगी और दोबारा छापी जा सकती है।', 'हाँ, साइट से हटाएँ')
+          ? await farewell(p, 'Take this post off the site?', 'The post stays here as a draft and can be published again.', 'Yes, take it off the site')
           : undefined;
       if (to === null) return;
       const note = p.status === 'published' && st === 'published' ? F.change.value : '';
@@ -1839,10 +1838,10 @@ function editor(p, versions, was, rev = '') {
       if (away || st === 'published') rebuild();
       toast(
         st === 'published'
-          ? 'पोस्ट इस कंप्यूटर की साइट में छप गई। पाठकों को "लाइव भेजें" के बाद दिखेगी।'
+          ? 'The post is published in the site on this computer. Readers will see it after "Send live".'
           : away
-            ? `इस कंप्यूटर की साइट से हटी।${r.leads ? ` पुराना लिंक अब "${wayName(r.leads)}" पर ले जाएगा।` : ''} इंटरनेट से हटाने के लिए अभी "लाइव भेजें" दबाएँ।`
-            : 'ड्राफ्ट सेव हो गया',
+            ? `It is off the site on this computer.${r.leads ? ` The old link will now lead to "${wayName(r.leads)}".` : ''} To take it off the internet, press "Send live" now.`
+            : 'The draft is saved',
         away,
         away || st === 'published' ? sendPage : undefined,
       );
@@ -1853,7 +1852,7 @@ function editor(p, versions, was, rev = '') {
   const look = act(async () => {
     const r = await call('preview', { post: { ...read(), status: 'published' }, was });
     h('a', { href: r.url, target: '_blank', rel: 'noopener' }).click();
-    toast('पेज नई खिड़की में खुला। यह सिर्फ आप देख रहे हैं।');
+    toast('The page opened in a new window. Only you can see it.');
   });
   const step = (n, t, ...k) => h('section', { className: 'box' }, h('h2', {}, `${n}. ${t}`), k);
 
@@ -1862,64 +1861,64 @@ function editor(p, versions, was, rev = '') {
     { onsubmit: (e) => e.preventDefault(), oninput: changed },
     step(
       1,
-      'बुनियादी बातें',
+      'Basic facts',
       p.odd?.length > 0 &&
         h(
           'div',
           { className: 'err' },
-          h('p', {}, 'इस पोस्ट की फाइल में ये नाम हैं, जिन्हें पैनल नहीं जानता। नीचे सही चीज़ खुद चुनें (जैसे "संभावित" का निशान), वरना वह बात पाठकों को नहीं दिखेगी:'),
+          h('p', {}, 'The file of this post has these names, which the panel does not know. Choose the correct thing below yourself (for example the mark "tentative"), otherwise readers will not see it:'),
           h(
             'ul',
             {},
             p.odd.map((x) => h('li', {}, x)),
           ),
-          h('label', { className: 'ck' }, (F.odd = h('input', { type: 'checkbox' })), 'देख लिया, सही चीज़ चुन दी'),
+          h('label', { className: 'ck' }, (F.odd = h('input', { type: 'checkbox' })), 'I have seen it, the correct thing is chosen'),
         ),
       h(
         'div',
         { className: 'g' },
         field(
-          'प्रकार',
+          'Type',
           sel('type', p.type, L.TYPES, (t) => t.hi),
         ),
         field(
-          'राज्य',
+          'State',
           sel('state', p.state, L.STATES, (t) => t),
         ),
-        field('कुल पद', inp('totalPosts', p.totalPosts, { type: 'number', min: 0 })),
+        field('Total posts', inp('totalPosts', p.totalPosts, { type: 'number', min: 0 })),
       ),
       field(
-        'शीर्षक (English शब्दों के साथ)',
+        'Title',
         inp('title', p.title, { maxLength: 140 }),
-        'लोग यही Google में लिखते हैं, जैसे: BPSC TRE 5.0 Teacher Bharti 2027 Online Form',
+        'This is what people type in Google, for example: BPSC TRE 5.0 Teacher Bharti 2027 Online Form',
       ),
-      field('हिंदी शीर्षक', inp('titleHi', p.titleHi, { maxLength: 160 })),
+      field('Subtitle', inp('subtitle', p.subtitle, { maxLength: 160 })),
       h(
         'div',
         { className: 'g' },
-        field('छोटा नाम (सूची के लिए)', inp('shortTitle', p.shortTitle, { maxLength: 80 })),
+        field('Short name (for the list)', inp('shortTitle', p.shortTitle, { maxLength: 80 })),
         field(
-          'पेज का पता (slug)',
+          'Page address (slug)',
           inp('slug', p.slug, { readOnly: locked, maxLength: 90 }),
-          locked ? 'छपने के बाद नहीं बदलता' : 'साल न डालें तो अगले साल भी यही पेज चलेगा',
+          locked ? 'It does not change after publishing' : 'If you leave the year out, the same page can be used next year too',
         ),
       ),
       h(
         'div',
         { className: 'g' },
-        field('विभाग / बोर्ड', inp('org', p.org)),
-        field('विज्ञापन संख्या', inp('advtNo', p.advtNo)),
+        field('Office / Board', inp('org', p.org)),
+        field('Notice number', inp('advtNo', p.advtNo)),
         field(
-          'भर्ती का कोड',
+          'Exam code',
           inp('exam', p.exam),
-          'जैसे ssc-gd-2027। एडमिट कार्ड और रिजल्ट में भी यही डालें, सब जुड़ जाएँगे और परीक्षा का पक्का पेज अपने-आप बनेगा',
+          'For example ssc-gd-2027. Write the same in Admit Card and Result, then all are joined and a permanent page of the exam is made by itself',
         ),
       ),
-      field('छोटी जानकारी (2-3 वाक्य, अपने शब्दों में)', inp('summary', p.summary, { area: true, rows: 3, maxLength: 600 })),
+      field('Summary (2-3 sentences, in your own words)', inp('summary', p.summary, { area: true, rows: 3, maxLength: 800 })),
       h(
         'fieldset',
         {},
-        h('legend', {}, 'योग्यता'),
+        h('legend', {}, 'Qualification'),
         h(
           'div',
           { className: 'checks' },
@@ -1933,7 +1932,7 @@ function editor(p, versions, was, rev = '') {
           'label',
           { className: 'ck' },
           (F.featured = h('input', { type: 'checkbox', checked: !!p.featured })),
-          'होम पेज के पीले डिब्बों में दिखाएँ (सबसे ज़रूरी 8)',
+          'Show it in the yellow boxes of the home page (the 8 most important)',
         ),
       ),
       h(
@@ -1943,7 +1942,7 @@ function editor(p, versions, was, rev = '') {
           'label',
           { className: 'ck' },
           (F.cancelled = h('input', { type: 'checkbox', checked: !!p.cancelled })),
-          'यह भर्ती रद्द हो गई (पेज रहेगा, पर चालू सूचियों और आवेदन बटन से हट जाएगी)',
+          'This recruitment was cancelled (the page stays, but it goes out of the open lists and loses the Apply button)',
         ),
       ),
       h(
@@ -1953,13 +1952,13 @@ function editor(p, versions, was, rev = '') {
           'label',
           { className: 'ck' },
           (F.noExam = h('input', { type: 'checkbox', checked: !!p.noExam })),
-          'इस भर्ती में लिखित परीक्षा नहीं है (चयन अंकों या इंटरव्यू से; तब "Exam आनी बाकी" नहीं लिखा आएगा)',
+          'This recruitment has no written exam (selection by marks or interview; then "Exam still to come" is not shown)',
         ),
       ),
     ),
     step(
       2,
-      'तारीखें और फीस',
+      'Dates and fee',
       h(
         'div',
         { className: 'g' },
@@ -1968,7 +1967,7 @@ function editor(p, versions, was, rev = '') {
       h(
         'fieldset',
         {},
-        h('legend', {}, 'नोटिस में "संभावित" लिखी तारीखें'),
+        h('legend', {}, 'Dates that the notice calls "tentative"'),
         h(
           'div',
           { className: 'checks' },
@@ -1976,74 +1975,62 @@ function editor(p, versions, was, rev = '') {
         ),
       ),
       field(
-        'दूसरी तारीखें',
+        'other dates',
         inp('otherDates', (p.otherDates || []).map((x) => `${x.label} | ${x.text}`).join('\n'), { area: true, rows: 2 }),
-        'हर लाइन में: नाम | तारीख या बात',
+        'In each line: name | date or text',
       ),
       field(
-        'फीस',
+        'Fee',
         inp('fees', (p.fees || []).map((x) => `${x.label} | ${x.amount}`).join('\n'), { area: true, rows: 3 }),
-        'हर लाइन में: सामान्य / OBC | ₹100',
+        'In each line: General / OBC | ₹100',
       ),
-      field('फीस की और बात', inp('feeNote', p.feeNote)),
+      field('More about the fee', inp('feeNote', p.feeNote)),
     ),
     step(
       3,
-      'उम्र',
+      'Age',
       h(
         'div',
         { className: 'g' },
-        field('न्यूनतम', inp('ageMin', p.age.min, { type: 'number', min: 0, max: 99 })),
-        field('अधिकतम (बिना छूट)', inp('ageMax', p.age.max, { type: 'number', min: 0, max: 99 })),
-        field('किस तारीख को', inp('ageOn', p.age.asOn, { type: 'date' })),
-        field('अधिकतम उम्र की तारीख (अलग हो तभी)', inp('ageMaxOn', p.age.maxOn, { type: 'date' })),
+        field('Minimum', inp('ageMin', p.age.min, { type: 'number', min: 0, max: 99 })),
+        field('Maximum (without relaxation)', inp('ageMax', p.age.max, { type: 'number', min: 0, max: 99 })),
+        field('On which date', inp('ageOn', p.age.asOn, { type: 'date' })),
+        field('Date for the maximum age (only if it is different)', inp('ageMaxOn', p.age.maxOn, { type: 'date' })),
       ),
-      field('छूट की बात', inp('ageNote', p.age.note)),
+      field('Age relaxation', inp('ageNote', p.age.note)),
     ),
     step(
       4,
-      'पद और टेबल',
-      h('p', { className: 'hint' }, 'पहली लाइन में खानों के नाम, फिर हर लाइन में एक पद। Excel से सीधे कॉपी-पेस्ट भी चलता है।'),
+      'Posts and tables',
+      h('p', { className: 'hint' }, 'First line: names of the columns, then one post in each line. You can also copy and paste straight from Excel.'),
       tables,
     ),
     step(
       5,
-      'विवरण',
-      field('चयन प्रक्रिया (हर लाइन में एक)', inp('selection', p.selection.join('\n'), { area: true })),
-      field('फॉर्म कैसे भरें (हर लाइन में एक कदम)', inp('howTo', p.howTo.join('\n'), { area: true, rows: 5 })),
-      field('कागज़ (हर लाइन में एक)', inp('documents', p.documents.join('\n'), { area: true })),
-      field('और जानकारी', inp('body', p.body, { area: true, rows: 6 }), '## से उपशीर्षक, - से सूची, **मोटा**, [नाम](https://लिंक)'),
+      'Details',
+      field('Selection process (one in each line)', inp('selection', p.selection.join('\n'), { area: true })),
+      field('How to fill the form (one step in each line)', inp('howTo', p.howTo.join('\n'), { area: true, rows: 5 })),
+      field('Documents (one in each line)', inp('documents', p.documents.join('\n'), { area: true })),
+      field('More information', inp('body', p.body, { area: true, rows: 6 }), '## for a heading, - for a list, **bold**, [name](https://link)'),
     ),
-    step(
-      '5 क',
-      'English में',
-      h(
-        'p',
-        { className: 'hint' },
-        'साइट हिंदी और English दोनों में है। तारीखें, पद, उम्र और योग्यता English में अपने-आप आती हैं; यहाँ सिर्फ बाकी बातें लिखें। जो अंक या तारीख हिंदी पोस्ट में नहीं है, वह यहाँ लिखने पर पैनल रोकेगा।',
-      ),
-      h('div', { className: 'g' }, field('शीर्षक, English में', inp('enTitle', p.en?.title)), field('विभाग, English में', inp('enOrg', p.en?.org))),
-      field('छोटी जानकारी, English में', inp('enLead', p.en?.lead, { area: true, rows: 3, maxLength: 800 })),
-      field('ज़रूरी बातें, English में (हर लाइन में एक)', inp('enPoints', (p.en?.points || []).join('\n'), { area: true, rows: 6 })),
-    ),
-    step(6, 'लिंक', h('p', { className: 'hint' }, 'असली सरकारी पता ही डालें। छोटा किया हुआ लिंक (bit.ly) नहीं चलेगा।'), links),
+    step(6, 'Links', h('p', { className: 'hint' }, 'Enter only the real official address. A shortened link (bit.ly) is not allowed.'), links),
     step(
       7,
-      'सवाल-जवाब',
+      'Questions and answers',
       faq,
-      h('h3', {}, 'अभ्यास प्रश्न'),
-      h('p', { className: 'hint' }, 'अपने बनाए सवाल ही डालें। किताब, दूसरी साइट या पुराने पेपर से उठाना मना है।'),
+      h('h3', {}, 'Practice questions'),
+      h('p', { className: 'hint' }, 'Enter only questions you made yourself. Taking them from a book, another site or old papers is forbidden.'),
       practice,
     ),
     step(
       8,
-      'स्रोत और मिलान',
-      h('p', { className: 'hint' }, 'जानकारी किस आधिकारिक नोटिस से ली, उसका लिंक। इसके बिना पोस्ट नहीं छपेगी।'),
+      'Sources and checking',
+      h('p', { className: 'hint' }, 'The link of the official notice from which the information was taken. Without it the post cannot be published.'),
       sources,
       field(
-        'आधिकारिक नोटिस से कब मिलाया',
+        'When checked with the official notice',
         inp('checkedOn', p.checkedOn, { type: 'date', max: S.today }),
-        'तारीखें, फीस, उम्र और हर लिंक खोलकर देखने के बाद ही आज की तारीख डालें',
+        'Enter the date of today only after opening and looking at the dates, fee, age and every link',
       ),
       h(
         'button',
@@ -2055,16 +2042,16 @@ function editor(p, versions, was, rev = '') {
             changed();
           },
         },
-        'आज मिलाया',
+        'Checked today',
       ),
       field(
-        'लेख दोबारा देखने का दिन',
+        'The day to read the article again',
         inp('reviseOn', p.reviseOn, { type: 'date' }),
-        'जिस दिन से लेख का कोई वाक्य पुराना हो जाएगा, जैसे "Form 1 जनवरी से खुलेगा"। उस दिन यह पोस्ट "आज" वाले पन्ने पर दिखेगी। ज़रूरत न हो तो खाली छोड़ें',
+        'The day from which a sentence of the text will be out of date, for example "The Form opens on 1 January". On that day this post is shown on the page "Today". Leave it empty if not needed',
       ),
     ),
   );
-  F.change = h('input', { placeholder: 'जैसे: आखिरी तारीख बढ़ी' });
+  F.change = h('input', { placeholder: 'For example: Last Date extended' });
   let touched = !!p.slug;
   F.slug.addEventListener('input', () => {
     touched = true;
@@ -2079,30 +2066,30 @@ function editor(p, versions, was, rev = '') {
     h(
       'div',
       { className: 'acts' },
-      h('button', { type: 'button', className: 'main', onclick: save('published') }, p.status === 'published' ? 'बदलाव छापें' : 'छापें'),
-      h('button', { type: 'button', onclick: save('draft') }, p.status === 'published' ? 'साइट से हटाकर ड्राफ्ट करें' : 'ड्राफ्ट सेव करें'),
-      h('button', { type: 'button', onclick: look }, 'देखें, कैसी दिखेगी'),
+      h('button', { type: 'button', className: 'main', onclick: save('published') }, p.status === 'published' ? 'Publish changes' : 'Publish'),
+      h('button', { type: 'button', onclick: save('draft') }, p.status === 'published' ? 'Take off the site, make it a draft' : 'Save draft'),
+      h('button', { type: 'button', onclick: look }, 'See how it will look'),
     ),
     p.status !== 'published' &&
       S.moves?.[was] &&
       h(
         'p',
         { className: 'hint' },
-        `इसका पुराना लिंक अभी "${wayName(S.moves[was])}" पर ले जाता है। पोस्ट दोबारा छापते ही यह अपने आप हट जाएगा।`,
+        `Its old link now leads to "${wayName(S.moves[was])}". When the post is published again, this is removed by itself.`,
       ),
     p.status === 'published' &&
       field(
-        'क्या बदला (लोगों को दिखेगा)',
+        'What changed (people will see it)',
         F.change,
-        'तारीख, फीस, उम्र, पद, योग्यता, टेबल या लिंक बदला हो तो एक लाइन ज़रूर लिखें। सिर्फ वर्तनी सुधारी हो तो खाली छोड़ें; तब "अपडेट" की तारीख नहीं बदलेगी।',
+        'If a date, fee, age, posts, qualification, table or link has changed, you must write one line. If you only corrected the spelling, leave it empty; then the "updated" date does not change.',
       ),
-    h('h2', {}, 'अपने-आप जाँच'),
+    h('h2', {}, 'Automatic check'),
     panel,
     !isNew &&
       h(
         'details',
         {},
-        h('summary', {}, 'और काम'),
+        h('summary', {}, 'More actions'),
         h('p', {}),
         h(
           'div',
@@ -2116,8 +2103,8 @@ function editor(p, versions, was, rev = '') {
                   type: 'button',
                   className: 'sm',
                   onclick: () => {
-                    if (dirty) return toast('पहले सेव करें', true);
-                    if (!p.exam) return toast('पहले इस पोस्ट में "भर्ती का कोड" भरकर सेव करें, तभी दोनों पोस्ट जुड़ेंगी', true);
+                    if (dirty) return toast('Save first', true);
+                    if (!p.exam) return toast('First fill in the "Exam code" in this post and save, only then the two posts are joined', true);
                     editor(
                       {
                         ...p,
@@ -2125,10 +2112,9 @@ function editor(p, versions, was, rev = '') {
                         status: 'draft',
                         slug: p.slug.replace(/-(bharti|online-form|admit-card|answer-key|result)$/, '') + '-' + t,
                         title: p.title.replace(/Online Form|Admit Card|Answer Key|Result/i, L.TYPES[t].en),
-                        titleHi: '',
+                        subtitle: '',
                         shortTitle: '',
                         summary: '',
-                        en: { title: '', org: '', lead: '', points: [] },
                         links: [],
                         sources: [],
                         faq: [],
@@ -2146,7 +2132,7 @@ function editor(p, versions, was, rev = '') {
                     changed();
                   },
                 },
-                `इसी का ${L.TYPES[t].hi} बनाएँ`,
+                `Make its ${L.TYPES[t].en}`,
               ),
             ),
           p.status === 'published' &&
@@ -2156,11 +2142,11 @@ function editor(p, versions, was, rev = '') {
                 type: 'button',
                 className: 'sm',
                 onclick: () => {
-                  if (dirty) return toast('पहले सेव करें', true);
+                  if (dirty) return toast('Save first', true);
                   share(p);
                 },
               },
-              'शेयर का संदेश और पोस्टर',
+              'Share message and poster',
             ),
           h(
             'button',
@@ -2170,8 +2156,8 @@ function editor(p, versions, was, rev = '') {
               onclick: act(async () => {
                 const live = p.status === 'published',
                   known = live || !!p.publishedOn,
-                  after = (dirty ? 'जो बदलाव सेव नहीं किए, वे मिट जाएँगे। ' : '') + 'पोस्ट "हटाई हुई" में जाएगी, वहाँ से वापस मिल सकती है।',
-                  to = known ? await farewell(p, 'यह पोस्ट हटाएँ?', after, 'हाँ, हटाएँ') : confirm(after + ' हटाएँ?') ? undefined : null;
+                  after = (dirty ? 'Changes that you have not saved will be lost. ' : '') + 'The post goes to "Deleted", you can get it back from there.',
+                  to = known ? await farewell(p, 'Remove this post?', after, 'Yes, remove') : confirm(after + ' Remove?') ? undefined : null;
                 if (to === null) return;
                 const gone = await call('trash', { slug: was, to });
                 if (dirty) clearDesk();
@@ -2180,16 +2166,16 @@ function editor(p, versions, was, rev = '') {
                 S = await call('state');
                 go('posts', posts);
                 toast(
-                  'पोस्ट हटा दी।' +
-                    (gone.leads ? ` पुराना लिंक अब "${wayName(gone.leads)}" पर ले जाएगा।` : '') +
-                    (live ? ' इंटरनेट से हटाने के लिए "लाइव भेजें" दबाएँ।' : ''),
+                  'The post is removed.' +
+                    (gone.leads ? ` The old link will now lead to "${wayName(gone.leads)}".` : '') +
+                    (live ? ' To take it off the internet, press "Send live".' : ''),
                   false,
                   [
-                    'वापस लाएँ',
+                    'Bring back',
                     async () => {
                       const r = await call('trash-restore', { kind: 'posts', file: gone.file });
                       if (live) rebuild();
-                      toast('पोस्ट वापस आ गई।');
+                      toast('The post is back.');
                       S = await call('state');
                       await open(r.slug);
                     },
@@ -2197,14 +2183,14 @@ function editor(p, versions, was, rev = '') {
                 );
               }),
             },
-            'कचरे में डालें',
+            'Put in the trash',
           ),
         ),
         versions.length > 0 &&
           h(
             'div',
             {},
-            h('b', {}, 'पुराने रूप'),
+            h('b', {}, 'Old versions'),
             versions.slice(0, 12).map((v) =>
               h(
                 'p',
@@ -2215,14 +2201,14 @@ function editor(p, versions, was, rev = '') {
                     type: 'button',
                     className: 'sm',
                     onclick: act(async () => {
-                      if (dirty && !confirm('बदलाव सेव नहीं हुए हैं। छोड़ दें?')) return;
+                      if (dirty && !confirm('The changes are not saved. Leave?')) return;
                       const r = await call('version', { slug: was, name: v });
                       editor({ ...r.post, status: p.status, slug: was }, versions, was, rev);
                       changed();
-                      toast(`पुराना रूप खुला है। ठीक लगे तो "${p.status === 'published' ? 'बदलाव छापें' : 'ड्राफ्ट सेव करें'}" दबाएँ।`);
+                      toast(`An old version is open. If it is fine, press "${p.status === 'published' ? 'Publish changes' : 'Save draft'}".`);
                     }),
                   },
-                  new Date(v.slice(0, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')).toLocaleString('hi-IN', {
+                  new Date(v.slice(0, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')).toLocaleString('en-IN', {
                     timeZone: 'Asia/Kolkata',
                     dateStyle: 'medium',
                     timeStyle: 'short',
@@ -2240,24 +2226,24 @@ function editor(p, versions, was, rev = '') {
 /* ---------- the list of all vacancies ---------- */
 const V = { q: '', state: '', view: 'open', n: 100, y: 0 }; // what the owner was looking at, kept while one row is open
 const VIEWS = {
-  open: 'सब, जिनकी तारीख बाकी है',
-  soon: '7 दिन में बंद',
-  bad: 'गलती वाली',
-  old: '14 दिन से नहीं मिलाई',
-  unseen: 'मैंने खुद नहीं देखीं',
-  fresh: 'आज जोड़ी हुई',
-  hidden: 'छिपी हुई',
-  over: 'आखिरी तारीख निकल गई',
+  open: 'All whose date has not passed',
+  soon: 'Closing in 7 days',
+  bad: 'With mistakes',
+  old: 'Not checked for 14 days',
+  unseen: 'Not looked at by me',
+  fresh: 'Added today',
+  hidden: 'Hidden',
+  over: 'Last Date has passed',
 };
 const until = (d) => (Date.parse(d) - Date.parse(S.today)) / 864e5;
-const plain = (s) => s.normalize('NFC').toLowerCase(); // one spelling for ज़, however it was typed
-const LIVE = ' इंटरनेट पर "लाइव भेजें" के बाद दिखेगी।';
+const plain = (s) => s.normalize('NFC').toLowerCase(); // one spelling for a letter that can be typed in two ways
+const LIVE = ' It will be seen on the internet after "Send live".';
 
 /** Keeps the local copy of the site in step. Several saves in a row end in one more build, not in one each. */
 let building = false,
   due = false;
 /** The site on this computer follows; readers see it only after sending. */
-const sendPage = ['भेजने वाला पन्ना', () => go('site', sitePage)];
+const sendPage = ['Sending page', () => go('site', sitePage)];
 async function rebuild() {
   due = true;
   if (building) return;
@@ -2273,10 +2259,10 @@ async function rebuild() {
   } finally {
     building = false;
   }
-  if (!ok) toast('सूची सेव हो गई, पर कंप्यूटर वाली साइट दोबारा नहीं बनी। "साइट बनाएँ और भेजें" में "साइट बनाएँ" दबाकर वजह पढ़ें।', true);
+  if (!ok) toast('The list is saved, but the site on the computer was not built again. Press "Build Site" in "Build and send the site" and read the reason.', true);
 }
 async function vacancies() {
-  const box = h('div', {}, h('p', { className: 'wait' }, 'सूची खुल रही है…')),
+  const box = h('div', {}, h('p', { className: 'wait' }, 'The list is opening…')),
     L = S.lists;
   main.append(box);
   let R; // the box is filled later; if another tab was opened meanwhile, it is simply gone
@@ -2292,7 +2278,7 @@ async function vacancies() {
         'div',
         { className: 'box' },
         h('p', { className: 'err' }, e.message),
-        h('p', {}, 'फाइल टूटी हो तो "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ। उस पर कुछ भी नया नहीं लिखा गया है।'),
+        h('p', {}, 'If the file is damaged, bring the old version back with "5-backup-wapas-layen.bat". Nothing new was written over it.'),
       ),
     );
     return;
@@ -2300,8 +2286,8 @@ async function vacancies() {
   const q = h('input', {
       type: 'search',
       value: V.q,
-      placeholder: 'विभाग, भर्ती या राज्य से खोजें',
-      'aria-label': 'विभाग, भर्ती या राज्य से खोजें',
+      placeholder: 'Search by office, job or state',
+      'aria-label': 'Search by office, job or state',
     }),
     pick = (label, all, map, v) =>
       h(
@@ -2310,8 +2296,8 @@ async function vacancies() {
         all !== '' && h('option', { value: '' }, all),
         Object.entries(map).map(([k, t]) => h('option', { value: k, selected: k === v }, t)),
       );
-  const st = pick('राज्य', 'सभी राज्य', L.STATES, V.state),
-    vw = pick('कौन सी', '', VIEWS, V.view),
+  const st = pick('State', 'All states', L.STATES, V.state),
+    vw = pick('Which ones', '', VIEWS, V.view),
     tb = h('tbody'),
     top = h('div'),
     sum = h('p', { className: 'hint' }),
@@ -2336,28 +2322,28 @@ async function vacancies() {
     over: (x) => over(x.row),
   };
   const text = ({ row: r }) =>
-    plain([r.org, r.orgHi, r.title, r.titleHi, r.advt, r.id, L.STATES[r.state] ?? '', r.state.replaceAll('-', ' ')].join(' '));
+    plain([r.org, r.title, r.advt, r.id, L.STATES[r.state] ?? '', r.state.replaceAll('-', ' ')].join(' '));
   const when = (r) => {
     const n = until(last(r));
     return !r.applyEnd
       ? r.applyStart > S.today
-        ? `शुरू होगी ${nice(r.applyStart)}`
-        : 'तारीख नहीं दी'
+        ? `Starts on ${nice(r.applyStart)}`
+        : 'no date given'
       : !Number.isFinite(n)
-        ? 'तारीख गलत है'
+        ? 'the date is wrong'
         : n < 0
-          ? `${-n} दिन पहले निकल गई`
+          ? `passed ${-n} ${n === -1 ? 'day' : 'days'} ago`
           : n === 0
-            ? 'आज आखिरी दिन'
-            : `${n} दिन बाकी${last(r) === r.applyEnd ? '' : ', Late Fee के साथ'}`;
+            ? 'last day today'
+            : `${n} ${n === 1 ? 'day' : 'days'} left${last(r) === r.applyEnd ? '' : ', with late fee'}`;
   };
   const bring = (file) =>
     file
       ? [
-          'वापस लाएँ',
+          'Bring back',
           async () => {
             const r = await call('trash-restore', { kind: 'vacancies', file });
-            toast(`${r.n} वापस आईं।`);
+            toast(`${r.n} came back.`);
             rebuild();
             await load().then(draw, () => {});
           },
@@ -2376,11 +2362,11 @@ async function vacancies() {
   const btn = (t, onclick, red) => h('button', { type: 'button', className: 'sm' + (red ? ' red' : ''), onclick }, t);
   const line = ({ row: r, rev, errors, warnings }) => {
     const key = { id: r.id, rev },
-      name = r.titleHi || r.title || 'बिना नाम की भर्ती';
+      name = r.title || 'Job without a name';
     const mark = h('input', {
       type: 'checkbox',
       checked: picked.has(r.id + ' ' + rev),
-      'aria-label': 'चुनें: ' + name,
+      'aria-label': 'Choose: ' + name,
       onchange: () => {
         const k = r.id + ' ' + rev;
         if (mark.checked) picked.set(k, key);
@@ -2396,17 +2382,16 @@ async function vacancies() {
         {},
         mark,
         h('b', {}, name),
-        r.posts && ` ${r.posts.toLocaleString('en-IN')} पद`,
-        h('span', { className: 'hint' }, [r.orgHi || r.org, L.STATES[r.state], L.KINDS[r.kind]].filter(Boolean).join(' · ')),
-        h('span', { className: 'hint' }, [r.org, r.title].filter(Boolean).join(' · ')),
-        r.hidden && h('p', { className: 'wrn' }, 'छिपी हुई है, साइट पर नहीं दिखती'),
+        r.posts && ` ${r.posts.toLocaleString('en-IN')} posts`,
+        h('span', { className: 'hint' }, [r.org, L.STATES[r.state], L.KINDS[r.kind]].filter(Boolean).join(' · ')),
+        r.hidden && h('p', { className: 'wrn' }, 'It is hidden, it is not shown on the site'),
         errors.length > 0 &&
           h(
             'div',
             { className: 'err' },
             errors.map((e) => h('div', {}, e)),
           ),
-        !over(r) && warnings.map((e) => h('span', { className: 'hint' }, 'ध्यान दें: ' + e)),
+        !over(r) && warnings.map((e) => h('span', { className: 'hint' }, 'Note: ' + e)),
       ),
       h(
         'td',
@@ -2418,8 +2403,8 @@ async function vacancies() {
         'td',
         {},
         nice(r.checkedOn) || '–',
-        h('span', { className: 'hint' }, r.checkedBy === 'owner' ? 'मैंने मिलाया' : 'प्रोग्राम से'),
-        stale(r) && h('span', { className: 'hint' }, 'दोबारा मिलाएँ'),
+        h('span', { className: 'hint' }, r.checkedBy === 'owner' ? 'checked by me' : 'by the program'),
+        stale(r) && h('span', { className: 'hint' }, 'Check again'),
       ),
       h(
         'td',
@@ -2427,21 +2412,21 @@ async function vacancies() {
         h(
           'div',
           { className: 'mini' },
-          r.notice && btn('नोटिस', () => visit(r.notice)),
-          r.apply && btn('आवेदन', () => visit(r.apply)),
-          btn('बदलें', () => {
+          r.notice && btn('Notice', () => visit(r.notice)),
+          r.apply && btn('Apply', () => visit(r.apply)),
+          btn('Change', () => {
             V.y = scrollY;
             vacancy(r, r.id, rev);
           }),
-          r.checkedOn !== S.today && btn('आज मिलाया', work('vacancy-mark', { ...key, what: 'checked' }, 'मिलान की तारीख आज की हो गई')),
+          r.checkedOn !== S.today && btn('Checked today', work('vacancy-mark', { ...key, what: 'checked' }, 'The day of checking is today now')),
           r.hidden
-            ? btn('दिखाएँ', work('vacancy-mark', { ...key, what: 'show' }, 'अब दिखेगी।' + LIVE))
-            : btn('छिपाएँ', work('vacancy-mark', { ...key, what: 'hide' }, 'छिप गई')),
+            ? btn('Show', work('vacancy-mark', { ...key, what: 'show' }, 'It will be shown now.' + LIVE))
+            : btn('Hide', work('vacancy-mark', { ...key, what: 'hide' }, 'It is hidden')),
           btn(
-            'हटाएँ',
+            'Remove',
             act(async (e) => {
-              if (confirm(`"${name}" (${r.orgHi || r.org}) सूची से हट जाएगी। हटाएँ?`))
-                await work('vacancy-delete', key, 'सूची से हट गई')(e);
+              if (confirm(`"${name}" (${r.org}) will go out of the list. Remove?`))
+                await work('vacancy-delete', key, 'Removed from the list')(e);
             }),
             true,
           ),
@@ -2459,20 +2444,20 @@ async function vacancies() {
       return;
     }
     const FIELDS = {
-        hide: 'छिपाएँ',
-        show: 'दिखाएँ',
-        applyEnd: 'आखिरी तारीख बदलें',
-        applyStart: 'आवेदन शुरू बदलें',
-        note: '"ध्यान दें" बदलें',
-        state: 'राज्य बदलें',
-        level: 'स्तर बदलें',
-        place: 'जगह बदलें',
-        kind: 'प्रकार बदलें',
-        mode: 'आवेदन का तरीका बदलें',
-        delete: 'सूची से हटाएँ',
+        hide: 'Hide',
+        show: 'Show',
+        applyEnd: 'Change Last Date',
+        applyStart: 'Change form start',
+        note: 'Change "Note"',
+        state: 'Change state',
+        level: 'Change level',
+        place: 'Change place',
+        kind: 'Change type',
+        mode: 'Change how to apply',
+        delete: 'Remove from the list',
       },
       MAP = { state: L.STATES, level: L.LEVELS, kind: L.KINDS, mode: L.MODES };
-    const what = pick('क्या करना है', '', FIELDS, 'hide'),
+    const what = pick('What to do', '', FIELDS, 'hide'),
       slot = h('div'),
       look = h('div');
     let value = null;
@@ -2483,7 +2468,7 @@ async function vacancies() {
         : /^apply/.test(k)
           ? h('input', { type: 'date', 'aria-label': FIELDS[k] })
           : ['note', 'place'].includes(k)
-            ? h('input', { maxLength: k === 'note' ? 220 : 80, 'aria-label': FIELDS[k] })
+            ? h('input', { maxLength: k === 'note' ? 330 : 80, 'aria-label': FIELDS[k] })
             : null;
       slot.replaceChildren(...(value ? [value] : []));
       look.replaceChildren();
@@ -2498,22 +2483,22 @@ async function vacancies() {
         r = await call('vacancy-bulk-check', b),
         n = r.n,
         careful = b.set.what === 'delete' || n > 20,
-        sure = h('input', { inputMode: 'numeric', 'aria-label': 'गिनती' });
+        sure = h('input', { inputMode: 'numeric', 'aria-label': 'number' });
       const run = act(async () => {
-        if (careful && sure.value.trim() !== String(n)) throw new Error(`पक्का करने के लिए खाने में ${n} लिखें`);
+        if (careful && sure.value.trim() !== String(n)) throw new Error(`To confirm, write ${n} in the box`);
         const x = await call('vacancy-bulk', { ...b, sure: n });
         picked.clear();
         bulk();
         toast(
-          b.set.what === 'delete' ? `${n} भर्तियाँ सूची से हट गईं।` : `${n} भर्तियाँ बदल गईं।`,
+          b.set.what === 'delete' ? `${n} jobs were removed from the list.` : `${n} jobs were changed.`,
           false,
           bring(x.file) ??
             (x.was
               ? [
-                  'पहले जैसा करें',
+                  'Make as before',
                   async () => {
                     const y = await call('vacancy-undo', { file: x.was });
-                    toast(`${y.n} भर्तियाँ पहले जैसी हो गईं।${y.left ? ` ${y.left} इस बीच फिर बदली थीं, उन्हें नहीं छुआ।` : ''}`);
+                    toast(`${y.n} jobs are as before again.${y.left ? ` ${y.left} had changed again in the meantime, they were not touched.` : ''}`);
                     rebuild();
                     await load().then(draw, () => {});
                   },
@@ -2529,10 +2514,10 @@ async function vacancies() {
             'p',
             { className: r.bad ? 'err' : 'wrn' },
             r.bad
-              ? `${r.bad} भर्तियों में इससे गलती आएगी, इसलिए अभी कुछ नहीं बदलेगा। उन्हें चुनाव से हटाएँ या पहले ठीक करें।`
+              ? `This would make a mistake in ${r.bad} jobs, so nothing will be changed now. Take them out of the choice or correct them first.`
               : b.set.what === 'delete'
-                ? `ये ${n} भर्तियाँ सूची से हट जाएँगी। पहले पूरा बैकअप बनेगा, और "हटाई हुई" से वापस ला सकते हैं।`
-                : `${n} भर्तियों में यह बदलेगा। पहले पूरा बैकअप बनेगा।`,
+                ? `These ${n} jobs will be removed from the list. First a full backup is made, and you can bring them back from "Deleted".`
+                : `This will change in ${n} jobs. First a full backup is made.`,
           ),
           h(
             'div',
@@ -2554,26 +2539,26 @@ async function vacancies() {
                       x.errors.length
                         ? h('span', { className: 'late' }, x.errors[0])
                         : b.set.what === 'delete'
-                          ? 'हटेगी'
+                          ? 'will be removed'
                           : x.changes.length
                             ? x.changes.map(([k, a, z]) => h('div', {}, `${k}: ${a} → ${z}`))
-                            : 'पहले से ऐसी ही है',
+                            : 'It is already like this',
                     ),
                   ),
                 ),
               ),
             ),
           ),
-          n > r.out.length && h('p', { className: 'hint' }, `और ${n - r.out.length}`),
+          n > r.out.length && h('p', { className: 'hint' }, `and ${n - r.out.length} more`),
           !r.bad &&
             h(
               'div',
               { className: 'acts' },
-              careful && h('div', {}, field(`पक्का करने के लिए ${n} लिखें`, sure)),
+              careful && h('div', {}, field(`To confirm, write ${n}`, sure)),
               h(
                 'button',
                 { type: 'button', className: b.set.what === 'delete' ? 'red' : 'main', onclick: run },
-                b.set.what === 'delete' ? `हाँ, ${n} हटाएँ` : `हाँ, ${n} बदलें`,
+                b.set.what === 'delete' ? `Yes, remove ${n}` : `Yes, change ${n}`,
               ),
             ),
         ].filter(Boolean),
@@ -2586,10 +2571,10 @@ async function vacancies() {
         h(
           'div',
           { className: 'acts' },
-          h('b', {}, `चुनी हुई: ${picked.size}`),
+          h('b', {}, `Chosen: ${picked.size}`),
           h('div', {}, what),
           slot,
-          h('button', { type: 'button', onclick: preview }, 'पहले देखें, क्या बदलेगा'),
+          h('button', { type: 'button', onclick: preview }, 'First see what will change'),
           h(
             'button',
             {
@@ -2601,7 +2586,7 @@ async function vacancies() {
                 draw();
               },
             },
-            'चुनाव हटाएँ',
+            'Clear the choice',
           ),
         ),
         look,
@@ -2630,26 +2615,26 @@ async function vacancies() {
               h(
                 'p',
                 { className: 'wrn' },
-                `जिनकी आखिरी तारीख निकल चुकी है: ${old.length}। साइट पर ये अपने-आप नहीं दिखतीं। तारीख बढ़ी हो तो "बदलें" से नई तारीख डालें, वरना हटा दें।`,
+                `Last Date has passed: ${old.length}. They are not shown on the site. If the date was extended, enter the new date with "Change", otherwise remove them.`,
               ),
               h(
                 'div',
                 { className: 'mini' },
-                btn('इन्हें अलग देखें', () => {
+                btn('See them separately', () => {
                   V.view = vw.value = 'over';
                   V.q = q.value = '';
                   V.state = st.value = '';
                   draw();
                 }),
                 btn(
-                  `सभी ${old.length} हटाएँ`,
+                  `Remove all ${old.length}`,
                   act(async (e) => {
                     if (
                       confirm(
-                        `जिनकी आखिरी तारीख निकल चुकी है, वे सभी भर्तियाँ (कुल ${old.length}) सूची से हट जाएँगी। पहले पूरा बैकअप बनेगा। हटाएँ?`,
+                        `All jobs whose Last Date has passed (${old.length} in total) will be removed from the list. First a full backup is made. Remove?`,
                       )
                     )
-                      await work('vacancy-clear', { rev: R.over }, `सूची से हट गईं: ${old.length}`)(e);
+                      await work('vacancy-clear', { rev: R.over }, `Removed from the list: ${old.length}`)(e);
                     V.view = vw.value = 'open';
                     draw();
                   }),
@@ -2663,18 +2648,18 @@ async function vacancies() {
     shown = list;
     for (const k of picked.keys()) if (!R.rows.some((x) => x.row.id + ' ' + x.rev === k)) picked.delete(k);
     bulk();
-    sum.textContent = `भर्तियाँ: ${list.length}${list.length < R.rows.length ? `, पूरी सूची में ${R.rows.length}` : ''}${R.updatedOn ? `। सूची ${nice(R.updatedOn)} को बदली` : ''}`;
+    sum.textContent = `Jobs: ${list.length}${list.length < R.rows.length ? `, ${R.rows.length} in the full list` : ''}${R.updatedOn ? `. The list was changed on ${nice(R.updatedOn)}` : ''}`;
     tb.replaceChildren(...list.slice(0, V.n).map(line));
     if (!list.length)
       tb.append(
         h(
           'tr',
           {},
-          h('td', { colSpan: 4 }, R.rows.length ? 'ऐसी कोई भर्ती नहीं मिली।' : 'सूची अभी खाली है। "नई भर्ती जोड़ें" दबाकर शुरू करें।'),
+          h('td', { colSpan: 4 }, R.rows.length ? 'No such job was found.' : 'The list is still empty. Press "Add Job" to start.'),
         ),
       );
     more.hidden = list.length <= V.n;
-    more.textContent = `और दिखाएँ (${list.length - V.n} बाकी)`;
+    more.textContent = `Show more (${list.length - V.n} left)`;
   };
   q.oninput =
     st.onchange =
@@ -2705,7 +2690,7 @@ async function vacancies() {
               vacancy({});
             },
           },
-          'नई भर्ती जोड़ें',
+          'Add Job',
         ),
         h('div', {}, q),
         h('div', {}, st),
@@ -2724,9 +2709,9 @@ async function vacancies() {
               draw();
             },
           },
-          'नीचे दिख रही सभी चुनें',
+          'Choose all shown below',
         ),
-        h('button', { type: 'button', className: 'sm', onclick: () => excel() }, 'Excel से जोड़ें'),
+        h('button', { type: 'button', className: 'sm', onclick: () => excel() }, 'Add from Excel'),
         h(
           'button',
           {
@@ -2735,10 +2720,10 @@ async function vacancies() {
             onclick: act(async () => {
               const r = await call('vacancy-export', { ids: shown.map((x) => x.row.id) });
               saveFile(new Blob([r.csv], { type: 'text/csv;charset=utf-8' }), `bharti-suchi-${S.today}.csv`);
-              toast(`${r.n} भर्तियाँ फाइल में निकल गईं। "Downloads" में देखें।`);
+              toast(`${r.n} jobs were written to a file. Look in "Downloads".`);
             }),
           },
-          'इन्हें Excel के लिए निकालें',
+          'Export for Excel',
         ),
       ),
       sum,
@@ -2755,7 +2740,7 @@ async function vacancies() {
             h(
               'tr',
               {},
-              ['भर्ती', 'आखिरी तारीख', 'मिलान', 'काम'].map((t) => h('th', {}, t)),
+              ['Job', 'Last Date', 'Checked', 'Action'].map((t) => h('th', {}, t)),
             ),
           ),
           tb,
@@ -2778,35 +2763,35 @@ function excel() {
   scrollTo(0, 0);
   const t = h('textarea', {
       rows: 6,
-      placeholder: 'Excel में खाने चुनकर कॉपी करें और यहाँ चिपकाएँ (पहली लाइन में खानों के नाम हों)',
-      'aria-label': 'Excel से चिपकाएँ',
+      placeholder: 'Choose the cells in Excel, copy them and paste them here (the first line must have the names of the columns)',
+      'aria-label': 'Paste from Excel',
     }),
     out = h('div'),
-    file = h('input', { type: 'file', accept: '.csv,.txt,.tsv', 'aria-label': 'CSV फाइल' });
+    file = h('input', { type: 'file', accept: '.csv,.txt,.tsv', 'aria-label': 'CSV file' });
   file.onchange = act(async () => {
     const f = file.files[0];
     if (!f) return;
     if (/\.xlsx?$/i.test(f.name))
-      throw new Error('यह .xlsx फाइल है। Excel में "Save As" करके "CSV UTF-8 (Comma delimited)" चुनें, या खाने कॉपी करके नीचे चिपकाएँ');
-    if (f.size > 3e6) throw new Error('फाइल 3 MB से बड़ी है। हिस्सों में बाँटें');
+      throw new Error('This is an .xlsx file. In Excel choose "Save As" and "CSV UTF-8 (Comma delimited)", or copy the cells and paste them below');
+    if (f.size > 3e6) throw new Error('The file is larger than 3 MB. Divide it into parts');
     const b = await f.arrayBuffer(),
       u = new Uint8Array(b),
       wide = u[0] === 255 && u[1] === 254;
     t.value = new TextDecoder(wide ? 'utf-16le' : 'utf-8').decode(b);
     await check();
   });
-  const KIND = { new: 'नई', change: 'बदलाव', twin: 'मिलती-जुलती पहले से है', same: 'पहले से ऐसी ही है', bad: 'गलती' };
+  const KIND = { new: 'new', change: 'change', twin: 'a similar one is already here', same: 'It is already like this', bad: 'mistake' };
   /** Where the addresses of a line lead, as the server judged them. */
   const site = ({ what, host, kind, given }) => {
-    const n = { notice: 'नोटिस', apply: 'आवेदन' }[what];
+    const n = { notice: 'Notice', apply: 'Apply' }[what];
     return h(
       'div',
       { className: host && !kind ? 'late' : 'hint' },
       host
-        ? `${n} की साइट: ${host}${kind ? { gov: ' (सरकारी)', listed: ' (जाँची हुई सूची में)' }[kind] : ' – न सरकारी पता है, न जाँची हुई सूची में'}`
+        ? `Site of the ${n}: ${host}${kind ? { gov: ' (government)', listed: ' (in the checked list)' }[kind] : ' – neither a government address nor in the checked list'}`
         : given
-          ? `${n} की साइट: पता ठीक से नहीं लिखा`
-          : `${n} की साइट: पता नहीं दिया`,
+          ? `Site of the ${n}: the address is not written correctly`
+          : `Site of the ${n}: no address given`,
     );
   };
   const check = async () => {
@@ -2819,7 +2804,7 @@ function excel() {
     const count = () => {
       const n = by('new').length + also.size,
         c = change.checked ? by('change').length : 0;
-      go1.textContent = [n && `${n} नई जोड़ें`, c && `${c} में बदलाव करें`].filter(Boolean).join(' और ') || 'जोड़ने लायक कुछ नहीं है';
+      go1.textContent = [n && `Add ${n} new`, c && `Change ${c}`].filter(Boolean).join(' and ') || 'There is nothing to add';
       go1.disabled = !(n + c);
     };
     change.onchange = count;
@@ -2829,7 +2814,7 @@ function excel() {
       act(async () => {
         const x = await call('vacancy-import', { text, mark: r.mark, change: change.checked, twins: [...also] });
         dirty = false;
-        toast(`${x.added} जुड़ीं, ${x.changed} बदलीं, ${x.left} छोड़ी गईं।` + LIVE);
+        toast(`${x.added} added, ${x.changed} changed, ${x.left} left out.` + LIVE);
         rebuild();
         go('vacancies', vacancies);
       }),
@@ -2838,30 +2823,30 @@ function excel() {
       h(
         'div',
         { className: 'box' },
-        h('h2', {}, `${r.out.length} लाइनें पढ़ीं`),
+        h('h2', {}, `${r.out.length} lines read`),
         h(
           'p',
           {},
           Object.keys(KIND)
             .filter((k) => by(k).length)
             .map((k) => `${KIND[k]}: ${by(k).length}`)
-            .join('। '),
+            .join('. '),
         ),
-        r.unknown.length > 0 && h('p', { className: 'wrn' }, `ये खाने हमारी सूची में नहीं हैं, इन्हें छोड़ दिया: ${r.unknown.join(', ')}`),
+        r.unknown.length > 0 && h('p', { className: 'wrn' }, `These columns are not in our list, they were left out: ${r.unknown.join(', ')}`),
         by('bad').length > 0 &&
           h(
             'p',
             { className: 'err' },
-            'गलती वाली लाइनें नहीं जुड़ेंगी। Excel में ठीक करके दोबारा चिपकाएँ; जो जुड़ चुकी होंगी, वे दोबारा नहीं जुड़तीं।',
+            'Lines with a mistake are not added. Correct them in Excel and paste again; those that are already added are not added twice.',
           ),
         by('change').length > 0 &&
           h(
             'p',
             {},
-            h('label', { className: 'ck' }, change, `${by('change').length} पुरानी भर्तियों में बदलाव भी करें (नीचे देख लें, क्या बदलेगा)`),
+            h('label', { className: 'ck' }, change, `Also change ${by('change').length} old jobs (see below what will change)`),
           ),
         h('div', { className: 'acts' }, go1),
-        h('p', { className: 'hint' }, 'जोड़ने से पहले पूरा बैकअप अपने-आप बनता है।'),
+        h('p', { className: 'hint' }, 'A full backup is made by itself before adding.'),
         h(
           'div',
           { className: 'tw' },
@@ -2874,7 +2859,7 @@ function excel() {
               h(
                 'tr',
                 {},
-                ['लाइन', 'भर्ती', 'आखिरी तारीख', 'क्या होगा'].map((x) => h('th', {}, x)),
+                ['Line', 'Job', 'Last Date', 'What will happen'].map((x) => h('th', {}, x)),
               ),
             ),
             h(
@@ -2905,9 +2890,9 @@ function excel() {
                             count();
                           },
                         }),
-                        `पहले से है: ${x.like}। फिर भी अलग भर्ती है, जोड़ें`,
+                        `Already here: ${x.like}. Still a different job, add it`,
                       ),
-                    x.warnings.map((e) => h('span', { className: 'hint' }, 'ध्यान दें: ' + e)),
+                    x.warnings.map((e) => h('span', { className: 'hint' }, 'Note: ' + e)),
                   ),
                 ),
               ),
@@ -2924,16 +2909,16 @@ function excel() {
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'Excel से भर्तियाँ जोड़ें'),
+      h('h2', {}, 'Add jobs from Excel'),
       h(
         'p',
         {},
-        '1. नमूना फाइल लें और उसी में भरें। हर भर्ती एक लाइन में। 2. सब खाने चुनकर कॉपी करें और नीचे चिपकाएँ, या "CSV UTF-8" में सेव करके फाइल चुनें। 3. "जाँचें" दबाएँ; आपके कहे बिना कुछ नहीं जुड़ता।',
+        '1. Get the sample file and fill it in. One job in each line. 2. Choose all cells, copy them and paste them below, or save as "CSV UTF-8" and choose the file. 3. Press "Check"; nothing is added unless you say so.',
       ),
       h(
         'p',
         { className: 'hint' },
-        'तारीख ऐसे लिखें: 5 जनवरी 2027। सिर्फ तारीख बदलनी हो तो "पहचान (id)" और "आखिरी तारीख" वाले दो खाने काफी हैं।',
+        'Write the date like this: 5 January 2027. If only the date has to change, the two columns "ID (id)" and "Last Date" are enough.',
       ),
       h(
         'div',
@@ -2947,13 +2932,13 @@ function excel() {
               saveFile(new Blob([r.csv], { type: 'text/csv;charset=utf-8' }), 'bharti-namuna.csv');
             }),
           },
-          'खाली नमूना फाइल लें',
+          'Get the empty sample file',
         ),
-        h('button', { type: 'button', onclick: () => go('vacancies', vacancies) }, 'वापस सूची पर'),
+        h('button', { type: 'button', onclick: () => go('vacancies', vacancies) }, 'Back to the list'),
       ),
-      field('CSV फाइल', file),
-      field('या यहाँ चिपकाएँ', t),
-      h('button', { type: 'button', className: 'main', onclick: act(check) }, 'जाँचें'),
+      field('CSV file', file),
+      field('Or paste here', t),
+      h('button', { type: 'button', className: 'main', onclick: act(check) }, 'Check'),
     ),
     out,
   );
@@ -2977,7 +2962,7 @@ function vacancy(r, id = '', rev = '') {
     return [c, h('label', { className: 'ck' }, c, x.hi)];
   });
   const full = Object.fromEntries(S.posts.filter((p) => p.type === 'job' && p.status === 'published').map((p) => [p.slug, p.title]));
-  if (r.post && !full[r.post]) full[r.post] = r.post + ' (छपी हुई नहीं मिली)';
+  if (r.post && !full[r.post]) full[r.post] = r.post + ' (not found among the published)';
   const status = h('p', { className: 'st' }),
     panel = h('div'),
     hidden = h('input', { type: 'checkbox', checked: !!r.hidden }),
@@ -2996,7 +2981,7 @@ function vacancy(r, id = '', rev = '') {
   });
   const changed = () => {
     dirty = true;
-    status.textContent = 'बदलाव सेव नहीं हुआ';
+    status.textContent = 'The change is not saved';
     keepDesk();
     clearTimeout(timer);
     timer = setTimeout(verify, 700);
@@ -3010,7 +2995,6 @@ function vacancy(r, id = '', rev = '') {
     rebuild();
     go('vacancies', vacancy, {
       org: x.org,
-      orgHi: x.orgHi,
       state: x.state,
       level: x.level,
       place: x.place,
@@ -3018,14 +3002,14 @@ function vacancy(r, id = '', rev = '') {
       kind: x.kind,
       ...(r.from ? { from: r.from, notice: x.notice } : {}),
     });
-    toast('जुड़ गई। अब अगली भरें; विभाग, राज्य और जगह वैसी ही रखी है।');
+    toast('Added. Now fill in the next one; office, state and place are kept as they were.');
   });
   const save = act(async () => {
     await call('vacancy-save', { row: read(), id, rev });
     dirty = false;
     clearDesk();
     clearTimeout(timer);
-    toast((rev ? 'बदलाव सेव हो गया।' : 'भर्ती सूची में जुड़ गई।') + LIVE);
+    toast((rev ? 'The change is saved.' : 'The job is added to the list.') + LIVE);
     rebuild();
     go(...back);
   });
@@ -3033,17 +3017,17 @@ function vacancy(r, id = '', rev = '') {
     h(
       'section',
       { className: 'box' },
-      h('h2', {}, rev ? [r.titleHi || r.title, r.orgHi || r.org].filter(Boolean).join(', ') || 'बिना नाम की भर्ती' : 'तारीख और मिलान'),
+      h('h2', {}, rev ? [r.title, r.org].filter(Boolean).join(', ') || 'Job without a name' : 'Date and checking'),
       h(
         'div',
         { className: 'g' },
-        field('आखिरी तारीख', inp('applyEnd', { type: 'date' })),
-        field('आवेदन शुरू', inp('applyStart', { type: 'date' })),
-        field('Late Fee के साथ आखिरी तारीख', inp('lateEnd', { type: 'date' }), 'सिर्फ तब, जब नोटिस में Late Fee देकर बाद में भी फॉर्म भरने की छूट हो'),
+        field('Last Date', inp('applyEnd', { type: 'date' })),
+        field('Form starts', inp('applyStart', { type: 'date' })),
+        field('Last Date with late fee', inp('lateEnd', { type: 'date' }), 'Only if the notice allows filling the form later with a late fee'),
         h(
           'div',
           {},
-          field('नोटिस से कब मिलाया', inp('checkedOn', { type: 'date', max: S.today })),
+          field('When checked with the notice', inp('checkedOn', { type: 'date', max: S.today })),
           h(
             'button',
             {
@@ -3054,72 +3038,69 @@ function vacancy(r, id = '', rev = '') {
                 changed();
               },
             },
-            'आज मिलाया',
+            'Checked today',
           ),
         ),
       ),
-      field('ध्यान दें', inp('note', { maxLength: 220 }), 'जैसे: आखिरी तारीख बढ़ी। तारीख अभी नहीं आई हो तो यहाँ लिखें कि कब आएगी'),
-      field('ध्यान दें, English में', inp('noteEn', { maxLength: 330 }), 'वही बात English में। कोई नई तारीख या नंबर न लिखें। हिंदी वाली बदलें और यह न बदलें, तो यह अपने-आप हट जाती है'),
+      field('Note', inp('note', { maxLength: 330 }), 'For example: Last Date extended. If the date has not come yet, write here when it will come'),
     ),
     h(
       'section',
       { className: 'box' },
-      h('h2', {}, 'नोटिस और आवेदन'),
-      h('p', { className: 'hint' }, 'असली सरकारी पता ही डालें, https:// के साथ। छोटा किया हुआ लिंक (bit.ly) नहीं चलेगा।'),
+      h('h2', {}, 'Notice and apply'),
+      h('p', { className: 'hint' }, 'Enter only the real official address, with https://. A shortened link (bit.ly) is not allowed.'),
       h(
         'div',
         { className: 'f' },
-        h('label', {}, 'नोटिस का पता'),
-        see(inp('notice', { type: 'url', placeholder: 'https://…', 'aria-label': 'नोटिस का पता' })),
+        h('label', {}, 'Address of the notice'),
+        see(inp('notice', { type: 'url', placeholder: 'https://…', 'aria-label': 'Address of the notice' })),
       ),
       h(
         'div',
         { className: 'f' },
-        h('label', {}, 'आवेदन का पता'),
-        see(inp('apply', { type: 'url', placeholder: 'https://…', 'aria-label': 'आवेदन का पता' })),
+        h('label', {}, 'Address to apply'),
+        see(inp('apply', { type: 'url', placeholder: 'https://…', 'aria-label': 'Address to apply' })),
       ),
       h(
         'div',
         { className: 'g' },
-        field('आवेदन का तरीका', sel('mode', 'चुनें', L.MODES)),
-        field('विज्ञापन संख्या', inp('advt', { maxLength: 80 })),
+        field('How to apply', sel('mode', 'Choose', L.MODES)),
+        field('Notice number', inp('advt', { maxLength: 80 })),
       ),
-      h('p', {}, h('label', { className: 'ck' }, local, 'राज्य की शर्त: उसी राज्य या इलाके का निवास, पढ़ाई या पंजीकरण ज़रूरी है (सिर्फ आरक्षण हो तो न लगाएँ)')),
-      field('नोटिस में कहाँ लिखा है', inp('proof', { maxLength: 400 }), 'जैसे: पेज 3, "Important Dates"। अगली बार मिलाने में काम आएगा'),
+      h('p', {}, h('label', { className: 'ck' }, local, 'Condition of the state: residence, study or registration in the same state or area is required (do not tick it if there is only reservation)')),
+      field('Where the notice says it', inp('proof', { maxLength: 400 }), 'For example: page 3, "Important Dates". It helps when you check next time'),
     ),
     h(
       'section',
       { className: 'box' },
-      h('h2', {}, 'भर्ती'),
+      h('h2', {}, 'Job'),
       h(
         'div',
         { className: 'g' },
-        field('भर्ती का नाम (हिंदी)', inp('titleHi', { maxLength: 130 })),
-        field('भर्ती का नाम (अंग्रेज़ी)', inp('title', { maxLength: 130 })),
+        field('Name of the job', inp('title', { maxLength: 130 })),
       ),
       h(
         'div',
         { className: 'g' },
-        field('विभाग (हिंदी)', inp('orgHi', { maxLength: 120 })),
-        field('विभाग (अंग्रेज़ी)', inp('org', { maxLength: 120 })),
+        field('Office', inp('org', { maxLength: 120 })),
       ),
       h(
         'div',
         { className: 'g' },
-        field('कुल पद', inp('posts', { type: 'number', min: 1 }), 'नोटिस में गिनती न हो तो खाली छोड़ें'),
-        field('राज्य', sel('state', 'चुनें', L.STATES)),
-        field('प्रकार', sel('kind', 'चुनें', L.KINDS)),
+        field('Total posts', inp('posts', { type: 'number', min: 1 }), 'If the notice gives no number, leave it empty'),
+        field('State', sel('state', 'Choose', L.STATES)),
+        field('Type', sel('kind', 'Choose', L.KINDS)),
       ),
       h(
         'div',
         { className: 'g' },
-        field('किस स्तर की', sel('level', 'अपने-आप', L.LEVELS), 'नौकरी जहाँ से निकली: पंचायत, नगर निगम, जिला, राज्य या केंद्र'),
-        field('जगह', inp('place', { maxLength: 80 }), 'जिला, शहर या ब्लॉक का नाम। राज्य या पूरे देश की भर्ती में खाली छोड़ें'),
+        field('Of which level', sel('level', 'by itself', L.LEVELS), 'Who gives the job: panchayat, municipal body, district, state or centre'),
+        field('Place', inp('place', { maxLength: 80 }), 'Name of the district, city or block. Leave it empty for a job of the whole state or country'),
       ),
       h(
         'fieldset',
         {},
-        h('legend', {}, 'योग्यता'),
+        h('legend', {}, 'Qualification'),
         h(
           'div',
           { className: 'checks' },
@@ -3129,10 +3110,10 @@ function vacancy(r, id = '', rev = '') {
       h(
         'div',
         { className: 'g' },
-        field('हमारी पूरी पोस्ट', sel('post', 'नहीं है', full), 'इस भर्ती पर पोस्ट छपी हो तो चुनें'),
-        field('पहचान (id)', inp('id', { maxLength: 80 }), rev ? 'जाँच में इसकी गलती न दिखे तो इसे न बदलें' : 'खाली छोड़ें, अपने-आप बनेगी'),
+        field('Our post', sel('post', 'none', full), 'If a post about this job is published, choose it'),
+        field('ID (id)', inp('id', { maxLength: 80 }), rev ? 'Do not change it unless the check shows a mistake in it' : 'Leave it empty, it is made by itself'),
       ),
-      h('p', {}, h('label', { className: 'ck' }, hidden, 'अभी साइट पर न दिखाएँ (छिपाकर रखें)')),
+      h('p', {}, h('label', { className: 'ck' }, hidden, 'Do not show it on the site yet (keep it hidden)')),
     ),
   ];
   // An open row is mostly there for a new last date; a new one starts with its name.
@@ -3148,23 +3129,23 @@ function vacancy(r, id = '', rev = '') {
         h(
           'div',
           { className: 'acts' },
-          h('button', { type: 'button', className: 'main', onclick: save }, rev ? 'बदलाव सेव करें' : 'सूची में जोड़ें'),
-          !rev && h('button', { type: 'button', onclick: next }, 'जोड़ें और अगली भरें'),
-          h('button', { type: 'button', onclick: () => go(...back) }, r.from ? 'वापस नए नोटिस पर' : 'वापस सूची पर'),
+          h('button', { type: 'button', className: 'main', onclick: save }, rev ? 'Save change' : 'Add to the list'),
+          !rev && h('button', { type: 'button', onclick: next }, 'Add and fill in the next'),
+          h('button', { type: 'button', onclick: () => go(...back) }, r.from ? 'Back to new notices' : 'Back to the list'),
         ),
         r.from &&
           h(
             'div',
             {},
-            h('h2', {}, 'जिस नोटिस से बना रहे हैं'),
+            h('h2', {}, 'The notice you are making it from'),
             h('p', {}, r.from.title),
             h(
               'p',
               { className: 'wrn' },
-              `आखिरी तारीख नोटिस के अंदर पढ़कर भरें।${r.from.down ? ` साइट पर लिखी ${nice(r.from.down)} नोटिस हटने का दिन है, आवेदन की आखिरी तारीख नहीं।` : ''}`,
+              `Read the Last Date inside the notice and fill it in.${r.from.down ? ` The ${nice(r.from.down)} written on the site is the day the notice is taken down, not the Last Date to apply.` : ''}`,
             ),
           ),
-        h('h2', {}, 'अपने-आप जाँच'),
+        h('h2', {}, 'Automatic check'),
         panel,
       ),
     ),
@@ -3173,29 +3154,29 @@ function vacancy(r, id = '', rev = '') {
 }
 
 /* ---------- share text and poster ---------- */
-const maybe = (p, k) => ((p.tentative || []).includes(k) ? ' (संभावित)' : '');
+const maybe = (p, k) => ((p.tentative || []).includes(k) ? ' (tentative)' : '');
 const nice = (d) => (d ? d.split('-').reverse().join('/') : '');
 /** Which last date counts today, in words for the share text and the poster: after the usual one the day with a late fee. */
 const lastLine = (p) => {
   const { applyEnd: a, lateEnd: z } = p.dates,
     late = !!z && a < S.today && z >= S.today;
-  return { late, name: late ? 'Late Fee के साथ आखिरी तारीख' : 'आखिरी तारीख', day: nice(late ? z : a) + maybe(p, late ? 'lateEnd' : 'applyEnd') };
+  return { late, name: late ? 'Last Date with late fee' : 'Last Date', day: nice(late ? z : a) + maybe(p, late ? 'lateEnd' : 'applyEnd') };
 };
 function share(p) {
-  if (p.odd?.length) return toast('इस पोस्ट की फाइल में ऐसे नाम हैं जिन्हें पैनल नहीं जानता। पहले पोस्ट खोलकर सही चीज़ चुनें और सेव करें, फिर Share करें', true);
+  if (p.odd?.length) return toast('The file of this post has names that the panel does not know. First open the post, choose the correct thing and save, then share', true);
   const last = lastLine(p);
   const url = S.site.url.replace(/\/$/, '') + '/' + p.slug + '/';
   const text = [
-    p.cancelled ? `भर्ती रद्द: ${p.title}` : p.title,
+    p.cancelled ? `Recruitment cancelled: ${p.title}` : p.title,
     '',
-    p.totalPosts !== null && `कुल पद: ${Number(p.totalPosts).toLocaleString('en-IN')}`,
-    p.quals.length && `योग्यता: ${p.quals.map((q) => S.lists.QUALS[q].hi).join(', ')}`,
-    p.dates.applyStart && `आवेदन शुरू: ${nice(p.dates.applyStart)}${maybe(p, 'applyStart')}`,
+    p.totalPosts !== null && `Total posts: ${Number(p.totalPosts).toLocaleString('en-IN')}`,
+    p.quals.length && `Qualification: ${p.quals.map((q) => S.lists.QUALS[q].hi).join(', ')}`,
+    p.dates.applyStart && `Form starts: ${nice(p.dates.applyStart)}${maybe(p, 'applyStart')}`,
     p.dates.applyEnd && `${last.name}: ${last.day}`,
-    p.dates.lateEnd && !last.late && p.dates.lateEnd >= S.today && `Late Fee के साथ: ${nice(p.dates.lateEnd)}${maybe(p, 'lateEnd')} तक`,
-    p.dates.examDate && `परीक्षा: ${nice(p.dates.examDate)}${maybe(p, 'examDate')}`,
+    p.dates.lateEnd && !last.late && p.dates.lateEnd >= S.today && `With late fee: until ${nice(p.dates.lateEnd)}${maybe(p, 'lateEnd')}`,
+    p.dates.examDate && `Exam: ${nice(p.dates.examDate)}${maybe(p, 'examDate')}`,
     '',
-    `पूरी जानकारी और आधिकारिक लिंक: ${url}`,
+    `Full information and official links: ${url}`,
   ]
     .filter((x) => x !== false && x !== 0 && x !== null && x !== undefined)
     .join('\n');
@@ -3206,12 +3187,12 @@ function share(p) {
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'शेयर का संदेश'),
+      h('h2', {}, 'Share message'),
       t,
       h(
         'div',
         { className: 'acts' },
-        h('button', { type: 'button', onclick: act(() => copy(t.value)) }, 'कॉपी करें (WhatsApp चैनल के लिए)'),
+        h('button', { type: 'button', onclick: act(() => copy(t.value)) }, 'Copy (for the WhatsApp channel)'),
         S.telegram &&
           h(
             'button',
@@ -3219,25 +3200,25 @@ function share(p) {
               type: 'button',
               className: 'main',
               onclick: act(async () => {
-                if (!confirm(`यह संदेश Telegram चैनल ${S.prefs.telegramChat} पर सबको जाएगा। भेजें?`)) return;
+                if (!confirm(`This message will go to everybody on the Telegram channel ${S.prefs.telegramChat}. Send?`)) return;
                 const send = (again) => call('telegram', { slug: p.slug, text: t.value, again });
                 await send(false).catch(async (e) => {
-                  if (!/भेजा जा चुका है/.test(e.message)) throw e;
-                  if (!confirm(e.message + '। फिर भी दोबारा भेजें? चैनल में दो बार दिखेगा।')) throw new Error('नहीं भेजा');
+                  if (!/was already sent/.test(e.message)) throw e;
+                  if (!confirm(e.message + '. Send it again anyway? It will be seen twice in the channel.')) throw new Error('Not sent');
                   await send(true);
                 });
-                toast('Telegram पर चला गया');
+                toast('It went to Telegram');
               }),
             },
-            'Telegram चैनल पर भेजें',
+            'Send to the Telegram channel',
           ),
       ),
-      /CHANGE-ME/.test(S.site.url) && h('p', { className: 'wrn' }, 'सेटिंग में वेबसाइट का असली पता अभी नहीं भरा है।'),
+      /CHANGE-ME/.test(S.site.url) && h('p', { className: 'wrn' }, 'The real address of the website is not filled in Settings yet.'),
     ),
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'पोस्टर (Instagram / WhatsApp स्टेटस)'),
+      h('h2', {}, 'Poster (Instagram / WhatsApp status)'),
       h(
         'div',
         { className: 'acts' },
@@ -3252,9 +3233,9 @@ function share(p) {
                 setTimeout(() => URL.revokeObjectURL(a.href), 5000);
               }),
           },
-          'पोस्टर डाउनलोड करें',
+          'Download poster',
         ),
-        h('button', { type: 'button', onclick: act(() => open(p.slug)) }, 'वापस पोस्ट पर'),
+        h('button', { type: 'button', onclick: act(() => open(p.slug)) }, 'Back to the post'),
       ),
       c,
     ),
@@ -3300,10 +3281,10 @@ function poster(p) {
   let y = wrap(p.shortTitle || p.title, 72, 230, 4, K, 800);
   y = wrap(p.org, 38, y + 10, 2, K, 400);
   const f = [
-    p.totalPosts !== null && ['कुल पद', Number(p.totalPosts).toLocaleString('en-IN')],
-    p.quals.length && ['योग्यता', p.quals.map((q) => S.lists.QUALS[q].hi).join(', ')],
-    p.cancelled ? ['हाल', 'भर्ती रद्द'] : p.dates.applyEnd && [lastLine(p).name, lastLine(p).day],
-    p.dates.examDate && ['परीक्षा', nice(p.dates.examDate) + maybe(p, 'examDate')],
+    p.totalPosts !== null && ['Total posts', Number(p.totalPosts).toLocaleString('en-IN')],
+    p.quals.length && ['Qualification', p.quals.map((q) => S.lists.QUALS[q].hi).join(', ')],
+    p.cancelled ? ['Status', 'Recruitment cancelled'] : p.dates.applyEnd && [lastLine(p).name, lastLine(p).day],
+    p.dates.examDate && ['Exam', nice(p.dates.examDate) + maybe(p, 'examDate')],
   ]
     .filter(Boolean)
     .slice(0, 4);
@@ -3337,7 +3318,7 @@ function poster(p) {
   g.font = font(40, 800);
   g.fillText(S.site.url.replace(/^https:\/\//, ''), 70, 1262);
   g.font = font(28, 400);
-  g.fillText('निजी सूचना सेवा, सरकारी वेबसाइट नहीं। नोटिस ज़रूर पढ़ें।', 70, 1312);
+  g.fillText('Private information service, not a government website. Be sure to read the notice.', 70, 1312);
   return c;
 }
 
@@ -3347,7 +3328,7 @@ function sitePage() {
     let r = await call('publish', o);
     while (r.ask) {
       if (!(await agree(r.out))) {
-        toast('रोक दिया। कुछ भी ऑनलाइन नहीं गया।');
+        toast('Stopped. Nothing went online.');
         return;
       }
       r = await call('publish', { ...o, accept: r.key });
@@ -3365,37 +3346,37 @@ function sitePage() {
       out.hidden = false;
       out.textContent = text;
       bar.replaceChildren(
-        h('button', { type: 'button', className: 'main', onclick: end(true) }, 'सब पढ़ लिया, आगे बढ़ें'),
-        h('button', { type: 'button', onclick: end(false) }, 'रुकें'),
+        h('button', { type: 'button', className: 'main', onclick: end(true) }, 'I have read everything, go on'),
+        h('button', { type: 'button', onclick: end(false) }, 'Stop'),
       );
       out.scrollIntoView({ block: 'center' });
-      toast('नीचे "नतीजा" वाले डिब्बे में सवाल पढ़ें');
+      toast('Read the question below in the box "Result"');
     });
   const out = h('pre', { hidden: true }),
     show = (r) => {
       out.hidden = false;
       out.textContent = r.out;
       out.scrollIntoView({ block: 'center' });
-      toast(r.ok ? 'हो गया, नतीजा नीचे लिखा है' : 'गड़बड़ी हुई, नीचे पढ़ें', !r.ok);
+      toast(r.ok ? 'Done, the result is written below' : 'There was trouble, read below', !r.ok);
     };
   main.append(
     h(
       'div',
       { className: 'box accent-blue' },
-      h('h2', {}, 'पहला कदम: साइट बनाएँ', h('span', { className: 'sub-en' }, 'Step 1: Build Site')),
-      h('p', {}, 'छपी हुई सभी पोस्ट से वेबसाइट के पेज तैयार होते हैं (dist फोल्डर)।'),
+      h('h2', {}, 'Step 1: Build the site'),
+      h('p', {}, 'The pages of the website are made from all published posts (folder dist).'),
       h(
         'div',
         { className: 'acts' },
-        h('button', { type: 'button', className: 'main', onclick: act(async () => show(await call('build', {}))) }, 'साइट बनाएँ · Build Site'),
-        h('a', { className: 'b', href: 'http://127.0.0.1:4701/', target: '_blank', rel: 'noopener' }, 'बनी हुई साइट देखें · Open Preview'),
+        h('button', { type: 'button', className: 'main', onclick: act(async () => show(await call('build', {}))) }, 'Build Site'),
+        h('a', { className: 'b', href: 'http://127.0.0.1:4701/', target: '_blank', rel: 'noopener' }, 'Open Built Site'),
       ),
     ),
     h(
       'div',
       { className: 'box accent-green' },
-      h('h2', {}, 'दूसरा कदम: इंटरनेट पर भेजें', h('span', { className: 'sub-en' }, 'Step 2: Publish Online')),
-      h('p', {}, 'भेजने से पहले हर पेज अपने-आप स्कैन होता है। कोई अनजान स्क्रिप्ट या फाइल मिली तो काम वहीं रुक जाएगा।'),
+      h('h2', {}, 'Step 2: Send to the internet'),
+      h('p', {}, 'Every page is scanned by itself before sending. If an unknown script or file is found, the work stops right there.'),
       S.git
         ? h(
             'button',
@@ -3403,10 +3384,10 @@ function sitePage() {
               type: 'button',
               className: 'main',
               onclick: act(async () => {
-                if (confirm('नई साइट सबके लिए लाइव हो जाएगी। भेजें?')) await send({ send: true });
+                if (confirm('The new site will be live for everybody. Send?')) await send({ send: true });
               }),
             },
-            'लाइव भेजें',
+            'Send live',
           )
         : h(
             'div',
@@ -3414,30 +3395,30 @@ function sitePage() {
             h(
               'p',
               { className: 'wrn' },
-              'GitHub अभी नहीं जुड़ा है। तरीका 03-Hosting फोल्डर की गाइड में है। नीचे का बटन सिर्फ तैयारी और जाँच करता है, कुछ ऑनलाइन नहीं भेजता।',
+              'GitHub is not connected yet. The way is in the guide in the folder 03-Hosting. The button below only prepares and checks, it sends nothing online.',
             ),
-            h('button', { type: 'button', onclick: act(() => send({})) }, 'live फोल्डर तैयार करें'),
+            h('button', { type: 'button', onclick: act(() => send({})) }, 'Prepare the live folder'),
           ),
     ),
     h(
       'div',
       { className: 'box accent-gold' },
-      h('h2', {}, 'तीसरा कदम: लाइव साइट जाँचें', h('span', { className: 'sub-en' }, 'Step 3: Live Site Check')),
-      h('p', {}, 'इंटरनेट पर दिख रही साइट को हमारी बनाई साइट से मिलाता है। भेजने के करीब दो मिनट बाद, और हफ्ते में एक बार ज़रूर करें।'),
-      h('button', { type: 'button', onclick: act(async () => show(await call('check-live', {}))) }, 'लाइव साइट जाँचें · Check Live Site'),
+      h('h2', {}, 'Step 3: Check the live site'),
+      h('p', {}, 'Compares the site seen on the internet with the site we built. Do it about two minutes after sending, and be sure to do it once a week.'),
+      h('button', { type: 'button', onclick: act(async () => show(await call('check-live', {}))) }, 'Check Live Site'),
     ),
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'हफ्ते में एक बार: सरकारी लिंक जाँचें', h('span', { className: 'sub-en' }, 'Weekly Official Link Check')),
-      h('p', {}, 'पोस्ट में लगे हर लिंक को खोलकर देखता है: बंद तो नहीं, किसी और साइट पर तो नहीं जा रहा। एक-दो मिनट लगते हैं।'),
-      h('button', { type: 'button', onclick: act(async () => show(await call('check-links', {}))) }, 'सारे लिंक जाँचें · Check All Links'),
+      h('h2', {}, 'Once a week: check the official links'),
+      h('p', {}, 'Opens every link in the posts and looks: is it closed, does it lead to another site. It takes one or two minutes.'),
+      h('button', { type: 'button', onclick: act(async () => show(await call('check-links', {}))) }, 'Check All Links'),
     ),
     h(
       'div',
       { className: 'box' },
-      h('h2', {}, 'नतीजा', h('span', { className: 'sub-en' }, 'Console Output')),
-      h('p', { className: 'hint' }, 'ऊपर कोई बटन दबाने पर नतीजा यहाँ लिखा आएगा।'),
+      h('h2', {}, 'Result'),
+      h('p', { className: 'hint' }, 'The result is written here after you press a button above.'),
       out,
       bar,
     ),
@@ -3449,7 +3430,7 @@ function settings() {
   const heads = h('h2'),
     sites = h('tbody'),
     drawSites = () => {
-      heads.textContent = `जाँची हुई साइटें (${S.domains.length}) · Verified Domains`;
+      heads.textContent = `Checked sites (${S.domains.length})`;
       sites.replaceChildren(
         ...S.domains.map((d) =>
           h(
@@ -3466,28 +3447,28 @@ function settings() {
                 {
                   type: 'button',
                   className: 'sm red',
-                  'aria-label': `${d.domain} हटाएँ`,
+                  'aria-label': `Remove ${d.domain}`,
                   onclick: act(async () => {
                     if (
                       !confirm(
-                        `${d.domain} जाँची हुई साइटों में से हटेगी। इसके बाद इस साइट के लिंक वाली भर्ती या आवेदन बटन तब तक नहीं छपेगा, जब तक आप इसे दोबारा जाँचकर न जोड़ें।\n\nहटाएँ?`,
+                        `${d.domain} will be removed from the checked sites. After that, a job or an Apply button with a link to this site cannot be published until you check it again and add it.\n\nRemove?`,
                       )
                     )
                       return;
                     const r = await call('domain-remove', { domain: d.domain });
                     S.domains = r.domains;
                     drawSites();
-                    toast(`${d.domain} सूची से हट गई।`, false, [
-                      'वापस जोड़ें',
+                    toast(`${d.domain} was removed from the list.`, false, [
+                      'Add back',
                       async () => {
                         S.domains = (await call('domain', { domain: r.gone.domain, note: r.gone.note })).domains;
                         drawSites();
-                        toast(`${r.gone.domain} वापस जुड़ गई।`);
+                        toast(`${r.gone.domain} was added back.`);
                       },
                     ]);
                   }),
                 },
-                'हटाएँ',
+                'Remove',
               ),
             ),
           ),
@@ -3500,7 +3481,7 @@ function settings() {
   const t = (k, label, hint) =>
     field(
       label,
-      (X[k] = h('input', { value: /CHANGE-ME/.test(s[k]) ? '' : (s[k] ?? ''), placeholder: /CHANGE-ME/.test(s[k]) ? 'अभी खाली है' : '' })),
+      (X[k] = h('input', { value: /CHANGE-ME/.test(s[k]) ? '' : (s[k] ?? ''), placeholder: /CHANGE-ME/.test(s[k]) ? 'still empty' : '' })),
       hint,
     );
   const soc = Object.fromEntries(Object.entries(s.social).map(([k, v]) => [k, h('input', { value: v, placeholder: 'https://…' })])),
@@ -3508,27 +3489,27 @@ function settings() {
       'select',
       {},
       [
-        ['off', 'बंद'],
-        ['preview', 'सिर्फ जगह दिखाएँ (जाँच के लिए)'],
-        ['live', 'चालू (AdSense मंज़ूरी के बाद)'],
+        ['off', 'off'],
+        ['preview', 'Only show the places (for checking)'],
+        ['live', 'On (after AdSense approval)'],
       ].map(([v, n]) => h('option', { value: v, selected: v === s.ads.mode }, n)),
     ),
     client = h('input', { value: s.ads.client, placeholder: 'ca-pub-…' });
-  const names = { postTop: 'पोस्ट: तारीख और फीस के बाद', postMid: 'पोस्ट: टेबल के बाद', postEnd: 'पोस्ट: सवाल-जवाब के बाद' },
+  const names = { postTop: 'Post: after dates and fee', postMid: 'Post: after the tables', postEnd: 'Post: after questions and answers' },
     slots = Object.fromEntries(Object.entries(s.ads.slots).map(([k, v]) => [k, h('input', { value: v, inputMode: 'numeric' })]));
   const step = h(
     'select',
     {},
     [
-      [1, 'कदम 1: 5 मिनट (शुरुआत)'],
-      [2, 'कदम 2: 1 हफ्ता'],
-      [3, 'कदम 3: 1 महीना'],
-      [4, 'कदम 4: 2 साल (पक्का)'],
+      [1, 'Step 1: 5 minutes (start)'],
+      [2, 'Step 2: 1 week'],
+      [3, 'Step 3: 1 month'],
+      [4, 'Step 4: 2 years (for good)'],
     ].map(([v, n]) => h('option', { value: v, selected: v === s.httpsStep }, n)),
   );
-  const bd = h('input', { value: S.prefs.backupDir, placeholder: 'जैसे E:\\backup' }),
+  const bd = h('input', { value: S.prefs.backupDir, placeholder: 'for example E:\\backup' }),
     chat = h('input', { value: S.prefs.telegramChat, placeholder: '@channel' }),
-    tok = h('input', { type: 'password', autocomplete: 'off', placeholder: S.telegram ? 'token रखा हुआ है' : 'BotFather से मिला token' });
+    tok = h('input', { type: 'password', autocomplete: 'off', placeholder: S.telegram ? 'a token is stored' : 'token from BotFather' });
   main.append(
     h(
       'form',
@@ -3549,9 +3530,9 @@ function settings() {
           dirty = false;
           S = await call('state');
           toast(
-            'सेटिंग सेव हो गई।' +
+            'The settings are saved.' +
               (away
-                ? ` दूसरी बैकअप जगह (${bd.value}) अभी नहीं दिख रही। पेन ड्राइव निकली हुई है तो ठीक है; वरना देखें कि पता सही है और वह फोल्डर बना हुआ है।`
+                ? ` The second backup place (${bd.value}) is not seen now. If the USB stick is unplugged, this is fine; otherwise see that the address is correct and that the folder is there.`
                 : ''),
           );
         }),
@@ -3559,80 +3540,77 @@ function settings() {
       h(
         'div',
         { className: 'box accent-blue' },
-        h('h2', {}, 'वेबसाइट', h('span', { className: 'sub-en' }, 'Website Info')),
+        h('h2', {}, 'Website'),
         h(
           'div',
           { className: 'g' },
-          t('name', 'नाम (हिंदी) · Hindi Name'),
-          t('nameEn', 'नाम (English) · English Name'),
-          t('url', 'पता · Site URL', 'https:// के साथ, जैसे https://formdarpan.com'),
+          t('name', 'Name'),
+          t('url', 'Site address (URL)', 'with https://, for example https://formdarpan.com'),
         ),
-        t('tagline', 'एक लाइन का परिचय · Tagline'),
+        t('tagline', 'Introduction in one line (tagline)'),
       ),
       h(
         'div',
         { className: 'box accent-purple' },
-        h('h2', {}, 'संपर्क (नीति वाले पेजों में दिखेगा)', h('span', { className: 'sub-en' }, 'Contact & Legal Info')),
+        h('h2', {}, 'Contact (shown on the policy pages)'),
         h(
           'div',
           { className: 'g' },
-          t('ownerName', 'संचालक का नाम'),
-          t('city', 'शहर, राज्य'),
-          t('ownerNameEn', 'संचालक का नाम, English में'),
-          t('cityEn', 'शहर, राज्य, English में'),
-          t('email', 'संपर्क ईमेल'),
-          t('grievanceEmail', 'शिकायत ईमेल'),
-          t('securityEmail', 'सुरक्षा सूचना ईमेल'),
+          t('ownerName', 'Name of the owner'),
+          t('city', 'City, State'),
+          t('email', 'Contact email'),
+          t('grievanceEmail', 'Complaint email'),
+          t('securityEmail', 'Email for security reports'),
         ),
         h(
           'div',
           { className: 'g' },
-          t('hostName', 'होस्टिंग कंपनी'),
-          t('hostPolicy', 'होस्टिंग की प्राइवेसी पॉलिसी का लिंक'),
-          t('policyDate', 'नीति की तारीख', 'जैसे 26 दिसंबर 2026'),
+          t('hostName', 'Hosting company'),
+          t('hostPolicy', 'Link to the privacy policy of the hosting'),
+          t('policyDate', 'Date of the policy', 'for example 26 December 2026'),
         ),
       ),
       h(
         'div',
         { className: 'box' },
-        h('h2', {}, 'सोशल मीडिया और Telegram', h('span', { className: 'sub-en' }, 'Social & Telegram')),
+        h('h2', {}, 'Social media and Telegram'),
         h(
           'div',
           { className: 'g' },
           Object.entries(soc).map(([k, i]) => field(k, i)),
         ),
-        h('div', { className: 'g' }, field('Telegram चैनल', chat), field('Telegram bot token', tok, 'ताला लगाकर इसी कंप्यूटर में रहता है')),
+        h('div', { className: 'g' }, field('Telegram channel', chat), field('Telegram bot token', tok, 'Stays on this computer, locked')),
       ),
       h(
         'div',
         { className: 'box accent-gold' },
-        h('h2', {}, 'Google और विज्ञापन', h('span', { className: 'sub-en' }, 'Search & AdSense')),
+        h('h2', {}, 'Google and ads'),
         h(
           'div',
           { className: 'g' },
-          t('googleVerification', 'Google Search Console कोड'),
-          t('bingVerification', 'Bing कोड'),
+          t('googleVerification', 'Google Search Console code'),
+          t('bingVerification', 'Bing code'),
           t('cloudflareAnalyticsToken', 'Cloudflare Analytics token'),
         ),
-        h('div', { className: 'g' }, field('विज्ञापन · Ads Mode', mode), field('AdSense नंबर · Client ID', client)),
+        h('div', { className: 'g' }, field('Ads', mode), field('AdSense number (Client ID)', client)),
         h(
           'div',
           { className: 'g' },
-          Object.entries(slots).map(([k, i]) => field(names[k] || k, i, 'ad slot नंबर')),
+          Object.entries(slots).map(([k, i]) => field(names[k] || k, i, 'ad slot number')),
         ),
       ),
       h(
         'div',
         { className: 'box accent-green' },
-        h('h2', {}, 'सुरक्षा', h('span', { className: 'sub-en' }, 'Backup & HTTPS')),
+        h('h2', {}, 'Security'),
         field(
-          'दूसरी बैकअप जगह (फोल्डर) · Secondary Backup Folder',
+          'Second backup place (folder)',
           bd,
-          'सिर्फ पेन ड्राइव का फोल्डर, जो पहले से बना हो। इस कॉपी पर ताला नहीं होता, ताले वाली पूरी कॉपी "8-poori-copy-USB.bat" से बनती है।',
+          'Only a folder on a USB stick that already exists. This copy is not locked, the full locked copy is made with "8-poori-copy-USB.bat".',
         ),
-        field('ब्राउज़र को सिर्फ https पर रोककर रखना · HSTS Step', step, 'साइट https पर एक हफ्ता ठीक चले तब अगला कदम चुनें। जल्दी न बढ़ाएँ।'),
+        field('Keep browsers on https only (HSTS step)', step, 'Choose the next step after the site has worked well on https for one week. Do not hurry.'),
       ),
-      h('button', { className: 'main' }, 'सेटिंग सेव करें · Save Settings'),
+      h('button', { className: 'main' }, 'Save Settings'),
     ),
     h(
       'div',
@@ -3641,7 +3619,7 @@ function settings() {
       h(
         'p',
         { className: 'hint' },
-        '.gov.in, .nic.in और .सरकार.भारत अपने-आप मान्य हैं। IBPS, LIC जैसी साइटें यहाँ हैं। जिस साइट का लिंक किसी छपी पोस्ट या खुली भर्ती में लगा है, वह नहीं हटती।',
+        '.gov.in, .nic.in and the Hindi government ending (.xn--11b7cb3a6a.xn--h2brj9c) are accepted by themselves. Sites such as IBPS and LIC are here. A site whose link is in a published post or an open job cannot be removed.',
       ),
       h('div', { className: 'tw' }, h('table', {}, sites)),
     ),
@@ -3650,10 +3628,10 @@ function settings() {
 
 /* ---------- safety ---------- */
 async function safety() {
-  const codesLeft = () => `बचे हुए रिकवरी कोड: ${S.recoveryLeft}`,
+  const codesLeft = () => `Recovery codes left: ${S.recoveryLeft}`,
     left = h('p', { className: 'hint' }, codesLeft());
   const a = await call('audit'),
-    warned = a.rows.some((r) => r.action.startsWith('चेतावनी'));
+    warned = a.rows.some((r) => /^(?:Warning|\u091a\u0947\u0924\u093e\u0935\u0928\u0940)/.test(r.action));
   const o = h('input', { type: 'password', autocomplete: 'current-password', required: true }),
     n = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }),
     n2 = h('input', { type: 'password', autocomplete: 'new-password', required: true }),
@@ -3668,8 +3646,8 @@ async function safety() {
     h(
       'div',
       { className: 'box accent-green' },
-      h('h2', {}, 'बैकअप', h('span', { className: 'sub-en' }, 'Backups')),
-      h('p', {}, 'हर दिन पहले लॉगिन पर अपने-आप बनता है। वापस लाने का तरीका 06-Security फोल्डर की गाइड में है।'),
+      h('h2', {}, 'Backup'),
+      h('p', {}, 'It is made by itself at the first login of every day. The way to bring it back is in the guide in the folder 06-Security.'),
       h(
         'button',
         {
@@ -3680,7 +3658,7 @@ async function safety() {
             list.replaceChildren(...S.backups.map((b) => h('li', {}, b)));
           }),
         },
-        'अभी बैकअप बनाएँ · Create Backup Now',
+        'Create Backup Now',
       ),
       list,
     ),
@@ -3689,47 +3667,47 @@ async function safety() {
       {
         className: 'box accent-blue',
         onsubmit: act(async () => {
-          if (n.value !== n2.value) throw new Error('नया पासवर्ड दोनों जगह एक जैसा नहीं है। कुछ नहीं बदला; दोनों खाने फिर से भरें।');
+          if (n.value !== n2.value) throw new Error('The new password is not the same in both places. Nothing was changed; fill in both boxes again.');
           const r = await call('password', { old: o.value, fresh: n.value, code: c.value });
           csrf = r.csrf;
           o.value = n.value = n2.value = c.value = '';
           made.forget();
           S = await call('state');
           left.textContent = codesLeft();
-          toast('पासवर्ड बदल गया');
+          toast('The password is changed');
         }),
       },
-      h('h2', {}, 'पासवर्ड बदलें', h('span', { className: 'sub-en' }, 'Change Password')),
+      h('h2', {}, 'Change password'),
       made,
       h(
         'div',
         { className: 'g' },
-        field('पुराना पासवर्ड · Current Password', o),
-        field('नया पासवर्ड · New Password', n, 'कम से कम 12 अक्षर। चार-पाँच बेमेल शब्द जोड़ें; नाम, देवी-देवता, नारे या गिनती नहीं चलेंगे।'),
-        field('वही नया पासवर्ड दोबारा · Confirm Password', n2),
+        field('Current password', o),
+        field('New password', n, 'At least 12 letters. Join four or five words that do not belong together; names, gods, slogans or counting are not allowed.'),
+        field('The same new password again', n2),
         field(
-          'फोन वाला 6 अंकों का कोड · 6-Digit Code',
+          '6-digit code from the phone',
           c,
-          'जिस कोड से अभी लॉगिन किया वह दोबारा नहीं चलता, नया आने तक रुकें। फोन खो गया हो तो रिकवरी कोड डालें।',
+          'The code you just logged in with does not work again, wait until a new one comes. If the phone is lost, enter a recovery code.',
         ),
       ),
-      h('button', { className: 'main' }, 'पासवर्ड बदलें · Update Password'),
+      h('button', { className: 'main' }, 'Update Password'),
       left,
     ),
     h(
       'div',
       { className: 'box accent-gold' },
-      h('h2', {}, 'किसने कब क्या किया', h('span', { className: 'sub-en' }, 'Activity & Audit Log')),
+      h('h2', {}, 'Who did what and when'),
       h(
         'p',
         a.cut || a.fresh ? { className: 'err' } : a.old ? { className: 'wrn' } : { className: warned ? 'err' : 'fine' },
         a.cut || a.fresh
-          ? `रिकॉर्ड की कड़ी टूटी है, और यह टूट नई है${a.old ? ` (पहले बताई हुई ${a.old} इससे अलग है)` : ''}: किसी ने फाइल बदली हो सकती है। 06-Security की "हैक हो जाए तो" गाइड देखें।`
+          ? `The chain of the record is broken, and this break is new${a.old ? ` (apart from ${a.old} told before)` : ''}: somebody may have changed the file. See the guide "If you are hacked" in 06-Security.`
           : a.old
-            ? `रिकॉर्ड में ${a.old} पुरानी टूट है, जो लॉगिन पर आपको बताई जा चुकी है। उसके बाद कोई नई टूट नहीं मिली।`
+            ? `The record has ${a.old} old breaks, which you were told about at a login. No new break was found after that.`
             : warned
-              ? 'नीचे "चेतावनी" वाली लाइन देखें: पुराना रिकॉर्ड काटा या बदला गया था।'
-              : 'रिकॉर्ड में कोई छेड़छाड़ नहीं मिली।',
+              ? 'See the line "Warning" below: the old record was cut or changed.'
+              : 'No tampering was found in the record.',
       ),
       h(
         'div',
@@ -3741,7 +3719,7 @@ async function safety() {
             'tbody',
             {},
             a.rows.map((r) =>
-              h('tr', {}, h('td', {}, new Date(r.at).toLocaleString('hi-IN')), h('td', {}, r.action), h('td', {}, r.detail)),
+              h('tr', {}, h('td', {}, new Date(r.at).toLocaleString('en-IN')), h('td', {}, r.action), h('td', {}, r.detail)),
             ),
           ),
         ),

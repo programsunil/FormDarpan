@@ -9,5 +9,5 @@ if errorlevel 1 (
   exit /b 1
 )
 title Link Check
-node --import ./src/lib/black-window.mjs tools/check-links.mjs
+node tools/check-links.mjs
 pause

@@ -1,89 +1,89 @@
-# कदम 1: नाम और डोमेन
+# Step 1: Name And Domain
 
-डोमेन यानी वेबसाइट का पता। हमारा पता होगा `formdarpan.com`। यह काम आपको खुद करना है, क्योंकि इसमें आपकी पहचान और पैसे लगते हैं।
+A Domain Means The Address Of The Website. Our Address Will Be `formdarpan.com`. You Have To Do This Job Yourself, Because It Uses Your Identity And Money.
 
-## मेरा सुझाव
+## My Suggestion
 
-- **मुख्य पता `.com` रखें** और उसी नाम का `.in` भी खरीदकर `.com` पर भेज दें।
-- वजह: `.in` देने वाली सरकारी संस्था किसी नाम को अपनी समझ से रोक सकती है। 2026 में एक साइट का `.in` नाम तीन दिन में रुक गया था, उसका `.com` चलता रहा।
-- खर्च करीब ₹1,040 (`.com`, एक साल) और ₹650 (`.in`, एक साल, GST के साथ)। दाम 26 दिसंबर 2026 के हैं। `.com` का दाम बाहर की एक सूची से है, Cloudflare के अपने पन्ने पर नहीं मिला, इसलिए खरीदते समय स्क्रीन पर देखें।
+- **Keep `.com` As The Main Address** And Also Buy The `.in` Of The Same Name And Send It To The `.com`.
+- Reason: The Government Body That Gives `.in` Can Block A Name At Its Own Judgement. In 2026 One Site's `.in` Name Was Stopped In Three Days, While Its `.com` Kept Running.
+- The Cost Is About ₹1,040 (`.com`, One Year) And ₹650 (`.in`, One Year, With GST). The Prices Are Of 26 December 2026. The `.com` Price Is From An Outside List; It Was Not Found On Cloudflare's Own Page, So Look At The Screen While Buying.
 
-## नाम तय है: फॉर्म दर्पण / FormDarpan
+## The Name Is Fixed: FormDarpan
 
-आपने यह नाम 26 दिसंबर 2026 को चुना। साइट, गाइड और RRB के ईमेल में यही लग चुका है। **नाम आपका तभी होगा जब आप इसे खरीद लेंगे**, इसलिए नीचे की जाँच करके जल्दी खरीदें।
+You Chose This Name On 26 December 2026. It Has Already Been Used In The Site, The Guides And The RRB Email. **The Name Will Be Yours Only When You Buy It**, So Do The Check Below And Buy It Soon.
 
-पहले वाला नाम "भर्ती दर्पण / BhartiDarpan" इन दो वजहों से छोड़ा:
+The Earlier Name "BhartiDarpan" Was Dropped For These Two Reasons:
 
-1. **"Bharti" शब्द पर एयरटेल वाली कंपनी (Bharti Enterprises) का दावा है।** 2015 में दिल्ली हाई कोर्ट के अंतरिम आदेश के बाद `bharti3gsolutions.com` का डोमेन रद्द हुआ था ([SCC Online](https://www.scconline.com/blog/post/2015/12/15/bharti-3g-solutions-restrained-from-using-trade-name-bharti/))। उस मामले में Airtel नाम भी लगाया गया था, पर जोखिम लेने की ज़रूरत नहीं। अब सेटिंग में अंग्रेज़ी में "Bharti" वाला नाम लिखने पर पैनल रोक देगा।
-2. **Telegram पर `@bhartidarpan` चैनल पहले से है** और उसका काम भी यही है।
+1. **The Company Of Airtel (Bharti Enterprises) Claims The Word "Bharti".** In 2015, After An Interim Order Of The Delhi High Court, The Domain `bharti3gsolutions.com` Was Cancelled ([SCC Online](https://www.scconline.com/blog/post/2015/12/15/bharti-3g-solutions-restrained-from-using-trade-name-bharti/)). In That Case The Name Airtel Was Also Used, But There Is No Need To Take The Risk. Now The Panel Will Stop You If You Write A Name With "Bharti" In English In The Settings.
+2. **The Channel `@bhartidarpan` Already Exists On Telegram** And Its Work Is Also This.
 
-### चुनते समय जो नाम हर जगह खाली मिले (26 दिसंबर 2026)
+### Names Found Free Everywhere While Choosing (26 December 2026)
 
-| नाम | मतलब | .com | .in | Telegram | YouTube | मेरी राय |
+| Name | Meaning | .Com | .In | Telegram | YouTube | My Opinion |
 |---|---|---|---|---|---|---|
-| **FormDarpan** (फॉर्म दर्पण) | फॉर्म की सूचना का आईना | खाली | खाली | खाली | खाली | **यही चुना।** बोलने और लिखने में आसान, खोज में इस नाम की कोई साइट नहीं मिली |
-| SuchnaPatal (सूचना पटल) | नोटिस बोर्ड | खाली | खाली | खाली | खाली | अर्थ सबसे अच्छा, पर लोग Suchana भी लिखेंगे और सरकारी दफ्तर भी यही शब्द लिखते हैं |
-| ParikshaPatal (परीक्षा पटल) | परीक्षा का बोर्ड | खाली | खाली | खाली | खाली | सिर्फ परीक्षा जैसा लगता है, योजना और भर्ती नहीं |
-| NoticePatal (नोटिस पटल) | नोटिस बोर्ड | खाली | खाली | खाली | खाली | ठीक है, थोड़ा सूखा |
+| **FormDarpan** | Mirror Of Form Information | Free | Free | Free | Free | **Chosen This.** Easy To Say And Write, No Site Of This Name Found In Search |
+| SuchnaPatal | Notice Board | Free | Free | Free | Free | Best Meaning, But People Will Also Write Suchana, And Government Offices Also Write This Word |
+| ParikshaPatal | Exam Board | Free | Free | Free | Free | Sounds Like Only Exams, Not Schemes And Recruitment |
+| NoticePatal | Notice Board | Free | Free | Free | Free | It Is Fine, A Little Dry |
 
-छोड़ें: RozgarDarpan (.com और .in दोनों बिके हुए), FormGhar (.in बिका हुआ), ParikshaDarpan, ExamSuchak और SuchnaKosh (YouTube या Telegram पर पहले से हैं)।
+Leave Out: RozgarDarpan (Both .Com And .In Sold), FormGhar (.In Sold), ParikshaDarpan, ExamSuchak And SuchnaKosh (Already On YouTube Or Telegram).
 
-**ये शब्द नाम में मत रखें:** Sarkari Result, Rojgar Result, Sarkari Exam, Naukri, Bharti (इन पर दूसरों का दावा है), और India, Bharat, Bihar, Gov, National, Board, Sansad, Digital, Tax, Fin (सरकारी या रोके हुए शब्द, `.in` नाम अटक सकता है)।
+**Do Not Keep These Words In The Name:** Sarkari Result, Rojgar Result, Sarkari Exam, Naukri, Bharti (Others Claim These), And India, Bharat, Bihar, Gov, National, Board, Sansad, Digital, Tax, Fin (Government Or Blocked Words, A `.in` Name Can Get Stuck).
 
-## खरीदने से पहले, इसी क्रम में
+## Before Buying, In This Order
 
-1. [ ] ट्रेडमार्क देखें: `https://tmrsearch.ipindia.gov.in/tmrpublicsearch/` पर **formdarpan** और **form darpan** खोजें, class 35, 38, 41 और 42 में। इसमें मोबाइल या ईमेल पर OTP आता है, इसलिए मैं नहीं कर सका। वही या मिलता नाम "Registered" दिखे तो रुकें और मुझे बताएँ।
-2. [ ] Play Store और Instagram पर वही नाम खुद खोजें। ये दो जगह मैं पक्की नहीं कर सका।
-3. [ ] खरीदने से ठीक पहले नाम फिर देखें (**Not Found या खाली पेज आए तो नाम खाली है**; नाम-पते वाली लंबी जानकारी आए तो बिक चुका):
+1. [ ] Check The Trademark: On `https://tmrsearch.ipindia.gov.in/tmrpublicsearch/` Search **Formdarpan** And **Form Darpan** In Classes 35, 38, 41 And 42. It Sends An OTP To Mobile Or Email, So I Could Not Do It. If The Same Or A Similar Name Shows "Registered", Stop And Tell Me.
+2. [ ] Search The Same Name Yourself On Play Store And Instagram. I Could Not Confirm These Two Places.
+3. [ ] Look At The Name Again Just Before Buying (**If Not Found Or An Empty Page Comes, The Name Is Free**; If Long Information With Name And Address Comes, It Is Sold):
    - `https://rdap.verisign.com/com/v1/domain/formdarpan.com`
    - `https://rdap.nixiregistry.in/rdap/domain/formdarpan.in`
-4. [ ] किसी अनजान "domain checker" साइट पर अपना नाम मत खोजें और नाम किसी को बताएँ नहीं।
+4. [ ] Do Not Search Your Name On Any Unknown "Domain Checker" Site And Do Not Tell The Name To Anyone.
 
-## खरीदने के कदम: `.com` (Cloudflare)
+## Steps To Buy: `.com` (Cloudflare)
 
-करीब $11.17 साल का, यानी लगभग ₹1,040; बैंक का विदेशी चार्ज अलग। पक्का दाम Purchase दबाने से पहले स्क्रीन पर दिखेगा।
+About $11.17 A Year, That Is About ₹1,040; The Bank's Foreign Charge Is Separate. The Firm Price Will Show On The Screen Before You Press Purchase.
 
-1. [ ] `https://dash.cloudflare.com` पर खाता बनाएँ। वही **गुप्त ईमेल** दें जो [अगली गाइड](02-site-live-karne-ke-kadam.md) में बताया है। ईमेल पर आया लिंक दबाकर उसे पक्का करें।
-2. [ ] पासवर्ड के साथ दो-स्तर वाला लॉगिन (2FA) **खरीदने से पहले** चालू करें: **My Profile → Authentication** ([Cloudflare की गाइड](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/))।
-3. [ ] बाईं तरफ **Domain Registration → Register Domains** खोलें, नाम लिखें, **Search** दबाएँ।
-4. [ ] `formdarpan.com` के आगे **Purchase** दबाएँ। अवधि **1 साल** चुनें।
-5. [ ] नाम, पता और फोन **अंग्रेज़ी में और असली** भरें। Organization खाली छोड़ दें। Cloudflare आपकी निजी जानकारी दुनिया से छिपाकर रखता है।
-6. [ ] विदेशी भुगतान चालू वाला Visa/Mastercard या PayPal डालें। रकम एक बार पढ़ें, फिर **Complete purchase**।
-7. [ ] **ईमेल में आया verification वाला लिंक उसी दिन दबाएँ।** न दबाने पर साइट बंद कर दी जाती है।
+1. [ ] Make An Account On `https://dash.cloudflare.com`. Give The Same **Secret Email** That Is Told In The [Next Guide](02-site-live-karne-ke-kadam.md). Confirm It By Pressing The Link That Comes By Email.
+2. [ ] Turn On Two-Step Login (2FA) Along With The Password **Before Buying**: **My Profile → Authentication** ([Cloudflare's Guide](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/)).
+3. [ ] Open **Domain Registration → Register Domains** On The Left, Write The Name, Press **Search**.
+4. [ ] Press **Purchase** Next To `formdarpan.com`. Choose A Period Of **1 Year**.
+5. [ ] Fill The Name, Address And Phone **In English And Real**. Leave Organization Empty. Cloudflare Keeps Your Private Information Hidden From The World.
+6. [ ] Put A Visa/Mastercard With Foreign Payment Turned On, Or PayPal. Read The Amount Once, Then **Complete Purchase**.
+7. [ ] **Press The Verification Link That Comes By Email The Same Day.** If Not Pressed, The Site Is Shut Down.
 
-### पैसे कटे पर डोमेन नहीं दिख रहा?
+### Money Got Cut But The Domain Does Not Show?
 
-नया डोमेन आम तौर पर 30 सेकंड में बन जाता है और पुष्टि का ईमेल आता है। न दिखे तो इस क्रम में देखें ([Cloudflare की मदद](https://developers.cloudflare.com/registrar/faq/)):
+A New Domain Is Usually Made In 30 Seconds And A Confirmation Email Comes. If It Does Not Show, Check In This Order ([Cloudflare's Help](https://developers.cloudflare.com/registrar/faq/)):
 
-1. [ ] **Domain Registration → Manage Domains** खोलें। डोमेन यहीं दिखता है, "Active Subscriptions" में नहीं।
-2. [ ] **दूसरा खाता तो नहीं?** यही सबसे आम वजह है। जिस ईमेल पर पुष्टि आई, उसी से लॉगिन करें और ऊपर खाते का नाम बदलकर भी देखें।
-3. [ ] पुष्टि वाला ईमेल खोजें। उसमें डोमेन का नाम अक्षर-अक्षर पढ़ें।
-4. [ ] बैंक में देखें कि पैसा सच में कटा है या सिर्फ रोका गया है ("pending" या "hold")। भुगतान फेल हुआ हो तो रोका हुआ पैसा अपने-आप लौट आता है।
-5. [ ] पैसा कट चुका हो और नाम फिर भी न दिखे तो Cloudflare के **Support** में टिकट खोलें। डोमेन का सही नाम, तारीख और रकम लिखें। कार्ड का पूरा नंबर कभी न लिखें। संदेश तैयार है: [Cloudflare को टिकट](04-cloudflare-ticket.md)।
+1. [ ] Open **Domain Registration → Manage Domains**. The Domain Shows Here, Not In "Active Subscriptions".
+2. [ ] **Is It Not A Second Account?** This Is The Most Common Reason. Log In With The Same Email On Which The Confirmation Came, And Also Try Changing The Account Name At The Top.
+3. [ ] Find The Confirmation Email. Read The Domain Name In It Letter By Letter.
+4. [ ] Check At The Bank Whether The Money Has Really Been Cut Or Only Held ("Pending" Or "Hold"). If The Payment Failed, The Held Money Comes Back By Itself.
+5. [ ] If The Money Is Cut And The Name Still Does Not Show, Open A Ticket In Cloudflare's **Support**. Write The Correct Domain Name, Date And Amount. Never Write The Full Card Number. The Message Is Ready: [Ticket To Cloudflare](04-cloudflare-ticket.md).
 
-जब तक पक्का न हो, **दोबारा न खरीदें**। Cloudflare डोमेन का पैसा वापस नहीं करता।
+Until It Is Certain, **Do Not Buy Again**. Cloudflare Does Not Return The Money For A Domain.
 
-**विदेशी कार्ड नहीं है?** तो `.com` भी नीचे वाली भारतीय कंपनी से लें और बाद में nameserver Cloudflare के कर दें। दाम हर साल बढ़ सकता है, इसलिए "Renewal" का दाम पहले देखें।
+**No Foreign Card?** Then Take The `.com` Also From The Indian Company Below And Later Change The Nameservers To Cloudflare's. The Price Can Rise Every Year, So Look At The "Renewal" Price First.
 
-## खरीदने के कदम: `.in` (Hostinger, BigRock या कोई मान्य भारतीय कंपनी)
+## Steps To Buy: `.in` (Hostinger, BigRock Or Any Recognised Indian Company)
 
-करीब ₹650 साल का, GST के साथ। Hostinger की भारत वाली साइट UPI और RuPay लेने की बात लिखती है।
+About ₹650 A Year, With GST. Hostinger's India Site Says It Takes UPI And RuPay.
 
-1. [ ] सिर्फ `formdarpan.in` चुनें। Hosting, SSL, Website Builder, Email जैसी साथ में जोड़ी गई चीज़ें **हटा दें**; हमें इनकी ज़रूरत नहीं।
-2. [ ] अवधि 1 साल। "₹1 में डोमेन" असल में 3 साल एक साथ लेने पर है, पूरा बिल ₹1,799 + GST आता है।
-3. [ ] **असली नाम-पता** दें। गलत जानकारी पर नाम रद्द हो सकता है। "Organisation" वाला खाना दुनिया को दिख सकता है, खाली छोड़ें।
-4. [ ] फोन का OTP उसी समय और ईमेल का लिंक **7 दिन के अंदर** पक्का करें, नहीं तो नाम रुक जाता है।
-5. [ ] पहचान की जाँच (KYC) माँगी जाए तो सिर्फ कंपनी के अपने खाते में लॉगिन करके दें। WhatsApp या फोन पर आधार कभी न भेजें।
+1. [ ] Choose Only `formdarpan.in`. **Remove** Things Added Along With It Like Hosting, SSL, Website Builder, Email; We Do Not Need Them.
+2. [ ] Period 1 Year. "Domain For ₹1" Is Really Only On Taking 3 Years At Once; The Full Bill Comes To ₹1,799 + GST.
+3. [ ] Give A **Real Name And Address**. The Name Can Be Cancelled For Wrong Information. The "Organisation" Field Can Be Visible To The World; Leave It Empty.
+4. [ ] Confirm The Phone OTP At That Same Time And The Email Link **Within 7 Days**, Otherwise The Name Is Stopped.
+5. [ ] If An Identity Check (KYC) Is Asked For, Give It Only By Logging In To Your Own Account With The Company. Never Send Aadhaar On WhatsApp Or Phone.
 
-> नया नाम खरीदने के बाद "हम आपकी वेबसाइट बना देंगे" या "डोमेन बंद हो रहा है, पैसे दें" वाले फोन और ईमेल आते हैं। किसी को OTP या पैसे न दें।
+> After Buying A New Name, Calls And Emails Come Saying "We Will Make Your Website" Or "Your Domain Is Closing, Pay Money". Do Not Give An OTP Or Money To Anyone.
 
-## खरीदते ही ये काम
+## Do These Right After Buying
 
-1. [ ] खाते में दो-स्तर वाला लॉगिन (हो सके तो passkey)
-2. [ ] Auto-renew चालू है या नहीं, देख लें। Cloudflare खुद लिखता है कि इससे भी नया होना पक्का नहीं है: कार्ड न चले तो डोमेन हाथ से निकल सकता है ([उनकी गाइड](https://developers.cloudflare.com/registrar/account-options/renew-domains/))। वह खत्म होने से करीब 30 दिन पहले पहली कोशिश करता है और न हो तो ईमेल भेजता है। इसलिए फोन के कैलेंडर में खत्म होने से **60, 30 और 7 दिन पहले** की याद लगाएँ। 60 दिन वाली पर देखें कि कार्ड चालू है या नहीं
-3. [ ] Transfer lock चालू
-4. [ ] रसीद और खत्म होने की तारीख [खातों की सूची](../00-Yojana/03-khaton-ki-suchi.md) में लिखें। रसीद की रकम [कमाई-खर्च की डायरी](../05-Legal/01-launch-se-pehle.md) में भी
-5. [ ] Telegram, YouTube और Instagram पर `formdarpan` नाम भी उसी दिन अपने लिए ले लें
-6. [x] पैनल की **सेटिंग** में वेबसाइट का पता `https://formdarpan.com` भरा है (27 दिसंबर 2026)। डोमेन रजिस्टर में न मिले तो भेजने वाला प्रोग्राम खुद रुक जाता है, इसलिए साइट गलती से लाइव नहीं होगी
+1. [ ] Two-Step Login On The Account (A Passkey If Possible)
+2. [ ] Check Whether Auto-Renew Is On. Cloudflare Itself Writes That Even This Does Not Make Renewal Certain: If The Card Does Not Work, The Domain Can Go Out Of Your Hands ([Their Guide](https://developers.cloudflare.com/registrar/account-options/renew-domains/)). It Makes The First Try About 30 Days Before Expiry And Sends An Email If It Fails. So Set Reminders In The Phone Calendar **60, 30 And 7 Days Before** Expiry. On The 60 Day One, Check Whether The Card Is Working
+3. [ ] Transfer Lock On
+4. [ ] Write The Receipt And Expiry Date In The [List Of Accounts](../00-Yojana/03-khaton-ki-suchi.md). The Receipt Amount Also In The [Earning And Expense Diary](../05-Legal/01-launch-se-pehle.md)
+5. [ ] Take The Name `formdarpan` For Yourself On Telegram, YouTube And Instagram The Same Day
+6. [X] The Website Address `https://formdarpan.com` Is Filled In The Panel's **Settings** (27 December 2026). If The Domain Is Not Found In The Register, The Sending Program Stops By Itself, So The Site Will Not Go Live By Mistake
 
-नाम बदलना हो तो एडमिन पैनल की **सेटिंग** में हिंदी नाम, अंग्रेज़ी नाम और पता बदल दें। पूरी साइट में अपने-आप बदल जाएगा।
+If The Name Has To Be Changed, Change The Name And Address In The Admin Panel's **Settings**. It Will Change By Itself Across The Whole Site.

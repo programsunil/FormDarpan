@@ -1,174 +1,174 @@
-# Growth and money
+# Growth And Money
 
-For the next developer or AI session. Covers requirement sections 16, 17 and 18, and the money side of 24. Domain and brand (03) and running costs in operation are in [DEPLOYMENT.md](DEPLOYMENT.md).
+For The Next Developer Or AI Session. Covers Requirement Sections 16, 17 And 18, And The Money Side Of 24. Domain And Brand (03) And Running Costs In Operation Are In [DEPLOYMENT.md](DEPLOYMENT.md).
 
-State on 27 December 2026: not online, no domain, six channels opened and linked on every page since 27 and 28 December (Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn; `02-Website/site.config.json`, `social`; Facebook left out), nothing posted in them yet, analytics off, ads off. So there is **no traffic, no follower and no income data**. Every number below is a project estimate, a price from a linked page, or arithmetic. None is a forecast.
+State On 27 December 2026: Not Online, No Domain, Six Channels Opened And Linked On Every Page Since 27 And 28 December (Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn; `02-Website/site.config.json`, `social`; Facebook Left Out), Nothing Posted In Them Yet, Analytics Off, Ads Off. So There Is **No Traffic, No Follower And No Income Data**. Every Number Below Is A Project Estimate, A Price From A Linked Page, Or Arithmetic. None Is A Forecast.
 
-Checked on 27 December 2026 against branch `master-prompt`, commit `cf12b7b`. Places are named by file and function, because line numbers move.
+Checked On 27 December 2026 Against Branch `master-prompt`, Commit `cf12b7b`. Places Are Named By File And Function, Because Line Numbers Move.
 
 ## 1. Funnel
 
-| Step | What serves it | State |
+| Step | What Serves It | State |
 |---|---|---|
-| Found | Google Search, channel messages, readers sharing a page | Pages built; Google and channels need the site online |
-| Useful | Vacancy list, posts, finder, age and photo tools, real-site check | Built: [PRODUCT](PRODUCT.md) |
-| Comes back | Saved list in the browser, calendar reminder, exam pages and exam calendar, plain links to the two channels under a post (`channels` in `02-Website/src/templates/post.mjs`) | Built; channel links appear only after they are filled in |
-| Opt-in subscriber | Following the Telegram or WhatsApp channel | Channels exist and are linked; the first messages come after the launch |
-| Paying customer | Nothing is sold | Not built, on purpose: [plan](../00-Yojana/01-kya-bana-rahe-hain.md) |
+| Found | Google Search, Channel Messages, Readers Sharing A Page | Pages Built; Google And Channels Need The Site Online |
+| Useful | Vacancy List, Posts, Finder, Age And Photo Tools, Real-Site Check | Built: [PRODUCT](PRODUCT.md) |
+| Comes Back | Saved List In The Browser, Calendar Reminder, Exam Pages And Exam Calendar, Plain Links To The Two Channels Under A Post (`channels` In `02-Website/src/templates/post.mjs`) | Built; Channel Links Appear Only After They Are Filled In |
+| Opt-In Subscriber | Following The Telegram Or WhatsApp Channel | Channels Exist And Are Linked; The First Messages Come After The Launch |
+| Paying Customer | Nothing Is Sold | Not Built, On Purpose: [Plan](../00-Yojana/01-kya-bana-rahe-hain.md) |
 
-## 2. Channels: only three at first
+## 2. Channels: Only Three At First
 
-1. **Google Search**, Bihar and a few large exams first. Why: [research 02](../01-Research/02-seo-aur-growth.md).
-2. **Telegram channel.** The panel can send a prepared message after the owner confirms, and asks again before sending the same text twice (`share()` in `02-Website/admin/ui/admin.js`, `POST telegram` in `02-Website/admin/server.mjs`). Not used with a real channel yet.
-3. **WhatsApp Channel**, never a group: members of a group see each other's numbers. Copy and paste only; no automatic sending. The panel also draws a poster for the status or for Instagram (`poster()` in the same file).
+1. **Google Search**, Bihar And A Few Large Exams First. Why: [Research 02](../01-Research/02-seo-aur-growth.md).
+2. **Telegram Channel.** The Panel Can Send A Prepared Message After The Owner Confirms, And Asks Again Before Sending The Same Text Twice (`share()` In `02-Website/admin/ui/admin.js`, `POST telegram` In `02-Website/admin/server.mjs`). Not Used With A Real Channel Yet.
+3. **WhatsApp Channel**, Never A Group: Members Of A Group See Each Other's Numbers. Copy And Paste Only; No Automatic Sending. The Panel Also Draws A Poster For The Status Or For Instagram (`poster()` In The Same File).
 
-The prepared message carries the page address (`share()`), because Telegram was blocked in India for some days in June 2026 ([research 02, 6.2](../01-Research/02-seo-aur-growth.md)).
+The Prepared Message Carries The Page Address (`share()`), Because Telegram Was Blocked In India For Some Days In June 2026 ([Research 02, 6.2](../01-Research/02-seo-aur-growth.md)).
 
-Not now: YouTube (from month 4), web push (after month 6), app (after a year). Instagram, Facebook and a newsletter have no start date. Order and reasons: [suggestions](../07-Suggestions/01-mere-sujhav.md).
+Not Now: YouTube (From Month 4), Web Push (After Month 6), App (After A Year). Instagram, Facebook And A Newsletter Have No Start Date. Order And Reasons: [Suggestions](../07-Suggestions/01-mere-sujhav.md).
 
-## 3. 30, 60 and 90 days
+## 3. 30, 60 And 90 Days
 
-Day 1 is the day the live check passes, not a calendar date. **Owner** is the site owner, **AI** is a coding or drafting session working for the owner. The owner matches every post with the official notice before it is published.
+Day 1 Is The Day The Live Check Passes, Not A Calendar Date. **Owner** Is The Site Owner, **AI** Is A Coding Or Drafting Session Working For The Owner. The Owner Matches Every Post With The Official Notice Before It Is Published.
 
-Money for promotion: Rs 0 in all three periods. Domain cost is in section 6. The owner's time is not priced; the [plan](../00-Yojana/01-kya-bana-rahe-hain.md) says 45 to 60 minutes a day.
+Money For Promotion: Rs 0 In All Three Periods. Domain Cost Is In Section 6. The Owner's Time Is Not Priced; The [Plan](../00-Yojana/01-kya-bana-rahe-hain.md) Says 45 To 60 Minutes A Day.
 
 | Days | Channel | Work | Who | KPI |
 |---|---|---|---|---|
-| 1-30 | Google | Search Console and sitemap on day 1. 2 to 3 checked posts a day | Owner; AI drafts | Sitemap accepted; most pages indexed; 0 wrong dates |
-| 1-30 | Telegram | Open the channel, two-step login, link in settings. 1 to 3 messages a day, one of them "last dates today" | Owner | Posting days kept; followers noted weekly as the starting line |
-| 1-30 | WhatsApp | Same as Telegram, separate work number | Owner | Same |
-| 31-60 | Google | All Bihar vacancies and the large central exams in depth. Read which queries bring people and write for those | Owner reads; AI drafts | Indexed pages and clicks against days 1-30 |
-| 31-60 | Google | Apply for AdSense **only** at 30 to 50 complete posts (own rule, not Google's) | Owner | Application sent, or a reason why not |
-| 31-60 | Both channels | Keep the kinds of message that bring followers, drop the others | Owner | Followers against day 30 |
-| 61-90 | Google | Syllabus pages for large exams. Improve titles of pages with impressions but few clicks | Owner and AI | Clicks rising week on week; first searches for the site's own name |
-| 61-90 | Both channels | Printed or shared list of "last dates" for local readers | Owner | Followers against day 60 |
-| 90 | All | Decide: continue, drop a channel, or start YouTube in month 4 | Owner | Filled rows in the [monthly sheet](../00-Yojana/04-charan-jokhim-hisab.md) |
+| 1-30 | Google | Search Console And Sitemap On Day 1. 2 To 3 Checked Posts A Day | Owner; AI Drafts | Sitemap Accepted; Most Pages Indexed; 0 Wrong Dates |
+| 1-30 | Telegram | Open The Channel, Two-Step Login, Link In Settings. 1 To 3 Messages A Day, One Of Them "Last Dates Today" | Owner | Posting Days Kept; Followers Noted Weekly As The Starting Line |
+| 1-30 | WhatsApp | Same As Telegram, Separate Work Number | Owner | Same |
+| 31-60 | Google | All Bihar Vacancies And The Large Central Exams In Depth. Read Which Queries Bring People And Write For Those | Owner Reads; AI Drafts | Indexed Pages And Clicks Against Days 1-30 |
+| 31-60 | Google | Apply For AdSense **Only** At 30 To 50 Complete Posts (Own Rule, Not Google's) | Owner | Application Sent, Or A Reason Why Not |
+| 31-60 | Both Channels | Keep The Kinds Of Message That Bring Followers, Drop The Others | Owner | Followers Against Day 30 |
+| 61-90 | Google | Syllabus Pages For Large Exams. Improve Titles Of Pages With Impressions But Few Clicks | Owner And AI | Clicks Rising Week On Week; First Searches For The Site's Own Name |
+| 61-90 | Both Channels | Printed Or Shared List Of "Last Dates" For Local Readers | Owner | Followers Against Day 60 |
+| 90 | All | Decide: Continue, Drop A Channel, Or Start YouTube In Month 4 | Owner | Filled Rows In The [Monthly Sheet](../00-Yojana/04-charan-jokhim-hisab.md) |
 
-One task follows the calendar, not the day count: have the board-result page ready by February ([suggestions](../07-Suggestions/01-mere-sujhav.md)).
+One Task Follows The Calendar, Not The Day Count: Have The Board-Result Page Ready By February ([Suggestions](../07-Suggestions/01-mere-sujhav.md)).
 
-Expected visits in months 1 to 3: near 0 in the weak case, 100 to 2,000 a month in the normal case. This is the project's own estimate, not a model ([research 02, 7.2](../01-Research/02-seo-aur-growth.md)). Traffic jumps on result days, so judge weekly averages.
+Expected Visits In Months 1 To 3: Near 0 In The Weak Case, 100 To 2,000 A Month In The Normal Case. This Is The Project's Own Estimate, Not A Model ([Research 02, 7.2](../01-Research/02-seo-aur-growth.md)). Traffic Jumps On Result Days, So Judge Weekly Averages.
 
-Editorial calendar: daily sources and the weekday plan are in the [daily guide](../04-Updates/01-roz-ka-kaam.md); exam dates come from the site's own `/exam-calendar/`.
+Editorial Calendar: Daily Sources And The Weekday Plan Are In The [Daily Guide](../04-Updates/01-roz-ka-kaam.md); Exam Dates Come From The Site's Own `/exam-calendar/`.
 
 ## 4. Metrics
 
-Rule: no target for reach or money before 30 days of data. Write that baseline in the monthly sheet first.
+Rule: No Target For Reach Or Money Before 30 Days Of Data. Write That Baseline In The Monthly Sheet First.
 
-| Metric | Exact meaning | Source | Timeframe | Who | Target |
+| Metric | Exact Meaning | Source | Timeframe | Who | Target |
 |---|---|---|---|---|---|
-| Wrong dates | Published date that did not match the notice when published | Reader e-mail and own corrections | Week, month | Owner | 0 |
-| New posts | Posts published in the month | Panel | Month | Owner | 2 to 5 a day (project estimate's condition) |
-| Indexed pages | Pages Google reports as indexed | Search Console, Pages | Week | Owner | Set after 30 days of data |
-| Impressions, clicks, CTR | As Search Console defines them; CTR = clicks / impressions | Search Console, Performance | Last 28 days | Owner | Set after 30 days of data |
-| Name searches | Clicks on queries that contain the site's name | Same, query filter | Last 28 days | Owner | Set after 30 days of data |
-| Channel followers | Count shown in each app, per channel | Telegram, WhatsApp | Week | Owner | Set after 30 days of data |
-| Page views | Pages counted by the host's tool. Blockers and lost scripts make it too low | Cloudflare Web Analytics, **off now** | Month | Owner | Set after 30 days of data |
-| Page RPM | Ad income / page views x 1,000 | AdSense, after approval | Month | Owner | Set after 30 days of ads |
-| Uptime | Share of keyword checks that passed | Uptime monitor, **not set up**: [steps](../03-Hosting/05-email-dns-aur-nigrani.md) | Month | Owner | Set after 30 days of data |
-| Live check | Pass or fail of `tools/check-live.mjs` | Panel | Each publish, each week | Owner | Pass |
-| Net result | Income received - money spent, tax and labour noted apart | Own sheet | Month | Owner | Set after 30 days of data |
+| Wrong Dates | Published Date That Did Not Match The Notice When Published | Reader E-Mail And Own Corrections | Week, Month | Owner | 0 |
+| New Posts | Posts Published In The Month | Panel | Month | Owner | 2 To 5 A Day (Project Estimate's Condition) |
+| Indexed Pages | Pages Google Reports As Indexed | Search Console, Pages | Week | Owner | Set After 30 Days Of Data |
+| Impressions, Clicks, CTR | As Search Console Defines Them; CTR = Clicks / Impressions | Search Console, Performance | Last 28 Days | Owner | Set After 30 Days Of Data |
+| Name Searches | Clicks On Queries That Contain The Site's Name | Same, Query Filter | Last 28 Days | Owner | Set After 30 Days Of Data |
+| Channel Followers | Count Shown In Each App, Per Channel | Telegram, WhatsApp | Week | Owner | Set After 30 Days Of Data |
+| Page Views | Pages Counted By The Host's Tool. Blockers And Lost Scripts Make It Too Low | Cloudflare Web Analytics, **Off Now** | Month | Owner | Set After 30 Days Of Data |
+| Page RPM | Ad Income / Page Views X 1,000 | AdSense, After Approval | Month | Owner | Set After 30 Days Of Ads |
+| Uptime | Share Of Keyword Checks That Passed | Uptime Monitor, **Not Set Up**: [Steps](../03-Hosting/05-email-dns-aur-nigrani.md) | Month | Owner | Set After 30 Days Of Data |
+| Live Check | Pass Or Fail Of `tools/check-live.mjs` | Panel | Each Publish, Each Week | Owner | Pass |
+| Net Result | Income Received - Money Spent, Tax And Labour Noted Apart | Own Sheet | Month | Owner | Set After 30 Days Of Data |
 
-The weekly reading is 15 minutes: [research 02, 7.4](../01-Research/02-seo-aur-growth.md). There is no dashboard; the monthly sheet is the report.
+The Weekly Reading Is 15 Minutes: [Research 02, 7.4](../01-Research/02-seo-aur-growth.md). There Is No Dashboard; The Monthly Sheet Is The Report.
 
-**Not measured, and why**
+**Not Measured, And Why**
 
-- Returning visitors, active users, engagement time: no reader identifier exists, on purpose. Followers and name searches stand in for loyalty.
-- Use of the finder, tools, filters and downloads: no event tracking is built. These run in the reader's browser.
-- Server latency and error rate: no log access is set up. Page weight is limited by a test ([SEO, section 8](SEO.md)); speed for real readers is not measured.
-- CAC, churn, LTV, subscriptions: nothing is sold and no advertising is bought.
-- UTM campaigns: **not built.** The share text and the share button use the plain address (`share()` in the panel, `postPage()` in `02-Website/src/templates/post.mjs`, `send()` in `02-Website/src/assets/app.js`). Nothing on the site reads UTM values. Add them only together with a tool that does.
-- A/B tests: not built; there would be too few readers at first to learn from one.
+- Returning Visitors, Active Users, Engagement Time: No Reader Identifier Exists, On Purpose. Followers And Name Searches Stand In For Loyalty.
+- Use Of The Finder, Tools, Filters And Downloads: No Event Tracking Is Built. These Run In The Reader's Browser.
+- Server Latency And Error Rate: No Log Access Is Set Up. Page Weight Is Limited By A Test ([SEO, Section 8](SEO.md)); Speed For Real Readers Is Not Measured.
+- CAC, Churn, LTV, Subscriptions: Nothing Is Sold And No Advertising Is Bought.
+- UTM Campaigns: **Not Built.** The Share Text And The Share Button Use The Plain Address (`share()` In The Panel, `postPage()` In `02-Website/src/templates/post.mjs`, `send()` In `02-Website/src/assets/app.js`). Nothing On The Site Reads UTM Values. Add Them Only Together With A Tool That Does.
+- A/B Tests: Not Built; There Would Be Too Few Readers At First To Learn From One.
 
-## 5. Consent and privacy limits
+## 5. Consent And Privacy Limits
 
-These limits come before any growth idea. Which data goes where, and for how long, is in the [data map](../05-Legal/04-data-ka-naksha.md).
+These Limits Come Before Any Growth Idea. Which Data Goes Where, And For How Long, Is In The [Data Map](../05-Legal/04-data-ka-naksha.md).
 
-1. No GA4, Clarity, Sentry or similar. The scan refuses unknown scripts (`scanFiles()` in `02-Website/src/lib/scan.mjs`). Search Console needs no script on the page.
-2. Only two outside scripts are allowed, each only when its setting is filled: Google ads and Cloudflare's counter (`ADS` and `CF` in the same file).
-3. Turning on either one changes the privacy text by itself (`flags` in `02-Website/build.mjs`). After the first release the policy date must be changed too, or publishing stops (test `publish`: "publishing stops when the privacy policy changed but its date did not").
-4. For Cloudflare's counter use the JS snippet token, never automatic injection: [steps](../03-Hosting/02-site-live-karne-ke-kadam.md), part D.
-5. Birth date, photo, filters and the saved list stay in the browser. Do not turn them into events. Search words do reach the host in the page address, and the [policy](../02-Website/content/pages/privacy-policy.md) says so.
-6. Ads: non-personalised ads are requested before Google's file starts (`02-Website/src/assets/ads-first.js`) and each ad asks for the teenager treatment (`adSlot()` in `02-Website/src/templates/layout.mjs`). Google still uses cookies for counting.
-7. **Consent banner for readers in India: not built.** It has to be built before ads are switched on, and the lawyer has to say from when it is needed: [after launch](../03-Hosting/03-live-hone-ke-baad.md). Nothing in the code stops ads from being switched on without it.
-8. Readers in the EEA, UK and Switzerland: Google's consent message has to be switched on in the AdSense account. **Not tested** with this site's headers.
-9. Channel followers opted in themselves. Never collect numbers, never message people first.
-10. Push, newsletter or a WhatsApp group would each need new consent and policy text. Not built.
+1. No GA4, Clarity, Sentry Or Similar. The Scan Refuses Unknown Scripts (`scanFiles()` In `02-Website/src/lib/scan.mjs`). Search Console Needs No Script On The Page.
+2. Only Two Outside Scripts Are Allowed, Each Only When Its Setting Is Filled: Google Ads And Cloudflare's Counter (`ADS` And `CF` In The Same File).
+3. Turning On Either One Changes The Privacy Text By Itself (`flags` In `02-Website/build.mjs`). After The First Release The Policy Date Must Be Changed Too, Or Publishing Stops (Test `publish`: "Publishing Stops When The Privacy Policy Changed But Its Date Did Not").
+4. For Cloudflare's Counter Use The JS Snippet Token, Never Automatic Injection: [Steps](../03-Hosting/02-site-live-karne-ke-kadam.md), Part D.
+5. Birth Date, Photo, Filters And The Saved List Stay In The Browser. Do Not Turn Them Into Events. Search Words Do Reach The Host In The Page Address, And The [Policy](../02-Website/content/pages/privacy-policy.md) Says So.
+6. Ads: Non-Personalised Ads Are Requested Before Google's File Starts (`02-Website/src/assets/ads-first.js`) And Each Ad Asks For The Teenager Treatment (`adSlot()` In `02-Website/src/templates/layout.mjs`). Google Still Uses Cookies For Counting.
+7. **Consent Banner For Readers In India: Not Built.** It Has To Be Built Before Ads Are Switched On, And The Lawyer Has To Say From When It Is Needed: [After Launch](../03-Hosting/03-live-hone-ke-baad.md). Nothing In The Code Stops Ads From Being Switched On Without It.
+8. Readers In The EEA, UK And Switzerland: Google's Consent Message Has To Be Switched On In The AdSense Account. **Not Tested** With This Site's Headers.
+9. Channel Followers Opted In Themselves. Never Collect Numbers, Never Message People First.
+10. Push, Newsletter Or A WhatsApp Group Would Each Need New Consent And Policy Text. Not Built.
 
 ## 6. Money
 
 ### Costs
 
-| Item | Per year | Source |
+| Item | Per Year | Source |
 |---|---:|---|
-| `.com` domain | Rs 1,040 | [Domain guide](../03-Hosting/01-naam-aur-domain.md), price of 26 December 2026 |
-| `.in` domain, first year with GST | Rs 650 | Same. Renewal about Rs 1,061 ([research 07, 5](../01-Research/07-technology-aur-hosting.md)) |
-| Hosting, mail forwarding, monitoring | Rs 0 | Free plans; limits in [DEPLOYMENT](DEPLOYMENT.md) |
-| Workers Paid, optional, once there is income | about Rs 465 a month | [After launch](../03-Hosting/03-live-hone-ke-baad.md) |
+| `.com` Domain | Rs 1,040 | [Domain Guide](../03-Hosting/01-naam-aur-domain.md), Price Of 26 December 2026 |
+| `.in` Domain, First Year With GST | Rs 650 | Same. Renewal About Rs 1,061 ([Research 07, 5](../01-Research/07-technology-aur-hosting.md)) |
+| Hosting, Mail Forwarding, Monitoring | Rs 0 | Free Plans; Limits In [DEPLOYMENT](DEPLOYMENT.md) |
+| Workers Paid, Optional, Once There Is Income | About Rs 465 A Month | [After Launch](../03-Hosting/03-live-hone-ke-baad.md) |
 
-Not included: tax on foreign payments, bank fees, lawyer, tax adviser, AI tools, internet, the owner's time. Check each price again before paying.
+Not Included: Tax On Foreign Payments, Bank Fees, Lawyer, Tax Adviser, AI Tools, Internet, The Owner's Time. Check Each Price Again Before Paying.
 
-First year: 1,040 + 650 = **Rs 1,690**, or about **Rs 141 a month**. With Workers Paid: 141 + 465 = about **Rs 606 a month**.
+First Year: 1,040 + 650 = **Rs 1,690**, Or About **Rs 141 A Month**. With Workers Paid: 141 + 465 = About **Rs 606 A Month**.
 
-### Income: arithmetic, not a forecast
+### Income: Arithmetic, Not A Forecast
 
-Formula: page views x RPM / 1,000. The low case, **Rs 20 per 1,000 page views, is the one to plan with**. Rs 50 and Rs 150 are the project's middle and high assumptions ([research 03, 8](../01-Research/03-ads-aur-kamai.md)). Income is 0 until AdSense approves the site, and approval is not guaranteed.
+Formula: Page Views X RPM / 1,000. The Low Case, **Rs 20 Per 1,000 Page Views, Is The One To Plan With**. Rs 50 And Rs 150 Are The Project's Middle And High Assumptions ([Research 03, 8](../01-Research/03-ads-aur-kamai.md)). Income Is 0 Until AdSense Approves The Site, And Approval Is Not Guaranteed.
 
-| Page views a month | Low, Rs 20 | Middle, Rs 50 | High, Rs 150 | Low minus Rs 141 | Low minus Rs 606 |
+| Page Views A Month | Low, Rs 20 | Middle, Rs 50 | High, Rs 150 | Low Minus Rs 141 | Low Minus Rs 606 |
 |---:|---:|---:|---:|---:|---:|
 | 1,000 | 20 | 50 | 150 | -121 | -586 |
 | 10,000 | 200 | 500 | 1,500 | 59 | -406 |
 | 100,000 | 2,000 | 5,000 | 15,000 | 1,859 | 1,394 |
 | 1,000,000 | 20,000 | 50,000 | 1,50,000 | 19,859 | 19,394 |
 
-- Break-even at the low case: 141 / 20 x 1,000 = about **7,050 page views a month**; with Workers Paid about **30,300**.
-- These are gross figures. Clawed-back clicks, bank fees, tax and labour come off.
-- Google pays out at $100. At the low case that is about 4.64 lakh page views **in total**, so money can arrive many months after it is earned ([same source](../01-Research/03-ads-aur-kamai.md)).
-- Visits are not page views. Do not put the visit estimate of section 3 into this table without a measured pages-per-visit figure.
+- Break-Even At The Low Case: 141 / 20 X 1,000 = About **7,050 Page Views A Month**; With Workers Paid About **30,300**.
+- These Are Gross Figures. Clawed-Back Clicks, Bank Fees, Tax And Labour Come Off.
+- Google Pays Out At $100. At The Low Case That Is About 4.64 Lakh Page Views **In Total**, So Money Can Arrive Many Months After It Is Earned ([Same Source](../01-Research/03-ads-aur-kamai.md)).
+- Visits Are Not Page Views. Do Not Put The Visit Estimate Of Section 3 Into This Table Without A Measured Pages-Per-Visit Figure.
 
 ### Streams
 
 | Stream | State |
 |---|---|
-| Google AdSense | Ad places are built, off (`02-Website/site.config.json`, `ads.mode`). The consent banner is missing (section 5). Not tested with a real account |
-| Direct ads from coaching or book shops | Rules page exists (`02-Website/content/pages/advertise.md`). **No placement is built**, and no `rel="sponsored"` link exists in the code. Consider at about 10 lakh page views a month |
-| Affiliate links | Not built. Expected income small ([research 03, 10](../01-Research/03-ads-aur-kamai.md)) |
-| PDF notes, mocks, courses, membership, SaaS | Not built. Would need payments, refunds, accounts and legal review |
-| Payment gateway, test payments | Not applicable: nothing is sold |
+| Google AdSense | Ad Places Are Built, Off (`02-Website/site.config.json`, `ads.mode`). The Consent Banner Is Missing (Section 5). Not Tested With A Real Account |
+| Direct Ads From Coaching Or Book Shops | Rules Page Exists (`02-Website/content/pages/advertise.md`). **No Placement Is Built**, And No `rel="sponsored"` Link Exists In The Code. Consider At About 10 Lakh Page Views A Month |
+| Affiliate Links | Not Built. Expected Income Small ([Research 03, 10](../01-Research/03-ads-aur-kamai.md)) |
+| PDF Notes, Mocks, Courses, Membership, SaaS | Not Built. Would Need Payments, Refunds, Accounts And Legal Review |
+| Payment Gateway, Test Payments | Not Applicable: Nothing Is Sold |
 
-Official information stays free to read, whatever is added later.
+Official Information Stays Free To Read, Whatever Is Added Later.
 
-## 7. AdSense checklist
+## 7. AdSense Checklist
 
-Google's own pages: [eligibility](https://support.google.com/adsense/answer/9724) (18 or older, original content, access to the site's code, policies; no traffic minimum is stated) and [invalid traffic](https://support.google.com/adsense/answer/16737) (the publisher is responsible even if somebody else causes it). Both opened on 27 December 2026. Account steps are in [after launch](../03-Hosting/03-live-hone-ke-baad.md); full research in [research 03](../01-Research/03-ads-aur-kamai.md).
+Google's Own Pages: [Eligibility](https://support.google.com/adsense/answer/9724) (18 Or Older, Original Content, Access To The Site's Code, Policies; No Traffic Minimum Is Stated) And [Invalid Traffic](https://support.google.com/adsense/answer/16737) (The Publisher Is Responsible Even If Somebody Else Causes It). Both Opened On 27 December 2026. Account Steps Are In [After Launch](../03-Hosting/03-live-hone-ke-baad.md); Full Research In [Research 03](../01-Research/03-ads-aur-kamai.md).
 
-| Check | Who holds it |
+| Check | Who Holds It |
 |---|---|
-| 30 to 50 complete posts, each with own explanation and an official source | Owner. A post without a source cannot be published |
-| Policy, about and contact pages filled with real details | Owner. Placeholders and empty fields stop the live build (`build()` in `02-Website/build.mjs`) |
-| No ads on home, lists, tools, search, policy or error pages | Code: only post pages call the ad slots (`postPage()`); the scan refuses them elsewhere (`page()` in `02-Website/src/lib/strict.mjs`). Test `strict`: "ads: only in posts" |
-| At most 1 ad under 300 words, 2 under 600, otherwise 3 | Code: `adSpots()` in `02-Website/src/templates/post.mjs` |
-| Label above each ad | Code: `adSlot()` in `02-Website/src/templates/layout.mjs` |
-| No ad near Apply, Download or Result buttons | Code: the scan refuses an ad in or right beside a section with buttons (same place). It cannot measure distance on a screen, so **look at a real phone** after approval, without touching an ad |
-| `ads.txt` matches the settings | Code: made by `build()`, checked by `strictFiles()` |
-| Publisher ID has the right form | Code: `build()` stops otherwise |
-| Own ads never seen on the owner's PC | Code: local builds show empty boxes (`build()`). The live site shows real ones, so do not click there |
-| Auto ads, vignette, anchor, ad intents, Offerwall off | Owner, in AdSense |
-| Consent banner for readers in India | **Not built** (section 5). Developer, before ads are switched on |
-| Consent message for EEA, UK, Switzerland on | Owner, in AdSense |
-| Policy date changed on the same day | Code: publishing stops otherwise (`publish()`) |
-| Accept that post pages get a weaker script rule with ads on | Owner: V-04 in [SECURITY](SECURITY.md) |
+| 30 To 50 Complete Posts, Each With Own Explanation And An Official Source | Owner. A Post Without A Source Cannot Be Published |
+| Policy, About And Contact Pages Filled With Real Details | Owner. Placeholders And Empty Fields Stop The Live Build (`build()` In `02-Website/build.mjs`) |
+| No Ads On Home, Lists, Tools, Search, Policy Or Error Pages | Code: Only Post Pages Call The Ad Slots (`postPage()`); The Scan Refuses Them Elsewhere (`page()` In `02-Website/src/lib/strict.mjs`). Test `strict`: "Ads: Only In Posts" |
+| At Most 1 Ad Under 300 Words, 2 Under 600, Otherwise 3 | Code: `adSpots()` In `02-Website/src/templates/post.mjs` |
+| Label Above Each Ad | Code: `adSlot()` In `02-Website/src/templates/layout.mjs` |
+| No Ad Near Apply, Download Or Result Buttons | Code: The Scan Refuses An Ad In Or Right Beside A Section With Buttons (Same Place). It Cannot Measure Distance On A Screen, So **Look At A Real Phone** After Approval, Without Touching An Ad |
+| `ads.txt` Matches The Settings | Code: Made By `build()`, Checked By `strictFiles()` |
+| Publisher ID Has The Right Form | Code: `build()` Stops Otherwise |
+| Own Ads Never Seen On The Owner's PC | Code: Local Builds Show Empty Boxes (`build()`). The Live Site Shows Real Ones, So Do Not Click There |
+| Auto Ads, Vignette, Anchor, Ad Intents, Offerwall Off | Owner, In AdSense |
+| Consent Banner For Readers In India | **Not Built** (Section 5). Developer, Before Ads Are Switched On |
+| Consent Message For EEA, UK, Switzerland On | Owner, In AdSense |
+| Policy Date Changed On The Same Day | Code: Publishing Stops Otherwise (`publish()`) |
+| Accept That Post Pages Get A Weaker Script Rule With Ads On | Owner: V-04 In [SECURITY](SECURITY.md) |
 
-## 8. Not allowed
+## 8. Not Allowed
 
-- Clicking own ads, asking others to click, "support us" near an ad.
-- Bought traffic, bots, click exchanges, bought links, an old domain bought for its rank.
-- Popunders, forced redirects, a second ad network of that kind, a wall that hides information until an ad is watched.
-- An ad, a channel link or a paid link dressed as Apply, Download or Admit Card.
-- "Result out" before it is out, invented dates, false scarcity, leaked-paper or "sure question" claims.
-- A fee that looks like a government fee; an emblem, name or wording that suggests the site is official.
-- Cold messages, mass posting in other people's groups, selling or sharing contacts.
-- Copying another site's posts or tables, also when reworded by AI. Pages in bulk without a human check.
+- Clicking Own Ads, Asking Others To Click, "Support Us" Near An Ad.
+- Bought Traffic, Bots, Click Exchanges, Bought Links, An Old Domain Bought For Its Rank.
+- Popunders, Forced Redirects, A Second Ad Network Of That Kind, A Wall That Hides Information Until An Ad Is Watched.
+- An Ad, A Channel Link Or A Paid Link Dressed As Apply, Download Or Admit Card.
+- "Result Out" Before It Is Out, Invented Dates, False Scarcity, Leaked-Paper Or "Sure Question" Claims.
+- A Fee That Looks Like A Government Fee; An Emblem, Name Or Wording That Suggests The Site Is Official.
+- Cold Messages, Mass Posting In Other People's Groups, Selling Or Sharing Contacts.
+- Copying Another Site's Posts Or Tables, Also When Reworded By AI. Pages In Bulk Without A Human Check.
 
-## 9. Experiments and review
+## 9. Experiments And Review
 
-One change at a time, one metric, start date written down, two weeks at least, result noted in the monthly sheet. Spending any money needs the owner's clear yes. Review this file on day 30 (replace "set after 30 days"), day 60 and day 90.
+One Change At A Time, One Metric, Start Date Written Down, Two Weeks At Least, Result Noted In The Monthly Sheet. Spending Any Money Needs The Owner's Clear Yes. Review This File On Day 30 (Replace "Set After 30 Days"), Day 60 And Day 90.

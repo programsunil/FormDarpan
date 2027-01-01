@@ -7,7 +7,7 @@ import { connect } from 'node:net';
 import { createStore } from './store.mjs';
 const f = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'admin.json');
 if (!existsSync(f)) {
-  console.log('कोई लॉगिन सेट नहीं है। 1-admin-kholen.bat चलाएँ।');
+  console.log('No login is set up. Run 1-admin-kholen.bat.');
   process.exit();
 }
 // An open panel still holds the old login in memory and would write it back.
@@ -18,14 +18,14 @@ const busy = await new Promise((ok) => {
   }).on('error', () => ok(false));
 });
 if (busy) {
-  console.log('पहले एडमिन पैनल की काली खिड़की बंद करें, फिर यह दोबारा चलाएँ। वह खुली न दिखे तो कंप्यूटर दोबारा चालू करें।');
+  console.log('First close the black window of the admin panel, then run this again. If you do not see it open, restart the computer.');
   process.exit(1);
 }
 const rl = createInterface({ input: process.stdin, output: process.stdout });
-const a = await rl.question('पुराना लॉगिन हट जाएगा। पोस्ट सुरक्षित रहेंगी। आगे बढ़ने के लिए RESET लिखें: ');
+const a = await rl.question('The old login will be removed. The posts stay safe. To go on, type RESET: ');
 rl.close();
 if (a.trim() === 'RESET') {
   renameSync(f, f.replace('.json', `.old-${Date.now()}.json`));
-  createStore(join(dirname(f), '..')).log('लॉगिन मिटाया गया', 'इसी कंप्यूटर से');
-  console.log('हो गया। अब 1-admin-kholen.bat चलाकर नया पासवर्ड बनाएँ।');
-} else console.log('कुछ नहीं बदला।');
+  createStore(join(dirname(f), '..')).log('Login deleted', 'from this computer');
+  console.log('Done. Now run 1-admin-kholen.bat and make a new password.');
+} else console.log('Nothing was changed.');

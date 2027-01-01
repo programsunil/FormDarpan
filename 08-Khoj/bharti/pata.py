@@ -20,8 +20,8 @@ MAIL=re.compile(r"[\w.+-]+\s?(?:@|\[at\]|\(at\)|\sat\s)\s?[\w-]+(?:\s?(?:\.|\[do
 URL=re.compile(r"(?:https?://|www\.)[^\s<>\"')]+|(?:forms\.gle|docs\.google|bit\.ly|tinyurl|surl\.li|shorturl)[^\s<>\"')]*|[\w-]+(?:\.[\w-]+)*\.(?:gov|nic|ac|edu|res|org|co)\.in(?:/[^\s<>\"')]*)?",re.I)
 out=[]
 for r in live:
-    if "नोटिस में" not in r["note"] or "पता" not in r["note"]: continue
-    if not re.search(r"पता[^।;]{0,25}नोटिस में|नोटिस में[^।;]{0,12}पता",r["note"]): continue
+    if "in the notice" not in r["note"] or "address" not in r["note"]: continue
+    if not re.search(r"address[^.;]{0,25}in the notice|in the notice[^.;]{0,12}address",r["note"]): continue
     own=r["id"]; pat=re.compile(re.escape(own)+r"([-_.].*)?\.(pdf|html?|txt)$"); g=G.get(own)
     fs=[f"{d}/{f}" for d,l in dirs.items() for f in l if pat.match(f)]
     if g and any(f.startswith(g+"/") for f in fs): fs=[f for f in fs if f.startswith(g+"/")]
@@ -30,7 +30,7 @@ for r in live:
     m=sorted(set(re.sub(r"\s","",x) for x in MAIL.findall(t))|{l[7:] for l in ln if l.startswith("mailto:")})
     u=sorted({x.rstrip(".,;:)") for x in URL.findall(t)}|{l for l in ln if l.startswith("http")})
     deep=[x for x in u if re.search(r"forms\.gle|google|bit\.ly|tinyurl|samarth|surl|forms\.|apply|recruit|career|job|login|regist|vacan|online|portal|//[^/]+/.{3,}",x,re.I)]
-    byMail=bool(re.search(r"ई-?मेल|ईमेल",r["note"]))
+    byMail=bool(re.search(r"e-?mail",r["note"],re.I))
     letters=len(re.sub(r"\s","",t))
     k="nofile" if not fs else "scan" if letters<150*max(1,pg) else ("ok" if (m if byMail else deep) else "weak")
     if k=="scan" and (m if byMail else deep): k="ok"

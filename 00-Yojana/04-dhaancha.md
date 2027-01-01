@@ -1,139 +1,139 @@
-# ढाँचा: कौन सा पेज कहाँ, किस पोस्ट में क्या
+# Structure: Which Page Is Where, What Is In Which Post
 
-**रूप:** 1, 27 दिसंबर 2026। जो भी नया मदद करने वाला आए, आदमी हो या AI, वह कोड से पहले [योजना](01-kya-bana-rahe-hain.md) और यह पन्ना पढ़े। पेज, खाना या टेस्ट जुड़े तो यहाँ भी लिखें।
+**Version:** 1, 27 December 2026. Any New Helper Who Comes, A Person Or An AI, Should Read The [Plan](01-kya-bana-rahe-hain.md) And This Page Before The Code. If A Page, Field Or Test Is Added, Write It Here Too.
 
-## 1. चीज़ें कैसे जुड़ी हैं
+## 1. How Things Are Connected
 
-`पैनल (सिर्फ इस कंप्यूटर पर) → content की फाइलें → build.mjs → dist (देखने के लिए) या live (भेजने के लिए) → GitHub → Cloudflare → पाठक`
+`Panel (only on this computer) → content files → build.mjs → dist (for viewing) or live (for sending) → GitHub → Cloudflare → reader`
 
-डेटाबेस नहीं, बाहर का पैकेज नहीं, पाठकों के लिए कोई प्रोग्राम चलता हुआ सर्वर नहीं।
+No Database, No Outside Package, No Server Running A Program For Readers.
 
-**भूमिका एक ही है: मालिक।** पैनल में जो लॉगिन है वही सब कुछ कर सकता है। दूसरा संपादक, पाठक का खाता या मेहमान लॉगिन नहीं है। कभी दूसरा आदमी जोड़ना हो तो पहले भूमिकाएँ बनानी होंगी, अपना लॉगिन न दें।
+**There Is Only One Role: Owner.** The Login In The Panel Can Do Everything. There Is No Second Editor, Reader Account Or Guest Login. If A Second Person Ever Has To Be Added, Roles Must Be Made First; Do Not Give Your Login.
 
-## 2. पेज और उनके पते
+## 2. Pages And Their Addresses
 
-| पेज | पता | कहाँ से बनता है |
+| Page | Address | Made From |
 |---|---|---|
-| होम | `/` | `src/templates/home.mjs` |
-| एक पोस्ट | `/पोस्ट-का-पता/`, जैसे `/bpsc-aedo-bharti-2026/` | `post.mjs` |
-| सभी खुली भर्तियाँ, छँटाई के साथ | `/sabhi-bharti/` | `vacancies.mjs` |
-| जल्दी बंद होने वाले फॉर्म | `/last-date/` | `home.mjs` |
-| आठ प्रकार की सूची | `/latest-jobs/` `/admit-card/` `/result/` `/answer-key/` `/syllabus/` `/admission/` `/sarkari-yojana/` `/seva/` | `list.mjs` |
-| राज्य | `/state/राज्य/`, जैसे `/state/bihar/` | `list.mjs` |
-| पढ़ाई | `/yogyata/पढ़ाई/`, जैसे `/yogyata/10th/` | `list.mjs` |
-| एक परीक्षा का पक्का पेज (दो सूचनाएँ होने पर) | `/pariksha/कोड/`, जैसे `/pariksha/bpsc-aedo/` | `list.mjs` |
-| खोज | `/search/` | `pages.mjs` |
-| मेरे लिए Jobs | `/mere-liye/` | `pages.mjs` |
-| मेरी List और Tools | `/tools/` `/tools/umar-calculator/` `/tools/photo-resize/` | `pages.mjs` |
-| असली सरकारी साइट पहचानें | `/asli-site/` | `pages.mjs`, `assets/check.js` |
-| Exam Calendar | `/exam-calendar/` | `pages.mjs`; तारीखें `content/exams.json` और पोस्ट की परीक्षा वाली तारीख से |
-| नीति और जानकारी वाले 11 पेज | `/about/` `/contact/` `/privacy-policy/` `/cookies-and-ads/` `/disclaimer/` `/terms/` `/copyright/` `/correction-policy/` `/editorial-policy/` `/advertise/` `/accessibility/` | `content/pages/*.md` |
-| पेज नहीं मिला | `/404.html` | `pages.mjs` |
-| इंटरनेट नहीं है | `/offline/` | `pages.mjs`, फोन में `sw.js` रखता है |
-| मशीनों के लिए | `/sitemap.xml` `/feed.xml` `/robots.txt` `/ads.txt` (विज्ञापन पर) `/.well-known/security.txt` | `build.mjs` |
+| Home | `/` | `src/templates/home.mjs` |
+| One Post | `/post-address/`, Like `/bpsc-aedo-bharti-2026/` | `post.mjs` |
+| All Open Recruitments, With Filtering | `/sabhi-bharti/` | `vacancies.mjs` |
+| Forms Closing Soon | `/last-date/` | `home.mjs` |
+| Lists Of Eight Types | `/latest-jobs/` `/admit-card/` `/result/` `/answer-key/` `/syllabus/` `/admission/` `/sarkari-yojana/` `/seva/` | `list.mjs` |
+| State | `/state/state-name/`, Like `/state/bihar/` | `list.mjs` |
+| Education | `/yogyata/education/`, Like `/yogyata/10th/` | `list.mjs` |
+| Fixed Page Of One Exam (When There Are Two Notices) | `/pariksha/code/`, Like `/pariksha/bpsc-aedo/` | `list.mjs` |
+| Search | `/search/` | `pages.mjs` |
+| Jobs For Me | `/mere-liye/` | `pages.mjs` |
+| My List And Tools | `/tools/` `/tools/umar-calculator/` `/tools/photo-resize/` | `pages.mjs` |
+| Identify The Real Government Site | `/asli-site/` | `pages.mjs`, `assets/check.js` |
+| Exam Calendar | `/exam-calendar/` | `pages.mjs`; Dates From `content/exams.json` And The Exam Date Of The Post |
+| 11 Policy And Information Pages | `/about/` `/contact/` `/privacy-policy/` `/cookies-and-ads/` `/disclaimer/` `/terms/` `/copyright/` `/correction-policy/` `/editorial-policy/` `/advertise/` `/accessibility/` | `content/pages/*.md` |
+| Page Not Found | `/404.html` | `pages.mjs` |
+| No Internet | `/offline/` | `pages.mjs`, `sw.js` Keeps It In The Phone |
+| For Machines | `/sitemap.xml` `/feed.xml` `/robots.txt` `/ads.txt` (With Advertisements) `/.well-known/security.txt` | `build.mjs` |
 
-**पता एक बार ऑनलाइन गया तो नहीं बदलता**, वरना Google और लोगों के पुराने लिंक टूट जाते हैं।
+**Once An Address Has Gone Online It Does Not Change**, Otherwise People's And Google's Old Links Break.
 
-**पाठक का रास्ता:** होम या Google → भर्ती की पर्ची या पोस्ट → सरकारी नोटिस → सरकारी साइट पर फॉर्म।
-**मालिक का रास्ता:** पैनल का "आज" → ड्राफ्ट → नोटिस से मिलान → छापें → साइट बनाएँ → लाइव भेजें → लाइव साइट जाँचें।
+**The Reader's Path:** Home Or Google → Recruitment Slip Or Post → Government Notice → Form On The Government Site.
+**The Owner's Path:** "Today" In The Panel → Draft → Check Against The Notice → Publish → Make The Site → Send Live → Check The Live Site.
 
-## 3. एक पोस्ट के खाने (`src/lib/content.mjs`, `cleanPost`)
+## 3. Fields Of A Post (`src/lib/content.mjs`, `cleanPost`)
 
-| खाना | क्या | सीमा या नियम |
+| Field | What | Limit Or Rule |
 |---|---|---|
-| `slug` | पेज का पता | **ज़रूरी।** छोटे अंग्रेज़ी अक्षर, अंक और `-` |
-| `type` | प्रकार, ऊपर वाले आठ में से एक | **ज़रूरी** |
-| `status` | `draft` या `published` | |
-| `title`, `titleHi`, `shortTitle` | शीर्षक, हिंदी शीर्षक, छोटा नाम | शीर्षक **ज़रूरी**, 10 से 140 अक्षर |
-| `org`, `advtNo` | विभाग, विज्ञापन संख्या | विभाग **ज़रूरी** |
-| `state`, `quals`, `exam` | राज्य, योग्यता, परीक्षा का कोड | राज्य **ज़रूरी** |
-| `totalPosts` | कुल पद | पूरा अंक |
-| `summary` | छोटी जानकारी | **ज़रूरी**, 40 से 600 अक्षर |
-| `dates` | आठ तारीखें: आवेदन शुरू, आखिरी, Late Fee के साथ आखिरी (`lateEnd`), फीस, सुधार, एडमिट कार्ड, परीक्षा, रिजल्ट | आगे-पीछे का क्रम जाँचा जाता है |
-| `noExam` | लिखित परीक्षा नहीं है: तब "Exam आनी बाकी" नहीं लिखा आता | परीक्षा की तारीख के साथ नहीं चलता |
-| `tentative` | इनमें से कौन सी "संभावित" है | |
-| `otherDates`, `fees`, `feeNote` | दूसरी तारीखें, फीस | 12-12 लाइनें |
-| `age` | कम से कम, ज़्यादा से ज़्यादा, किस तारीख को, छूट | |
-| `tables` | टेबल | 8 टेबल, 12 खाने, 300 लाइनें |
-| `selection`, `howTo`, `documents` | चयन, फॉर्म के कदम, कागज़ | 15, 20, 25 |
-| `body`, `faq` | और जानकारी, सवाल-जवाब | 12,000 अक्षर, 12 सवाल |
-| `practice` | अपने बनाए अभ्यास प्रश्न | 20 |
-| `links` | आवेदन, नोटिस, रिजल्ट वगैरह के लिंक | 25। सरकारी या जाँची हुई साइट ही |
-| `sources` | जानकारी कहाँ से ली: नाम, पता और चाहें तो नोटिस पर छपी तारीख | **कम से कम एक ज़रूरी, सरकारी या जाँची हुई साइट का** |
-| `checkedOn`, `checkedBy` | नोटिस से कब मिलाया, मालिक ने खुद या नहीं | तारीख **ज़रूरी** |
-| `reviseOn` | लेख दोबारा देखने का दिन | उस दिन से पैनल का "आज" पन्ना और साइट बनाने वाला प्रोग्राम याद दिलाते हैं |
-| `createdOn`, `publishedOn`, `updatedOn`, `changes` | कब बनी, कब छपी, कब बदली, क्या बदला | पैनल खुद भरता है |
-| `featured`, `cancelled`, `sample` | ऊपर दिखाएँ, भर्ती रद्द, नमूना | नमूना लाइव साइट पर नहीं जाता |
-| `v` | डेटा का रूप-नंबर | `src/lib/shape.mjs` |
+| `slug` | Address Of The Page | **Required.** Small English Letters, Digits And `-` |
+| `type` | Type, One Of The Eight Above | **Required** |
+| `status` | `draft` Or `published` | |
+| `title`, `subtitle`, `shortTitle` | Title, Subtitle, Short Name | Title **Required**, 10 To 140 Characters |
+| `org`, `advtNo` | Department, Advertisement Number | Department **Required** |
+| `state`, `quals`, `exam` | State, Qualification, Code Of The Exam | State **Required** |
+| `totalPosts` | Total Posts | Whole Number |
+| `summary` | Short Information | **Required**, 40 To 600 Characters |
+| `dates` | Eight Dates: Application Start, Last, Last With Late Fee (`lateEnd`), Fee, Correction, Admit Card, Exam, Result | The Order Before And After Is Checked |
+| `noExam` | There Is No Written Exam: Then "Exam Still To Come" Is Not Written | Does Not Go With An Exam Date |
+| `tentative` | Which Of These Are "Tentative" | |
+| `otherDates`, `fees`, `feeNote` | Other Dates, Fee | 12 Lines Each |
+| `age` | Minimum, Maximum, On Which Date, Relaxation | |
+| `tables` | Tables | 8 Tables, 12 Columns, 300 Lines |
+| `selection`, `howTo`, `documents` | Selection, Steps Of The Form, Papers | 15, 20, 25 |
+| `body`, `faq` | More Information, Questions And Answers | 12,000 Characters, 12 Questions |
+| `practice` | Practice Questions Made By Us | 20 |
+| `links` | Links For Application, Notice, Result And So On | 25. Only A Government Or Checked Site |
+| `sources` | Where The Information Was Taken From: Name, Address And, If You Wish, The Date Printed On The Notice | **At Least One Required, From A Government Or Checked Site** |
+| `checkedOn`, `checkedBy` | When Checked Against The Notice, Whether By The Owner Himself Or Not | Date **Required** |
+| `reviseOn` | Day To Look At The Article Again | From That Day The Panel's "Today" Page And The Program That Makes The Site Remind |
+| `createdOn`, `publishedOn`, `updatedOn`, `changes` | When Made, When Published, When Changed, What Changed | The Panel Fills These Itself |
+| `featured`, `cancelled`, `sample` | Show On Top, Recruitment Cancelled, Sample | A Sample Does Not Go To The Live Site |
+| `v` | Version Number Of The Data | `src/lib/shape.mjs` |
 
-## 4. भर्ती सूची की एक लाइन (`src/lib/vacancies.mjs`, `cleanVacancy`)
+## 4. One Line Of The Recruitment List (`src/lib/vacancies.mjs`, `cleanVacancy`)
 
-सब `content/vacancies.json` में, ज़्यादा से ज़्यादा 3,000 लाइनें। गलती वाली लाइन साइट पर नहीं जाती, बाकी साइट फिर भी बनती है।
+All Are In `content/vacancies.json`, At Most 3,000 Lines. A Line With An Error Does Not Go On The Site; The Rest Of The Site Is Still Made.
 
-| खाना | क्या |
+| Field | What |
 |---|---|
-| `id` | पहचान, **ज़रूरी**, एक ही बार |
-| `org`, `orgHi`, `title`, `titleHi` | विभाग और भर्ती का नाम, अंग्रेज़ी और हिंदी, चारों **ज़रूरी** |
-| `state`, `level`, `place` | राज्य (**ज़रूरी**), स्तर (केंद्र, राज्य, जिला, नगर, पंचायत), जगह |
-| `kind` | पक्की, संविदा, अप्रेंटिस, वॉक-इन, पात्रता परीक्षा। **ज़रूरी** |
-| `quals`, `posts`, `advt` | योग्यता (**ज़रूरी**), पद, विज्ञापन संख्या |
-| `applyStart`, `applyEnd`, `lateEnd` | तारीखें। आखिरी तारीख न हो तो `note` ज़रूरी। `lateEnd` = Late Fee के साथ आखिरी तारीख |
-| `notice` | सरकारी नोटिस का पता, **ज़रूरी**, https |
-| `apply`, `mode` | फॉर्म का पता; ऑनलाइन, डाक या सीधे इंटरव्यू (तरीका **ज़रूरी**) |
-| `note`, `post` | ध्यान दें, हमारी पूरी पोस्ट का पता |
-| `checkedOn`, `checkedBy`, `addedOn` | कब मिलाई (**ज़रूरी**), मालिक ने खुद या नहीं, सूची में कब आई |
-| `proof`, `hidden` | नोटिस की वह लाइन जिससे मिलाया; छिपाई हुई |
+| `id` | Identity, **Required**, Only Once |
+| `org`, `title` | Department And Name Of The Recruitment, Both **Required** |
+| `state`, `level`, `place` | State (**Required**), Level (Central, State, District, City, Panchayat), Place |
+| `kind` | Permanent, Contract, Apprentice, Walk-In, Eligibility Test. **Required** |
+| `quals`, `posts`, `advt` | Qualification (**Required**), Posts, Advertisement Number |
+| `applyStart`, `applyEnd`, `lateEnd` | Dates. If There Is No Last Date, `note` Is Required. `lateEnd` = Last Date With Late Fee |
+| `notice` | Address Of The Government Notice, **Required**, Https |
+| `apply`, `mode` | Address Of The Form; Online, Post Or Direct Interview (Method **Required**) |
+| `note`, `post` | Please Note, Address Of Our Full Post |
+| `checkedOn`, `checkedBy`, `addedOn` | When Checked (**Required**), Whether By The Owner Himself Or Not, When It Came Into The List |
+| `proof`, `hidden` | The Line Of The Notice It Was Checked Against; Hidden |
 
-## 5. टेस्ट (`02-Website/tests`; ताज़ा गिनती और नतीजा [TESTING](../docs/TESTING.md) में)
+## 5. Tests (`02-Website/tests`; Latest Count And Result In [TESTING](../docs/TESTING.md))
 
-| फाइल | क्या देखती है |
+| File | What It Looks At |
 |---|---|
-| `auth` | पासवर्ड, फोन का कोड, ताला, लॉगिन का समय |
-| `admin` | पैनल: ड्राफ्ट से छापने और हटाने तक, दूसरी साइट से हमला, Telegram |
-| `harden` | हमले के खास तरीके, टूटा रिकॉर्ड, टूटा बैकअप |
-| `vacancies`, `vacancies-admin` | भर्ती सूची के नियम; पैनल में जोड़ना, बदलना, Excel, वापस लाना |
-| `editor` | पोस्ट खोलकर सेव करने पर कुछ न खोए |
-| `core` | तारीख, लिंक और सरकारी पते की जाँच |
-| `build`, `pages` | साइट का बनना; हर लिंक, शीर्षक, कुकी वाले पेज का मेल |
-| `strict`, `publish` | भेजने से पहले का स्कैन, भेजना, लाइव जाँच, पूरी कॉपी |
-| `access` | रंगों का फर्क, हर खाने और बटन का नाम, बंद फॉर्म पर बटन न दिखे |
-| `links` | सरकारी लिंक की हफ्ते वाली जाँच |
-| `exams` | Exam Calendar की फाइल: गलत तारीख या पता साइट को रोकता है, बीती परीक्षा हट जाती है |
-| `latefee` | Late Fee वाली तारीख: पोस्ट, सूची, खोज, Excel; लेख दोबारा देखने का दिन |
-| `calendar` | "Reminder लगाएँ" से बनने वाली फाइल |
-| `notices` | जिलों की साइटों से नए नोटिस ढूँढना |
-| `photo` | फोटो छोटा करने वाला टूल, असली ब्राउज़र में |
-| `audit` | काम के रिकॉर्ड में छेड़छाड़ पकड़ना |
-| `tidy` | प्रोग्राम में कुछ बेकार छूटा न हो |
-| `load` | 5,000 पोस्ट पर भी साइट समय से बने |
-| `realsite` | असली साइट वाला पेज, परीक्षा कैलेंडर, गलत लिखे शब्द की खोज, बिना इंटरनेट वाला पेज |
-| `seo` | हर पेज तक लिंक, शीर्षक, विवरण, वज़न, सच्ची तारीख, पुराने पते |
-| `safety` | छिपी चाबी या खतरनाक कोड, अधूरी सेटिंग, अधूरा भेजना, छिपी git सेटिंग |
-| `agent-setup` | मदद करने वाले AI के नियम |
-| `window` | काली खिड़की में हिंदी |
-| `speed` | एक साथ बहुत सी माँगों पर हर पेज पूरा पहुँचे |
+| `auth` | Password, Phone Code, Lock, Login Time |
+| `admin` | Panel: From Draft To Publishing And Removing, Attack From Another Site, Telegram |
+| `harden` | Special Methods Of Attack, Broken Record, Broken Backup |
+| `vacancies`, `vacancies-admin` | Rules Of The Recruitment List; Adding, Changing In The Panel, Excel, Bringing Back |
+| `editor` | Nothing Is Lost On Opening And Saving A Post |
+| `core` | Check Of Dates, Links And Government Addresses |
+| `build`, `pages` | Making Of The Site; Match Of Every Link, Title, Page With Cookies |
+| `strict`, `publish` | Scan Before Sending, Sending, Live Check, Full Copy |
+| `access` | Colour Difference, Name Of Every Field And Button, No Button Showing On A Closed Form |
+| `links` | Weekly Check Of Government Links |
+| `exams` | Exam Calendar File: A Wrong Date Or Address Stops The Site, A Past Exam Is Removed |
+| `latefee` | Late Fee Date: Post, List, Search, Excel; Day To Look At The Article Again |
+| `calendar` | File Made From "Set Reminder" |
+| `notices` | Finding New Notices From District Sites |
+| `photo` | Tool That Makes A Photo Small, In A Real Browser |
+| `audit` | Catching Tampering In The Work Record |
+| `tidy` | Nothing Useless Is Left In The Program |
+| `load` | The Site Is Made In Time Even With 5,000 Posts |
+| `realsite` | Real Site Page, Exam Calendar, Search Of A Wrongly Typed Word, Page Without Internet |
+| `seo` | Link To Every Page, Title, Description, Weight, True Date, Old Addresses |
+| `safety` | Hidden Key Or Dangerous Code, Incomplete Setting, Incomplete Sending, Hidden Git Setting |
+| `agent-setup` | Rules For The Helping AI |
+| `window` | Hindi In The Black Window |
+| `speed` | Every Page Arrives Complete With Many Requests At Once |
 
-सब एक साथ: `3-sab-test-chalayen.bat`। कुल कितने पास हुए, यह आखिर में लिखा आता है। `node --test tests/` भी वही टेस्ट चलाता है, पर उसका नतीजा दर्ज नहीं होता। भेजने वाला प्रोग्राम `.bat` वाला नतीजा ही देखता है।
+All Together: `3-sab-test-chalayen.bat`. How Many Passed In Total Is Written At The End. `node --test tests/` Also Runs The Same Tests, But Its Result Is Not Recorded. The Sending Program Looks Only At The Result Of The `.bat`.
 
-## 6. सरकारी साइटों के नियम GIGW 3.0 से तुलना
+## 6. Comparison With GIGW 3.0, The Rules For Government Sites
 
-GIGW सरकारी वेबसाइटों के लिए बनी किताब है ([guidelines.india.gov.in](https://guidelines.india.gov.in/), 27 दिसंबर 2026 को पढ़ी)। **हम पर लागू नहीं है, और हम इसका दावा कहीं नहीं करते।** इससे सिर्फ सीखा है। नंबर उसी किताब के हैं।
+GIGW Is The Book Made For Government Websites ([guidelines.india.gov.in](https://guidelines.india.gov.in/), Read On 27 December 2026). **It Does Not Apply To Us, And We Do Not Claim It Anywhere.** We Have Only Learnt From It. The Numbers Are Of That Book.
 
-| बात | हाल | वजह या बाकी काम |
+| Point | Status | Reason Or Remaining Work |
 |---|---|---|
-| हर पेज पर लिखा हो कि साइट किसकी है (5.1.2) | है | "यह सरकारी वेबसाइट नहीं है" भी हर पेज पर। आपका नाम और शहर "हमारे बारे में" और "संपर्क" पेज पर हैं |
-| जानकारी का स्रोत (5.1.3) | है | स्रोत के बिना पोस्ट नहीं छपती |
-| आखिरी जाँच की तारीख (5.1.5) | थोड़ा | हर पोस्ट और भर्ती पर है, होम पेज पर नहीं |
-| पुराने नोटिस हटें या संग्रह में जाएँ (5.1.8) | थोड़ा | बीती भर्ती सूची से खुद हटती है, पोस्ट पर "आवेदन बंद" आता है। पुराने नोटिसों का अलग संग्रह पेज नहीं है |
-| संपर्क का पेज (5.1.10) | है | जवाब का समय भी लिखा है: 24 घंटे और 15 दिन |
-| पाठक की राय ऑनलाइन फॉर्म से (5.1.11) | नहीं | जानबूझकर। ईमेल से लेते हैं, ताकि साइट पर पाठक का डेटा जमा न हो |
-| अलग-अलग ब्राउज़र में जाँच (5.1.13) | थोड़ा | Firefox और Safari पर बाकी |
-| "मदद" वाला पेज (5.1.14) | नहीं | सवाल-जवाब पोस्टों में हैं। पाठक एक ही बात बार-बार पूछें तब बनाएँ |
-| छोटी स्क्रीन, सही शीर्षक, प्रिंट (5.1.15, 5.1.17, 5.1.20) | है | |
-| सबके पढ़ने लायक (5.2, WCAG 2.1 से) | थोड़ा | हमारा लक्ष्य WCAG 2.2 AA है। पाठक के लिए `/accessibility/` पेज बना है। स्क्रीन रीडर (पेज बोलकर सुनाने वाला प्रोग्राम) पर जाँच बाकी है |
-| साइट खुलने से पहले मान्य लैब से सुरक्षा जाँच (5.3.1) | नहीं | सरकारी साइट के लिए है। हमारे यहाँ अपना स्कैन, टेस्ट और [बाहर की दो मुफ्त जाँच](../03-Hosting/03-live-hone-ke-baad.md) |
-| गड़बड़ी के दिन की योजना (5.3.3) | है | [हैक](../06-Security/03-hack-ho-jaye-to.md) और [बैकअप](../06-Security/04-backup-aur-wapsi.md) |
-| लिखी हुई नीतियाँ (5.4.3) | है | कॉपीराइट, शर्तें, संपादकीय, सुधार, निगरानी। संग्रह की नीति नहीं |
-| बाहर के लिंक पर निशान, टूटे लिंक की जाँच (5.4.4, 5.4.7) | है | हफ्ते में एक बार |
-| साल में एक बार पूरी समीक्षा | है | [नियमित जाँच](../06-Security/02-niyamit-jaanch.md) में लिखी है |
-| सरकारी निशान, gov.in पता, सरकारी सेवाओं से जोड़ (5.1.1, 5.1.12, 5.1.21, 5.1.22) | **कभी नहीं** | हम सरकारी नहीं हैं। ऐसा दिखना पाठक को धोखा देना होगा |
+| Every Page Should Say Whose Site It Is (5.1.2) | Yes | "This Is Not A Government Website" Is Also On Every Page. Your Name And City Are On The "About Us" And "Contact" Pages |
+| Source Of The Information (5.1.3) | Yes | A Post Is Not Published Without A Source |
+| Date Of The Last Check (5.1.5) | Partly | It Is On Every Post And Recruitment, Not On The Home Page |
+| Old Notices Should Be Removed Or Go Into An Archive (5.1.8) | Partly | A Past Recruitment Removes Itself From The List, "Application Closed" Comes On The Post. There Is No Separate Archive Page Of Old Notices |
+| Contact Page (5.1.10) | Yes | The Reply Time Is Also Written: 24 Hours And 15 Days |
+| Reader's Feedback Through An Online Form (5.1.11) | No | Deliberately. We Take It By Email, So That Readers' Data Does Not Collect On The Site |
+| Check On Different Browsers (5.1.13) | Partly | Remaining On Firefox And Safari |
+| "Help" Page (5.1.14) | No | Questions And Answers Are In The Posts. Make It When Readers Ask The Same Thing Again And Again |
+| Small Screen, Correct Title, Print (5.1.15, 5.1.17, 5.1.20) | Yes | |
+| Readable By Everyone (5.2, From WCAG 2.1) | Partly | Our Target Is WCAG 2.2 AA. The `/accessibility/` Page Is Made For The Reader. Check On A Screen Reader (A Program That Reads The Page Aloud) Is Remaining |
+| Security Check From A Recognised Lab Before The Site Opens (5.3.1) | No | It Is For Government Sites. Here We Have Our Own Scan, Tests And [Two Free Outside Checks](../03-Hosting/03-live-hone-ke-baad.md) |
+| Plan For The Day Of Trouble (5.3.3) | Yes | [Hack](../06-Security/03-hack-ho-jaye-to.md) And [Backup](../06-Security/04-backup-aur-wapsi.md) |
+| Written Policies (5.4.3) | Yes | Copyright, Terms, Editorial, Correction, Monitoring. No Archive Policy |
+| Mark On Outside Links, Check Of Broken Links (5.4.4, 5.4.7) | Yes | Once A Week |
+| Full Review Once A Year | Yes | Written In [Regular Check](../06-Security/02-niyamit-jaanch.md) |
+| Government Symbol, gov.in Address, Link With Government Services (5.1.1, 5.1.12, 5.1.21, 5.1.22) | **Never** | We Are Not Government. Looking Like That Would Be Cheating The Reader |

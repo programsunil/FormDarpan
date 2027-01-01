@@ -1,39 +1,39 @@
-# Cloudflare को टिकट: डोमेन खाते में है पर रजिस्टर में नहीं
+# Ticket To Cloudflare: The Domain Is In The Account But Not In The Register
 
-**हाल (28 दिसंबर 2026, रात 12:05):** `.com` के मूल रजिस्टर में `formdarpan.com` अब भी दर्ज नहीं है। जिस Gmail से चैनल चलते हैं उसमें Cloudflare की एक भी चिट्ठी नहीं आई (Spam और Trash भी देखे), इसलिए Cloudflare का खाता किसी दूसरे ईमेल पर है। जवाब उसी ईमेल में, या `dash.cloudflare.com` के **Support** पन्ने पर दिखेगा।
+**Status (28 December 2026, 12:05 At Night):** `formdarpan.com` Is Still Not Entered In The Root Register Of `.com`. Not A Single Letter From Cloudflare Has Come To The Gmail From Which The Channels Run (Spam And Trash Were Checked Too), So The Cloudflare Account Is On Some Other Email. The Reply Will Show In That Email, Or On The **Support** Page Of `dash.cloudflare.com`.
 
-## भेजने से पहले एक बार देखें
+## Check Once Before Sending
 
-इस पते को ब्राउज़र में खोलें: `https://rdap.verisign.com/com/v1/domain/formdarpan.com`
+Open This Address In A Browser: `https://rdap.verisign.com/com/v1/domain/formdarpan.com`
 
-- **नाम और तारीखों वाली लंबी जानकारी आए** → डोमेन दर्ज हो गया, टिकट की ज़रूरत नहीं।
-- **खाली पेज या 404** → नीचे वाला टिकट भेजें।
+- **Long Information With Name And Dates Comes** → The Domain Is Entered, No Ticket Is Needed.
+- **Empty Page Or 404** → Send The Ticket Below.
 
-## कहाँ भेजें
+## Where To Send
 
-1. `dash.cloudflare.com` खुद टाइप करके खोलें और उसी खाते से लॉगिन करें जिसमें डोमेन दिखता है। मुफ्त खाते वाले भी डोमेन और बिल के लिए टिकट भेज सकते हैं ([Cloudflare की मदद](https://developers.cloudflare.com/support/contacting-cloudflare-support/))।
-2. **Support** पेज खोलें।
-3. **Billing** दबाएँ और अगले पेज में सबसे नीचे **Create a Case** दबाएँ।
-4. Category में **Registrar** या **Domain registration** जैसा विकल्प चुनें। न मिले तो **Billing** रहने दें।
-5. डोमेन पूछे तो `formdarpan.com` चुनें।
-6. नीचे वाला विषय और संदेश डालें और तीन खाली जगह भरें।
-7. **Submit Case** दबाएँ। मिला हुआ case number और तारीख [खातों की सूची](../00-Yojana/03-khaton-ki-suchi.md) में डोमेन वाली लाइन में लिख लें।
+1. Open `dash.cloudflare.com` By Typing It Yourself And Log In With The Same Account In Which The Domain Shows. Free Account Holders Can Also Send Tickets About Domain And Bill ([Cloudflare's Help](https://developers.cloudflare.com/support/contacting-cloudflare-support/)).
+2. Open The **Support** Page.
+3. Press **Billing** And On The Next Page Press **Create A Case** At The Very Bottom.
+4. In Category Choose An Option Like **Registrar** Or **Domain Registration**. If Not Found, Leave It At **Billing**.
+5. If It Asks For The Domain, Choose `formdarpan.com`.
+6. Put In The Subject And Message Below And Fill The Three Empty Places.
+7. Press **Submit Case**. Write The Case Number You Get And The Date In The Domain Line Of The [List Of Accounts](../00-Yojana/03-khaton-ki-suchi.md).
 
-## तीन जगह भरें
+## Fill Three Places
 
-| यह लिखा है | इसकी जगह |
+| This Is Written | Put In Its Place |
 |---|---|
-| `[PURCHASE DATE AND TIME, IST]` | रसीद पर लिखी तारीख और समय |
-| `[EXPIRY DATE]` | Manage Domains में दिख रही खत्म होने की तारीख |
-| `[INVOICE OR ORDER NUMBER]` | रसीद का नंबर। न हो तो वह पूरी लाइन हटा दें |
+| `[PURCHASE DATE AND TIME, IST]` | Date And Time Written On The Receipt |
+| `[EXPIRY DATE]` | Expiry Date Showing In Manage Domains |
+| `[INVOICE OR ORDER NUMBER]` | Number Of The Receipt. If There Is None, Remove That Whole Line |
 
-## विषय
+## Subject
 
 ```
 Paid .com registration shows in Manage Domains but does not exist at the registry: formdarpan.com
 ```
 
-## संदेश
+## Message
 
 ```
 Hello,
@@ -66,9 +66,9 @@ The name is still unregistered at the registry, so somebody else could take it. 
 Thank you.
 ```
 
-## ध्यान रखें
+## Keep In Mind
 
-- पासवर्ड, OTP, कार्ड का नंबर या API key **कभी न लिखें**। Cloudflare खुद भी यही कहता है।
-- Manage Domains का फोटो लगा सकते हैं (png या jpg)। उसमें अपना पता और फोन छिपा दें।
-- जवाब सिर्फ Support पेज के **My Cases** में पढ़ें। "Cloudflare से बोल रहे हैं" वाला फोन आए तो काट दें; मुफ्त खाते पर वे फोन से मदद नहीं देते।
-- जवाब आने तक डोमेन दोबारा न खरीदें।
+- **Never Write** A Password, OTP, Card Number Or API Key. Cloudflare Itself Says This Too.
+- You Can Attach A Photo Of Manage Domains (Png Or Jpg). Hide Your Address And Phone In It.
+- Read The Reply Only In **My Cases** On The Support Page. If A Call Comes Saying "Speaking From Cloudflare", Cut It; On A Free Account They Do Not Help By Phone.
+- Do Not Buy The Domain Again Until The Reply Comes.

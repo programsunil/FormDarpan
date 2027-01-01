@@ -22,7 +22,7 @@ export function restore({ root = ROOT, file, apply = false }) {
   const text = readFileSync(file, 'utf8'),
     names = Object.keys(readBackup(text).files);
   if (apply && (!names.includes('site.config.json') || !['posts', 'pages'].every((d) => names.some((x) => x.startsWith(`content/${d}/`)))))
-    throw new Error('बैकअप अधूरा है, लगाया नहीं गया');
+    throw new Error('The backup is incomplete, it was not restored');
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   if (!apply) {
     const to = join(root, 'data', 'opened-' + stamp);
@@ -90,7 +90,7 @@ export function restore({ root = ROOT, file, apply = false }) {
     }
   }
   renameSync(trial, join(old, 'copy-of-backup'));
-  createStore(root).log('बैकअप वापस लगाया', basename(file));
+  createStore(root).log('Backup restored', basename(file));
   return { ...r, to: root, old, kept, keptExams, sites, noList, lost };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -105,19 +105,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
             .sort()
             .reverse()
         : [];
-      console.log(l.length ? 'बैकअप (नया ऊपर):\n' + l.slice(0, 20).join('\n') : 'अभी कोई बैकअप नहीं है।');
+      console.log(l.length ? 'Backups (new ones on top):\n' + l.slice(0, 20).join('\n') : 'There is no backup yet.');
     } else if (a.includes('--apply') && (await panelOpen())) {
-      console.log('पहले एडमिन पैनल की काली खिड़की बंद करें, फिर यह दोबारा चलाएँ। खुला पैनल पुरानी चीज़ें वापस लिख देता।');
+      console.log('First close the black window of the admin panel, then run this again. An open panel would write the old things back.');
       process.exitCode = 1;
     } else {
       const file = existsSync(name) ? name : join(dir, basename(name));
       const r = restore({ file, apply: a.includes('--apply') });
       console.log(
-        `${r.files} फाइलें वापस आईं (बैकअप ${plain(new Date(Date.parse(r.made) + 198e5).toISOString().slice(0, 10))} का)।\nजगह: ${r.to}${r.old ? `\nपहले वाली फाइलें यहाँ रखी हैं: ${r.old}${r.kept ? '\nबैकअप में भर्ती सूची नहीं थी, इसलिए अभी वाली सूची रहने दी।' : ''}${r.keptExams ? '\nबैकअप में Exam Calendar नहीं था, इसलिए अभी वाला रहने दिया।' : ''}${r.sites?.length ? `\nइनके लिए ये ${r.sites.length} जाँची हुई साइटें सूची में रहने दीं: ${r.sites.slice(0, 12).join(', ')}${r.sites.length > 12 ? ' और दूसरी' : ''}` : ''}${r.noList ? '\nध्यान दें: आज वाली साइट-सूची या भर्ती सूची की फाइल खराब थी, इसलिए उससे कोई जाँची हुई साइट नहीं ली गई।' : ''}${r.lost?.length ? `\nध्यान दें: Exam Calendar की ${r.lost.length} लाइनें पुरानी साइट-सूची से मेल नहीं खातीं, इसलिए साइट नहीं बनेगी: ${r.lost.slice(0, 5).join(', ')}। कदम: 04-Updates\\06-exam-calendar.md` : ''}` : '\nअसली साइट में अभी कुछ नहीं बदला।'}`,
+        `${r.files} files came back (backup of ${plain(new Date(Date.parse(r.made) + 198e5).toISOString().slice(0, 10))}).\nPlace: ${r.to}${r.old ? `\nThe files from before are here: ${r.old}${r.kept ? '\nThe backup had no job list, so the list of now was kept.' : ''}${r.keptExams ? '\nThe backup had no Exam Calendar, so the one of now was kept.' : ''}${r.sites?.length ? `\nFor these, ${r.sites.length} checked sites were kept in the list: ${r.sites.slice(0, 12).join(', ')}${r.sites.length > 12 ? ' and others' : ''}` : ''}${r.noList ? '\nPlease note: the site list or the job list of today was damaged, so no checked site was taken from it.' : ''}${r.lost?.length ? `\nPlease note: ${r.lost.length} lines of the Exam Calendar do not fit the old site list, so the site cannot be built: ${r.lost.slice(0, 5).join(', ')}. Steps: 04-Updates\\06-exam-calendar.md` : ''}` : '\nNothing has been changed in the real site yet.'}`,
       );
     }
   } catch (e) {
-    console.error('नहीं हुआ: ' + plain(e.message));
+    console.error('Not done: ' + plain(e.message));
     process.exitCode = 1;
   }
 }

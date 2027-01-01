@@ -1,245 +1,245 @@
-# Deployment and operations
+# Deployment And Operations
 
-For the next developer or AI session. Covers requirement sections 03, 10, 20, 21 and 24.
+For The Next Developer Or AI Session. Covers Requirement Sections 03, 10, 20, 21 And 24.
 
-State on 27 December 2026: **BLOCKED on the owner's steps. Nothing is online.** No domain, no host project. The source code has been on GitHub since 31 December 2026, and the owner decided on 1 January 2027 to make it public; `live/` has no GitHub link. Everything about Cloudflare and GitHub below comes from code and official pages and was **not tested on a real host**. No staging, release or live URL exists.
+State On 27 December 2026: **BLOCKED On The Owner's Steps. Nothing Is Online.** No Domain, No Host Project. The Source Code Has Been On GitHub Since 31 December 2026, And The Owner Decided On 1 January 2027 To Make It Public; `live/` Has No GitHub Link. Everything About Cloudflare And GitHub Below Comes From Code And Official Pages And Was **Not Tested On A Real Host**. No Staging, Release Or Live URL Exists.
 
-Since 29 December 2026 there is a second way, not chosen yet: Hostinger shared hosting, because the owner thought of buying a plan there. Facts, order of steps and what is still to be built (a tested way back, privacy page, incident guide): [03-Hosting/06](../03-Hosting/06-hostinger-ke-kadam.md). The build writes `.htaccess` for it (`tests/hosting.test.mjs` tries its rules on the list of files; no real server has read it yet), and `tools/check-live.mjs --base` takes its trial addresses.
+Since 29 December 2026 There Is A Second Way, Not Chosen Yet: Hostinger Shared Hosting, Because The Owner Thought Of Buying A Plan There. Facts, Order Of Steps And What Is Still To Be Built (A Tested Way Back, Privacy Page, Incident Guide): [03-Hosting/06](../03-Hosting/06-hostinger-ke-kadam.md). The Build Writes `.htaccess` For It (`tests/hosting.test.mjs` Tries Its Rules On The List Of Files; No Real Server Has Read It Yet), And `tools/check-live.mjs --base` Takes Its Trial Addresses.
 
-Checked on 27 December 2026 against branch `master-prompt`, commit `cf12b7b`. Places are named by file and function, because line numbers move.
+Checked On 27 December 2026 Against Branch `master-prompt`, Commit `cf12b7b`. Places Are Named By File And Function, Because Line Numbers Move.
 
 ## 1. Environments
 
-| Environment | Made by | Where | Use |
+| Environment | Made By | Where | Use |
 |---|---|---|---|
-| Local look | `node build.mjs` | `02-Website/dist/`, `http://127.0.0.1:4701` | Reading pages. **Not a release**: samples may be in it and live ads become empty boxes (`build()` in `02-Website/build.mjs`) |
-| Tests | `node tools/run-tests.mjs` (or `3-sab-test-chalayen.bat`) | Temporary folders | Code changes |
-| Release copy | `node tools/publish.mjs` | `02-Website/live/` | The scanned files, ready to send |
-| Staging | **Not built** | - | See below |
-| Production | `node tools/publish.mjs --send` | `live/` -> private GitHub repository -> Cloudflare Pages | Planned |
+| Local Look | `node build.mjs` | `02-Website/dist/`, `http://127.0.0.1:4701` | Reading Pages. **Not A Release**: Samples May Be In It And Live Ads Become Empty Boxes (`build()` In `02-Website/build.mjs`) |
+| Tests | `node tools/run-tests.mjs` (Or `3-sab-test-chalayen.bat`) | Temporary Folders | Code Changes |
+| Release Copy | `node tools/publish.mjs` | `02-Website/live/` | The Scanned Files, Ready To Send |
+| Staging | **Not Built** | - | See Below |
+| Production | `node tools/publish.mjs --send` | `live/` -> Private GitHub Repository -> Cloudflare Pages | Planned |
 
-Staging: the site has no server, database or private data to separate, and the same files run everywhere. What the local look cannot show is DNS, TLS, redirects, host caching and whether the host really sends our headers. The live check covers headers, the move to https and content after the first release. It also accepts the host's trial address before the domain is connected: `node tools/check-live.mjs --base https://<name>.pages.dev` (`02-Website/tools/check-live.mjs`). If a change in hosting needs a rehearsal, use a second Pages project behind an access policy; that is not set up. The [hosting steps](../03-Hosting/02-site-live-karne-ke-kadam.md) contain a rehearsal on the trial address, before the domain is joined.
+Staging: The Site Has No Server, Database Or Private Data To Separate, And The Same Files Run Everywhere. What The Local Look Cannot Show Is DNS, TLS, Redirects, Host Caching And Whether The Host Really Sends Our Headers. The Live Check Covers Headers, The Move To Https And Content After The First Release. It Also Accepts The Host's Trial Address Before The Domain Is Connected: `node tools/check-live.mjs --base https://<name>.pages.dev` (`02-Website/tools/check-live.mjs`). If A Change In Hosting Needs A Rehearsal, Use A Second Pages Project Behind An Access Policy; That Is Not Set Up. The [Hosting Steps](../03-Hosting/02-site-live-karne-ke-kadam.md) Contain A Rehearsal On The Trial Address, Before The Domain Is Joined.
 
-Settings live in `site.config.json`, one set for all. No secret is needed for a build. Panel secrets stay in `data/`, which git ignores (`.gitignore`, `02-Website/.gitignore`).
+Settings Live In `site.config.json`, One Set For All. No Secret Is Needed For A Build. Panel Secrets Stay In `data/`, Which Git Ignores (`.gitignore`, `02-Website/.gitignore`).
 
-## 2. Release, as the code does it
+## 2. Release, As The Code Does It
 
-The owner presses three buttons in the panel ([daily guide](../04-Updates/01-roz-ka-kaam.md)). Underneath, `publish()` in `02-Website/tools/publish.mjs` does this:
+The Owner Presses Three Buttons In The Panel ([Daily Guide](../04-Updates/01-roz-ka-kaam.md)). Underneath, `publish()` In `02-Website/tools/publish.mjs` Does This:
 
-1. Builds in production mode, in memory only (`build()`).
-2. Takes fingerprints of programs, settings and published posts (`identity()`), and scans every finished file (`scanFiles()`).
-3. Stops on any problem. Nothing has been written yet.
-4. With `--send`: stops if the programs have changed since the last sending and the tests have not passed on exactly this version. The first sending from a PC counts as changed.
-5. Asks the owner about anything unusual. The answer is a code that fits only these exact questions and contents.
-6. Writes changed files to `live/` and removes files an earlier build made (`writeChanged()` in `02-Website/build.mjs`).
-7. Without `--send`: remembers this state as "last prepared" and ends.
-8. With `--send`: refuses foreign git settings in `live/` (`plantedIn()` in `02-Website/tools/git.mjs`), makes a backup, commits, compares what git holds with the scanned files byte for byte (`compareTree()`), pushes to `main` only, and compares again with the pushed copy.
-9. After a successful push only: remembers the state as "last sent", writes the list of sent files to `data/sent.json` and one line to `data/releases.jsonl`.
+1. Builds In Production Mode, In Memory Only (`build()`).
+2. Takes Fingerprints Of Programs, Settings And Published Posts (`identity()`), And Scans Every Finished File (`scanFiles()`).
+3. Stops On Any Problem. Nothing Has Been Written Yet.
+4. With `--send`: Stops If The Programs Have Changed Since The Last Sending And The Tests Have Not Passed On Exactly This Version. The First Sending From A PC Counts As Changed.
+5. Asks The Owner About Anything Unusual. The Answer Is A Code That Fits Only These Exact Questions And Contents.
+6. Writes Changed Files To `live/` And Removes Files An Earlier Build Made (`writeChanged()` In `02-Website/build.mjs`).
+7. Without `--send`: Remembers This State As "Last Prepared" And Ends.
+8. With `--send`: Refuses Foreign Git Settings In `live/` (`plantedIn()` In `02-Website/tools/git.mjs`), Makes A Backup, Commits, Compares What Git Holds With The Scanned Files Byte For Byte (`compareTree()`), Pushes To `main` Only, And Compares Again With The Pushed Copy.
+9. After A Successful Push Only: Remembers The State As "Last Sent", Writes The List Of Sent Files To `data/sent.json` And One Line To `data/releases.jsonl`.
 
-"Last prepared" and "last sent" are two separate memories in `data/published.json`. A yes given while preparing does not count for sending: `--send` compares with what was last sent and asks again.
+"Last Prepared" And "Last Sent" Are Two Separate Memories In `data/published.json`. A Yes Given While Preparing Does Not Count For Sending: `--send` Compares With What Was Last Sent And Asks Again.
 
-Exit codes: 0 done, 1 stopped, 2 needs an answer. The panel stops any tool after three minutes (`run()` in `02-Website/admin/server.mjs`).
+Exit Codes: 0 Done, 1 Stopped, 2 Needs An Answer. The Panel Stops Any Tool After Three Minutes (`run()` In `02-Website/admin/server.mjs`).
 
-**There is no CI or protected branch, and publishing does not run the tests itself.** `node tools/run-tests.mjs` runs every test file and, if all pass, records the fingerprint of the tested programs in `data/tests.json`. Without a matching record a changed program is not sent; while preparing, the same point is only a question. Changed policy pages alone do not need a test run. `npm test` runs the same tests but writes no record.
+**There Is No CI Or Protected Branch, And Publishing Does Not Run The Tests Itself.** `node tools/run-tests.mjs` Runs Every Test File And, If All Pass, Records The Fingerprint Of The Tested Programs In `data/tests.json`. Without A Matching Record A Changed Program Is Not Sent; While Preparing, The Same Point Is Only A Question. Changed Policy Pages Alone Do Not Need A Test Run. `npm test` Runs The Same Tests But Writes No Record.
 
-### Live check
+### Live Check
 
-About two minutes after sending, run "live check" in the panel, or `node tools/check-live.mjs`. It compares the online files with the list of files last sent. If this PC has no such record, it uses the prepared `live/` folder and says so. All of it is `checkLive()` in `02-Website/tools/check-live.mjs`. It checks:
+About Two Minutes After Sending, Run "Live Check" In The Panel, Or `node tools/check-live.mjs`. It Compares The Online Files With The List Of Files Last Sent. If This PC Has No Such Record, It Uses The Prepared `live/` Folder And Says So. All Of It Is `checkLive()` In `02-Website/tools/check-live.mjs`. It Checks:
 
-- home, privacy page, every file that is not HTML, and 10 other pages at random;
-- each page asked for in four ways: computer, phone, arriving from Google, Google itself (`WAYS`);
-- security headers, cookies, forced moves;
-- a missing address must give our 404 page, private addresses must not open;
-- http and `www`, asked in the same four ways, must lead to our own address; a move to a foreign one is a fault, a site that opens under two addresses a note;
-- pages, `sw.js` and the answer for a missing file must not be kept longer than an hour (`Cache-Control`); no ban for Google (`X-Robots-Tag`) at the real address;
-- at a trial address of Hostinger repacked PNG files and the host's own `robots.txt` are only a note;
-- when nothing came but "too many questions" (429) or a waiting page of the host, the check calls itself unfinished instead of naming the guide for a hacked site. Such words are never taken as an all-clear, because a hacker can write them too;
-- files on GitHub that we did not send, after a look for foreign git settings.
+- Home, Privacy Page, Every File That Is Not HTML, And 10 Other Pages At Random;
+- Each Page Asked For In Four Ways: Computer, Phone, Arriving From Google, Google Itself (`WAYS`);
+- Security Headers, Cookies, Forced Moves;
+- A Missing Address Must Give Our 404 Page, Private Addresses Must Not Open;
+- Http And `www`, Asked In The Same Four Ways, Must Lead To Our Own Address; A Move To A Foreign One Is A Fault, A Site That Opens Under Two Addresses A Note;
+- Pages, `sw.js` And The Answer For A Missing File Must Not Be Kept Longer Than An Hour (`Cache-Control`); No Ban For Google (`X-Robots-Tag`) At The Real Address;
+- At A Trial Address Of Hostinger Repacked PNG Files And The Host's Own `robots.txt` Are Only A Note;
+- When Nothing Came But "Too Many Questions" (429) Or A Waiting Page Of The Host, The Check Calls Itself Unfinished Instead Of Naming The Guide For A Hacked Site. Such Words Are Never Taken As An All-Clear, Because A Hacker Can Write Them Too;
+- Files On GitHub That We Did Not Send, After A Look For Foreign Git Settings.
 
-A pass is a sample, not every page. Then open the changed post on a phone with mobile data.
+A Pass Is A Sample, Not Every Page. Then Open The Changed Post On A Phone With Mobile Data.
 
-`data/releases.jsonl` records each release (time, commit, address, pages, posts, open vacancies, program fingerprint) and each later live check. The full copy contains it (`collect()` in `02-Website/tools/full-copy.mjs`), the daily backup does not. See section 9. Note the phone check by hand.
+`data/releases.jsonl` Records Each Release (Time, Commit, Address, Pages, Posts, Open Vacancies, Program Fingerprint) And Each Later Live Check. The Full Copy Contains It (`collect()` In `02-Website/tools/full-copy.mjs`), The Daily Backup Does Not. See Section 9. Note The Phone Check By Hand.
 
-## 3. What stops a release
+## 3. What Stops A Release
 
 | Gate | Where |
 |---|---|
-| Settings still hold `CHANGE-ME`, or a name, city or e-mail field is empty | `build()` |
-| Sending while the domain of `site.url` is not registered or has lapsed (asked of the name server system); an unclear answer becomes a question | `domainState()`, `publish()` |
-| Site name or address uses a barred word; address is not https | `build()`, `nameProblem()` |
-| Any npm package or `node_modules` | `build()` |
-| A published post fails its checks (for example, no source) | `checkPost()` in `02-Website/src/lib/content.mjs` |
-| Two pages at one address, or a redirect that does not lead to a page of ours | `build()` |
-| Ads in preview mode, or a wrong publisher ID | `build()` |
-| Unknown script, tag, attribute, file type or outside resource | `scanFiles()` in `02-Website/src/lib/scan.mjs`, `strictFiles()` in `02-Website/src/lib/strict.mjs` |
-| More than 20,000 files (a warning comes above 18,000) | `strictFiles()`, `publish()` |
-| A file in `live/` that we did not make | `publish()` |
-| Policy text changed since the last release but not its date | `policyOf()`, `publish()` |
-| The vacancy list disappeared | `publish()` |
-| Changed programs, or a first sending, without passed tests | `publish()` with `--send` |
-| `live/` is not linked to GitHub, or its branch is not `main` | `publish()` |
-| Git settings in `live/` that could start a program or change the address | `plantedIn()`. Besides that, `runGit()` lets git speak only https and to local folders. Test `safety`: "git speaks only https and to our own folders" |
-| Git holds something other than the scanned files | `compareTree()` |
-| GitHub has a change that did not come from this PC | the push is refused, `publish()` explains it |
+| Settings Still Hold `CHANGE-ME`, Or A Name, City Or E-Mail Field Is Empty | `build()` |
+| Sending While The Domain Of `site.url` Is Not Registered Or Has Lapsed (Asked Of The Name Server System); An Unclear Answer Becomes A Question | `domainState()`, `publish()` |
+| Site Name Or Address Uses A Barred Word; Address Is Not Https | `build()`, `nameProblem()` |
+| Any Npm Package Or `node_modules` | `build()` |
+| A Published Post Fails Its Checks (For Example, No Source) | `checkPost()` In `02-Website/src/lib/content.mjs` |
+| Two Pages At One Address, Or A Redirect That Does Not Lead To A Page Of Ours | `build()` |
+| Ads In Preview Mode, Or A Wrong Publisher ID | `build()` |
+| Unknown Script, Tag, Attribute, File Type Or Outside Resource | `scanFiles()` In `02-Website/src/lib/scan.mjs`, `strictFiles()` In `02-Website/src/lib/strict.mjs` |
+| More Than 20,000 Files (A Warning Comes Above 18,000) | `strictFiles()`, `publish()` |
+| A File In `live/` That We Did Not Make | `publish()` |
+| Policy Text Changed Since The Last Release But Not Its Date | `policyOf()`, `publish()` |
+| The Vacancy List Disappeared | `publish()` |
+| Changed Programs, Or A First Sending, Without Passed Tests | `publish()` With `--send` |
+| `live/` Is Not Linked To GitHub, Or Its Branch Is Not `main` | `publish()` |
+| Git Settings In `live/` That Could Start A Program Or Change The Address | `plantedIn()`. Besides That, `runGit()` Lets Git Speak Only Https And To Local Folders. Test `safety`: "Git Speaks Only Https And To Our Own Folders" |
+| Git Holds Something Other Than The Scanned Files | `compareTree()` |
+| GitHub Has A Change That Did Not Come From This PC | The Push Is Refused, `publish()` Explains It |
 
-**Asks first, does not stop for good:** first release from a PC, with a reminder of the trademark search, the lawyer and the folder lock; another address in `live/.git/config` than at the last sending (`originOf()`); new outside sites; settings, programs, official-site list or posts changed outside the panel; open vacancies down by more than 40 percent; page count down by more than 20 percent or up by more than 50 percent. Small counts are exempt (`ask` in `publish()`).
+**Asks First, Does Not Stop For Good:** First Release From A PC, With A Reminder Of The Trademark Search, The Lawyer And The Folder Lock; Another Address In `live/.git/config` Than At The Last Sending (`originOf()`); New Outside Sites; Settings, Programs, Official-Site List Or Posts Changed Outside The Panel; Open Vacancies Down By More Than 40 Percent; Page Count Down By More Than 20 Percent Or Up By More Than 50 Percent. Small Counts Are Exempt (`ask` In `publish()`).
 
-**Only people hold these:** the content matches the notice, the page was read on a phone, no open critical or high security item ([SECURITY, section 4](SECURITY.md)). None is open since V-09 was closed on 27 December 2026.
+**Only People Hold These:** The Content Matches The Notice, The Page Was Read On A Phone, No Open Critical Or High Security Item ([SECURITY, Section 4](SECURITY.md)). None Is Open Since V-09 Was Closed On 27 December 2026.
 
-## 4. Rollback and forward recovery
+## 4. Rollback And Forward Recovery
 
-Trigger a rollback when the live check fails twice, five minutes apart; when a wrong date or link is on a busy page and cannot be corrected at once; or when pages open without style. If the online content was changed by somebody else, follow [if hacked](../06-Security/03-hack-ho-jaye-to.md) instead.
+Trigger A Rollback When The Live Check Fails Twice, Five Minutes Apart; When A Wrong Date Or Link Is On A Busy Page And Cannot Be Corrected At Once; Or When Pages Open Without Style. If The Online Content Was Changed By Somebody Else, Follow [If Hacked](../06-Security/03-hack-ho-jaye-to.md) Instead.
 
-**Fast: host rollback.** [Click path](../03-Hosting/02-site-live-karne-ke-kadam.md). Cloudflare allows it only to a successful production deployment that still exists, not to a preview. Deployments older than 30 days are deleted, except the 100 newest and the current one ([official page](https://developers.cloudflare.com/pages/configuration/rollbacks/), opened 27 December 2026). It changes only what the host shows. GitHub and `live/` still hold the bad version, so:
+**Fast: Host Rollback.** [Click Path](../03-Hosting/02-site-live-karne-ke-kadam.md). Cloudflare Allows It Only To A Successful Production Deployment That Still Exists, Not To A Preview. Deployments Older Than 30 Days Are Deleted, Except The 100 Newest And The Current One ([Official Page](https://developers.cloudflare.com/pages/configuration/rollbacks/), Opened 27 December 2026). It Changes Only What The Host Shows. GitHub And `live/` Still Hold The Bad Version, So:
 
-- the live check will report differences until the next good release. That is expected here;
-- the next release goes out from the PC as usual, so **correct the source before sending anything**. Sending unchanged content makes no new commit, so it cannot undo a rollback; use the Deployments page for that. How Pages treats the first push after a rollback was not verified; check the Deployments page.
+- The Live Check Will Report Differences Until The Next Good Release. That Is Expected Here;
+- The Next Release Goes Out From The PC As Usual, So **Correct The Source Before Sending Anything**. Sending Unchanged Content Makes No New Commit, So It Cannot Undo A Rollback; Use The Deployments Page For That. How Pages Treats The First Push After A Rollback Was Not Verified; Check The Deployments Page.
 
-**Normal: forward recovery.** Correct the post in the panel, or bring back an older version of it, then release again. For most wrong facts this is the right way, because it also leaves a "what changed" note for readers.
+**Normal: Forward Recovery.** Correct The Post In The Panel, Or Bring Back An Older Version Of It, Then Release Again. For Most Wrong Facts This Is The Right Way, Because It Also Leaves A "What Changed" Note For Readers.
 
-**Content damaged on the PC:** [backup and restore](../06-Security/04-backup-aur-wapsi.md). The tool refuses to put a backup in place while the panel is open (`panelOpen()` in `02-Website/tools/restore.mjs`). The next release will ask about posts changed outside the panel; that is expected.
+**Content Damaged On The PC:** [Backup And Restore](../06-Security/04-backup-aur-wapsi.md). The Tool Refuses To Put A Backup In Place While The Panel Is Open (`panelOpen()` In `02-Website/tools/restore.mjs`). The Next Release Will Ask About Posts Changed Outside The Panel; That Is Expected.
 
-**Program broken:** return the source to the last good commit in this repository, run `node tools/run-tests.mjs`, build, release. The next release names the changed programs.
+**Program Broken:** Return The Source To The Last Good Commit In This Repository, Run `node tools/run-tests.mjs`, Build, Release. The Next Release Names The Changed Programs.
 
-**Never** edit files in `live/` by hand, force-push `live/`, or delete the GitHub repository to "clean up": the release would stop or the evidence would be lost.
+**Never** Edit Files In `live/` By Hand, Force-Push `live/`, Or Delete The GitHub Repository To "Clean Up": The Release Would Stop Or The Evidence Would Be Lost.
 
-There is no database and a release does not change stored posts. Posts, the vacancy list and backups carry a shape number: older data is brought up when it is read, data of a newer program is refused (`02-Website/src/lib/shape.mjs`; test `admin`: "data has a number for its shape"). So after going back to an older program, newer data may be refused; restore a backup from that time.
+There Is No Database And A Release Does Not Change Stored Posts. Posts, The Vacancy List And Backups Carry A Shape Number: Older Data Is Brought Up When It Is Read, Data Of A Newer Program Is Refused (`02-Website/src/lib/shape.mjs`; Test `admin`: "Data Has A Number For Its Shape"). So After Going Back To An Older Program, Newer Data May Be Refused; Restore A Backup From That Time.
 
-Rehearsal of rollback: **not done**, the site is not online. Do it on the trial address before the domain is joined ([steps](../03-Hosting/02-site-live-karne-ke-kadam.md)): release a harmless wording change, roll back, look, then change one more word and release again: a release without a change sends nothing, and the live check would go on reporting the older version.
+Rehearsal Of Rollback: **Not Done**, The Site Is Not Online. Do It On The Trial Address Before The Domain Is Joined ([Steps](../03-Hosting/02-site-live-karne-ke-kadam.md)): Release A Harmless Wording Change, Roll Back, Look, Then Change One More Word And Release Again: A Release Without A Change Sends Nothing, And The Live Check Would Go On Reporting The Older Version.
 
-## 5. First launch, in order
+## 5. First Launch, In Order
 
-"Owner" means nobody else may do it: identity, money, passwords or consent are involved.
+"Owner" Means Nobody Else May Do It: Identity, Money, Passwords Or Consent Are Involved.
 
 | # | Step | Who | Guide | State |
 |---|---|---|---|---|
-| 1 | PC updates and folder lock (V-09) | Owner | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Done, 27 December 2026 |
-| 2 | Trademark look-up, buy domain, two-step login, auto-renew, transfer lock | Owner | [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md) | Waiting for the owner |
-| 3 | Lawyer's answers | Owner | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
-| 4 | Site mail address | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), part A | Open |
-| 5 | Panel login; site address, name, city, mail in settings | Owner | Same, part B | Done, 27 December 2026; the mailbox is step 4 |
-| 6 | Full tests with `node tools/run-tests.mjs` (the first sending stops without them), `node tools/check-links.mjs`, build, read pages on a phone-size screen | AI or developer | [README](../02-Website/README.md) | Repeat on the release version |
-| 7 | Locked full copy on USB (`8-poori-copy-USB.bat`) | Owner | [06-Security/04](../06-Security/04-backup-aur-wapsi.md) | Open |
-| 8 | Private GitHub repository, link `live/`, first send, read every line of the first question | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), part B | Open |
-| 8a | Look again at the six institutions for which `/asli-site/` prints a security warning, on the day of the launch | AI | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
-| 9 | Host project: no build command, output `/`, branch `main`. Then live check with `--base` on the `pages.dev` address, before step 10 redirects it. Rehearse a rollback here | Owner | Same, part C | Open |
-| 10 | Address, https, redirects of `www`, `.in` and `pages.dev`; mail hiding and script injection off | Owner | Same, part D | Open |
-| 11 | Live check, phone on mobile data, redirect check | Owner with AI | Same, part E | Open |
-| 12 | DNS export, SPF, DKIM, DMARC, uptime alert and a test alert | Owner | [03-Hosting/05](../03-Hosting/05-email-dns-aur-nigrani.md) | Open |
-| 13 | Search Console, sitemap, channels | Owner | [03-Hosting/03](../03-Hosting/03-live-hone-ke-baad.md) | Open |
+| 1 | PC Updates And Folder Lock (V-09) | Owner | [06-Security/01](../06-Security/01-shuruaati-suraksha.md) | Done, 27 December 2026 |
+| 2 | Trademark Look-Up, Buy Domain, Two-Step Login, Auto-Renew, Transfer Lock | Owner | [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md) | Waiting For The Owner |
+| 3 | Lawyer's Answers | Owner | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
+| 4 | Site Mail Address | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), Part A | Open |
+| 5 | Panel Login; Site Address, Name, City, Mail In Settings | Owner | Same, Part B | Done, 27 December 2026; The Mailbox Is Step 4 |
+| 6 | Full Tests With `node tools/run-tests.mjs` (The First Sending Stops Without Them), `node tools/check-links.mjs`, Build, Read Pages On A Phone-Size Screen | AI Or Developer | [README](../02-Website/README.md) | Repeat On The Release Version |
+| 7 | Locked Full Copy On USB (`8-poori-copy-USB.bat`) | Owner | [06-Security/04](../06-Security/04-backup-aur-wapsi.md) | Open |
+| 8 | Private GitHub Repository, Link `live/`, First Send, Read Every Line Of The First Question | Owner | [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md), Part B | Open |
+| 8a | Look Again At The Six Institutions For Which `/asli-site/` Prints A Security Warning, On The Day Of The Launch | AI | [05-Legal/01](../05-Legal/01-launch-se-pehle.md) | Open |
+| 9 | Host Project: No Build Command, Output `/`, Branch `main`. Then Live Check With `--base` On The `pages.dev` Address, Before Step 10 Redirects It. Rehearse A Rollback Here | Owner | Same, Part C | Open |
+| 10 | Address, Https, Redirects Of `www`, `.in` And `pages.dev`; Mail Hiding And Script Injection Off | Owner | Same, Part D | Open |
+| 11 | Live Check, Phone On Mobile Data, Redirect Check | Owner With AI | Same, Part E | Open |
+| 12 | DNS Export, SPF, DKIM, DMARC, Uptime Alert And A Test Alert | Owner | [03-Hosting/05](../03-Hosting/05-email-dns-aur-nigrani.md) | Open |
+| 13 | Search Console, Sitemap, Channels | Owner | [03-Hosting/03](../03-Hosting/03-live-hone-ke-baad.md) | Open |
 
-Only step 11 passing allows the words "the site is live". Watch it daily for the first week. HTTPS memory in browsers (HSTS) starts at five minutes and is raised in steps (`HSTS` in `02-Website/src/lib/headers.mjs`). Raise it late: a browser keeps the rule for the whole period unless it reaches the site again over working HTTPS.
+Only Step 11 Passing Allows The Words "The Site Is Live". Watch It Daily For The First Week. HTTPS Memory In Browsers (HSTS) Starts At Five Minutes And Is Raised In Steps (`HSTS` In `02-Website/src/lib/headers.mjs`). Raise It Late: A Browser Keeps The Rule For The Whole Period Unless It Reaches The Site Again Over Working HTTPS.
 
-**Days needed.** The 30-day schedule in section 24 of the requirements assumes a backend and accounts, which this site does not have. Building is largely done; the time to launch depends on steps 1 to 5, so no date is given.
+**Days Needed.** The 30-day Schedule In Section 24 Of The Requirements Assumes A Backend And Accounts, Which This Site Does Not Have. Building Is Largely Done; The Time To Launch Depends On Steps 1 To 5, So No Date Is Given.
 
-**Brand kit.** Name and domain reasons: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md). Icons and the mark are drawn by the build (`emblem()` in `02-Website/src/lib/png.mjs`); share picture `02-Website/src/og-FormDarpan.png`; licences: [ASSET_LICENSES](ASSET_LICENSES.md). Trademark search: not done.
+**Brand Kit.** Name And Domain Reasons: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md). Icons And The Mark Are Drawn By The Build (`emblem()` In `02-Website/src/lib/png.mjs`); Share Picture `02-Website/src/og-FormDarpan.png`; Licences: [ASSET_LICENSES](ASSET_LICENSES.md). Trademark Search: Not Done.
 
-## 6. Capacity and cost
+## 6. Capacity And Cost
 
-### Host limits, free plan
+### Host Limits, Free Plan
 
-From Cloudflare's own pages, opened 27 December 2026. Read them again before launch.
+From Cloudflare's Own Pages, Opened 27 December 2026. Read Them Again Before Launch.
 
 | Limit | Value | Source |
 |---|---|---|
-| Requests for static files | Free and unlimited, on free and paid plans | [Pages pricing](https://developers.cloudflare.com/pages/functions/pricing/) |
-| Files per site | 20,000 | [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) |
-| Size of one file | 25 MiB | Same |
-| Builds | 500 a month, one at a time, 20 minutes each | Same |
-| Header rules | 100 rules, 2,000 characters a line | Same |
+| Requests For Static Files | Free And Unlimited, On Free And Paid Plans | [Pages Pricing](https://developers.cloudflare.com/pages/functions/pricing/) |
+| Files Per Site | 20,000 | [Pages Limits](https://developers.cloudflare.com/pages/platform/limits/) |
+| Size Of One File | 25 MiB | Same |
+| Builds | 500 A Month, One At A Time, 20 Minutes Each | Same |
+| Header Rules | 100 Rules, 2,000 Characters A Line | Same |
 
-Whether a push without a build command counts as a build was not verified. Assume it does: 500 / 30 is about 16 releases a day.
+Whether A Push Without A Build Command Counts As A Build Was Not Verified. Assume It Does: 500 / 30 Is About 16 Releases A Day.
 
-The free plan carries no uptime guarantee, is described for personal and hobby projects, and may be ended by Cloudflare at will; no ban on ads was found in the terms ([research 07, 2.2](../01-Research/07-technology-aur-hosting.md)). Do not promise readers an uptime. That research advises the paid plan once there is income.
+The Free Plan Carries No Uptime Guarantee, Is Described For Personal And Hobby Projects, And May Be Ended By Cloudflare At Will; No Ban On Ads Was Found In The Terms ([Research 07, 2.2](../01-Research/07-technology-aur-hosting.md)). Do Not Promise Readers An Uptime. That Research Advises The Paid Plan Once There Is Income.
 
-### Our size
+### Our Size
 
-Scratch development build of commit `fc7e9d4` on 27 December 2026: 124 pages, 27 posts, 1,619 open vacancies, 150 files, 9.5 MB in all. Sizes by page type: [SEO, section 8](SEO.md).
+Scratch Development Build Of Commit `fc7e9d4` On 27 December 2026: 124 Pages, 27 Posts, 1,619 Open Vacancies, 150 Files, 9.5 MB In All. Sizes By Page Type: [SEO, Section 8](SEO.md).
 
-| File | Raw | gzip |
+| File | Raw | Gzip |
 |---|---:|---:|
-| Home page | 41 KB | 9 KB |
-| Vacancy list, largest page | 178 KB | 29 KB |
-| Vacancy data, loaded when the list is searched or filtered | 1,969 KB | 357 KB with 2,180 vacancies on this computer; without the 128 rows held back a little less |
-| Style sheet | 36 KB | 9 KB |
+| Home Page | 41 KB | 9 KB |
+| Vacancy List, Largest Page | 178 KB | 29 KB |
+| Vacancy Data, Loaded When The List Is Searched Or Filtered | 1,969 KB | 357 KB With 2,180 Vacancies On This Computer; Without The 128 Rows Held Back A Little Less |
+| Style Sheet | 36 KB | 9 KB |
 
-gzip was measured on the PC (1 KB = 1,024 bytes). Cloudflare says it serves gzip and Brotli when possible ([official page](https://developers.cloudflare.com/pages/configuration/serving-pages/)); the real transfer size was not measured. Publishing warns when the vacancy data passes 450 KB after gzip (`heavy` in `publish()`).
+Gzip Was Measured On The PC (1 KB = 1,024 Bytes). Cloudflare Says It Serves Gzip And Brotli When Possible ([Official Page](https://developers.cloudflare.com/pages/configuration/serving-pages/)); The Real Transfer Size Was Not Measured. Publishing Warns When The Vacancy Data Passes 450 KB After Gzip (`heavy` In `publish()`).
 
-### Exam or result day
+### Exam Or Result Day
 
-There is no server of ours, no database and no function, so more readers mean more static requests at the host's edge. Illustrative: 100,000 views x 6 files each = 600,000 requests; if each view moved 100 KB, about 10 GB. Both inputs are assumptions. At the prices above this costs Rs 0. **How many readers at once the site can carry is not known, and no number should be claimed.** No measurement with many readers exists; why, is in [TESTING](TESTING.md). The test `load` measures building 5,000 posts, not readers. Do not load-test the public host without checking its rules.
+There Is No Server Of Ours, No Database And No Function, So More Readers Mean More Static Requests At The Host's Edge. Illustrative: 100,000 Views X 6 Files Each = 600,000 Requests; If Each View Moved 100 KB, About 10 GB. Both Inputs Are Assumptions. At The Prices Above This Costs Rs 0. **How Many Readers At Once The Site Can Carry Is Not Known, And No Number Should Be Claimed.** No Measurement With Many Readers Exists; Why, Is In [TESTING](TESTING.md). The Test `load` Measures Building 5,000 Posts, Not Readers. Do Not Load-Test The Public Host Without Checking Its Rules.
 
-What can really go wrong, and the answer:
+What Can Really Go Wrong, And The Answer:
 
-| Weak point | Answer |
+| Weak Point | Answer |
 |---|---|
-| Government site is down | Give a second official way if one exists; never copy a login page |
-| Old page asks for a style file that the new release removed. Names change with content and old files are removed (`names` and `writeChanged()` in `02-Website/build.mjs`) | No design or program change on a peak day. The host may keep old files for up to a week but says they can disappear at any time ([official page](https://developers.cloudflare.com/pages/configuration/serving-pages/)) |
-| Host trouble while sending | The old site stays. Try again later, one release at a time |
-| Vacancy data grows | About 357 KB per reader who searches (our own limit: 450 KB) is the heaviest part on a slow phone. At this size per row the limit is reached near 2,750 vacancies; then the file must be split by state |
-| Wrong news spreads fast | Page prepared beforehand with "not out yet"; same address; change link and status only |
+| Government Site Is Down | Give A Second Official Way If One Exists; Never Copy A Login Page |
+| Old Page Asks For A Style File That The New Release Removed. Names Change With Content And Old Files Are Removed (`names` And `writeChanged()` In `02-Website/build.mjs`) | No Design Or Program Change On A Peak Day. The Host May Keep Old Files For Up To A Week But Says They Can Disappear At Any Time ([Official Page](https://developers.cloudflare.com/pages/configuration/serving-pages/)) |
+| Host Trouble While Sending | The Old Site Stays. Try Again Later, One Release At A Time |
+| Vacancy Data Grows | About 357 KB Per Reader Who Searches (Our Own Limit: 450 KB) Is The Heaviest Part On A Slow Phone. At This Size Per Row The Limit Is Reached Near 2,750 Vacancies; Then The File Must Be Split By State |
+| Wrong News Spreads Fast | Page Prepared Beforehand With "Not Out Yet"; Same Address; Change Link And Status Only |
 
-Never add: Pages Functions, Workers code in front of the files, or custom Cache Rules. Functions bring a daily request limit; [Cloudflare warns](https://developers.cloudflare.com/pages/configuration/serving-pages/) that custom caching can serve old content after a release.
+Never Add: Pages Functions, Workers Code In Front Of The Files, Or Custom Cache Rules. Functions Bring A Daily Request Limit; [Cloudflare Warns](https://developers.cloudflare.com/pages/configuration/serving-pages/) That Custom Caching Can Serve Old Content After A Release.
 
-WAF rules, rate limits, load balancing, autoscaling, connection pools, a second host: **not built**, because there is no origin server to protect or scale. The host's DDoS protection applies on every plan ([research 07](../01-Research/07-technology-aur-hosting.md)). Host comparison: same file, section 2.3.
+WAF Rules, Rate Limits, Load Balancing, Autoscaling, Connection Pools, A Second Host: **Not Built**, Because There Is No Origin Server To Protect Or Scale. The Host's DDoS Protection Applies On Every Plan ([Research 07](../01-Research/07-technology-aur-hosting.md)). Host Comparison: Same File, Section 2.3.
 
-Costs, break-even and the paid plan: [GROWTH_AND_MONEY, section 6](GROWTH_AND_MONEY.md). The free plan has no bill, so no spending alert is needed. Set one the same day a paid plan is bought.
+Costs, Break-Even And The Paid Plan: [GROWTH_AND_MONEY, Section 6](GROWTH_AND_MONEY.md). The Free Plan Has No Bill, So No Spending Alert Is Needed. Set One The Same Day A Paid Plan Is Bought.
 
-## 7. Maintenance calendar
+## 7. Maintenance Calendar
 
-Routine details are in the linked guides; this is the order. All by the owner unless marked.
+Routine Details Are In The Linked Guides; This Is The Order. All By The Owner Unless Marked.
 
 | When | What | Guide |
 |---|---|---|
-| Daily | New notices, changed last dates, reader corrections | [04-Updates/01](../04-Updates/01-roz-ka-kaam.md) |
-| Daily | Open the panel once: the day's backup is made then (`daily()` in `02-Website/admin/server.mjs`). Every sending makes one too | [06-Security/04](../06-Security/04-backup-aur-wapsi.md) |
-| Daily | Uptime alert, Search Console mail | [06-Security/02](../06-Security/02-niyamit-jaanch.md) |
-| Each release | Live check after two minutes | Section 2 |
-| Weekly | A release even without news: counts, lists and the sitemap age otherwise. No automatic build exists | Section 2 |
-| Weekly | Link check, live check, Search Console, spam search, locked full copy on USB | [06-Security/02](../06-Security/02-niyamit-jaanch.md) |
-| Monthly | Windows updates, all tests, account members | Same |
-| Monthly | Monthly sheet: posts, corrections, clicks, followers, money | [00-Yojana/04](../00-Yojana/04-charan-jokhim-hisab.md) |
-| Monthly (AI) | Node.js security news; there are no packages to update. File count against 20,000 | [07-technology](../01-Research/07-technology-aur-hosting.md) |
-| Quarterly | Open a backup in a separate folder; rehearse the first 15 minutes of an incident | [06-Security/03](../06-Security/03-hack-ho-jaye-to.md) |
-| Quarterly | Risks, host limits and terms, privacy text, licences | [00-Yojana/04](../00-Yojana/04-charan-jokhim-hisab.md) |
-| January and July | Log in to every account once | [00-Yojana/03](../00-Yojana/03-khaton-ki-suchi.md) |
-| Yearly | Domain renewal, recovery codes, policy pages | [06-Security/02](../06-Security/02-niyamit-jaanch.md) |
+| Daily | New Notices, Changed Last Dates, Reader Corrections | [04-Updates/01](../04-Updates/01-roz-ka-kaam.md) |
+| Daily | Open The Panel Once: The Day's Backup Is Made Then (`daily()` In `02-Website/admin/server.mjs`). Every Sending Makes One Too | [06-Security/04](../06-Security/04-backup-aur-wapsi.md) |
+| Daily | Uptime Alert, Search Console Mail | [06-Security/02](../06-Security/02-niyamit-jaanch.md) |
+| Each Release | Live Check After Two Minutes | Section 2 |
+| Weekly | A Release Even Without News: Counts, Lists And The Sitemap Age Otherwise. No Automatic Build Exists | Section 2 |
+| Weekly | Link Check, Live Check, Search Console, Spam Search, Locked Full Copy On USB | [06-Security/02](../06-Security/02-niyamit-jaanch.md) |
+| Monthly | Windows Updates, All Tests, Account Members | Same |
+| Monthly | Monthly Sheet: Posts, Corrections, Clicks, Followers, Money | [00-Yojana/04](../00-Yojana/04-charan-jokhim-hisab.md) |
+| Monthly (AI) | Node.js Security News; There Are No Packages To Update. File Count Against 20,000 | [07-technology](../01-Research/07-technology-aur-hosting.md) |
+| Quarterly | Open A Backup In A Separate Folder; Rehearse The First 15 Minutes Of An Incident | [06-Security/03](../06-Security/03-hack-ho-jaye-to.md) |
+| Quarterly | Risks, Host Limits And Terms, Privacy Text, Licences | [00-Yojana/04](../00-Yojana/04-charan-jokhim-hisab.md) |
+| January And July | Log In To Every Account Once | [00-Yojana/03](../00-Yojana/03-khaton-ki-suchi.md) |
+| Yearly | Domain Renewal, Recovery Codes, Policy Pages | [06-Security/02](../06-Security/02-niyamit-jaanch.md) |
 
-`security.txt` expires 330 days after the last build (`build()`), so regular releases keep it valid. TLS certificates are the host's work; not verified until the site is online.
+`security.txt` Expires 330 Days After The Last Build (`build()`), So Regular Releases Keep It Valid. TLS Certificates Are The Host's Work; Not Verified Until The Site Is Online.
 
 ## 8. Handover
 
-On call: the owner, alone. No deputy is named and no support hours are promised. That is a risk, not a plan.
+On Call: The Owner, Alone. No Deputy Is Named And No Support Hours Are Promised. That Is A Risk, Not A Plan.
 
-Give to the next person:
+Give To The Next Person:
 
-- [ ] This repository with its history. It is only on the owner's PC; check with `git remote -v`
-- [ ] `02-Website/data/` on separate media, from hand to hand: it holds the login file, and neither git nor the full copy holds it
-- [ ] [CLAUDE.md](../CLAUDE.md), [ARCHITECTURE](ARCHITECTURE.md), [SECURITY](SECURITY.md), this file
-- [ ] The filled [account list](../00-Yojana/03-khaton-ki-suchi.md): who owns what and where recovery codes lie, never the codes
-- [ ] Domain expiry date and registrar, DNS export
-- [ ] Last release and live check: the last lines of `02-Website/data/releases.jsonl`
-- [ ] Last backup, last restore test, open items of the vulnerability register
-- [ ] Decisions waiting for the owner, and what must not be done without a yes: release, spending, DNS, messages
+- [ ] This Repository With Its History. It Is Only On The Owner's PC; Check With `git remote -v`
+- [ ] `02-Website/data/` On Separate Media, From Hand To Hand: It Holds The Login File, And Neither Git Nor The Full Copy Holds It
+- [ ] [CLAUDE.md](../CLAUDE.md), [ARCHITECTURE](ARCHITECTURE.md), [SECURITY](SECURITY.md), This File
+- [ ] The Filled [Account List](../00-Yojana/03-khaton-ki-suchi.md): Who Owns What And Where Recovery Codes Lie, Never The Codes
+- [ ] Domain Expiry Date And Registrar, DNS Export
+- [ ] Last Release And Live Check: The Last Lines Of `02-Website/data/releases.jsonl`
+- [ ] Last Backup, Last Restore Test, Open Items Of The Vulnerability Register
+- [ ] Decisions Waiting For The Owner, And What Must Not Be Done Without A Yes: Release, Spending, DNS, Messages
 
-Accounts stay in the owner's name. Helpers get their own login with the least rights, removed afterwards. After a handover the old holder's sessions and access are removed and secrets changed.
+Accounts Stay In The Owner's Name. Helpers Get Their Own Login With The Least Rights, Removed Afterwards. After A Handover The Old Holder's Sessions And Access Are Removed And Secrets Changed.
 
-Moving to another host: [steps](../00-Yojana/03-khaton-ki-suchi.md). Send the files of `live/` without `.git`, never `dist/` (section 1). HTTPS, redirects and headers must be checked again there.
+Moving To Another Host: [Steps](../00-Yojana/03-khaton-ki-suchi.md). Send The Files Of `live/` Without `.git`, Never `dist/` (Section 1). HTTPS, Redirects And Headers Must Be Checked Again There.
 
-## 9. Known defects
+## 9. Known Defects
 
-More are listed in [ARCHITECTURE, section 10](ARCHITECTURE.md) and [SECURITY, section 4](SECURITY.md).
+More Are Listed In [ARCHITECTURE, Section 10](ARCHITECTURE.md) And [SECURITY, Section 4](SECURITY.md).
 
-Open on 27 December 2026:
+Open On 27 December 2026:
 
-**The memory of the last sending is in no backup.** `data/sent.json` and `data/published.json` are neither in the daily backup (`makeBackup()` in `02-Website/admin/store.mjs`) nor in the full copy (`collect()` in `02-Website/tools/full-copy.mjs`). After a lost disk the first sending from a new PC has nothing to compare with, so it asks everything again. Found by reading.
+**The Memory Of The Last Sending Is In No Backup.** `data/sent.json` And `data/published.json` Are Neither In The Daily Backup (`makeBackup()` In `02-Website/admin/store.mjs`) Nor In The Full Copy (`collect()` In `02-Website/tools/full-copy.mjs`). After A Lost Disk The First Sending From A New PC Has Nothing To Compare With, So It Asks Everything Again. Found By Reading.
 
-Fixed since the first version of this page:
+Fixed Since The First Version Of This Page:
 
 | Defect | Now | Proof |
 |---|---|---|
-| The list of sendings, `data/releases.jsonl`, was in no backup | It is in the full copy, not in the daily backup | Test `publish`: "the locked full copy" |
-| Preparing counted as sending | Two memories; `--send` compares only with what was last sent | Test `safety`: "a yes given while preparing does not count for sending; an untested program is never sent" |
-| Tests were a question, not a gate | `--send` stops when the tests have not passed on this program | Same test |
-| A failed or only prepared release made the live check report differences | It compares with `data/sent.json` | Test `safety`: "a sending that fails is no 'hacked site'" |
-| The host-moving guide named `dist` | It names `live` and warns against `dist` | Read in [00-Yojana/03](../00-Yojana/03-khaton-ki-suchi.md) |
+| The List Of Sendings, `data/releases.jsonl`, Was In No Backup | It Is In The Full Copy, Not In The Daily Backup | Test `publish`: "The Locked Full Copy" |
+| Preparing Counted As Sending | Two Memories; `--send` Compares Only With What Was Last Sent | Test `safety`: "A Yes Given While Preparing Does Not Count For Sending; An Untested Program Is Never Sent" |
+| Tests Were A Question, Not A Gate | `--send` Stops When The Tests Have Not Passed On This Program | Same Test |
+| A Failed Or Only Prepared Release Made The Live Check Report Differences | It Compares With `data/sent.json` | Test `safety`: "A Sending That Fails Is No 'hacked Site'" |
+| The Host-Moving Guide Named `dist` | It Names `live` And Warns Against `dist` | Read In [00-Yojana/03](../00-Yojana/03-khaton-ki-suchi.md) |

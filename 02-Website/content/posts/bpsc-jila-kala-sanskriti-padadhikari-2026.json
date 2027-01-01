@@ -4,10 +4,10 @@
   "status": "published",
   "sample": false,
   "featured": false,
-  "title": "BPSC जिला कला एवं संस्कृति पदाधिकारी भर्ती 2026: 4 पद",
-  "titleHi": "कला एवं संस्कृति विभाग, बिहार",
-  "shortTitle": "BPSC जिला कला एवं संस्कृति पदाधिकारी (4 पद)",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "title": "BPSC District Art and Culture Officer Recruitment 2026: 4 Posts, Last Date 22 January 2027",
+  "subtitle": "Art and Culture Department, Bihar",
+  "shortTitle": "BPSC District Art and Culture Officer (4 Posts)",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "26/2026",
   "state": "bihar",
   "quals": [
@@ -15,7 +15,7 @@
   ],
   "exam": "bpsc-jila-kala-sanskriti-2026",
   "totalPosts": 4,
-  "summary": "कला एवं संस्कृति विभाग, बिहार में जिला कला एवं संस्कृति पदाधिकारी के 4 पद। नाटक, नृत्य, संगीत, ललित कला या कला इतिहास में PG चाहिए (नाट्यकला में PG Diploma भी चलेगा)। Form 22 जनवरी 2027 तक।",
+  "summary": "There are 4 posts of District Art and Culture Officer in the Art and Culture Department, Bihar. You need a PG in drama, dance, music, fine arts or history of art (a PG Diploma in dramatics is also accepted). The form can be filled until 22 January 2027.",
   "dates": {
     "applyStart": "2026-12-23",
     "applyEnd": "2027-01-22",
@@ -28,34 +28,34 @@
   "otherDates": [],
   "fees": [
     {
-      "label": "हर वर्ग के उम्मीदवार",
-      "amount": "₹100 + बैंक चार्ज"
+      "label": "Candidates of every category",
+      "amount": "₹100 + bank charge"
     },
     {
-      "label": "आधार नंबर न देने पर अलग से (बायोमेट्रिक Fee)",
+      "label": "Extra if you do not give your Aadhaar number (biometric fee)",
       "amount": "₹200"
     }
   ],
-  "feeNote": "Fee 21 जनवरी तक ही जमा होगी।",
+  "feeNote": "The fee can be paid only until 21 January.",
   "age": {
     "asOn": "2026-08-01",
     "maxOn": "2021-08-01",
     "min": 21,
     "max": 37,
-    "note": "1 अगस्त 2021 से 1 अगस्त 2026 के बीच कभी भी तय उम्र के अंदर रहे हों तो भर सकते हैं। बाकी सभी शर्तें पूरी होनी चाहिए। नियुक्ति की प्रक्रिया के दौरान ही जिनकी सेवानिवृत्ति की उम्र हो जाएगी, उनके Form पर विचार नहीं होगा। पिछड़ा, अत्यंत पिछड़ा वर्ग और अनारक्षित महिला: 40 साल। SC/ST: 42 साल। दिव्यांग को 10 साल और भूतपूर्व सैनिक को 3 साल + सेवा की अवधि की छूट (असली उम्र 57 से ज़्यादा न हो)। बिहार सरकार के नियमित कर्मचारी को 5 साल की छूट, सिर्फ तब जब नौकरी में आने के बाद BPSC की सभी परीक्षाएँ मिलाकर 5 मौके पूरे न हुए हों (गिनती 12 दिसंबर 2022 के बाद से)। छूट लेने पर सक्षम अधिकारी का प्रमाणपत्र ज़रूरी है।"
+    "note": "You can apply if you were within the age limit at any time between 1 August 2021 and 1 August 2026. You must meet all the other conditions. Forms of people who will reach retirement age during the appointment process itself will not be considered. Backward Class, Extremely Backward Class and unreserved women: 40 years. SC/ST: 42 years. Persons with disabilities get a relaxation of 10 years, and ex-servicemen get 3 years + their period of service (the real age must not be more than 57). Regular employees of the Bihar government get a relaxation of 5 years, only if they have not completed 5 chances in all BPSC exams together since joining the job (counted after 12 December 2022). A certificate from the competent officer is required for any relaxation."
   },
   "tables": [
     {
-      "title": "किस वर्ग के कितने पद",
+      "title": "How many posts for each category",
       "head": [
-        "अनारक्षित",
+        "Unreserved",
         "SC",
         "EBC",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
-          "1 (मूक-बधिर दिव्यांग के लिए)",
+          "1 (for deaf-mute persons with disability)",
           "2",
           "1",
           "4"
@@ -63,81 +63,62 @@
       ]
     },
     {
-      "title": "मुख्य परीक्षा",
+      "title": "Main exam",
       "head": [
         "Paper",
-        "अंक"
+        "Marks"
       ],
       "rows": [
         [
-          "सामान्य हिंदी (सिर्फ 30% लाकर पास होना है)",
+          "General Hindi (only has to be passed, with 30%)",
           "100"
         ],
         [
-          "सामान्य अध्ययन 1",
+          "General Studies 1",
           "100"
         ],
         [
-          "सामान्य अध्ययन 2",
+          "General Studies 2",
           "100"
         ],
         [
-          "कला का इतिहास और बिहार की कला परंपरा",
+          "History of Art and the Art Tradition of Bihar",
           "100"
         ],
         [
-          "कला प्रबंधन",
+          "Art Management",
           "100"
         ]
       ]
     }
   ],
   "selection": [
-    "प्रारंभिक परीक्षा: सामान्य अध्ययन, 150 अंक, 2 घंटे। सिर्फ छँटनी के लिए है, इसके अंक आगे नहीं जुड़ेंगे। पदों के दस गुना उम्मीदवार मुख्य परीक्षा में जाएँगे।",
-    "प्रारंभिक परीक्षा में कम से कम इतने अंक लाना ज़रूरी है: सामान्य 40%, BC 36.5%, EBC 34%, SC/ST, महिला और दिव्यांग 32% (महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी होने पर)",
-    "मुख्य परीक्षा (ऊपर की तालिका)। इसमें भी वही कम से कम अंक ज़रूरी हैं जो प्रारंभिक परीक्षा में: सामान्य 40%, BC 36.5%, EBC 34%, SC/ST, महिला और दिव्यांग 32%। यहाँ भी महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी होने पर मिलेगा।",
-    "साक्षात्कार: 100 अंक। मुख्य परीक्षा के अंकों से, पदों के ढाई गुना उम्मीदवार बुलाए जाएँगे।"
+    "Preliminary exam: General Studies, 150 marks, 2 hours. It is only for screening and its marks are not added later. Ten times as many candidates as posts will go to the main exam.",
+    "You must get at least these marks in the preliminary exam: General 40%, BC 36.5%, EBC 34%, SC/ST, women and persons with disabilities 32% (women and persons with disabilities get the 32% only if they are original residents of Bihar)",
+    "Main exam (table above). It needs the same minimum marks as the preliminary exam: General 40%, BC 36.5%, EBC 34%, SC/ST, women and persons with disabilities 32%. Here too, women and persons with disabilities get the 32% only if they are original residents of Bihar.",
+    "Interview: 100 marks. By the marks of the main exam, two and a half times as many candidates as posts are called."
   ],
   "howTo": [
-    "bpsconline.bihar.gov.in खोलें। पहली बार भर रहे हैं तो \"New user Registration\" से वन टाइम Registration (OTR) करें। चालू ईमेल और मोबाइल नंबर दोनों चाहिए।",
-    "पहले पुराने पोर्टल पर Registration किया था तब भी नए पोर्टल पर OTR फिर से करना है। एक से ज़्यादा OTR मत बनाएँ, Form रद्द हो सकता है।",
-    "Login करके प्रोफाइल के छह चरण पूरे करें: निजी जानकारी, पता, दूसरी जानकारी, पढ़ाई, अनुभव, और आखिर में Photo-Signature।",
-    "आखिरी चरण में Photo वेबकैम से उसी समय खिंचेगी। हिंदी और अंग्रेज़ी दोनों में Signature Upload करने हैं (हर फाइल 20 KB तक, चौड़ाई 150-220 और ऊँचाई 250-320 पिक्सल)। फिर Submit और Lock Profile दबाएँ, तभी विज्ञापनों की सूची दिखेगी।",
-    "नाम, माता-पिता का नाम, जन्मतिथि, आधार, मोबाइल और ईमेल ध्यान से भरें। Notice के अनुसार OTR में इन्हें बाद में बदलने का प्रावधान नहीं है।",
-    "Fee भरने से पहले प्रोफाइल पूरी जाँच लें। Form जमा होने के बाद सुधार नहीं होगा। गलती हुई तो उसे रद्द करके दोबारा भरना पड़ेगा और पुरानी Fee वापस नहीं मिलेगी।",
-    "अपना विज्ञापन चुनकर Fee जमा करें। Fee की Last Date Form की Last Date से एक दिन पहले, 21 जनवरी 2027 है।",
-    "Form जमा करके उसकी कॉपी संभालकर रखें। आयोग को डाक से कोई कागज़ नहीं भेजना है।"
+    "Open bpsconline.bihar.gov.in. If you are applying for the first time, do the One Time Registration (OTR) through \"New user Registration\". You need both a working email and a working mobile number.",
+    "Even if you registered on the old portal before, you have to do the OTR again on the new one. Do not make more than one OTR, because your form can be cancelled.",
+    "Log in and complete the six steps of the profile: personal details, address, other details, education, experience, and at the end photo and signature.",
+    "In the last step the photo is taken by webcam at that moment. You have to upload signatures in both Hindi and English (each file up to 20 KB, 150-220 pixels wide and 250-320 pixels high). Then press Submit and Lock Profile; only then does the list of advertisements appear.",
+    "Fill in your name, parents' names, date of birth, Aadhaar, mobile and email with care. By the notice, there is no provision to change these later in the OTR.",
+    "Check the whole profile before you pay the fee. A submitted form cannot be corrected. If there is a mistake, you have to cancel it and fill it in again, and the old fee is not returned.",
+    "Choose your advertisement and pay the fee. The last date for the fee is 21 January 2027, one day before the last date of the form.",
+    "Submit the form and keep a copy safe. No paper has to be sent to the commission by post."
   ],
   "documents": [
-    "10वीं का प्रमाणपत्र (जन्मतिथि के लिए)",
-    "पढ़ाई के प्रमाणपत्र और अंकपत्र",
-    "जाति, निवास और क्रीमीलेयर रहित प्रमाणपत्र (जिस पर लागू हो)। विवाहित महिला के लिए ये पिता के नाम और पते से बने हों",
-    "दिव्यांगता प्रमाणपत्र, अगर दावा है",
-    "सरकारी नौकरी में हैं तो विभाग का अनापत्ति प्रमाणपत्र (NOC)",
-    "Photo वाला वही पहचान पत्र जो Form में लिखा है",
-    "हाल की 4 पासपोर्ट साइज़ Photo",
-    "सभी प्रमाणपत्र 22 जनवरी 2027 तक के बने होने चाहिए। Form की तारीख बढ़े तब भी यह तारीख नहीं बढ़ेगी"
+    "10th certificate (for the date of birth)",
+    "Education certificates and marksheets",
+    "Caste, residence and non-creamy-layer certificates (if they apply to you). For a married woman, these must be made with her father's name and address",
+    "Disability certificate, if you claim it",
+    "No Objection Certificate (NOC) of your department if you have a government job",
+    "The same photo identity card that you wrote in the form",
+    "4 recent passport-size photos",
+    "All certificates must be made by 22 January 2027. Even if the date of the form is extended, this date will not move"
   ],
-  "body": "## Qualification\nइनमें से कोई एक:\n- Graduate के साथ नाट्यकला में PG Diploma, या रंगमंच/नाट्यशास्त्र में PG\n- नृत्य, संगीत, ललित कला या कला इतिहास में PG या बराबर की डिग्री\n\nNotice के हिंदी पाठ में ललित कला/कला इतिहास के लिए \"मास्टर इन फाईन आर्ट्स\" लिखा है, जबकि अंग्रेज़ी पाठ में PG या बराबर की डिग्री। आपकी डिग्री इन दोनों के बीच की है तो पहले आयोग से पूछ लें।\n\n## वेतन\nस्तर 6, ₹35,400 से ₹1,12,400।\n\n## पहले यह देख लें\nचार में से अकेला अनारक्षित पद मूक-बधिर (DD) दिव्यांग के लिए है। बाकी पद SC और EBC के हैं।",
-  "en": {
-    "title": "BPSC District Art and Culture Officer Recruitment 2026: 4 posts, last date 22 January 2027",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "There are 4 posts of District Art and Culture Officer in the Art and Culture Department, Bihar. You need a PG in drama, dance, music, fine arts or history of art (a PG Diploma in dramatics is also accepted). The form can be filled up to 22 January 2027.",
-    "points": [
-      "Of the 4 posts, 2 are for SC, 1 is for EBC and 1 is unreserved. The only unreserved post is for persons with disability who are deaf-mute (DD). The pay is Level 6, ₹35,400 to ₹1,12,400.",
-      "You need one of these: graduation along with a PG Diploma in dramatics, or a PG in theatre or Natya Shastra, or a PG or equivalent degree in dance, music, fine arts or history of art. For fine arts and history of art the Hindi text of the notice says Master in Fine Arts, while the English text says PG or equivalent degree. If your degree lies between the two, ask the Commission first.",
-      "You can apply if you were within the age limit at any time between 1 August 2021 and 1 August 2026 and meet all other conditions. The limit is 21 to 37 years; the upper limit is 40 for BC, EBC and unreserved women, and 42 for SC/ST. Forms of people who will reach retirement age during the appointment process itself will not be considered.",
-      "Persons with disabilities get 10 years of relaxation, and ex-servicemen get 3 years plus their period of service (real age not more than 57). Regular employees of the Bihar government get 5 years, but only if they have not used up 5 chances in all BPSC exams together after joining the job, counted after 12 December 2022. A certificate from the competent officer is needed for relaxation.",
-      "The fee is ₹100 plus bank charge for candidates of every category. If you do not give your Aadhaar number, ₹200 is added as a biometric fee. The fee can be paid only up to 21 January 2027, one day before the last date of the form.",
-      "Preliminary exam: General Studies, 150 marks, 2 hours. It is only for shortlisting and its marks are not added later. Ten times as many candidates as posts will go to the main exam. Every question has five options; if you do not want to answer you must fill E, and leaving all five blank cuts 1/3 mark. The notice does not say whether marks are cut for a wrong answer.",
-      "The main exam has five papers of 100 marks each: General Hindi (only to be passed, with 30%), General Studies 1, General Studies 2, History of Art and the Art Tradition of Bihar, and Art Management. The notice calls it a written-answer exam, but the two art papers will have four kinds of questions: objective, short answer, long answer and one essay.",
-      "Minimum marks in the preliminary exam: General 40%, BC 36.5%, EBC 34%, and SC/ST, women and persons with disabilities 32%. Women and persons with disabilities get the 32% only if they are original residents of Bihar. The main exam needs the same minimum marks, and there too the 32% for women and persons with disabilities is only for original residents of Bihar. By main exam marks, two and a half times as many candidates as posts are called to an interview of 100 marks.",
-      "On bpsconline.bihar.gov.in do the One Time Registration (OTR), even if you had registered on the old portal; a working e-mail and mobile number are both needed. Make only one OTR, or the form can be cancelled. Complete the six steps of the profile, press Submit and Lock Profile, then choose your advertisement, pay the fee and submit the form. No paper has to be sent to the Commission by post.",
-      "The photo is taken by webcam at the last step of the profile. You must upload your signature in both Hindi and English, each file up to 20 KB, 150 to 220 pixels wide and 250 to 320 pixels high.",
-      "Keep ready: the 10th certificate, study certificates and marksheets, the photo identity card written in the form and 4 recent passport-size photos. Where they apply: caste, residence, non-creamy layer and disability certificates, and an NOC if you are in a government job. For married women the caste, residence and non-creamy layer papers must be in the father's name and address.",
-      "All certificates must be made by 22 January 2027, and this date will not move even if the form date is extended. According to the notice, the name, parents' names, date of birth, Aadhaar, mobile and e-mail in the OTR cannot be changed later. A submitted form cannot be corrected: you must cancel it and fill it again, and the old fee is not returned."
-    ]
-  },
+  "body": "## Qualification\nAny one of these:\n- Graduation along with a PG Diploma in dramatics, or a PG in theatre/Natya Shastra\n- PG or an equivalent degree in dance, music, fine arts or history of art\n\nFor fine arts/history of art, the Hindi text of the notice says \"Master in Fine Arts\", while the English text says PG or an equivalent degree. If your degree lies between the two, ask the commission first.\n\n## Pay\nLevel 6, ₹35,400 to ₹1,12,400.\n\n## Check this first\nOf the four posts, the only unreserved one is for persons with disability who are deaf-mute (DD). The other posts are for SC and EBC.",
   "links": [
     {
       "kind": "apply",
@@ -147,13 +128,13 @@
     },
     {
       "kind": "notification",
-      "label": "पूरा विज्ञापन (PDF)",
+      "label": "Full advertisement (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-262026-District-Art-Culture-Officer-Art-Culture-Dept_BPSC-20261207-t6ar0e.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "छोटी सूचना, तारीखों वाली (PDF)",
+      "label": "Short notice with the dates (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-262026-District-Art-Culture-Officer-Art-Culture-Dept_BPSC-20261207-h4xzt0.pdf",
       "from": ""
     },
@@ -165,29 +146,29 @@
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "प्रारंभिक परीक्षा में सवाल खाली छोड़ सकते हैं?",
-      "a": "हर सवाल में पाँच विकल्प होंगे। जवाब नहीं देना है तो E भरना ज़रूरी है। पाँचों खाली छोड़ने पर 1/3 अंक कटेगा। गलत जवाब पर अंक कटेगा या नहीं, यह इस Notice में नहीं लिखा है।"
+      "q": "Can I leave a question blank in the preliminary exam?",
+      "a": "Every question has five options. If you do not want to answer, you must fill E. If you leave all five blank, 1/3 mark is cut. This notice does not say whether marks are cut for a wrong answer."
     },
     {
-      "q": "मुख्य परीक्षा में सवाल कैसे होंगे?",
-      "a": "Notice में मुख्य परीक्षा को विषयनिष्ठ (लिखकर जवाब देने वाली) बताया गया है। पर कला वाले दोनों पेपरों में, यानी \"कला का इतिहास और बिहार की कला परंपरा\" और \"कला प्रबंधन\" में, चार तरह के सवाल होंगे: वस्तुनिष्ठ, छोटे जवाब वाले, लंबे जवाब वाले और एक निबंध।"
+      "q": "What kind of questions will the main exam have?",
+      "a": "The notice calls the main exam a subjective exam (with written answers). But the two art papers, \"History of Art and the Art Tradition of Bihar\" and \"Art Management\", will have four kinds of questions: objective, short answer, long answer and one essay."
     }
   ],
   "sources": [
     {
-      "name": "BPSC का पूरा विज्ञापन",
+      "name": "Full advertisement of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-262026-District-Art-Culture-Officer-Art-Culture-Dept_BPSC-20261207-t6ar0e.pdf",
       "date": "2026-12-07"
     },
     {
-      "name": "BPSC की आवश्यक सूचना",
+      "name": "Important notice of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-262026-District-Art-Culture-Officer-Art-Culture-Dept_BPSC-20261207-h4xzt0.pdf",
       "date": "2026-12-07"
     }
@@ -198,7 +179,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "मुख्य परीक्षा में भी महिला और दिव्यांग को 32% का फायदा सिर्फ बिहार के मूल निवासी को मिलेगा, यह जोड़ा।"
+      "text": "Added that in the main exam too, women and persons with disabilities get the 32% only if they are original residents of Bihar."
     }
   ]
 }

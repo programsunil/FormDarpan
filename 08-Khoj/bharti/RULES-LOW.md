@@ -4,7 +4,7 @@ The owner wants the smallest vacancies too, from the lowest level upwards, in ev
 
 Two more fields in every row:
 - level: one of "central" (centre, all-India bodies, central PSUs, banks), "state" (state-wide body), "district" (district administration, district hospital, district court, zila parishad), "city" (municipal corporation, council, nagar panchayat, development authority, cantonment board), "village" (gram panchayat, ward, block, Anganwadi, school of one place, PACS). Take the level of the place where the job is given out, when in doubt the lower one.
-- place: the district, city, block or village in Hindi, short ("महोबा", "नगर निगम इंदौर", "ब्लॉक सरैया, मुजफ्फरपुर"); "" for central and state-wide ones.
+- place: the district, city, block or village in English, short ("Mahoba", "Indore Municipal Corporation", "Saraiya block, Muzaffarpur"); "" for central and state-wide ones.
 
 One notice with many posts of the same body is ONE row (posts = the sum), unless the last dates differ. One recruitment that every district runs with its own notice and date (Anganwadi, panchayat sahayak) is one row per district.
 Merit lists, results, objections, tenders, dealer licences (PDS shops), scholarships and training without a job are not vacancies.

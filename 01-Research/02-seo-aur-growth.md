@@ -1,626 +1,628 @@
-# Google से पाठक और साइट की बढ़त: नई सरकारी-सूचना वेबसाइट के लिए
+# Readers From Google And Growth Of The Site: For A New Government-Information Website
 
-तारीख: 26 दिसंबर 2026।
+> Research Of December 2026. Where It Advises A Site In Hindi, The Later Order Of The Owner Counts: English Only Since 2 January 2027 ([WORDS](../docs/WORDS.md)).
 
-पढ़ने का तरीका: [1], [2] जैसे नंबर सबसे नीचे `## स्रोत` की लिस्ट से जुड़े हैं। **"अनुमान"** लिखा हो तो वह पक्की गिनती नहीं है; साथ में लिखा है कि किसने और कब लगाया। **"हमारी राय"** लिखा हो तो वह इस रिपोर्ट का निष्कर्ष है, किसी कंपनी का दावा नहीं।
+Date: 26 December 2026.
 
-SEO का मतलब है साइट को ऐसा बनाना कि Google उसे समझे और सही खोज में दिखाए। Hosting, domain, push के दाम और Search Console जोड़ने के कदम `07-technology-aur-hosting.md` में हैं। Trademark, कॉपीराइट और लीक पेपर का कानून `05-kanoon-copyright-privacy.md` में है।
+How To Read: Numbers Like [1], [2] Link To The `## Sources` List At The Bottom. Where It Says **"Estimate"**, It Is Not A Firm Count; Who Made It And When Is Written With It. Where It Says **"Our Opinion"**, It Is The Finding Of This Report, Not The Claim Of Any Company.
 
-## सीधी बात
+SEO Means Making The Site So That Google Understands It And Shows It In The Right Search. Hosting, Domain, Push Prices And The Steps To Add Search Console Are In `07-technology-aur-hosting.md`. Trademark, Copyright And The Law On Leaked Papers Are In `05-kanoon-copyright-privacy.md`.
 
-- **पहले 3 महीने लगभग शून्य पाठक मानकर चलें।** Ahrefs की मई 2025 की जाँच में सब तरह के नए पेजों में से सिर्फ 1.74%, और भरे हुए अंग्रेज़ी पेजों में से 6.11%, एक साल के अंदर Google के पहले 10 नतीजों में पहुँचे [60]। जो मिले, उसे बोनस समझें।
-- **बड़ा शब्द "sarkari result" हमारा निशाना नहीं है।** उस पर पुरानी साइटें और उनके हमशक्ल लड़ रहे हैं, और नाम का कानूनी जोखिम भी है। रास्ता है: एक राज्य (बिहार), चुनी हुई परीक्षाएँ और अपने नाम की पहचान।
-- **सबसे बड़ा खतरा "ढेर सारे हल्के पेज" हैं।** Google इसे spam मानता है, चाहे पेज AI से बने हों या हाथ से [5]। 2026 में Google ने 4 core update और 5 spam update पूरे किए [1]। जनवरी 2027 का अगला core update पहले ही घोषित है [2]।
-- **JobPosting (नौकरी का खास data) लॉन्च पर मत लगाएँ।** Google बिना अनुमति किसी संस्था की ओर से नौकरी डालने और उम्मीदवार से पैसा माँगने वाली नौकरी, दोनों को मना करता है [17]। ज़्यादातर सरकारी फॉर्म में फीस होती है।
-- **FAQ, HowTo और साइट के search box वाले खास नतीजे Google बंद कर चुका है** [22][23][24]। इनके नाम पर पैसे माँगने वाले "SEO expert" से बचें।
-- **AI अब सीधे जवाब दे देता है।** Ahrefs के अक्टूबर 2026 के data में भारत के 49.9% keywords पर AI Overview (Google का AI से बना जवाब) दिखा [14]। इसलिए सिर्फ "आखिरी तारीख" वाला पेज कमज़ोर है। उम्र की जाँच, सही सरकारी लिंक और बदलाव का इतिहास वाला पेज मज़बूत है।
-- **हर परीक्षा का एक पक्का पता रखें** (जैसे `/ssc-cgl/`), जो हर साल वही रहे। साल वाला पेज अलग हो और उसी से जुड़ा हो।
-- **Google के अलावा दो रास्ते पहले दिन से:** Telegram और WhatsApp Channel। पर किसी एक पर टिकना गलत है: भारत में जून 2026 में Telegram करीब एक हफ्ते बंद रहा [68][69]।
+## The Plain Answer
 
-## 1. लोग कैसे खोजते हैं
+- **Assume Almost Zero Readers For The First 3 Months.** In Ahrefs' May 2025 Check, Only 1.74% Of All Kinds Of New Pages, And 6.11% Of Filled English Pages, Reached Google's First 10 Results Within One Year [60]. Treat Whatever You Get As A Bonus.
+- **The Big Word "Sarkari Result" Is Not Our Target.** Old Sites And Their Look-Alikes Are Fighting Over It, And There Is Also A Legal Risk With The Name. The Way Is: One State (Bihar), Selected Exams And Recognition Of Our Own Name.
+- **The Biggest Danger Is "A Heap Of Thin Pages".** Google Treats This As Spam, Whether The Pages Are Made By AI Or By Hand [5]. In 2026 Google Completed 4 Core Updates And 5 Spam Updates [1]. The Next Core Update Of January 2027 Is Already Announced [2].
+- **Do Not Add JobPosting (The Special Data For Jobs) At Launch.** Google Forbids Both Posting A Job On Behalf Of An Organisation Without Permission And Jobs That Ask Money From The Candidate [17]. Most Government Forms Have A Fee.
+- **Google Has Already Stopped The Special Results For FAQ, HowTo And The Site Search Box** [22][23][24]. Stay Away From "SEO Experts" Who Ask For Money In The Name Of These.
+- **AI Now Gives The Answer Directly.** In Ahrefs' Data Of October 2026, An AI Overview (An Answer Made By Google's AI) Appeared On 49.9% Of Keywords In India [14]. So A Page With Only The "Last Date" Is Weak. A Page With An Age Check, The Correct Government Link And A History Of Changes Is Strong.
+- **Keep One Fixed Address For Every Exam** (Such As `/ssc-cgl/`) That Stays The Same Every Year. The Page For A Year Should Be Separate And Linked To It.
+- **Two Routes Besides Google From The First Day:** Telegram And WhatsApp Channel. But It Is Wrong To Depend On Any One: In India Telegram Was Blocked For About A Week In June 2026 [68][69].
 
-### 1.1 कौन सा यंत्र, कौन सा search engine
+## 1. How People Search
 
-| बात | आँकड़ा | कब, किसका |
+### 1.1 Which Device, Which Search Engine
+
+| Point | Figure | When, Whose |
 |---|---|---|
-| मोबाइल का हिस्सा (भारत) | 83.81% | StatCounter, नवंबर 2026 [48] |
-| कंप्यूटर का हिस्सा | 15.58% | वही [48] |
-| Google का हिस्सा | 98.26% (Bing 0.96%) | StatCounter, नवंबर 2026 [49] |
-| मोबाइल browser | Chrome 90.71%, Opera 4.22%, Safari 2.9% | StatCounter, नवंबर 2026 [50] |
-| rojgarbihar.com के पाठक | 81.9% मोबाइल | Semrush का अनुमान, नवंबर 2026 [57] |
-| sarkariresult.com के पाठक (भारत) | 48.5% मोबाइल, 51.5% कंप्यूटर | Semrush का अनुमान, नवंबर 2026 [56] |
+| Mobile Share (India) | 83.81% | StatCounter, November 2026 [48] |
+| Computer Share | 15.58% | Same [48] |
+| Google's Share | 98.26% (Bing 0.96%) | StatCounter, November 2026 [49] |
+| Mobile Browser | Chrome 90.71%, Opera 4.22%, Safari 2.9% | StatCounter, November 2026 [50] |
+| Readers Of rojgarbihar.com | 81.9% Mobile | Semrush Estimate, November 2026 [57] |
+| Readers Of sarkariresult.com (India) | 48.5% Mobile, 51.5% Computer | Semrush Estimate, November 2026 [56] |
 
-दो सावधानियाँ:
+Two Cautions:
 
-- StatCounter का मोबाइल आँकड़ा पिछले 12 महीनों में 64.3% से 84.3% के बीच झूला है [48]। इसलिए इसे "लगभग 5 में से 4" की तरह पढ़ें।
-- sarkariresult.com पर कंप्यूटर का बड़ा हिस्सा शायद साइबर कैफे और फॉर्म भरने वालों से आता है। यह हमारी राय है, सबूत नहीं मिला। मतलब इतना है कि मोबाइल पहले, पर कंप्यूटर और print वाला रूप भी ठीक चले।
+- StatCounter's Mobile Figure Has Swung Between 64.3% And 84.3% In The Last 12 Months [48]. So Read It As "About 4 Out Of 5".
+- The Large Computer Share On sarkariresult.com Probably Comes From Cyber Cafes And People Who Fill Forms. This Is Our Opinion; We Found No Proof. It Only Means: Mobile First, But The Computer And Print Versions Should Also Work Well.
 
-इंटरनेट की पहुँच पर IAMAI-Kantar की रिपोर्टें कहती हैं:
+On Internet Reach, The IAMAI-Kantar Reports Say:
 
-- भारत में 95.8 करोड़ सक्रिय users हैं, जिनमें 54.8 करोड़ गाँव के हैं (2025 की रिपोर्ट, जनवरी 2026 में छपी) [51]।
-- 18% लोग किसी और के फोन से इंटरनेट चलाते हैं [51]। इसलिए फोन पर कोई निजी जानकारी save न करें; अगला व्यक्ति उसे देख सकता है।
-- 44% ने AI वाली सुविधाएँ चलाईं, जैसे बोलकर या फोटो से खोजना [51]।
-- 2024 की रिपोर्ट में बिहार की पहुँच 43%, UP की 46% और झारखंड की 50% थी [52]। यानी इन राज्यों में अभी नए पाठक जुड़ेंगे।
+- India Has 95.8 Crore Active Users, Of Whom 54.8 Crore Are In Villages (2025 Report, Published In January 2026) [51].
+- 18% Of People Use The Internet On Someone Else's Phone [51]. So Do Not Save Any Private Information On The Phone; The Next Person Can See It.
+- 44% Used AI Features, Such As Searching By Voice Or By Photo [51].
+- In The 2024 Report, Bihar's Reach Was 43%, UP's 46% And Jharkhand's 50% [52]. This Means New Readers Are Still Going To Join In These States.
 
-### 1.2 खोज के शब्दों की बनावट
+### 1.2 The Pattern Of Search Words
 
-नीचे की बनावट दो पुरानी साइटों के शीर्षकों [62] और Semrush/Ahrefs की keyword सूचियों [53][55][56][57] से निकाली गई है। दाईं ओर का कॉलम हमारी राय है।
+The Patterns Below Are Drawn From The Headings Of Two Old Sites [62] And The Keyword Lists Of Semrush/Ahrefs [53][55][56][57]. The Column On The Right Is Our Opinion.
 
-| बनावट | उदाहरण | किस पेज से जवाब दें |
+| Pattern | Example | Which Page Answers It |
 |---|---|---|
-| साइट का नाम | sarkari result, rojgar bihar, free job alert | हमारे नाम की खोज; समय के साथ बनेगी |
-| परीक्षा + काम + साल | SSC CGL 2027 apply online, BPSC TRE admit card | उस साल का भर्ती पेज |
-| परीक्षा + रिजल्ट/cut off | Bihar Police result, cut off, merit list | रिजल्ट पेज, अगर उसमें अपनी पूरी जानकारी हो |
-| राज्य + vacancy | Bihar vacancy 2027, free job alert odisha | राज्य की सूची |
-| योग्यता + भर्ती | 10th pass, 12वीं पास, ग्रेजुएट | योग्यता की सूची |
-| सीधा सवाल | आखिरी तारीख क्या है, उम्र कितनी, फीस कितनी | उसी भर्ती पेज में साफ heading |
-| सिलेबस/pattern | SSC GD syllabus in Hindi | बिना साल वाला पक्का पेज |
-| योजना | ... योजना पात्रता, ऑनलाइन आवेदन, status | योजना पेज, सरकारी लिंक के साथ |
+| Name Of A Site | Sarkari Result, Rojgar Bihar, Free Job Alert | A Search For Our Name; It Will Build Up Over Time |
+| Exam + Task + Year | SSC CGL 2027 Apply Online, BPSC TRE Admit Card | The Recruitment Page Of That Year |
+| Exam + result/cut Off | Bihar Police Result, Cut Off, Merit List | Result Page, If It Has Its Own Full Information |
+| State + Vacancy | Bihar Vacancy 2027, Free Job Alert Odisha | The State List |
+| Qualification + Recruitment | 10th Pass, 12th Pass, Graduate | The Qualification List |
+| Direct Question | What Is The Last Date, What Is The Age, What Is The Fee | A Clear Heading On That Same Recruitment Page |
+| Syllabus/pattern | SSC GD Syllabus In Hindi | A Fixed Page Without A Year |
+| Scheme | ... Yojana Eligibility, Online Apply, Status | Scheme Page, With The Government Link |
 
-एक ही सवाल के अलग-अलग शब्दों के लिए अलग-अलग पेज मत बनाएँ। Google इसे साफ तौर पर scaled content abuse (थोक में बने बेकार पेज) कहता है [10]।
+Do Not Make Separate Pages For Different Wordings Of The Same Question. Google Clearly Calls This Scaled Content Abuse (Useless Pages Made In Bulk) [10].
 
-### 1.3 महीने में कितनी खोज (सब अनुमान)
+### 1.3 How Many Searches A Month (All Estimates)
 
-| शब्द | महीने की खोज | किसका अनुमान |
+| Word | Searches A Month | Whose Estimate |
 |---|---|---|
-| sarkari result | 8.6 करोड़ | Ahrefs, दिसंबर 2026 [53] |
-| sarkari result | 10.1 करोड़ | Semrush, नवंबर 2026 [56] |
-| sarkari result 2026 | 33.5 लाख | Semrush, नवंबर 2026 [56] |
-| free job alert | 25 लाख | Ahrefs, दिसंबर 2026 [55] |
-| sarkari result com | 15 लाख | Semrush, नवंबर 2026 [56] |
-| free job alert odisha | 55 हज़ार | Ahrefs, दिसंबर 2026 [55] |
-| rojgar bihar | 18,100 | Semrush, नवंबर 2026 [57] |
+| Sarkari Result | 8.6 Crore | Ahrefs, December 2026 [53] |
+| Sarkari Result | 10.1 Crore | Semrush, November 2026 [56] |
+| Sarkari Result 2026 | 33.5 Lakh | Semrush, November 2026 [56] |
+| Free Job Alert | 25 Lakh | Ahrefs, December 2026 [55] |
+| Sarkari Result Com | 15 Lakh | Semrush, November 2026 [56] |
+| Free Job Alert Odisha | 55 Thousand | Ahrefs, December 2026 [55] |
+| Rojgar Bihar | 18,100 | Semrush, November 2026 [57] |
 
-इनसे तीन बातें निकलती हैं:
+Three Things Come Out Of These:
 
-1. **बड़ी साइटें अपने नाम से चलती हैं।** rojgarbihar.com के पाँच सबसे बड़े शब्द उसी के नाम के रूप हैं और Google से आने वाले पाठकों का करीब 60% लाते हैं (Semrush का अनुमान, नवंबर 2026) [57]। freejobalert.com के सबसे बड़े शब्द भी उसका अपना नाम हैं [55]।
-2. **बड़े शब्द पर भरोसा खतरनाक है।** Ahrefs के दिसंबर 2026 के अनुमान में sarkariresult.com 79 लाख search visits पर था, पिछले महीने से 1.57 करोड़ कम [53]। उसी समय मिलते-जुलते नाम वाली sarkariresult.com.cm 3.75 करोड़ पर दिखी [54]। Semrush ने नवंबर 2026 में sarkariresult.com को "sarkari result" पर 12वें नंबर पर दिखाया [56]। दोनों औज़ारों के आँकड़े आपस में नहीं मिलते और वजह साबित नहीं है। सबक साफ है: एक शब्द पर खड़ी साइट एक झटके में गिर सकती है।
-3. **हर खोज से कमाई कम है।** इन शब्दों पर विज्ञापन का दाम Semrush में करीब शून्य से 2 सेंट प्रति click दिखता है [56]। कमाई का पूरा हिसाब कमाई वाली रिपोर्ट में देखें।
+1. **Big Sites Run On Their Own Name.** The Five Biggest Words Of rojgarbihar.com Are Forms Of Its Own Name And Bring About 60% Of The Readers Coming From Google (Semrush Estimate, November 2026) [57]. The Biggest Words Of freejobalert.com Are Also Its Own Name [55].
+2. **Relying On A Big Word Is Dangerous.** In Ahrefs' December 2026 Estimate, sarkariresult.com Was At 79 Lakh Search Visits, 1.57 Crore Fewer Than The Month Before [53]. At The Same Time The Similarly Named sarkariresult.com.cm Showed At 3.75 Crore [54]. Semrush Showed sarkariresult.com At Number 12 For "Sarkari Result" In November 2026 [56]. The Figures Of The Two Tools Do Not Agree With Each Other And The Reason Is Not Proven. The Lesson Is Clear: A Site Standing On One Word Can Fall In One Blow.
+3. **Earnings Per Search Are Low.** The Advertising Price On These Words Shows In Semrush As About Zero To 2 Cents Per Click [56]. See The Full Calculation Of Earnings In The Earnings Report.
 
-### 1.4 हिंदी या English
+### 1.4 Hindi Or English
 
-- Google से हिंदी, English और Hinglish खोज का कोई सरकारी बँटवारा हमें नहीं मिला। SEO कंपनियों के ब्लॉग अलग-अलग प्रतिशत देते हैं और मूल स्रोत नहीं दिखाते, इसलिए वे यहाँ नहीं लिखे।
-- जो keyword सूचियाँ देखीं, उनमें सबसे ज़्यादा खोज वाले शब्द Roman (English अक्षर) में हैं [53][55][56][57]।
-- पढ़ने की पसंद अलग है: 2024 की IAMAI-Kantar रिपोर्ट में 98% users ने किसी भारतीय भाषा में सामग्री देखी [52]।
+- We Found No Government Split Of Google Searches Into Hindi, English And Hinglish. Blogs Of SEO Companies Give Differing Percentages And Do Not Show The Original Source, So They Are Not Written Here.
+- In The Keyword Lists We Saw, The Most Searched Words Are In Roman (English Letters) [53][55][56][57].
+- The Choice For Reading Is Different: In The 2024 IAMAI-Kantar Report, 98% Of Users Saw Content In Some Indian Language [52].
 
-**हमारी राय:** परीक्षा का नाम, पद और काम का शब्द शीर्षक में English/Roman में रखें (SSC CGL 2027, Admit Card, Last Date)। समझाने वाला हिस्सा सरल हिंदी में लिखें। पता (URL) English अक्षरों में हो।
+**Our Opinion:** Keep The Exam Name, Post And Task Word In English/Roman In The Heading (SSC CGL 2027, Admit Card, Last Date). Write The Explaining Part In Simple Hindi. The Address (URL) Should Be In English Letters.
 
-## 2. Google के नियम, दिसंबर 2026 की हालत
+## 2. Google's Rules, Position In December 2026
 
-### 2.1 2025-26 में क्या-क्या बदला
+### 2.1 What Changed In 2025-26
 
-Core update मतलब Google का बड़ा बदलाव, जिसमें वह सब साइटों को दोबारा तौलता है। Spam update नियम तोड़ने वाली साइटों को नीचे करता है।
+A Core Update Means A Big Change By Google In Which It Weighs All Sites Again. A Spam Update Pushes Down Sites That Break The Rules.
 
-| कब शुरू | क्या | कितने दिन |
+| Start | What | How Many Days |
 |---|---|---|
-| 11 दिसंबर 2025 | Core | 18 दिन [1] |
-| 5 फरवरी 2026 | Discover | लगभग 22 दिन [1] |
-| 24 मार्च 2026 | Spam | 1 दिन से कम [1] |
-| 27 मार्च 2026 | Core | 12 दिन [1] |
-| 21 मई 2026 | Core | 12 दिन [1] |
-| 24 जून 2026 | Spam | 2 दिन [1] |
-| 18 अगस्त 2026 | Spam | लगभग 3 दिन [1] |
-| 24 सितंबर 2026 | Spam | लगभग 14 दिन [1] |
-| 10 नवंबर 2026 | Core | लगभग 14 दिन [1] |
-| 2 दिसंबर 2026 | Core | 16 दिन [1][3] |
-| 8 दिसंबर 2026 | Spam | लगभग 28 घंटे [1] |
-| जनवरी 2027 | Core, पहले से घोषित | ताज़गी (freshness) और लंबे सवालों पर ज़ोर [2] |
+| 11 December 2025 | Core | 18 Days [1] |
+| 5 February 2026 | Discover | About 22 Days [1] |
+| 24 March 2026 | Spam | Less Than 1 Day [1] |
+| 27 March 2026 | Core | 12 Days [1] |
+| 21 May 2026 | Core | 12 Days [1] |
+| 24 June 2026 | Spam | 2 Days [1] |
+| 18 August 2026 | Spam | About 3 Days [1] |
+| 24 September 2026 | Spam | About 14 Days [1] |
+| 10 November 2026 | Core | About 14 Days [1] |
+| 2 December 2026 | Core | 16 Days [1][3] |
+| 8 December 2026 | Spam | About 28 Hours [1] |
+| January 2027 | Core, Announced In Advance | Stress On Freshness And Long Questions [2] |
 
-**नौकरी/रिजल्ट वाली साइटों पर असर, जितना पता चला:**
+**Effect On job/result Sites, As Far As Known:**
 
-- **दिसंबर 2026:** Diib ने करीब 17,500 साइटें देखीं। "Jobs and education" में 15.0% साइटों के search पाठक 30% या उससे ज़्यादा गिरे, जो सब श्रेणियों में सबसे ज़्यादा है। सब साइटों को मिलाकर यह हिस्सा 10.2% था। Diib खुद कहता है कि समय मिलने से वजह साबित नहीं होती और क्रिसमस में खोज घटती भी है [4]।
-- **मार्च 2026 (अमेरिका का data):** ZipRecruiter और Glassdoor जैसी इकट्ठा करने वाली साइटें गिरीं, जबकि सरकारी साइट USAJobs और नौकरी देने वाली कंपनियों की अपनी साइटें बढ़ीं [64]।
-- **इशारा:** Google मूल स्रोत की ओर झुक रहा है। हम मूल स्रोत नहीं हैं, इसलिए हमें कुछ ऐसा जोड़ना होगा जो सरकारी PDF में नहीं है।
-- किसी भारतीय "Sarkari" साइट पर सज़ा का नाम लेकर लिखा कोई भरोसेमंद सबूत नहीं मिला।
+- **December 2026:** Diib Looked At About 17,500 Sites. In "Jobs And Education", Search Readers Of 15.0% Of Sites Fell By 30% Or More, Which Is The Highest Of All Categories. Across All Sites This Share Was 10.2%. Diib Itself Says That Matching Timing Does Not Prove The Cause, And Searches Also Drop At Christmas [4].
+- **March 2026 (Data Of The United States):** Collecting Sites Such As ZipRecruiter And Glassdoor Fell, While The Government Site USAJobs And The Own Sites Of Employing Companies Grew [64].
+- **Hint:** Google Is Leaning Towards The Original Source. We Are Not The Original Source, So We Must Add Something That Is Not In The Government PDF.
+- We Found No Reliable Evidence Written That Names A Penalty On Any Indian "Sarkari" Site.
 
-**Update के समय क्या करें:** update पूरा होने के कम से कम एक हफ्ते बाद आँकड़े मिलाएँ। छोटी गिरावट पर बड़ा बदलाव न करें, और पेज मिटाना आखिरी उपाय मानें। सुधार का असर कुछ दिनों से कई महीनों में दिखता है [8]।
+**What To Do At The Time Of An Update:** Compare Figures At Least One Week After The Update Finishes. Do Not Make A Big Change Over A Small Fall, And Treat Deleting Pages As The Last Resort. The Effect Of An Improvement Shows In A Few Days To Many Months [8].
 
-### 2.2 Spam नियम, हमारी भाषा में
+### 2.2 Spam Rules, In Our Language
 
-| नियम | मतलब | हमारे धंधे में कैसे टूटता है |
+| Rule | Meaning | How It Gets Broken In Our Line Of Work |
 |---|---|---|
-| Scaled content abuse | पाठक के काम के बजाय ranking के लिए थोक में पेज [5] | हर ज़िले, हर जाति, हर शब्द के लिए वही पेज; feed से अपने-आप पोस्ट; दूसरे की पोस्ट को AI से शब्द बदलकर डालना |
-| Scraping | दूसरे की सामग्री बिना नई कीमत जोड़े छापना [5] | rojgarbihar या sarkariresult की table उठाना |
-| Doorway | लगभग एक जैसे पेज या domain जो एक ही जगह ले जाएँ [5] | एक ही भर्ती के लिए 38 ज़िला पेज; कई मिलते-जुलते domain |
-| Expired domain abuse | पुराना नामी domain खरीदकर उस पर नई सामग्री [5] | "पुराना domain ले लो, जल्दी rank होगा" वाली सलाह |
-| Site reputation abuse | नामी साइट पर बाहर वाले की सामग्री सिर्फ ranking के लिए [5] | कमाई के लिए loan, betting या coupon के पेज किराए पर देना |
-| Link spam | पैसे या अदला-बदली से links; पैसे वाले link पर `rel="sponsored"` ज़रूरी [5] | Backlink package खरीदना; "तुम मेरा link लगाओ, मैं तुम्हारा" |
-| Back button hijacking | Back दबाने पर पाठक को रोकना या दूसरी जगह भेजना | 15 जून 2026 से लागू। ऐड कंपनी की script से हो तब भी ज़िम्मेदारी साइट की [6] |
-| Misleading functionality | बटन कुछ कहे, करे कुछ और [5] | "Admit Card Download" बटन जो WhatsApp या ऐड पर ले जाए |
-| Machine-generated traffic | Google पर अपने-आप खोज चलाना [5] | Rank जाँचने वाले मुफ्त bot |
+| Scaled Content Abuse | Pages In Bulk For Ranking Instead Of For The Reader's Use [5] | The Same Page For Every District, Every Caste, Every Word; Automatic Posts From A Feed; Putting Up Another's Post With Words Changed By AI |
+| Scraping | Publishing Another's Content Without Adding New Value [5] | Lifting A Table Of Rojgarbihar Or Sarkariresult |
+| Doorway | Nearly Identical Pages Or Domains That Lead To The Same Place [5] | 38 District Pages For One Recruitment; Many Similar Domains |
+| Expired Domain Abuse | Buying An Old Well-Known Domain And Putting New Content On It [5] | The Advice "Take An Old Domain, It Will Rank Fast" |
+| Site Reputation Abuse | An Outsider's Content On A Well-Known Site Only For Ranking [5] | Renting Out Pages For Loan, Betting Or Coupons For Earnings |
+| Link Spam | Links By Money Or Exchange; `rel="sponsored"` Is Required On A Paid Link [5] | Buying Backlink Packages; "You Put My Link, I Put Yours" |
+| Back Button Hijacking | Stopping The Reader Or Sending Elsewhere When They Press Back | In Force From 15 June 2026. The Site Is Responsible Even If It Is Done By An Ad Company's Script [6] |
+| Misleading Functionality | A Button Says One Thing And Does Another [5] | An "Admit Card Download" Button That Takes You To WhatsApp Or An Ad |
+| Machine-Generated Traffic | Running Automatic Searches On Google [5] | Free Bots That Check Rank |
 
-ये नियम Google के AI जवाबों पर भी लागू हैं [5]। नए job board का एक उदाहरण सीख देता है (SEO agency का अपना दावा, 2026) [61]:
+These Rules Apply To Google's AI Answers Too [5]. One Example Of A New Job Board Teaches A Lesson (An SEO Agency's Own Claim, 2026) [61]:
 
-- फरवरी से जून 2026 तक साइट को 4,990 clicks और 8.47 लाख impressions (दिखना) मिले।
-- जून के spam update के बाद 1 जुलाई से पाठक लगभग शून्य हो गए।
-- जाँच में ये चीज़ें मिलीं: बिना जाँच वाले spam comments, users की profile में डाले गए links, theme की बनी-बनाई तस्वीरें और एक ही नौकरी के कई पते।
-- करीब 7 हफ्ते बाद, अगस्त के spam update के आसपास, सुधार दिखा।
+- From February To June 2026 The Site Got 4,990 Clicks And 8.47 Lakh Impressions (Times Shown).
+- After The June Spam Update, Readers Became Almost Zero From 1 July.
+- The Check Found These Things: Unchecked Spam Comments, Links Put In User Profiles, Ready-Made Pictures Of The Theme And Many Addresses For The Same Job.
+- After About 7 Weeks, Around The August Spam Update, An Improvement Showed.
 
-**हमारे लिए नतीजा:** comment, profile, forum या user का कोई भी लिखा हुआ हिस्सा न रखें। यह सुरक्षा और SEO, दोनों के लिए सही है।
+**The Result For Us:** Keep No Comments, Profiles, Forum Or Any Part Written By Users. This Is Right For Both Safety And SEO.
 
-### 2.3 "पाठक पहले" और E-E-A-T
+### 2.3 "Reader First" And E-E-A-T
 
-E-E-A-T का मतलब है अनुभव, जानकारी, साख और भरोसा। Google कहता है कि यह अपने आप में एक ranking नंबर नहीं है, पर भरोसा सबसे अहम हिस्सा है। जिन विषयों में गलती से पैसे या जीवन का नुकसान हो (YMYL), वहाँ भरोसे का वज़न ज़्यादा है [7]। हमारी राय में गलत आखिरी तारीख या नकली फीस लिंक ऐसा ही नुकसान है, इसलिए हम खुद को YMYL मानकर चलें।
+E-E-A-T Means Experience, Expertise, Authoritativeness And Trust. Google Says That It Is Not A Ranking Number By Itself, But Trust Is The Most Important Part. In Subjects Where A Mistake Can Harm Money Or Life (YMYL), Trust Carries More Weight [7]. In Our Opinion A Wrong Last Date Or A Fake Fee Link Is Such Harm, So We Should Act As If We Are YMYL.
 
-Google जिन बातों पर चेतावनी देता है [7]:
+The Things Google Warns About [7]:
 
-- दूसरों की बात का निचोड़ बना देना, अपनी तरफ से कुछ न जोड़ना।
-- ऐसा दिखाना कि जवाब है, जबकि तारीख घोषित ही नहीं हुई।
-- बिना असली बदलाव के सिर्फ तारीख नई कर देना।
-- साइट को ताज़ा दिखाने के लिए पुराना हटाना या थोक में नया डालना।
-- यह मान लेना कि कोई पक्की शब्द-संख्या चाहिए।
+- Making A Summary Of What Others Said, Adding Nothing Of Your Own.
+- Making It Look As If There Is An Answer When The Date Is Not Even Announced.
+- Only Changing The Date To A New One Without A Real Change.
+- Removing Old Content Or Adding New Content In Bulk To Make The Site Look Fresh.
+- Assuming That Some Fixed Word Count Is Needed.
 
-वह तीन सवाल पूछने को कहता है: किसने बनाया, कैसे बनाया, क्यों बनाया [7]। AI से मदद ली हो तो शीर्षक, विवरण और structured data तक हाथ से जाँचना है [9]।
+It Says To Ask Three Questions: Who Made It, How It Was Made, Why It Was Made [7]. If AI Help Was Used, Everything Down To The Heading, Description And Structured Data Must Be Checked By Hand [9].
 
-| Google का सवाल | हमारी साइट पर जवाब कैसे दिखे |
+| Google's Question | How The Answer Shows On Our Site |
 |---|---|
-| किसने | हर पोस्ट पर संपादक का नाम और "हमारे बारे में" का लिंक |
-| कैसे | "आधिकारिक नोटिस से मिलान: तारीख" और नोटिस का लिंक |
-| क्यों | कौन भर सकता है, क्या गलती न करें, आगे क्या होगा |
-| भरोसा | गलती सुधार नीति, संपर्क, "हम सरकारी नहीं हैं" की साफ पट्टी |
+| Who | The Editor's Name On Every Post And A Link To "About Us" |
+| How | "Matched With The Official Notice: Date" And The Link Of The Notice |
+| Why | Who Can Apply, What Mistake Not To Make, What Happens Next |
+| Trust | Error Correction Policy, Contact, A Clear Strip Saying "We Are Not Government" |
 
-### 2.4 AI Overviews और AI Mode
+### 2.4 AI Overviews And AI Mode
 
-- Google के मुताबिक AI Overviews के 250 करोड़ से ज़्यादा और AI Mode के 100 करोड़ से ज़्यादा मासिक users हैं (Google, 2026) [12]। AI Mode हिंदी में सितंबर 2025 से है [13]।
-- **भारत में कितनी बार दिखता है:** Ahrefs के अक्टूबर 2026 के data में भारत के 3.04 करोड़ keywords में से 49.9% पर, दुनिया में पाँचवाँ नंबर [14]। यह सब विषयों का औसत है। सरकारी नौकरी की खोज का अलग आँकड़ा नहीं मिला।
-- **Clicks पर असर:** Ahrefs ने दिसंबर 2025 के data में पहले नंबर के नतीजे पर 58% कम CTR (दिखने पर click का हिस्सा) पाया; यह जानकारी वाले keywords और कंप्यूटर की खोज का data है [15]। Indian School of Business और Carnegie Mellon के प्रयोग में AI Overview वाली खोजों पर बाहर जाने वाले clicks करीब 40% घटे; इसमें 1,065 अमेरिकी लोग थे [16]। भारत पर असर इससे अलग हो सकता है।
-- **क्या करना है:** Google कहता है कि AI जवाबों के लिए कोई अलग SEO, `llms.txt` फाइल या खास markup नहीं चाहिए। पेज index (Google की सूची में दर्ज) हो, snippet दिखाने की इजाज़त हो, और Search Console में "Search generative AI features" की setting में साइट शामिल हो [10][11]।
-- इस setting से बाहर निकलना ranking का संकेत नहीं है। robots.txt में `Google-Extended` रोकने से Google Search पर असर नहीं पड़ता [11]।
+- According To Google, AI Overviews Has More Than 250 Crore And AI Mode More Than 100 Crore Monthly Users (Google, 2026) [12]. AI Mode Has Been In Hindi Since September 2025 [13].
+- **How Often It Shows In India:** In Ahrefs' Data Of October 2026, On 49.9% Of India's 3.04 Crore Keywords, Fifth In The World [14]. This Is The Average Of All Subjects. No Separate Figure For Government Job Searches Was Found.
+- **Effect On Clicks:** In December 2025 Data, Ahrefs Found 58% Lower CTR (Share Of Views That Get A Click) On The Number One Result; This Is Data Of Informational Keywords And Computer Searches [15]. In An Experiment By The Indian School Of Business And Carnegie Mellon, Outgoing Clicks Fell By About 40% On Searches With An AI Overview; It Had 1,065 American People [16]. The Effect In India May Be Different From This.
+- **What To Do:** Google Says That No Separate SEO, `llms.txt` File Or Special Markup Is Needed For AI Answers. The Page Should Be Indexed (Recorded In Google's List), Showing A Snippet Should Be Allowed, And The Site Should Be Included In The "Search Generative AI Features" Setting In Search Console [10][11].
+- Leaving This Setting Is Not A Ranking Signal. Blocking `Google-Extended` In robots.txt Does Not Affect Google Search [11].
 
-**पाठक click क्यों करेगा (हमारी राय):**
+**Why A Reader Will Click (Our Opinion):**
 
-| AI सीधे बता देगा | AI के बाद भी click चाहिए |
+| AI Will Tell Directly | Needs A Click Even After AI |
 |---|---|
-| आखिरी तारीख, कुल पद, फीस | मेरी जन्मतिथि से मैं भर सकता हूँ या नहीं (calculator) |
-| Admit card आया या नहीं | सही सरकारी लिंक, जाँची हुई तारीख के साथ |
-| सिलेबस के विषय | फॉर्म के कदम, फोटो/signature का साइज़ और औज़ार |
-| | तारीख कब-कब बदली, किस नोटिस से बदली |
-| | एक जगह सारे चालू फॉर्म, आखिरी तारीख के क्रम में |
+| Last Date, Total Posts, Fee | Whether I Can Apply With My Date Of Birth (Calculator) |
+| Whether The Admit Card Has Come | The Correct Government Link, With The Date It Was Checked |
+| Syllabus Topics | Form Steps, photo/signature Size And Tools |
+| | When The Date Changed And By Which Notice |
+| | All Open Forms In One Place, In The Order Of Last Date |
 
-## 3. Structured data: क्या लगाएँ, क्या नहीं
+## 3. Structured Data: What To Add, What Not
 
-Structured data पेज में छिपा एक छोटा code है जो Google को बताता है कि कौन सी जानकारी क्या है। Rich result मतलब Google में सादे लिंक से बेहतर दिखने वाला नतीजा।
+Structured Data Is A Small Code Hidden In The Page That Tells Google Which Information Is What. A Rich Result Means A Result That Looks Better On Google Than A Plain Link.
 
-### 3.1 आज की सूची
+### 3.1 Today's List
 
-| प्रकार | आज की हालत | हमारा फैसला |
+| Type | Today's Position | Our Decision |
 |---|---|---|
-| Article / NewsArticle | चालू; कोई field अनिवार्य नहीं, पर headline, image, तारीखें और author सुझाए गए हैं [25] | हर पोस्ट पर Article |
-| BreadcrumbList (होम › भर्ती › पोस्ट) | चालू, पर सिर्फ कंप्यूटर के नतीजों में [26] | लगाएँ, खर्च शून्य |
-| Organization | चालू [21] | होम पेज पर |
-| WebSite | Search box बंद, पर साइट का नाम दिखाने में काम आता है [24] | सिर्फ नाम और पता |
-| SearchAction | 21 नवंबर 2024 से बेकार [24] | मत लगाएँ |
-| FAQPage | Rich result 7 मई 2026 से बंद [22] | मत लगाएँ; सवाल-जवाब पाठक के लिए लिख सकते हैं |
-| HowTo | सितंबर 2023 से बंद [23] | मत लगाएँ |
-| JobPosting | चालू, पर सख्त नियम [17] | लॉन्च पर नहीं (नीचे देखें) |
-| Special announcement, Course info, Estimated salary, Learning video | सितंबर 2025 में हटे [22] | मत लगाएँ |
-| Practice problem | जनवरी 2026 में हटा [22] | मत लगाएँ |
+| Article / NewsArticle | Active; No Field Is Compulsory, But Headline, Image, Dates And Author Are Recommended [25] | Article On Every Post |
+| BreadcrumbList (Home › Recruitment › Post) | Active, But Only In Computer Results [26] | Add It, Costs Nothing |
+| Organization | Active [21] | On The Home Page |
+| WebSite | Search Box Is Stopped, But It Helps In Showing The Site Name [24] | Only The Name And Address |
+| SearchAction | Useless Since 21 November 2024 [24] | Do Not Add |
+| FAQPage | Rich Result Stopped Since 7 May 2026 [22] | Do Not Add; You May Write Questions And Answers For The Reader |
+| HowTo | Stopped Since September 2023 [23] | Do Not Add |
+| JobPosting | Active, But With Strict Rules [17] | Not At Launch (See Below) |
+| Special Announcement, Course Info, Estimated Salary, Learning Video | Removed In September 2025 [22] | Do Not Add |
+| Practice Problem | Removed In January 2026 [22] | Do Not Add |
 
-Structured data में वही लिखें जो पेज पर दिखता है। नियम तोड़ने पर Google rich result की योग्यता छीन सकता है; सामान्य ranking उससे अलग रहती है [18]।
+Write In Structured Data Only What Is Visible On The Page. If Rules Are Broken, Google Can Take Away Eligibility For Rich Results; Normal Ranking Is Separate From That [18].
 
-### 3.2 JobPosting: पूरा नियम और हमारा फैसला
+### 3.2 JobPosting: The Full Rule And Our Decision
 
-**ज़रूरी fields** [17]:
+**Required Fields** [17]:
 
-| Field | मतलब |
+| Field | Meaning |
 |---|---|
-| `title` | सिर्फ पद का नाम; उसमें तारीख, वेतन या "apply now" नहीं |
-| `description` | पूरा विवरण, HTML में; शीर्षक की नकल नहीं |
-| `datePosted` | नियोक्ता ने कब निकाली |
-| `hiringOrganization` | भर्ती करने वाली संस्था का नाम |
-| `jobLocation` | काम की जगह, देश के साथ |
-| `validThrough` | आखिरी तारीख हो तो ज़रूरी |
+| `title` | Only The Name Of The Post; No Date, Salary Or "Apply Now" In It |
+| `description` | The Full Description, In HTML; Not A Copy Of The Heading |
+| `datePosted` | When The Employer Issued It |
+| `hiringOrganization` | Name Of The Recruiting Organisation |
+| `jobLocation` | Place Of Work, With The Country |
+| `validThrough` | Required If There Is A Last Date |
 
-सुझाए गए fields में `employmentType`, `identifier` (विज्ञापन संख्या), `directApply`, `baseSalary` और `applicantLocationRequirements` हैं। `baseSalary` सिर्फ नियोक्ता दे सकता है। `directApply` तभी true हो जब आवेदन उसी पेज पर या सीधे नियोक्ता से जल्दी पूरा हो [17]। हमारा पाठक सरकारी portal पर जाता है, इसलिए हमारे यहाँ यह true नहीं होगा।
+The Recommended Fields Are `employmentType`, `identifier` (Advertisement Number), `directApply`, `baseSalary` And `applicantLocationRequirements`. Only The Employer Can Give `baseSalary`. `directApply` Should Be True Only When The Application Is Completed Quickly On That Same Page Or Directly With The Employer [17]. Our Reader Goes To The Government Portal, So On Our Site This Will Not Be True.
 
-**कौन से नियम हमें रोकते हैं** [17]:
+**Which Rules Stop Us** [17]:
 
-1. एक पेज पर सिर्फ एक नौकरी। सरकारी नोटिस में अक्सर कई पद और कई विभाग होते हैं। सूची वाले पेज पर तो बिल्कुल नहीं।
-2. बिना अनुमति किसी संस्था की ओर से नौकरी डालना गलत बयानी में गिना गया है। हमारे पास SSC या BPSC की अनुमति नहीं है।
-3. उम्मीदवार से भुगतान माँगने वाली नौकरी की इजाज़त नहीं। परीक्षा फीस इसमें आती है या नहीं, Google ने साफ नहीं लिखा।
-4. तारीख निकलते ही markup हटाना, `validThrough` बीती तारीख का रखना, या पेज 404/410 करना ज़रूरी है। चूकने पर manual action (Google के आदमी की दी हुई सज़ा) हो सकता है।
+1. Only One Job On One Page. A Government Notice Often Has Many Posts And Many Departments. Not At All On A List Page.
+2. Posting A Job On Behalf Of An Organisation Without Permission Is Counted As Misrepresentation. We Do Not Have The Permission Of SSC Or BPSC.
+3. A Job That Asks Payment From The Candidate Is Not Allowed. Google Has Not Clearly Written Whether An Exam Fee Comes Under This Or Not.
+4. As Soon As The Date Passes, It Is Required To Remove The Markup, Keep `validThrough` At A Past Date, Or Make The Page 404/410. If You Miss This, There Can Be A Manual Action (A Penalty Given By A Person At Google).
 
-Google के नियम दूसरों की नौकरियाँ दिखाने वाली साइटों का ज़िक्र करते हैं, यानी ऐसी साइटें पूरी तरह मना नहीं हैं [17]। पर हमारी हालत में फायदा अनिश्चित और जोखिम साफ है।
+Google's Rules Mention Sites That Show Other People's Jobs, Which Means Such Sites Are Not Completely Forbidden [17]. But In Our Case The Gain Is Uncertain And The Risk Is Clear.
 
-**फैसला (हमारी राय):** लॉन्च पर JobPosting बंद। बाद में सिर्फ उस पोस्ट पर सोचें जिसमें एक पद हो, फीस शून्य हो, पूरी जानकारी पेज पर हो और संस्था की लिखित अनुमति हो।
+**Decision (Our Opinion):** JobPosting Off At Launch. Later, Consider It Only On A Post That Has One Post, Zero Fee, Full Information On The Page And Written Permission Of The Organisation.
 
 ### 3.3 Indexing API
 
-यह Google को तुरंत बताने का औज़ार है, पर सिर्फ JobPosting या live video (BroadcastEvent) वाले पेजों के लिए [19]। शुरुआती सीमा रोज़ 200 पते है [20]। हम JobPosting नहीं लगाएँगे, इसलिए यह हमारे काम का नहीं है। "Indexing API से admit card मिनटों में index" वाली सलाह नियम के खिलाफ है। हमारा रास्ता sitemap, RSS और अच्छे अंदरूनी links हैं।
+This Is A Tool For Telling Google At Once, But Only For Pages With JobPosting Or Live Video (BroadcastEvent) [19]. The Starting Limit Is 200 Addresses A Day [20]. We Will Not Add JobPosting, So It Is Of No Use To Us. The Advice "Admit Card Indexed In Minutes With The Indexing API" Is Against The Rules. Our Way Is Sitemap, RSS And Good Internal Links.
 
-## 4. Google News, Discover और Favorites
+## 4. Google News, Discover And Favorites
 
-| जगह | कैसे मिलती है | हमारे लिए |
+| Place | How You Get It | For Us |
 |---|---|---|
-| **Google News** | आवेदन नहीं होता, अपने-आप चुना जाता है। Publisher Center में हाथ से जोड़े पेज और RSS बंद हो चुके हैं [29][30] | साफ तारीख, लेखक का नाम, प्रकाशक की जानकारी और संपर्क रखें; ऐड सामग्री से ज़्यादा न हों [31] |
-| **Discover** (फोन में बिना खोजे दिखने वाली feed) | अपने-आप। तस्वीर कम से कम 1200 px चौड़ी, 3 लाख pixels से बड़ी, `max-image-preview:large`; logo या लिखावट से भरी तस्वीर नहीं [28] | Google लिखता है कि नौकरी के आवेदन और फॉर्म जैसी चीज़ें Discover में शायद न दिखें [28]। इसे बोनस मानें, योजना नहीं |
-| **Favorites** (पहले Preferred sources) | पाठक खुद साइट को पसंद में जोड़ता है; Top Stories और AI सुविधाओं में ज़्यादा दिख सकती है। सीधा link बिना JavaScript चलता है [33] | बहुत सस्ता फायदा। पोस्ट के नीचे एक साधारण link |
+| **Google News** | There Is No Application; Sites Are Chosen Automatically. Hand-Added Pages And RSS In Publisher Center Have Been Stopped [29][30] | Keep A Clear Date, Author Name, Publisher Information And Contact; Ads Should Not Be More Than The Content [31] |
+| **Discover** (The Feed Shown On The Phone Without Searching) | Automatic. Picture At Least 1200 Px Wide, Bigger Than 3 Lakh Pixels, `max-image-preview:large`; Not A Logo Or A Picture Full Of Writing [28] | Google Writes That Things Like Job Applications And Forms May Not Show In Discover [28]. Treat It As A Bonus, Not A Plan |
+| **Favorites** (Earlier Preferred Sources) | The Reader Adds The Site To Favourites Himself; It May Then Show More In Top Stories And AI Features. The Direct Link Works Without JavaScript [33] | A Very Cheap Gain. A Simple Link Below The Post |
 
-**News sitemap:** इसमें सिर्फ पिछले 2 दिन के लेख और एक फाइल में ज़्यादा से ज़्यादा 1,000 पते रखें। खाली फाइल भी चलती है [32]। Google News में हमारा चुना जाना पक्का नहीं है, इसलिए यह दूसरे दर्जे का काम है।
+**News Sitemap:** Keep In It Only Articles Of The Last 2 Days And At Most 1,000 Addresses In One File. An Empty File Also Works [32]. It Is Not Certain That We Will Be Chosen In Google News, So This Is A Second-Rank Task.
 
-## 5. साइट की बनावट
+## 5. Structure Of The Site
 
-### 5.1 Sitemap, RSS और IndexNow
+### 5.1 Sitemap, RSS And IndexNow
 
-| चीज़ | नियम | हमारा तरीका |
+| Item | Rule | Our Way |
 |---|---|---|
-| Sitemap | एक फाइल में 50,000 पते या 50 MB; पूरा और असली (canonical) पता; `priority` और `changefreq` को Google नहीं देखता [34] | `priority` और `changefreq` मत लिखें |
-| `lastmod` | तभी मानता है जब हमेशा सच निकले [34] | सिर्फ असली बदलाव पर बदले |
-| RSS | Google इसे sitemap की तरह भी लेता है [34] | पूरी साइट और हर श्रेणी का feed |
-| IndexNow | साइट की जड़ में 8 से 128 अक्षर की key फाइल, फिर नया/बदला/हटा पता भेजना [35] | Publish के बाद अपने-आप |
+| Sitemap | 50,000 Addresses Or 50 MB In One File; The Full And Real (Canonical) Address; Google Does Not Look At `priority` And `changefreq` [34] | Do Not Write `priority` And `changefreq` |
+| `lastmod` | Trusted Only When It Always Turns Out True [34] | Change Only On A Real Change |
+| RSS | Google Also Takes It Like A Sitemap [34] | A Feed Of The Whole Site And Of Every Category |
+| IndexNow | A Key File Of 8 To 128 Characters At The Root Of The Site, Then Sending The new/changed/removed Address [35] | Automatically After Publishing |
 
-IndexNow की आधिकारिक सूची में Bing, Yandex, Naver, Seznam, Yep, Internet Archive और Amazonbot हैं, Google नहीं [36]। भारत में Bing 0.96% है [49]। इसलिए यह मुफ्त छोटा फायदा है, बड़ी उम्मीद नहीं।
+IndexNow's Official List Has Bing, Yandex, Naver, Seznam, Yep, Internet Archive And Amazonbot, Not Google [36]. Bing Is 0.96% In India [49]. So This Is A Free Small Gain, Not A Big Hope.
 
-### 5.2 हर साल आने वाली परीक्षा का पता (URL)
+### 5.2 The Address (URL) Of An Exam That Comes Every Year
 
-**सबूत:** Google के John Mueller ने 2017 में बताया था कि हर साल आने वाली चीज़ का नया रूप बिना साल वाले पक्के पते पर रखें और पुराना साल अलग पते पर भेज दें [38]। Google का बाद का मूल लेख अब उसकी साइट पर नहीं खुलता। यही सबसे साफ उपलब्ध सलाह है।
+**Evidence:** Google's John Mueller Said In 2017 That The New Form Of A Yearly Thing Should Be Kept At A Fixed Address Without A Year, And The Old Year Should Be Sent To A Separate Address [38]. Google's Later Original Article No Longer Opens On Its Site. This Is The Clearest Advice Available.
 
-**हमारा ढाँचा (हमारी राय):**
+**Our Structure (Our Opinion):**
 
-| पेज | पता | अगले साल |
+| Page | Address | Next Year |
 |---|---|---|
-| परीक्षा का पक्का पेज (hub) | `/ssc-cgl/` | पता वही, सामग्री नई; ऊपर चालू साल, नीचे पुराने साल |
-| एक साल की भर्ती | `/ssc-cgl-2027/` | नया `/ssc-cgl-2028/`; पुराना रहेगा, "यह भर्ती बंद है" के साथ |
-| सिलेबस | `/ssc-cgl-syllabus/` | पता वही; बदलाव की तारीख लिखें |
-| रिजल्ट या admit card | पहले भर्ती पेज में ही; अलग पेज तभी जब अपनी पूरी जानकारी हो | पुराना रिकॉर्ड बना रहे |
-| राज्य की सूची | `/state/bihar/` | हमेशा वही |
+| The Fixed Page Of An Exam (Hub) | `/ssc-cgl/` | Same Address, New Content; Current Year On Top, Old Years Below |
+| One Year's Recruitment | `/ssc-cgl-2027/` | New `/ssc-cgl-2028/`; The Old One Stays, With "This Recruitment Is Closed" |
+| Syllabus | `/ssc-cgl-syllabus/` | Same Address; Write The Date Of Change |
+| Result Or Admit Card | First Inside The Recruitment Page Itself; A Separate Page Only When It Has Its Own Full Information | The Old Record Should Stay |
+| The State List | `/state/bihar/` | Always The Same |
 
-इसका फायदा यह है कि `/ssc-cgl/` पर हर साल के links और भरोसा जुड़ते जाते हैं। हर साल शून्य से शुरू नहीं करना पड़ता।
+The Benefit Of This Is That Links And Trust Of Every Year Keep Adding To `/ssc-cgl/`. You Do Not Have To Start From Zero Every Year.
 
-**हर चरण के लिए अलग पेज कब बनाएँ:** खुद से पूछें, "अगर पाठक सिर्फ यही पेज खोले तो क्या उसका काम पूरा होगा?" Cut off, चुने गए लोगों की संख्या, अगला चरण और link हो तो रिजल्ट का अलग पेज ठीक है। सिर्फ "रिजल्ट जल्द आएगा" लिखना हो तो अलग पेज मत बनाएँ।
+**When To Make A Separate Page For Every Stage:** Ask Yourself, "If A Reader Opens Only This Page, Will His Work Be Done?" If There Is The Cut Off, The Number Of People Selected, The Next Stage And The Link, A Separate Result Page Is Fine. If You Only Have To Write "The Result Is Coming Soon", Do Not Make A Separate Page.
 
-**पते के नियम:** पढ़ने लायक शब्द, छोटे अक्षर, बीच में hyphen (`-`), कम से कम parameter (`?` वाला हिस्सा) [37]। Domain या पते में keyword भरने से ranking पर लगभग असर नहीं होता [63]। इसलिए नाम अपनी पहचान के लिए चुनें, "sarkari-result" जैसा शब्द डालने के लिए नहीं।
+**Rules Of The Address:** Readable Words, Small Letters, Hyphen (`-`) In Between, As Few Parameters (The Part With `?`) As Possible [37]. Stuffing Keywords Into A Domain Or Address Has Almost No Effect On Ranking [63]. So Choose The Name For Your Own Identity, Not To Put In A Word Like "Sarkari-Result".
 
-### 5.3 अंदरूनी links
+### 5.3 Internal Links
 
-- हर ज़रूरी पेज कम से कम एक दूसरे पेज से जुड़ा हो, और link के शब्द बताएँ कि आगे क्या है। Google कोई जादुई संख्या नहीं बताता। बाहर के भरोसेमंद स्रोत को link देना अच्छा माना गया है [40]।
-- "यहाँ click करें" की जगह "SSC CGL 2027 का admit card" लिखें।
-- जोड़ने का क्रम: होम → श्रेणी/राज्य → परीक्षा hub → इस साल का पेज → सिलेबस, रिजल्ट। हर पेज से hub पर वापसी का link हो।
+- Every Important Page Should Be Linked To At Least One Other Page, And The Words Of The Link Should Say What Comes Next. Google Gives No Magic Number. Giving A Link To A Trustworthy Outside Source Is Considered Good [40].
+- Instead Of "Click Here", Write "SSC CGL 2027 Admit Card".
+- Order Of Linking: Home → category/state → Exam Hub → This Year's Page → Syllabus, Result. Every Page Should Have A Link Back To The Hub.
 
-### 5.4 पुरानी और बंद पोस्ट
+### 5.4 Old And Closed Posts
 
-| पोस्ट की हालत | क्या करें |
+| Condition Of The Post | What To Do |
 |---|---|
-| आखिरी तारीख निकल गई | ऊपर "आवेदन बंद" दिखे; "चालू फॉर्म" सूची से हटे; पेज रहे, क्योंकि admit card और रिजल्ट बाकी हैं |
-| पूरी भर्ती खत्म | पेज रहे: पुराने पद, cut off और तारीखें अगले साल काम आती हैं; hub से जुड़ा रहे |
-| गलती से बनी या बेकार पोस्ट | हटाएँ, सच्चा 404 या 410 दें, sitemap से निकालें |
-| पता बदला | पुराने से नए पते पर 301 (हमेशा के लिए भेजना) |
-| दो पोस्ट एक ही बात की | अच्छी वाली रखें, दूसरी को 301 से उसी पर भेजें |
+| The Last Date Has Passed | "Application Closed" Shows On Top; It Is Removed From The "Open Forms" List; The Page Stays, Because The Admit Card And Result Are Still To Come |
+| The Whole Recruitment Is Over | The Page Stays: Old Posts, Cut Off And Dates Are Useful Next Year; It Stays Linked To The Hub |
+| A Post Made By Mistake Or A Useless One | Remove It, Give A True 404 Or 410, Take It Out Of The Sitemap |
+| The Address Changed | 301 From The Old Address To The New One (Sending For Ever) |
+| Two Posts On The Same Thing | Keep The Good One, Send The Other To It With A 301 |
 
-404 होना सामान्य बात है। हटे पेज को होम पेज पर मत भेजें। "नहीं मिला" लिखकर भी सफल वाला code (200) देना soft 404 कहलाता है और Google उसे नतीजों से निकाल देता है [39]।
+Having A 404 Is Normal. Do Not Send A Removed Page To The Home Page. Writing "Not Found" And Still Giving The Success Code (200) Is Called A Soft 404, And Google Removes It From The Results [39].
 
-### 5.5 Speed और ऐड
+### 5.5 Speed And Ads
 
-| जाँच (Core Web Vitals) | मतलब | "अच्छा" [44] |
+| Check (Core Web Vitals) | Meaning | "Good" [44] |
 |---|---|---|
-| LCP | मुख्य सामग्री कब दिखी | 2.5 सेकंड या कम |
-| INP | छूने पर जवाब कितनी देर में | 200 ms से कम |
-| CLS | पेज कितना उछला | 0.1 से कम |
+| LCP | When The Main Content Appeared | 2.5 Seconds Or Less |
+| INP | How Long The Response To A Touch Takes | Less Than 200 Ms |
+| CLS | How Much The Page Jumped | Less Than 0.1 |
 
-यह 75% visits पर पूरा होना चाहिए, मोबाइल और कंप्यूटर पर अलग-अलग [45]। Google इन्हें ranking में इस्तेमाल करता है, पर अच्छी speed अकेले ऊपर नहीं पहुँचाती [46]।
+This Must Be Met On 75% Of Visits, Separately On Mobile And Computer [45]. Google Uses These In Ranking, But Good Speed Alone Does Not Take You To The Top [46].
 
-- बहुत ज़्यादा ऐड और सामग्री ढकने वाली चीज़ें खराब अनुभव में गिनी जाती हैं [46]।
-- पूरे पेज को ढकने वाले popup search में नुकसान कर सकते हैं; छोटी पट्टी (banner) बेहतर है [47]। इसलिए "पहले channel join करो" वाला popup और ऐड देखकर खुलने वाली दीवार पहले साल न लगाएँ।
-- हर ऐड की जगह पहले से खाली रखें, ताकि पेज न उछले।
+- Too Many Ads And Things That Cover The Content Are Counted As A Bad Experience [46].
+- Popups That Cover The Whole Page Can Do Harm In Search; A Small Strip (Banner) Is Better [47]. So In The First Year Do Not Put A "Join The Channel First" Popup Or A Wall That Opens After Watching An Ad.
+- Keep The Space Of Every Ad Empty In Advance, So That The Page Does Not Jump.
 
-### 5.6 हिंदी और hreflang
+### 5.6 Hindi And Hreflang
 
-- Google भाषा को पेज पर दिखने वाले शब्दों से पहचानता है, `lang` tag से नहीं। एक पेज पर एक मुख्य भाषा रखें; साथ-साथ दो भाषाओं का अनुवाद न डालें [41]।
-- hreflang (बताना कि यही पेज दूसरी भाषा में कहाँ है) तभी चाहिए जब हर भाषा का अलग पता हो। दोनों पेज एक-दूसरे को और खुद को बताएँ [42]।
-- भाषा देखकर पाठक को अपने-आप दूसरे पेज पर मत भेजें [41]।
+- Google Identifies The Language From The Words Visible On The Page, Not From The `lang` Tag. Keep One Main Language On A Page; Do Not Put Translations In Two Languages Side By Side [41].
+- Hreflang (Telling Where This Same Page Is In Another Language) Is Needed Only When Every Language Has A Separate Address. Both Pages Must Point To Each Other And To Themselves [42].
+- Do Not Send The Reader To Another Page Automatically By Looking At The Language [41].
 
-**फैसला (हमारी राय):** सिर्फ हिंदी साइट से शुरू करें, English परीक्षा नामों के साथ। hreflang अभी मत लगाएँ। English रूप तभी बनाएँ जब उसे भी हाथ से जाँच सकें; मशीन से थोक में अनुवाद scaled content में गिना जा सकता है [5]।
+**Decision (Our Opinion):** Start With A Hindi-Only Site, With English Exam Names. Do Not Add Hreflang Yet. Make An English Version Only When You Can Check It By Hand Too; Bulk Translation By Machine Can Be Counted As Scaled Content [5].
 
-### 5.7 तारीखें
+### 5.7 Dates
 
-पेज पर "अपडेट" की तारीख साफ दिखे और structured data में वही तारीख समय और `+05:30` के साथ हो। आने वाली तारीख मत डालें और पेज पर दूसरी तारीखों की भीड़ कम रखें [27]। भर्ती पेज में कई तारीखें रहेंगी ही, इसलिए "अपडेट" वाली तारीख शीर्षक के ठीक नीचे और अलग दिखनी चाहिए।
+The "Updated" Date Should Show Clearly On The Page, And Structured Data Should Have The Same Date With Time And `+05:30`. Do Not Put A Future Date, And Keep The Crowd Of Other Dates On The Page Small [27]. A Recruitment Page Will Have Many Dates Anyway, So The "Updated" Date Should Appear Just Below The Heading And Stand Apart.
 
-### 5.8 अभी बनी साइट से मिलान
+### 5.8 Matching With The Site As Built Now
 
-`02-Website` का code 26 दिसंबर 2026 को पढ़ा गया; उस पर काम चल रहा था, इसलिए बाद में बदल सकता है।
+The Code Of `02-Website` Was Read On 26 December 2026; Work Was Going On In It, So It May Have Changed Later.
 
-| बात | हालत | करना क्या है |
+| Point | Condition | What To Do |
 |---|---|---|
-| Canonical, `max-image-preview:large`, Article, Breadcrumb, Organization, WebSite | है | रहने दें |
-| FAQPage, HowTo, SearchAction, JobPosting | नहीं है | सही है, मत जोड़ें |
-| 5 से कम पोस्ट वाली राज्य/योग्यता सूची पर noindex | है | सही है |
-| हर save पर `updatedOn` आज की तारीख | छोटी वर्तनी सुधारने पर भी तारीख बदलेगी | "असली बदलाव" वाला अलग निशान चाहिए (2.3 और 5.1 का नियम) |
-| Article की तारीखें | सिर्फ दिन, समय और time zone नहीं | `+05:30` के साथ समय |
-| परीक्षा का hub पेज | नहीं है; पोस्ट सिर्फ `exam` नाम से आपस में जुड़ती हैं | `/ssc-cgl/` जैसा पक्का पेज |
-| तस्वीर | सब पोस्ट की एक ही `og.png` | हर पोस्ट की अपनी |
-| पता बदलने पर 301 | नहीं दिखा | Admin में पुराने पते की सूची |
-| `/search/` | robots.txt में भी रोका है और noindex भी है | एक रखें: noindex। robots.txt से रुका पेज Google पढ़ नहीं पाता, इसलिए noindex नहीं दिखता [43] |
-| IndexNow, श्रेणी के RSS, Favorites link | नहीं दिखे | जोड़ें |
+| Canonical, `max-image-preview:large`, Article, Breadcrumb, Organization, WebSite | Present | Leave It |
+| FAQPage, HowTo, SearchAction, JobPosting | Not Present | That Is Right, Do Not Add |
+| Noindex On state/qualification Lists With Fewer Than 5 Posts | Present | That Is Right |
+| `updatedOn` Set To Today's Date On Every Save | The Date Will Change Even On Fixing A Small Spelling | A Separate Mark For A "Real Change" Is Needed (Rule Of 2.3 And 5.1) |
+| Article Dates | Only The Day, No Time And Time Zone | Time With `+05:30` |
+| Exam Hub Page | Not Present; Posts Are Linked To Each Other Only By The `exam` Name | A Fixed Page Such As `/ssc-cgl/` |
+| Picture | The Same `og.png` For All Posts | Its Own For Every Post |
+| 301 When The Address Changes | Not Seen | A List Of Old Addresses In Admin |
+| `/search/` | Blocked In robots.txt And Also Has Noindex | Keep One: Noindex. Google Cannot Read A Page Blocked By robots.txt, So It Does Not See The Noindex [43] |
+| IndexNow, Category RSS, Favorites Link | Not Seen | Add |
 
-## 6. Google के बाहर बढ़त के रास्ते
+## 6. Ways Of Growth Outside Google
 
-### 6.1 तुलना
+### 6.1 Comparison
 
-| रास्ता | खर्च | क्या सीमा है | लॉन्च पर? |
+| Route | Cost | What The Limit Is | At Launch? |
 |---|---|---|---|
-| Telegram channel | ₹0 | Subscribers की सीमा नहीं; मालिक खुद सिर्फ पहले 200 जोड़ सकता है [65] | हाँ |
-| WhatsApp Channel | ₹0 | एकतरफा; नया व्यक्ति पिछले 30 दिन देख पाता है [70] | हाँ |
-| YouTube | ₹0, पर समय बहुत | कमाई की शर्तें ऊँची (नीचे) | महीने 4 के बाद |
-| Web push | `07` रिपोर्ट, भाग 7 | Chrome बेकार सूचना वाली साइट की इजाज़त खुद हटा देता है [77] | महीने 6 के बाद |
-| Instagram | ₹0 | ऐप से साइट पर लाना मुश्किल | वैकल्पिक |
-| Android app | $25 एक बार [78] | 12 testers, लगातार 14 दिन [79] | महीने 12 के बाद |
+| Telegram Channel | ₹0 | No Limit On Subscribers; The Owner Himself Can Add Only The First 200 [65] | Yes |
+| WhatsApp Channel | ₹0 | One-Way; A New Person Can See The Last 30 Days [70] | Yes |
+| YouTube | ₹0, But A Lot Of Time | High Conditions For Earnings (Below) | After Month 4 |
+| Web Push | Report `07`, Section 7 | Chrome Itself Removes The Permission Of A Site That Sends Useless Notifications [77] | After Month 6 |
+| Instagram | ₹0 | Hard To Bring People From The App To The Site | Optional |
+| Android App | $25 Once [78] | 12 Testers, 14 Days In A Row [79] | After Month 12 |
 
 ### 6.2 Telegram
 
-- Public channel से साइट का link एक दबाव में खुलता है, और भेजी हुई चीज़ आम दिनों में बाद में सुधारी जा सकती है। हमारी राय में नौकरी की सूचना के लिए यह सबसे काम का मुफ्त रास्ता है।
-- **जोखिम:** NEET की दोबारा परीक्षा में धोखाधड़ी की वजह से भारत ने 16 से 22 जून 2026 तक Telegram बंद किया [68]। दिल्ली हाई कोर्ट ने रोक को सही माना और 23 जून को सेवा लौटी [69]। Medianama के अनुसार सरकार ने Telegram को 30 जून 2026 तक भेजे हुए संदेश बदलने की सुविधा बंद रखने को भी कहा था, और 13 जुलाई को `t.me` वाले सारे links करीब 19 घंटे बंद रहे [69]। नवंबर 2026 में सेवा चालू थी।
-- **इसलिए:** हर संदेश में साइट का पूरा पता लिखें, और भेजने से पहले तारीख दो बार मिलाएँ, क्योंकि सुधारने की सुविधा कभी भी बंद हो सकती है। लीक पेपर, "confirm question" या answer key का दावा कभी न डालें। Channel का हर संदेश साइट के पेज पर भेजे, ताकि channel बंद हो तो भी पाठक साइट जानता हो।
-- Telegram 1,000 subscribers के बाद ऐड का 50% देता है [66]। पैसा crypto में मिलता है और हर जगह उपलब्ध नहीं [67]। इसे योजना में मत गिनें।
+- From A Public Channel The Link Of The Site Opens With One Tap, And On Normal Days A Sent Item Can Be Corrected Later. In Our Opinion This Is The Most Useful Free Route For Job Information.
+- **Risk:** Because Of Cheating In The NEET Re-Exam, India Blocked Telegram From 16 To 22 June 2026 [68]. The Delhi High Court Upheld The Block And The Service Returned On 23 June [69]. According To Medianama, The Government Had Also Told Telegram To Keep The Feature Of Editing Sent Messages Off Until 30 June 2026, And On 13 July All `t.me` Links Were Blocked For About 19 Hours [69]. The Service Was Working In November 2026.
+- **So:** Write The Full Address Of The Site In Every Message, And Match The Date Twice Before Sending, Because The Editing Feature Can Be Switched Off At Any Time. Never Post A Leaked Paper, "Confirm Question" Or A Claim Of An Answer Key. Every Message Of The Channel Should Send To A Page Of The Site, So That The Reader Still Knows The Site If The Channel Is Blocked.
+- Telegram Gives 50% Of Ads After 1,000 Subscribers [66]. The Money Is Received In Crypto And Is Not Available Everywhere [67]. Do Not Count It In The Plan.
 
 ### 6.3 WhatsApp Channel
 
-- पाठक को admin का नंबर नहीं दिखता। पर channel का मालिक और सारे admin एक-दूसरे का नंबर देख सकते हैं [70]। किसी को admin बनने का न्योता भेजने पर भी आपका नंबर उसे दिखता है। इसलिए काम का अलग नंबर रखें।
-- WhatsApp खुद कहता है कि channel के सारे admin two-step verification (दूसरा ताला, अपना चुना हुआ PIN) चालू रखें [70]। एक भी admin का खाता चोरी हुआ तो चोर हमारे नाम से नकली link भेज सकता है।
-- सारे channel public होते हैं; private channel नहीं बनता [70]।
-- WhatsApp के नियम कम कीमत वाले या बहुत ज़्यादा संदेशों से बचने को कहते हैं। नकली पहचान और धोखे पर channel रोका जा सकता है [71]।
-- **WhatsApp group मत चलाएँ** (हमारी राय): group में सदस्यों के नंबर एक-दूसरे को दिखते हैं और ठग वहीं से शिकार चुनते हैं।
+- The Reader Does Not See The Admin's Number. But The Owner Of The Channel And All Admins Can See Each Other's Numbers [70]. Even On Sending Someone An Invitation To Become Admin, Your Number Is Visible To Him. So Keep A Separate Work Number.
+- WhatsApp Itself Says That All Admins Of A Channel Should Keep Two-Step Verification (A Second Lock, A PIN Of Your Own Choice) On [70]. If The Account Of Even One Admin Is Stolen, The Thief Can Send A Fake Link In Our Name.
+- All Channels Are Public; A Private Channel Cannot Be Made [70].
+- WhatsApp's Rules Ask You To Avoid Messages Of Low Value Or Too Many Messages. A Channel Can Be Stopped For Fake Identity And Deception [71].
+- **Do Not Run A WhatsApp Group** (Our Opinion): In A Group Members Can See Each Other's Numbers And Cheats Pick Their Victims From There.
 
-**दोनों channel के लिए नियम (हमारी राय):** रोज़ 1 से 3 संदेश; एक "आज की आखिरी तारीखें" संदेश; हर संदेश में एक काम और एक link। फॉर्म या नोटिस का link channel के पीछे मत छिपाएँ। वह साइट पर खुला रहे; यही हमारी अलग पहचान है।
+**Rules For Both Channels (Our Opinion):** 1 To 3 Messages A Day; One "Today's Last Dates" Message; One Task And One Link In Every Message. Do Not Hide The Link Of The Form Or Notice Behind The Channel. It Should Stay Open On The Site; This Is What Sets Us Apart.
 
 ### 6.4 YouTube
 
-| शर्त | 31 जनवरी 2027 तक | 1 फरवरी 2027 से, नए आवेदन पर |
+| Condition | Up To 31 January 2027 | From 1 February 2027, On New Applications |
 |---|---|---|
 | Subscribers | 1,000 | 1,000 |
-| लंबे video | 4,000 घंटे, 12 महीने में | 8,000 घंटे, 365 दिन में |
-| या Shorts | 1 करोड़ views, 90 दिन में | 2 करोड़ views, 90 दिन में |
+| Long Videos | 4,000 Hours, In 12 Months | 8,000 Hours, In 365 Days |
+| Or Shorts | 1 Crore Views, In 90 Days | 2 Crore Views, In 90 Days |
 
-स्रोत: [72][73][74]। छोटी शुरुआत वाला दर्जा (पाठकों से सीधा सहयोग) 500 subscribers और 3,000 घंटे या 30 लाख Shorts views पर रहता है [74]।
+Source: [72][73][74]. The Level With A Smaller Start (Direct Support From Viewers) Stays At 500 Subscribers And 3,000 Hours Or 30 Lakh Shorts Views [74].
 
-- 1 फरवरी 2027 से Shorts की ऐड कमाई उसी महीने मिलेगी जब पिछले 90 दिन में कम से कम 1 करोड़ योग्य Shorts views हों; लंबे video की कमाई इससे नहीं रुकती [72][74]। जो channel पहले से कमाई वाले program में हैं, उन्हें नई शर्तें 31 जनवरी 2027 तक माननी होंगी, नहीं तो 1 फरवरी से कमाई रुकेगी [72]।
-- एक जैसे ढाँचे वाले slideshow, चलती लिखावट और थोक में बने video को ऐड की कमाई नहीं मिलती [75]।
-- Shorts के description और comment के links दबते नहीं। लंबे video के description में link के लिए "advanced features" चालू करने होते हैं [76]।
-- **क्या बनाएँ (हमारी राय):** 3 से 6 मिनट के "फॉर्म कैसे भरें" video, अपनी आवाज़ में, नमूना जानकारी के साथ। किसी का असली आधार, फोटो या roll number screen पर न आए।
-- YouTube को साइट का साथी मानें, पहले साल की कमाई का साधन नहीं।
+- From 1 February 2027, Shorts Ad Earnings Will Be Paid In A Month Only When There Are At Least 1 Crore Eligible Shorts Views In The Last 90 Days; Earnings Of Long Videos Do Not Stop Because Of This [72][74]. Channels Already In The Earnings Program Must Accept The New Conditions By 31 January 2027, Otherwise Earnings Will Stop From 1 February [72].
+- Slideshows With The Same Structure, Moving Text And Videos Made In Bulk Do Not Get Ad Earnings [75].
+- Links In The Description And Comments Of Shorts Are Not Clickable. For A Link In The Description Of A Long Video, "Advanced Features" Must Be Turned On [76].
+- **What To Make (Our Opinion):** "How To Fill The Form" Videos Of 3 To 6 Minutes, In Your Own Voice, With Sample Information. Nobody's Real Aadhaar, Photo Or Roll Number Should Appear On The Screen.
+- Treat YouTube As A Companion Of The Site, Not As A Means Of Earnings In The First Year.
 
-### 6.5 Web push, Instagram और app
+### 6.5 Web Push, Instagram And App
 
-- **Push:** Google के मुताबिक 1% से भी कम सूचनाओं पर लोग कुछ करते हैं, और कम सूचना भेजने वाली साइटों को ज़्यादा clicks मिले [77]। इसलिए अनुमति पेज खुलते ही मत माँगें। पाठक "मुझे इस परीक्षा की सूचना दो" बटन दबाए, तब माँगें। Home Screen पर जोड़ी गई साइट पर Chrome की यह रोक नहीं लगती [77]।
-- **Instagram:** कई third-party स्रोत बताते हैं कि दिसंबर 2025 से एक पोस्ट में 5 hashtag की सीमा है [81]। Meta का मूल पेज हम नहीं खोल सके। समय बचे तभी करें।
-- **App:** Google Play पर सरकारी जानकारी देने वाली app को स्रोत के links दिखाने होते हैं और साफ लिखना होता है कि वह सरकार की नहीं है [80]। नए निजी खाते को 12 लोगों से लगातार 14 दिन जाँच करवानी पड़ती है [79]। पहले साल "Add to Home screen" काफी है।
+- **Push:** According To Google, People Act On Less Than 1% Of Notifications, And Sites That Send Fewer Notifications Got More Clicks [77]. So Do Not Ask For Permission As Soon As The Page Opens. Ask When The Reader Presses A "Tell Me About This Exam" Button. This Chrome Restriction Does Not Apply To A Site Added To The Home Screen [77].
+- **Instagram:** Several Third-Party Sources Say That Since December 2025 There Is A Limit Of 5 Hashtags In One Post [81]. We Could Not Open Meta's Original Page. Do It Only If Time Is Left.
+- **App:** On Google Play An App Giving Government Information Must Show Links To The Sources And Write Clearly That It Is Not The Government's [80]. A New Personal Account Has To Get Testing By 12 People For 14 Days In A Row [79]. In The First Year "Add To Home Screen" Is Enough.
 
-### 6.6 बिना पैसे दिए links कैसे मिलें (हमारी राय)
+### 6.6 How To Get Links Without Paying (Our Opinion)
 
-1. ऐसी चीज़ बनाएँ जो कहीं और नहीं है: "बिहार के चालू फॉर्म, आखिरी तारीख के क्रम में", पिछले वर्षों की cut off की एक table, उम्र जाँचने का औज़ार।
-2. कोचिंग, library और साइबर कैफे के लिए एक पन्ने की मुफ्त print सूची, नीचे साइट का नाम। उनके channel में खुद link जाएगा।
-3. बड़ी परीक्षा की तारीख बदले तो सबसे पहले नहीं, सबसे सही बनें: पुराना नोटिस, नया नोटिस और फर्क साथ दिखाएँ।
-4. Link खरीदना, अदला-बदली और "guest post package" कभी नहीं [5]।
+1. Make Something That Is Nowhere Else: "Bihar's Open Forms, In The Order Of Last Date", A Table Of Previous Years' Cut Off, A Tool To Check Age.
+2. A Free One-Page Print List For Coaching Centres, Libraries And Cyber Cafes, With The Site Name At The Bottom. The Link Will Go Into Their Channels By Itself.
+3. When The Date Of A Big Exam Changes, Be Not The First But The Most Correct: Show The Old Notice, The New Notice And The Difference Together.
+4. Never Buy Links, Exchange Them Or Take A "Guest Post Package" [5].
 
-## 7. पहले 12 महीने: योजना और ईमानदार उम्मीद
+## 7. The First 12 Months: Plan And Honest Hope
 
-### 7.1 तुलना के लिए असली साइटें
+### 7.1 Real Sites For Comparison
 
-नीचे visits Semrush के नवंबर 2026 के अनुमान हैं [56][57][58]। साल domain के registration का है [59]। Domain बाद में दोबारा भी लिया गया हो सकता है, इसलिए उम्र को मोटा संकेत मानें।
+The Visits Below Are Semrush Estimates Of November 2026 [56][57][58]. The Year Is That Of The Domain's Registration [59]. A Domain May Also Have Been Taken Again Later, So Treat The Age As A Rough Hint.
 
-| साइट | Domain कब का | महीने की visits (अनुमान) |
+| Site | Domain From When | Monthly Visits (Estimate) |
 |---|---|---|
-| sarkariresult.com | पुरानी | 1.13 करोड़ |
-| resultbharat.com | 2017 | 17.6 लाख |
-| haryanajobs.in | 2020 | 4.20 लाख |
-| biharhelp.in | 2020 | 2.06 लाख |
-| karnatakacareers.org | 2020 | 1.28 लाख |
+| sarkariresult.com | Old | 1.13 Crore |
+| resultbharat.com | 2017 | 17.6 Lakh |
+| haryanajobs.in | 2020 | 4.20 Lakh |
+| biharhelp.in | 2020 | 2.06 Lakh |
+| karnatakacareers.org | 2020 | 1.28 Lakh |
 | sarkariresultfuture.com | 2025 | 65,790 |
 | **rojgarbihar.com** | 2021 | **64,820** |
 | biharjobportal.com | 2018 | 50,450 |
 
-rojgarbihar.com के पास करीब 1,500 पोस्ट और 5 साल का domain है। फिर भी Semrush का अनुमान महीने में करीब 65 हज़ार visits का है। यह हमारे लिए सबसे ईमानदार पैमाना है।
+rojgarbihar.com Has About 1,500 Posts And A 5-year-old Domain. Even So, Semrush Estimates About 65 Thousand Visits A Month. This Is The Most Honest Yardstick For Us.
 
-हमने जून 2024 के बाद बने 63 मिलते-जुलते domain भी देखे। Semrush पर सिर्फ एक (sarkariresultfuture.com) के आँकड़े मिले [58][59]। बाकी में कई बंद पड़े हो सकते हैं, इसलिए इसे "63 में से 62 नाकाम" न पढ़ें। पर इशारा यही है कि ज़्यादातर नई साइटें दिखने लायक नहीं बनतीं।
+We Also Looked At 63 Similar Domains Made After June 2024. Semrush Had Figures For Only One (sarkariresultfuture.com) [58][59]. Many Of The Rest May Be Lying Closed, So Do Not Read This As "62 Of 63 Failed". But The Hint Is That Most New Sites Do Not Become Big Enough To Be Seen.
 
-Ahrefs की मई 2025 की जाँच से दो बातें (यह दुनिया भर का data है, हिंदी का अलग नहीं): पहले 10 में दिखने वाले 72.9% पेज 3 साल से पुराने थे। जो नए पेज एक साल में पहुँचे, उनमें 40.82% पहले महीने में ही पहुँच गए थे [60]। यानी सही, कम मुकाबले वाला पेज जल्दी भी चल सकता है।
+Two Points From Ahrefs' May 2025 Check (This Is Worldwide Data, Not Separate For Hindi): 72.9% Of The Pages Showing In The First 10 Were Older Than 3 Years. Of The New Pages That Got There Within A Year, 40.82% Had Got There In The First Month [60]. This Means A Correct Page With Little Competition Can Also Work Quickly.
 
-### 7.2 उम्मीद की सीमा
+### 7.2 The Limits Of Hope
 
-**यह इस रिपोर्ट का अपना अनुमान है (26 दिसंबर 2026)।** यह ऊपर की तुलना पर बना है, किसी हिसाबी model पर नहीं। शर्त: रोज़ 2 से 5 जाँची हुई पोस्ट और कोई नियम न टूटे।
+**This Is This Report's Own Estimate (26 December 2026).** It Is Built On The Comparison Above, Not On Any Calculating Model. Condition: 2 To 5 Checked Posts A Day And No Rule Broken.
 
-| समय | कमज़ोर | सामान्य | अच्छा |
+| Time | Weak | Normal | Good |
 |---|---|---|---|
-| महीना 1 से 3 | लगभग 0 | 100 से 2,000 visits/महीना | 3,000 |
-| महीना 4 से 6 | 500 से कम | 1,000 से 10,000 | 20,000 |
-| महीना 7 से 12 | 2,000 से कम | 5,000 से 50,000 | 50,000 से 1,00,000 |
+| Month 1 To 3 | About 0 | 100 To 2,000 visits/month | 3,000 |
+| Month 4 To 6 | Less Than 500 | 1,000 To 10,000 | 20,000 |
+| Month 7 To 12 | Less Than 2,000 | 5,000 To 50,000 | 50,000 To 1,00,000 |
 
-- "अच्छा" वाला कॉलम कम साइटों को मिलता है। उसके लिए एक-दो पोस्ट का बड़ी परीक्षा पर चल जाना ज़रूरी है।
-- Spam update में फँसने पर कोई भी कॉलम महीनों के लिए लगभग शून्य हो सकता है, जैसा भाग 2.2 के उदाहरण में हुआ [61]।
-- पाठक उछल-उछलकर आएँगे: रिजल्ट वाले दिन बहुत, अगले हफ्ते कम। हफ्ते का औसत देखें, एक दिन का नहीं।
-- **पहले साल की कमाई पर घर का खर्च मत टिकाएँ।**
+- Few Sites Get The "Good" Column. For That, One Or Two Posts Must Take Off On A Big Exam.
+- If Caught In A Spam Update, Any Column Can Be Almost Zero For Months, As Happened In The Example Of Section 2.2 [61].
+- Readers Will Come In Jumps: Very Many On Result Day, Fewer The Next Week. Look At The Weekly Average, Not That Of One Day.
+- **Do Not Rest Your Household Expenses On The First Year's Earnings.**
 
-### 7.3 महीने के हिसाब से काम
+### 7.3 Work Month By Month
 
-| समय | काम | पूरा कब मानें |
+| Time | Work | When To Treat It As Done |
 |---|---|---|
-| **लॉन्च से पहले** | 30 से 50 पूरी, जाँची हुई पोस्ट (*आखिरी फैसला: साइट 13 पक्की पोस्ट से खुल सकती है; 30 से 50 का नियम AdSense के आवेदन के लिए है*); 8 से 10 परीक्षा hub; About, संपर्क, सुधार नीति; Search Console और Bing | हर पोस्ट पर सरकारी स्रोत और मिलान की तारीख |
-| **महीना 1** | रोज़ 2 से 3 पोस्ट; Telegram और WhatsApp Channel शुरू; जनवरी के core update पर घबराकर कुछ न बदलें | Search Console में ज़्यादातर पेज indexed |
-| **महीना 2-3** | बिहार की सभी भर्तियाँ और 5 बड़ी केंद्रीय परीक्षाएँ (SSC, रेलवे, बैंक, पुलिस, शिक्षक) गहराई से; सिलेबस के पक्के पेज | पहली बार अपने नाम की खोज दिखे |
-| **महीना 4-6** | जिन पेजों को impressions मिलते हैं पर clicks नहीं, उनके शीर्षक और जवाब सुधारें; हफ्ते में एक YouTube video; print सूची बाँटें | हफ्ते-दर-हफ्ते clicks बढ़ें |
-| **महीना 7-9** | पड़ोसी राज्य (झारखंड या UP) तभी जोड़ें जब बिहार समय पर चल रहा हो; push की जाँच | लौटकर आने वाले पाठक बढ़ें |
-| **महीना 10-12** | पहले साल के hub पर नया साल डालें; कमज़ोर पेज मिलाएँ या हटाएँ; app पर फैसला | दूसरे साल की योजना, अपने आँकड़ों से |
+| **Before Launch** | 30 To 50 Complete, Checked Posts (*Final Decision: The Site Can Open With 13 Solid Posts; The Rule Of 30 To 50 Is For The AdSense Application*); 8 To 10 Exam Hubs; About, Contact, Correction Policy; Search Console And Bing | Government Source And Date Of Matching On Every Post |
+| **Month 1** | 2 To 3 Posts A Day; Telegram And WhatsApp Channel Started; Do Not Change Anything In Panic Over The January Core Update | Most Pages Indexed In Search Console |
+| **Month 2-3** | All Bihar Recruitments And 5 Big Central Exams (SSC, Railway, Bank, Police, Teacher) In Depth; Fixed Syllabus Pages | A Search For Your Own Name Appears For The First Time |
+| **Month 4-6** | Improve The Headings And Answers Of Pages That Get Impressions But No Clicks; One YouTube Video A Week; Distribute The Print List | Clicks Rise Week By Week |
+| **Month 7-9** | Add A Neighbouring State (Jharkhand Or UP) Only When Bihar Is Running On Time; Test Push | Returning Readers Grow |
+| **Month 10-12** | Add The New Year To The First Year's Hubs; Merge Or Remove Weak Pages; Decide On The App | Plan Of The Second Year, From Your Own Figures |
 
-### 7.4 हर हफ्ते क्या देखें (15 मिनट)
+### 7.4 What To Look At Every Week (15 Minutes)
 
-| आँकड़ा | कहाँ | क्यों |
+| Figure | Where | Why |
 |---|---|---|
-| Indexed पेज | Search Console, Pages | बनाए हुए पेज Google ने लिए या नहीं |
-| Clicks और impressions | Search Console, Performance | असली बढ़त, अनुमान नहीं |
-| हमारे नाम की खोज | वही, query में साइट का नाम | भरोसे का सबसे अच्छा पैमाना |
-| Manual actions और Security issues | Search Console | सज़ा या hack का पहला संकेत |
-| Channel पर जुड़े लोग | Telegram, WhatsApp | Google से अलग सहारा |
-| गलती के ईमेल और सुधार | अपना log | भरोसा बना या टूटा |
+| Indexed Pages | Search Console, Pages | Whether Google Took The Pages You Made Or Not |
+| Clicks And Impressions | Search Console, Performance | Real Growth, Not An Estimate |
+| Searches For Our Name | Same Place, Site Name In The Query | The Best Yardstick Of Trust |
+| Manual Actions And Security Issues | Search Console | The First Sign Of A Penalty Or Hack |
+| People Joined On The Channels | Telegram, WhatsApp | A Support Apart From Google |
+| Mistake Emails And Corrections | Your Own Log | Whether Trust Was Built Or Broken |
 
-Rank देखने वाले bot मत चलाएँ; Google पर अपने-आप खोज करना उसके नियम के खिलाफ है [5]। Search Console में यह मुफ्त मिलता है।
+Do Not Run Bots That Check Rank; Running Automatic Searches On Google Is Against Its Rules [5]. This Comes Free In Search Console.
 
-## हमारी वेबसाइट के लिए सुझाव
+## Suggestions For Our Website
 
-### पहला दर्जा: लॉन्च से पहले
+### First Rank: Before Launch
 
-1. **परीक्षा का पक्का hub पेज** (`/ssc-cgl/`, `/bpsc-tre/`), जो हर साल वही रहे। साल वाले पेज उससे जुड़ें।
-2. **पता publish के बाद ताला बंद।** बदलना ही पड़े तो admin खुद 301 बनाए।
-3. **"असली बदलाव" का निशान।** Admin में दो बटन: "छोटी गलती सुधारी" (तारीख वही) और "जानकारी बदली" (तारीख, `lastmod` और बदलाव का इतिहास तीनों बदलें)।
-4. **हर पोस्ट पर बदलाव का इतिहास:** कब, क्या बदला, किस नोटिस से।
-5. **स्रोत और मिलान की तारीख के बिना publish न हो।** यही हमारी सबसे बड़ी अलग पहचान है।
-6. **अपने-आप "आवेदन बंद":** आखिरी तारीख निकलते ही पट्टी बदले और पोस्ट चालू सूची से हटे।
-7. **Structured data सिर्फ Article, BreadcrumbList, Organization, WebSite।** Test में जाँच हो कि FAQPage, HowTo, SearchAction और JobPosting कहीं न हों।
-8. **कोई comment, profile या user का लिखा हिस्सा नहीं।**
-9. **30 से 50 पूरी पोस्ट से शुरुआत,** 500 हल्की पोस्ट से नहीं। *(आखिरी फैसला: खोलना 13 से, AdSense 30 से 50 पर।)*
+1. **A Fixed Exam Hub Page** (`/ssc-cgl/`, `/bpsc-tre/`) That Stays The Same Every Year. The Year Pages Link To It.
+2. **The Address Is Locked After Publishing.** If It Must Be Changed, The Admin Panel Should Itself Make A 301.
+3. **A "Real Change" Mark.** Two Buttons In Admin: "Fixed A Small Mistake" (Date Stays The Same) And "Information Changed" (Date, `lastmod` And Change History, All Three Change).
+4. **A Change History On Every Post:** When, What Changed, By Which Notice.
+5. **No Publishing Without The Source And The Date Of Matching.** This Is Our Biggest Point Of Difference.
+6. **Automatic "Application Closed":** As Soon As The Last Date Passes, The Strip Changes And The Post Leaves The Open List.
+7. **Structured Data Only Article, BreadcrumbList, Organization, WebSite.** A Test Should Check That FAQPage, HowTo, SearchAction And JobPosting Are Nowhere.
+8. **No Comments, Profiles Or Any Part Written By Users.**
+9. **Start With 30 To 50 Complete Posts,** Not With 500 Thin Posts. *(Final Decision: Open With 13, AdSense At 30 To 50.)*
 
-### दूसरा दर्जा: पहले 60 दिन
+### Second Rank: First 60 Days
 
-10. हर पोस्ट की अपनी 1200 px चौड़ी तस्वीर, build के समय अपने-आप, बड़े logo या भरी लिखावट के बिना।
-11. Publish के बाद IndexNow; श्रेणी और राज्य के RSS feed; news sitemap (48 घंटे)।
-12. पोस्ट के नीचे तीन साधारण links: Telegram, WhatsApp Channel, "Google पर पसंदीदा बनाएँ"। Popup नहीं, बाहर की script नहीं।
-13. Admin में चेतावनी: मिलता-जुलता शीर्षक या वही विज्ञापन संख्या पहले से हो तो "नई पोस्ट मत बनाओ, पुरानी सुधारो"।
-14. Search Console में generative AI वाली setting देखकर साइट को शामिल रखें।
+10. Its Own 1200 Px Wide Picture For Every Post, Made Automatically At Build Time, Without A Big Logo Or Full Writing.
+11. IndexNow After Publishing; RSS Feeds For Category And State; News Sitemap (48 Hours).
+12. Three Simple Links Below The Post: Telegram, WhatsApp Channel, "Make A Favourite On Google". No Popup, No Outside Script.
+13. A Warning In Admin: If A Similar Heading Or The Same Advertisement Number Already Exists, "Do Not Make A New Post, Correct The Old One".
+14. Check The Generative AI Setting In Search Console And Keep The Site Included.
 
-### तीसरा दर्जा: 6 महीने बाद
+### Third Rank: After 6 Months
 
-15. बटन वाला web push, सिर्फ चुनी हुई परीक्षा के लिए।
-16. English रूप और hreflang, सिर्फ तब जब हर पेज हाथ से जाँचा जा सके।
-17. App पर फैसला, अपने आँकड़े देखकर।
+15. Web Push With A Button, Only For The Chosen Exam.
+16. English Version And Hreflang, Only When Every Page Can Be Checked By Hand.
+17. Decide On The App After Looking At Your Own Figures.
 
-### ये कभी नहीं
+### Never These
 
-- "Sarkari Result" या उससे मिलता नाम, domain या शीर्षक।
-- खरीदे हुए links, पुराना domain, नकली traffic, थोक AI पोस्ट।
-- "Admit card जारी" लिखना जब जारी नहीं हुआ।
-- Download बटन के नाम पर channel या ऐड।
-- Back button रोकने वाली या पूरे पेज को ढकने वाली ऐड script।
+- "Sarkari Result" Or A Name, Domain Or Heading Similar To It.
+- Bought Links, An Old Domain, Fake Traffic, Bulk AI Posts.
+- Writing "Admit Card Released" When It Has Not Been Released.
+- A Channel Or An Ad In The Name Of A Download Button.
+- An Ad Script That Stops The Back Button Or Covers The Whole Page.
 
-## जो पता नहीं चल सका
+## What Could Not Be Found Out
 
-- **भारतीय Sarkari साइटों पर सज़ा:** किसी भरोसेमंद स्रोत ने नाम लेकर नहीं बताया कि किस साइट को किस नियम पर सज़ा मिली। sarkariresult.com की गिरावट की वजह भी साबित नहीं है।
-- **सरकारी नौकरी की खोज में AI Overview कितनी बार आता है,** और हिंदी खोज में कितना, इसका अलग आँकड़ा नहीं मिला। 49.9% सब विषयों का औसत है।
-- **हिंदी, English और Hinglish खोज का बँटवारा:** Google का कोई प्रकाशित आँकड़ा नहीं मिला।
-- **परीक्षा फीस और JobPosting:** Google ने साफ नहीं लिखा कि सरकारी परीक्षा फीस "उम्मीदवार से भुगतान" मानी जाएगी या नहीं, और सूचना देने वाली साइट को कैसी अनुमति चाहिए।
-- **हर साल वाले पेज पर Google का मूल लेख** अब नहीं खुलता। हमारी सलाह John Mueller की 2017 की बात की खबर [38] पर टिकी है।
-- **औज़ारों के आँकड़े आपस में नहीं मिलते।** एक ही साइट पर Ahrefs और Semrush में बड़ा फर्क है। असली संख्या सिर्फ साइट के मालिक को पता है।
-- **नई साइटों की असली कहानी:** जो नाकाम हुईं, वे अपने आँकड़े नहीं छापतीं। इसलिए 7.2 की सीमा सावधानी से पढ़ें।
-- **Instagram के आधिकारिक नियम** और WhatsApp Channel पर paid subscription भारत में है या नहीं, पक्का नहीं हो सका।
-- **Generative AI वाली setting** भारत के हर Search Console खाते में दिखती है या नहीं, यह बिना login के नहीं जाँचा जा सकता था।
+- **Penalties On Indian Sarkari Sites:** No Reliable Source Has Named Which Site Got A Penalty Under Which Rule. The Reason For The Fall Of sarkariresult.com Is Also Not Proven.
+- **How Often An AI Overview Comes In Government Job Searches,** And How Much In Hindi Search: No Separate Figure Was Found. 49.9% Is The Average Of All Subjects.
+- **The Split Of Hindi, English And Hinglish Search:** No Published Figure Of Google Was Found.
+- **Exam Fee And JobPosting:** Google Has Not Clearly Written Whether A Government Exam Fee Will Be Counted As "Payment From The Candidate" Or Not, And What Kind Of Permission An Information Site Needs.
+- **Google's Original Article On Yearly Pages** No Longer Opens. Our Advice Rests On A News Report [38] Of What John Mueller Said In 2017.
+- **The Figures Of The Tools Do Not Agree With Each Other.** There Is A Big Difference Between Ahrefs And Semrush For The Same Site. Only The Owner Of A Site Knows The Real Number.
+- **The Real Story Of New Sites:** Those That Failed Do Not Publish Their Figures. So Read The Limits Of 7.2 With Care.
+- **Instagram's Official Rules** And Whether Paid Subscription On WhatsApp Channel Is There In India Or Not Could Not Be Confirmed.
+- Whether The **Generative AI Setting** Shows In Every Search Console Account In India Could Not Be Checked Without Logging In.
 
-## स्रोत
+## Sources
 
-सब 26 दिसंबर 2026 को खोले गए, जहाँ अलग न लिखा हो।
+All Were Opened On 26 December 2026, Unless Written Otherwise.
 
-### Google के update और नियम
-1. https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history : 2025-26 के सारे core, spam और Discover update की तारीखें
-2. https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp : जनवरी 2027 core update की पहले से घोषणा
-3. https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X : दिसंबर 2026 core update
-4. https://diib.com/start/insights/google-december-2026-core-update-search-traffic/ : दिसंबर 2026 में श्रेणी के हिसाब से गिरावट
-5. https://developers.google.com/search/docs/essentials/spam-policies : सारे spam नियम
-6. https://developers.google.com/search/blog/2026/04/back-button-hijacking : Back button वाला नियम, 15 जून 2026 से
-7. https://developers.google.com/search/docs/fundamentals/creating-helpful-content : पाठक पहले, E-E-A-T, YMYL
-8. https://developers.google.com/search/docs/ranking/core-updates : core update के बाद क्या करें
-9. https://developers.google.com/search/docs/fundamentals/using-gen-ai-content : AI से लिखी सामग्री
-10. https://developers.google.com/search/docs/fundamentals/ai-optimization-guide : AI जवाबों के लिए क्या चाहिए, क्या नहीं
-11. https://developers.google.com/search/docs/fundamentals/gen-ai-controls : AI सुविधाओं की setting, Google-Extended
-12. https://blog.google/products-and-platforms/products/search/new-controls-website-owners/ : AI Overviews और AI Mode के users
-13. https://blog.google/intl/en-in/products/google-search-ai-mode-now-available-in-hindi/ : AI Mode हिंदी में
-14. https://ahrefs.com/blog/ai-overviews-international/ : देशों में AI Overview का हिस्सा (अक्टूबर 2026)
-15. https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/ : AI Overview से CTR में कमी
-16. https://www.techpolicy.press/no-cure-without-evidence-ai-overviews-cut-clicks-40-and-give-users-nothing/ : ISB और Carnegie Mellon के प्रयोग का ब्योरा (मूल शोध नहीं खोला)
+### Google's Updates And Rules
+1. https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history : Dates Of All Core, Spam And Discover Updates Of 2025-26
+2. https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp : Advance Announcement Of The January 2027 Core Update
+3. https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X : December 2026 Core Update
+4. https://diib.com/start/insights/google-december-2026-core-update-search-traffic/ : Falls By Category In December 2026
+5. https://developers.google.com/search/docs/essentials/spam-policies : All Spam Rules
+6. https://developers.google.com/search/blog/2026/04/back-button-hijacking : The Back Button Rule, From 15 June 2026
+7. https://developers.google.com/search/docs/fundamentals/creating-helpful-content : Reader First, E-E-A-T, YMYL
+8. https://developers.google.com/search/docs/ranking/core-updates : What To Do After A Core Update
+9. https://developers.google.com/search/docs/fundamentals/using-gen-ai-content : Content Written With AI
+10. https://developers.google.com/search/docs/fundamentals/ai-optimization-guide : What Is Needed For AI Answers And What Is Not
+11. https://developers.google.com/search/docs/fundamentals/gen-ai-controls : Setting Of AI Features, Google-Extended
+12. https://blog.google/products-and-platforms/products/search/new-controls-website-owners/ : Users Of AI Overviews And AI Mode
+13. https://blog.google/intl/en-in/products/google-search-ai-mode-now-available-in-hindi/ : AI Mode In Hindi
+14. https://ahrefs.com/blog/ai-overviews-international/ : Share Of AI Overview In Countries (October 2026)
+15. https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/ : Fall In CTR From AI Overview
+16. https://www.techpolicy.press/no-cure-without-evidence-ai-overviews-cut-clicks-40-and-give-users-nothing/ : Account Of The ISB And Carnegie Mellon Experiment (Original Research Not Opened)
 
-### Structured data और indexing
-17. https://developers.google.com/search/docs/appearance/structured-data/job-posting : JobPosting के fields और सामग्री नियम
-18. https://developers.google.com/search/docs/appearance/structured-data/sd-policies : structured data के आम नियम
-19. https://developers.google.com/search/apis/indexing-api/v3/quickstart : Indexing API किन पेजों के लिए
-20. https://developers.google.com/search/apis/indexing-api/v3/quota-pricing : रोज़ 200 की सीमा
-21. https://developers.google.com/search/docs/appearance/structured-data/search-gallery : चालू rich results की सूची
-22. https://developers.google.com/search/updates : FAQ और दूसरे प्रकार कब हटे
-23. https://developers.google.com/search/blog/2023/08/howto-faq-changes : HowTo का हटना
-24. https://developers.google.com/search/blog/2024/10/sitelinks-search-box : Search box का हटना
-25. https://developers.google.com/search/docs/appearance/structured-data/article : Article के fields
-26. https://developers.google.com/search/docs/appearance/structured-data/breadcrumb : Breadcrumb सिर्फ कंप्यूटर पर
-27. https://developers.google.com/search/docs/appearance/publication-dates : तारीखें कैसे दिखाएँ
+### Structured Data And Indexing
+17. https://developers.google.com/search/docs/appearance/structured-data/job-posting : JobPosting Fields And Content Rules
+18. https://developers.google.com/search/docs/appearance/structured-data/sd-policies : General Rules Of Structured Data
+19. https://developers.google.com/search/apis/indexing-api/v3/quickstart : Which Pages The Indexing API Is For
+20. https://developers.google.com/search/apis/indexing-api/v3/quota-pricing : Limit Of 200 A Day
+21. https://developers.google.com/search/docs/appearance/structured-data/search-gallery : List Of Active Rich Results
+22. https://developers.google.com/search/updates : When FAQ And Other Types Were Removed
+23. https://developers.google.com/search/blog/2023/08/howto-faq-changes : Removal Of HowTo
+24. https://developers.google.com/search/blog/2024/10/sitelinks-search-box : Removal Of The Search Box
+25. https://developers.google.com/search/docs/appearance/structured-data/article : Fields Of Article
+26. https://developers.google.com/search/docs/appearance/structured-data/breadcrumb : Breadcrumb Only On Computer
+27. https://developers.google.com/search/docs/appearance/publication-dates : How To Show Dates
 
-### News, Discover, बनावट और speed
-28. https://developers.google.com/search/docs/appearance/google-discover : Discover की शर्तें
-29. https://support.google.com/news/publisher-center/answer/15898024 : अपने-आप बने publication पेज
-30. https://support.google.com/news/publisher-center/answer/9607025?hl=en : Google News में दिखना
-31. https://support.google.com/news/publisher-center/answer/6204050?hl=en : Google News के नियम
-32. https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap : News sitemap
-33. https://developers.google.com/search/docs/appearance/favorites : Favorites और उसका link
+### News, Discover, Structure And Speed
+28. https://developers.google.com/search/docs/appearance/google-discover : Conditions Of Discover
+29. https://support.google.com/news/publisher-center/answer/15898024 : Automatically Made Publication Pages
+30. https://support.google.com/news/publisher-center/answer/9607025?hl=en : Appearing In Google News
+31. https://support.google.com/news/publisher-center/answer/6204050?hl=en : Google News Rules
+32. https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap : News Sitemap
+33. https://developers.google.com/search/docs/appearance/favorites : Favorites And Its Link
 34. https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap : Sitemap, `lastmod`, RSS
-35. https://www.indexnow.org/faq : IndexNow की key और इस्तेमाल
-36. https://www.indexnow.org/searchengines.json : IndexNow में शामिल search engines
-37. https://developers.google.com/search/docs/crawling-indexing/url-structure : पते की बनावट
-38. https://www.seroundtable.com/google-recurring-events-items-seo-24372.html : John Mueller की 2017 की सलाह
-39. https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors : 404, 410 और soft 404
-40. https://developers.google.com/search/docs/crawling-indexing/links-crawlable : Links के नियम
-41. https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites : भाषा की पहचान
-42. https://developers.google.com/search/docs/specialty/international/localized-versions : hreflang
-43. https://developers.google.com/search/docs/crawling-indexing/block-indexing : noindex और robots.txt साथ क्यों नहीं
-44. https://developers.google.com/search/docs/appearance/core-web-vitals : LCP, INP, CLS की सीमा
-45. https://web.dev/articles/vitals : 75% visits वाला नियम
-46. https://developers.google.com/search/docs/appearance/page-experience : ऐड और पेज का अनुभव
+35. https://www.indexnow.org/faq : IndexNow Key And Use
+36. https://www.indexnow.org/searchengines.json : Search Engines Included In IndexNow
+37. https://developers.google.com/search/docs/crawling-indexing/url-structure : Structure Of The Address
+38. https://www.seroundtable.com/google-recurring-events-items-seo-24372.html : John Mueller's Advice Of 2017
+39. https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors : 404, 410 And Soft 404
+40. https://developers.google.com/search/docs/crawling-indexing/links-crawlable : Rules Of Links
+41. https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites : Identifying The Language
+42. https://developers.google.com/search/docs/specialty/international/localized-versions : Hreflang
+43. https://developers.google.com/search/docs/crawling-indexing/block-indexing : Why Not Noindex And robots.txt Together
+44. https://developers.google.com/search/docs/appearance/core-web-vitals : Limits Of LCP, INP, CLS
+45. https://web.dev/articles/vitals : The 75% Visits Rule
+46. https://developers.google.com/search/docs/appearance/page-experience : Experience Of Ads And The Page
 47. https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials : Popup
 
-### भारत के पाठक और दूसरी साइटें
-48. https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india : मोबाइल का हिस्सा
-49. https://gs.statcounter.com/search-engine-market-share/all/india : Google और Bing का हिस्सा
-50. https://gs.statcounter.com/browser-market-share/mobile/india : मोबाइल browser
-51. https://www.businesstoday.in/technology/news/story/indias-internet-user-base-tops-950-million-as-rural-growth-ai-drive-adoption-513353-2026-01-29 : IAMAI-Kantar 2025 रिपोर्ट
-52. https://www.business-standard.com/industry/news/india-to-exceed-900mn-internet-users-by-2025-125011600669_1.html : IAMAI-Kantar 2024 रिपोर्ट, राज्य और भाषा
-53. https://ahrefs.com/websites/sarkariresult.com : Ahrefs का अनुमान (अब ahrefstop.com पर भेजता है)
-54. https://ahrefs.com/websites/sarkariresult.com.cm : हमशक्ल साइट का अनुमान
-55. https://ahrefs.com/websites/freejobalert.com : freejobalert का अनुमान
-56. https://www.semrush.com/website/sarkariresult.com/overview/ : Semrush का अनुमान, keywords, यंत्र
-57. https://www.semrush.com/website/rojgarbihar.com/overview/ : rojgarbihar का अनुमान
-58. https://www.semrush.com/website/sarkariresultfuture.com/overview/ : और इसी ढाँचे के पते पर resultbharat.com, haryanajobs.in, biharhelp.in, karnatakacareers.org, biharjobportal.com
-59. https://rdap.verisign.com/com/v1/domain/rojgarbihar.com : domain की registration तारीख (`.in` के लिए rdap.nixiregistry.in)
-60. https://ahrefs.com/blog/how-long-does-it-take-to-rank/ : नए पेज कितनी बार ऊपर पहुँचते हैं
-61. https://southasiadigital.com/job-board-google-spam-update-recovery-case-study/ : नए job board का गिरना और लौटना (agency का दावा)
-62. https://rojgarbihar.com/feed/ और https://www.sarkariresult.com/latestjob/ : शीर्षकों की बनावट
-63. https://developers.google.com/search/docs/fundamentals/seo-starter-guide : domain या पते में keyword का असर
-64. https://ppc.land/march-2026-google-core-update-hit-aggregators-harder-than-december/ : मार्च 2026 में job aggregators
+### Indian Readers And Other Sites
+48. https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india : Mobile Share
+49. https://gs.statcounter.com/search-engine-market-share/all/india : Share Of Google And Bing
+50. https://gs.statcounter.com/browser-market-share/mobile/india : Mobile Browser
+51. https://www.businesstoday.in/technology/news/story/indias-internet-user-base-tops-950-million-as-rural-growth-ai-drive-adoption-513353-2026-01-29 : IAMAI-Kantar 2025 Report
+52. https://www.business-standard.com/industry/news/india-to-exceed-900mn-internet-users-by-2025-125011600669_1.html : IAMAI-Kantar 2024 Report, States And Language
+53. https://ahrefs.com/websites/sarkariresult.com : Ahrefs Estimate (Now Sends To ahrefstop.com)
+54. https://ahrefs.com/websites/sarkariresult.com.cm : Estimate Of The Look-Alike Site
+55. https://ahrefs.com/websites/freejobalert.com : Estimate Of Freejobalert
+56. https://www.semrush.com/website/sarkariresult.com/overview/ : Semrush Estimate, Keywords, Devices
+57. https://www.semrush.com/website/rojgarbihar.com/overview/ : Estimate Of Rojgarbihar
+58. https://www.semrush.com/website/sarkariresultfuture.com/overview/ : And At Addresses Of The Same Pattern For resultbharat.com, haryanajobs.in, biharhelp.in, karnatakacareers.org, biharjobportal.com
+59. https://rdap.verisign.com/com/v1/domain/rojgarbihar.com : Registration Date Of The Domain (rdap.nixiregistry.in For `.in`)
+60. https://ahrefs.com/blog/how-long-does-it-take-to-rank/ : How Often New Pages Reach The Top
+61. https://southasiadigital.com/job-board-google-spam-update-recovery-case-study/ : Fall And Return Of A New Job Board (Agency's Claim)
+62. https://rojgarbihar.com/feed/ And https://www.sarkariresult.com/latestjob/ : Pattern Of Headings
+63. https://developers.google.com/search/docs/fundamentals/seo-starter-guide : Effect Of Keywords In The Domain Or Address
+64. https://ppc.land/march-2026-google-core-update-hit-aggregators-harder-than-december/ : Job Aggregators In March 2026
 
-### बढ़त के रास्ते
-65. https://telegram.org/faq_channels : Channel की सीमाएँ
-66. https://telegram.org/blog/monetization-for-channels : ऐड में 50% हिस्सा
-67. https://telegram.org/tos/content-creator-rewards : भुगतान की शर्तें
-68. https://therecord.media/india-blocks-telegram-over-cheating-fears : जून 2026 की रोक
-69. https://www.medianama.com/2026/06/223-indian-users-govt-telegram-block/ : रोक, कोर्ट और वापसी
-70. https://faq.whatsapp.com/671443411431514?lang=en : Channel में नंबर और 30 दिन का इतिहास
-71. https://www.whatsapp.com/legal/channels-guidelines : Channel के नियम
-72. https://support.google.com/youtube/answer/12843009?hl=en-IN : YouTube की आज की शर्तें
+### Routes Of Growth
+65. https://telegram.org/faq_channels : Limits Of Channels
+66. https://telegram.org/blog/monetization-for-channels : 50% Share Of Ads
+67. https://telegram.org/tos/content-creator-rewards : Conditions Of Payment
+68. https://therecord.media/india-blocks-telegram-over-cheating-fears : The Block Of June 2026
+69. https://www.medianama.com/2026/06/223-indian-users-govt-telegram-block/ : Block, Court And Return
+70. https://faq.whatsapp.com/671443411431514?lang=en : Numbers And 30-day History In A Channel
+71. https://www.whatsapp.com/legal/channels-guidelines : Channel Rules
+72. https://support.google.com/youtube/answer/12843009?hl=en-IN : YouTube's Present Conditions
 73. https://support.google.com/youtube/answer/72851?hl=en : YouTube Partner Program
-74. https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ : 1 फरवरी 2027 के बदलाव
-75. https://support.google.com/youtube/answer/1311392?hl=en : थोक video पर कमाई नहीं
-76. https://support.google.com/youtube/answer/13748639?hl=en : कौन से link दबते हैं
-77. https://blog.google/chromium/automatic-notification-permission/ : Chrome का सूचना नियम
-78. https://support.google.com/googleplay/android-developer/answer/6112435?hl=en : Play की फीस
-79. https://support.google.com/googleplay/android-developer/answer/14151465?hl=en : 12 testers, 14 दिन
-80. https://support.google.com/googleplay/android-developer/answer/9514050?hl=en : सरकारी जानकारी वाली app
-81. https://later.com/blog/ultimate-guide-to-using-instagram-hashtags/ : Instagram hashtag सीमा (सिर्फ खोज का सार देखा, पेज नहीं खोला)
+74. https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ : Changes Of 1 February 2027
+75. https://support.google.com/youtube/answer/1311392?hl=en : No Earnings On Bulk Videos
+76. https://support.google.com/youtube/answer/13748639?hl=en : Which Links Are Clickable
+77. https://blog.google/chromium/automatic-notification-permission/ : Chrome's Notification Rule
+78. https://support.google.com/googleplay/android-developer/answer/6112435?hl=en : Play Fee
+79. https://support.google.com/googleplay/android-developer/answer/14151465?hl=en : 12 Testers, 14 Days
+80. https://support.google.com/googleplay/android-developer/answer/9514050?hl=en : Apps With Government Information
+81. https://later.com/blog/ultimate-guide-to-using-instagram-hashtags/ : Instagram Hashtag Limit (Only Saw The Search Summary, Page Not Opened)
 
-## तथ्य-जाँच (26 दिसंबर 2026)
+## Fact Check (26 December 2026)
 
-एक अलग जाँचकर्ता ने मूल स्रोत खुद खोलकर ये दावे मिलाए। "सुधारा गया" वाली बातें ऊपर रिपोर्ट में बदल दी गई हैं।
+A Separate Checker Opened The Original Sources Himself And Matched These Claims. The Points Marked "Corrected" Have Been Changed Above In The Report.
 
-| दावा | नतीजा | स्रोत और टिप्पणी |
+| Claim | Result | Source And Remark |
 |---|---|---|
-| 2026 में 4 core, 5 spam और 1 Discover update; जनवरी 2027 पहले से घोषित | सही | [1][2][3] |
-| Spam के नियम, scaled content abuse, back button वाला नियम 15 जून 2026 से | सही | [5][6] |
-| 1.74% नए पेज पहले 10 में | सुधारा गया | भरे हुए अंग्रेज़ी पेजों में 6.11%; Ahrefs इसे ज़्यादा सही मानता है [60] |
-| Diib: नौकरी-शिक्षा की 15.0% साइटें 30%+ गिरीं | सही | [4]; सब साइटों का औसत 10.2% जोड़ा |
-| AI Overview भारत के 49.9% keywords पर, पाँचवाँ नंबर | सही | [14] |
-| AI Overview से करीब 40% कम clicks (प्रयोग) | सही | [16]; यह लेख है, मूल शोध नहीं |
-| JobPosting: ज़रूरी fields, फीस और अनुमति वाले नियम | सही | [17]; `validThrough` तभी ज़रूरी जब आखिरी तारीख हो |
-| Indexing API सिर्फ JobPosting और live video; रोज़ 200 | सही | [19][20] |
-| FAQ नतीजा 7 मई 2026 से बंद; Practice problem और Course info हटे | सही | [22] |
-| Search box 21 नवंबर 2024 से हटा | सही | [24] |
-| भारत में मोबाइल 83.81%, Google 98.26% | सही | [48][49]; 12 महीने में मोबाइल 64.3% से 84.3% |
-| हर साल की चीज़ का एक पक्का पता (Mueller, 2017) | सही, पर पुराना | [38] खबर है, Google का मूल लेख नहीं |
-| Discover की तस्वीर और नौकरी के फॉर्म वाली बात | सही | [28] |
-| IndexNow में Google नहीं | सही | [36] |
-| Telegram 16 से 22 जून 2026 बंद रहा | सही, जानकारी जोड़ी | [69]; संदेश बदलने पर रोक 30 जून तक, `t.me` 13 जुलाई को करीब 19 घंटे बंद |
-| WhatsApp Channel: नंबर, public, 30 दिन, नियम | सही, जानकारी जोड़ी | [70][71]; two-step verification की सलाह जोड़ी |
-| YouTube की नई शर्तें 1 फरवरी 2027 से | सही, जानकारी जोड़ी | [72][74]; Shorts की 1 करोड़ वाली शर्त और 31 जनवरी की तारीख |
-| Play: $25, 12 testers, 14 दिन | सही | [78][79] |
-| Semrush और Ahrefs की खोज संख्या | सही (अनुमान) | [53] से [57] |
-| 63 हमशक्ल domain, 1,500 पोस्ट वाली गिनती | पक्का नहीं हो सका | रिपोर्ट लिखने वाले की अपनी गिनती, दोबारा नहीं की |
-| Instagram में 5 hashtag की सीमा | पक्का नहीं हो सका | Meta का मूल पेज नहीं खुला |
-| 7.2 की visits वाली तालिका | पक्का नहीं हो सका | यह रिपोर्ट का अपना अनुमान है, इसका कोई मूल स्रोत नहीं |
+| 4 Core, 5 Spam And 1 Discover Update In 2026; January 2027 Announced In Advance | Correct | [1][2][3] |
+| Spam Rules, Scaled Content Abuse, Back Button Rule From 15 June 2026 | Correct | [5][6] |
+| 1.74% Of New Pages In The First 10 | Corrected | 6.11% Among Filled English Pages; Ahrefs Considers This More Correct [60] |
+| Diib: 15.0% Of Jobs-Education Sites Fell 30%+ | Correct | [4]; Added The All-Site Average Of 10.2% |
+| AI Overview On 49.9% Of India's Keywords, Fifth Place | Correct | [14] |
+| About 40% Fewer Clicks From AI Overview (Experiment) | Correct | [16]; This Is An Article, Not The Original Research |
+| JobPosting: Required Fields, Rules On Fees And Permission | Correct | [17]; `validThrough` Is Required Only When There Is A Last Date |
+| Indexing API Only For JobPosting And Live Video; 200 A Day | Correct | [19][20] |
+| FAQ Result Stopped Since 7 May 2026; Practice Problem And Course Info Removed | Correct | [22] |
+| Search Box Removed Since 21 November 2024 | Correct | [24] |
+| Mobile 83.81% And Google 98.26% In India | Correct | [48][49]; Mobile 64.3% To 84.3% Over 12 Months |
+| One Fixed Address For A Yearly Thing (Mueller, 2017) | Correct, But Old | [38] Is News, Not Google's Original Article |
+| The Point About Discover Pictures And Job Forms | Correct | [28] |
+| Google Is Not In IndexNow | Correct | [36] |
+| Telegram Stayed Blocked From 16 To 22 June 2026 | Correct, Information Added | [69]; Ban On Editing Messages Until 30 June, `t.me` Blocked For About 19 Hours On 13 July |
+| WhatsApp Channel: Numbers, Public, 30 Days, Rules | Correct, Information Added | [70][71]; Added The Two-Step Verification Advice |
+| New YouTube Conditions From 1 February 2027 | Correct, Information Added | [72][74]; The 1 Crore Shorts Condition And The 31 January Date |
+| Play: $25, 12 Testers, 14 Days | Correct | [78][79] |
+| Semrush And Ahrefs Search Numbers | Correct (Estimate) | [53] To [57] |
+| The Count Of 63 Look-Alike Domains And 1,500 Posts | Could Not Be Confirmed | The Report Writer's Own Count, Not Done Again |
+| 5 Hashtag Limit On Instagram | Could Not Be Confirmed | Meta's Original Page Did Not Open |
+| The Visits Table Of 7.2 | Could Not Be Confirmed | This Is This Report's Own Estimate, It Has No Original Source |

@@ -6,10 +6,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "IOCL Mathura Refinery Apprentice 2026: 59 पद, Last Date 7 जनवरी",
-  "titleHi": "इंडियन ऑयल की मथुरा रिफाइनरी में ITI, Diploma और Graduate वालों की Apprentice Training",
-  "shortTitle": "IOCL Mathura Apprentice 2026-27 (59 पद)",
-  "org": "इंडियन ऑयल (IOCL), मथुरा रिफाइनरी",
+  "title": "IOCL Mathura Refinery Apprentice 2026: 59 Posts, Last Date 7 January",
+  "subtitle": "Apprentice training for people with ITI, Diploma and graduation at the Mathura Refinery of Indian Oil",
+  "shortTitle": "IOCL Mathura Apprentice 2026-27 (59 Posts)",
+  "org": "Indian Oil Corporation Limited (IOCL), Mathura Refinery",
   "advtNo": "MR/HR/APP2/2026-27",
   "state": "uttar-pradesh",
   "quals": [
@@ -19,7 +19,7 @@
   ],
   "exam": "iocl-mathura-apprentice-2026",
   "totalPosts": 59,
-  "summary": "UP की मथुरा रिफाइनरी में Apprentice की 59 Training Seat हैं। ये Fitter ITI, Instrumentation Diploma, B.Sc, B.A. और B.Com वालों के लिए हैं। यह Training है, नौकरी नहीं, और Notice के अनुसार Training के बाद IOCL पर नौकरी देने की कोई ज़िम्मेदारी नहीं है। Last Date 23 दिसंबर से बढ़कर 7 जनवरी 2027, शाम 5 बजे हो गई है। NAPS या NATS पर Apply करना और IOCL का Microsoft Form भरना, दोनों ज़रूरी हैं।",
+  "summary": "Mathura Refinery in UP has 59 training seats for apprentices. They are for people with a Fitter ITI, an Instrumentation Diploma, B.Sc, B.A. and B.Com. This is training, not a job, and according to the notice IOCL has no responsibility to give a job after it. The last date has moved from 23 December to 7 January 2027, 5 pm. You must do both: apply on NAPS or NATS, and fill in the Microsoft Form of IOCL.",
   "dates": {
     "applyStart": "2026-12-09",
     "applyEnd": "2027-01-07",
@@ -32,53 +32,53 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "9 दिसंबर 2026, सुबह 10:00 बजे"
+      "label": "Opening time of the form",
+      "text": "9 December 2026, 10:00 am"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "7 जनवरी 2027, शाम 5:00 बजे (पहले 23 दिसंबर 2026 थी, 22 दिसंबर के Addendum से बढ़ी)"
+      "label": "Closing time of the form",
+      "text": "7 January 2027, 5:00 pm (earlier it was 23 December 2026; the addendum of 22 December extended it)"
     },
     {
-      "label": "उम्र और Qualification किस दिन तक की गिनी जाएगी",
-      "text": "30 नवंबर 2026"
+      "label": "The day up to which age and qualification are counted",
+      "text": "30 November 2026"
     },
     {
-      "label": "Document Verification में बुलाए गए लोगों की List",
-      "text": "पहले Notice में 29 दिसंबर 2026 (संभावित)। Last Date बढ़ने के बाद की नई तारीख नहीं दी गई"
+      "label": "List of people called for document verification",
+      "text": "29 December 2026 (tentative) in the first notice. No new date has been given after the last date was extended"
     },
     {
       "label": "Document Verification",
-      "text": "पहले Notice में 5 और 6 जनवरी 2027 (संभावित)। Last Date बढ़ने के बाद की नई तारीख नहीं दी गई"
+      "text": "5 and 6 January 2027 (tentative) in the first notice. No new date has been given after the last date was extended"
     }
   ],
   "fees": [
     {
-      "label": "सभी वर्ग",
-      "amount": "Notice में Fee का ज़िक्र नहीं है"
+      "label": "All categories",
+      "amount": "The notice does not mention a fee"
     }
   ],
-  "feeNote": "Notice के 9 Page और Addendum में कहीं नहीं लिखा कि Fee लगेगी या नहीं लगेगी। कोई पैसा माँगे तो पहले रिफाइनरी के नंबर 0565-241-8153 पर पूछ लें। Notice में IOCL ने पैसा ऐंठने वाली एजेंसियों से सावधान रहने को भी कहा है।",
+  "feeNote": "Nowhere in the 9 pages of the notice or in the addendum is it written whether there is a fee or not. If someone asks you for money, first ask the refinery on 0565-241-8153. In the notice IOCL also warns people about agencies that try to extract money.",
   "age": {
     "asOn": "2026-11-30",
     "maxOn": "",
     "min": 18,
     "max": 24,
-    "note": "30 नवंबर 2026 को कम से कम 18 साल और ज़्यादा से ज़्यादा 24 साल (General और EWS)। Upper Age में छूट: SC को 5 साल और OBC (Non-Creamy Layer) को 3 साल, सिर्फ उनकी आरक्षित Seat पर। PwBD को 10 साल, उनकी Seat आरक्षित न हो तब भी। PwBD अगर SC हो तो 5 साल और, OBC (Non-Creamy Layer) हो तो 3 साल और, सिर्फ SC या OBC की आरक्षित Seat पर। ST के लिए उम्र की छूट Notice में नहीं लिखी है। OBC में Creamy Layer वालों को छूट नहीं है, वे General में Form भरें। उम्र के लिए सिर्फ 10वीं की Marksheet या Certificate माना जाएगा।"
+    "note": "On 30 November 2026 at least 18 years and at most 24 years (General and EWS). Upper age relaxation: SC 5 years and OBC (Non-Creamy Layer) 3 years, only on their reserved seats. PwBD 10 years, even if the seat is not reserved for them. If a PwBD candidate is SC, 5 more years, and if OBC (Non-Creamy Layer), 3 more years, only on a reserved SC or OBC seat. The notice writes no age relaxation for ST. OBC people in the Creamy Layer get no relaxation; they fill the form as General. For age only the 10th marksheet or certificate is accepted."
   },
   "tables": [
     {
-      "title": "किस Trade में कितनी Training Seat",
+      "title": "How many training seats in which trade",
       "head": [
         "Code",
         "Trade",
-        "कुल पद",
+        "Total posts",
         "General (UR)",
         "EWS",
         "SC",
         "ST",
         "OBC",
-        "PwBD (कुल के अंदर)"
+        "PwBD (inside the total)"
       ],
       "rows": [
         [
@@ -137,7 +137,7 @@
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "",
           "59",
           "26",
@@ -150,12 +150,12 @@
       ]
     },
     {
-      "title": "किस Trade के लिए क्या पढ़ाई, कितनी Training और कौन सा Portal",
+      "title": "What study, how much training and which portal for which trade",
       "head": [
         "Code",
         "Trade",
         "Qualification",
-        "कम से कम अंक",
+        "Minimum marks",
         "Training",
         "Portal"
       ],
@@ -163,105 +163,84 @@
         [
           "101",
           "Attendant Operator (Chemical Plant)",
-          "3 साल की B.Sc: Maths, Physics और Chemistry या Industrial Chemistry",
-          "50% (आरक्षित Seat पर SC को 45%)",
-          "12 महीने",
+          "3-year B.Sc: Maths, Physics and Chemistry or Industrial Chemistry",
+          "50% (45% for SC on a reserved seat)",
+          "12 months",
           "NAPS"
         ],
         [
           "102",
           "Fitter (Mechanical)",
-          "10वीं और Fitter Trade में कम से कम 2 साल का ITI",
-          "ITI में Pass (आगे कोई प्रतिशत नहीं)",
-          "12 महीने",
+          "10th and an ITI of at least 2 years in the Fitter trade",
+          "Pass in ITI (no percentage beyond that)",
+          "12 months",
           "NAPS"
         ],
         [
           "103",
           "Boiler (Mechanical)",
-          "3 साल की B.Sc: Maths, Physics और Chemistry या Industrial Chemistry",
-          "50% (आरक्षित Seat पर SC को 45%)",
-          "24 महीने",
+          "3-year B.Sc: Maths, Physics and Chemistry or Industrial Chemistry",
+          "50% (45% for SC on a reserved seat)",
+          "24 months",
           "NAPS"
         ],
         [
           "107",
           "Technician Apprentice (Instrumentation)",
-          "3 साल का Diploma: Instrumentation, Instrumentation & Electronics, Instrumentation & Control, या Applied Electronics and Instrumentation Engineering",
-          "50% (आरक्षित Seat पर SC और PwBD को 45%)",
-          "12 महीने",
+          "3-year Diploma: Instrumentation, Instrumentation & Electronics, Instrumentation & Control, or Applied Electronics and Instrumentation Engineering",
+          "50% (45% for SC and PwBD on a reserved seat)",
+          "12 months",
           "NATS"
         ],
         [
           "108",
           "Secretarial Assistant",
-          "3 साल की B.A., B.Sc या B.Com",
-          "50% (आरक्षित Seat पर SC और PwBD को 45%)",
-          "15 महीने",
+          "3-year B.A., B.Sc or B.Com",
+          "50% (45% for SC and PwBD on a reserved seat)",
+          "15 months",
           "NAPS"
         ]
       ]
     }
   ],
   "selection": [
-    "कोई लिखित Exam नहीं होगा, यह Notice में साफ लिखा है। Interview का ज़िक्र भी नहीं है।",
-    "Merit List उस पढ़ाई के प्रतिशत से बनेगी जो आपके Trade के लिए माँगी गई है। इसमें सभी साल या Semester के सभी विषयों के अंक जोड़े जाएँगे।",
-    "जो पहली बार Apprentice Training के लिए Form भर रहे हैं, उन्हें पहले मौका मिलेगा।",
-    "दो लोगों का प्रतिशत बराबर हो तो ज़्यादा उम्र वाला ऊपर रहेगा। जन्मतिथि भी एक हो तो जिसके 10वीं में ज़्यादा प्रतिशत हों, वह ऊपर रहेगा।",
-    "Merit List और Seat के हिसाब से लोग Document Verification में बुलाए जाएँगे। असली कागज़ और Self-Attested कॉपी, दोनों ले जानी होंगी।",
-    "इसके बाद Medical होगा। जो Fit पाए जाएँगे, सिर्फ वही लिए जाएँगे।",
-    "कागज़ और Medical दोनों सही निकलने पर Offer मिलेगा और Apprentice का करार Online दर्ज होगा।"
+    "There is no written exam; the notice says this clearly. It does not mention an interview either.",
+    "The merit list is made from the percentage in the study asked for your trade. The marks of all subjects of all years or semesters are added for it.",
+    "People who apply for apprentice training for the first time get the first chance.",
+    "If two people have the same percentage, the older one is placed higher. If the date of birth is also the same, the one with the higher percentage in 10th is placed higher.",
+    "People are called to document verification by the merit list and the seats. You have to take both the original papers and self-attested copies.",
+    "After this there is a medical. Only people who are found fit are taken.",
+    "If both the papers and the medical are fine, you get an offer and the apprentice contract is registered online."
   ],
   "howTo": [
-    "पहले एक Trade तय करें। एक से ज़्यादा Trade में Form भरने पर आपके सभी Form रद्द होंगे। B.Sc (Maths, Physics, Chemistry) वाले Code 101, 103 और 108 में से कोई एक ही चुनें।",
-    "www.iocl.com खोलें और \"What's New\" में \"Engagement of Apprentices at Mathura Refinery-2026-27-II\" दबाएँ। जो Page खुलेगा, उस पर नीचे जाकर इसी नाम वाला हिस्सा ढूँढें। उसी Page पर मथुरा रिफाइनरी की जून वाली पुरानी भर्ती भी है और उसका Microsoft Form अलग है, इसलिए नाम के अंत में \"2026-27-II\" ज़रूर देखें।",
-    "Code 101, 102, 103 और 108 वाले NAPS (apprenticeshipindia.gov.in) पर Registration करें। ऊपर के Menu में \"Opportunities\" खोलें (Notice में इसका नाम \"Apprenticeship Opportunities\" लिखा है)। Location में IOCL Mathura Refinery और फिर अपना Trade चुनकर Apply करें। मथुरा रिफाइनरी की NAPS ID: E12150900008।",
-    "Code 107 वाले NATS (nats.education.gov.in) पर \"Student\" और फिर \"Register\" दबाकर Registration करें। Login के बाद जो Page खुले (\"Dashboard\"), उस पर IOCL Mathura Refinery के विज्ञापन में Apply करें। मथुरा रिफाइनरी की NATS ID: NUPMTC000001।",
-    "Apply करने से पहले Profile में नाम, पढ़ाई, वर्ग और कुल प्रतिशत मिला लें। गलती हो तो सुधार NAPS या NATS के दफ्तर से होगा।",
-    "अब IOCL के उसी Page पर लौटें और \"Click here to submit additional information on MS forms-Mathura Refinery\" दबाएँ। यह Microsoft Form भरना ज़रूरी है। सिर्फ NAPS या NATS पर Apply करने से Form पूरा नहीं माना जाएगा।",
-    "Microsoft Form में वही Registration या Enrolment Number, ईमेल और मोबाइल नंबर लिखें जो NAPS या NATS पर दिया है। अंक CGPA या Grade में हों तो अपने Board, University या Institute के नियम से प्रतिशत निकालकर लिखें। यह Form एक ही बार भरें।",
-    "दोनों काम 7 जनवरी 2027 को शाम 5 बजे से पहले पूरे करें। डाक या किसी और तरीके से भेजा Form नहीं माना जाएगा।",
-    "NAPS या NATS के Registration का Print निकालकर रखें, यह Document Verification में देना होगा। Photo और Signature का Size Notice में नहीं दिया गया, वह Portal पर देखें।",
-    "ईमेल और www.iocl.com देखते रहें। आगे की सूचना सिर्फ Website, ईमेल और SMS से आएगी। Form में दिया ईमेल और मोबाइल नंबर पूरी Training तक चालू रखें।"
+    "First decide on one trade. If you apply in more than one trade, all your forms are cancelled. People with B.Sc (Maths, Physics, Chemistry) must choose only one of Code 101, 103 and 108.",
+    "Open www.iocl.com and press \"Engagement of Apprentices at Mathura Refinery-2026-27-II\" in \"What's New\". On the page that opens, go down and find the part with this same name. The same page also has the old June recruitment of Mathura Refinery, and its Microsoft Form is different, so be sure to check \"2026-27-II\" at the end of the name.",
+    "People with Code 101, 102, 103 and 108 register on NAPS (apprenticeshipindia.gov.in). Open \"Opportunities\" in the menu at the top (the notice calls it \"Apprenticeship Opportunities\"). Choose IOCL Mathura Refinery in Location, then your trade, and apply. NAPS ID of Mathura Refinery: E12150900008.",
+    "People with Code 107 register on NATS (nats.education.gov.in) by pressing \"Student\" and then \"Register\". On the page that opens after login (\"Dashboard\"), apply in the advertisement of IOCL Mathura Refinery. NATS ID of Mathura Refinery: NUPMTC000001.",
+    "Before you apply, check your name, education, category and total percentage in the profile. If there is a mistake, it is corrected by the NAPS or NATS office.",
+    "Now go back to the same IOCL page and press \"Click here to submit additional information on MS forms-Mathura Refinery\". You must fill in this Microsoft Form. Only applying on NAPS or NATS does not make the form complete.",
+    "In the Microsoft Form write the same registration or enrolment number, email and mobile number that you gave on NAPS or NATS. If your marks are in CGPA or grade, work out the percentage by the rule of your board, university or institute. Fill in this form only once.",
+    "Finish both before 5 pm on 7 January 2027. A form sent by post or in any other way is not accepted.",
+    "Take out a print of the NAPS or NATS registration and keep it; you have to give it at document verification. The notice does not give the size of the photo and signature; see it on the portal.",
+    "Keep watching your email and www.iocl.com. Further information comes only by website, email and SMS. Keep the email and mobile number given in the form working for the whole training."
   ],
   "documents": [
-    "10वीं का Certificate या Marksheet, जन्मतिथि के लिए",
-    "12वीं की Marksheet और Certificate (Notice की List में इनका भी नाम है)",
-    "ITI, Diploma या Degree की हर साल या Semester की Marksheet और आखिरी Certificate",
-    "CGPA या Grade मिला हो तो उसे प्रतिशत में बदलने का Certificate, University या Institute से",
-    "Principal का Certificate कि पढ़ाई Regular और Full-time थी और आपका आचरण अच्छा था। Marksheet पर Result की तारीख न हो तो वह तारीख भी इसमें लिखी हो",
-    "SC, ST, OBC (Non-Creamy Layer), EWS या PwBD का Certificate, जिस पर लागू हो। Format IOCL के उसी Page पर हैं। OBC और EWS वालों के लिए Declaration भी। OBC का Non-Creamy Layer वाला दर्जा 30 नवंबर 2026 को मान्य हो। EWS वाला Certificate उस दिन न हो तो Undertaking देना होगा",
-    "NAPS या NATS के Registration का Print, जिसमें आपकी जानकारी दिखे",
-    "Apprentice की शर्तें पूरी होने का Affidavit (Annexure A)। IOCL के Page पर इसके Format में Stamp Paper लिखा है, पर कितने रुपये का, यह नहीं दिया गया",
-    "एक असली Photo ID: Aadhaar Card, PAN Card, Voter ID, Driving License या Passport",
-    "चुने जाने पर Medical Fitness Certificate"
+    "10th certificate or marksheet, for the date of birth",
+    "12th marksheet and certificate (the list in the notice names these too)",
+    "Marksheet of every year or semester of the ITI, Diploma or degree, and the final certificate",
+    "If you have a CGPA or grade, a certificate from the university or institute that changes it into percentage",
+    "A certificate from the Principal that the study was regular and full-time and that your conduct was good. If the marksheet does not have the date of the result, that date must be written in this too",
+    "SC, ST, OBC (Non-Creamy Layer), EWS or PwBD certificate, if it applies to you. The formats are on the same IOCL page. Also a declaration for OBC and EWS people. The Non-Creamy Layer status of OBC must be valid on 30 November 2026. If you do not have the EWS certificate on that day, you have to give an undertaking",
+    "Print of the NAPS or NATS registration that shows your details",
+    "Affidavit that you meet the apprentice conditions (Annexure A). Its format on the IOCL page says stamp paper, but does not say of how many rupees",
+    "One original photo ID: Aadhaar card, PAN card, voter ID, driving licence or passport",
+    "If you are selected, a medical fitness certificate"
   ],
-  "body": "## पहले यह समझ लें\n- यह Apprentices Act के तहत Training है, नौकरी नहीं। Notice के शब्द: \"NO obligation to offer employment\"। Training पूरी करने के आधार पर नौकरी का दावा भी नहीं किया जा सकता।\n- Seat की संख्या अंतिम नहीं है। Notice के अनुसार हर वर्ग में यह घट या बढ़ सकती है।\n- नियम के अनुसार कुछ हालात में Training की अवधि बढ़ाई जा सकती है।\n- 59 का जोड़ Notice में नहीं छपा। पाँचों Trade की Seat जोड़कर हमने लिखा है।\n\n## बढ़ी हुई Last Date\n- पहले Notice में Last Date 23 दिसंबर 2026 थी। 22 दिसंबर के Addendum ने इसे 7 जनवरी 2027, शाम 5 बजे कर दिया। बाकी शर्तें वही हैं।\n- Addendum में \"online applications\" लिखा है, Microsoft Form का नाम अलग से नहीं है। पहले Notice में NAPS, NATS और Microsoft Form, सबकी Last Date एक ही थी। इसलिए हमने नई तारीख सबके लिए लिखी है।\n- पहले Notice में Document Verification 5 और 6 जनवरी को रखा गया था, यानी नई Last Date से पहले। Addendum में इसकी नई तारीख नहीं है। इसलिए ईमेल और IOCL का Page देखते रहें।\n\n## Qualification की बारीक शर्तें\n- पढ़ाई 30 नवंबर 2026 तक पास हो चुकी हो। जिनका Result बाकी था, वे Form नहीं भर सकते।\n- Diploma और Degree में सभी साल मिलाकर 50% अंक चाहिए। SC और PwBD को 45% की छूट सिर्फ उनकी आरक्षित Seat पर है। OBC, EWS और ST के लिए अंकों की छूट Notice में नहीं लिखी है।\n- ITI में सिर्फ Pass होना काफी है, पर ITI Regular, Full-time और NCVET या SCVT से मान्य हो।\n- 12वीं (Science) या ITI के बाद सीधे दूसरे साल में दाखिला लेकर किया Diploma भी चलेगा।\n- Branch या विषय वही हो जो Table में लिखा है। \"उसके बराबर\" वाली पढ़ाई का दावा नहीं माना जाएगा।\n\n## कौन Form नहीं भर सकता\n- जिनके पास B.E./B.Tech, MBA, CA, LLB, MCA या ऐसी कोई ऊँची Professional Degree है।\n- जो आगे की पढ़ाई कर रहे हैं और उसे Training शुरू होने तक पूरा कर लेंगे।\n- जिन्हें माँगी गई Qualification पाए 30 नवंबर 2026 को 5 साल पूरे हो चुके हों।\n- जिनकी पढ़ाई Part-time, Correspondence या Distance से हुई हो।\n- Engineering Degree, Diploma या Vocational Certificate वाले, जिनके पास पढ़ाई के बाद 1 साल या उससे ज़्यादा काम का अनुभव है।\n- जिनकी पुरानी Apprentice Training उनकी अपनी गलती से, यानी करार की शर्तें न मानने से बंद हुई थी।\n\n## पहले Apprentice कर चुके हैं तो\n- जिस Trade में अब Form भर रहे हैं, उससे अलग Trade में Training पूरी की हो तो Form भर सकते हैं, पर 30 नवंबर 2026 तक उसे पूरा हुए कम से कम 1 साल हो चुका हो।\n- सेहत, पैसे की तंगी, जगह बदलने, आने-जाने, Career बदलने या भाषा की दिक्कत से बीच में छोड़ी हो तो 30 नवंबर 2026 तक उसे छोड़े कम से कम 3 महीने हो चुके हों। महिलाओं के लिए यह इंतज़ार नहीं है।\n- कंपनी की गलती से बंद हुई हो तो कोई अंतर ज़रूरी नहीं है।\n- इनमें से हर हाल में पहली बार वालों को पहले मौका मिलेगा।\n\n## आरक्षण\n- Seat का बँटवारा UP के आरक्षण के हिसाब से है। ST की एक भी Seat नहीं है। SC की Seat खाली रहे तो वह ST को मिल सकती है।\n- PwBD सिर्फ Code 102, 107 और 108 की Seat पर Form भर सकते हैं। दिव्यांगता कम से कम 40% हो।\n- PwBD में ये लोग लिए जाएँगे: कम दिखना या न दिखना, कम सुनना या न सुनना, हाथ या पैर की दिव्यांगता, Dwarfism, Acid Attack पीड़ित, Cerebral Palsy, कुष्ठ से ठीक हुए लोग, या इनमें से एक से ज़्यादा। बाकी तरह की दिव्यांगता इस भर्ती में शामिल नहीं है।\n- SC, ST और PwBD को Document Verification में आने-जाने का Second Class का रेल किराया मिलेगा। इसके लिए टिकट दिखाना होगा और दूरी कम से कम 30 किलोमीटर होनी चाहिए।\n\n## Stipend, छुट्टी और रहना\n- Stipend Apprentices Act और IOCL के नियम से मिलेगा। कितने रुपये, यह Notice में नहीं दिया गया।\n- रहने की जगह या HRA नहीं मिलेगा।\n- 32 दिन की General Leave, हर तीन महीने में 8 दिन के हिसाब से। Casual Leave साल में 12 दिन। जो छुट्टी नहीं ली, वह Training खत्म होते ही खत्म हो जाएगी।\n- दुर्घटना बीमा मिलेगा। Code 101, 102, 103 और 107 वालों को जहाँ ज़रूरत हो वहाँ Safety Shoes और Helmet मिलेंगे। Notice में Training के बाद लौटाने की बात भी लिखी है।\n\n## Medical में क्या देखेंगे\n- लंबाई कम से कम 137 cm, वज़न कम से कम 25.4 kg और सीने का फुलाव कम से कम 3.8 cm। इनमें कमी हो तब भी सरकारी डॉक्टर (Assistant Surgeon से नीचे नहीं) लिखकर Fit बता दे तो लिया जा सकता है।\n- Blood Pressure 140/85 से ऊपर न हो और उसका ऊपर वाला अंक (Systolic) 100 से नीचे न हो। सुनने की मशीन की अनुमति नहीं है।\n- नज़र और बाकी जाँच के मानक IOCL के Medical वाले PDF में हैं। उसका Link नीचे है।\n\n## क्या बताना ज़रूरी है\n- कोई बीमारी या शरीर की कमी हो तो Form के समय ही बतानी है।\n- पहले किसी रिफाइनरी या सरकारी कंपनी (PSU) के Medical में Unfit हुए हों तो कारण के साथ बताएँ।\n- कभी गिरफ़्तारी, मुकदमा, हिरासत, जुर्माना या सज़ा हुई हो, या किसी Public Service Commission ने Exam से रोका हो, तो वह भी बताना होगा।\n- गलत जानकारी निकली तो चयन किसी भी समय रद्द हो सकता है।\n\n## पूछना हो तो\n- मथुरा रिफाइनरी का फोन नंबर 0565-241-8153 है। ईमेल का पता Notice के Page 8 पर है।",
-  "en": {
-    "title": "IOCL Mathura Refinery Apprentice 2026: 59 training seats, last date 7 January 2027",
-    "org": "Indian Oil Corporation Limited (IOCL), Mathura Refinery",
-    "lead": "Mathura Refinery in UP has 59 training seats for apprentices with a Fitter ITI, an Instrumentation Diploma, B.Sc, B.A. or B.Com. This is training, not a job, and according to the notice IOCL has no responsibility to give a job after it. The last date has moved from 23 December to 7 January 2027, 5 pm. You must do both: apply on NAPS or NATS, and fill in the Microsoft Form of IOCL.",
-    "points": [
-      "Seats by trade: Attendant Operator (code 101) 8, Fitter (102) 11, Boiler (103) 13, Technician Apprentice Instrumentation (107) 14 and Secretarial Assistant (108) 13. Training is 12 months, but 24 months for Boiler and 15 months for Secretarial Assistant. We added up the total of 59 ourselves; it is not printed in the notice. The seats in each category can go up or down. There is no ST seat, but an SC seat that stays vacant can go to ST.",
-      "Codes 101 and 103: 3-year B.Sc with Maths, Physics and Chemistry or Industrial Chemistry. Code 102: 10th and a Fitter ITI of at least 2 years. Code 107: 3-year Diploma in Instrumentation, Instrumentation & Electronics, Instrumentation & Control, or Applied Electronics and Instrumentation Engineering (direct second-year entry after 12th Science or ITI is OK). Code 108: 3-year B.A., B.Sc or B.Com. A claim of an equivalent subject is not accepted.",
-      "A diploma or degree needs 50% marks over all years together. 45% is enough only on a reserved seat: for SC in codes 101, 103, 107 and 108, and for PwBD (persons with disabilities) in codes 107 and 108. No relaxation in marks is written for OBC, EWS and ST. For the ITI a pass is enough, but it must be regular, full-time and recognised by NCVET or SCVT. You must have passed by 30 November 2026; those whose result was pending cannot apply.",
-      "Age on 30 November 2026: 18 to 24 years for General and EWS. SC get 5 years and OBC (Non-Creamy Layer) 3 years, only on their reserved seats. PwBD get 10 years even if the seat is not reserved for them; PwBD who are SC get 5 more and OBC (Non-Creamy Layer) 3 more, only on a reserved SC or OBC seat. No relaxation is written for ST. OBC of the creamy layer get none and must apply as General.",
-      "Neither the notice nor the addendum says whether there is a fee or not. If someone asks you for money, first ask the refinery on 0565-241-8153. In the notice IOCL also warns people about agencies that try to extract money.",
-      "There is no written exam, and the notice does not mention an interview. The merit list is made from your percentage in the qualification asked for your trade, counting all subjects of all years or semesters. People applying for apprentice training for the first time get the first chance. If the percentage is equal, the older candidate is ahead. Then come document verification and a medical; only those found fit are taken.",
-      "Choose one trade only: if you apply in more than one, all your forms are cancelled. On www.iocl.com open \"What's New\" and \"Engagement of Apprentices at Mathura Refinery-2026-27-II\". Check the ending \"2026-27-II\", because an older recruitment with a different Microsoft Form is on the same page. Codes 101, 102, 103 and 108 register and apply on NAPS (apprenticeshipindia.gov.in), code 107 on NATS (nats.education.gov.in).",
-      "Then go back to the same IOCL page and fill in the Microsoft Form, only once. Without it your application is not complete. Give the same registration or enrolment number, email and mobile number as on NAPS or NATS. Finish both before 5 pm on 7 January 2027; a form sent by post or in any other way is not accepted. The size of the photo and signature is not in the notice; see it on the portal.",
-      "For document verification take originals and self-attested copies: 10th and 12th marksheets and certificates, all marksheets and the final ITI, diploma or degree certificate, a Principal's certificate (study regular and full-time, good conduct), the NAPS or NATS print, the affidavit (Annexure A) and a photo ID. Where they apply: category and CGPA conversion certificates. The Non-Creamy Layer status of OBC must be valid on 30 November 2026.",
-      "You cannot apply if you have a B.E./B.Tech, MBA, CA, LLB, MCA or a similar higher professional degree; if 5 years or more had passed by 30 November 2026 since you got the required qualification; if you studied part-time, by correspondence or distance; if you have an engineering degree, diploma or vocational certificate and then 1 year or more of work experience; or if you are in higher studies that will be complete by the start of the training.",
-      "Been an apprentice before? If you completed training in a trade other than the one you want now, at least 1 year must have passed by 30 November 2026. If you left midway because of health, money, moving, travel, career change or language, at least 3 months must have passed; women need not wait. If the company was at fault, no gap is needed. If it was stopped by your own fault, that is, for breaking the contract terms, you cannot apply.",
-      "PwBD can apply only for seats in codes 102, 107 and 108, with a disability of at least 40%. These are included: low vision or blindness, hard of hearing or deafness, disability of the hand or leg, dwarfism, acid attack victims, cerebral palsy, people cured of leprosy, or more than one of these. Other kinds of disability are not included in this recruitment.",
-      "The stipend follows the Apprentices Act and the rules of IOCL, but the notice does not give the amount. There is no accommodation or HRA. The medical needs a height of at least 137 cm, weight of at least 25.4 kg and chest expansion of at least 3.8 cm. If yours is less, you may still be taken if a government doctor (not below Assistant Surgeon) certifies in writing that you are fit. A hearing aid is not allowed.",
-      "The first notice had document verification on 5 and 6 January 2027 (tentative), which is before the new last date. No new date has been given, so watch your email and www.iocl.com. The notice does not ask you to be a resident of any state or district. The seats are divided by the reservation of UP, and it does not say separately whether SC or OBC of another state get a reserved seat; ask the refinery before you fill in the form."
-    ]
-  },
+  "body": "## Understand this first\n- This is training under the Apprentices Act, not a job. The words of the notice: \"NO obligation to offer employment\". You cannot claim a job on the basis of completing the training either.\n- The number of seats is not final. According to the notice it can go down or up in each category.\n- By the rules, the training period can be extended in some situations.\n- The total of 59 is not printed in the notice. We added up the seats of all five trades.\n\n## Extended last date\n- In the first notice the last date was 23 December 2026. The addendum of 22 December made it 7 January 2027, 5 pm. The other conditions are the same.\n- The addendum says \"online applications\"; it does not name the Microsoft Form separately. In the first notice, NAPS, NATS and the Microsoft Form all had the same last date. So we have written the new date for all of them.\n- The first notice had document verification on 5 and 6 January, that is, before the new last date. The addendum gives no new date for it. So keep watching your email and the IOCL page.\n\n## Fine points of the qualification\n- You must have passed the study by 30 November 2026. People whose result was pending cannot apply.\n- A Diploma or degree needs 50% marks over all years together. The relaxation to 45% for SC and PwBD is only on their reserved seats. The notice writes no relaxation in marks for OBC, EWS and ST.\n- For the ITI a pass alone is enough, but the ITI must be regular, full-time and recognised by NCVET or SCVT.\n- A Diploma done by direct entry in the second year after 12th (Science) or ITI is also accepted.\n- The branch or subject must be the one written in the table. A claim of study \"equivalent to it\" is not accepted.\n\n## Who cannot apply\n- People who have a B.E./B.Tech, MBA, CA, LLB, MCA or a similar higher professional degree.\n- People who are in higher studies and will complete them by the start of the training.\n- People for whom 5 years had passed on 30 November 2026 since they got the required qualification.\n- People who studied part-time, by correspondence or distance.\n- People with an engineering degree, Diploma or vocational certificate who have 1 year or more of work experience after the study.\n- People whose earlier apprentice training was stopped by their own fault, that is, for not following the contract terms.\n\n## If you have been an apprentice before\n- If you completed training in a trade other than the one you want now, you can apply, but at least 1 year must have passed since then by 30 November 2026.\n- If you left midway because of health, lack of money, moving, travel, career change or a language problem, at least 3 months must have passed since you left by 30 November 2026. Women do not have this wait.\n- If it was stopped by the fault of the company, no gap is needed.\n- In all these cases, first-time people get the first chance.\n\n## Reservation\n- The seats are divided by the reservation of UP. There is not even one ST seat. If an SC seat stays empty, it can go to ST.\n- PwBD can apply only for seats in Code 102, 107 and 108. The disability must be at least 40%.\n- These people are taken under PwBD: low vision or blindness, hard of hearing or deafness, disability of the hand or leg, dwarfism, acid attack victims, cerebral palsy, people cured of leprosy, or more than one of these. Other kinds of disability are not included in this recruitment.\n- SC, ST and PwBD get second class rail fare for coming to document verification. For this you have to show the ticket, and the distance must be at least 30 kilometres.\n\n## Stipend, leave and stay\n- The stipend follows the Apprentices Act and the rules of IOCL. The notice does not say how many rupees.\n- There is no place to live and no HRA.\n- 32 days of General Leave, at 8 days for every three months. Casual Leave of 12 days a year. Leave that you do not take ends as soon as the training ends.\n- You get accident insurance. People with Code 101, 102, 103 and 107 get safety shoes and a helmet where needed. The notice also speaks of returning them after the training.\n\n## What the medical looks at\n- Height at least 137 cm, weight at least 25.4 kg and chest expansion at least 3.8 cm. Even if you fall short, you can be taken if a government doctor (not below Assistant Surgeon) gives in writing that you are fit.\n- Blood pressure must not be above 140/85, and its upper number (systolic) must not be below 100. A hearing aid is not allowed.\n- The standards for eyesight and other checks are in the medical PDF of IOCL. Its link is below.\n\n## What you must tell\n- If you have any illness or physical defect, you must tell it at the time of the form itself.\n- If you were found unfit before in the medical of any refinery or government company (PSU), tell it with the reason.\n- If you were ever arrested, prosecuted, held, fined or punished, or if any Public Service Commission barred you from an exam, you have to tell that too.\n- If information turns out to be wrong, the selection can be cancelled at any time.\n\n## If you want to ask\n- The phone number of Mathura Refinery is 0565-241-8153. The email address is on page 8 of the notice.",
   "links": [
     {
       "kind": "apply",
-      "label": "Apply Online: IOCL का Page, \"Mathura Refinery-2026-27-II\" वाला हिस्सा",
+      "label": "Apply Online: IOCL page, part \"Mathura Refinery-2026-27-II\"",
       "url": "https://www.iocl.com/apprenticeships",
       "from": ""
     },
@@ -273,96 +252,96 @@
     },
     {
       "kind": "login",
-      "label": "NATS Portal: Student Register और Login (Code 107)",
+      "label": "NATS portal: student register and login (Code 107)",
       "url": "https://nats.education.gov.in/student_type.php",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "Last Date बढ़ने का Addendum, English (PDF, 1 Page)",
+      "label": "Addendum that extended the last date, English (PDF, 1 page)",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/bc334300ac644b23abc8e3954c4f2580.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 9 Page)",
+      "label": "Full notice, English (PDF, 9 pages)",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/bcf78db881564b4dab66419f79a9a5e1.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Medical के मानक और Form (PDF, 11 Page)",
+      "label": "Medical standards and form (PDF, 11 pages)",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/79ee8a14849f44deb82b32441f7cb272.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Affidavit का Format, Annexure A (PDF, 1 Page)",
+      "label": "Affidavit format, Annexure A (PDF, 1 page)",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/95c01214b8394e379308e152b92c4331.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "IOCL की Website",
+      "label": "IOCL website",
       "url": "https://www.iocl.com/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "Training के बाद IOCL में नौकरी मिलेगी?",
-      "a": "Notice में इसका कोई वादा नहीं है। उसमें लिखा है कि Training पूरी होने पर IOCL पर नौकरी देने की ज़िम्मेदारी नहीं है और Apprentice इस आधार पर नौकरी का हक नहीं माँग सकता।"
+      "q": "Will I get a job in IOCL after the training?",
+      "a": "The notice makes no promise of this. It says that IOCL has no responsibility to give a job when the training is complete, and an apprentice cannot ask for a job as a right on this basis."
     },
     {
-      "q": "क्या बिहार या UP के दूसरे जिलों के लोग भर सकते हैं?",
-      "a": "Notice में किसी राज्य या जिले का निवासी होने की शर्त नहीं लिखी है। Seat का बँटवारा UP के आरक्षण के हिसाब से है। दूसरे राज्य के SC या OBC वालों को आरक्षित Seat मिलेगी या नहीं, यह Notice में अलग से नहीं दिया गया। Form से पहले 0565-241-8153 पर पूछ लें।"
+      "q": "Can people from Bihar or other districts of UP apply?",
+      "a": "The notice writes no condition that you must be a resident of any state or district. The seats are divided by the reservation of UP. The notice does not say separately whether SC or OBC people of another state get a reserved seat. Ask on 0565-241-8153 before the form."
     },
     {
-      "q": "पहले Notice में Document Verification 5 जनवरी को था। Form की Last Date क्या है?",
-      "a": "Form की Last Date 7 जनवरी 2027, शाम 5 बजे है। 5 और 6 जनवरी की तारीख पहले Notice की थी और संभावित थी। Last Date बढ़ने के बाद नई तारीख अभी नहीं दी गई है।"
+      "q": "In the first notice document verification was on 5 January. What is the last date of the form?",
+      "a": "The last date of the form is 7 January 2027, 5 pm. The dates of 5 and 6 January were from the first notice and were tentative. No new date has been given yet after the last date was extended."
     },
     {
-      "q": "मैंने B.Sc के बाद B.Tech या MCA किया है। क्या मैं भर सकता हूँ?",
-      "a": "नहीं। B.E./B.Tech, MBA, CA, LLB, MCA या ऐसी ऊँची Professional Degree वाले Form नहीं भर सकते। चुने जाने के समय इस बारे में Declaration भी लिया जाएगा।"
+      "q": "I have done a B.Tech or MCA after B.Sc. Can I apply?",
+      "a": "No. People with a B.E./B.Tech, MBA, CA, LLB, MCA or a similar higher professional degree cannot apply. A declaration about this is also taken at the time of selection."
     },
     {
-      "q": "NAPS पर Apply कर दिया है। क्या Microsoft Form भी भरना होगा?",
-      "a": "हाँ। Notice में लिखा है कि पहले NAPS या NATS पर Apply और फिर Microsoft Form, दोनों पूरे करने पर ही Form पर विचार होगा। दोनों जगह Registration Number, ईमेल और मोबाइल नंबर एक ही होने चाहिए।"
+      "q": "I have applied on NAPS. Do I have to fill in the Microsoft Form too?",
+      "a": "Yes. The notice says that the form is considered only when you complete both, first applying on NAPS or NATS and then the Microsoft Form. The registration number, email and mobile number must be the same in both places."
     }
   ],
   "sources": [
     {
-      "name": "IOCL मथुरा रिफाइनरी का Notice MR/HR/APP2/2026-27",
+      "name": "IOCL Mathura Refinery notice MR/HR/APP2/2026-27",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/bcf78db881564b4dab66419f79a9a5e1.pdf",
       "date": "2026-12-09"
     },
     {
-      "name": "IOCL मथुरा रिफाइनरी का Addendum (Last Date बढ़ी)",
+      "name": "IOCL Mathura Refinery addendum (last date extended)",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/bc334300ac644b23abc8e3954c4f2580.pdf",
       "date": "2026-12-22"
     },
     {
-      "name": "IOCL का Apprenticeships Page",
+      "name": "IOCL Apprenticeships page",
       "url": "https://www.iocl.com/apprenticeships",
       "date": ""
     },
     {
-      "name": "IOCL के Medical के मानक और Form",
+      "name": "IOCL medical standards and form",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/79ee8a14849f44deb82b32441f7cb272.pdf",
       "date": ""
     },
     {
-      "name": "IOCL का Affidavit Format (Annexure A)",
+      "name": "IOCL affidavit format (Annexure A)",
       "url": "https://iocl.com/admin/img/Apprenticeships/Files/95c01214b8394e379308e152b92c4331.pdf",
       "date": ""
     },
     {
-      "name": "NAPS Portal का Candidate Page",
+      "name": "Candidate page of the NAPS portal",
       "url": "https://www.apprenticeshipindia.gov.in/candidate-login",
       "date": ""
     },
     {
-      "name": "NATS Portal का Student Page",
+      "name": "Student page of the NATS portal",
       "url": "https://nats.education.gov.in/student_type.php",
       "date": ""
     }

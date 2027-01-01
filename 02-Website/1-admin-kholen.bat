@@ -8,15 +8,15 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-rem Too old to run the panel at all (before Node.js 21; --import itself ends with 9), or older than 24.7 with a login made by a newer one.
-node --import ./src/lib/black-window.mjs -e "var a='';try{a=JSON.parse(require('fs').readFileSync('data/admin.json','utf8')).cost.alg}catch(e){}process.exit(typeof Object.groupBy!='function'||(a=='argon2id'&&!require('crypto').argon2)?9:0)" >nul 2>nul
+rem Too old to run the panel at all (before Node.js 21), or older than 24.7 with a login made by a newer one.
+node -e "var a='';try{a=JSON.parse(require('fs').readFileSync('data/admin.json','utf8')).cost.alg}catch(e){}process.exit(typeof Object.groupBy!='function'||(a=='argon2id'&&!require('crypto').argon2)?9:0)" >nul 2>nul
 if errorlevel 9 (
-  echo Is computer ka Node.js purana hai, isliye panel nahin khul sakta.
-  echo https://nodejs.org se naya LTS version lagayen, phir yah file dobara kholen.
-  echo Aapki posts aur login surakshit hain.
+  echo Node.js on this computer is old, so the panel cannot open.
+  echo Install the new LTS version from https://nodejs.org, then open this file again.
+  echo Your posts and your login are safe.
   pause
   exit /b 1
 )
-title Admin Panel - is window ko khula rakhen
-node --import ./src/lib/black-window.mjs admin/server.mjs --open
+title Admin Panel - keep this window open
+node admin/server.mjs --open
 pause

@@ -65,7 +65,7 @@ export function packedServer(dir) {
 }
 
 export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = EDGE, pages = null } = {}) {
-  if (!browser) throw new Error('Edge या Chrome नहीं मिला');
+  if (!browser) throw new Error('Edge or Chrome was not found');
   // Of the posts the heaviest one is opened: if that is quick enough, all are.
   const size = (d) => statSync(join(dir, d.name, 'index.html')).size,
     post = readdirSync(dir, { withFileTypes: true })
@@ -79,10 +79,10 @@ export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = ED
   const list =
     pages ??
     [
-      ['होम', '/'],
-      ['सभी भर्तियाँ', '/sabhi-bharti/'],
-      ...(post ? [['सबसे भारी पोस्ट', `/${post}/`]] : []),
-      ['राज्य का पेज', '/state/bihar/'],
+      ['home', '/'],
+      ['All jobs', '/sabhi-bharti/'],
+      ...(post ? [['heaviest post', `/${post}/`]] : []),
+      ['page of a state', '/state/bihar/'],
     ].filter(([, p]) => existsSync(join(dir, p, 'index.html')));
   const srv = packedServer(dir);
   await new Promise((r) => {
@@ -109,7 +109,7 @@ export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = ED
   try {
     const ws = await new Promise((ok, no) => {
       let t = '';
-      const late = setTimeout(() => no(new Error('ब्राउज़र नहीं खुला')), 20000);
+      const late = setTimeout(() => no(new Error('the browser did not open')), 20000);
       edge.stderr.on('data', (d) => {
         t += d;
         const m = /ws:\/\/[^\s]+/.exec(t);
@@ -246,13 +246,13 @@ export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = ED
     const [answer, key, touch] = work.length ? [0, 1, 2].map((k) => mid(work.map((x) => x[k]))) : [0, 0, 0],
       bad = [
         ...rows.flatMap((r) => [
-          r.main > LIMITS.main && `${r.name}: मुख्य बात ${Math.round(r.main)} ms में दिखी`,
-          r.moves > LIMITS.moves && `${r.name}: पेज खुलते समय हिलता है (${r.moves.toFixed(2)})`,
-          r.kb > LIMITS.kb && `${r.name}: ${Math.round(r.kb)} KB, बहुत भारी`,
+          r.main > LIMITS.main && `${r.name}: main thing seen after ${Math.round(r.main)} ms`,
+          r.moves > LIMITS.moves && `${r.name}: the page moves while it opens (${r.moves.toFixed(2)})`,
+          r.kb > LIMITS.kb && `${r.name}: ${Math.round(r.kb)} KB, too heavy`,
         ]),
-        key > LIMITS.touch && `खोज में अक्षर ${Math.round(key)} ms बाद दिखता है`,
-        touch > LIMITS.touch && `छँटाई का बटन ${Math.round(touch)} ms बाद जवाब देता है`,
-        answer > 3000 && `पहली खोज का जवाब ${answer === Infinity ? 'आया ही नहीं' : Math.round(answer) + ' ms बाद आया'}`,
+        key > LIMITS.touch && `a letter in the search is seen after ${Math.round(key)} ms`,
+        touch > LIMITS.touch && `the filter button answers after ${Math.round(touch)} ms`,
+        answer > 3000 && `the answer of the first search ${answer === Infinity ? 'did not come at all' : 'came after ' + Math.round(answer) + ' ms'}`,
       ].filter(Boolean);
     return { rows, answer, key, touch, bad };
   } finally {
@@ -263,14 +263,14 @@ export async function speed({ dir = join(ROOT, 'dist'), visits = 3, browser = ED
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const r = await speed(process.argv[2] ? { dir: process.argv[2] } : {});
-  console.log('सस्ते फोन और धीमे 4G पर (नकली, इसी कंप्यूटर पर नापा):\n');
+  console.log('On a cheap phone and slow 4G (imitated, measured on this computer):\n');
   for (const x of r.rows)
     console.log(
-      `${x.name}: मुख्य बात ${(x.main / 1000).toFixed(1)} सेकंड में, हिलना ${x.moves.toFixed(2)}, ${Math.round(x.kb)} KB, ${x.files} फाइलें`,
+      `${x.name}: main thing in ${(x.main / 1000).toFixed(1)} seconds, movement ${x.moves.toFixed(2)}, ${Math.round(x.kb)} KB, ${x.files} files`,
     );
   console.log(
-    `सूची में पहली खोज: आखिरी अक्षर के ${(r.answer / 1000).toFixed(1)} सेकंड बाद जवाब। अक्षर ${Math.round(r.key)} ms में, छँटाई का बटन ${Math.round(r.touch)} ms में।`,
+    `First search in the list: answer ${(r.answer / 1000).toFixed(1)} seconds after the last letter. A letter in ${Math.round(r.key)} ms, the filter button in ${Math.round(r.touch)} ms.`,
   );
-  console.log(r.bad.length ? '\nध्यान दें:\n' + r.bad.map((x) => '  - ' + x).join('\n') : '\nसब सीमा के अंदर है।');
+  console.log(r.bad.length ? '\nLook at these:\n' + r.bad.map((x) => '  - ' + x).join('\n') : '\nEverything is within the limits.');
   setTimeout(() => process.exit(r.bad.length ? 1 : 0), 900);
 }

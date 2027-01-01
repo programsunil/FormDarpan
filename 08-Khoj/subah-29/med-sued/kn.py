@@ -12,7 +12,8 @@ for f in sys.argv[1:]:
         if d and d<"2026-10-25": continue
         if not d: continue
         after=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",b[m.end():m.end()+900]))).strip()[:160] if d and len(t)<25 else ""
-        if re.search(r"quotation|tender|admission|seat |fellowship|ದರಪಟ್ಟಿ|ಟೆಂಡರ್|ಪ್ರವೇಶ",t,re.I): continue
+        # Escaped Kannada: rate list, tender, admission
+        if re.search(r"quotation|tender|admission|seat |fellowship|\u0ca6\u0cb0\u0caa\u0c9f\u0ccd\u0c9f\u0cbf|\u0c9f\u0cc6\u0c82\u0ca1\u0cb0\u0ccd|\u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",t,re.I): continue
         k=(u,)
         if k in seen: continue
         seen.add(k); print(d,"|",t[:230],"|",after,"|",urllib.parse.unquote(u)[:190] if not d else u[:260])

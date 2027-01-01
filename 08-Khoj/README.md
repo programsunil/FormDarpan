@@ -1,13 +1,13 @@
-# 08-Khoj: भर्ती खोजने के औज़ार और कच्चा डेटा
+# 08-Khoj: Tools To Find Recruitments, And Raw Data
 
-यह फोल्डर Claude के काम का है। साइट इससे नहीं चलती और इसकी कोई चीज़ ऑनलाइन नहीं जाती। इसे मिटाने से साइट पर असर नहीं पड़ेगा, पर अगली बार खोज नए सिरे से करनी होगी।
+This Folder Is For The Work Of Claude. The Site Does Not Run From It And Nothing In It Goes Online. Deleting It Does Not Affect The Site, But The Next Search Would Have To Start From The Beginning.
 
-- `zila/crawl2.mjs`: सभी 789 जिलों की सरकारी साइटें हर भाषा में पढ़ता है और नए नोटिस निकालता है।
-- `render.mjs`: जो सरकारी साइटें साधारण प्रोग्राम को खाली दिखती हैं, उन्हें ब्राउज़र की तरह पढ़ता है। कैप्चा, रोक या खराब सुरक्षा प्रमाणपत्र पर रुक जाता है।
-- `bharti/RULES.md`, `bharti/RULES-LOW.md`: भर्ती लिखने और जाँचने के नियम।
-- `bharti/<समूह>/found.json`: हर टीम की खोजी भर्तियाँ। `bharti/p/`: दूसरी जाँच की खेपें और उनका हिसाब।
-- `bharti/final.mjs`: दोनों जाँच पास कर चुकी भर्तियों से साइट की सूची बनाता है।
-- `bharti/hosts/proved.json`: कौन-सी साइट किस सरकारी संस्था की है, सबूत के साथ।
-- `kabza.mjs`: जिन साइटों पर हम लिंक देते हैं, उनका पहला पन्ना खोलकर देखता है कि कोई साइट किसी और के हाथ में तो नहीं गई। महीने में एक बार चलाएँ।
-- `ijazat.mjs`: हर साइट के लिंक वाले नियम पढ़ता है और बताता है कि किससे पहले पूछना है। नई साइट जुड़ने पर चलाएँ।
-- `bharti/pata.py`, `bharti/pata-png.py`, `bharti/pata2.py`: जिस भर्ती के नोट में लिखा है कि फॉर्म का पता नोटिस में है, उसे नोटिस से मिलाते हैं। स्कैन वाले पन्ने Windows का अपना टेक्स्ट-पाठक पढ़ता है (`bharti/ocr-command.txt`); जो साफ न हों, उन्हें आँख से देखें।
+- `zila/crawl2.mjs`: Reads The Official Sites Of All 789 Districts In Every Language And Picks Out New Notices.
+- `render.mjs`: Reads Like A Browser Those Official Sites That Look Empty To A Simple Program. It Stops At A Captcha, A Block Or A Bad Security Certificate.
+- `bharti/RULES.md`, `bharti/RULES-LOW.md`: Rules For Writing And Checking A Recruitment.
+- `bharti/<group>/found.json`: The Recruitments Found By Each Team. `bharti/p/`: Batches Of The Second Check And Their Records.
+- `bharti/final.mjs`: Makes The List For The Site From The Recruitments That Passed Both Checks.
+- `bharti/hosts/proved.json`: Which Site Belongs To Which Government Body, With Proof.
+- `kabza.mjs`: Opens The First Page Of The Sites We Link To And Sees That No Site Has Gone Into Someone Else's Hands. Run It Once A Month.
+- `ijazat.mjs`: Reads The Link Rules Of Every Site And Tells Whom To Ask First. Run It When A New Site Is Added.
+- `bharti/pata.py`, `bharti/pata-png.py`, `bharti/pata2.py`: For A Recruitment Whose Note Says That The Form Address Is In The Notice, They Match It With The Notice. Scanned Pages Are Read By The Text Reader Of Windows (`bharti/ocr-command.txt`). Look By Eye At The Ones That Are Not Clear.

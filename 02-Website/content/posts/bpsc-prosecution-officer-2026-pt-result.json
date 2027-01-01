@@ -5,16 +5,16 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "BPSC Prosecution Officer PT Result 2026: 3,175 पास, देखें Cut Off",
-  "titleHi": "अभियोजन पदाधिकारी, प्रारंभिक परीक्षा (विज्ञापन 13/2026)",
+  "title": "BPSC Prosecution Officer PT Result 2026: 3,175 passed, see the Cut Off",
+  "subtitle": "Prosecution Officer, preliminary exam (advertisement 13/2026)",
   "shortTitle": "BPSC Prosecution Officer PT Result",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "13/2026",
   "state": "bihar",
   "quals": [],
   "exam": "bpsc-prosecution-officer-2026",
   "totalPosts": null,
-  "summary": "BPSC अभियोजन पदाधिकारी (विज्ञापन 13/2026) की प्रारंभिक परीक्षा का Result 19 नवंबर 2026 को आया। 23,218 उम्मीदवार बैठे थे और 3,175 मुख्य परीक्षा के लिए पास हुए। सभी वर्गों का Cut Off यहाँ है।",
+  "summary": "The preliminary exam (PT) result of BPSC Prosecution Officer (advertisement 13/2026) came on 19 November 2026. 23,218 candidates sat the exam and 3,175 passed for the main exam. The cut off of all categories is given here.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -37,15 +37,15 @@
   },
   "tables": [
     {
-      "title": "PT का Cut Off",
+      "title": "PT Cut Off",
       "head": [
-        "वर्ग",
+        "Category",
         "Cut Off",
-        "महिला का Cut Off"
+        "Cut Off for women"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "169.50",
           "169.00"
         ],
@@ -65,56 +65,56 @@
           "85.00"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग (EBC)",
+          "Extremely Backward Class (EBC)",
           "126.00",
           "118.50"
         ],
         [
-          "पिछड़ा वर्ग (BC)",
+          "Backward Class (BC)",
           "153.00",
           "148.00"
         ],
         [
-          "पिछड़े वर्ग की महिलाएँ (BCL)",
+          "Women of backward classes (BCL)",
           "-",
           "140.00"
         ],
         [
-          "दृष्टि दिव्यांग (VI)",
+          "Visual disability (VI)",
           "80.50",
           "-"
         ],
         [
-          "मूक-बधिर (DD)",
+          "Deaf-mute (DD)",
           "80.00",
           "-"
         ],
         [
-          "चलने में दिव्यांग (OH)",
+          "Disability in walking (OH)",
           "109.50",
           "-"
         ],
         [
-          "मनोविकार या बहु दिव्यांग (MD)",
+          "Mental disorder or multiple disability (MD)",
           "81.33",
           "-"
         ],
         [
-          "स्वतंत्रता सेनानी के पोता-पोती, नाती-नतीनी",
+          "Grandchildren of freedom fighters",
           "80.00",
           "-"
         ]
       ]
     },
     {
-      "title": "किस वर्ग के कितने पास हुए",
+      "title": "How many passed in each category",
       "head": [
-        "वर्ग",
-        "पास"
+        "Category",
+        "Passed"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "1,403"
         ],
         [
@@ -138,11 +138,11 @@
           "258"
         ],
         [
-          "पिछड़े वर्ग की महिलाएँ",
+          "Women of backward classes",
           "42"
         ],
         [
-          "कुल",
+          "Total",
           "3,175"
         ]
       ]
@@ -150,32 +150,17 @@
   ],
   "selection": [],
   "howTo": [
-    "नीचे की PDF खोलें।",
-    "यह PDF स्कैन की हुई तस्वीर है। इसमें Ctrl + F या खोज से नंबर नहीं मिलेगा, भले ही आप पास हों।",
-    "रोल नंबर छोटे से बड़े क्रम में हैं। हर Page का पहला और आखिरी नंबर देखकर अपना Page पकड़ें, फिर आँख से खोजें।",
-    "अंक पत्र बाद में आपके BPSC Login में आएगा।"
+    "Open the PDF below.",
+    "This PDF is a scanned picture. Ctrl + F or search will not find your number in it, even if you have passed.",
+    "Roll numbers run from small to big. Look at the first and last number of each page to find your page, then look for your number by eye.",
+    "The mark sheet will come later in your BPSC Login."
   ],
   "documents": [],
-  "body": "## आगे क्या\n- पास उम्मीदवार मुख्य परीक्षा दे सकेंगे। मुख्य परीक्षा के Form और तारीख की सूचना आयोग की साइट पर देखते रहें।\n- अंक पत्र के बारे में आयोग ने लिखा है कि वह जल्द Login में मिलेगा।\n- टाइपिंग की गलती मिलने पर Result में सुधार हो सकता है, यह बात Result में ही लिखी है।",
-  "en": {
-    "title": "BPSC Prosecution Officer PT Result 2026: 3,175 passed, see the cut off",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "The preliminary exam (PT) result of BPSC Prosecution Officer (Advt No. 13/2026) came on 19 November 2026. 23,218 candidates sat the exam and 3,175 passed for the Mains. The cut off of all categories is given here.",
-    "points": [
-      "Out of the 3,175 who passed, 1,403 are unreserved, 308 EWS, 425 SC, 70 ST, 669 Extremely Backward Class (EBC), 258 Backward Class (BC) and 42 Backward Class women (BCL).",
-      "The PT cut off is 169.50 for unreserved, 153.00 for BC, 151.50 for EWS, 126.00 for EBC, 120.50 for SC and 84.50 for ST.",
-      "The cut off for women is 169.00 for unreserved, 148.00 for BC, 146.50 for EWS, 118.50 for EBC, 114.00 for SC and 85.00 for ST. For Backward Class women (BCL) it is 140.00.",
-      "For disabled candidates the cut off is 80.50 for visual disability (VI), 80.00 for deaf and mute (DD), 109.50 for disability in walking (OH) and 81.33 for mental disorder or multiple disability (MD). For grandchildren of freedom fighters it is 80.00.",
-      "The result PDF is a scanned picture. Ctrl + F or search will not find your number in it, even if you have passed. Roll numbers run from small to big, so look at the first and last number of each page to find your page, then look for your number by eye.",
-      "Candidates who passed can take the Mains. Keep watching the BPSC website for the notice about the Mains form and date.",
-      "The mark sheet will come later in your BPSC Login. The commission has written that it will be available there soon.",
-      "The result itself says that it can be corrected if a typing mistake is found."
-    ]
-  },
+  "body": "## What comes next\n- Candidates who passed can take the main exam. Keep watching the commission's site for the notice about the form and date of the main exam.\n- About the mark sheet, the commission has written that it will be available in the Login soon.\n- The result itself says that it can be corrected if a typing mistake is found.",
   "links": [
     {
       "kind": "result",
-      "label": "PT का Result और Cut Off (PDF)",
+      "label": "PT Result and Cut Off (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Results-132026-Prosecution-Officer-Preliminary-Examination_BPSC-20261119-d637of.pdf",
       "from": ""
     },
@@ -187,7 +172,7 @@
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
@@ -195,7 +180,7 @@
   "faq": [],
   "sources": [
     {
-      "name": "BPSC का रिजल्ट, विज्ञापन 13/2026, 19-11-2026",
+      "name": "BPSC result, advertisement 13/2026, 19-11-2026",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Results-132026-Prosecution-Officer-Preliminary-Examination_BPSC-20261119-d637of.pdf",
       "date": "2026-11-19"
     }

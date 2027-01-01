@@ -2,20 +2,19 @@
 // they stand together with the exams of our own posts. The file is written by hand, and a wrong day costs a reader the exam:
 // so a row with a mistake is not left out in silence, it stops the build and is named.
 import { readFileSync, existsSync } from 'node:fs';
-import { SPAM, isDate, isSlug, safeUrl, hostOf, daysBetween, dateHi, HI_MONTHS } from './util.mjs';
+import { SPAM, INDIAN, isDate, isSlug, safeUrl, hostOf, daysBetween, dateEn, EN_MONTHS } from './util.mjs';
 import { STATES, officialKind, unsafe, movedTo, SHORTENERS } from './taxonomy.mjs';
 
 /** The shape of the file has a number of its own; a higher one comes from a newer program. */
 export const EXAMS_SHAPE = 1;
 export const MAX_EXAMS = 500;
-export const LIM = { id: 80, exam: 90, examHi: 120, org: 120, notice: 900, note: 160 };
+export const LIM = { id: 80, exam: 90, org: 120, notice: 900, note: 160 };
 const NAMES = {
-  exam: 'परीक्षा का नाम (exam)',
-  examHi: 'हिंदी नाम (examHi)',
-  org: 'संस्था (org)',
-  notice: 'नोटिस का पता (notice)',
+  exam: 'Name of the exam (exam)',
+  org: 'Organisation (org)',
+  notice: 'Address of the notice (notice)',
   note: 'note',
-  id: 'पहचान (id)',
+  id: 'ID (id)',
 };
 
 const str = (v) =>
@@ -29,10 +28,10 @@ const str = (v) =>
     : '';
 /** A month of the official calendar without a day: "2027-05". */
 export const isMonth = (s) => typeof s === 'string' && /^20\d\d-(0[1-9]|1[0-2])$/.test(s);
-/** "10 फरवरी 2027" or "फरवरी 2027", as the file says it. */
-const say = (s) => (isMonth(s) ? `${HI_MONTHS[+s.slice(5) - 1]} ${s.slice(0, 4)}` : dateHi(s));
+/** "10 February 2027" or "February 2027", as the file says it. */
+const say = (s) => (isMonth(s) ? `${EN_MONTHS[+s.slice(5) - 1]} ${s.slice(0, 4)}` : dateEn(s));
 const last = (e) => e.to || e.from;
-/** The first day is known, the last one is not: `to` names only the month until which the line stays. Readers see "से शुरू", never the month as an end. */
+/** The first day is known, the last one is not: `to` names only the month until which the line stays. Readers see "from", never the month as an end. */
 export const openEnd = (e) => isDate(e.from) && isMonth(e.to);
 /** An exam stays until its last day is over, one with only a month until that month is over. */
 export const isOver = (e, today) => last(e) < today.slice(0, last(e).length);
@@ -43,8 +42,7 @@ export function cleanExam(v) {
   return {
     id: str(v.id),
     exam: str(v.exam),
-    examHi: str(v.examHi),
-    org: str(v.org),
+      org: str(v.org),
     state: str(v.state),
     from: str(v.from),
     to: str(v.to),
@@ -57,56 +55,54 @@ export function cleanExam(v) {
   };
 }
 
-const hindi = /[\u0900-\u097f]/;
 /** @returns {{errors:string[], warnings:string[]}} An exam that is over is asked without its link (links: false): a site that was lost later must not stop the build for a row nobody sees any more. */
 export function checkExam(e, { today = '', listed = [], links = true } = {}) {
   const errors = [],
     warnings = [];
-  if (!isSlug(e.id)) errors.push('पहचान (id) सिर्फ छोटे अंग्रेज़ी अक्षर, अंक और - से बने');
-  for (const k of ['exam', 'examHi', 'org']) if (e[k].length < 2) errors.push(`${NAMES[k]} लिखें`);
-  for (const [k, n] of Object.entries(LIM)) if (e[k].length > n) errors.push(`${NAMES[k]} ${n} अक्षर से लंबा है`);
-  if (e.note && !hindi.test(e.note)) warnings.push(`note नहीं दिखेगा, उसमें हिंदी में एक वाक्य हो: ${e.note.slice(0, 40)}`); // a leftover like "hpbose.org": no reason to stop the site, also not one out of an older backup
-  if (hindi.test(e.exam)) errors.push('परीक्षा का नाम (exam) अंग्रेज़ी अक्षरों में लिखें, जैसे लोग खोजते हैं; हिंदी नाम examHi में आता है');
-  for (const k of ['examHi', 'org']) if (e[k].length > 1 && !hindi.test(e[k])) errors.push(`${NAMES[k]} हिंदी में लिखें`);
-  if (/[<>]/.test(e.exam + e.examHi + e.org + e.note)) errors.push('नाम या note में < या > नहीं चलता');
-  const spam = SPAM.exec([e.exam, e.examHi, e.org, e.note, e.notice].join(' '));
-  if (spam) errors.push(`"${spam[0]}" मिला। हैक हुई साइटों में यही भरा जाता है`);
-  if (!Object.hasOwn(STATES, e.state)) errors.push(`राज्य (state) सूची में नहीं है: ${e.state || 'खाली'}`);
-  if (e.tentative === null) errors.push('tentative में true या false लिखें');
-  if (e.post && !isSlug(e.post)) errors.push('पूरी पोस्ट का पता (post) सही नहीं है');
+  if (!isSlug(e.id)) errors.push('The ID (id) may only have small English letters, digits and -');
+  for (const k of ['exam', 'org']) if (e[k].length < 2) errors.push(`Write: ${NAMES[k]}`);
+  for (const [k, n] of Object.entries(LIM)) if (e[k].length > n) errors.push(`${NAMES[k]} is longer than ${n} letters`);
+  if (e.note && !/\S \S/.test(e.note)) warnings.push(`The note will not be shown, it must be one English sentence: ${e.note.slice(0, 40)}`); // a leftover like "hpbose.org": no reason to stop the site, also not one out of an older backup
+  for (const k of ['exam', 'org', 'note']) if (INDIAN.test(e[k])) errors.push(`Write in English letters: ${NAMES[k] ?? k}`);
+  if (/[<>]/.test(e.exam + e.org + e.note)) errors.push('The name or note cannot hold < or >');
+  const spam = SPAM.exec([e.exam, e.org, e.note, e.notice].join(' '));
+  if (spam) errors.push(`"${spam[0]}" found. Hacked sites are filled with this`);
+  if (!Object.hasOwn(STATES, e.state)) errors.push(`The state (state) is not in the list: ${e.state || 'empty'}`);
+  if (e.tentative === null) errors.push('Write true or false in tentative');
+  if (e.post && !isSlug(e.post)) errors.push('The address of the full post (post) is not correct');
 
   if (!isDate(e.from) && !isMonth(e.from))
-    errors.push(`पहला दिन (from) "2027-02-10" की तरह लिखें, या सिर्फ महीना "2027-02": ${e.from || 'खाली'}`);
+    errors.push(`Write the first day (from) like "2027-02-10" , or only the month "2027-02": ${e.from || 'empty'}`);
   else if (e.to && !isDate(e.to) && !isMonth(e.to))
-    errors.push(`आखिरी दिन (to) "2027-02-12" की तरह लिखें, या सिर्फ महीना "2027-02": ${e.to}`);
-  else if (e.to && isMonth(e.from) && isDate(e.to)) errors.push(`पहले में सिर्फ महीना है, तो आखिरी (to) में भी सिर्फ महीना लिखें: ${e.to}`);
-  else if (last(e) < e.from.slice(0, last(e).length)) errors.push('आखिरी दिन (to) पहले दिन से पहले का है');
+    errors.push(`Write the last day (to) like "2027-02-12" , or only the month "2027-02": ${e.to}`);
+  else if (e.to && isMonth(e.from) && isDate(e.to)) errors.push(`The first has only a month, so write only a month in the last (to) too: ${e.to}`);
+  else if (last(e) < e.from.slice(0, last(e).length)) errors.push('The last day (to) is before the first day');
   else {
     const day = (s) => (isMonth(s) ? s + '-01' : s);
-    if (daysBetween(day(e.from), day(last(e))) > 200) errors.push('परीक्षा 200 दिन से लंबी लिखी है; साल जाँचें');
+    if (daysBetween(day(e.from), day(last(e))) > 200) errors.push('The exam is longer than 200 days; check the year');
     if (today && daysBetween(today, day(e.from)) > 730)
-      errors.push(`परीक्षा दो साल से ज़्यादा दूर है (${say(e.from)}); साल जाँचें`);
+      errors.push(`The exam is more than two years away (${say(e.from)}); check the year`);
     if (isDate(e.checkedOn) && isOver(e, e.checkedOn))
-      errors.push(`मिलान के दिन (${dateHi(e.checkedOn)}) यह परीक्षा हो चुकी थी (${say(last(e))}); साल जाँचें या लाइन हटाएँ`);
+      errors.push(`On the day of checking (${dateEn(e.checkedOn)}) this exam was over (${say(last(e))}); check the year or remove the line`);
   }
-  if (!isDate(e.checkedOn)) errors.push(`मिलान की तारीख (checkedOn) लिखें${e.checkedOn ? ', यह सही नहीं है: ' + e.checkedOn : ''}`);
-  else if (today && e.checkedOn > today) errors.push('मिलान की तारीख (checkedOn) आगे की नहीं हो सकती');
+  if (!isDate(e.checkedOn)) errors.push(`Write the day of checking (checkedOn)${e.checkedOn ? ', this is not correct: ' + e.checkedOn : ''}`);
+  else if (today && e.checkedOn > today) errors.push('The day of checking (checkedOn) cannot be in the future');
   if (e.noticeDate && (!isDate(e.noticeDate) || e.noticeDate < '2000' || (today && e.noticeDate > today)))
-    errors.push(`नोटिस की तारीख (noticeDate) सही नहीं है: ${e.noticeDate}`);
+    errors.push(`The date of the notice (noticeDate) is not correct: ${e.noticeDate}`);
   else if (e.noticeDate && isDate(e.checkedOn) && e.noticeDate > e.checkedOn)
-    warnings.push('नोटिस की तारीख मिलान के बाद की है; दोनों तारीखें जाँचें');
+    warnings.push('The date of the notice is after the day of checking; check both dates');
 
   if (!links) return { errors, warnings };
   // The same rule as for the links of a vacancy (checkVacancy in vacancies.mjs): change both.
   const u = safeUrl(e.notice),
     host = hostOf(u ?? ''),
     m = movedTo(host);
-  if (!e.notice) errors.push('सरकारी नोटिस का पता (notice) डालें');
-  else if (!u || !e.notice.startsWith('https://')) errors.push('नोटिस का पता https:// से शुरू होना चाहिए');
-  else if (host === 'wa.me' || SHORTENERS.has(host)) errors.push(`छोटा किया हुआ लिंक (${host}) मना है`);
+  if (!e.notice) errors.push('Give the address of the official notice (notice)');
+  else if (!u || !e.notice.startsWith('https://')) errors.push('The address of the notice must begin with https://');
+  else if (host === 'wa.me' || SHORTENERS.has(host)) errors.push(`A shortened link (${host}) is not allowed`);
   else if (unsafe(host)) errors.push(unsafe(host));
-  else if (!officialKind(host, listed)) errors.push(`${host} सरकारी पता या जाँची हुई सूची में नहीं है`);
-  if (m) (m.dead ? errors : warnings).push(`${host} पुराना पता है, नया ${m.to} है`);
+  else if (!officialKind(host, listed)) errors.push(`${host} is not a government address and not in the checked list`);
+  if (m) (m.dead ? errors : warnings).push(`${host} is an old address, the new one is ${m.to}`);
   return { errors, warnings };
 }
 
@@ -117,13 +113,13 @@ export function loadExams(file) {
   try {
     j = JSON.parse(readFileSync(file, 'utf8'));
   } catch (e) {
-    throw new Error(`exams.json: फाइल पढ़ी नहीं जा सकी (${e.message})`);
+    throw new Error(`exams.json: the file could not be read (${e.message})`);
   }
-  if (!Array.isArray(j?.items)) throw new Error('exams.json: सूची (items) नहीं मिली');
+  if (!Array.isArray(j?.items)) throw new Error('exams.json: the list (items) was not found');
   if ((j.v ?? EXAMS_SHAPE) !== EXAMS_SHAPE)
-    throw new Error(`exams.json: रूप ${j.v} यह प्रोग्राम नहीं जानता, सिर्फ रूप ${EXAMS_SHAPE}। पहले प्रोग्राम का नया रूप लगाएँ`);
+    throw new Error(`exams.json: this program does not know form ${j.v}, only form ${EXAMS_SHAPE}. Install the new program first`);
   if (j.items.length > MAX_EXAMS)
-    throw new Error(`exams.json: ${j.items.length} लाइनें हैं, ${MAX_EXAMS} से ज़्यादा नहीं चलतीं। बीती परीक्षाएँ हटाएँ`);
+    throw new Error(`exams.json: ${j.items.length} lines, more than ${MAX_EXAMS} are not possible. Remove exams that are over`);
   return j.items.map(cleanExam);
 }
 
@@ -135,10 +131,10 @@ export function openExams(all, { today, listed = [], warn = () => {} }) {
   for (const e of all) {
     const over = isOver(e, today),
       { errors, warnings } = checkExam(e, { today, listed, links: !over });
-    if (seen.has(e.id)) errors.push('यही पहचान (id) दो बार है');
+    if (seen.has(e.id)) errors.push('This ID (id) is there twice');
     seen.add(e.id);
     if (errors.length) {
-      wrong.push(`${e.id || e.exam || 'बिना नाम'}: ${errors.join('; ')}`);
+      wrong.push(`${e.id || e.exam || 'no name'}: ${errors.join('; ')}`);
       continue;
     }
     if (over) continue;
@@ -147,7 +143,7 @@ export function openExams(all, { today, listed = [], warn = () => {} }) {
   }
   if (wrong.length)
     throw new Error(
-      `exams.json में गलत लाइनें (${wrong.length}), इसलिए साइट नहीं बनी:\n${wrong.slice(0, 20).join('\n')}\nफाइल: 02-Website\\content\\exams.json। गलत लाइन ठीक करें या हटाएँ; खुद न हो तो 5-backup-wapas-layen.bat से कल का बैकअप लगाएँ। कदम: 04-Updates\\06-exam-calendar.md`,
+      `Wrong lines in exams.json (${wrong.length}), so the site was not built:\n${wrong.slice(0, 20).join('\n')}\nFile: 02-Website\\content\\exams.json. Correct or remove the wrong line; if you cannot, bring back yesterday's backup with 5-backup-wapas-layen.bat. Steps: 04-Updates\\06-exam-calendar.md`,
     );
   return open;
 }
@@ -193,7 +189,7 @@ export function examLines(rows, posts, today, warn = () => {}) {
     // An exam that was cancelled may be held again under a new post: a row that names a post in force follows that one.
     const named = bySlug.get(r.post),
       dead = named ? named.cancelled && named : off.get(r.id);
-    if (dead) warn(`Exam Calendar, ${r.id}: पोस्ट "${dead.slug}" में यह भर्ती रद्द है, इसलिए लाइन नहीं दिखेगी। exams.json से हटाएँ`);
+    if (dead) warn(`Exam Calendar, ${r.id}: in the post "${dead.slug}" this recruitment is cancelled, so the line is not shown. Remove it from exams.json`);
     else alive.push(r);
   }
   const pairs = alive.flatMap((r) => [...dated.values()].map((p) => ({ r, p, near: closeness(r, p), gap: apart(r, p.dates.examDate) })));
@@ -214,24 +210,23 @@ export function examLines(rows, posts, today, warn = () => {}) {
     const line = {
       id: r.id,
       name: r.exam,
-      nameHi: r.examHi,
       org: r.org,
       state: r.state,
       from: r.from,
       to: r.to,
       tentative: r.tentative,
-      note: hindi.test(r.note) ? r.note : '',
+      note: /\S \S/.test(r.note) ? r.note : '',
       page: link ? `/${link.slug}/` : '',
       notice: r.notice,
       checkedOn: r.checkedOn,
       seen: r.checkedOn,
     };
-    if (r.post && !link) warn(`${at}पोस्ट "${r.post}" छपी हुई नहीं है; लाइन में सरकारी नोटिस का लिंक रहेगा`);
+    if (r.post && !link) warn(`${at}the post "${r.post}" is not published; the line keeps the link to the official notice`);
     if (!p) {
       const d = link?.dates.examDate; // told only when nobody else has taken care of that day
       if (isDate(d) && d >= today && !used.has(link))
         warn(
-          `${at}exams.json में ${say(r.from)} है, पोस्ट "${link.slug}" में ${say(d)}। इतना फर्क है कि दोनों को अलग परीक्षा माना गया; ऐसा न हो तो गलत तारीख ठीक करें`,
+          `${at}exams.json has ${say(r.from)}, the post "${link.slug}" has ${say(d)}. They are so far apart that they were taken as two exams; if that is wrong, correct the wrong date`,
         );
       lines.push(line);
       continue;
@@ -242,21 +237,21 @@ export function examLines(rows, posts, today, warn = () => {}) {
       seen = p.checkedOn && p.checkedOn < r.checkedOn ? p.checkedOn : r.checkedOn;
     if (d === r.from) {
       if (guess !== r.tentative)
-        warn(`${at}एक जगह तारीख "संभावित" है और दूसरी जगह पक्की (exams.json और पोस्ट "${p.slug}"); Calendar में "संभावित" लिखा है`);
+        warn(`${at}the date is "expected" in one place and fixed in the other (exams.json and the post "${p.slug}"); the Calendar says "expected" `);
       lines.push({ ...line, checkedOn, seen, tentative: r.tentative || guess });
       continue;
     }
     if (!isMonth(r.from) || apart(r, d)) {
       warn(
-        `${at}exams.json में ${say(r.from)} है, पोस्ट "${p.slug}" में ${say(d)}। ${d < today ? 'पोस्ट के हिसाब से यह परीक्षा हो चुकी है, इसलिए लाइन नहीं दिखेगी' : 'Calendar में पोस्ट वाली तारीख गई है'}; जो गलत है उसे ठीक करें। दोनों अलग परीक्षाएँ हों, तो लाइन से post हटाएँ`,
+        `${at}exams.json has ${say(r.from)}, the post "${p.slug}" has ${say(d)}. ${d < today ? 'According to the post this exam is over, so the line is not shown' : 'The Calendar took the date of the post'}; correct the wrong one. If they are two exams, remove post from the line`,
       );
     } else if (r.note && d >= today)
-      warn(`${at}दिन पोस्ट "${p.slug}" से आया है, इसलिए लाइन की बात (note) नहीं दिखेगी। exams.json में दिन लिखकर note दोबारा पढ़ें`);
+      warn(`${at}the day came from the post "${p.slug}" , so the note of the line is not shown. Write the day in exams.json and read the note again`);
     if (d >= today) lines.push({ ...line, checkedOn, seen, from: d, to: '', tentative: guess, note: '' });
     // Two months may mean "for so long" or "some time in these": the row cannot tell, the owner can.
     if (isMonth(r.from) && !apart(r, d) && (d < today || r.to))
       warn(
-        `${at}पोस्ट "${p.slug}" का दिन ${say(d)} है। ${d < today ? 'वह निकल गया, इसलिए लाइन नहीं दिखेगी' : 'उस दिन के बाद लाइन हट जाएगी'}। परीक्षा कई दिन की हो तो exams.json में from में पहला दिन और to में आखिरी दिन या महीना लिखें`,
+        `${at}the post "${p.slug}" has the day ${say(d)}. ${d < today ? 'It is over, so the line is not shown' : 'After that day the line goes away'}. If the exam takes several days, write the first day in from and the last day or month in to`,
       );
   }
   for (const p of dated.values()) {
@@ -264,7 +259,6 @@ export function examLines(rows, posts, today, warn = () => {}) {
     lines.push({
       id: p.slug,
       name: p.shortTitle || p.title,
-      nameHi: p.titleHi,
       org: p.org,
       state: p.state,
       from: p.dates.examDate,

@@ -1,534 +1,534 @@
-# कानून, कॉपीराइट और प्राइवेसी: नौकरी-सूचना वेबसाइट के लिए रिसर्च
+# Law, Copyright And Privacy: Research For A Job Information Website
 
-**तारीख:** 26 दिसंबर 2026. सारे स्रोत इसी दिन खोले गए।
+**Date:** 26 December 2026. All Sources Were Opened On This Day.
 
-**ज़रूरी बात:** यह रिसर्च है, वकील की सलाह नहीं। कानून की असली भाषा और आपकी असली स्थिति देखकर वकील की राय अलग हो सकती है। किन 5 बातों पर पैसे देकर वकील से पूछना चाहिए, वह सेक्शन 11 में है।
+**Important:** This Is Research, Not A Lawyer's Advice. A Lawyer's View May Differ After Seeing The Actual Wording Of The Law And Your Actual Situation. The 5 Points On Which You Should Pay And Ask A Lawyer Are In Section 11.
 
-**निशान का मतलब:** [1], [2] = नीचे दिए स्रोत का नंबर। "मेरी समझ" = कानून पढ़कर निकाला गया अर्थ, किसी कोर्ट का फैसला नहीं।
-
----
-
-## सीधी बात
-
-- **ऐसी वेबसाइट बनाना कानूनी है।** नौकरी की जानकारी (तारीख, पद, योग्यता, फीस) तथ्य है, और तथ्य पर किसी का कॉपीराइट नहीं होता [13]। दिक्कत तब होती है जब नाम, लोगो, लिखावट या फाइल दूसरे की हो।
-- **नाम में "Sarkari Result", "Rojgar Result", "Sarkari Exam" या "Naukri" जैसा कुछ मत रखिए।** "Sarkari Result", "Rojgar Result" और "Naukri" से मिलते नामों पर कोर्ट ने रोक लगाई या रजिस्ट्रेशन रद्द किया है [1][2][4][5][6]। "Sarkari Exam" पर ऐसी कोई रोक हमें नहीं मिली, पर वह इसी झगड़े के दूसरे पक्ष की साइट का नाम है [2]। "Sarkari Result" का झगड़ा आज भी खुला है [3]।
-- **सरकारी PDF अपने आप "फ्री" नहीं होती।** सरकार भी अपने काम की कॉपीराइट मालिक होती है [11]। सबसे सुरक्षित रास्ता: असली सरकारी PDF का लिंक दीजिए, अपने सर्वर पर मत रखिए।
-- **अशोक स्तंभ, झंडा, विभाग के लोगो मत लगाइए।** राजचिह्न के गलत इस्तेमाल पर 2 साल तक की जेल हो सकती है [18]।
-- **DPDP Act (नया प्राइवेसी कानून) के मुख्य नियम अभी लागू नहीं हैं।** वे लगभग 13 मई 2027 से लागू होंगे [20]। वेबसाइट शुरू से ही उसी हिसाब से बनाइए, ताकि बाद में तोड़-फोड़ न करनी पड़े।
-- **लीक पेपर, "वायरल" पेपर, नकली एडमिट कार्ड: कभी नहीं।** 31 जुलाई 2026 के संशोधन के बाद केंद्र के कानून में सज़ा 5 से 10 साल और ₹50 लाख तक जुर्माना है [43]।
-- **वेबसाइट हैक हो जाए तो 6 घंटे के अंदर CERT-In (सरकार की साइबर सुरक्षा एजेंसी) को बताना होता है।** अकेले मालिक का कारोबार भी इसमें गिना जाता है [33][34]।
-- **सबसे बड़ी सुरक्षा: विज़िटर का डेटा माँगिए ही मत।** न लॉगिन, न फॉर्म, न कमेंट। जो डेटा आपके पास है ही नहीं, वह चोरी भी नहीं हो सकता।
+**What The Marks Mean:** [1], [2] = Number Of The Source Listed Below. "My Understanding" = The Meaning I Drew From Reading The Law, Not A Court Decision.
 
 ---
 
-## 1. नाम और ट्रेडमार्क
+## The Short Answer
 
-**ट्रेडमार्क** = किसी कारोबार की पहचान वाला नाम या लोगो, जिस पर उसका हक होता है। **Passing off** = रजिस्ट्रेशन न होने पर भी किसी के मशहूर नाम जैसा नाम रखकर लोगों को धोखे में डालना। कानून दोनों में मालिक को कोर्ट जाने का हक देता है [7]।
-
-### 1.1 कोर्ट में क्या हुआ
-
-| केस | क्या हुआ | हमारे लिए मतलब |
-|---|---|---|
-| दिल्ली हाई कोर्ट, 5 जुलाई 2022, Anugya Gupta बनाम Ajay Kumar [1] | केस चलने तक SARKARIRESULT.INFO, SARKARIRESULTS.INFO और मिलते-जुलते नाम/डोमेन/लेबल पर रोक | सिर्फ `.info` या "s" जोड़ने से नाम अलग नहीं होता। डोमेन नाम भी ट्रेडमार्क की तरह बचाया जाता है। वेबसाइट का रूप-रंग कॉपी करने का आरोप भी केस में था |
-| इलाहाबाद हाई कोर्ट, 23 सितंबर 2025, Anugya Gupta बनाम I Think Apps [2] | इस बार sarkariresult.com वाला पक्ष **खुद** रोका गया। वाराणसी की कोर्ट के 12 जून 2025 के आदेश के खिलाफ उसकी अपील खारिज हुई। दूसरा पक्ष 2009 से इस्तेमाल का दावा करता है | "Sarkari Result" का असली मालिक कौन है, यह तय नहीं है |
-| सुप्रीम कोर्ट, 16 जनवरी 2026 (LiveLawBiz की रिपोर्ट) [3] | ऊपर के दोनों आदेशों (12 जून और 23 सितंबर 2025) पर रोक। अक्टूबर 2026 तक भी हाई कोर्ट में अधिकार-क्षेत्र का सवाल चल रहा था | झगड़ा खुला है। तीसरे आदमी का बीच में आना बहुत जोखिम वाला है |
-| दिल्ली हाई कोर्ट, 30 मई 2025, "ROJGAR RESULT" [4] | यह रजिस्टर्ड मार्क है। दूसरी साइटों पर **अंतरिम** रोक लगी। यह आदेश सामने वाले को सुने बिना (ex parte) और अगली तारीख (8 अक्टूबर 2025) तक का था; उसके बाद क्या हुआ, यह हमें नहीं मिला। एक बड़ा सबूत वह ब्रोशर पेज था जिस पर सामने वाले का लोगो रह गया था | दूसरे पोर्टल की PDF उठाकर डालना सीधे कोर्ट का सबूत बन जाता है |
-| दिल्ली हाई कोर्ट, 5 मार्च 2002, NAUKRI.COM [6] | "naukri" आम हिंदी शब्द है, फिर भी लंबे इस्तेमाल से उस कंपनी की पहचान बन गया। NAUKARI.COM वाले पर रोक | "यह तो आम शब्द है" वाली दलील हमेशा नहीं चलती |
-| दिल्ली हाई कोर्ट, 10 मार्च 2026, "naukriyan" [5] | "naukri" का बहुवचन भी धोखा देने वाला माना गया और उसका रजिस्ट्रेशन रद्द हुआ | नाम में naukri का कोई रूप मत रखिए |
-
-> कुछ वेबसाइटें और सर्च के सारांश इलाहाबाद वाले केस में जीतने वाले को उल्टा बताते हैं। ऊपर की बात सीधे फैसले से ली गई है [2]। यह भी याद रखिए कि ये ज़्यादातर **अंतरिम** (केस चलने तक के) आदेश हैं, आखिरी फैसला नहीं।
-
-### 1.2 कौन सा शब्द कहाँ चलेगा
-
-कानून के मुताबिक, जो शब्द सिर्फ काम का वर्णन करे वह आम तौर पर रजिस्टर नहीं होता, जब तक लंबे इस्तेमाल से पहचान न बन जाए [7]। अपनी सेवा का ईमानदारी से वर्णन करने की छूट भी है [7]।
-
-| शब्द या चीज़ | वेबसाइट का नाम / लोगो / डोमेन | पेज की हेडिंग और लेख |
-|---|---|---|
-| Sarkari Result, SarkariResult, सरकारी रिजल्ट | **नहीं** | "सरकारी नौकरी के रिजल्ट" जैसा सादा वर्णन ठीक है। ब्रांड की तरह बड़ा करके नहीं |
-| Rojgar Result, Rojgar Bihar | **नहीं** | "बिहार में रोज़गार" जैसा वर्णन ठीक |
-| Sarkari Exam | **नहीं** | "सरकारी परीक्षा" वर्णन में ठीक |
-| Naukri, Naukriyan, Naukari | **नहीं** | "नौकरी" वाक्य में ठीक |
-| Bharat Sarkar, Bihar Sarkar, Board, Commission, Ayog, Official, Gov, NIC, UPSC, SSC, BPSC | **नहीं** (सरकारी होने का भ्रम, देखिए सेक्शन 3) | विभाग का नाम सिर्फ यह बताने के लिए कि भर्ती किसकी है |
-| Admit Card, Result, Latest Job, Syllabus, Answer Key | अकेले कमज़ोर नाम, पर मेन्यू में बिल्कुल ठीक | ठीक |
-| बनाया हुआ नया शब्द (जिसका पहले कोई मतलब न हो) | **सबसे अच्छा** | ठीक |
-
-**रंग और डिज़ाइन:** बॉक्स वाली लिस्ट (Latest Job / Result / Admit Card) आम तरीका है, उसे रखा जा सकता है (मेरी समझ)। पर sarkariresult.com या rojgarbihar.com जैसा वही रंग, वही लोगो, वही हेडर और वही क्रम साथ में मत रखिए। 2022 के केस में रूप-रंग की नकल भी शिकायत का हिस्सा थी [1]।
-
-### 1.3 नाम पक्का करने से पहले की जाँच
-
-1. IP India की सरकारी सर्च खोलिए [9]। अब इसमें ईमेल या मोबाइल पर OTP और captcha माँगा जाता है, इसलिए यह काम **आपको खुद** करना होगा।
-2. नाम को तीन तरह से खोजिए: शुरू में है (starts with), अंदर कहीं है (contains), सुनने में मिलता है (phonetic)।
-3. हिंदी और अंग्रेज़ी दोनों स्पेलिंग खोजिए।
-4. इन class (श्रेणी) में देखिए: 35 (नौकरी/विज्ञापन सेवा), 41 (शिक्षा), 42 (वेबसाइट/सॉफ्टवेयर), 38 (संचार), 9 (मोबाइल ऐप), 16 (छपी सामग्री)। कौन सी class में फाइल करना है, यह वकील से पूछिए।
-5. Google, YouTube, Play Store, Instagram और Telegram पर भी वही नाम खोजिए। रजिस्टर न होने पर भी पहले से चल रहे नाम का मालिक केस कर सकता है [1][7]।
-6. सब साफ हो तभी डोमेन खरीदिए, फिर ट्रेडमार्क की अर्ज़ी (फॉर्म TM-A) डालिए। सरकारी फीस: व्यक्ति, startup या छोटे उद्यम के लिए ऑनलाइन **₹4,500 प्रति class प्रति मार्क**; बाकी सबके लिए ₹9,000 [10]। वकील की फीस अलग।
-
-**® का निशान:** रजिस्ट्रेशन मिलने से पहले ® या "Registered Trademark" लिखना मना है। अब इसकी पेनल्टी कुल बिक्री/टर्नओवर का 0.5% या ₹5 लाख, जो **कम** हो, है [8]। ™ लिखना ठीक है।
+- **Making Such A Website Is Legal.** Job Information (Date, Posts, Qualification, Fee) Is Fact, And Nobody Has Copyright On Facts [13]. The Trouble Comes When The Name, Logo, Wording Or File Is Someone Else's.
+- **Do Not Put Anything Like "Sarkari Result", "Rojgar Result", "Sarkari Exam" Or "Naukri" In The Name.** Courts Have Stopped Or Cancelled The Registration Of Names Similar To "Sarkari Result", "Rojgar Result" And "Naukri" [1][2][4][5][6]. We Found No Such Bar On "Sarkari Exam", But It Is The Name Of The Site Of The Other Side In This Same Fight [2]. The Fight Over "Sarkari Result" Is Still Open Today [3].
+- **A Government PDF Is Not "Free" Automatically.** The Government Too Owns The Copyright In Its Work [11]. The Safest Way: Give A Link To The Real Government PDF, Do Not Keep It On Your Own Server.
+- **Do Not Use The Ashoka Pillar, The Flag Or Department Logos.** Wrong Use Of The State Emblem Can Bring Up To 2 Years Of Jail [18].
+- **The Main Rules Of The DPDP Act (The New Privacy Law) Are Not In Force Yet.** They Will Apply From About 13 May 2027 [20]. Build The Website That Way From The Start, So That You Do Not Have To Tear It Up Later.
+- **Leaked Papers, "Viral" Papers, Fake Admit Cards: Never.** After The Amendment Of 31 July 2026 The Punishment In The Central Law Is 5 To 10 Years And A Fine Of Up To ₹50 Lakh [43].
+- **If The Website Is Hacked, CERT-In (The Government's Cyber Security Agency) Must Be Told Within 6 Hours.** A Business Run By A Single Owner Is Also Counted In This [33][34].
+- **The Biggest Safety: Do Not Ask For Visitors' Data At All.** No Login, No Form, No Comments. Data That You Do Not Have Cannot Be Stolen Either.
 
 ---
 
-## 2. कॉपीराइट: क्या ले सकते हैं, क्या नहीं
+## 1. Name And Trademark
 
-**कॉपीराइट** = लिखने, बनाने या डिज़ाइन करने वाले का अपने काम पर हक। सुप्रीम कोर्ट के मुताबिक विचार और तथ्य पर कॉपीराइट नहीं होता; उसे **कहने, सजाने और पेश करने के तरीके** पर होता है [13]। छोटे-मोटे बदलाव से कोई चीज़ "अपनी" नहीं बनती; उसमें अपनी मेहनत और समझ दिखनी चाहिए [14]।
+**Trademark** = A Name Or Logo That Identifies A Business, Over Which It Has A Right. **Passing Off** = Misleading People By Using A Name Like Someone's Well-Known Name, Even When It Is Not Registered. In Both Cases The Law Gives The Owner The Right To Go To Court [7].
 
-| चीज़ | कर सकते हैं? | क्यों / कैसे |
+### 1.1 What Happened In Court
+
+| Case | What Happened | What It Means For Us |
 |---|---|---|
-| तारीख, पद संख्या, उम्र, फीस, योग्यता | हाँ | तथ्य है [13]। पर असली नोटिस पढ़कर भरिए, दूसरे पोर्टल से नहीं |
-| दूसरे पोर्टल का पैराग्राफ, FAQ, टेबल, "How to Apply" | **नहीं** | उनकी लिखावट और सजावट पर हक है। शब्द बदलकर चिपकाना भी सुरक्षित नहीं |
-| दूसरे पोर्टल की इमेज, थंबनेल, watermark वाली PDF | **नहीं** | कॉपीराइट + ट्रेडमार्क दोनों। "Rojgar Result" केस इसी का उदाहरण है [4] |
-| असली सरकारी नोटिस पर लिंक | हाँ | सबसे सुरक्षित। UPSC साफ कहता है कि सीधे लिंक के लिए पहले अनुमति नहीं चाहिए, पर वह चाहता है कि लिंक लगाने वाला उसे बता दे [15] |
-| सरकारी पेज को iframe में दिखाना (अपने पेज के अंदर उनकी साइट) | **नहीं** | UPSC इसे मना करता है और पेज को नई विंडो में खोलने को कहता है [15] |
-| सरकारी PDF अपने सर्वर पर रखना | सिर्फ जाँच के बाद | नीचे 2.1 देखिए |
-| राजपत्र (Official Gazette) में छपी सामग्री | हाँ, ज़्यादातर | धारा 52(1)(q) की छूट। पूरे Act को छापने पर अलग शर्त है [11] |
-| विभाग का लोगो | **नहीं** | कॉपीराइट, ट्रेडमार्क और Emblems Act, तीनों का खतरा [11][19] |
-| समाचार के लिए छोटा हिस्सा | सीमित | "Fair dealing" (उचित इस्तेमाल) की छूट समसामयिक घटनाओं की रिपोर्टिंग के लिए है [11]। पूरी चीज़ कॉपी करने की छूट नहीं |
+| Delhi High Court, 5 July 2022, Anugya Gupta V. Ajay Kumar [1] | Bar On SARKARIRESULT.INFO, SARKARIRESULTS.INFO And Similar names/domains/labels While The Case Runs | Adding Only `.info` Or "S" Does Not Make A Name Different. A Domain Name Is Also Protected Like A Trademark. The Case Also Had A Charge Of Copying The Website's Look |
+| Allahabad High Court, 23 September 2025, Anugya Gupta V. I Think Apps [2] | This Time The sarkariresult.com Side **Itself** Was Stopped. Its Appeal Against The Varanasi Court's Order Of 12 June 2025 Was Dismissed. The Other Side Claims Use Since 2009 | Who The Real Owner Of "Sarkari Result" Is Has Not Been Decided |
+| Supreme Court, 16 January 2026 (LiveLawBiz Report) [3] | Stay On Both The Orders Above (12 June And 23 September 2025). Up To October 2026 The Question Of Jurisdiction Was Still Going On In The High Court | The Fight Is Open. For A Third Person To Step Into It Is Very Risky |
+| Delhi High Court, 30 May 2025, "ROJGAR RESULT" [4] | This Is A Registered Mark. An **Interim** Bar Was Placed On Other Sites. This Order Was Passed Without Hearing The Other Side (Ex Parte) And Was Up To The Next Date (8 October 2025); We Did Not Find What Happened After That. One Big Piece Of Evidence Was A Brochure Page On Which The Other Side's Logo Had Been Left | Lifting Another Portal's PDF And Uploading It Becomes Direct Evidence In Court |
+| Delhi High Court, 5 March 2002, NAUKRI.COM [6] | "Naukri" Is A Common Hindi Word, Yet Through Long Use It Came To Identify That Company. The Owner Of NAUKARI.COM Was Stopped | The Argument "But This Is A Common Word" Does Not Always Work |
+| Delhi High Court, 10 March 2026, "Naukriyan" [5] | The Plural Of "Naukri" Was Also Held To Be Misleading And Its Registration Was Cancelled | Do Not Put Any Form Of Naukri In The Name |
 
-जानबूझकर कॉपीराइट तोड़ने पर 6 महीने से 3 साल की जेल और ₹50,000 से ₹2 लाख तक जुर्माना हो सकता है [11]।
+> Some Websites And Search Summaries State The Winner Of The Allahabad Case The Wrong Way Round. The Point Above Is Taken Directly From The Judgment [2]. Also Remember That These Are Mostly **Interim** Orders (While The Case Runs), Not Final Decisions.
 
-### 2.1 सरकारी PDF का सच
+### 1.2 Which Word Can Be Used Where
 
-- सरकारी विभाग का काम "Government work" है और पहला मालिक सरकार है। सरकारी कंपनी/वैधानिक संस्था अपने काम की मालिक खुद होती है [11]।
-- भर्ती का हर नोटिस राजपत्र में नहीं छपता। इसलिए राजपत्र वाली छूट हर PDF पर लागू मान लेना गलत है (मेरी समझ)।
-- हर विभाग की नीति अलग है:
+Under The Law, A Word That Only Describes The Work Is Generally Not Registered, Unless Long Use Has Made It An Identity [7]. There Is Also Freedom To Describe Your Own Service Honestly [7].
 
-| साइट | दोबारा छापने की नीति | स्रोत |
+| Word Or Thing | Website Name / Logo / Domain | Page Heading And Articles |
 |---|---|---|
-| UPSC | पहले अनुमति लेनी है; मुफ्त है; सही-सही हो और स्रोत लिखा हो। लिंक के लिए अनुमति नहीं चाहिए, पर लिंक लगाने की सूचना ईमेल से दे देना अच्छा है | [15] |
-| UPPSC | मुफ्त; सही-सही हो और स्रोत लिखा हो | [16] |
-| PIB (सरकार की प्रेस रिलीज़) | मुफ्त, अनुमति नहीं चाहिए; सही हो और स्रोत लिखा हो | [17] |
+| Sarkari Result, SarkariResult, Or The Same Words Written In Hindi | **No** | A Plain Description Such As "Results Of Government Jobs" Is Fine. Not Made Large Like A Brand |
+| Rojgar Result, Rojgar Bihar | **No** | A Description Such As "Employment In Bihar" Is Fine |
+| Sarkari Exam | **No** | "Government Exam" Is Fine In A Description |
+| Naukri, Naukriyan, Naukari | **No** | "Naukri" (Job) Is Fine In A Sentence |
+| Bharat Sarkar, Bihar Sarkar, Board, Commission, Ayog, Official, Gov, NIC, UPSC, SSC, BPSC | **No** (False Impression Of Being Government, See Section 3) | Use A Department's Name Only To Say Whose Recruitment It Is |
+| Admit Card, Result, Latest Job, Syllabus, Answer Key | A Weak Name By Itself, But Perfectly Fine In A Menu | Fine |
+| A Newly Made-Up Word (With No Earlier Meaning) | **Best** | Fine |
 
-तीनों में तीसरे पक्ष की सामग्री इस छूट से बाहर है [15][16][17]।
+**Colours And Design:** A Boxed List (Latest Job / Result / Admit Card) Is A Common Way, And It Can Be Kept (My Understanding). But Do Not Use The Same Colours, The Same Logo, The Same Header And The Same Order Together, Like sarkariresult.com Or rojgarbihar.com. In The 2022 Case, Copying The Look Was Also Part Of The Complaint [1].
 
-**नियम हमारे लिए:** पहले सिर्फ लिंक। सरकारी साइट बंद पड़ी हो और PDF रखना ज़रूरी लगे, तो पहले उस विभाग की copyright policy खोलकर तारीख के साथ नोट कीजिए। PDF में कोई बदलाव या अपना watermark नहीं।
+### 1.3 Checks Before Fixing The Name
 
-### 2.2 शिकायत आए तो (Takedown)
+1. Open IP India's Government Search [9]. It Now Asks For An OTP On Email Or Mobile And A Captcha, So **You Yourself** Will Have To Do This.
+2. Search The Name In Three Ways: At The Start (Starts With), Anywhere Inside (Contains), Sounding Alike (Phonetic).
+3. Search Both The Hindi And English Spellings.
+4. Look In These Classes: 35 (job/advertising Services), 41 (Education), 42 (website/software), 38 (Communication), 9 (Mobile App), 16 (Printed Material). Ask A Lawyer Which Class To File In.
+5. Search The Same Name On Google, YouTube, Play Store, Instagram And Telegram Too. Even Without Registration, The Owner Of A Name Already In Use Can File A Case [1][7].
+6. Buy The Domain Only When All Is Clear, Then File The Trademark Application (Form TM-A). Government Fee: For A Person, Startup Or Small Enterprise, Online **₹4,500 Per Class Per Mark**; For Everyone Else ₹9,000 [10]. The Lawyer's Fee Is Separate.
 
-**Takedown** = किसी की शिकायत पर सामग्री हटाना। Copyright Rules 2013 का नियम 75 यह तरीका बताता है [12]:
-
-1. शिकायत लिखित हो: कौन सी रचना, मालिक होने का सबूत, हमारे पेज का पता, क्यों उल्लंघन है, और 21 दिन में कोर्ट जाने का वादा।
-2. सही लगे तो **36 घंटे** के अंदर पेज बंद करना।
-3. 21 दिन तक या कोर्ट का आदेश आने तक बंद रखना; कारण का नोटिस दिखाना।
-4. 21 दिन में कोर्ट का आदेश न आए तो पेज वापस ला सकते हैं।
-
-यह नियम असल में दूसरों की सामग्री रखने वालों (intermediary) के लिए है। अपने लिखे लेख में गलती हो तो इंतज़ार मत कीजिए, जाँच करके तुरंत ठीक कीजिए।
+**The ® Mark:** Writing ® Or "Registered Trademark" Before You Get Registration Is Banned. The Penalty Now Is 0.5% Of Total sales/turnover Or ₹5 Lakh, Whichever Is **Less** [8]. Writing ™ Is Fine.
 
 ---
 
-## 3. राजचिह्न, झंडा और सरकारी दिखने वाले नाम
+## 2. Copyright: What You Can Take And What Not
 
-| कानून | क्या मना है | सज़ा |
+**Copyright** = The Right Of The Person Who Writes, Makes Or Designs Over Their Work. According To The Supreme Court There Is No Copyright On Ideas And Facts; It Is On The **Way Of Saying, Arranging And Presenting** Them [13]. Small Changes Do Not Make A Thing "Your Own"; Your Own Effort And Understanding Must Show In It [14].
+
+| Thing | Can You? | Why / How |
 |---|---|---|
-| State Emblem of India Act 2005 [18] | अशोक स्तंभ के शेर या उससे मिलती चीज़ से सरकारी जुड़ाव दिखाना; कारोबार या ट्रेडमार्क में लगाना | 2 साल तक जेल और/या ₹5,000 तक जुर्माना। गलत फायदा उठाने पर कम से कम 6 महीने |
-| Emblems and Names Act 1950 [19] | कारोबार में झंडा, अशोक/धर्म चक्र, सरकार या विभाग का नाम-मुहर, गांधीजी/नेहरूजी/शिवाजी/प्रधानमंत्री का नाम-फोटो, संसद-कोर्ट-सरकारी दफ्तर की इमारत का चित्र, UN/WHO/ओलंपिक के निशान, और ऐसा नाम जिससे सरकारी सरपरस्ती लगे | ₹500 तक जुर्माना। ऐसा ट्रेडमार्क रजिस्टर भी नहीं होता [7] |
+| Date, Number Of Posts, Age, Fee, Qualification | Yes | These Are Facts [13]. But Fill Them In After Reading The Real Notice, Not From Another Portal |
+| Another Portal's Paragraph, FAQ, Table, "How To Apply" | **No** | They Have A Right Over Their Wording And Layout. Changing Words And Pasting Is Not Safe Either |
+| Another Portal's Image, Thumbnail, PDF With A Watermark | **No** | Both Copyright And Trademark. The "Rojgar Result" Case Is An Example Of This [4] |
+| A Link To The Real Government Notice | Yes | Safest. UPSC Says Clearly That A Direct Link Needs No Prior Permission, But It Wants The Person Linking To Inform It [15] |
+| Showing A Government Page In An Iframe (Their Site Inside Your Page) | **No** | UPSC Forbids This And Says To Open The Page In A New Window [15] |
+| Keeping A Government PDF On Your Own Server | Only After Checking | See 2.1 Below |
+| Material Printed In The Official Gazette | Yes, Mostly | Exemption Of Section 52(1)(q). Printing A Whole Act Has A Separate Condition [11] |
+| A Department's Logo | **No** | Danger Under All Three: Copyright, Trademark And The Emblems Act [11][19] |
+| A Small Part For News | Limited | The "Fair Dealing" Exemption Is For Reporting Current Events [11]. It Is Not Permission To Copy The Whole Thing |
 
-**असल खतरा जुर्माने से बड़ा है:** सरकारी दिखने वाली साइट पर "नकली वेबसाइट" का शक जाता है (सेक्शन 8)।
+Breaking Copyright On Purpose Can Bring 6 Months To 3 Years Of Jail And A Fine Of ₹50,000 To ₹2 Lakh [11].
 
-**क्या करें**
-- अपना लोगो, अपने रंग। विभाग की जगह सादा टेक्स्ट, जैसे "SSC"।
-- थंबनेल में शेर, चक्र, झंडा, PM/CM की फोटो, सरकारी मुहर नहीं।
-- हर पेज पर साफ लिखा हो कि यह सरकारी वेबसाइट नहीं है।
+### 2.1 The Truth About Government PDFs
+
+- A Government Department's Work Is "Government Work" And The First Owner Is The Government. A Government company/statutory Body Owns Its Own Work [11].
+- Not Every Recruitment Notice Is Printed In The Gazette. So It Is Wrong To Assume That The Gazette Exemption Applies To Every PDF (My Understanding).
+- Each Department's Policy Is Different:
+
+| Site | Reprinting Policy | Source |
+|---|---|---|
+| UPSC | Permission Must Be Taken First; It Is Free; It Must Be Accurate And The Source Stated. A Link Needs No Permission, But It Is Good To Inform Them By Email That You Have Linked | [15] |
+| UPPSC | Free; Must Be Accurate And The Source Stated | [16] |
+| PIB (Government Press Releases) | Free, No Permission Needed; Must Be Accurate And The Source Stated | [17] |
+
+In All Three, Third-Party Material Is Outside This Permission [15][16][17].
+
+**Rule For Us:** First Only Links. If The Government Site Is Down And Keeping A PDF Seems Necessary, First Open That Department's Copyright Policy And Note It With The Date. No Change In The PDF And No Watermark Of Your Own.
+
+### 2.2 If A Complaint Comes (Takedown)
+
+**Takedown** = Removing Material On Someone's Complaint. Rule 75 Of The Copyright Rules 2013 Gives This Method [12]:
+
+1. The Complaint Must Be In Writing: Which Work, Proof Of Ownership, The Address Of Our Page, Why It Is An Infringement, And A Promise To Go To Court Within 21 Days.
+2. If It Seems Right, Close The Page Within **36 Hours**.
+3. Keep It Closed For 21 Days Or Until A Court Order Comes; Show A Notice Giving The Reason.
+4. If No Court Order Comes In 21 Days, The Page Can Be Brought Back.
+
+This Rule Is Really For Those Who Hold Other People's Material (Intermediaries). If There Is A Mistake In An Article You Wrote Yourself, Do Not Wait, Check And Correct It At Once.
 
 ---
 
-## 4. DPDP Act 2023: प्राइवेसी का नया कानून
+## 3. State Emblem, Flag And Names That Look Government
 
-**DPDP Act** = Digital Personal Data Protection Act, भारत का डेटा सुरक्षा कानून। **Data Fiduciary** = जो तय करे कि किसी का डेटा क्यों और कैसे इस्तेमाल होगा। यहाँ वह आप होंगे।
-
-### 4.1 आज (26 दिसंबर 2026) की असली स्थिति
-
-| चरण | कब से | क्या लागू |
+| Law | What Is Banned | Punishment |
 |---|---|---|
-| 1 | नवंबर 2025 (राजपत्र की तारीख 13 नवंबर) | परिभाषाएँ, Data Protection Board बनाने के नियम [20][21] |
-| 2 | एक साल बाद, नवंबर 2026 | Consent Manager (सहमति सँभालने वाली कंपनियाँ) का रजिस्ट्रेशन [20][21]। हम पर लागू नहीं |
-| 3 | 18 महीने बाद, **लगभग 13 मई 2027** | नोटिस, सहमति, सुरक्षा, बच्चे, शिकायत, जुर्माना: यानी **हमारे काम के लगभग सारे नियम** [20][21] |
+| State Emblem Of India Act 2005 [18] | Showing A Government Connection With The Lions Of The Ashoka Pillar Or Something Like Them; Using Them In A Business Or Trademark | Up To 2 Years In Jail and/or A Fine Of Up To ₹5,000. At Least 6 Months For Taking Wrongful Gain |
+| Emblems And Names Act 1950 [19] | In Business: The Flag, The Ashoka/Dharma Chakra, The Name Or Seal Of The Government Or A Department, The Name Or Photo Of Gandhiji/Nehruji/Shivaji/the Prime Minister, Pictures Of Parliament, Court Or Government Office Buildings, Signs Of UN/WHO/Olympics, And A Name That Suggests Government Patronage | Fine Of Up To ₹500. Such A Trademark Is Not Registered Either [7] |
 
-- तीसरे चरण की तारीख अलग-अलग लेखों में 12, 13 या 14 मई 2027 मिलती है, क्योंकि राजपत्र 13 नवंबर का है और 14 नवंबर को ऑनलाइन आया। **इसलिए 1 मई 2027 को अपनी आखिरी तारीख मानिए।**
-- **यह तारीख पहले भी आ सकती है।** 22 जनवरी 2026 की एक बैठक में MeitY (IT मंत्रालय) ने 18 महीने को घटाकर 12 महीने करने का प्रस्ताव रखा था। वह सब पर था या सिर्फ बहुत बड़ी कंपनियों पर, इस पर रिपोर्टें एक जैसी नहीं हैं। राजपत्र में ऐसा कोई बदलाव हमें 26 दिसंबर 2026 तक नहीं मिला, इसलिए कानूनी तारीख अभी वही है [53]। हर महीने e-Gazette देख लीजिए।
-- अक्टूबर 2026 में एक छोटा सुधार आदेश आया। उससे कोई नई ज़िम्मेदारी नहीं जुड़ी [23]।
-- नवंबर 2026 के मध्य तक Board का कोई अध्यक्ष या सदस्य नियुक्त होने की खबर नहीं थी [24]।
-- तब तक पुराना नियम चलेगा: SPDI Rules 2011, सेक्शन 4.4।
+**The Real Danger Is Bigger Than The Fine:** A Site That Looks Government Gets Suspected Of Being A "Fake Website" (Section 8).
 
-### 4.2 मई 2027 से छोटी वेबसाइट को क्या करना होगा
+**What To Do**
+- Your Own Logo, Your Own Colours. Plain Text In Place Of A Department, Such As "SSC".
+- No Lion, Wheel, Flag, Photo Of PM/CM Or Government Seal In Thumbnails.
+- Every Page Says Clearly That This Is Not A Government Website.
 
-| काम | नियम आसान भाषा में |
+---
+
+## 4. DPDP Act 2023: The New Privacy Law
+
+**DPDP Act** = Digital Personal Data Protection Act, India's Data Protection Law. **Data Fiduciary** = The One Who Decides Why And How Someone's Data Will Be Used. Here That Will Be You.
+
+### 4.1 The Actual Position Today (26 December 2026)
+
+| Stage | From When | What Applies |
+|---|---|---|
+| 1 | November 2025 (Gazette Date 13 November) | Definitions, Rules For Setting Up The Data Protection Board [20][21] |
+| 2 | A Year Later, November 2026 | Registration Of Consent Managers (Companies That Handle Consent) [20][21]. Does Not Apply To Us |
+| 3 | 18 Months Later, **About 13 May 2027** | Notice, Consent, Security, Children, Complaints, Penalties: That Is, **Almost All The Rules That Matter For Our Work** [20][21] |
+
+- The Date Of The Third Stage Is Given As 12, 13 Or 14 May 2027 In Different Articles, Because The Gazette Is Dated 13 November And It Came Online On 14 November. **So Treat 1 May 2027 As Your Last Date.**
+- **This Date Could Also Come Earlier.** In A Meeting Of 22 January 2026, MeitY (The IT Ministry) Had Proposed Cutting 18 Months To 12 Months. Reports Do Not Agree On Whether It Was For Everyone Or Only For Very Big Companies. We Did Not Find Any Such Change In The Gazette Up To 26 December 2026, So The Legal Date Is Still The Same [53]. Check The E-Gazette Every Month.
+- A Small Correction Order Came In October 2026. No New Duty Was Added By It [23].
+- Up To Mid-November 2026 There Was No News Of Any Chairperson Or Member Of The Board Being Appointed [24].
+- Until Then The Old Rule Applies: SPDI Rules 2011, Section 4.4.
+
+### 4.2 What A Small Website Must Do From May 2027
+
+| Task | The Rule In Simple Words |
 |---|---|
-| नोटिस | कौन सा डेटा, किस काम के लिए; सहमति वापस लेने, अधिकार और Board से शिकायत का तरीका। अलग और साफ लिखा हो [21]। अंग्रेज़ी या 8वीं अनुसूची की भाषा (जैसे हिंदी) का विकल्प [22] |
-| सहमति | अपनी मर्ज़ी से, खास काम के लिए, साफ हाँ। वापस लेना उतना ही आसान जितना देना [22] |
-| बच्चे (18 से कम) | माता-पिता की जाँची हुई सहमति। बच्चों को ट्रैक करना या उन पर निशाना लगाकर विज्ञापन दिखाना मना [22] |
-| सुरक्षा | एन्क्रिप्शन, सीमित पहुँच, लॉग, बैकअप, और डेटा सँभालने वाली कंपनियों से लिखित शर्तें [21] |
-| डेटा लीक | प्रभावित लोगों और Board को बिना देर बताना; Board को पूरी रिपोर्ट 72 घंटे में [21] |
-| शिकायत | सवाल का जवाब देने वाले का संपर्क वेबसाइट पर; शिकायत का हल ज़्यादा से ज़्यादा 90 दिन में [21] |
-| कितने दिन रखना | काम खत्म तो मिटाना; पर डेटा और प्रोसेसिंग लॉग कम से कम 1 साल रखना [21] |
-| दूसरी कंपनियाँ | होस्ट या ईमेल कंपनी की गलती पर भी जवाब आपका [22] |
+| Notice | Which Data, For What Purpose; How To Withdraw Consent, Use Rights And Complain To The Board. Written Separately And Clearly [21]. Option Of English Or A Language Of The 8th Schedule (Such As Hindi) [22] |
+| Consent | A Clear Yes, Given Freely, For A Specific Purpose. Withdrawing Must Be As Easy As Giving [22] |
+| Children (Under 18) | Checked Consent Of A Parent. Tracking Children Or Showing Them Targeted Ads Is Banned [22] |
+| Security | Encryption, Limited Access, Logs, Backup, And Written Terms With Companies That Handle Data [21] |
+| Data Leak | Tell Affected People And The Board Without Delay; Full Report To The Board In 72 Hours [21] |
+| Complaints | Contact Of The Person Who Answers Questions On The Website; Complaint Solved In At Most 90 Days [21] |
+| How Long To Keep | Delete When The Purpose Is Over; But Keep Data And Processing Logs For At Least 1 Year [21] |
+| Other Companies | You Answer Even For The Mistake Of Your Host Or Email Company [22] |
 
-**जुर्माने की ऊपरी सीमा** (सबसे ज़्यादा इतना, हर बार इतना नहीं) [22]:
+**Upper Limit Of Penalties** (At Most This Much, Not This Much Every Time) [22]:
 
-| गलती | सीमा |
+| Mistake | Limit |
 |---|---|
-| सुरक्षा न रखना | ₹250 करोड़ |
-| लीक की सूचना न देना | ₹200 करोड़ |
-| बच्चों वाले नियम तोड़ना | ₹200 करोड़ |
-| बाकी नियम तोड़ना | ₹50 करोड़ |
+| Not Keeping Security | ₹250 Crore |
+| Not Reporting A Leak | ₹200 Crore |
+| Breaking The Rules On Children | ₹200 Crore |
+| Breaking Other Rules | ₹50 Crore |
 
-### 4.3 "हम तो कोई डेटा लेते ही नहीं", क्या तब भी?
+### 4.3 "We Do Not Take Any Data At All", Does It Still Apply?
 
-पूरी तरह बाहर नहीं, पर बोझ बहुत कम हो जाता है। यह **मेरी समझ** है:
+Not Fully Outside It, But The Burden Becomes Much Lighter. This Is **My Understanding**:
 
-| चीज़ | क्या निजी डेटा बन सकता है? | हल |
+| Thing | Can It Be Personal Data? | Solution |
 |---|---|---|
-| होस्ट/CDN का लॉग (IP address) | हो सकता है, क्योंकि परिभाषा बहुत चौड़ी है [22] | Privacy Policy में लिखिए; कम से कम रखिए |
-| Google AdSense की cookie (ब्राउज़र में रखी छोटी फाइल) | हाँ, हो सकता है | Non-personalised ads (जो आदमी का पीछा नहीं करते); सहमति का विकल्प |
-| Google Analytics | हाँ, हो सकता है | शुरू में मत लगाइए। Search Console और होस्ट के बिना-cookie वाले आँकड़े काफी हैं |
-| किसी का भेजा ईमेल | हाँ। पर खुद दी गई जानकारी को उसी काम में लेने की छूट है [22] | जवाब के बाद तय समय पर मिटाइए |
-| फॉर्म, लॉगिन, न्यूज़लेटर, WhatsApp नंबर की लिस्ट | हाँ, साफ तौर पर | शुरू में **मत बनाइए** |
-| Web push notification | डिवाइस की पहचान बनती है | शुरू में मत लगाइए; बाद में साफ सहमति के साथ |
+| Logs Of The host/CDN (IP Address) | Possibly, Because The Definition Is Very Wide [22] | Write It In The Privacy Policy; Keep As Little As Possible |
+| Google AdSense Cookie (A Small File Kept In The Browser) | Yes, It Can Be | Non-Personalised Ads (Which Do Not Follow The Person); A Consent Option |
+| Google Analytics | Yes, It Can Be | Do Not Add It At First. Search Console And The Host's Cookie-Free Figures Are Enough |
+| An Email Someone Sends | Yes. But Using Information A Person Gave Themselves For That Same Purpose Is Allowed [22] | Delete It At A Fixed Time After Replying |
+| Forms, Login, Newsletter, List Of WhatsApp Numbers | Yes, Clearly | **Do Not Make Them** At First |
+| Web Push Notification | A Device Identity Is Created | Do Not Add It At First; Later With Clear Consent |
 
-**सबसे नाज़ुक बात:** 10वीं-12वीं के रिजल्ट देखने वाले बहुत से लोग 18 से कम के होंगे। इसलिए पूरी साइट को "बच्चे भी आते हैं" मानकर बनाइए: न ट्रैकिंग, न पसंद देखकर विज्ञापन।
+**The Most Delicate Point:** Many Of The People Who Check Class 10 And 12 Results Will Be Under 18. So Build The Whole Site Assuming "Children Also Come": No Tracking, No Ads Based On Likes.
 
-कानून में "cookie" शब्द का अलग नियम मुझे नहीं मिला। इसलिए cookie banner कैसा हो, यह वकील से पूछने वाली बात है।
+I Did Not Find Any Separate Rule On The Word "Cookie" In The Law. So How A Cookie Banner Should Be Is A Question For A Lawyer.
 
-### 4.4 मई 2027 तक का पुराना नियम: SPDI Rules 2011
+### 4.4 The Old Rule Up To May 2027: SPDI Rules 2011
 
-- जो कारोबार लोगों की जानकारी ले या रखे, उसे वेबसाइट पर Privacy Policy डालनी है [25]।
-- Grievance Officer (शिकायत सुनने वाला) का नाम और संपर्क वेबसाइट पर, और हल एक महीने में [25]।
-- पासवर्ड, बैंक, सेहत, बायोमेट्रिक "संवेदनशील" डेटा है [25]। **ये हम कभी नहीं माँगेंगे।**
+- A Business That Takes Or Keeps People's Information Has To Put A Privacy Policy On Its Website [25].
+- The Name And Contact Of A Grievance Officer (Who Hears Complaints) On The Website, And A Solution Within One Month [25].
+- Passwords, Bank, Health And Biometric Data Are "Sensitive" Data [25]. **We Will Never Ask For These.**
 
 ---
 
-## 5. IT Act और IT Rules 2021: क्या हम "न्यूज़ पब्लिशर" हैं?
+## 5. IT Act And IT Rules 2021: Are We A "News Publisher"?
 
-**Intermediary** = जो दूसरों की डाली हुई सामग्री दिखाए, जैसे YouTube। **Publisher** = जो अपनी चुनी या लिखी सामग्री छापे।
+**Intermediary** = One Who Shows Material Put Up By Others, Such As YouTube. **Publisher** = One Who Publishes Material They Chose Or Wrote.
 
-| सवाल | जवाब |
+| Question | Answer |
 |---|---|
-| हम intermediary हैं? | अपने लेखों के लिए नहीं। कानून की छूट (धारा 79) सिर्फ **दूसरों की** सामग्री पर मिलती है [32]। अपने हर शब्द के ज़िम्मेदार हम खुद हैं |
-| कमेंट खोल दें तो? | उस हिस्से के लिए intermediary के नियम भी लगेंगे। फरवरी 2026 के संशोधन ने समय बहुत घटा दिया: कोर्ट या सरकार के आदेश पर हटाना 36 की जगह **3 घंटे** में, आम शिकायत का हल 15 की जगह 7 दिन में [27]। **इसलिए कमेंट मत खोलिए** |
-| हम news publisher हैं? | **साफ नहीं।** "News and current affairs" की परिभाषा चौड़ी है: नई या ध्यान देने लायक सामग्री, सामाजिक-आर्थिक घटनाएँ [26]। रोज़ चलने वाली, विज्ञापन से कमाने वाली साइट इसमें आ सकती है (मेरी समझ) |
+| Are We An Intermediary? | Not For Our Own Articles. The Legal Protection (Section 79) Applies Only To **Other People's** Material [32]. We Ourselves Are Responsible For Every Word Of Our Own |
+| What If We Open Comments? | For That Part The Intermediary Rules Will Also Apply. The Amendment Of February 2026 Cut The Times A Lot: Removal On A Court Or Government Order In **3 Hours** Instead Of 36, And An Ordinary Complaint Solved In 7 Days Instead Of 15 [27]. **So Do Not Open Comments** |
+| Are We A News Publisher? | **Not Clear.** The Definition Of "News And Current Affairs" Is Wide: New Or Noteworthy Material, Social And Economic Events [26]. A Site That Runs Daily And Earns From Ads May Fall In It (My Understanding) |
 
-**अगर publisher माने गए तो** [26]:
-- भारत में रहने वाला Grievance Officer, नाम और संपर्क साइट पर।
-- शिकायत मिलने की सूचना 24 घंटे में, फैसला 15 दिन में।
-- सूचना प्रसारण मंत्रालय को शुरू होने के 30 दिन में जानकारी, और हर महीने रिपोर्ट (नियम 18)।
-- सामग्री का रिकॉर्ड 60 दिन रखना।
+**If We Are Treated As A Publisher** [26]:
+- A Grievance Officer Living In India, Name And Contact On The Site.
+- Acknowledgement Of A Complaint In 24 Hours, Decision In 15 Days.
+- Information To The Ministry Of Information And Broadcasting Within 30 Days Of Starting, And A Report Every Month (Rule 18).
+- Keeping A Record Of The Material For 60 Days.
 
-**कोर्ट की स्थिति:** बॉम्बे हाई कोर्ट ने अगस्त 2021 में नियम 9(1) और 9(3) (आचार संहिता और तीन-स्तर की व्यवस्था) पर रोक लगाई [30][31]। मद्रास हाई कोर्ट ने कहा कि यह रोक पूरे देश में असर रखे [31]। नियम 18 पर रोक की बात इन स्रोतों में नहीं है। आखिरी फैसला मुझे नहीं मिला।
+**Court Position:** In August 2021 The Bombay High Court Stayed Rules 9(1) And 9(3) (The Code Of Conduct And The Three-Level System) [30][31]. The Madras High Court Said This Stay Should Have Effect Across The Whole Country [31]. These Sources Say Nothing About A Stay On Rule 18. I Did Not Find The Final Decision.
 
-**सुझाव:** Grievance Officer, 24 घंटे, 15 दिन और रिकॉर्ड: ये चारों अपनी मर्ज़ी से शुरू से रखिए। खर्च शून्य है और भरोसा बढ़ता है। नियम 18 की सूचना देनी है या नहीं, यह वकील से पूछिए।
+**Suggestion:** Grievance Officer, 24 Hours, 15 Days And Records: Keep All Four From The Start On Your Own Choice. The Cost Is Zero And Trust Increases. Ask A Lawyer Whether The Rule 18 Notice Must Be Given Or Not.
 
-### 5.1 AI से बनी सामग्री
+### 5.1 AI-Made Material
 
-- 20 फरवरी 2026 से नया संशोधन लागू है। यह **असली जैसी दिखने वाली** AI फोटो, ऑडियो और वीडियो के बारे में है [27]।
-- परिभाषा में सिर्फ ऑडियो-विज़ुअल चीज़ें हैं, इसलिए **सादा लिखा हुआ टेक्स्ट इसमें नहीं आता** [27][28]। अच्छी नीयत से की गई एडिटिंग, अनुवाद और दस्तावेज़ बनाना भी बाहर है, बशर्ते झूठा दस्तावेज़ न बने [27]।
-- लेबल लगाने की ज़िम्मेदारी मुख्य रूप से उन प्लेटफॉर्म की है जो ऐसी चीज़ बनवाते या दिखाते हैं [27]।
-- मार्च 2026 का एक और मसौदा (draft) AI लेबल को लगातार दिखाने और यूज़र की डाली खबरों पर नियम बढ़ाने का प्रस्ताव रखता है [29]। उसके पक्का होने की सूचना मुझे नहीं मिली।
+- A New Amendment Is In Force From 20 February 2026. It Is About AI Photos, Audio And Video That **Look Real** [27].
+- The Definition Covers Only Audio-Visual Things, So **Plain Written Text Does Not Come Under It** [27][28]. Editing Done In Good Faith, Translation And Making Documents Are Also Outside It, Provided No False Document Is Made [27].
+- The Duty Of Labelling Lies Mainly On The Platforms That Get Such Things Made Or Show Them [27].
+- One More Draft Of March 2026 Proposes Showing The AI Label Continuously And Extending Rules To News Posted By Users [29]. I Found No Notice Of It Being Finalised.
 
-**हमारे लिए:** AI से मसौदा लिखवा सकते हैं, पर छापने से पहले इंसान असली नोटिस से मिलाए। AI से बनी असली जैसी फोटो (परीक्षा हॉल, अफसर, छात्र) मत लगाइए; लगाएँ तो "AI से बनी तस्वीर" लिखिए। AI से नोटिस या एडमिट कार्ड जैसी चीज़ कभी मत बनाइए।
+**For Us:** AI May Write A Draft, But A Person Must Match It With The Real Notice Before Publishing. Do Not Use Real-Looking AI Photos (Exam Hall, Officer, Student); If You Do, Write "AI-Made Picture". Never Make Something Like A Notice Or Admit Card With AI.
 
 ---
 
-## 6. CERT-In: हैक हो जाए तो क्या करना है
+## 6. CERT-In: What To Do If Hacked
 
-28 अप्रैल 2022 के निर्देश "body corporate" पर लागू हैं [33]। सरकारी FAQ के मुताबिक कारोबार करने वाला **अकेला मालिक (sole proprietor) भी इसमें आता है**; आम नागरिक नहीं [34]। यानी विज्ञापन से कमाने वाली हमारी साइट पर यह लागू मानकर चलिए।
+The Directions Of 28 April 2022 Apply To A "Body Corporate" [33]. According To The Government FAQ, A **Sole Proprietor** Doing Business Also Comes Under It; An Ordinary Citizen Does Not [34]. So Treat It As Applying To Our Site, Which Earns From Ads.
 
-| नियम | हमारे लिए |
+| Rule | For Us |
 |---|---|
-| पता चलने के **6 घंटे** में रिपोर्ट [33] | वेबसाइट बदली गई (defacement), घुसपैठ, malware, डेटा लीक, phishing, DDoS, सोशल मीडिया अकाउंट हैक: सब सूची में है [33]। FAQ कहता है कि 6 घंटे वाली रिपोर्ट गंभीर घटनाओं के लिए है और बाकी ब्योरा बाद में दे सकते हैं [34] |
-| संपर्क | incident@cert-in.org.in, फोन 1800-11-4949 [33] |
-| CERT-In से बात करने वाला एक तय आदमी (Point of Contact) [33] | नाम, फोन और ईमेल info@cert-in.org.in पर तय फॉर्मेट (Annexure II) में भेजना होता है, और बदलने पर दोबारा। कमाई शुरू होते ही भेज दीजिए; यह हैक होने से पहले का काम है |
-| लॉग **180 दिन** [33] | लॉग = कौन, कब, क्या किया का रिकॉर्ड। विदेश में रखा लॉग भी चल सकता है अगर माँगने पर समय से दे सकें [34] |
-| घड़ी NIC/NPL के समय से मिली हो [33] | कंप्यूटर और सर्वर में automatic time चालू |
-| न मानने पर | IT Act धारा 70B(7): 1 साल तक जेल या **₹1 करोड़** तक जुर्माना या दोनों। यह रकम 2023 के Act से ₹1 लाख से बढ़ी [8]। FAQ के मुताबिक सज़ा वाली ताकत जानबूझकर न मानने पर इस्तेमाल होती है [34] |
+| Report Within **6 Hours** Of Coming To Know [33] | Website Changed (Defacement), Break-In, Malware, Data Leak, Phishing, DDoS, Social Media Account Hacked: All Are In The List [33]. The FAQ Says The 6 Hour Report Is For Serious Incidents And The Remaining Details Can Be Given Later [34] |
+| Contact | incident@cert-in.org.in, Phone 1800-11-4949 [33] |
+| One Fixed Person To Talk To CERT-In (Point Of Contact) [33] | Name, Phone And Email Must Be Sent To info@cert-in.org.in In The Fixed Format (Annexure II), And Again When They Change. Send It As Soon As Earning Starts; This Is A Task To Do Before Any Hack |
+| Logs For **180 Days** [33] | Log = Record Of Who Did What And When. Logs Kept Abroad Are Also Acceptable If You Can Give Them In Time When Asked [34] |
+| Clock Matched With NIC/NPL Time [33] | Automatic Time On In The Computer And Server |
+| If Not Followed | IT Act Section 70B(7): Up To 1 Year In Jail Or A Fine Of Up To **₹1 Crore** Or Both. This Amount Was Raised From ₹1 Lakh By The 2023 Act [8]. According To The FAQ, The Power To Punish Is Used When Someone Does Not Follow On Purpose [34] |
 
 ---
 
-## 7. विज्ञापन, affiliate और dark pattern
+## 7. Ads, Affiliate And Dark Patterns
 
-**Affiliate** = किसी के लिंक से बिक्री होने पर कमीशन। **Dark pattern** = डिज़ाइन की ऐसी चालाकी जिससे आदमी वह कर बैठे जो वह नहीं चाहता था।
+**Affiliate** = Commission When A Sale Happens Through Your Link. **Dark Pattern** = A Design Trick That Makes A Person Do What They Did Not Want To Do.
 
-### 7.1 भ्रामक विज्ञापन
-- 2022 की सरकारी गाइडलाइन में ₹10 लाख तक जुर्माना, दोबारा गलती पर ₹50 लाख तक। यह निर्माता, विज्ञापनदाता और प्रचार करने वाले पर है [35]।
-- बारीक अक्षरों का disclaimer झूठे दावे को नहीं बचाता। वह उसी भाषा में और साफ होना चाहिए [35]।
-- ASCI (विज्ञापन उद्योग की अपनी संस्था) का यह लिखित नियम मीडिया कंपनियों के **सोशल मीडिया** विज्ञापनों पर है: वे बाकी पोस्ट से अलग दिखें और शुरू में ही "Ad", "Advertisement", "Sponsored", "Partnership" जैसा लेबल हो [39]। हम यही तरीका अपनी वेबसाइट पर भी रखेंगे (हमारी राय)।
+### 7.1 Misleading Advertisements
+- The 2022 Government Guideline Has A Fine Of Up To ₹10 Lakh, And Up To ₹50 Lakh For A Repeat Mistake. This Is On The Manufacturer, Advertiser And Endorser [35].
+- A Disclaimer In Small Letters Does Not Save A False Claim. It Must Be Clear And In The Same Language [35].
+- This Written Rule Of ASCI (The Advertising Industry's Own Body) Is About Media Companies' **Social Media** Ads: They Must Look Different From Other Posts And Carry A Label Such As "Ad", "Advertisement", "Sponsored" Or "Partnership" Right At The Start [39]. We Will Keep The Same Method On Our Website Too (Our View).
 
-### 7.2 Dark patterns 2023: 13 मना चीज़ें
-30 नवंबर 2023 की गाइडलाइन 13 dark pattern गिनाती है [36][37]। यह सामान/सेवा देने वाले प्लेटफॉर्म और विज्ञापनदाता पर लागू है। इस तरह की साइट में ये छह सबसे ज़्यादा काम के हैं:
+### 7.2 Dark Patterns 2023: 13 Banned Things
+The Guideline Of 30 November 2023 Lists 13 Dark Patterns [36][37]. It Applies To Platforms That Give goods/services And To Advertisers. These Six Matter Most On A Site Of This Kind:
 
-| Pattern | नौकरी वाली साइट पर कैसा दिखता है | हमारा नियम |
+| Pattern | What It Looks Like On A Job Site | Our Rule |
 |---|---|---|
-| Disguised advertisement | "Download Admit Card" जैसा बटन जो असल में विज्ञापन है | विज्ञापन पर हमेशा "विज्ञापन" लिखा हो; असली बटन से दूर हो |
-| Bait and switch | हेडिंग "रिजल्ट जारी", अंदर "जल्द आएगा" | हेडिंग में वही स्थिति जो सच है |
-| False urgency | नकली उल्टी गिनती, "सिर्फ आज" | सिर्फ सरकारी आखिरी तारीख |
-| Forced action | "पहले Telegram जॉइन करो तब लिंक" | हर लिंक बिना शर्त |
-| Nagging | बार-बार popup | कोई popup नहीं |
-| Confirm shaming | "नहीं, मुझे नौकरी नहीं चाहिए" वाला बटन | सादा "बंद करें" |
+| Disguised Advertisement | A Button Like "Download Admit Card" That Is Really An Ad | An Ad Always Says "Advertisement"; It Is Away From The Real Button |
+| Bait And Switch | Heading "Result Out", Inside "Coming Soon" | The Heading States Only The Status That Is True |
+| False Urgency | Fake Countdown, "Today Only" | Only The Government's Last Date |
+| Forced Action | "First Join Telegram, Then The Link" | Every Link Without Conditions |
+| Nagging | Popups Again And Again | No Popup |
+| Confirm Shaming | A Button Saying "No, I Do Not Want A Job" | A Plain "Close" |
 
-जून 2025 में सरकार ने e-commerce प्लेटफॉर्म को 3 महीने में खुद जाँच करने को कहा [38]। अगर कभी PDF, कोर्स या test series **बेचें**, तो e-commerce के नियम भी लगेंगे; उनका 2026 का संशोधन 1 जनवरी 2027 से लागू है, जिसमें हर साल dark pattern की खुद-जाँच और उसका प्रमाणपत्र साइट पर दिखाना शामिल है [52]।
+In June 2025 The Government Asked E-Commerce Platforms To Check Themselves Within 3 Months [38]. If We Ever **Sell** PDFs, Courses Or Test Series, The E-Commerce Rules Will Also Apply; Their 2026 Amendment Is In Force From 1 January 2027 And Includes A Yearly Self-Check For Dark Patterns And Showing Its Certificate On The Site [52].
 
-### 7.3 जो विज्ञापन कभी नहीं
-- **पैसे वाले online game (रमी, सट्टा, fantasy cash):** 2025 के कानून में इनका विज्ञापन करने पर 2 साल तक जेल और/या ₹50 लाख तक जुर्माना [40][41]। AdSense में ये category बंद कीजिए।
-- "पक्की नौकरी", "सेटिंग से पास", पैसे लेकर फॉर्म/एडमिट कार्ड: कभी नहीं।
-- जल्दी लोन, चमत्कारी दवा: बंद रखने की सलाह।
+### 7.3 Ads That Are Never Allowed
+- **Online Games With Money (Rummy, Betting, Fantasy Cash):** Under The 2025 Law, Advertising Them Can Bring Up To 2 Years In Jail and/or A Fine Of Up To ₹50 Lakh [40][41]. Block These Categories In AdSense.
+- "Sure Job", "Pass Through A Setting", form/admit Card For Money: Never.
+- Quick Loans, Miracle Medicine: Advised To Keep Them Blocked.
 
 ---
 
-## 8. लीक पेपर, answer key और रिजल्ट
+## 8. Leaked Papers, Answer Keys And Results
 
-### 8.1 कानून
+### 8.1 The Law
 
-| | केंद्र (Act 1 of 2024) | बिहार (Act 16 of 2024) |
+| | Central (Act 1 Of 2024) | Bihar (Act 16 Of 2024) |
 |---|---|---|
-| किन परीक्षाओं पर | UPSC, SSC, रेलवे भर्ती बोर्ड, IBPS, NTA, केंद्र के मंत्रालयों की भर्ती [44] | BPSC, BSSC, BTSC, विश्वविद्यालय सेवा आयोग, पुलिस/सिपाही भर्ती बोर्ड और बाकी अधिसूचित [45] |
-| क्या अपराध है | पैसे या गलत फायदे के लिए पेपर/answer key लीक करना या उसमें साथ देना, बिना हक पेपर रखना, परीक्षा के दौरान हल देना, **नकली वेबसाइट बनाना**, नकली परीक्षा/एडमिट कार्ड/ऑफर लेटर [42] | लगभग वही सूची [45] |
-| सज़ा | पहले 3-5 साल; **अब 5-10 साल और ₹50 लाख तक** [43] | 3-5 साल और ₹10 लाख तक [45] |
-| गिरोह बनाकर | अब 7-10 साल, कम से कम **₹10 करोड़** [43][44] | 5-10 साल, कम से कम ₹1 करोड़ [45] |
-| ज़मानत | गैर-ज़मानती [44]; जाँच 2 महीने में, रोज़ाना सुनवाई वाली विशेष कोर्ट [43] | गैर-ज़मानती [45] |
+| Which Exams | UPSC, SSC, Railway Recruitment Boards, IBPS, NTA, Recruitment Of Central Ministries [44] | BPSC, BSSC, BTSC, University Service Commission, Police/Constable Recruitment Board And Other Notified Bodies [45] |
+| What Is A Crime | Leaking A paper/answer Key Or Helping In It For Money Or Wrongful Gain, Keeping A Paper Without Right, Giving Solutions During The Exam, **Making A Fake Website**, A Fake exam/admit card/offer Letter [42] | Almost The Same List [45] |
+| Punishment | Earlier 3-5 Years; **Now 5-10 Years And Up To ₹50 Lakh** [43] | 3-5 Years And Up To ₹10 Lakh [45] |
+| As A Gang | Now 7-10 Years, At Least **₹10 Crore** [43][44] | 5-10 Years, At Least ₹1 Crore [45] |
+| Bail | Non-Bailable [44]; Investigation In 2 Months, Special Court With Daily Hearing [43] | Non-Bailable [45] |
 
-**बिहार में बदलाव आ रहा है:** 2 दिसंबर 2026 को विधानसभा ने संशोधन विधेयक पास किया। मीडिया के मुताबिक गिरोह पर ₹10 करोड़ तक और सज़ा 10 साल तक है [46][47]। राज्यपाल की मंज़ूरी और लागू होने की तारीख मुझे नहीं मिली।
+**A Change Is Coming In Bihar:** On 2 December 2026 The Assembly Passed An Amendment Bill. According To The Media, Up To ₹10 Crore On A Gang And Punishment Up To 10 Years [46][47]. I Did Not Find The Governor's Assent Or The Date Of Coming Into Force.
 
-### 8.2 परीक्षा के बाद पेपर पर चर्चा
-SSC ने 8 सितंबर 2025 को नोटिस निकालकर पेपर की चर्चा, विश्लेषण और फैलाने पर कार्रवाई की चेतावनी दी। अक्टूबर 2025 में दिल्ली हाई कोर्ट ने इस रोक पर कड़ा सवाल उठाया और SSC से जवाब माँगा [48]। आखिरी फैसला मुझे नहीं मिला। **तब तक SSC के सवाल-जवाब मत छापिए।**
+### 8.2 Discussing The Paper After The Exam
+On 8 September 2025 SSC Issued A Notice Warning Of Action For Discussing, Analysing And Spreading The Paper. In October 2025 The Delhi High Court Sharply Questioned This Bar And Asked SSC For A Reply [48]. I Did Not Find The Final Decision. **Until Then Do Not Publish SSC's Questions And Answers.**
 
-### 8.3 हमारी रेखा
+### 8.3 Our Line
 
-| चीज़ | छापें? |
+| Thing | Publish? |
 |---|---|
-| सरकारी साइट की official answer key का लिंक | हाँ |
-| आयोग का खुद जारी किया पुराना पेपर | लिंक हाँ; कॉपी रखने से पहले नीति देखें |
-| "वायरल पेपर", "guess paper leak", Telegram का स्क्रीनशॉट | **कभी नहीं** |
-| परीक्षा के दिन की unofficial answer key | **नहीं** |
-| रिजल्ट की PDF, जिसमें नाम/रोल नंबर हों | सिर्फ सरकारी लिंक; अपने सर्वर पर नहीं |
-| "रोल नंबर डालो, रिजल्ट देखो" वाला अपना बॉक्स | **कभी नहीं**। लोग नकली साइट समझेंगे और निजी डेटा भी आ जाएगा |
-| किसी टॉपर का नाम, फोटो, नंबर | सिर्फ आधिकारिक प्रेस नोट से और बहुत ज़रूरी हो तो। 18 से कम वाले का नहीं |
-| "संभावित रिजल्ट तारीख" | सिर्फ साफ लिखकर कि यह अनुमान है और किस आधार पर |
+| A Link To The Official Answer Key On The Government Site | Yes |
+| An Old Paper Released By The Commission Itself | Link Yes; Check The Policy Before Keeping A Copy |
+| "Viral Paper", "Guess Paper Leak", A Telegram Screenshot | **Never** |
+| An Unofficial Answer Key On The Day Of The Exam | **No** |
+| A Result PDF That Has names/roll Numbers | Only The Government Link; Not On Our Server |
+| Our Own Box Saying "Enter Roll Number, See Result" | **Never**. People Will Think It A Fake Site, And Personal Data Will Also Come In |
+| A Topper's Name, Photo, Number | Only From The Official Press Note And Only If Very Necessary. Not Of Anyone Under 18 |
+| "Expected Result Date" | Only By Writing Clearly That It Is An Estimate And On What Basis |
 
 ---
 
-## 9. कारोबार का कागज़ी काम (छोटे में)
+## 9. Business Paperwork (In Brief)
 
-| काम | शुरू में ज़रूरी? | बात |
+| Task | Needed At First? | Detail |
 |---|---|---|
-| Sole proprietor (अकेला मालिक) | सबसे आसान शुरुआत | अलग कंपनी नहीं बनती; नुकसान या केस की ज़िम्मेदारी सीधे मालिक पर आती है |
-| Udyam (MSME) रजिस्ट्रेशन | ज़रूरी नहीं, पर फायदेमंद | **पूरी तरह मुफ्त**, नवीनीकरण नहीं [50]। Micro = निवेश ₹2.5 करोड़ तक और टर्नओवर ₹10 करोड़ तक [50]। पैसे माँगने वाली दूसरी साइटों से बचिए। ट्रेडमार्क की कम फीस अकेले व्यक्ति को वैसे भी मिलती है [10] |
-| GST | सीमा से ऊपर | दूसरे राज्यों में सेवा देने वाले को ₹20 लाख सालाना टर्नओवर तक रजिस्ट्रेशन से छूट (कुछ विशेष राज्यों में ₹10 लाख; कौन-से राज्य, यह 2019 की अधिसूचना 3/2019 से बदला) [49][55]। AdSense की कमाई विदेश से आए तो export का नियम और यह सीमा कैसे लगेगी, यह **CA से पूछिए** |
-| इनकम टैक्स | कमाई शुरू होते ही | हर भुगतान का रिकॉर्ड, अलग बैंक खाता |
+| Sole Proprietor (Single Owner) | The Easiest Start | No Separate Company Is Formed; Responsibility For Loss Or A Case Falls Directly On The Owner |
+| Udyam (MSME) Registration | Not Required, But Useful | **Completely Free**, No Renewal [50]. Micro = Investment Up To ₹2.5 Crore And Turnover Up To ₹10 Crore [50]. Avoid Other Sites That Ask For Money. A Single Person Gets The Lower Trademark Fee Anyway [10] |
+| GST | Above The Limit | A Service Provider Giving Service To Other States Is Exempt From Registration Up To ₹20 Lakh Of Yearly Turnover (₹10 Lakh In Some Special States; Which States, Changed By Notification 3/2019 Of 2019) [49][55]. If AdSense Income Comes From Abroad, How The Export Rule And This Limit Apply, **Ask A CA** |
+| Income Tax | As Soon As Earning Starts | A Record Of Every Payment, A Separate Bank Account |
 
-अक्टूबर 2026 में GST Council की 57वीं बैठक ने रजिस्ट्रेशन आसान करने की सिफारिशें कीं [51]। ऊपर की ₹20 लाख वाली सीमा 2017 की अधिसूचना से है, इसलिए रजिस्ट्रेशन से पहले CA से आज की सीमा पक्की कर लीजिए।
+In October 2026 The 57th Meeting Of The GST Council Recommended Making Registration Easier [51]. The ₹20 Lakh Limit Above Is From A 2017 Notification, So Confirm Today's Limit With A CA Before Registering.
 
 ---
 
-## 10. वेबसाइट पर कौन से पेज और उनमें क्या
+## 10. Which Pages The Website Needs And What Goes In Them
 
-हर पेज हिंदी और अंग्रेज़ी में, footer में लिंक, ऊपर "आखिरी बदलाव" की तारीख, नीचे पुराने बदलावों की सूची।
+Every Page In Simple English (Only English Since 2 January 2027), A Link In The Footer, The "Last Changed" Date At The Top, A List Of Earlier Changes At The Bottom.
 
-| पेज | दर्जा | क्यों |
+| Page | Level | Why |
 |---|---|---|
-| Privacy Policy | **ज़रूरी** | SPDI नियम 4 [25], आगे DPDP [21], और विज्ञापन cookie |
-| Contact & Grievance | **ज़रूरी** | SPDI [25], IT Rules [26], DPDP [21] |
-| Disclaimer | **ज़रूरी (हमारी सुरक्षा)** | सरकारी साइट का भ्रम रोकना [18][19] |
-| Copyright & Takedown | **ज़रूरी (हमारी सुरक्षा)** | नियम 75 जैसा तरीका [12] |
-| Terms of Use | होना चाहिए | इस्तेमाल के नियम |
-| Cookie & Ads | होना चाहिए | cookie और विज्ञापन की साफ जानकारी |
-| Correction Policy | होना चाहिए | गलती सुधारने का भरोसा |
-| About & Editorial | होना चाहिए | कौन चलाता है, जानकारी कहाँ से आती है |
-| Advertise & Affiliate | कमाई शुरू होने से पहले | ASCI और dark pattern नियम [36][39] |
+| Privacy Policy | **Required** | SPDI Rule 4 [25], Later DPDP [21], And Ad Cookies |
+| Contact & Grievance | **Required** | SPDI [25], IT Rules [26], DPDP [21] |
+| Disclaimer | **Required (Our Protection)** | To Prevent Being Mistaken For A Government Site [18][19] |
+| Copyright & Takedown | **Required (Our Protection)** | A Method Like Rule 75 [12] |
+| Terms Of Use | Should Be There | Rules Of Use |
+| Cookie & Ads | Should Be There | Clear Information About Cookies And Ads |
+| Correction Policy | Should Be There | Trust That Mistakes Will Be Corrected |
+| About & Editorial | Should Be There | Who Runs It, Where The Information Comes From |
+| Advertise & Affiliate | Before Earning Starts | ASCI And Dark Pattern Rules [36][39] |
 
 ### 10.1 Privacy Policy
-1. वेबसाइट कौन चलाता है, पूरा नाम/कारोबार, शहर, ईमेल।
-2. हम क्या **नहीं** लेते: लॉगिन, रोल नंबर, जन्म तिथि, आधार, फोटो, बैंक।
-3. क्या अपने आप बनता है: होस्ट के लॉग में IP, समय, ब्राउज़र; क्यों और कितने दिन।
-4. ईमेल भेजने पर क्या रखा जाता है और कब मिटेगा।
-5. विज्ञापन कंपनी, होस्ट, ईमेल सेवा: नाम, काम, उनकी policy का लिंक, और यह कि डेटा भारत से बाहर जा सकता है।
-6. Cookie: नाम, काम, अवधि, बंद करने का तरीका।
-7. 18 से कम उम्र: हम ट्रैक नहीं करते, निशाना लगाकर विज्ञापन नहीं दिखाते।
-8. आपके अधिकार: देखना, सुधार, मिटाना, सहमति वापस लेना, शिकायत।
-9. डेटा लीक होने पर हम कैसे और कब बताएँगे।
-10. Grievance Officer का नाम और समय सीमा; मई 2027 से Data Protection Board का रास्ता।
-11. सरकारी साइट पर जाने के बाद उनकी policy लागू होगी।
-12. बड़े बदलाव की सूचना कैसे मिलेगी।
+1. Who Runs The Website, Full name/business, City, Email.
+2. What We Do **Not** Take: Login, Roll Number, Date Of Birth, Aadhaar, Photo, Bank.
+3. What Is Created Automatically: IP, Time, Browser In The Host's Logs; Why And For How Many Days.
+4. What Is Kept When You Send An Email And When It Will Be Deleted.
+5. Ad Company, Host, Email Service: Name, Work, Link To Their Policy, And That Data May Go Outside India.
+6. Cookies: Name, Work, Period, How To Turn Off.
+7. Under 18: We Do Not Track And Do Not Show Targeted Ads.
+8. Your Rights: See, Correct, Delete, Withdraw Consent, Complain.
+9. How And When We Will Tell You If Data Leaks.
+10. Name Of The Grievance Officer And Time Limits; From May 2027 The Route To The Data Protection Board.
+11. After You Go To A Government Site, Their Policy Applies.
+12. How You Will Be Told About Big Changes.
 
 ### 10.2 Disclaimer
-1. यह **निजी** वेबसाइट है; किसी सरकार, आयोग या बोर्ड से जुड़ी नहीं।
-2. आखिरी सच सरकारी नोटिस है; फॉर्म भरने से पहले वही देखें।
-3. हम फॉर्म नहीं भरते, फीस नहीं लेते, नौकरी की गारंटी नहीं देते।
-4. हम कभी फोन पर पैसा, OTP या आधार नहीं माँगते; कोई माँगे तो वह धोखा है।
-5. तारीखें बदल सकती हैं; हर पोस्ट पर "आखिरी जाँच" की तारीख।
-6. विभागों के नाम सिर्फ पहचान के लिए हैं; हक उनका है।
-7. गलती मिले तो कहाँ बताएँ।
+1. This Is A **Private** Website; Not Linked To Any Government, Commission Or Board.
+2. The Final Truth Is The Government Notice; Check It Before Filling The Form.
+3. We Do Not Fill Forms, Do Not Take Fees And Do Not Guarantee A Job.
+4. We Never Ask For Money, OTP Or Aadhaar On The Phone; If Anyone Does, It Is Fraud.
+5. Dates Can Change; Every Post Has Its "Last Checked" Date.
+6. Department Names Are Only For Identification; The Rights Are Theirs.
+7. Where To Tell Us If You Find A Mistake.
 
-Disclaimer सब कुछ माफ नहीं कराता। गलत तारीख डालकर सिर्फ disclaimer के भरोसे मत रहिए।
+A Disclaimer Does Not Excuse Everything. Do Not Publish A Wrong Date Relying Only On The Disclaimer.
 
-### 10.3 Terms of Use
-1. साइट मुफ्त जानकारी के लिए है। 2. हमारी लिखावट कॉपी करने के नियम। 3. मना काम: हमला, नकली नाम से साइट बनाना, ज़्यादा बोझ डालने वाला scraping। 4. बाहरी लिंक की ज़िम्मेदारी। 5. ज़िम्मेदारी की सीमा (वकील से लिखवाएँ)। 6. भारत का कानून और कौन से शहर की कोर्ट। 7. नियम बदलने का तरीका। 8. सेवा बंद करने का हक।
+### 10.3 Terms Of Use
+1. The Site Is For Free Information. 2. Rules For Copying Our Writing. 3. Banned Acts: Attacks, Making A Site In A Fake Name, Scraping That Overloads. 4. Responsibility For Outside Links. 5. Limit Of Liability (Get A Lawyer To Write It). 6. Indian Law And Which City's Courts. 7. How The Rules May Be Changed. 8. Right To Close The Service.
 
 ### 10.4 Copyright & Takedown
-1. क्या हमारा है (लेख, डिज़ाइन, लोगो) और क्या सरकार का। 2. शिकायत का ईमेल। 3. शिकायत में क्या-क्या चाहिए (सेक्शन 2.2 की सूची)। 4. हमारा समय: 24 घंटे में रसीद, सही लगने पर 36 घंटे में बंद। 5. 21 दिन वाला नियम। 6. दूसरे पक्ष का जवाब देने का तरीका। 7. बार-बार गलती करने वाले लेखक पर क्या होगा।
+1. What Is Ours (Articles, Design, Logo) And What Is The Government's. 2. Email For Complaints. 3. What A Complaint Needs (List In Section 2.2). 4. Our Time: Receipt In 24 Hours, Closed In 36 Hours If It Seems Right. 5. The 21 Day Rule. 6. How The Other Side Can Reply. 7. What Happens To A Writer Who Repeats Mistakes.
 
 ### 10.5 Cookie & Ads
-1. कौन सी cookie, किसकी, कितने दिन। 2. ज़रूरी और गैर-ज़रूरी अलग। 3. "हाँ" और "नहीं" बराबर आकार के बटन। 4. बाद में बदलने का लिंक footer में। 5. विज्ञापन non-personalised हैं। 6. कौन से विज्ञापन बंद हैं। 7. खराब विज्ञापन की शिकायत का तरीका।
+1. Which Cookie, Whose, How Many Days. 2. Necessary And Unnecessary Separate. 3. "Yes" And "No" Buttons Of Equal Size. 4. A Link In The Footer To Change Later. 5. Ads Are Non-Personalised. 6. Which Ads Are Blocked. 7. How To Complain About A Bad Ad.
 
 ### 10.6 Contact & Grievance
-1. Grievance Officer का नाम, ईमेल, डाक का पता। 2. शिकायत के प्रकार: गलत जानकारी, कॉपीराइट, प्राइवेसी, विज्ञापन, सुरक्षा की कमी। 3. 24 घंटे में रसीद, 15 दिन में फैसला [26]। 4. फॉर्म नहीं, सिर्फ `mailto:` लिंक। 5. साफ लिखा हो कि भर्ती या रिजल्ट की पूछताछ सरकारी हेल्पलाइन पर करें। 6. सुरक्षा कमी बताने के लिए `security.txt` फाइल।
+1. Grievance Officer's Name, Email, Postal Address. 2. Types Of Complaint: Wrong Information, Copyright, Privacy, Ads, Security Weakness. 3. Receipt In 24 Hours, Decision In 15 Days [26]. 4. No Form, Only A `mailto:` Link. 5. Written Clearly That Questions About Recruitment Or Results Go To The Government Helpline. 6. A `security.txt` File For Reporting A Security Weakness.
 
 ### 10.7 Correction Policy
-1. गलती कैसे बताएँ। 2. तारीख/फीस/लिंक जैसी गंभीर गलती पहले। 3. सुधार पोस्ट पर दिखेगा: क्या था, क्या हुआ, कब। 4. चुपचाप नहीं बदलेंगे। 5. पुरानी पोस्ट "बंद" का निशान पाएगी।
+1. How To Report A Mistake. 2. Serious Mistakes Such As date/fee/link First. 3. The Correction Will Show On The Post: What It Was, What It Became, When. 4. No Silent Changes. 5. An Old Post Gets A "Closed" Mark.
 
 ### 10.8 About & Editorial
-1. मालिक/संपादक का असली नाम। 2. जानकारी सिर्फ सरकारी स्रोत से। 3. छापने से पहले दो बार मिलान। 4. AI का इस्तेमाल कहाँ होता है और इंसान क्या जाँचता है। 5. कमाई विज्ञापन से; विज्ञापनदाता लेख नहीं बदल सकता। 6. लीक पेपर कभी नहीं।
+1. Real Name Of The owner/editor. 2. Information Only From Government Sources. 3. Matched Twice Before Publishing. 4. Where AI Is Used And What A Person Checks. 5. Income From Ads; An Advertiser Cannot Change An Article. 6. Never Leaked Papers.
 
 ### 10.9 Advertise & Affiliate
-1. विज्ञापन के प्रकार और लेबल। 2. Affiliate लिंक से कमीशन मिलता है, यह लिंक के **पास** भी लिखा हो। 3. मना विज्ञापनों की सूची। 4. पैसे लेकर "भर्ती की खबर" नहीं छपेगी।
+1. Types Of Ads And Labels. 2. We Get Commission From Affiliate Links, And This Is Written **Near** The Link Too. 3. List Of Banned Ads. 4. No "Recruitment News" Will Be Published For Money.
 
 ---
 
-## 11. वकील / CA से पैसे देकर पूछने वाली 5 बातें
+## 11. 5 Things To Pay And Ask A Lawyer / CA
 
-| # | बात | कब |
+| # | Detail | When |
 |---|---|---|
-| 1 | चुने हुए नाम की ट्रेडमार्क जाँच, सही class, TM-A फाइल | **डोमेन खरीदने से पहले** |
-| 2 | क्या हम "publisher of news and current affairs" हैं; नियम 18 की सूचना देनी है या नहीं | लॉन्च से पहले |
-| 3 | Privacy Policy, cookie सहमति, 18 से कम वाले विज़िटर, AdSense: DPDP के हिसाब से | लॉन्च से पहले, और अप्रैल 2027 में दोबारा |
-| 4 | सरकारी PDF रखना हो तो उसकी छूट; Terms और Takedown पेज की भाषा | PDF रखने से पहले |
-| 5 | GST, AdSense की विदेशी कमाई, affiliate अनुबंध (CA से) | पहली कमाई से पहले |
+| 1 | Trademark Check Of The Chosen Name, Right Class, Filing TM-A | **Before Buying The Domain** |
+| 2 | Are We A "Publisher Of News And Current Affairs"; Must The Rule 18 Notice Be Given Or Not | Before Launch |
+| 3 | Privacy Policy, Cookie Consent, Visitors Under 18, AdSense: According To DPDP | Before Launch, And Again In April 2027 |
+| 4 | The Exemption For Keeping Government PDFs, If We Must; The Language Of The Terms And Takedown Pages | Before Keeping A PDF |
+| 5 | GST, Foreign Income From AdSense, Affiliate Contracts (With A CA) | Before The First Income |
 
-कानूनी नोटिस आए तो खुद जवाब मत लिखिए। पेज और लॉग सँभालकर रखिए और उसी दिन वकील से मिलिए।
-
----
-
-## हमारी वेबसाइट के लिए सुझाव
-
-### पहला दर्जा: लॉन्च से पहले ज़रूरी
-1. **नया बनाया हुआ नाम** चुनिए, जो ऊपर की मनाही वाली सूची से दूर हो। IP India पर जाँच, फिर डोमेन।
-2. **अपना लोगो और रंग।** sarkariresult.com जैसा *काम* रखिए, उसका *चेहरा* नहीं।
-3. हर पेज पर एक लाइन: **"यह निजी वेबसाइट है, सरकारी नहीं।"**
-4. हर पोस्ट में सरकारी स्रोत का लिंक **अनिवार्य**। लिंक न हो तो प्रोग्राम पोस्ट छापे ही नहीं।
-5. लेख अपने शब्दों में, असली नोटिस पढ़कर। दूसरे पोर्टल से कॉपी शून्य।
-6. सरकारी PDF: सिर्फ लिंक, नई विंडो में। iframe नहीं।
-7. लॉगिन, फॉर्म, कमेंट, न्यूज़लेटर, push: शुरू में कुछ नहीं।
-8. ऊपर के नौ पेज हिंदी-अंग्रेज़ी में।
-9. लीक पेपर और नकली कार्ड पर पूरी रोक, लिखित नियम के साथ।
-10. हैक होने पर 6 घंटे वाली रिपोर्ट का तैयार फॉर्म।
-
-### दूसरा दर्जा: विज्ञापन लगाते समय
-11. Non-personalised ads से शुरुआत; पैसे वाले game, सट्टा, लोन की category बंद।
-12. हर विज्ञापन पर "विज्ञापन" लेबल; Download/Apply बटन से दूर।
-13. बराबर के "हाँ/नहीं" बटन वाला cookie विकल्प।
-
-### तीसरा दर्जा: 1 मई 2027 तक
-14. DPDP वाला नोटिस, डेटा लीक की सूचना का नमूना, लॉग 1 साल रखने का इंतज़ाम।
-15. Privacy Policy की वकील से दोबारा जाँच।
-16. बिहार के संशोधन, IT Rules के मसौदे और "Sarkari Result" केस की हर 3 महीने में खबर देखना।
+If A Legal Notice Comes, Do Not Write A Reply Yourself. Keep The Page And Logs Safe And Meet A Lawyer The Same Day.
 
 ---
 
-## जो पता नहीं चल सका
+## Suggestions For Our Website
 
-- "Sarkari Result" केस में आखिरी मालिक कौन माना जाएगा। केस चल रहा है। सुप्रीम कोर्ट के जनवरी 2026 के आदेश की असली कॉपी नहीं देखी, सिर्फ रिपोर्ट [3]।
-- IP India पर "Sarkari", "Rojgar Bihar" आदि की आज की रजिस्ट्रेशन स्थिति। सर्च में OTP और captcha है, इसलिए मैंने नहीं खोली।
-- "sarkari" नाम वाले किसी डोमेन पर INDRP/UDRP (डोमेन विवाद की पंचायत) का फैसला। एक खोज में नहीं मिला; पूरी जाँच नहीं हुई।
-- बिहार संशोधन 2026 की राज्यपाल से मंज़ूरी, लागू होने की तारीख और असली पाठ।
-- बिहार बोर्ड (BSEB) की 10वीं-12वीं परीक्षा पर कौन सा कानून लगेगा। ऊपर की दोनों सूचियों में बोर्ड परीक्षा का नाम नहीं है। अलग पुराने कानून की जाँच बाकी है।
-- SSC की पेपर-चर्चा वाली रोक पर दिल्ली हाई कोर्ट का आखिरी आदेश।
-- IT Rules के नियम 9 की रोक और नियम 18 की 2026 में सही स्थिति।
-- मार्च 2026 का IT Rules मसौदा पक्का हुआ या नहीं।
-- State Emblem Rules 2007 का पाठ नहीं देखा। (Jan Vishwas Act 2026 वाला सवाल तथ्य-जाँच में सुलझ गया: उसकी 80 कानूनों वाली सूची में State Emblem Act, Emblems and Names Act, Trade Marks Act और IT Act नहीं हैं; Copyright Act की सिर्फ धारा 67 हटी है। यानी ऊपर लिखी सज़ाएँ इससे नहीं बदलीं [54]।)
-- SSC, BPSC, BSEB और रेलवे की अपनी copyright policy। SSC का पेज सिर्फ JavaScript से खुलता है; बाकी नहीं जाँचे।
-- 2026 में सेवा के लिए GST सीमा की नई सरकारी अधिसूचना।
+### First Level: Required Before Launch
+1. Choose A **Newly Made-Up Name** That Is Far From The Banned List Above. Check On IP India, Then The Domain.
+2. **Your Own Logo And Colours.** Keep The *Work* Like sarkariresult.com, Not Its *Face*.
+3. One Line On Every Page: **"This Is A Private Website, Not Government."**
+4. A Link To The Government Source Is **Compulsory** In Every Post. If There Is No Link, The Program Should Not Publish The Post At All.
+5. Articles In Your Own Words, After Reading The Real Notice. Zero Copying From Other Portals.
+6. Government PDFs: Links Only, In A New Window. No Iframe.
+7. Login, Forms, Comments, Newsletter, Push: Nothing At First.
+8. The Nine Pages Above In Simple English.
+9. A Full Ban On Leaked Papers And Fake Cards, With A Written Rule.
+10. A Ready Form For The 6 Hour Report In Case Of A Hack.
+
+### Second Level: When Putting Up Ads
+11. Start With Non-Personalised Ads; Categories Of Money Games, Betting And Loans Blocked.
+12. An "Advertisement" Label On Every Ad; Away From Download/Apply Buttons.
+13. A Cookie Choice With Equal "Yes/No" Buttons.
+
+### Third Level: By 1 May 2027
+14. The DPDP Notice, A Sample Data Leak Message, An Arrangement To Keep Logs For 1 Year.
+15. The Privacy Policy Checked Again By A Lawyer.
+16. Check Every 3 Months For News On The Bihar Amendment, The IT Rules Drafts And The "Sarkari Result" Case.
 
 ---
 
-## स्रोत
+## What Could Not Be Found Out
 
-सब 26-12-2026 को खोले गए। "कॉपी" = सरकारी पाठ की किसी दूसरी साइट पर रखी प्रति।
+- Who Will Finally Be Held The Owner In The "Sarkari Result" Case. The Case Is Going On. I Did Not See The Real Copy Of The Supreme Court Order Of January 2026, Only A Report [3].
+- Today's Registration Status Of "Sarkari", "Rojgar Bihar" Etc. On IP India. The Search Has An OTP And Captcha, So I Did Not Open It.
+- An INDRP/UDRP (Domain Dispute Panel) Decision On Any Domain With "Sarkari" In The Name. Not Found In One Search; A Full Check Was Not Done.
+- The Governor's Assent To The Bihar Amendment 2026, Its Date Of Coming Into Force And The Real Text.
+- Which Law Will Apply To The Bihar Board (BSEB) Class 10 And 12 Exams. Neither Of The Two Lists Above Names Board Exams. A Separate Older Law Remains To Be Checked.
+- The Delhi High Court's Final Order On SSC's Bar On Discussing Papers.
+- The Correct Position In 2026 Of The Stay On Rule 9 Of The IT Rules And Of Rule 18.
+- Whether The March 2026 IT Rules Draft Was Finalised Or Not.
+- The Text Of The State Emblem Rules 2007 Was Not Seen. (The Question About The Jan Vishwas Act 2026 Was Settled In The Fact Check: Its List Of 80 Laws Does Not Have The State Emblem Act, The Emblems And Names Act, The Trade Marks Act Or The IT Act; Only Section 67 Of The Copyright Act Is Removed. So The Punishments Written Above Did Not Change Because Of It [54].)
+- The Own Copyright Policies Of SSC, BPSC, BSEB And Railway. SSC's Page Opens Only With JavaScript; The Rest Were Not Checked.
+- A New Government Notification In 2026 On The GST Limit For Services.
 
-1. https://www.livelaw.in/pdf_upload/nac05072022sc4222020182855-425068.pdf : दिल्ली हाई कोर्ट 2022, sarkariresult.info पर रोक (फैसले की कॉपी)
-2. https://indiankanoon.org/doc/136903186/ : इलाहाबाद हाई कोर्ट, 23-09-2025 (फैसले की कॉपी)
-3. https://www.livelawbiz.com/trademark/sarkari-result-trademark-suit-allahabad-high-court-says-jurisdiction-objection-must-be-decided-before-plaint-amendment-553954 : सुप्रीम कोर्ट की रोक और अक्टूबर 2026 की स्थिति (कानूनी समाचार)
-4. https://indiankanoon.org/doc/101702702/ : "ROJGAR RESULT", दिल्ली हाई कोर्ट, 30-05-2025
-5. https://delhihighcourt.nic.in/app/showFileJudgment/59410032026CAT342025_201006.txt : "naukriyan", दिल्ली हाई कोर्ट, 10-03-2026 (सरकारी)
-6. https://indiankanoon.org/doc/1162252/ : NAUKRI.COM, दिल्ली हाई कोर्ट, 05-03-2002
-7. https://www.advocatekhoj.com/library/bareacts/trademarks/9.php (और 27.php, 29.php, 35.php) : Trade Marks Act 1999 की धाराएँ 9, 27, 29, 35 (कॉपी)
-8. https://www.csir.res.in/sites/default/files/2023-12/Jan-Vishwas-Act-2023.pdf : Jan Vishwas Act 2023; ट्रेडमार्क धारा 107 और IT Act धारा 70B(7) की नई पेनल्टी
-9. https://tmrsearch.ipindia.gov.in/tmrpublicsearch/ : ट्रेडमार्क की सरकारी सर्च (सिर्फ पहला पेज देखा)
-10. https://www.ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees : TM-A की सरकारी फीस
-11. https://copyright.gov.in/Documents/Copyrightrules1957.pdf : Copyright Act 1957 का पाठ (फाइल के नाम में rules है, पर Act है)
-12. https://copyright.gov.in/Copyright_Rules_2013/chapter_xiv.html : नियम 75, takedown
-13. https://indiankanoon.org/doc/1734007/ : R.G. Anand बनाम Deluxe Films, सुप्रीम कोर्ट; तथ्य और विचार पर कॉपीराइट नहीं
-14. https://indiankanoon.org/doc/1062099/ : Eastern Book Co. बनाम D.B. Modak, सुप्रीम कोर्ट 2007; मौलिकता का पैमाना
-15. https://www.upsc.gov.in/website-policies/ : UPSC की copyright और linking नीति
-16. https://uppsc.up.nic.in/FooterPages/CopyrightPolicy.aspx : UPPSC की नीति
-17. https://www.pib.gov.in/ContentPage.aspx?menuid=102 : PIB की नीति
+---
+
+## Sources
+
+All Were Opened On 26-12-2026. "Copy" = A Copy Of Government Text Kept On Some Other Site.
+
+1. https://www.livelaw.in/pdf_upload/nac05072022sc4222020182855-425068.pdf : Delhi High Court 2022, Bar On sarkariresult.info (Copy Of The Judgment)
+2. https://indiankanoon.org/doc/136903186/ : Allahabad High Court, 23-09-2025 (Copy Of The Judgment)
+3. https://www.livelawbiz.com/trademark/sarkari-result-trademark-suit-allahabad-high-court-says-jurisdiction-objection-must-be-decided-before-plaint-amendment-553954 : Supreme Court Stay And The Position In October 2026 (Legal News)
+4. https://indiankanoon.org/doc/101702702/ : "ROJGAR RESULT", Delhi High Court, 30-05-2025
+5. https://delhihighcourt.nic.in/app/showFileJudgment/59410032026CAT342025_201006.txt : "Naukriyan", Delhi High Court, 10-03-2026 (Government)
+6. https://indiankanoon.org/doc/1162252/ : NAUKRI.COM, Delhi High Court, 05-03-2002
+7. https://www.advocatekhoj.com/library/bareacts/trademarks/9.php (And 27.php, 29.php, 35.php) : Sections 9, 27, 29, 35 Of The Trade Marks Act 1999 (Copy)
+8. https://www.csir.res.in/sites/default/files/2023-12/Jan-Vishwas-Act-2023.pdf : Jan Vishwas Act 2023; New Penalties For Trademark Section 107 And IT Act Section 70B(7)
+9. https://tmrsearch.ipindia.gov.in/tmrpublicsearch/ : Government Trademark Search (Only The First Page Seen)
+10. https://www.ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees : Government Fee For TM-A
+11. https://copyright.gov.in/Documents/Copyrightrules1957.pdf : Text Of The Copyright Act 1957 (The File Name Says Rules, But It Is The Act)
+12. https://copyright.gov.in/Copyright_Rules_2013/chapter_xiv.html : Rule 75, Takedown
+13. https://indiankanoon.org/doc/1734007/ : R.G. Anand V. Deluxe Films, Supreme Court; No Copyright On Facts And Ideas
+14. https://indiankanoon.org/doc/1062099/ : Eastern Book Co. V. D.B. Modak, Supreme Court 2007; The Test Of Originality
+15. https://www.upsc.gov.in/website-policies/ : UPSC's Copyright And Linking Policy
+16. https://uppsc.up.nic.in/FooterPages/CopyrightPolicy.aspx : UPPSC's Policy
+17. https://www.pib.gov.in/ContentPage.aspx?menuid=102 : PIB's Policy
 18. https://prsindia.org/files/bills_acts/acts_parliament/2005/the-state-emblem-of-india-(prohibition-of-improper-use)-act-2005.pdf : State Emblem Act 2005
-19. https://www.advocatekhoj.com/library/bareacts/emblemsandnames/3.php (और 5.php, schedule.php) : Emblems and Names Act 1950 (कॉपी)
-20. https://dpbi.gov.in/wp-content/uploads/2026/11/Enforcement-Timeline-for-the-DPDP-Act.pdf : DPDP Act कब से लागू, G.S.R. 843(E) (सरकारी)
+19. https://www.advocatekhoj.com/library/bareacts/emblemsandnames/3.php (And 5.php, schedule.php) : Emblems And Names Act 1950 (Copy)
+20. https://dpbi.gov.in/wp-content/uploads/2026/11/Enforcement-Timeline-for-the-DPDP-Act.pdf : From When The DPDP Act Applies, G.S.R. 843(E) (Government)
 21. https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf : DPDP Rules 2025, G.S.R. 846(E)
-22. https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf : DPDP Act 2023 का पाठ
-23. https://dpbi.gov.in/wp-content/uploads/2026/11/1791395303509.pdf : अक्टूबर 2026 का सुधार आदेश
-24. https://ppc.land/a-year-after-india-fixed-its-data-board-at-4-members-none-are-appointed/ : Board में नियुक्ति नहीं (समाचार, नवंबर 2026)
-25. https://www.wipo.int/wipolex/en/text/494931 : SPDI Rules 2011 का पाठ (WIPO की कॉपी)
-26. https://mib.gov.in/sites/default/files/2024-02/IT%28Intermediary%20Guidelines%20and%20Digital%20Media%20Ethics%20Code%29%20Rules%2C%202021%20English.pdf : IT Rules 2021 का मूल पाठ
-27. https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf : G.S.R. 120(E), AI सामग्री वाला संशोधन, 10-02-2026
-28. https://khaitanco.com/sites/default/files/2026-02/ERGO%20-%20IT%20Rules%20Amendment%20-%2016%20February%202026.pdf : उसी संशोधन पर कानूनी फर्म का नोट
-29. https://www.meity.gov.in/static/uploads/2026/04/c6a19720a5818c853e526a082e7f8f9a.pdf : मार्च 2026 का मसौदा
-30. https://internetfreedom.in/bombay-high-court-stays-the-operation-of-rule-9-1-and-rule-9-3-of-it-rules-2021/ : बॉम्बे हाई कोर्ट की रोक
-31. https://www.azbpartners.com/bank/bombay-high-courts-interim-stay-on-certain-rules-of-intermediary-guidelines-and-digital-media-ethics-code/ : वही रोक और मद्रास हाई कोर्ट की बात
-32. https://indiankanoon.org/doc/844026/ : IT Act धारा 79
-33. https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf : CERT-In निर्देश
+22. https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf : Text Of The DPDP Act 2023
+23. https://dpbi.gov.in/wp-content/uploads/2026/11/1791395303509.pdf : Correction Order Of October 2026
+24. https://ppc.land/a-year-after-india-fixed-its-data-board-at-4-members-none-are-appointed/ : No Appointments To The Board (News, November 2026)
+25. https://www.wipo.int/wipolex/en/text/494931 : Text Of The SPDI Rules 2011 (WIPO's Copy)
+26. https://mib.gov.in/sites/default/files/2024-02/IT%28Intermediary%20Guidelines%20and%20Digital%20Media%20Ethics%20Code%29%20Rules%2C%202021%20English.pdf : Original Text Of The IT Rules 2021
+27. https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf : G.S.R. 120(E), The AI Content Amendment, 10-02-2026
+28. https://khaitanco.com/sites/default/files/2026-02/ERGO%20-%20IT%20Rules%20Amendment%20-%2016%20February%202026.pdf : A Law Firm's Note On The Same Amendment
+29. https://www.meity.gov.in/static/uploads/2026/04/c6a19720a5818c853e526a082e7f8f9a.pdf : Draft Of March 2026
+30. https://internetfreedom.in/bombay-high-court-stays-the-operation-of-rule-9-1-and-rule-9-3-of-it-rules-2021/ : Bombay High Court Stay
+31. https://www.azbpartners.com/bank/bombay-high-courts-interim-stay-on-certain-rules-of-intermediary-guidelines-and-digital-media-ethics-code/ : The Same Stay And The Madras High Court Point
+32. https://indiankanoon.org/doc/844026/ : IT Act Section 79
+33. https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf : CERT-In Directions
 34. https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf : CERT-In FAQ
-35. https://pib.gov.in/PressReleasePage.aspx?PRID=1832906 : भ्रामक विज्ञापन गाइडलाइन 2022
-36. https://pib.gov.in/PressReleasePage.aspx?PRID=1983994 : Dark patterns गाइडलाइन 2023
-37. https://www.legal500.com/intelligence/india/consumer-protection/ccpa-issues-guidelines-for-prevention-and-regulation-of-dark-patterns-2023-effective-30-november-2023 : 13 dark pattern की पूरी सूची
-38. https://pib.gov.in/PressReleasePage.aspx?PRID=2134765 : जून 2025 की खुद-जाँच वाली सलाह
-39. https://www.ascionline.in/the-asci-code/ : ASCI Code और लेबल
-40. https://pib.gov.in/PressReleasePage.aspx?PRID=2256973 : पैसे वाले online game और विज्ञापन पर रोक
-41. https://prsindia.org/billtrack/the-promotion-and-regulation-of-online-gaming-bill-2025 : उसी कानून का सारांश
-42. https://www.advocatekhoj.com/library/bareacts/publicexaminations/3.php : Public Examinations Act 2024, धारा 3 (कॉपी)
-43. https://prsindia.org/files/bills_acts/acts_parliament/2026/Public_Examinations_(Prevention_of_Unfair_Means)_Act_2026.pdf : 31-07-2026 का संशोधन Act
-44. https://prsindia.org/files/bills_acts/bills_parliament/2024/Public_Examinations_(Prevention_of_Unfair_Means)_Bill,_2024.pdf : 2024 का मूल विधेयक; परीक्षाओं की सूची और धारा 11
-45. https://prsindia.org/files/bills_acts/acts_states/bihar/2024/Act16of2024BR.pdf : बिहार Act 16 of 2024
-46. https://patnapress.com/bihar-assembly-passes-exam-malpractice-amendment-bill/ : बिहार संशोधन विधेयक 2026 (समाचार)
-47. https://www.drishtiias.com/state-pcs-current-affairs/bihar-public-examinations-prevention-of-unfair-means-amendment-bill-2026 : वही (कोचिंग साइट का सारांश)
-48. https://www.barandbench.com/amp/story/news/delhi-high-court-questions-ssc-for-gag-on-discussing-exam-papers : SSC की रोक पर दिल्ली हाई कोर्ट, 08-10-2025 (नोटिस की तारीख 08-09-2025 इसी लेख में दी है)
-49. https://taxindiaonline.com/RC2/pdfnoti/gst/igst_rule/2017/igst_rule_10.pdf : IGST अधिसूचना 10/2017 (कॉपी)
-50. https://udyamregistration.gov.in/ : Udyam का सरकारी पोर्टल
-51. https://gstcouncil.gov.in/sites/default/files/2026-10/press_release_0.pdf : GST Council की 57वीं बैठक, 08-10-2026
-52. https://www.legal500.com/intelligence/india/consumer-protection/consumer-protection-e-commerce-amendment-rules-2026-what-online-platforms-and-sellers-must-change-by-1-january-2027 : E-Commerce संशोधन नियम 2026 (कानूनी लेख; असली राजपत्र नहीं देखा)
-53. https://theprivacylabs.com/blogs/dpdp-13-november-2026-what-starts : DPDP की समय-सीमा घटाने का जनवरी 2026 का प्रस्ताव (निजी लेख, सरकारी स्रोत नहीं)
-54. https://prsindia.org/files/bills_acts/bills_parliament/2026/Jan_Vishwas_Act_2026.pdf : Jan Vishwas Act 2026 (Act 8 of 2026) का पूरा पाठ और सूची
-55. https://cbic-gst.gov.in/hindi/integrated-tax.html : IGST अधिसूचनाओं की सरकारी सूची, जिसमें 3/2019 (29-01-2019) है; यह सूची 2021 के बाद की अधिसूचनाएँ नहीं दिखाती
+35. https://pib.gov.in/PressReleasePage.aspx?PRID=1832906 : Misleading Advertisement Guideline 2022
+36. https://pib.gov.in/PressReleasePage.aspx?PRID=1983994 : Dark Patterns Guideline 2023
+37. https://www.legal500.com/intelligence/india/consumer-protection/ccpa-issues-guidelines-for-prevention-and-regulation-of-dark-patterns-2023-effective-30-november-2023 : Full List Of The 13 Dark Patterns
+38. https://pib.gov.in/PressReleasePage.aspx?PRID=2134765 : The Self-Check Advice Of June 2025
+39. https://www.ascionline.in/the-asci-code/ : ASCI Code And Labels
+40. https://pib.gov.in/PressReleasePage.aspx?PRID=2256973 : Ban On Online Money Games And Their Advertisements
+41. https://prsindia.org/billtrack/the-promotion-and-regulation-of-online-gaming-bill-2025 : Summary Of The Same Law
+42. https://www.advocatekhoj.com/library/bareacts/publicexaminations/3.php : Public Examinations Act 2024, Section 3 (Copy)
+43. https://prsindia.org/files/bills_acts/acts_parliament/2026/Public_Examinations_(Prevention_of_Unfair_Means)_Act_2026.pdf : Amendment Act Of 31-07-2026
+44. https://prsindia.org/files/bills_acts/bills_parliament/2024/Public_Examinations_(Prevention_of_Unfair_Means)_Bill,_2024.pdf : Original Bill Of 2024; List Of Exams And Section 11
+45. https://prsindia.org/files/bills_acts/acts_states/bihar/2024/Act16of2024BR.pdf : Bihar Act 16 Of 2024
+46. https://patnapress.com/bihar-assembly-passes-exam-malpractice-amendment-bill/ : Bihar Amendment Bill 2026 (News)
+47. https://www.drishtiias.com/state-pcs-current-affairs/bihar-public-examinations-prevention-of-unfair-means-amendment-bill-2026 : The Same (A Coaching Site's Summary)
+48. https://www.barandbench.com/amp/story/news/delhi-high-court-questions-ssc-for-gag-on-discussing-exam-papers : Delhi High Court On SSC's Bar, 08-10-2025 (The Notice Date 08-09-2025 Is Given In This Same Article)
+49. https://taxindiaonline.com/RC2/pdfnoti/gst/igst_rule/2017/igst_rule_10.pdf : IGST Notification 10/2017 (Copy)
+50. https://udyamregistration.gov.in/ : Udyam's Government Portal
+51. https://gstcouncil.gov.in/sites/default/files/2026-10/press_release_0.pdf : 57th Meeting Of The GST Council, 08-10-2026
+52. https://www.legal500.com/intelligence/india/consumer-protection/consumer-protection-e-commerce-amendment-rules-2026-what-online-platforms-and-sellers-must-change-by-1-january-2027 : E-Commerce Amendment Rules 2026 (Legal Article; The Real Gazette Was Not Seen)
+53. https://theprivacylabs.com/blogs/dpdp-13-november-2026-what-starts : January 2026 Proposal To Cut The DPDP Time Limit (Private Article, Not A Government Source)
+54. https://prsindia.org/files/bills_acts/bills_parliament/2026/Jan_Vishwas_Act_2026.pdf : Full Text And List Of The Jan Vishwas Act 2026 (Act 8 Of 2026)
+55. https://cbic-gst.gov.in/hindi/integrated-tax.html : Government List Of IGST Notifications, Which Has 3/2019 (29-01-2019); This List Does Not Show Notifications After 2021
 
 ---
 
-## तथ्य-जाँच (26 दिसंबर 2026)
+## Fact Check (26 December 2026)
 
-यह जाँच दूसरे व्यक्ति (independent fact-checker) ने हर स्रोत खुद दोबारा खोलकर की। "सही" का मतलब है कि स्रोत वही कहता है जो रिपोर्ट में लिखा है। यह वकील की राय नहीं है।
+This Check Was Done By A Second Person (An Independent Fact-Checker) By Opening Every Source Again. "Correct" Means That The Source Says What Is Written In The Report. This Is Not A Lawyer's Opinion.
 
-| दावा | नतीजा | स्रोत |
+| Claim | Result | Source |
 |---|---|---|
-| दिल्ली HC 2022: SARKARIRESULT.INFO और मिलते नामों पर केस चलने तक रोक | सही | [1] |
-| इलाहाबाद HC, 23-09-2025: sarkariresult.com वाले पक्ष की अपील खारिज; आदेश अंतरिम | सही | [2] |
-| सुप्रीम कोर्ट की रोक, 16-01-2026 | सही, पर सिर्फ कानूनी समाचार से; असली आदेश नहीं मिला | [3] |
-| "Sarkari Exam" नाम पर भी कोर्ट की रोक | सुधारा गया: ऐसी रोक नहीं मिली; नाम से दूर रहने की सलाह बनी रहेगी | [2][4] |
-| ROJGAR RESULT, 30-05-2025 की रोक | सुधारा गया: एकतरफा और अगली तारीख तक का आदेश था, यह जोड़ा | [4] |
-| naukriyan का रजिस्ट्रेशन रद्द, 10-03-2026 | सही | [5] |
-| ® का गलत इस्तेमाल: 0.5% या ₹5 लाख, जो कम हो | सही | [8] |
-| TM-A फीस ₹4,500 / ₹9,000 (ऑनलाइन) | सही | [10] |
-| राजपत्र वाली छूट 52(1)(q) और धारा 63 की सज़ा | सही | [11] |
-| UPSC: लिंक पर अनुमति नहीं, iframe मना | सुधारा गया: UPSC लिंक की सूचना चाहता है, यह जोड़ा | [15] |
-| Takedown: 36 घंटे, 21 दिन | सही | [12] |
-| राजचिह्न: 2 साल / ₹5,000; गलत फायदे पर कम से कम 6 महीने | सही | [18] |
-| Jan Vishwas Act 2026 का राजचिह्न और ट्रेडमार्क कानून पर असर | सुधारा गया: अब पता है कि असर नहीं है | [54] |
-| DPDP के मुख्य नियम 18 महीने बाद, लगभग 13-05-2027 | सही; समय घटाने का प्रस्ताव जोड़ा | [20][53] |
-| DPDP: 72 घंटे, 1 साल लॉग, 90 दिन | सही | [21] |
-| DPDP जुर्माना ₹250 / 200 / 200 / 50 करोड़; 18 से कम पर ट्रैकिंग मना | सही | [22] |
-| AI वाला IT Rules संशोधन 20-02-2026 से; सादा टेक्स्ट बाहर | सही; 3 घंटे और 7 दिन वाली नई सीमा जोड़ी | [27] |
-| Publisher के काम: 24 घंटे, 15 दिन, 30 दिन, 60 दिन | सही | [26] |
-| CERT-In: 6 घंटे, 180 दिन, sole proprietor शामिल | सही; Point of Contact का छूटा हुआ नियम जोड़ा | [33][34] |
-| केंद्र का परीक्षा कानून: 5-10 साल / ₹50 लाख; गिरोह 7-10 साल / ₹10 करोड़ | सही | [43] |
-| बिहार Act 16 of 2024 की सज़ाएँ और परीक्षाएँ | सही | [45] |
-| बिहार संशोधन विधेयक, 02-12-2026 | सही (समाचार से); परिषद, मंज़ूरी और राजपत्र: पक्का नहीं हो सका | [46][47] |
-| SSC नोटिस 08-09-2025 और HC का सवाल | सही; स्रोत की टिप्पणी सुधारी | [48] |
-| 13 dark patterns | सही | [36][37] |
-| ASCI लेबल का नियम | सुधारा गया: यह मीडिया कंपनियों के सोशल मीडिया विज्ञापनों पर है | [39] |
-| पैसे वाले game का विज्ञापन: 2 साल / ₹50 लाख | सही | [40][41] |
-| Udyam मुफ्त; Micro ₹2.5 करोड़ / ₹10 करोड़ | सही | [50] |
-| सेवा पर GST छूट ₹20 लाख / ₹10 लाख | अधिसूचना सही; 2026 में यही सीमा लागू है या नहीं: पक्का नहीं हो सका, CA से पूछें | [49][55] |
+| Delhi HC 2022: Bar On SARKARIRESULT.INFO And Similar Names While The Case Runs | Correct | [1] |
+| Allahabad HC, 23-09-2025: Appeal Of The sarkariresult.com Side Dismissed; Order Interim | Correct | [2] |
+| Supreme Court Stay, 16-01-2026 | Correct, But Only From Legal News; The Real Order Was Not Found | [3] |
+| Court Bar On The Name "Sarkari Exam" Too | Corrected: No Such Bar Was Found; The Advice To Keep Away From The Name Stays | [2][4] |
+| The ROJGAR RESULT Bar Of 30-05-2025 | Corrected: Added That It Was A One-Sided Order, Up To The Next Date | [4] |
+| Registration Of Naukriyan Cancelled, 10-03-2026 | Correct | [5] |
+| Wrong Use Of ®: 0.5% Or ₹5 Lakh, Whichever Is Less | Correct | [8] |
+| TM-A Fee ₹4,500 / ₹9,000 (Online) | Correct | [10] |
+| Gazette Exemption 52(1)(q) And The Punishment In Section 63 | Correct | [11] |
+| UPSC: No Permission Needed For A Link, Iframe Banned | Corrected: Added That UPSC Wants To Be Informed Of A Link | [15] |
+| Takedown: 36 Hours, 21 Days | Correct | [12] |
+| State Emblem: 2 Years / ₹5,000; At Least 6 Months For Wrongful Gain | Correct | [18] |
+| Effect Of The Jan Vishwas Act 2026 On The State Emblem And Trademark Law | Corrected: Now Known That There Is No Effect | [54] |
+| Main DPDP Rules After 18 Months, About 13-05-2027 | Correct; Added The Proposal To Shorten The Time | [20][53] |
+| DPDP: 72 Hours, 1 Year Of Logs, 90 Days | Correct | [21] |
+| DPDP Penalties ₹250 / 200 / 200 / 50 Crore; Tracking Under 18 Banned | Correct | [22] |
+| IT Rules Amendment On AI From 20-02-2026; Plain Text Outside | Correct; Added The New Limits Of 3 Hours And 7 Days | [27] |
+| Publisher's Duties: 24 Hours, 15 Days, 30 Days, 60 Days | Correct | [26] |
+| CERT-In: 6 Hours, 180 Days, Sole Proprietor Included | Correct; Added The Missed Rule On Point Of Contact | [33][34] |
+| Central Exam Law: 5-10 Years / ₹50 Lakh; Gang 7-10 Years / ₹10 Crore | Correct | [43] |
+| Punishments And Exams Of Bihar Act 16 Of 2024 | Correct | [45] |
+| Bihar Amendment Bill, 02-12-2026 | Correct (From News); Council, Assent And Gazette: Could Not Be Confirmed | [46][47] |
+| SSC Notice Of 08-09-2025 And The HC's Question | Correct; The Note On The Source Was Corrected | [48] |
+| 13 Dark Patterns | Correct | [36][37] |
+| ASCI Label Rule | Corrected: It Is About Social Media Ads Of Media Companies | [39] |
+| Advertising Of Money Games: 2 Years / ₹50 Lakh | Correct | [40][41] |
+| Udyam Free; Micro ₹2.5 Crore / ₹10 Crore | Correct | [50] |
+| GST Exemption On Services ₹20 Lakh / ₹10 Lakh | Notification Correct; Whether The Same Limit Applies In 2026: Could Not Be Confirmed, Ask A CA | [49][55] |

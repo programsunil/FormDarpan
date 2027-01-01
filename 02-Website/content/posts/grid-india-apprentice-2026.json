@@ -6,10 +6,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "Grid India Apprentice 2026-27: 52 पद, Last Date 14 जनवरी",
-  "titleHi": "ग्रिड इंडिया में 1 साल की Graduate Apprentice Training, B.Tech, B.A., BBA और B.Com के लिए",
-  "shortTitle": "Grid India Apprentice 2026-27 (52 पद)",
-  "org": "ग्रिड कंट्रोलर ऑफ इंडिया लिमिटेड (GRID-INDIA)",
+  "title": "Grid India Apprentice 2026-27: 52 Posts, Last Date 14 January",
+  "subtitle": "1-year Graduate Apprentice training at Grid India, for B.Tech, B.A., BBA and B.Com",
+  "shortTitle": "Grid India Apprentice 2026-27 (52 Posts)",
+  "org": "Grid Controller of India Limited (GRID-INDIA)",
   "advtNo": "CC/Apprenticeship/27/2026-27",
   "state": "all-india",
   "quals": [
@@ -18,7 +18,7 @@
   ],
   "exam": "grid-india-apprentice-2026",
   "totalPosts": 52,
-  "summary": "सरकारी कंपनी GRID-INDIA में Graduate Apprentice की 52 Training Seat हैं: 40 Engineering वालों के लिए और 12 B.A., BBA या B.Com वालों के लिए। Form वही भर सकते हैं जिनका आखिरी Result पिछले 2 साल में आया है। यह 1 साल की Training है, नौकरी नहीं, और Stipend ₹20,000 महीना है। Form 14 जनवरी 2027 को रात 11:45 बजे तक भरा जाएगा।",
+  "summary": "The government company GRID-INDIA has 52 training seats for Graduate Apprentices: 40 for engineering graduates and 12 for B.A., BBA or B.Com graduates. Only those whose last result came in the past 2 years can fill the form. This is training for 1 year, not a job, and the stipend is ₹20,000 a month. The form is open until 11:45 pm on 14 January 2027.",
   "dates": {
     "applyStart": "2026-12-15",
     "applyEnd": "2027-01-14",
@@ -31,55 +31,55 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "15 दिसंबर 2026, रात 12:00 बजे से (14 दिसंबर की रात के बाद)"
+      "label": "Opening time of the form",
+      "text": "15 December 2026, from 12:00 midnight (after the night of 14 December)"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "14 जनवरी 2027, रात 11:45 बजे"
+      "label": "Closing time of the form",
+      "text": "14 January 2027, 11:45 pm"
     },
     {
-      "label": "उम्र और बाकी शर्तें किस दिन तक की गिनी जाएँगी",
-      "text": "14 जनवरी 2027"
+      "label": "The day up to which age and other conditions are counted",
+      "text": "14 January 2027"
     },
     {
-      "label": "Interview और Document Verification",
-      "text": "Notice में तारीख नहीं दी गई"
+      "label": "Interview and document verification",
+      "text": "The notice gives no date"
     },
     {
-      "label": "Training शुरू करने की शर्त",
-      "text": "31 मार्च 2027 तक Join कर सकें, तभी Form भरें"
+      "label": "Condition for starting the training",
+      "text": "Fill the form only if you can join by 31 March 2027"
     }
   ],
   "fees": [
     {
-      "label": "सभी वर्ग",
-      "amount": "₹0 (Fee नहीं)"
+      "label": "All categories",
+      "amount": "₹0 (no fee)"
     }
   ],
-  "feeNote": "Notice में साफ लिखा है कि कोई Application Fee नहीं है। Interview और Document Verification में आने-जाने का खर्च (TA/DA) नहीं मिलेगा।",
+  "feeNote": "The notice clearly says that there is no application fee. Travel cost (TA/DA) for the interview and document verification is not paid.",
   "age": {
     "asOn": "2027-01-14",
     "maxOn": "",
     "min": 18,
     "max": 28,
-    "note": "14 जनवरी 2027 को 18 साल पूरे हों और उम्र 28 साल से ज़्यादा न हो। आरक्षित वर्ग को Upper Age में छूट भारत सरकार के नियम से मिलेगी। किस वर्ग को कितने साल, यह Notice में नहीं दिया गया। उम्र के लिए 10वीं का Certificate या Birth Certificate लगेगा। नाम और जन्मतिथि इस Certificate, Aadhaar Card और बैंक खाते में एक जैसे हों।"
+    "note": "On 14 January 2027 you must have completed 18 years and must not be more than 28 years old. Reserved categories get upper age relaxation by the rules of the Government of India. The notice does not say how many years for which category. For age you need the 10th certificate or birth certificate. Your name and date of birth must be the same in this certificate, the Aadhaar card and the bank account."
   },
   "tables": [
     {
-      "title": "किस जगह और किस विषय में कितनी Training Seat",
+      "title": "How many training seats at which place and in which subject",
       "head": [
-        "दफ्तर",
+        "Office",
         "Electrical",
         "Computer Science / IT",
         "Civil",
         "HR",
         "Finance",
-        "कुल पद"
+        "Total posts"
       ],
       "rows": [
         [
-          "Corporate Centre, नई दिल्ली",
+          "Corporate Centre, New Delhi",
           "0",
           "0",
           "0",
@@ -88,7 +88,7 @@
           "2"
         ],
         [
-          "NLDC, नई दिल्ली",
+          "NLDC, New Delhi",
           "3",
           "3",
           "1",
@@ -97,7 +97,7 @@
           "7"
         ],
         [
-          "NRLDC, नई दिल्ली",
+          "NRLDC, New Delhi",
           "3",
           "2",
           "1",
@@ -106,7 +106,7 @@
           "8"
         ],
         [
-          "WRLDC, मुंबई",
+          "WRLDC, Mumbai",
           "3",
           "3",
           "1",
@@ -115,7 +115,7 @@
           "9"
         ],
         [
-          "SRLDC, बेंगलुरु",
+          "SRLDC, Bengaluru",
           "3",
           "3",
           "1",
@@ -124,7 +124,7 @@
           "9"
         ],
         [
-          "ERLDC, कोलकाता",
+          "ERLDC, Kolkata",
           "3",
           "3",
           "1",
@@ -133,7 +133,7 @@
           "9"
         ],
         [
-          "NERLDC, गुवाहाटी / शिलांग",
+          "NERLDC, Guwahati / Shillong",
           "2",
           "3",
           "1",
@@ -142,7 +142,7 @@
           "8"
         ],
         [
-          "कुल",
+          "Total",
           "17",
           "17",
           "6",
@@ -153,192 +153,171 @@
       ]
     },
     {
-      "title": "किस विषय के लिए कौन सी Degree",
+      "title": "Which degree for which subject",
       "head": [
-        "विषय",
-        "कुल पद",
+        "Subject",
+        "Total posts",
         "Degree (Regular, Full-time)"
       ],
       "rows": [
         [
           "Electrical",
           "17",
-          "Electrical Engineering में B.E., B.Tech या B.Sc (Engg.), 4 साल"
+          "B.E., B.Tech or B.Sc (Engg.) in Electrical Engineering, 4 years"
         ],
         [
           "Computer Science / IT",
           "17",
-          "Computer Science या IT Engineering में B.E., B.Tech या B.Sc (Engg.), 4 साल"
+          "B.E., B.Tech or B.Sc (Engg.) in Computer Science or IT Engineering, 4 years"
         ],
         [
           "Civil",
           "6",
-          "Civil Engineering में B.E., B.Tech या B.Sc (Engg.), 4 साल"
+          "B.E., B.Tech or B.Sc (Engg.) in Civil Engineering, 4 years"
         ],
         [
           "HR",
           "6",
-          "B.A., BBA या B.Com, 3 साल"
+          "B.A., BBA or B.Com, 3 years"
         ],
         [
           "Finance",
           "6",
-          "B.A., BBA या B.Com, 3 साल"
+          "B.A., BBA or B.Com, 3 years"
         ]
       ]
     },
     {
-      "title": "Interview में कितने लोग बुलाए जाएँगे",
+      "title": "How many people are called to the interview",
       "head": [
-        "किसी वर्ग में Seat",
-        "बुलाए जाने वाले लोग"
+        "Seats in a category",
+        "People called"
       ],
       "rows": [
         [
-          "3 या कम",
-          "हर Seat पर 5"
+          "3 or fewer",
+          "5 for each seat"
         ],
         [
           "4",
           "15"
         ],
         [
-          "4 से ज़्यादा (Notice में \"More than 3\" छपा है)",
-          "हर Seat पर 3"
+          "More than 4 (the notice prints \"More than 3\")",
+          "3 for each seat"
         ]
       ]
     }
   ],
   "selection": [
-    "लिखित Exam का ज़िक्र Notice में नहीं है। चयन Degree के अंकों और Interview से होगा।",
-    "पहले हर दफ्तर अपने यहाँ आए Form को विषय के हिसाब से Degree के प्रतिशत के क्रम में लगाएगा। इसमें सभी साल या Semester के सभी विषयों के अंक जुड़ेंगे। प्रतिशत बराबर हो तो ज़्यादा उम्र वाला ऊपर रहेगा।",
-    "ऊपर के लोगों को Interview और Document Verification के लिए बुलाया जाएगा। कितने लोग, यह ऊपर की Table में है। Interview English या Hindi, दोनों में से किसी में दे सकते हैं।",
-    "आखिरी Merit में Degree के प्रतिशत का वज़न 85% और Interview का 15% है। Interview में Qualify करना ज़रूरी है। उसके लिए कितने अंक चाहिए, यह Notice में नहीं दिया गया।",
-    "चुने गए लोगों को NATS की Website पर Apprentice का करार मानना होगा और Medical Certificate देना होगा। इसका Format Notice के Page 5 पर है और इसे MBBS डॉक्टर भरेंगे।"
+    "The notice mentions no written exam. Selection is by degree marks and interview.",
+    "First each office ranks the forms it got, subject-wise, by degree percentage. The marks of all subjects of all years or semesters are added for it. If the percentage is equal, the older person is placed higher.",
+    "The people at the top are called for interview and document verification. How many people, is in the table above. You can give the interview in either English or Hindi.",
+    "In the final merit the degree percentage counts 85% and the interview 15%. You must qualify in the interview. The notice does not say how many marks that needs.",
+    "Selected people have to accept the apprentice contract on the NATS website and give a medical certificate. Its format is on page 5 of the notice, and an MBBS doctor fills it in."
   ],
   "howTo": [
-    "पहले एक ही जगह तय करें। एक से ज़्यादा जगह के लिए Form भरने पर सभी Form रद्द होंगे। नई दिल्ली के तीन दफ्तर (Corporate Centre, NLDC, NRLDC) Form में अलग-अलग दिए हैं, उनमें से भी एक ही चुनें। Table में देख लें कि वहाँ आपके विषय की Seat है।",
-    "अपना बैंक खाता Aadhaar से जुड़वा लें और उसमें DBT चालू करवा लें। Form में इसी खाते की जानकारी देनी है।",
-    "nats.education.gov.in खोलें, \"Student\" और फिर \"Register\" दबाकर Registration करें। Profile पूरी भरें और माँगे गए सभी Documents Upload करें।",
-    "NATS का Enrolment Number लिख लें और अपनी Profile के Home Page का Screenshot ले लें। दोनों आगे लगेंगे।",
-    "grid-india.in खोलें। Website हिंदी में खुले तो \"कैरियर्स\" में \"प्रशिक्षु की नियुक्ति\" पर जाएँ, English में खुले तो \"Careers\" में \"Engagement of Apprentices\" पर। पहली पंक्ति में विज्ञापन CC/Apprenticeship/27/2026-27 के सामने \"Apply Now\" दबाएँ।",
-    "\"Select Apprenticeship Opportunity\" में अपना दफ्तर चुनें। गुवाहाटी और शिलांग यहाँ अलग-अलग दिए हैं।",
-    "जानकारी खुद टाइप करें, ब्राउज़र के Autofill से नहीं। यह सलाह Form के Page पर दी गई है। अंक CGPA या Grade में हों तो University के नियम से प्रतिशत लिखें। University का ऐसा नियम न हो तो अपने CGPA को सबसे ऊँचे CGPA से भाग देकर 100 से गुणा करें।",
-    "Documents, हाल की रंगीन Passport Size Photo और Signature Upload करें। इनका KB वाला Size Notice में नहीं दिया गया, वह Form में देखें। कोई कागज़ कम हुआ तो Form बिना सूचना रद्द हो सकता है।",
-    "14 जनवरी 2027 को रात 11:45 बजे से पहले Form जमा करें और उसका Print (Portrait में) रखें। बाद में देखने के लिए उसी Page पर \"Proceed to Login\" है, इसलिए Login की जानकारी सँभालकर रखें।",
-    "ईमेल देखते रहें। Notice में सलाह है कि apprenticeship@grid-india.in को अपनी Address Book में जोड़ लें, ताकि कोई ईमेल छूटे नहीं।"
+    "First decide on only one place. If you apply for more than one place, all your forms are rejected. The form lists the three New Delhi offices (Corporate Centre, NLDC, NRLDC) separately; choose only one of them too. See in the table that the office has a seat in your subject.",
+    "Link your bank account with Aadhaar and get DBT switched on in it. You have to give the details of this same account in the form.",
+    "Open nats.education.gov.in and register by pressing \"Student\" and then \"Register\". Complete the profile and upload all the documents asked for.",
+    "Write down the NATS Enrolment Number and take a screenshot of the home page of your profile. Both are needed later.",
+    "Open grid-india.in. If the website opens in Hindi, go to the Hindi menu for \"Careers\" and then \"Engagement of Apprentices\"; if it opens in English, go to \"Engagement of Apprentices\" under \"Careers\". Press \"Apply Now\" in the first row, in front of advertisement CC/Apprenticeship/27/2026-27.",
+    "In \"Select Apprenticeship Opportunity\" choose your office. Guwahati and Shillong are listed separately here.",
+    "Type in the details yourself, not with the autofill of the browser. The form page gives this advice. If your marks are in CGPA or grade, write the percentage by the rule of the university. If the university has no such rule, divide your CGPA by the highest CGPA and multiply by 100.",
+    "Upload the documents, a recent colour passport-size photo and your signature. The notice does not give their size in KB; see it in the form. If a paper is missing, the form can be rejected without notice.",
+    "Submit the form before 11:45 pm on 14 January 2027 and keep its print (in portrait). To see it later there is \"Proceed to Login\" on the same page, so keep the login details safe.",
+    "Keep watching your email. The notice advises you to add apprenticeship@grid-india.in to your address book so that you miss no email."
   ],
   "documents": [
-    "NATS का Registration या Enrolment Number",
-    "NATS पर अपनी Profile के Home Page का Screenshot",
-    "Degree का Certificate और हर साल या Semester की Marksheet (Scan)",
-    "उम्र के लिए 10वीं का Certificate या Birth Certificate",
-    "SC, ST, OBC (Non-Creamy Layer), EWS या PwBD का Certificate, भारत सरकार के Format में, जिस पर लागू हो। OBC और EWS का Certificate नया हो",
-    "Cancelled Cheque या Passbook का पहला Page, उसी खाते का जिसमें DBT चालू है",
-    "Aadhaar Card और PAN Card",
-    "हाल की रंगीन Passport Size Photo और Signature (Scan)",
-    "चुने जाने पर Medical Certificate, Notice के Page 5 वाले Format में"
+    "NATS registration or enrolment number",
+    "Screenshot of the home page of your profile on NATS",
+    "Degree certificate and the marksheet of every year or semester (scan)",
+    "10th certificate or birth certificate for age",
+    "SC, ST, OBC (Non-Creamy Layer), EWS or PwBD certificate, in the format of the Government of India, if it applies to you. The OBC and EWS certificates must be new",
+    "Cancelled cheque or first page of the passbook, of the same account in which DBT is switched on",
+    "Aadhaar card and PAN card",
+    "Recent colour passport-size photo and signature (scan)",
+    "If you are selected, a medical certificate in the format on page 5 of the notice"
   ],
-  "body": "## पहले यह समझ लें\n- यह Apprentices Act, 1961 के तहत 1 साल की Training है, नौकरी नहीं। Notice के अनुसार Training के बाद GRID-INDIA में नौकरी का कोई दावा नहीं बनता और Training 1 साल से आगे नहीं बढ़ेगी।\n- Seat नई दिल्ली, मुंबई, बेंगलुरु, कोलकाता और गुवाहाटी/शिलांग में हैं। बिहार या UP में कोई Seat नहीं है।\n- रहने की जगह या HRA नहीं मिलेगा। इसलिए जगह चुनते समय रहने का खर्च जोड़ लें। Training के बीच जगह नहीं बदली जाएगी।\n- Table में NLDC का मतलब National Load Despatch Centre है। NRLDC, WRLDC, SRLDC, ERLDC और NERLDC, GRID-INDIA के क्षेत्रीय (Regional) दफ्तर हैं।\n\n## 2 साल वाली शर्त\n- आखिरी Exam का Result Form की Last Date से पीछे 2 साल के अंदर आया हो। हमारे हिसाब से मोटे तौर पर 15 जनवरी 2025 से 14 जनवरी 2027 के बीच।\n- Notice में एक जगह Result की तारीख लिखी है और दूसरी जगह कहा है कि Final Marksheet जारी होने की तारीख मानी जाएगी। दोनों में अंतर हो और आप 2 साल की सीमा के पास हों, तो Form से पहले ईमेल से पूछ लें।\n\n## कौन Form नहीं भर सकता\n- जिनकी उम्र 18 साल पूरी नहीं हुई।\n- जिनका आखिरी Result अभी नहीं आया।\n- जिन्होंने कहीं भी, कितने भी दिन की Apprentice Training की है या अभी कर रहे हैं।\n- जिनकी Degree Part-time, Correspondence, Distance या Online से है।\n- जिनके पास 1 साल या उससे ज़्यादा नौकरी का अनुभव है।\n- जो 31 मार्च 2027 तक Join नहीं कर सकते।\n\n## B.A., BBA और B.Com वालों के लिए\n- इनके लिए सिर्फ HR और Finance की 12 Seat हैं। NLDC, नई दिल्ली में इन दोनों की कोई Seat नहीं है।\n- Notice में 3 साल का Course लिखा है। 4 साल वाली B.A. या B.Com के बारे में कुछ नहीं लिखा है।\n- Computer Science / IT की Seat सिर्फ Engineering Degree वालों के लिए है। BCA और साधारण B.Sc का नाम Notice में नहीं है।\n\n## Stipend और Training के नियम\n- Stipend ₹20,000 महीना है। सरकार की तरफ से DBT में आने वाला हिस्सा इसी के अंदर है, अलग से नहीं।\n- Stipend के लिए काम और हाज़िरी ठीक होनी चाहिए।\n- Training के दौरान कोई Regular Course या नौकरी नहीं कर सकते।\n- उसी दफ्तर के अलग-अलग विभागों में बारी-बारी से काम सिखाया जा सकता है।\n- बिना बताए गैरहाज़िर रहने, अनुशासन तोड़ने या खराब काम पर Training बीच में बंद की जा सकती है।\n\n## आरक्षण\n- Interview में बुलावा वर्ग के हिसाब से होगा, पर किस वर्ग की कितनी Seat है, यह Notice में नहीं दिया गया।\n- OBC वाले Form की Last Date को Non-Creamy Layer में होने चाहिए।\n\n## Website का पता\n- Notice में www.grid-india.in छपा है। 28 दिसंबर 2026 को www वाला पता खोलने पर Security Certificate की गलती आई, जबकि बिना www वाला grid-india.in ठीक खुला। ऐसी चेतावनी दिखे तो आगे न बढ़ें, grid-india.in लिखकर खोलें।\n- सूचना सिर्फ GRID-INDIA की Website, आपके दिए ईमेल और Candidate Login पर आएगी।",
-  "en": {
-    "title": "Grid India Apprentice 2026-27: 52 training seats, last date 14 January 2027",
-    "org": "Grid Controller of India Limited (GRID-INDIA)",
-    "lead": "The government company GRID-INDIA has 52 training seats for Graduate Apprentices: 40 for engineering graduates and 12 for B.A., BBA or B.Com graduates. Only those whose last result came in the past 2 years can fill the form. This is training for 1 year, not a job, and the stipend is ₹20,000 a month. The form is open until 11:45 pm on 14 January 2027.",
-    "points": [
-      "Seats: Electrical 17, Computer Science / IT 17, Civil 6, HR 6 and Finance 6. They are in New Delhi (three offices), Mumbai, Bengaluru, Kolkata and Guwahati / Shillong. There is no seat in Bihar or UP. Accommodation or HRA is not given, and the place is not changed during the training.",
-      "Each engineering seat needs a 4-year B.E., B.Tech or B.Sc (Engg.) in its own subject: Electrical, Computer Science or IT, or Civil Engineering. HR and Finance seats need a 3-year B.A., BBA or B.Com. The degree must be regular and full-time. Diploma, ITI, BCA and ordinary B.Sc are not in the list of the notice, and it says nothing about a 4-year B.A. or B.Com.",
-      "The result of your last exam must have come within 2 years before the last date of the form. By our reckoning this means roughly 15 January 2025 to 14 January 2027. In one place the notice speaks of the result date, in another of the day the final marksheet was issued. If the two differ and you are close to the 2-year limit, ask by email before you fill the form.",
-      "Age: on 14 January 2027 you must have completed 18 years and must not be more than 28 years old. Reserved categories get upper age relaxation under Government of India rules, but the notice does not say how many years for which category. OBC candidates must be in the Non-Creamy Layer on the last date of the form. Your name and date of birth must be the same in the Class 10 or birth certificate, the Aadhaar card and the bank account.",
-      "There is no fee for any category. Travel cost (TA/DA) for the interview and document verification is not paid. If you are selected, you must accept the apprentice contract on the NATS website and give a medical certificate in the format on page 5 of the notice, filled by an MBBS doctor.",
-      "The stipend of ₹20,000 a month already includes the part that the government pays by DBT. To get the stipend, your work and attendance must be satisfactory. You cannot do any regular course or job during the training. The training gives no claim to a job in GRID-INDIA and is not extended beyond 1 year.",
-      "Selection: the notice mentions no written exam. Each office ranks its forms subject-wise by degree percentage (all subjects of all years or semesters), and the top candidates are called for interview and document verification. In the final merit the degree percentage counts 85% and the interview 15%. You must also qualify in the interview, but the notice does not say how many marks that needs. The interview can be in English or Hindi.",
-      "Before the form: link your bank account with Aadhaar and get DBT switched on in it. Register as a student on nats.education.gov.in, complete the profile, upload the papers asked there, note the Enrolment Number and take a screenshot of the home page of your profile. Then open grid-india.in, go to \"Careers\", then \"Engagement of Apprentices\", and press \"Apply Now\" for CC/Apprenticeship/27/2026-27.",
-      "Papers: NATS number and screenshot, degree certificate, marksheet of every year or semester, Class 10 or birth certificate, category certificate in the Government of India format if it applies (OBC and EWS certificates must be newly issued), cancelled cheque or first page of the passbook of the DBT account, Aadhaar card and PAN card. If a paper is missing, the form may be rejected without notice.",
-      "Upload a recent colour passport size photo and your signature. The notice does not give their size in KB, so look in the form. If your marks are in CGPA or grades, write the percentage by the rule of your university. If it has no such rule, divide your CGPA by the highest possible CGPA and multiply by 100.",
-      "Fill the form for only one office. If you apply for more than one place, all your forms are rejected. The three New Delhi offices are listed separately, and you may choose only one of them too. Guwahati and Shillong are also separate in the form. First see in the table on this page that the office has a seat in your subject: NLDC, New Delhi has no HR or Finance seat.",
-      "Who cannot apply: those below 18 years, those whose last result is awaited, those who have done or are doing apprentice training anywhere for any number of days, those with a part-time, correspondence, distance or online degree, those with 1 year or more of job experience, and those who cannot join by 31 March 2027.",
-      "The notice prints the address www.grid-india.in. On 28 December 2026 the www address showed a security certificate error, while grid-india.in opened properly. If you see such a warning, do not go on; type grid-india.in instead.",
-      "Interview calls are made category by category. If a category has 3 seats or fewer, 5 people are called for each seat; for 4 seats, 15 people; for more than 4 seats (the notice prints \"More than 3\" here), 3 people for each seat. The notice does not say how many seats each category has, and it gives no dates for the interview and document verification."
-    ]
-  },
+  "body": "## Understand this first\n- This is training for 1 year under the Apprentices Act, 1961, not a job. According to the notice there is no claim to a job in GRID-INDIA after the training, and the training is not extended beyond 1 year.\n- The seats are in New Delhi, Mumbai, Bengaluru, Kolkata and Guwahati/Shillong. There is no seat in Bihar or UP.\n- No place to live or HRA is given. So count the cost of living when you choose the place. The place is not changed during the training.\n- In the table NLDC means National Load Despatch Centre. NRLDC, WRLDC, SRLDC, ERLDC and NERLDC are the regional offices of GRID-INDIA.\n\n## The 2-year condition\n- The result of the last exam must have come within 2 years before the last date of the form. By our count this is roughly between 15 January 2025 and 14 January 2027.\n- In one place the notice speaks of the result date, and in another it says that the day the final marksheet was issued counts. If the two differ and you are near the 2-year limit, ask by email before the form.\n\n## Who cannot apply\n- People who have not completed 18 years.\n- People whose last result has not come yet.\n- People who have done or are doing apprentice training anywhere, for any number of days.\n- People with a part-time, correspondence, distance or online degree.\n- People with 1 year or more of job experience.\n- People who cannot join by 31 March 2027.\n\n## For B.A., BBA and B.Com people\n- For them there are only the 12 seats of HR and Finance. NLDC, New Delhi has no seat in either of these.\n- The notice says a 3-year course. It says nothing about a 4-year B.A. or B.Com.\n- The Computer Science / IT seats are only for people with an engineering degree. The notice does not name BCA and ordinary B.Sc.\n\n## Stipend and training rules\n- The stipend is ₹20,000 a month. The part that comes from the government by DBT is inside this, not on top.\n- To get the stipend, your work and attendance must be good.\n- You cannot do any regular course or job during the training.\n- You may be taught work in different departments of the same office by turns.\n- The training can be stopped midway for being absent without telling, breaking discipline or bad work.\n\n## Reservation\n- Interview calls are made by category, but the notice does not say how many seats each category has.\n- OBC people must be in the Non-Creamy Layer on the last date of the form.\n\n## Website address\n- The notice prints www.grid-india.in. On 28 December 2026 the www address showed a security certificate error, while grid-india.in without www opened properly. If you see such a warning, do not go on; type grid-india.in and open it.\n- Information comes only on the GRID-INDIA website, the email you gave and the candidate login.",
   "links": [
     {
       "kind": "apply",
-      "label": "Apply Online: GRID-INDIA का Apprentice Form (पहले NATS पर Registration करें)",
+      "label": "Apply Online: apprentice form of GRID-INDIA (first register on NATS)",
       "url": "https://recruitment.grid-india.in/apprentice/",
       "from": ""
     },
     {
       "kind": "login",
-      "label": "NATS Portal: Student Register और Login",
+      "label": "NATS portal: student register and login",
       "url": "https://nats.education.gov.in/student_type.php",
       "from": ""
     },
     {
       "kind": "login",
-      "label": "GRID-INDIA का Apprentice Login",
+      "label": "Apprentice login of GRID-INDIA",
       "url": "https://recruitment.grid-india.in/loginap/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 5 Page)",
+      "label": "Full notice, English (PDF, 5 pages)",
       "url": "https://webcdn.grid-india.in/files/grdw/2026/12/Advt%20Apprentice%202026-27%20-%20FINAL_563.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "GRID-INDIA का \"Engagement of Apprentices\" Page",
+      "label": "\"Engagement of Apprentices\" page of GRID-INDIA",
       "url": "https://grid-india.in/en/careers/engagement-of-apprentices",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "GRID-INDIA की Website",
+      "label": "GRID-INDIA website",
       "url": "https://grid-india.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "Training के बाद GRID-INDIA में नौकरी मिलेगी?",
-      "a": "Notice में इसका कोई वादा नहीं है। उसमें लिखा है कि Training करने या पूरी करने से नौकरी का कोई दावा नहीं बनता। Training 1 साल में खत्म हो जाएगी और आगे नहीं बढ़ेगी।"
+      "q": "Will I get a job in GRID-INDIA after the training?",
+      "a": "The notice makes no promise of this. It says that doing or completing the training gives no claim to a job. The training ends after 1 year and is not extended."
     },
     {
-      "q": "मैं B.A. पास हूँ। क्या मैं Form भर सकता हूँ?",
-      "a": "हाँ, अगर B.A. 3 साल की, Regular और Full-time है और Result पिछले 2 साल में आया है। HR में 6 और Finance में 6 Seat हैं। चयन में Degree के प्रतिशत का वज़न 85% है।"
+      "q": "I have passed B.A. Can I fill the form?",
+      "a": "Yes, if the B.A. is of 3 years, regular and full-time and the result came in the past 2 years. There are 6 seats in HR and 6 in Finance. The degree percentage counts 85% in the selection."
     },
     {
-      "q": "Diploma, ITI या BCA वाले भर सकते हैं?",
-      "a": "Notice की List में ये नहीं हैं। उसमें सिर्फ B.E., B.Tech, B.Sc (Engg.), B.A., BBA और B.Com के नाम हैं।"
+      "q": "Can people with a Diploma, ITI or BCA apply?",
+      "a": "They are not in the list of the notice. It names only B.E., B.Tech, B.Sc (Engg.), B.A., BBA and B.Com."
     },
     {
-      "q": "मैं Final Year में हूँ या Result का इंतज़ार है। क्या भर सकता हूँ?",
-      "a": "नहीं। जिनके आखिरी Exam का Result बाकी है, वे Form नहीं भर सकते।"
+      "q": "I am in the final year or waiting for the result. Can I apply?",
+      "a": "No. People whose last exam result is pending cannot fill the form."
     },
     {
-      "q": "क्या दिल्ली और कोलकाता, दोनों के लिए Form भर सकते हैं?",
-      "a": "नहीं। सिर्फ एक जगह चुननी है। एक से ज़्यादा जगह के लिए Form भरे तो सभी रद्द होंगे।"
+      "q": "Can I apply for both Delhi and Kolkata?",
+      "a": "No. You have to choose only one place. If you apply for more than one place, all the forms are rejected."
     }
   ],
   "sources": [
     {
-      "name": "GRID-INDIA का Notice CC/Apprenticeship/27/2026-27",
+      "name": "GRID-INDIA notice CC/Apprenticeship/27/2026-27",
       "url": "https://webcdn.grid-india.in/files/grdw/2026/12/Advt%20Apprentice%202026-27%20-%20FINAL_563.pdf",
       "date": "2026-12-14"
     },
     {
-      "name": "GRID-INDIA का \"Engagement of Apprentices\" Page",
+      "name": "\"Engagement of Apprentices\" page of GRID-INDIA",
       "url": "https://grid-india.in/en/careers/engagement-of-apprentices",
       "date": ""
     },
     {
-      "name": "GRID-INDIA का Online Form Page",
+      "name": "Online form page of GRID-INDIA",
       "url": "https://recruitment.grid-india.in/apprentice/",
       "date": ""
     },
     {
-      "name": "NATS Portal का Student Page",
+      "name": "Student page of the NATS portal",
       "url": "https://nats.education.gov.in/student_type.php",
       "date": ""
     }

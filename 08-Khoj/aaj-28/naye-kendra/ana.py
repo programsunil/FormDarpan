@@ -14,7 +14,8 @@ if len(sys.argv)<3:
     for s in S:
         if not ok(s): print(s["h"],s["pages"][0][1:] if s["pages"] else "",str(s["pages"][0][-1])[:110] if s["pages"] else "")
     sys.exit()
-J=re.compile(r"recruit|vacan|engage|walk.?in|interview|application|advert|advt|post of|posts? |position|apprent|fellow|associate|assistant|consultant|scientist|officer|resident|professor|faculty|भर्ती|पद|hiring|appoint|JRF|SRF|project|trainee|engineer|manager|nurse|technic",re.I)
+# Escaped letters: words for recruitment, appointment, vacancy, interview, advertisement, post and contract in Hindi and other Indian languages
+J=re.compile(r"recruit|vacan|engage|walk.?in|interview|application|advert|advt|post of|posts? |position|apprent|fellow|associate|assistant|consultant|scientist|officer|resident|professor|faculty|\u092d\u0930\u094d\u0924\u0940|\u092a\u0926|hiring|appoint|JRF|SRF|project|trainee|engineer|manager|nurse|technic",re.I)
 N=re.compile(r"\btender|bid |quotation|e-?auction|admission|result|answer key|admit card|shortlist|short-list|short list|provisional|syllabus|convocation|workshop|seminar|conference|symposium|webinar|last updated|page last|website last|copyright|scholarship|lecture|semester|timetable|time table|exam(ination)? (schedule|form|date)|holiday|selected candidate|select list|call letter|list of eligible|eligible candidates list|training program|summer|colloquium|calendar",re.I)
 seen=set();out=[]
 for s in S:

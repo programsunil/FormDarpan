@@ -1,34 +1,34 @@
-# बड़ी साइटों से तुलना और नया पहला पेज (2 जनवरी 2027)
+# Comparison With Big Sites And The New First Page (2 January 2027)
 
-## क्या देखा
+## What Was Seen
 
-ब्राउज़र में खोलकर चलाया: SarkariResult (पहला पेज, Latest Job, एक भर्ती का पूरा पेज), RojgarResult, FreeJobAlert, SarkariExam, IndGovtJobs, Adda247, Employment News (सरकारी)। सिर्फ जो ब्राउज़र में दिखता है वही देखा; उनका अंदर का सिस्टम (backend) बाहर से नहीं दिखता। लाखों साइटें नहीं देखीं।
+Opened And Used In A Browser: SarkariResult (First Page, Latest Job, The Full Page Of One Recruitment), RojgarResult, FreeJobAlert, SarkariExam, IndGovtJobs, Adda247, Employment News (Government). Only What Shows In The Browser Was Seen; Their Inner System (Backend) Does Not Show From Outside. Lakhs Of Sites Were Not Seen.
 
-| साइट | क्या अच्छा है | क्या परेशान करता है | हमने क्या किया |
+| Site | What Is Good | What Troubles | What We Did |
 |---|---|---|---|
-| SarkariResult | Result, Admit Card, Latest Job एक नज़र में, तीन खानों में | पेज खुलते ही "पहले विज्ञापन देखें" वाली दीवार; सूची में बंद हो चुके Form खुले वालों के बीच | चार खानों का बोर्ड, बिना दीवार के। बंद Form सबसे नीचे |
-| SarkariResult | नाम के साथ "Extended", "Re-Open" | सिर्फ नाम में, कब तक यह नहीं | "Last Date बढ़ी" का निशान, और बाकी दिन पीले खाने में |
-| RojgarResult | ज़रूरी Form ऊपर | विज्ञापन की दीवार, चमकीले रंग | "Big Jobs", ज़्यादा पद वाली पहले |
-| FreeJobAlert | ऊपर सीधे बटन: Admit Card, Results, Answer Key | विज्ञापन की दीवार और नीचे चिपका विज्ञापन | पहली स्क्रीन पर वैसे ही सीधे बटन |
-| SarkariExam | Image Resizer, Age Calculator पहले पेज से | पहली स्क्रीन पर काम की भर्ती नहीं | ये Tools हमारे Menu में पहले से हैं |
-| IndGovtJobs | पढ़ाई और पद के हिसाब से रास्ते | विज्ञापन की दीवार, ईमेल माँगना | पढ़ाई के दस बटन पहले से; ईमेल नहीं माँगते |
-| Employment News | Last Date और पद नाम से पहले | चलती हुई पट्टियाँ | तारीख हर लाइन में, कुछ चलता नहीं |
+| SarkariResult | Result, Admit Card, Latest Job At A Glance, In Three Columns | A "First See The Advertisement" Wall As Soon As The Page Opens; Closed Forms In The List Among The Open Ones | A Board Of Four Columns, Without A Wall. Closed Forms At The Very Bottom |
+| SarkariResult | "Extended", "Re-Open" With The Name | Only In The Name, Not Till When | Mark Of "Last Date Extended", And The Days Left In A Yellow Box |
+| RojgarResult | Necessary Forms On Top | Advertisement Wall, Bright Colours | "Big Jobs", Those With More Posts First |
+| FreeJobAlert | Direct Buttons On Top: Admit Card, Results, Answer Key | Advertisement Wall And An Advertisement Stuck At The Bottom | Direct Buttons Like That On The First Screen |
+| SarkariExam | Image Resizer, Age Calculator From The First Page | No Useful Recruitment On The First Screen | These Tools Are Already In Our Menu |
+| IndGovtJobs | Paths By Education And Post | Advertisement Wall, Asking For Email | Ten Education Buttons Already; We Do Not Ask For Email |
+| Employment News | Last Date And Post Before The Name | Running Strips | Date In Every Line, Nothing Runs |
 
-लिखावट, तस्वीर, रंग या बनावट किसी की नहीं ली, सिर्फ यह समझा कि लोग क्या ढूँढते हैं।
+No One's Writing, Pictures, Colour Or Layout Was Taken; Only What People Look For Was Understood.
 
-## आज बना
+## Made Today
 
-1. **पहली स्क्रीन पर सीधे बटन:** Admit Card, Result, Answer Key, Syllabus, Last Date, Exam Calendar।
-2. **चार खानों का बोर्ड:** New Form, Big Jobs, Admit Card, Result।
-3. **बंद हो चुके Form सबसे नीचे, हल्के रंग में**, Apply बटन के बिना; पूरी सूची `/band-bharti/` पर (15 दिन तक)। जिसकी Last Date सबसे पास है वह सबसे ऊपर।
-4. **"Last Date बढ़ी" का निशान** हर सूची में।
+1. **Direct Buttons On The First Screen:** Admit Card, Result, Answer Key, Syllabus, Last Date, Exam Calendar.
+2. **A Board Of Four Columns:** New Form, Big Jobs, Admit Card, Result.
+3. **Closed Forms At The Very Bottom, In A Light Colour**, Without The Apply Button; The Full List On `/band-bharti/` (For Up To 15 Days). The One Whose Last Date Is Nearest Is At The Very Top.
+4. **Mark Of "Last Date Extended"** In Every List.
 
-## जो नहीं बनाएँगे
+## What We Will Not Build
 
-विज्ञापन की दीवार, नकली "Download" बटन, चलती पट्टी, WhatsApp/Telegram में जुड़ने का दबाव, ईमेल या मोबाइल नंबर माँगना।
+Advertisement Wall, Fake "Download" Button, Running Strip, Pressure To Join WhatsApp/Telegram, Asking For Email Or Mobile Number.
 
-## आगे के काम के विचार
+## Ideas For Further Work
 
-- सीधा Admit Card और Result का और बड़ा हिस्सा: अभी इनके पोस्ट कम हैं, यही सबसे बड़ी कमी है
-- बंद हुई भर्ती के आगे उसी परीक्षा का Admit Card या Result, जब वह आ जाए
-- असली नए पाठकों पर जाँच: तीन से पाँच लोग, फोन पर, बिना बताए
+- A Bigger Share Of Direct Admit Card And Result: Their Posts Are Few Now, This Is The Biggest Shortcoming
+- Next To A Closed Recruitment The Admit Card Or Result Of The Same Exam, When It Comes
+- A Test On Real New Readers: Three To Five People, On The Phone, Without Telling Them

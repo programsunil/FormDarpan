@@ -1,6 +1,6 @@
 ---
 name: batch-jaanch
-description: FormDarpan में पूरी हुई खेप की जाँच - रिपोर्ट मानने से पहले बदलाव और टेस्ट खुद देखना, जोड़ना, हाल की फाइल बदलना। Use after workers report back, or when the owner says "जाँचो", "खेप पूरी हुई?", "review the batch".
+description: Check of a finished batch in FormDarpan - look at the changes and tests yourself before you trust a report, join them, update the status files. Use after workers report back, or when the owner says "check it", "is the batch done?", "review the batch".
 ---
 
 Work inside `d:\Research Website\Research Website`.

@@ -4,10 +4,10 @@
   "status": "published",
   "sample": false,
   "featured": true,
-  "title": "BPSC AEDO भर्ती 2026: 935 पद, Last Date 31 दिसंबर",
-  "titleHi": "सहायक शिक्षा विकास पदाधिकारी, शिक्षा विभाग, बिहार",
-  "shortTitle": "BPSC AEDO भर्ती 2026 (935 पद)",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "title": "BPSC AEDO Recruitment 2026: 935 Posts, Last Date 31 December",
+  "subtitle": "Assistant Education Development Officer, Education Department, Bihar",
+  "shortTitle": "BPSC AEDO Recruitment 2026 (935 Posts)",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "16/2026",
   "state": "bihar",
   "quals": [
@@ -15,7 +15,7 @@
   ],
   "exam": "bpsc-aedo-2026",
   "totalPosts": 935,
-  "summary": "बिहार शिक्षा विभाग में सहायक शिक्षा विकास पदाधिकारी (AEDO) के 935 पद। किसी भी विषय के Graduate भर सकते हैं। Fee 30 दिसंबर तक और Form 31 दिसंबर 2026 तक जमा होगा।",
+  "summary": "There are 935 posts of Assistant Education Development Officer (AEDO) in the Education Department of Bihar. Graduates of any subject can apply. The fee could be paid until 30 December and the form submitted until 31 December 2026.",
   "dates": {
     "applyStart": "2026-12-01",
     "applyEnd": "2026-12-31",
@@ -27,39 +27,39 @@
   },
   "otherDates": [
     {
-      "label": "प्रारंभिक परीक्षा",
-      "text": "इस Notice में तारीख नहीं दी गई"
+      "label": "Preliminary exam",
+      "text": "This notice gives no date"
     }
   ],
   "fees": [
     {
-      "label": "हर वर्ग के उम्मीदवार",
-      "amount": "₹100 + बैंक चार्ज"
+      "label": "Candidates of every category",
+      "amount": "₹100 + bank charge"
     },
     {
-      "label": "आधार नंबर न देने पर अलग से (बायोमेट्रिक Fee)",
+      "label": "Extra if you do not give your Aadhaar number (biometric fee)",
       "amount": "₹200"
     }
   ],
-  "feeNote": "Fee पहले, Form बाद में बंद होगा। Fee 30 दिसंबर तक ही जमा होगी, 31 दिसंबर को नहीं।",
+  "feeNote": "The fee closes first and the form later. The fee can be paid only until 30 December, not on 31 December.",
   "age": {
     "asOn": "2026-08-01",
     "maxOn": "2025-08-01",
     "min": 21,
     "max": 37,
-    "note": "अधिकतम उम्र 1 अगस्त 2025 को गिनी जाएगी, 2026 को नहीं। पिछड़ा, अत्यंत पिछड़ा वर्ग और अनारक्षित महिला: 40 साल। SC/ST: 42 साल। दिव्यांग को 10 साल और भूतपूर्व सैनिक को 3 साल + सेवा की अवधि की छूट (असली उम्र 57 से ज़्यादा न हो)। बिहार सरकार के नियमित कर्मचारी को 5 साल की छूट, सिर्फ तब जब नौकरी में आने के बाद BPSC की सभी परीक्षाएँ मिलाकर 5 मौके पूरे न हुए हों (गिनती 12 दिसंबर 2022 के बाद से)। छूट लेने पर सक्षम अधिकारी का प्रमाणपत्र ज़रूरी है।"
+    "note": "The maximum age is counted on 1 August 2025, not in 2026. Backward Class, Extremely Backward Class and unreserved women: 40 years. SC/ST: 42 years. Persons with disabilities get a relaxation of 10 years, and ex-servicemen get 3 years + their period of service (the real age must not be more than 57). Regular employees of the Bihar government get a relaxation of 5 years, only if they have not completed 5 chances in all BPSC exams together since joining the job (counted after 12 December 2022). A certificate from the competent officer is required for any relaxation."
   },
   "tables": [
     {
-      "title": "किस वर्ग के कितने पद",
+      "title": "How many posts for each category",
       "head": [
-        "वर्ग",
-        "कुल पद",
-        "इनमें महिलाओं के लिए"
+        "Category",
+        "Total posts",
+        "Of these, for women"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "374",
           "131"
         ],
@@ -79,22 +79,22 @@
           "4"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग (EBC)",
+          "Extremely Backward Class (EBC)",
           "168",
           "59"
         ],
         [
-          "पिछड़ा वर्ग (BC)",
+          "Backward Class (BC)",
           "112",
           "39"
         ],
         [
-          "पिछड़े वर्ग की महिलाएँ",
+          "Women of backward classes",
           "28",
           "-"
         ],
         [
-          "कुल",
+          "Total",
           "935",
           "319"
         ]
@@ -102,53 +102,33 @@
     }
   ],
   "selection": [
-    "प्रारंभिक परीक्षा: सामान्य अध्ययन, 150 अंक, 2 घंटे। यह सिर्फ छँटनी के लिए है।",
-    "मुख्य परीक्षा: तीन Paper, सभी वस्तुनिष्ठ। इसके लिए अलग से Form भरना होगा।",
-    "पद की संख्या के दस गुना उम्मीदवार मुख्य परीक्षा के लिए चुने जाएँगे।",
-    "Document सत्यापन",
-    "साक्षात्कार नहीं है। Merit मुख्य परीक्षा के अंकों से बनेगी।"
+    "Preliminary exam: General Studies, 150 marks, 2 hours. It is only for screening.",
+    "Main exam: three papers, all objective. You have to fill in a separate form for it.",
+    "Ten times as many candidates as posts are chosen for the main exam.",
+    "Document verification",
+    "There is no interview. The merit list is made from the marks of the main exam."
   ],
   "howTo": [
-    "bpsconline.bihar.gov.in खोलें। पहली बार भर रहे हैं तो \"New user Registration\" से वन टाइम Registration (OTR) करें। चालू ईमेल और मोबाइल नंबर दोनों चाहिए।",
-    "पहले पुराने पोर्टल पर Registration किया था तब भी नए पोर्टल पर OTR फिर से करना है। एक से ज़्यादा OTR मत बनाएँ, Form रद्द हो सकता है।",
-    "Login करके प्रोफाइल के छह चरण पूरे करें: निजी जानकारी, पता, दूसरी जानकारी, पढ़ाई, अनुभव, और आखिर में Photo-Signature।",
-    "आखिरी चरण में Photo वेबकैम से उसी समय खिंचेगी। हिंदी और अंग्रेज़ी दोनों में Signature Upload करने हैं (हर फाइल 20 KB तक, चौड़ाई 150-220 और ऊँचाई 250-320 पिक्सल)। फिर Submit और Lock Profile दबाएँ, तभी विज्ञापनों की सूची दिखेगी।",
-    "नाम, माता-पिता का नाम, जन्मतिथि, आधार, मोबाइल और ईमेल ध्यान से भरें। Notice के अनुसार OTR में इन्हें बाद में बदलने का प्रावधान नहीं है।",
-    "Fee भरने से पहले प्रोफाइल पूरी जाँच लें। Form जमा होने के बाद सुधार नहीं होगा। गलती हुई तो उसे रद्द करके दोबारा भरना पड़ेगा और पुरानी Fee वापस नहीं मिलेगी।",
-    "अपना विज्ञापन चुनकर Fee जमा करें। Fee की Last Date Form की Last Date से एक दिन पहले, 30 दिसंबर 2026 है।",
-    "Form जमा करके उसकी कॉपी संभालकर रखें। आयोग को डाक से कोई कागज़ नहीं भेजना है।"
+    "Open bpsconline.bihar.gov.in. If you are applying for the first time, do the One Time Registration (OTR) through \"New user Registration\". You need both a working email and a working mobile number.",
+    "Even if you registered on the old portal before, you have to do the OTR again on the new one. Do not make more than one OTR, because your form can be cancelled.",
+    "Log in and complete the six steps of the profile: personal details, address, other details, education, experience, and at the end photo and signature.",
+    "In the last step the photo is taken by webcam at that moment. You have to upload signatures in both Hindi and English (each file up to 20 KB, 150-220 pixels wide and 250-320 pixels high). Then press Submit and Lock Profile; only then does the list of advertisements appear.",
+    "Fill in your name, parents' names, date of birth, Aadhaar, mobile and email with care. By the notice, there is no provision to change these later in the OTR.",
+    "Check the whole profile before you pay the fee. A submitted form cannot be corrected. If there is a mistake, you have to cancel it and fill it in again, and the old fee is not returned.",
+    "Choose your advertisement and pay the fee. The last date for the fee is 30 December 2026, one day before the last date of the form.",
+    "Submit the form and keep a copy safe. No paper has to be sent to the commission by post."
   ],
   "documents": [
-    "10वीं का प्रमाणपत्र (जन्मतिथि के लिए)",
-    "पढ़ाई के प्रमाणपत्र और अंकपत्र",
-    "जाति, निवास और क्रीमीलेयर रहित प्रमाणपत्र (जिस पर लागू हो)। विवाहित महिला के लिए ये पिता के नाम और पते से बने हों",
-    "EWS प्रमाणपत्र, अगर EWS का दावा है",
-    "दिव्यांगता प्रमाणपत्र, अगर दावा है",
-    "सरकारी नौकरी में हैं तो विभाग का अनापत्ति प्रमाणपत्र (NOC)",
-    "Photo वाला वही पहचान पत्र जो Form में लिखा है",
-    "हाल की 4 पासपोर्ट साइज़ Photo"
+    "10th certificate (for the date of birth)",
+    "Education certificates and marksheets",
+    "Caste, residence and non-creamy-layer certificates (if they apply to you). For a married woman, these must be made with her father's name and address",
+    "EWS certificate, if you claim EWS",
+    "Disability certificate, if you claim it",
+    "No Objection Certificate (NOC) of your department if you have a government job",
+    "The same photo identity card that you wrote in the form",
+    "4 recent passport-size photos"
   ],
-  "body": "## पहले यह समझ लें\n- यह भर्ती पुराने विज्ञापन 87/2025 को रद्द करके निकाली गई है। Notice की तारीख 26 नवंबर 2026 है।\n- वेतन: स्तर 5, शुरुआती मूल वेतन ₹29,200।\n- महिलाओं का 35% और दिव्यांगों का 4% आरक्षण सिर्फ बिहार के मूल निवासियों को मिलेगा।\n- सभी प्रमाणपत्र 31 दिसंबर 2026 तक के बने होने चाहिए। Form की तारीख बढ़ भी जाए, तब भी यह तारीख नहीं बढ़ेगी।\n- कुल पदों में 37 पद दिव्यांगों के लिए और 19 पद स्वतंत्रता सेनानियों के पोता-पोती, नाती-नतीनी के लिए हैं।\n- परीक्षा का पूरा तरीका और अंक [AEDO परीक्षा पैटर्न](/bpsc-aedo-exam-pattern/) में अलग से लिखे हैं।",
-  "en": {
-    "title": "BPSC AEDO Recruitment 2026: 935 posts, last date 31 December 2026",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "There are 935 posts of Assistant Education Development Officer (AEDO) in the Education Department of Bihar. Graduates of any subject can apply. The fee can be paid until 30 December and the form can be submitted until 31 December 2026.",
-    "points": [
-      "Posts: Unreserved 374, EWS 93, SC 150, ST 10, EBC 168, BC 112 and women of backward classes 28. In the first six groups, 319 posts are for women. Of all the posts, 37 are for persons with disabilities and 19 for grandchildren of freedom fighters. Pay: Level 5, starting basic pay ₹29,200.",
-      "This recruitment came after the old advertisement 87/2025 was cancelled. The notice is dated 26 November 2026.",
-      "A graduate of any subject can apply. About people from outside Bihar: the advertisement is for Indian candidates, but the benefit of reservation is only for original residents of Bihar. This includes the 35% reservation for women and the 4% for persons with disabilities.",
-      "The minimum age is 21 years on 1 August 2026. The maximum age is counted on 1 August 2025, not in 2026: 37 years; 40 for BC and EBC; 40 also for women of the unreserved group; and 42 for SC/ST.",
-      "Persons with disabilities get 10 years of relaxation. Ex-servicemen get 3 years plus the period of service, but the real age must not be more than 57. Regular employees of the Bihar government get 5 years, only if they have not completed 5 chances in all BPSC exams together since joining the job (only chances after 12 December 2022 are counted). A certificate from the competent officer is needed for any relaxation.",
-      "The fee is ₹100 plus bank charge for every group. If you do not give your Aadhaar number, ₹200 more is taken as biometric fee. The fee closes before the form: it can be paid only until 30 December 2026, not on 31 December.",
-      "First there is a preliminary exam (PT): General Studies, 150 marks, 2 hours, only for screening. Ten times as many candidates as posts are chosen for the main exam, which needs a separate form. The main exam has three papers, all objective. Then documents are checked. There is no interview; the merit list is made from the marks of the main exam.",
-      "1/3 mark is cut for every wrong answer. Each question has five options. If you do not want to answer, you must fill E; if you leave all five blank, 1/3 mark is cut as well. The full pattern and marks are on our separate page about the AEDO exam pattern.",
-      "Open bpsconline.bihar.gov.in and make a one-time registration (OTR) with a working e-mail and mobile number. Complete the six steps of the profile and press Submit and Lock Profile; only then does the list of advertisements open. Choose this advertisement, pay the fee, submit the form and keep a copy. No paper has to be sent to the commission by post.",
-      "Even if you registered on the old portal, you have to make the OTR again on the new one. Do not make more than one OTR, or your form can be cancelled. In the last step the photo is taken by webcam at that moment. Signatures in both Hindi and English are uploaded: each file up to 20 KB, 150-220 pixels wide and 250-320 pixels high.",
-      "Fill your name, parents' names, date of birth, Aadhaar, mobile and e-mail with care: by the notice, these cannot be changed later in the OTR. Check the whole profile before you pay, because a submitted form cannot be corrected. If there is a mistake, you have to cancel it and fill it again, and the old fee is not returned.",
-      "Documents: 10th certificate for the date of birth, study certificates and marksheets, caste, residence, non-creamy-layer, EWS or disability certificate if it applies to you, NOC of your department if you have a government job, the same photo ID that you wrote in the form, and 4 recent passport-size photos. For a married woman, the caste, residence and non-creamy-layer certificates must be in the name and address of her father.",
-      "All certificates must be made by 31 December 2026. Even if the last date of the form is extended, this date will not move. The notice gives no date for the preliminary exam."
-    ]
-  },
+  "body": "## Understand this first\n- This recruitment came after the old advertisement 87/2025 was cancelled. The notice is dated 26 November 2026.\n- Pay: Level 5, starting basic pay ₹29,200.\n- The 35% reservation for women and the 4% for persons with disabilities is only for original residents of Bihar.\n- All certificates must be made by 31 December 2026. Even if the date of the form is extended, this date will not move.\n- Of all the posts, 37 are for persons with disabilities and 19 are for grandchildren of freedom fighters.\n- The full exam pattern and the marks are on a separate page: [AEDO exam pattern](/bpsc-aedo-exam-pattern/).",
   "links": [
     {
       "kind": "apply",
@@ -158,51 +138,51 @@
     },
     {
       "kind": "notification",
-      "label": "पूरा विज्ञापन (PDF)",
+      "label": "Full advertisement (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "छोटी सूचना, तारीखों वाली (PDF)",
+      "label": "Short notice with the dates (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या बिहार से बाहर के लोग भर सकते हैं?",
-      "a": "विज्ञापन भारतीय उम्मीदवारों के लिए है। आरक्षण का लाभ सिर्फ बिहार के मूल निवासियों को मिलेगा।"
+      "q": "Can people from outside Bihar apply?",
+      "a": "The advertisement is for Indian candidates. The benefit of reservation is only for original residents of Bihar."
     },
     {
-      "q": "Fee सबके लिए ₹100 ही है?",
-      "a": "हाँ, हर वर्ग के लिए ₹100 है और बैंक का चार्ज अलग। Form में आधार नंबर नहीं दिया तो ₹200 और लगेंगे।"
+      "q": "Is the fee ₹100 for everyone?",
+      "a": "Yes, it is ₹100 for every category, and the bank charge is separate. If you do not give your Aadhaar number in the form, ₹200 more is taken."
     },
     {
-      "q": "गलत जवाब पर अंक कटेंगे?",
-      "a": "हाँ, हर गलत जवाब पर 1/3 अंक कटेगा। हर सवाल में पाँच विकल्प होंगे। जवाब नहीं देना है तो E भरना ज़रूरी है। पाँचों खाली छोड़ने पर भी 1/3 अंक कटेगा।"
+      "q": "Are marks cut for a wrong answer?",
+      "a": "Yes, 1/3 mark is cut for every wrong answer. Every question has five options. If you do not want to answer, you must fill E. If you leave all five blank, 1/3 mark is cut as well."
     }
   ],
   "sources": [
     {
-      "name": "BPSC का पूरा विज्ञापन",
+      "name": "Full advertisement of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
       "date": "2026-11-26"
     },
     {
-      "name": "BPSC की आवश्यक सूचना",
+      "name": "Important notice of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf",
       "date": "2026-11-26"
     }
   ],
   "checkedOn": "2026-12-27",
-  "reviseOn": "2027-01-01",
+  "reviseOn": "",
   "createdOn": "2026-12-26",
   "updatedOn": "2026-12-27",
   "changes": []

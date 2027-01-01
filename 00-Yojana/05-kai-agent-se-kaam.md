@@ -1,94 +1,94 @@
-# कई एजेंट से काम कैसे होता है
+# How Work With Many Agents Happens
 
-आपकी "Multi-Agent Setup Guide" (जाँचा हुआ नया रूप 2026.12.1, 27 दिसंबर 2026) इस प्रोजेक्ट में इसी रूप में जोड़ी गई है। **आपको कुछ इंस्टॉल या कॉपी-पेस्ट नहीं करना है।**
+Your "Multi-Agent Setup Guide" (Checked New Version 2026.12.1, 27 December 2026) Has Been Added To This Project In This Form. **You Do Not Have To Install Or Copy-Paste Anything.**
 
-## आपको क्या लिखना है
+## What You Have To Write
 
-चैट में इनमें से एक लिखें। पहले पाँच सीधी हिंदी में कहेंगे, तब भी चलेंगे। **भेजने वाला आदेश ठीक ऐसे ही लिखना होगा: `/live-bhejo`**, ताकि गलती से कुछ न जाए।
+Write One Of These In The Chat. The First Five Will Work Even If You Say Them In Plain Everyday Words. **The Sending Command Must Be Written Exactly Like This: `/live-bhejo`**, So That Nothing Goes By Mistake.
 
-| लिखें | कब | क्या होगा |
+| Write | When | What Will Happen |
 |---|---|---|
-| `/kaam-shuru` | नया काम चाहिए। आगे अपनी बात भी लिख सकते हैं | हाल पढ़कर अगला काम चुनेगा और बाँटकर शुरू करेगा |
-| `/batch-jaanch` | एक काम पूरा हुआ | रिपोर्ट पर भरोसा करने के बजाय खुद जाँचेगा, फिर जोड़ेगा |
-| `/aaj-ka-update` | रोज़, या लिखें "आज का अपडेट कर दो" | नई भर्तियाँ नोटिस से मिलाकर जोड़ेगा, साइट बनाएगा, जाँचेगा और GitHub पर भेजेगा |
-| `/site-sudhar` | पेज बेहतर करने हों या नया फीचर चाहिए | दूसरी साइटें चलाकर सीखेगा (नकल नहीं), बनाएगा, जाँचेगा और GitHub पर भेजेगा |
-| `/phir-shuru` | बीच में रुक गया था या नया सत्र खोला | जहाँ तक काम साबित है, वहीं से आगे बढ़ेगा |
-| `/antim-jaanch` | साइट खोलने से पहले | मास्टर प्रॉम्प्ट के हर हिस्से की अलग जाँच |
-| `/live-taiyari` | ऑनलाइन भेजने की तैयारी | सब तैयार करके **रुक जाएगा**, भेजेगा नहीं |
-| `/live-bhejo` | भेजने का पक्का मन हो | तैयार और जाँची हुई साइट भेजेगा। **इसे सिर्फ आप चला सकते हैं** |
+| `/kaam-shuru` | You Need New Work. You Can Also Write Your Own Point After It | It Will Read The Status, Choose The Next Work, Split It And Start |
+| `/batch-jaanch` | One Piece Of Work Is Complete | It Will Check Itself Instead Of Trusting The Report, Then Add It |
+| `/aaj-ka-update` | Daily, Or Write "Do Today's Update" | It Will Add New Recruitments After Checking Them Against The Notice, Make The Site, Check It And Send To GitHub |
+| `/site-sudhar` | Pages Have To Be Improved Or A New Feature Is Needed | It Will Learn By Using Other Sites (No Copying), Build, Check And Send To GitHub |
+| `/phir-shuru` | It Stopped In Between Or You Opened A New Session | It Will Go On From Where The Work Is Proven |
+| `/antim-jaanch` | Before Opening The Site | Separate Check Of Every Part Of The Master Prompt |
+| `/live-taiyari` | Preparing To Send Online | It Will Get Everything Ready And **Stop**, It Will Not Send |
+| `/live-bhejo` | When You Have Decided Firmly To Send | It Will Send The Ready And Checked Site. **Only You Can Run It** |
 
-## कौन क्या करता है
+## Who Does What
 
-एक मुखिया काम बाँटता है। एक बार में तीन या चार एजेंट से ज़्यादा नहीं, क्योंकि हर एजेंट आपकी सीमा (limit) में से खर्च करता है।
+One Head Splits The Work. Not More Than Three Or Four Agents At A Time, Because Every Agent Spends From Your Limit.
 
-| एजेंट | काम |
+| Agent | Work |
 |---|---|
-| `product-research` | खोजबीन, नई ज़रूरत लिखना |
-| `ui-accessibility` | जो पाठक को दिखता है, फोन पर और सबके लिए आसान |
-| `panel-engineer` | एडमिन पैनल |
-| `data-engineer` | पोस्ट और भर्ती के रिकॉर्ड |
-| `security-reviewer` | हमला करने वाले की नज़र से जाँच। खुद कुछ नहीं बदलता |
-| `seo-content` | Google में दिखना, नोटिस से मिलान |
-| `qa-tester` | चलाकर देखना, टेस्ट लिखना |
-| `release-engineer` | भेजने की तैयारी, बैकअप और वापसी |
-| `growth-money` | पाठक, कमाई और खर्च की योजना |
-| `independent-reviewer` | आखिरी जाँच। खुद कुछ नहीं बदलता |
+| `product-research` | Research, Writing New Needs |
+| `ui-accessibility` | What The Reader Sees, Easy On The Phone And For Everyone |
+| `panel-engineer` | Admin Panel |
+| `data-engineer` | Records Of Posts And Recruitments |
+| `security-reviewer` | Checks With The Eyes Of An Attacker. Changes Nothing Itself |
+| `seo-content` | Showing In Google, Checking Against The Notice |
+| `qa-tester` | Trying By Running, Writing Tests |
+| `release-engineer` | Preparing To Send, Backup And Return |
+| `growth-money` | Readers, Plan Of Earning And Spending |
+| `independent-reviewer` | Last Check. Changes Nothing Itself |
 
-## आपसे पूछे बिना क्या नहीं होगा
+## What Will Not Happen Without Asking You
 
-- इंटरनेट पर कुछ भेजना। भेजने वाले जाने-पहचाने आदेशों पर प्रोग्राम खुद रुककर पूछता है।
-- बाहर का कोई पैकेज डालना, पैसा खर्च करना, डोमेन या खाते छूना, किसी को संदेश भेजना।
-- पोस्ट छापना या डेटा मिटाना।
+- Sending Anything To The Internet. On The Known Sending Commands The Program Itself Stops And Asks.
+- Putting In Any Outside Package, Spending Money, Touching The Domain Or Accounts, Sending A Message To Anyone.
+- Publishing A Post Or Erasing Data.
 
-ये रोक गलती पकड़ने के लिए हैं, पक्की दीवार नहीं। ये तभी काम करती हैं जब सत्र `D:\Research Website` फोल्डर में खुले, `02-Website` में नहीं। **पूछे जाने पर पढ़े बिना हाँ न दबाएँ, और "सारी अनुमतियाँ छोड़ दो" (Bypass permissions) वाला तरीका कभी न चुनें।**
+These Blocks Are For Catching Mistakes, They Are Not A Solid Wall. They Work Only When The Session Is Opened In The `D:\Research Website` Folder, Not In `02-Website`. **When Asked, Do Not Press Yes Without Reading, And Never Choose The "Bypass Permissions" Way.**
 
-## काम चलते समय क्या पूछें
+## What To Ask While Work Is Going On
 
-इनमें से कोई भी वाक्य ज्यों का त्यों लिख सकते हैं:
+You Can Write Any Of These Sentences Exactly As They Are:
 
-- "कौन से एजेंट काम कर रहे हैं और किस पर?"
-- "क्या पूरा हुआ, और उसका सबूत क्या है?"
-- "कौन सा काम अटका है, और किस वजह से?"
-- "क्या-क्या जोड़ा गया और कौन से टेस्ट सच में चले?"
-- "अभी सिर्फ योजना दिखाओ, कुछ बदलो मत।"
+- "Which Agents Are Working And On What?"
+- "What Is Completed, And What Is Its Proof?"
+- "Which Work Is Stuck, And For What Reason?"
+- "What All Was Added And Which Tests Really Ran?"
+- "For Now Only Show The Plan, Change Nothing."
 
-## कुछ अटके तो
+## If Something Gets Stuck
 
-| क्या दिखा | क्या करें |
+| What You Saw | What To Do |
 |---|---|
-| काम बीच में रुक गया, ऐप बंद हो गया या सीमा खत्म हो गई | बाद में `/phir-shuru` लिखें। जो काम पूरा होकर सहेजा जा चुका है वह दोबारा नहीं होगा, अधूरा हिस्सा फिर से करना पड़ सकता है |
-| एजेंट ने "पूरा" कहा, पर भरोसा नहीं | `/batch-jaanch` लिखें |
-| एजेंट काम करते नहीं दिख रहे | लिखें: "सहायक एजेंटों से काम बाँटो"। छोटे काम में एक ही एजेंट काफी है, यह गड़बड़ी नहीं है |
-| पासवर्ड, OTP या कार्ड का नंबर माँगा गया | **चैट में कभी न दें।** लॉगिन आप खुद वेबसाइट पर करें |
-| साइट का पता बताया गया कि "लाइव है" | उसे खुद मोबाइल पर खोलकर देखें |
+| Work Stopped In Between, The App Closed Or The Limit Ran Out | Write `/phir-shuru` Later. Work That Is Completed And Saved Will Not Be Done Again; The Unfinished Part May Have To Be Done Again |
+| The Agent Said "Done", But You Do Not Trust It | Write `/batch-jaanch` |
+| Agents Do Not Seem To Be Working | Write: "Split The Work Among Helper Agents". For Small Work One Agent Is Enough, This Is Not A Fault |
+| A Password, OTP Or Card Number Was Asked For | **Never Give It In The Chat.** Do The Login Yourself On The Website |
+| You Were Told The Site's Address "Is Live" | Open It Yourself On A Mobile And See |
 
-## आपकी गाइड से मिलान
+## Comparison With Your Guide
 
-सिर्फ नंबर = गाइड का STEP, "चरण" = गाइड का PHASE। "नियम" वाला पन्ना अंग्रेज़ी में है, वह एजेंटों के लिए है।
+Only A Number = STEP Of The Guide, "Stage" = PHASE Of The Guide. The "Rules" Page Is In English, It Is For The Agents.
 
-| गाइड का कदम | यहाँ |
+| Step Of The Guide | Here |
 |---|---|
-| 1 से 3: इंस्टॉल और लॉगिन | इस ऐप में ज़रूरत नहीं। Git और Node.js लगे हुए हैं |
-| 4, 7: फोल्डर, Git, पहला commit | पहले से था |
-| 5: मास्टर प्रॉम्प्ट | [docs/MASTER_PROMPT.md](../docs/MASTER_PROMPT.md) में, शब्द-दर-शब्द |
-| 6: CLAUDE.md | [बना हुआ है](../CLAUDE.md), इस प्रोजेक्ट के हिसाब से |
-| 8: एजेंट टीम चालू | `.claude/settings.json` में चालू |
-| 9: पहला आदेश | `/kaam-shuru` |
-| चरण 4: दस भूमिकाएँ | `.claude/agents/` में दस फाइलें |
-| 10 (चरण 5): खेप, उसकी जाँच और कंप्यूटर पर टेस्ट | `/batch-jaanch` और [नियम](../docs/AGENT_WORKFLOW.md), इस प्रोजेक्ट के असली आदेशों के साथ |
-| 11, 12 (चरण 6): अलग कार्य-प्रतियाँ, शाखा जोड़ना, निगरानी | [नियम](../docs/AGENT_WORKFLOW.md) में। काम का हाल इसी ऐप में दिखता है |
-| 13: दोबारा शुरू | `/phir-shuru` |
-| 14: अंतिम जाँच | `/antim-jaanch` |
-| 15: होस्टिंग, GitHub और Vercel के आदेश | बदला, नीचे देखें। हमारे कदम और वापसी का तरीका [यहाँ](../03-Hosting/02-site-live-karne-ke-kadam.md) |
-| 16, 17: तैयारी और भेजना | `/live-taiyari`, `/live-bhejo` |
-| चरण 10: खर्च और सुरक्षा | ऊपर "पूछे बिना क्या नहीं होगा" और `.claude/settings.json` के रोक वाले नियम |
-| आखिरी हिस्सा: गड़बड़ी का हल | ऊपर "कुछ अटके तो" |
+| 1 To 3: Install And Login | Not Needed In This App. Git And Node.js Are Installed |
+| 4, 7: Folder, Git, First Commit | Was Already There |
+| 5: Master Prompt | In [docs/MASTER_PROMPT.md](../docs/MASTER_PROMPT.md), Word For Word |
+| 6: CLAUDE.md | [Made](../CLAUDE.md), According To This Project |
+| 8: Agent Team On | On In `.claude/settings.json` |
+| 9: First Command | `/kaam-shuru` |
+| Stage 4: Ten Roles | Ten Files In `.claude/agents/` |
+| 10 (Stage 5): Batch, Its Check And Test On The Computer | `/batch-jaanch` And [Rules](../docs/AGENT_WORKFLOW.md), With The Real Commands Of This Project |
+| 11, 12 (Stage 6): Separate Working Copies, Joining Branches, Monitoring | In The [Rules](../docs/AGENT_WORKFLOW.md). The Status Of Work Shows In This App Itself |
+| 13: Starting Again | `/phir-shuru` |
+| 14: Final Check | `/antim-jaanch` |
+| 15: Hosting, GitHub And Vercel Commands | Changed, See Below. Our Steps And The Way Of Going Back Are [Here](../03-Hosting/02-site-live-karne-ke-kadam.md) |
+| 16, 17: Preparing And Sending | `/live-taiyari`, `/live-bhejo` |
+| Stage 10: Cost And Security | "What Will Not Happen Without Asking You" Above And The Blocking Rules Of `.claude/settings.json` |
+| Last Part: Solving Troubles | "If Something Gets Stuck" Above |
 
-### छह बातें गाइड से अलग हैं
+### Six Things Are Different From The Guide
 
-1. **Vercel, Supabase और डेटाबेस नहीं।** गाइड में ये सिर्फ उदाहरण हैं। हमारी साइट तैयार पेजों से चलती है, इसलिए डेटाबेस की चोरी का खतरा और किराया दोनों नहीं हैं। तय होस्टिंग Cloudflare Pages है। डेटाबेस न रखने का कारण [योजना](01-kya-bana-rahe-hain.md) में है, होस्टिंग चुनने का [रिसर्च](../01-Research/07-technology-aur-hosting.md) में।
-2. **अलग staging साइट नहीं।** साइट इसी कंप्यूटर पर देखी जाती है और भेजने से पहले हर फाइल की जाँच होती है। होस्टिंग का असली व्यवहार पहली बार भेजने के बाद ही दिखेगा।
-3. **"एजेंट टीम" इस ऐप में नहीं चलती।** वह अभी प्रयोग में है और सिर्फ टर्मिनल वाले Claude Code में बनती है। यहाँ वही दस एजेंट मुखिया के सहायक बनकर काम करते हैं।
-4. **GitHub पर टेस्ट अपने-आप नहीं चलते (CI नहीं है)।** भेजने से पहले टेस्ट Claude या आप इसी कंप्यूटर पर चलाते हैं।
-5. **साइट का कोड GitHub पर नहीं है,** वहाँ सिर्फ तैयार पेज जाएँगे। कोड इसी कंप्यूटर पर है, इसलिए हफ्ते वाली USB कॉपी ज़रूर बनाएँ ([कैसे](../06-Security/04-backup-aur-wapsi.md))।
-6. **साइट बंद होने की सूचना** फोन पर पहली बार भेजने के बाद जुड़ेगी ([कदम](../03-Hosting/03-live-hone-ke-baad.md))।
+1. **No Vercel, Supabase Or Database.** In The Guide These Are Only Examples. Our Site Runs From Ready Pages, So There Is Neither The Risk Of Database Theft Nor Rent. The Fixed Hosting Is Cloudflare Pages. The Reason For Not Keeping A Database Is In The [Plan](01-kya-bana-rahe-hain.md), And Of Choosing The Hosting In The [Research](../01-Research/07-technology-aur-hosting.md).
+2. **No Separate Staging Site.** The Site Is Viewed On This Computer Itself And Every File Is Checked Before Sending. The Real Behaviour Of The Hosting Will Show Only After Sending For The First Time.
+3. **The "Agent Team" Does Not Run In This App.** It Is Still Experimental And Is Made Only In The Terminal Claude Code. Here The Same Ten Agents Work As Helpers Of The Head.
+4. **Tests Do Not Run By Themselves On GitHub (There Is No CI).** Before Sending, Claude Or You Run The Tests On This Computer.
+5. **The Site's Code Is Not On GitHub,** Only Ready Pages Will Go There. The Code Is On This Computer, So Be Sure To Make The Weekly USB Copy ([How](../06-Security/04-backup-aur-wapsi.md)).
+6. **Notification Of The Site Being Down** Will Be Added To The Phone After Sending For The First Time ([Steps](../03-Hosting/03-live-hone-ke-baad.md)).

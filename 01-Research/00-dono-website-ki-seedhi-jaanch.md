@@ -1,43 +1,43 @@
-# दोनों वेबसाइट की सीधी जाँच (26 दिसंबर 2026)
+# Direct Check Of Both Websites (26 December 2026)
 
-यह जाँच मैंने खुद दोनों साइट खोलकर की है। नीचे के आँकड़े उसी दिन, एक-एक बार खोलने पर मिले हैं; दूसरी बार थोड़े अलग आ सकते हैं।
+I Did This Check Myself By Opening Both Sites. The Figures Below Were Found That Day, Opening Each One Time; A Second Time They May Be A Little Different.
 
-## तुलना
+## Comparison
 
-| बात | sarkariresult.com | rojgarbihar.com |
+| Point | sarkariresult.com | rojgarbihar.com |
 |---|---|---|
-| बनी किससे है | WordPress (GeneratePress थीम) | WordPress (Astra थीम + Elementor पेज-बिल्डर) |
-| Hosting | Amazon CloudFront के पीछे Apache सर्वर | Hostinger |
-| भाषा | ज़्यादातर English | ज़्यादातर हिंदी |
-| फोकस | पूरा भारत, UP की तरफ झुकाव | बिहार की भर्ती, योजना, प्रमाणपत्र, टिकट |
-| कितनी पोस्ट | साइटमैप से नहीं गिन सका | 1506 पोस्ट (साइटमैप के अनुसार) |
-| महीने में काम | रोज़ कई अपडेट | दिसंबर 2026 में 27 पोस्ट पर बदलाव, अप्रैल 2026 में 65 |
-| विज्ञापन | Google AdSense + कई दूसरी कंपनियाँ (ads.txt में 1031 लाइनें) | सिर्फ Google AdSense (ads.txt में 1 लाइन) |
-| ऐड देखे बिना रुकावट | हाँ: "छोटा ऐड देखो, 24 घंटे खुला" वाला पर्दा | हाँ, वही पर्दा हिंदी में |
-| नीचे चिपका ऐड | हाँ | हाँ |
-| जाँचा गया पेज | एक भर्ती पोस्ट (मोबाइल साइज़) | होम पेज (कंप्यूटर साइज़) |
-| उस पेज का वज़न | लगभग 1053 KB, 100 फाइलें, 24 अलग सर्वर | लगभग 1809 KB, 115 फाइलें, 12 अलग सर्वर |
-| उस पेज पर ऐड की जगहें | 11 | 18 |
-| नोटिफिकेशन | LaraPush (ब्राउज़र पर सूचना) | WhatsApp चैनल |
+| What It Is Built With | WordPress (GeneratePress Theme) | WordPress (Astra Theme + Elementor Page Builder) |
+| Hosting | Apache Server Behind Amazon CloudFront | Hostinger |
+| Language | Mostly English | Mostly Hindi |
+| Focus | All Of India, Leaning Towards UP | Bihar Recruitment, Schemes, Certificates, Tickets |
+| Number Of Posts | Could Not Count From The Sitemap | 1506 Posts (As Per The Sitemap) |
+| Work In A Month | Many Updates Every Day | Changes On 27 Posts In December 2026, 65 In April 2026 |
+| Ads | Google AdSense + Many Other Companies (1031 Lines In ads.txt) | Only Google AdSense (1 Line In ads.txt) |
+| Blocked Unless You Watch An Ad | Yes: A Screen Saying "Watch A Short Ad, Open For 24 Hours" | Yes, The Same Screen In Hindi |
+| Ad Stuck At The Bottom | Yes | Yes |
+| Page Checked | One Recruitment Post (Mobile Size) | Home Page (Computer Size) |
+| Weight Of That Page | About 1053 KB, 100 Files, 24 Different Servers | About 1809 KB, 115 Files, 12 Different Servers |
+| Ad Spots On That Page | 11 | 18 |
+| Notifications | LaraPush (Notice In The Browser) | WhatsApp Channel |
 
-पेज अलग-अलग किस्म के हैं, इसलिए वज़न और ऐड की गिनती की सीधी तुलना नहीं करनी चाहिए।
+The Pages Are Of Different Kinds, So The Weight And Ad Counts Should Not Be Compared Directly.
 
-## पेज की बनावट (composition)
+## Page Layout (Composition)
 
-**होम पेज, दोनों में:** ऊपर नाम, फिर मेनू, फिर 8 रंगीन डिब्बों में सबसे गर्म लिंक, फिर लिस्ट वाले खाने: Result, Admit Card, Latest Job, Answer Key, Syllabus, Admission। हर खाने के नीचे "View More"।
+**Home Page, On Both:** The Name At The Top, Then The Menu, Then The Hottest Links In 8 Coloured Boxes, Then The List Sections: Result, Admit Card, Latest Job, Answer Key, Syllabus, Admission. "View More" Below Each Section.
 
-**भर्ती वाला पेज:** नाम → तारीख → छोटी जानकारी → ज़रूरी तारीखें और फीस आमने-सामने → उम्र → पद और योग्यता की टेबल → फॉर्म कैसे भरें → ज़रूरी लिंक → सवाल-जवाब → डिस्क्लेमर।
+**Recruitment Page:** Name → Date → Short Information → Important Dates And Fees Side By Side → Age → Table Of Posts And Qualification → How To Fill The Form → Important Links → Questions And Answers → Disclaimer.
 
-हमारी साइट में यही क्रम रखा जाएगा, क्योंकि लोग इसी के आदी हैं। शब्द, रंग, लोगो और कोड अपने होंगे।
+Our Site Will Keep This Same Order, Because People Are Used To It. The Words, Colours, Logo And Code Will Be Our Own.
 
-## कमियाँ जो मैंने खुद देखीं (हमारा मौका)
+## Weak Points I Saw Myself (Our Chance)
 
-1. **पहला ही स्क्रीन ऐड से ढका है।** दोनों साइट पर जानकारी से पहले पर्दा आता है।
-2. **तारीख की गलती।** sarkariresult.com की UIIC Assistant पोस्ट (24 दिसंबर 2026) में फॉर्म की तारीख 26/12/2026 से 14/01/2027 है, पर परीक्षा की तारीख 20/02/**2026** लिखी है, यानी फॉर्म से भी पहले। हमारा एडमिन पैनल ऐसी गलती पकड़ेगा।
-3. **फॉर्म और नोटिस WhatsApp के पीछे।** rojgarbihar.com की एक पोस्ट में "Application Form" और "Official Notification" पर "Join WhatsApp" लिखा है। हम सीधे सरकारी लिंक देंगे।
-4. **जानकारी कहाँ से आई और कब जाँची गई, यह नहीं दिखता।** हम हर पोस्ट पर स्रोत और जाँच की तारीख दिखाएँगे।
-5. **"मेरे लिए कौन-सी भर्ती है" वाला फिल्टर नहीं दिखा।** उम्र, योग्यता और राज्य से छाँटने की सुविधा हम देंगे।
+1. **The Very First Screen Is Covered With An Ad.** On Both Sites A Cover Screen Comes Before The Information.
+2. **Date Mistake.** In The UIIC Assistant Post On sarkariresult.com (24 December 2026), The Form Dates Are 26/12/2026 To 14/01/2027, But The Exam Date Is Written As 20/02/**2026**, Which Is Even Before The Form. Our Admin Panel Will Catch Such A Mistake.
+3. **Form And Notice Behind WhatsApp.** In One Post On rojgarbihar.com, "Join WhatsApp" Is Written On "Application Form" And "Official Notification". We Will Give Direct Government Links.
+4. **It Does Not Show Where The Information Came From And When It Was Checked.** We Will Show The Source And The Check Date On Every Post.
+5. **No "Which Recruitment Is For Me" Filter Was Seen.** We Will Give The Option To Filter By Age, Qualification And State.
 
-## नाम को लेकर चेतावनी
+## Warning About The Name
 
-sarkariresult.com अपने पेज पर "Registered Trademark of Sarkari Result" लिखती है। इसलिए "Sarkari Result" नाम, उससे मिलता नाम, उसका गोल लोगो या उसका लाल-काला रूप इस्तेमाल नहीं करना है।
+sarkariresult.com Writes "Registered Trademark Of Sarkari Result" On Its Page. So The Name "Sarkari Result", A Name Similar To It, Its Round Logo Or Its Red-And-Black Look Must Not Be Used.

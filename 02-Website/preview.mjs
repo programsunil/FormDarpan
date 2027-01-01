@@ -64,6 +64,6 @@ export function previewServer({ dir = join(ROOT, 'dist'), port = 4701 } = {}) {
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   previewServer()
-    .on('listening', () => console.log('साइट यहाँ देखें: http://127.0.0.1:4701  (बंद करने के लिए Ctrl+C)'))
-    .on('error', () => console.log('साइट पहले से चल रही है (एडमिन पैनल खुला है): http://127.0.0.1:4701'));
+    .on('listening', () => console.log('See the site here: http://127.0.0.1:4701  (Ctrl+C to close)'))
+    .on('error', () => console.log('The site is already running (the admin panel is open): http://127.0.0.1:4701'));
 }

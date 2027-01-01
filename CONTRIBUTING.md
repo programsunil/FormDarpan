@@ -1,10 +1,10 @@
-# Working on FormDarpan · डेवलपर गाइड
+# Working On FormDarpan · Developer Guide
 
-Thank you for helping. This page is all you need to start; details are in [docs/](docs/).
+Thank You For Helping. This Page Is All You Need To Start; Details Are In [docs/](docs/).
 
-## Start in five minutes
+## Start In Five Minutes
 
-You need **Node.js 24.7 or newer** and **Git**. There is nothing to install: the project has zero packages.
+You Need **Node.js 24.7 Or Newer** And **Git**. There Is Nothing To Install: The Project Has Zero Packages.
 
 ```sh
 git clone https://github.com/programsunil/FormDarpan.git
@@ -15,56 +15,56 @@ node build.mjs
 node preview.mjs
 ```
 
-The website is now on <http://127.0.0.1:4701>.
+The Website Is Now On <http://127.0.0.1:4701>.
 
-For the admin panel run `node admin/server.mjs` and open the address it prints after `PANEL:`. The address is a new one each time, for safety, and works on your computer only. On the first start you make your own login with the setup code from the same window. It is kept in `02-Website/data/`, which is never in Git.
+For The Admin Panel Run `node admin/server.mjs` And Open The Address It Prints After `PANEL:`. The Address Is A New One Each Time, For Safety, And Works On Your Computer Only. On The First Start You Make Your Own Login With The Setup Code From The Same Window. It Is Kept In `02-Website/data/`, Which Is Never In Git.
 
-## Where things are
+## Where Things Are
 
 | Part | Folder |
 |---|---|
-| Frontend: templates, styles, browser script | [02-Website/src/templates](02-Website/src/templates), [02-Website/src/assets](02-Website/src/assets) |
-| Site generator and shared rules | [02-Website/build.mjs](02-Website/build.mjs), [02-Website/src/lib](02-Website/src/lib) |
-| Admin panel: server (backend) and screens | [02-Website/admin](02-Website/admin), [02-Website/admin/ui](02-Website/admin/ui) |
-| Content: posts, pages, list of vacancies | [02-Website/content](02-Website/content) |
-| Tools: publish, checks, backup | [02-Website/tools](02-Website/tools) |
+| Frontend: Templates, Styles, Browser Script | [02-Website/src/templates](02-Website/src/templates), [02-Website/src/assets](02-Website/src/assets) |
+| Site Generator And Shared Rules | [02-Website/build.mjs](02-Website/build.mjs), [02-Website/src/lib](02-Website/src/lib) |
+| Admin Panel: Server (Backend) And Screens | [02-Website/admin](02-Website/admin), [02-Website/admin/ui](02-Website/admin/ui) |
+| Content: Posts, Pages, List Of Vacancies | [02-Website/content](02-Website/content) |
+| Tools: Publish, Checks, Backup | [02-Website/tools](02-Website/tools) |
 | Tests | [02-Website/tests](02-Website/tests) |
 
-How the parts fit together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Shape of the data: [docs/DATA_AND_API.md](docs/DATA_AND_API.md). What is open: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+How The Parts Fit Together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Shape Of The Data: [docs/DATA_AND_API.md](docs/DATA_AND_API.md). What Is Open: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-## Send a change
+## Send A Change
 
-1. Press **Fork** on GitHub and clone your own copy: `git clone https://github.com/YOUR-NAME/FormDarpan.git`. Only the owner can write to this repository.
-2. Make a branch: `git switch -c short-name`.
-3. Change one thing, with a test for new logic.
-4. Run all tests in `02-Website`: `node tools/run-tests.mjs` (about four minutes).
-5. Push to your copy and open a pull request here. Say what you changed and what you did not check. GitHub runs the tests again; the owner looks at it and merges.
+1. Press **Fork** On GitHub And Clone Your Own Copy: `git clone https://github.com/YOUR-NAME/FormDarpan.git`. Only The Owner Can Write To This Repository.
+2. Make A Branch: `git switch -c short-name`.
+3. Change One Thing, With A Test For New Logic.
+4. Run All Tests In `02-Website`: `node tools/run-tests.mjs` (About Four Minutes).
+5. Push To Your Copy And Open A Pull Request Here. Say What You Changed And What You Did Not Check. GitHub Runs The Tests Again; The Owner Looks At It And Merges.
 
-You may copy and change the code for this purpose. Everything else stays as the [LICENSE](LICENSE) says.
+You May Copy And Change The Code For This Purpose. Everything Else Stays As The [LICENSE](LICENSE) Says.
 
-## Checking the code · कोड दोबारा जाँचना
+## Checking The Code
 
-A good order for a review, the riskiest part first:
+A Good Order For A Review, The Riskiest Part First:
 
-| Look at | Ask |
+| Look At | Ask |
 |---|---|
-| [admin/server.mjs](02-Website/admin/server.mjs) and [docs/SECURITY.md](docs/SECURITY.md) | Can anyone get past the sign-in, the phone code or the address check? |
-| [src/lib/strict.mjs](02-Website/src/lib/strict.mjs), [src/lib/headers.mjs](02-Website/src/lib/headers.mjs) | Can a post bring foreign code into a page? |
-| [src/lib/vacancies.mjs](02-Website/src/lib/vacancies.mjs) | Does a wrong date or an unofficial address get through? |
-| [build.mjs](02-Website/build.mjs), [src/assets/list.js](02-Website/src/assets/list.js) | Is it still fast with twice as many vacancies? |
-| [tests](02-Website/tests) | Which case has no test? |
+| [admin/server.mjs](02-Website/admin/server.mjs) And [docs/SECURITY.md](docs/SECURITY.md) | Can Anyone Get Past The Sign-In, The Phone Code Or The Address Check? |
+| [src/lib/strict.mjs](02-Website/src/lib/strict.mjs), [src/lib/headers.mjs](02-Website/src/lib/headers.mjs) | Can A Post Bring Foreign Code Into A Page? |
+| [src/lib/vacancies.mjs](02-Website/src/lib/vacancies.mjs) | Does A Wrong Date Or An Unofficial Address Get Through? |
+| [build.mjs](02-Website/build.mjs), [src/assets/list.js](02-Website/src/assets/list.js) | Is It Still Fast With Twice As Many Vacancies? |
+| [Tests](02-Website/tests) | Which Case Has No Test? |
 
-Write what you find as an [issue](https://github.com/programsunil/FormDarpan/issues/new/choose), one per finding, or send the repair as a pull request. Work nobody is on: "Open, nobody on it" in [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+Write What You Find As An [Issue](https://github.com/programsunil/FormDarpan/issues/new/choose), One Per Finding, Or Send The Repair As A Pull Request. Work Nobody Is On: "Open, Nobody On It" In [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-## Rules that do not bend
+## Rules That Do Not Bend
 
-- No packages, no CDN files, no trackers, no login for readers.
-- No fact without the official notice. News sites only tell that something came out.
-- Never commit `02-Website/data/`, keys or passwords.
-- Do not weaken a test or a security header to get past it.
-- Every page speaks Hindi and English.
-- Only the owner puts the website online.
+- No Packages, No CDN Files, No Trackers, No Login For Readers.
+- No Fact Without The Official Notice. News Sites Only Tell That Something Came Out.
+- Never Commit `02-Website/data/`, Keys Or Passwords.
+- Do Not Weaken A Test Or A Security Header To Get Past It.
+- Every Text Of The Project Is In English Only Since 2 January 2027, By Order Of The Owner. Only The Chat With The Owner Stays In Hindi.
+- Only The Owner Puts The Website Online.
 
-Found a security problem? Please tell the owner privately, not in a public issue. See [docs/SECURITY.md](docs/SECURITY.md).
+Found A Security Problem? Please Tell The Owner Privately, Not In A Public Issue. See [docs/SECURITY.md](docs/SECURITY.md).
 
-The code is public to read, but it is not open source.
+The Code Is Public To Read, But It Is Not Open Source.

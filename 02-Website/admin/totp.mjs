@@ -12,7 +12,7 @@ export function unbase32(s) {
   let bits = '';
   for (const c of s.toUpperCase().replace(/[\s=]/g, '')) {
     const i = AL.indexOf(c);
-    if (i < 0) throw new Error('base32');
+    if (i < 0) throw new RangeError('base32');
     bits += i.toString(2).padStart(5, '0');
   }
   return Buffer.from((bits.match(/.{8}/g) || []).map((b) => parseInt(b, 2)));

@@ -14,10 +14,10 @@
   const on = new URLSearchParams(location.search).get('on');
   if (on && /^\d{4}-\d{2}-\d{2}$/.test(on)) f.on.value = on;
   // The browser's own bubble speaks the language of the phone, which may be English.
-  for (const [i, m] of [[f.dob, 'जन्मतिथि डालें'], [f.on, 'वह तारीख डालें जिस दिन उम्र चाहिए']]) { i.addEventListener('invalid', () => i.setCustomValidity(m)); i.addEventListener('input', () => i.setCustomValidity('')); }
+  for (const [i, m] of [[f.dob, 'Enter the date of birth'], [f.on, 'Enter the date for which you need the age']]) { i.addEventListener('invalid', () => i.setCustomValidity(m)); i.addEventListener('input', () => i.setCustomValidity('')); }
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const a = age(f.dob.value, f.on.value);
-    out.classList.toggle('bad', !a); out.textContent = a ? `आपकी Age: ${a.y} साल, ${a.m} महीने, ${a.d} दिन` : 'जन्मतिथि दूसरी तारीख के बाद की है। दोनों तारीखें जाँचें।';
+    out.classList.toggle('bad', !a); out.textContent = a ? `Your age: ${a.y} years, ${a.m} months, ${a.d} days` : 'The date of birth is after the other date. Check both dates.';
   });
 })();

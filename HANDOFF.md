@@ -1,4 +1,4 @@
-# FormDarpan (फॉर्म दर्पण) — AI & New Computer Handoff (30 December 2026)
+# FormDarpan — AI & New Computer Handoff (30 December 2026)
 
 ## 1. Repository & Latest Proven Commit
 - **Project path:** `d:\Research Website\Research Website`

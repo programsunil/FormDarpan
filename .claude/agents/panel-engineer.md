@@ -16,7 +16,7 @@ Every new route in `admin/server.mjs`:
 - writes to a temporary file that is then renamed, and leaves the old state recoverable.
 - is written into the panel log without passwords, codes or keys.
 
-On the screen: Hindi that says what happened and what to do next, a question before anything that cannot be undone, and no second effect from a double click. `admin/ui/admin.js` has its own global `open()`, so `window.open` there calls the wrong thing.
+On the screen: plain English that says what happened and what to do next, a question before anything that cannot be undone, and no second effect from a double click. `admin/ui/admin.js` has its own global `open()`, so `window.open` there calls the wrong thing.
 
 Never open, print or copy `02-Website/data`. Tests use the throwaway copy from `tests/helpers.mjs`.
 

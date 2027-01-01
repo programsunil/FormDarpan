@@ -8,6 +8,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-title Poori Jaanch
-node --import ./src/lib/black-window.mjs tools/report.mjs
+title Full Check
+node tools/report.mjs
 pause

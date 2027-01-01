@@ -45,14 +45,14 @@ export function later(list, rows, { today, days = 5 } = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const today = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), dir = mkdtempSync(join(tmpdir(), 'surag-')), all = []; let failed = 0;
-  await Promise.all(LISTS.map(async (u, i) => { const f = join(dir, i + '.txt'); try { await run(process.execPath, [join(HERE, 'render.mjs'), u, f], { timeout: 120e3 }); all.push(...leads(readFileSync(f, 'utf8'))); } catch (e) { failed++; console.log(`नहीं पढ़ी गई: ${u} ${String(e.stdout || e.message).trim().slice(0, 150)}`); } }));
+  await Promise.all(LISTS.map(async (u, i) => { const f = join(dir, i + '.txt'); try { await run(process.execPath, [join(HERE, 'render.mjs'), u, f], { timeout: 120e3 }); all.push(...leads(readFileSync(f, 'utf8'))); } catch (e) { failed++; console.log(`Could not read: ${u} ${String(e.stdout || e.message).trim().slice(0, 150)}`); } }));
   rmSync(dir, { recursive: true, force: true });
   const data = join(WEB, 'data'), mem = join(data, 'surag.json'); let before = {}; try { before = JSON.parse(readFileSync(mem, 'utf8')); } catch { /* first time */ }
   const ours = JSON.parse(readFileSync(join(WEB, 'content/vacancies.json'), 'utf8')).items, miss = missing(all, ours, { today }), name = (l) => l.org + '|' + l.post, show = process.argv.includes('--sab') ? miss : miss.filter((l) => !before[name(l)] || before[name(l)] === today);
-  for (const l of show) console.log([l.end || 'तारीख नहीं', l.org, l.post, l.advt].join(' | '));
-  console.log(`${all.length} लाइनें पढ़ीं, ${miss.length} हमारी सूची में नहीं दिखीं, ${show.length} नई। हर एक को सरकारी साइट पर पढ़कर ही जोड़ें।`);
+  for (const l of show) console.log([l.end || 'no date', l.org, l.post, l.advt].join(' | '));
+  console.log(`${all.length} lines read, ${miss.length} not seen in our list, ${show.length} new. Add each one only after reading it on the official site.`);
   if (!process.argv.includes('--dekho')) { const keep = Object.fromEntries(Object.entries(before).filter(([, d]) => Date.parse(today) - Date.parse(d) < 40 * 864e5)); for (const l of miss) keep[name(l)] ??= today; mkdirSync(data, { recursive: true }); writeFileSync(mem, JSON.stringify(keep)); }
-  for (const l of later(all, ours, { today })) console.log(`तारीख शायद बढ़ी: ${l.id} | ${l.was} -> ${l.end} | ${l.advt}`);
+  for (const l of later(all, ours, { today })) console.log(`Date may have been extended: ${l.id} | ${l.was} -> ${l.end} | ${l.advt}`);
   // A list whose form has changed gives no lines at all: that is a fault and not a quiet day.
   process.exitCode = failed || !all.length ? 1 : 0;
 }

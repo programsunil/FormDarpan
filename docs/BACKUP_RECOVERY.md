@@ -1,43 +1,43 @@
-# Backup and recovery
+# Backup And Recovery
 
-The steps for the owner are in Hindi: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md). What is stored where, and for how long: [05-Legal/04-data-ka-naksha.md](../05-Legal/04-data-ka-naksha.md). This page is the overview for a developer.
+The Steps For The Owner: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md). What Is Stored Where, And For How Long: [05-Legal/04-data-ka-naksha.md](../05-Legal/04-data-ka-naksha.md). This Page Is The Overview For A Developer.
 
-| Copy | Contents | When | Made by |
+| Copy | Contents | When | Made By |
 |---|---|---|---|
-| `02-Website/data/backups` | posts, vacancy list, policy pages, settings, checked sites, sites to ask before a link (`ask-first.json`) | first use of the panel each day, before a release | `createStore().backup` in `admin/store.mjs`, called by the panel and by `tools/publish.mjs` |
-| second folder named in the settings | the same files, readable | together with the first, if the folder is there | the same |
-| full copy on USB, locked with a password | the above, all code with its history, guides, activity log, list of sendings, search tools and proofs (`08-Khoj`: programs, `.md`, `.json`, `.txt`; no saved PDFs or pictures, links and junctions are not followed; if the folder cannot be read, the copy is made without it and says so) | weekly, by the owner | `tools/full-copy.mjs`, `8-poori-copy-USB.bat` |
-| private GitHub repository | finished pages only | every release | `tools/publish.mjs` |
+| `02-Website/data/backups` | Posts, Vacancy List, Policy Pages, Settings, Checked Sites, Sites To Ask Before A Link (`ask-first.json`) | First Use Of The Panel Each Day, Before A Release | `createStore().backup` In `admin/store.mjs`, Called By The Panel And By `tools/publish.mjs` |
+| Second Folder Named In The Settings | The Same Files, Readable | Together With The First, If The Folder Is There | The Same |
+| Full Copy On USB, Locked With A Password | The Above, All Code With Its History, Guides, Activity Log, List Of Sendings, Search Tools And Proofs (`08-Khoj`: Programs, `.md`, `.json`, `.txt`; No Saved PDFs Or Pictures, Links And Junctions Are Not Followed; If The Folder Cannot Be Read, The Copy Is Made Without It And Says So) | Weekly, By The Owner | `tools/full-copy.mjs`, `8-poori-copy-USB.bat` |
+| Private GitHub Repository | Finished Pages Only | Every Release | `tools/publish.mjs` |
 
-The panel login, the phone code and the Telegram token are in no copy on purpose; they are made new.
+The Panel Login, The Phone Code And The Telegram Token Are In No Copy On Purpose; They Are Made New.
 
-**When a copy is missing.** The page "आज" shows a failed backup, here or in the second folder, until a new copy arrives, and it stands in the log. A stick that is not plugged in is no fault; after more than 8 days without a new copy there a calm reminder comes (`backupTrouble()` in `admin/store.mjs`, memory in `data/backup-last.json`). The day of a copy is noted when the panel sees it, so after the weekly full copy press "मैंने कॉपी बना ली" on that page, or open any tab, while the stick is still in.
+**When A Copy Is Missing.** The Page "Today" Shows A Failed Backup, Here Or In The Second Folder, Until A New Copy Arrives, And It Stands In The Log. A Stick That Is Not Plugged In Is No Fault; After More Than 8 Days Without A New Copy There A Calm Reminder Comes (`backupTrouble()` In `admin/store.mjs`, Memory In `data/backup-last.json`). The Day Of A Copy Is Noted When The Panel Sees It, So After The Weekly Full Copy Press "I Have Made The Copy" On That Page, Or Open Any Tab, While The Stick Is Still In.
 
 ## Targets
 
-| Case | Work lost at most | Back within |
+| Case | Work Lost At Most | Back Within |
 |---|---|---|
-| deleted or changed by mistake, or hacked | 1 day | minutes to 2 hours |
-| disk gone | 7 days, only if the weekly USB copy is made | 1 day |
+| Deleted Or Changed By Mistake, Or Hacked | 1 Day | Minutes To 2 Hours |
+| Disk Gone | 7 Days, Only If The Weekly USB Copy Is Made | 1 Day |
 
-Owner of all copies and first contact: the site owner. Next step after a failed restore: [incident guide](../06-Security/03-hack-ho-jaye-to.md) if somebody did it, otherwise a developer with this page.
+Owner Of All Copies And First Contact: The Site Owner. Next Step After A Failed Restore: [Incident Guide](../06-Security/03-hack-ho-jaye-to.md) If Somebody Did It, Otherwise A Developer With This Page.
 
 ## Proof
 
 | What | Test |
 |---|---|
-| backup, look inside, put back, old state kept | `tests/publish.test.mjs`, "restore: looks without touching ..." |
-| checked sites and sites to ask first come back | `tests/admin.test.mjs`, "checked sites and sites that want to be asked ..." |
-| a damaged backup says so at once | `tests/publish.test.mjs`, "a backup that could not be put back ..." |
-| a failed or late second copy is shown | `tests/admin.test.mjs`, "a backup that did not reach the second folder ...", "second folder: calm words ..." |
-| the full copy opens again, holds the log of sendings, and an old Node.js is told so | `tests/publish.test.mjs`, "the locked full copy ...", "the full copy on a Node.js older than 24.7 ...", "the full copy takes the search tools ..." |
-| restoring sees an open panel | `tests/safety.test.mjs` |
-| trash gives back posts and rows, and keeps what could not go back | `tests/vacancies-admin.test.mjs`, `tests/safety.test.mjs` |
+| Backup, Look Inside, Put Back, Old State Kept | `tests/publish.test.mjs`, "Restore: Looks Without Touching ..." |
+| Checked Sites And Sites To Ask First Come Back | `tests/admin.test.mjs`, "Checked Sites And Sites That Want To Be Asked ..." |
+| A Damaged Backup Says So At Once | `tests/publish.test.mjs`, "A Backup That Could Not Be Put Back ..." |
+| A Failed Or Late Second Copy Is Shown | `tests/admin.test.mjs`, "A Backup That Did Not Reach The Second Folder ...", "Second Folder: Calm Words ..." |
+| The Full Copy Opens Again, Holds The Log Of Sendings, And An Old Node.js Is Told So | `tests/publish.test.mjs`, "The Locked Full Copy ...", "The Full Copy On A Node.js Older Than 24.7 ...", "The Full Copy Takes The Search Tools ..." |
+| Restoring Sees An Open Panel | `tests/safety.test.mjs` |
+| Trash Gives Back Posts And Rows, And Keeps What Could Not Go Back | `tests/vacancies-admin.test.mjs`, `tests/safety.test.mjs` |
 
 ## Rehearsals
 
 | Date | What | Result |
 |---|---|---|
-| 2026-12-27 | automatic tests above, temporary copies on the same computer | passed |
-| not done | new computer from the USB copy, all ten steps | the owner has to do it once before launch |
-| not done | going back to an earlier release at the host | possible only when the site is online |
+| 2026-12-27 | Automatic Tests Above, Temporary Copies On The Same Computer | Passed |
+| Not Done | New Computer From The USB Copy, All Ten Steps | The Owner Has To Do It Once Before Launch |
+| Not Done | Going Back To An Earlier Release At The Host | Possible Only When The Site Is Online |

@@ -6,10 +6,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "RPCAU Pusa Recruitment 2026: SMS के 42 पद, Last Date 18 जनवरी",
-  "titleHi": "पूसा कृषि विश्वविद्यालय के कृषि विज्ञान केंद्रों में विषय वस्तु विशेषज्ञ (Subject Matter Specialist)",
-  "shortTitle": "RPCAU Pusa SMS भर्ती 2026 (42 पद)",
-  "org": "डॉ. राजेंद्र प्रसाद केंद्रीय कृषि विश्वविद्यालय (RPCAU), पूसा, समस्तीपुर",
+  "title": "RPCAU Pusa Recruitment 2026: 42 SMS Posts, Last Date 18 January",
+  "subtitle": "Subject Matter Specialist in the Krishi Vigyan Kendras of the agricultural university at Pusa",
+  "shortTitle": "RPCAU Pusa SMS Recruitment 2026 (42 Posts)",
+  "org": "Dr. Rajendra Prasad Central Agricultural University (RPCAU), Pusa, Samastipur",
   "advtNo": "RPCAU/04/2026",
   "state": "bihar",
   "quals": [
@@ -17,7 +17,7 @@
   ],
   "exam": "rpcau-kvk-sms-42-2027",
   "totalPosts": 42,
-  "summary": "यह भर्ती सिर्फ Master's Degree वालों के लिए है: खेती, पशुपालन और मछली पालन से जुड़े 11 विषयों में से अपने विषय की Degree चाहिए, NET ज़रूरी नहीं। RPCAU पूसा (समस्तीपुर, Bihar) के कृषि विज्ञान केंद्रों में Subject Matter Specialist (SMS) के 42 पद हैं और दूसरे राज्यों के लोग भी भर सकते हैं। Online Form 18 जनवरी 2027 की रात 11:59 बजे तक भरेगा, और पूरा Form एक PDF में ईमेल से भी भेजना है।",
+  "summary": "This recruitment is only for people with a Master's Degree: you need the degree of your own subject out of 11 subjects linked to farming, animal husbandry and fisheries, and NET is not needed. RPCAU Pusa (Samastipur, Bihar) has 42 posts of Subject Matter Specialist (SMS) in its Krishi Vigyan Kendras, and people of other states can also apply. The online form is open until 11:59 pm on 18 January 2027, and the full form must also be sent by email as one PDF.",
   "dates": {
     "applyStart": "2026-12-22",
     "applyEnd": "2027-01-18",
@@ -30,58 +30,58 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "22 दिसंबर 2026, रात 12:00 बजे (तारीख बदलते ही)"
+      "label": "Opening time of the form",
+      "text": "22 December 2026, 12:00 midnight (as soon as the date changes)"
     },
     {
-      "label": "Online Form बंद होने का समय",
-      "text": "18 जनवरी 2027, रात 11:59 बजे"
+      "label": "Closing time of the online form",
+      "text": "18 January 2027, 11:59 pm"
     },
     {
-      "label": "पूरा Form ईमेल से भेजने की Last Date",
-      "text": "18 जनवरी 2027, रात 11:59 बजे। Notice में एक जगह \"इस तारीख से पहले\" लिखा है, इसलिए 17 जनवरी तक भेज दें"
+      "label": "Last Date to send the full form by email",
+      "text": "18 January 2027, 11:59 pm. One place in the notice says \"before this date\", so send it by 17 January"
     },
     {
-      "label": "नौकरी कर रहे लोगों की Hard Copy पहुँचने की Last Date",
-      "text": "17 फरवरी 2027, शाम 5:00 बजे (विभाग के ज़रिए)"
+      "label": "Last Date for the hard copy of people in a job to arrive",
+      "text": "17 February 2027, 5:00 pm (through the department)"
     },
     {
-      "label": "Fee की Last Date",
-      "text": "Notice में अलग से नहीं दी गई। Fee Form भरते समय ही जमा होती है"
+      "label": "Last Date of the fee",
+      "text": "Not given separately in the notice. The fee is paid while you fill the form"
     },
     {
-      "label": "उम्र, Qualification और Certificate किस दिन तक के गिने जाएँगे",
-      "text": "18 जनवरी 2027"
+      "label": "The day up to which age, qualification and certificates are counted",
+      "text": "18 January 2027"
     },
     {
       "label": "Interview",
-      "text": "तारीख Notice में नहीं दी गई। List सिर्फ rpcau.ac.in पर आएगी और बुलावा ईमेल से"
+      "text": "The notice gives no date. The list will come only on rpcau.ac.in, and the call by email"
     }
   ],
   "fees": [
     {
-      "label": "General (UR), EWS और OBC के पुरुष",
-      "amount": "₹1,000 + बैंक चार्ज"
+      "label": "Men of General (UR), EWS and OBC",
+      "amount": "₹1,000 + bank charge"
     },
     {
-      "label": "SC, ST, PwBD, Transgender और हर वर्ग की महिला",
-      "amount": "कोई Fee नहीं"
+      "label": "SC, ST, PwBD, Transgender and women of every category",
+      "amount": "No fee"
     }
   ],
-  "feeNote": "Fee सिर्फ Online Form के Payment Page से जमा होगी। Demand Draft, Cheque, Cash, Money Order या IPO से दी गई Fee नहीं मानी जाएगी। Fee किसी हाल में वापस नहीं होगी। हर विषय के पद का Form अलग है और Fee भी हर Form पर अलग लगेगी। Fee की छूट के लिए Bihar का निवासी होने की शर्त Notice में नहीं लिखी है।",
+  "feeNote": "The fee is paid only from the payment page of the online form. A fee given by demand draft, cheque, cash, money order or IPO is not accepted. The fee is not returned in any case. The post of each subject has a separate form, and the fee is also separate for each form. The notice writes no condition that you must be a resident of Bihar for the fee relaxation.",
   "age": {
     "asOn": "2027-01-18",
     "maxOn": "",
     "min": 18,
     "max": 35,
-    "note": "Notice के शब्द हैं \"Preferably below 35 years\", यानी 35 साल से कम उम्र वालों को पसंद किया जाएगा। 35 से ऊपर वालों को साफ मना नहीं किया गया है, पर Form रद्द होने के कारणों में तय से ज़्यादा उम्र भी लिखी है। उम्र 35 या उससे ज़्यादा हो तो Fee भरने से पहले विश्वविद्यालय से पूछ लें। 18 साल से कम उम्र वालों की नियुक्ति नहीं होगी। SC, ST, OBC और PwBD को उम्र की छूट UGC और Central Govt के नियम से मिलेगी; कितने साल की, यह Notice में नहीं दिया गया। RPCAU पूसा के नियमित कर्मचारियों के लिए उम्र की कोई सीमा नहीं है। विश्वविद्यालय अपनी तरफ से भी उम्र में छूट दे सकता है।"
+    "note": "The words of the notice are \"Preferably below 35 years\", that is, people below 35 years are preferred. People above 35 are not clearly refused, but an age above the fixed one is also written among the reasons for rejecting a form. If you are 35 or more, ask the university before you pay the fee. People below 18 years are not appointed. SC, ST, OBC and PwBD get age relaxation by the rules of UGC and the Central Govt; the notice does not say how many years. Regular employees of RPCAU Pusa have no age limit. The university can also relax the age by itself."
   },
   "tables": [
     {
-      "title": "विषय और वर्ग के हिसाब से 42 पद",
+      "title": "42 posts by subject and category",
       "head": [
-        "विषय (SMS)",
-        "कुल पद",
+        "Subject (SMS)",
+        "Total posts",
         "General (UR)",
         "EWS",
         "OBC",
@@ -189,7 +189,7 @@
           "0"
         ],
         [
-          "कुल",
+          "Total",
           "42",
           "9",
           "6",
@@ -200,74 +200,74 @@
       ]
     },
     {
-      "title": "Score Card: कुल 80 अंक किस बात के",
+      "title": "Score Card: what the 80 marks are for",
       "head": [
-        "किस बात के अंक",
-        "ज़्यादा से ज़्यादा"
+        "What the marks are for",
+        "At most"
       ],
       "rows": [
         [
-          "पढ़ाई, Ph.D., Scholarship और Medal",
+          "Education, Ph.D., scholarship and medal",
           "47"
         ],
         [
-          "नौकरी का अनुभव: हर साल का 1 अंक। Ph.D. करने का समय नहीं गिना जाएगा",
+          "Job experience: 1 mark for each year. The time spent on a Ph.D. is not counted",
           "3"
         ],
         [
-          "दूर के इलाकों में नौकरी (पूर्वोत्तर, अंडमान, लद्दाख, जम्मू-कश्मीर, सिक्किम जैसे): हर साल का 1 अंक",
+          "Job in remote areas (such as the North-East, Andaman, Ladakh, Jammu and Kashmir, Sikkim): 1 mark for each year",
           "2"
         ],
         [
-          "ICAR, CSIR, मंत्रालय जैसी संस्था का Award: हर एक का 1 अंक",
+          "Award of a body such as ICAR, CSIR or a ministry: 1 mark for each",
           "1"
         ],
         [
-          "नई तकनीक फैलाना या बाज़ार तक पहुँचाना: 1 अंक, सफलता की कहानी: आधा अंक",
+          "Spreading a new technology or taking it to the market: 1 mark; success story: half a mark",
           "2"
         ],
         [
-          "Seminar या Training में भाग लेना: आधा अंक, आयोजन किया हो तो 1 अंक",
+          "Taking part in a seminar or training: half a mark; 1 mark if you organised it",
           "3"
         ],
         [
-          "अंतरराष्ट्रीय स्तर की बड़ी संस्था या Lab में काम: हर महीने का आधा अंक। विदेश में Master's, Ph.D. या Post-Doctoral काम का समय नहीं गिना जाएगा",
+          "Work in a big international institution or lab: half a mark for each month. The time of a Master's, Ph.D. or post-doctoral work in a foreign country is not counted",
           "1"
         ],
         [
-          "5 सबसे अच्छे Research Paper, NAAS Rating से",
+          "5 best research papers, by NAAS Rating",
           "8"
         ],
         [
-          "Book Chapter, लेख, Bulletin: हर एक का आधा अंक",
+          "Book chapter, article, bulletin: half a mark for each",
           "3"
         ],
         [
-          "आपके पक्ष की कोई और ज़रूरी जानकारी",
+          "Any other important information in your favour",
           "4"
         ],
         [
-          "Sports, Arts और दूसरी गतिविधियाँ",
+          "Sports, arts and other activities",
           "5"
         ],
         [
-          "Radio या TV Programme: हर एक का आधा अंक",
+          "Radio or TV programme: half a mark for each",
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "80"
         ]
       ]
     },
     {
-      "title": "पढ़ाई के अंक कैसे मिलेंगे",
+      "title": "How marks are given for education",
       "head": [
-        "पढ़ाई",
-        "80% से ऊपर",
-        "70% से ऊपर, 80% तक",
-        "60% से ऊपर, 70% तक",
-        "60% से कम"
+        "Education",
+        "Above 80%",
+        "Above 70%, up to 80%",
+        "Above 60%, up to 70%",
+        "Below 60%"
       ],
       "rows": [
         [
@@ -301,10 +301,10 @@
       ]
     },
     {
-      "title": "पढ़ाई के 47 में बाकी 14 अंक",
+      "title": "The other 14 of the 47 marks for education",
       "head": [
-        "किस बात के अंक",
-        "ज़्यादा से ज़्यादा"
+        "What the marks are for",
+        "At most"
       ],
       "rows": [
         [
@@ -312,142 +312,121 @@
           "9"
         ],
         [
-          "National Talent Search, INSPIRE या ICAR/विश्वविद्यालय की मानी हुई Scholarship",
+          "National Talent Search, INSPIRE or a scholarship accepted by ICAR/the university",
           "1"
         ],
         [
-          "विश्वविद्यालय में पहला स्थान या Gold Medal (Graduation, Master's या Ph.D.)",
+          "First place in the university or Gold Medal (graduation, Master's or Ph.D.)",
           "2"
         ],
         [
-          "ICAR का JRF/SRF, दूसरी राष्ट्रीय Fellowship या ICAR Deemed University की Merit Scholarship, हर एक का 1 अंक",
+          "JRF/SRF of ICAR, another national fellowship or Merit Scholarship of an ICAR Deemed University, 1 mark for each",
           "2"
         ]
       ]
     }
   ],
   "selection": [
-    "Score Card, 80 अंक: 10th से Ph.D. तक की पढ़ाई, अनुभव, Research Paper और दूसरी उपलब्धियों के अंक। पूरा हिसाब ऊपर की Table में है।",
-    "Interview, 20 अंक: जिनका नाम List में आएगा सिर्फ वे बुलाए जाएँगे। Interview में खुद जाना होगा और खर्च अपना होगा।",
-    "दोनों मिलाकर 100 अंक। चुने जाने के लिए कम से कम कितने अंक चाहिए, यह Notice में नहीं दिया गया।",
-    "लिखित Exam इस चयन का हिस्सा नहीं है। पर Form बहुत ज़्यादा आए तो विश्वविद्यालय छँटनी के लिए Qualifying Test ले सकता है; यह अधिकार उसने Notice में रखा है।",
-    "Master's Degree होने भर से Interview का बुलावा पक्का नहीं है। छँटनी का नियम विश्वविद्यालय किसी भी समय तय कर सकता है।",
-    "Interview या कागज़ों की जाँच के दिन असली Certificate, उनकी Photocopy, Form का Print और पहचान पत्र दिखाना होगा।",
-    "चयन के बाद नियुक्ति पहले अस्थायी (Provisional) होगी। जाति Certificate की जाँच में गड़बड़ी मिली तो नौकरी खत्म कर दी जाएगी।"
+    "Score Card, 80 marks: marks for education from 10th to Ph.D., experience, research papers and other achievements. The full count is in the table above.",
+    "Interview, 20 marks: only people whose names come in the list are called. You have to go to the interview yourself, at your own cost.",
+    "Both together make 100 marks. The notice does not give the minimum marks for selection.",
+    "A written exam is not part of this selection. But if too many forms come, the university can hold a Qualifying Test to shortlist people; it has kept this right in the notice.",
+    "Having a Master's Degree does not by itself make the interview call certain. The university can fix the shortlisting rule at any time.",
+    "On the day of the interview or the check of papers you have to show the original certificates, their photocopies, the print of the form and an identity card.",
+    "After selection the appointment is provisional at first. If something is wrong in the check of the caste certificate, the job is ended."
   ],
   "howTo": [
-    "Table में अपना विषय देखें और यह भी कि आपके वर्ग का पद है या नहीं। जैसे Livestock Production और Agronomy में General (UR) का एक भी पद नहीं है।",
-    "rpcauagrirec.samarth.edu.in खोलें और \"Register\" दबाकर Registration करें। Login अपने Registered ईमेल और Password से होता है, इसलिए दोनों लिखकर रखें।",
-    "Login करके नाम, पिता का नाम, जन्मतिथि, वर्ग और पढ़ाई ध्यान से भरें। अंक सिर्फ प्रतिशत (%) में भरने हैं। CGPA या OGPA हो तो उसे प्रतिशत में बदलकर लिखें।",
-    "Photo और Signature Upload करें। Photo 21 दिसंबर 2026 को 6 महीने से ज़्यादा पुरानी न हो। दोनों का Size Notice में नहीं दिया गया, Form में देख लें। बिना Signature का Form रद्द होगा।",
-    "सभी Certificate और Marksheet साफ Scan करके Upload करें। Degree के Certificate और Marksheet दोनों PDF में चाहिए। धुंधले कागज़ पर Form रद्द हो सकता है।",
-    "Fee लगती है तो Online ही भरें। Submit करने से पहले सब कुछ दोबारा जाँचें, Final Submit के बाद कोई सुधार नहीं होगा।",
-    "Form का Print निकालें। भरा हुआ Form और सभी कागज़ हर Page पर Signature करके एक ही PDF में जोड़ें और recruitment@rpcau.ac.in पर भेजें। Last Date 18 जनवरी 2027 है, 17 जनवरी तक भेज देना ठीक रहेगा।",
-    "आप अभी कहीं नौकरी नहीं करते तो Hard Copy डाक से नहीं भेजनी है। Print अपने पास रखें, Interview में लगेगा।",
-    "नौकरी करते हैं तो विभाग से आगे बढ़ाया हुआ Form, Vigilance Clearance Certificate और NOC के साथ, Registered या Speed Post से भेजें। यह 17 फरवरी 2027 की शाम 5 बजे तक पहुँचना चाहिए। पता नीचे लिखा है।",
-    "दूसरे विषय के पद के लिए अलग Form और अलग Fee लगेगी। एक ही पद के लिए दो Form भरे तो Form रद्द होगा।"
+    "See your subject in the table, and also whether there is a post for your category. For example, Livestock Production and Agronomy have not even one General (UR) post.",
+    "Open rpcauagrirec.samarth.edu.in and press \"Register\" to register. You log in with your registered email and password, so write both down and keep them.",
+    "Log in and fill in your name, father's name, date of birth, category and education with care. Marks have to be filled only as a percentage (%). If you have a CGPA or OGPA, change it into a percentage.",
+    "Upload the photo and signature. The photo must not be more than 6 months old on 21 December 2026. The notice does not give the size of the two; see it in the form. A form without a signature is rejected.",
+    "Scan all certificates and marksheets clearly and upload them. Both the certificate and the marksheet of each degree are needed as PDF. The form can be rejected for blurred papers.",
+    "If you have to pay a fee, pay only online. Check everything again before you submit; no correction is possible after Final Submit.",
+    "Take out a print of the form. Sign every page of the filled form and all papers, join them in one single PDF and send it to recruitment@rpcau.ac.in. The last date is 18 January 2027; it is better to send it by 17 January.",
+    "If you have no job now, you do not have to send a hard copy by post. Keep the print with you; it is needed in the interview.",
+    "If you have a job, send the form forwarded by your department, with the Vigilance Clearance Certificate and NOC, by Registered or Speed Post. It must reach by 5 pm on 17 February 2027. The address is written below.",
+    "A post of another subject needs a separate form and a separate fee. If you fill two forms for the same post, the form is rejected."
   ],
   "documents": [
-    "10th का Certificate और Marksheet, जिस पर जन्मतिथि हो",
-    "Degree के Certificate और Marksheet, दोनों PDF में",
-    "अनुभव का Certificate, अगर अनुभव है",
-    "SC, ST, OBC (Non-Creamy Layer), EWS या PwBD का Certificate, Central Govt वाले Format में",
-    "PwBD Certificate में दिव्यांगता कम से कम 40% हो और सक्षम Medical अधिकारी ने बनाया हो",
-    "पुराने विभाग की नौकरी के आधार पर उम्र की छूट चाहिए तो उसका कागज़",
-    "Score Card में जिन बातों के अंक चाहिए, उनके कागज़ (Award, Research Paper, Training वगैरह)। 18 जनवरी 2027 के बाद नया कागज़ नहीं लिया जाएगा",
-    "Photo, 21 दिसंबर 2026 को 6 महीने से ज़्यादा पुरानी नहीं, और Signature",
-    "नौकरी में हैं तो NOC, Vigilance Clearance Certificate और यह लिखा हुआ Certificate कि कोई विभागीय कार्रवाई नहीं चल रही",
-    "Interview के दिन: सभी असली Certificate, उनकी एक Set Photocopy पर खुद का Signature, Form का Print, Photo और पहचान पत्र (Aadhaar, Voter ID, PAN, Driving Licence या Passport)"
+    "10th certificate and marksheet with the date of birth",
+    "Certificates and marksheets of the degrees, both as PDF",
+    "Experience certificate, if you have experience",
+    "SC, ST, OBC (Non-Creamy Layer), EWS or PwBD certificate, in the Central Govt format",
+    "The PwBD certificate must show at least 40% disability and be made by a competent medical officer",
+    "If you want age relaxation on the basis of a job in an earlier department, its paper",
+    "Papers for the points for which you want Score Card marks (award, research paper, training and so on). No new paper is taken after 18 January 2027",
+    "Photo, not more than 6 months old on 21 December 2026, and signature",
+    "If you have a job, an NOC, a Vigilance Clearance Certificate and a certificate that says that no departmental action is going on",
+    "On the interview day: all original certificates, one set of photocopies signed by yourself, print of the form, photo and identity card (Aadhaar, voter ID, PAN, driving licence or passport)"
   ],
-  "body": "## पहले यह समझ लें\n- Subject Matter Specialist (SMS) यानी विषय का विशेषज्ञ। ये पद RPCAU के कृषि विज्ञान केंद्रों (KVK) के हैं और Notice में इनका Grade T-6 लिखा है।\n- Notice में लिखा है कि ये पद \"Co-terminus with the project\" हैं, यानी परियोजना के साथ जुड़े हैं और उसके खत्म होने पर पद भी खत्म हो सकते हैं। परियोजना कब तक है, यह Notice में नहीं दिया गया।\n- कौन सा पद किस जिले के KVK में है, यह Notice में नहीं दिया गया। नौकरी RPCAU के किसी भी College, KVK या केंद्र में लग सकती है, और Notice के अनुसार भारत में कहीं भी भेजा जा सकता है।\n- पदों की संख्या बदल सकती है। विश्वविद्यालय पद घटा, बढ़ा या वापस ले सकता है। वह Qualification, अनुभव और Interview देखकर विज्ञापन से नीचे के Level का पद भी दे सकता है।\n\n## Qualification\n- अपने विषय में Master's Degree या उसके बराबर की Degree, मान्यता वाले विश्वविद्यालय से। NET ज़रूरी नहीं है, यह Notice में साफ लिखा है।\n- Master's में कम से कम कितने प्रतिशत चाहिए, यह Notice में नहीं दिया गया। किस नाम की Degree किस विषय में मानी जाएगी, इसकी सूची भी नहीं है। Degree का नाम पद के विषय से अलग हो तो पहले पूछ लें।\n- Degree 18 जनवरी 2027 तक पूरी होनी चाहिए। Final Year वालों के लिए Notice में कोई छूट नहीं लिखी है।\n- ये बातें ज़रूरी नहीं, पर हों तो अच्छा माना जाएगा: विषय में 2 से 3 साल का अनुभव, कंप्यूटर का काम आना और उसी विषय में Ph.D.\n- Hindi पढ़ना, लिखना और बोलना अच्छी तरह आना चाहिए।\n- UGC की फर्जी घोषित संस्थाओं की Degree नहीं चलेगी।\n\n## आरक्षण की बातें\n- 42 में 2 पद OBC के और 1 पद ST का पुराना बचा हुआ (Backlog) है। ये 42 के अंदर ही गिने गए हैं।\n- PwBD के लिए Plant Pathology में 1 पद है (न सुनने वाले या कम सुनने वाले)। Fruit Science और Vegetable Science के लिए 2 पद लिखे हैं (क: न सुनने वाले या कम सुनने वाले; ख: Multiple Disabilities, यानी एक साथ एक से ज़्यादा दिव्यांगता वाले, जिनके लिए Notice में ये नाम हैं: एक हाथ, दोनों हाथ, एक पैर, Cerebral Palsy, ठीक हो चुका कुष्ठ, बौनापन, Acid Attack, हल्का Autism, सीखने की दिक्कत और मानसिक रोग। इनमें से सिर्फ एक दिव्यांगता हो तो उसके लिए अलग पद नहीं लिखा है)।\n- आरक्षण Central Govt के नियम से है। Notice में Bihar का निवासी होने की शर्त नहीं है, इसलिए UP और दूसरे राज्यों के SC, ST, OBC, EWS और PwBD भी अपने वर्ग में भर सकते हैं। Certificate Central Govt वाले Format में होना चाहिए।\n\n## वेतन और नौकरी की शर्तें\n- Notice में वेतन Pay Level 10, Pay Band 3 (₹15,600 से ₹39,100) और Grade Pay ₹5,400 लिखा है। हर महीने कुल कितना मिलेगा, यह Notice में नहीं दिया गया।\n- 2 साल का Probation, जो 1 साल और बढ़ सकता है। उसके बाद भी काम ठीक न हुआ तो 1 महीने की सूचना या 1 महीने का वेतन देकर हटाया जा सकता है। आप भी इसी तरह नौकरी छोड़ सकते हैं।\n- नौकरी के साथ कोई दूसरा काम या नौकरी नहीं कर सकते। Probation के समय बाहर की नौकरी का Form आम तौर पर आगे नहीं बढ़ाया जाएगा।\n- Pension की जगह New Pension Scheme लागू होगी।\n\n## कौन Form नहीं भर सकता\n- जिन्हें किसी अदालत ने दोषी ठहराया हो या जिन पर कोई आपराधिक (Criminal) मामला चल रहा हो।\n- जिन्होंने पति या पत्नी के जीवित रहते दूसरी शादी की हो, या ऐसे व्यक्ति से शादी की हो जिसके पति या पत्नी जीवित हों। दूसरी शादी निजी कानून में मान्य हो तो विश्वविद्यालय छूट दे सकता है।\n- जो भारत के नागरिक नहीं हैं।\n- जिन्हें भारत सरकार ने नियुक्ति के अयोग्य माना हो।\n\n## Form किन बातों से रद्द होगा\n- अधूरा Form, बिना Signature का Form या देर से आया Form।\n- पूरी Fee न भरना, जब आपको Fee की छूट न हो।\n- Last Date तक Qualification पूरी न होना।\n- Form में भरी बात और असली कागज़ में फर्क।\n- सिफारिश करवाना।\n\n## Hard Copy भेजने का पता (सिर्फ नौकरी कर रहे लोगों के लिए)\n- The Deputy Registrar (Rectt.), Recruitment Section, Dr. Rajendra Prasad Central Agricultural University, Pusa, Samastipur - 848125, Bihar\n- लिफाफे पर लिखें: Application for the Post of (पद का नाम), Advt. No. RPCAU/04/2026\n- NOC Last Date के बाद 30 दिन के अंदर, यानी 17 फरवरी 2027 तक, recruitment@rpcau.ac.in पर ईमेल से भी भेज सकते हैं।\n\n## मदद चाहिए तो\n- Form में तकनीकी दिक्कत हो तो Screenshot के साथ recruitment@rpcau.ac.in पर लिखें।\n- Notice में कोई बदलाव हुआ तो सिर्फ rpcau.ac.in पर आएगा, इसलिए बीच-बीच में देखते रहें।\n",
-  "en": {
-    "title": "RPCAU Pusa Recruitment 2026: 42 Subject Matter Specialist (SMS) posts, last date 18 January 2027",
-    "org": "Dr. Rajendra Prasad Central Agricultural University (RPCAU), Pusa, Samastipur, Bihar",
-    "lead": "This recruitment is only for people with a Master's Degree: you need the degree of your own subject out of 11 subjects linked to farming, animal husbandry and fisheries, and NET is not needed. RPCAU Pusa (Samastipur, Bihar) has 42 posts of Subject Matter Specialist (SMS) in its Krishi Vigyan Kendras, and people of other states can also apply. The online form is open till 11:59 pm on 18 January 2027, and the full form must also be sent by email as one PDF.",
-    "points": [
-      "Posts by subject: Livestock Production 5, Fisheries 6, Agricultural Extension 6, Plant Pathology 5, Entomology 2, Post-Harvest Technology 3, Fruit Science 5, Vegetable Science 3, Agronomy 3, Soil Science 2 and Plant Breeding 2. By category: General (UR) 9, EWS 6, OBC 15, SC 8 and ST 4. Check that your category has a post in your subject; for example, Livestock Production and Agronomy have no General (UR) post.",
-      "The notice calls these posts \"Co-terminus with the project\": they are tied to a project and may end when it ends. How long it will run, and which district's KVK has which post, is not given. You can be posted in any college, KVK or centre of RPCAU, and according to the notice anywhere in India. The number of posts can change. Pay in the notice is Pay Level 10, Pay Band 3 (₹15,600 to ₹39,100), Grade Pay ₹5,400.",
-      "You need a Master's Degree or an equivalent degree in the subject of the post from a recognised university, complete by 18 January 2027. No relaxation is written for Final Year students. The notice gives no minimum percentage and no list of accepted degree names; if the name of your degree differs from the subject, ask first. You must read, write and speak Hindi well.",
-      "The notice clearly says that NET is not needed. Experience of 2 to 3 years in the subject, computer knowledge and a Ph.D. in the same subject are preferred, not compulsory. But the Score Card has 9 marks for a Ph.D., and you will not get them without it.",
-      "The notice says \"Preferably below 35 years\", so people below 35 are preferred. Those above 35 are not clearly refused, but over-age is also a listed reason for rejection; if you are 35 or more, ask the university before paying. SC, ST, OBC and PwBD get relaxation by UGC and Central Government rules; the years are not given. The university can also relax age itself. Regular RPCAU Pusa employees have no age limit. Nobody below 18 is appointed.",
-      "Men of the General (UR), EWS and OBC categories pay ₹1,000 plus bank charge. SC, ST, PwBD and Transgender candidates and women of every category pay nothing, and the notice does not ask them to be residents of Bihar for this. Pay only on the payment page of the online form. The fee is not refunded in any case. Each subject needs a separate form and a separate fee.",
-      "Selection is out of 100 marks: 80 for the Score Card and 20 for the interview. The Score Card counts studies from 10th to Ph.D., experience, research papers and other achievements. Only people whose names are in the list are called for the interview, and they go at their own cost. Having a Master's Degree does not by itself make the interview call certain.",
-      "A written exam is not part of this selection. But if too many forms come, the university can hold a Qualifying Test to shortlist people. The notice does not give the minimum marks for selection or the date of the interview. The list will come only on rpcau.ac.in and the call will come by email. For the interview bring the original certificates, one set of self-signed copies, the print of the form, a photo and an identity card.",
-      "Register at rpcauagrirec.samarth.edu.in, log in and fill the form. Write marks only as a percentage; change CGPA or OGPA into a percentage. Upload the papers, pay if a fee applies, and check everything, because nothing can be corrected after Final Submit. Do not fill two forms for the same post, or the form will be rejected.",
-      "Everyone must also sign each page of the filled form and all papers, join them in one PDF and email it to recruitment@rpcau.ac.in. The last date is 18 January 2027, 11:59 pm, but one place in the notice says before this date, so send it by 17 January.",
-      "If you have a job now, send the form through your department with the NOC and Vigilance Clearance Certificate by Registered or Speed Post to The Deputy Registrar (Rectt.), Recruitment Section, RPCAU, Pusa, Samastipur - 848125, Bihar. A certificate that no departmental action is going on is also needed. It must reach by 5 pm on 17 February 2027. People without a job should send nothing by post.",
-      "The photo must not be more than 6 months old on 21 December 2026. The notice does not give the size of the photo or signature, so see it in the form. A form without a signature will be rejected, and blurred papers can also get it rejected. Give both certificate and marksheet of each degree in PDF, and papers for every Score Card claim. No new paper is taken after 18 January 2027.",
-      "SC, ST, OBC (Non-Creamy Layer), EWS and PwBD certificates must be in the Central Government format. A PwBD certificate must show at least 40% disability and be made by a competent medical officer. For PwBD, Plant Pathology has 1 post (deaf or hard of hearing), and 2 posts are written for Fruit Science and Vegetable Science (a: deaf or hard of hearing; b: multiple disabilities, that is more than one disability together, of the kinds listed in the notice).",
-      "People convicted by a court, people with a criminal case going on, people who are not citizens of India and people held unfit for appointment by the Government of India cannot apply. Nor can people who married again while their husband or wife was living, or who married a person whose husband or wife is living; the university can relax this if personal law allows the second marriage."
-    ]
-  },
+  "body": "## Understand this first\n- Subject Matter Specialist (SMS) means an expert in the subject. These posts are in the Krishi Vigyan Kendras (KVK) of RPCAU, and the notice gives their grade as T-6.\n- The notice says that these posts are \"Co-terminus with the project\", that is, they are tied to a project and may end when it ends. The notice does not say how long the project runs.\n- The notice does not say which district's KVK has which post. The job can be in any college, KVK or centre of RPCAU, and according to the notice you can be sent anywhere in India.\n- The number of posts can change. The university can reduce, increase or withdraw posts. It can also give a post of a lower level than advertised after looking at the qualification, experience and interview.\n\n## Qualification\n- A Master's Degree in your subject or an equivalent degree, from a recognised university. NET is not needed; the notice says this clearly.\n- The notice does not say what minimum percentage is needed in the Master's. There is also no list of which degree name is accepted for which subject. If the name of your degree differs from the subject of the post, ask first.\n- The degree must be complete by 18 January 2027. The notice writes no relaxation for final-year students.\n- These are not compulsory, but are preferred if you have them: 2 to 3 years of experience in the subject, computer knowledge and a Ph.D. in the same subject.\n- You must read, write and speak Hindi well.\n- A degree from institutions that UGC has declared fake is not accepted.\n\n## Points about reservation\n- Of the 42 posts, 2 OBC posts and 1 ST post are left from before (backlog). They are counted inside the 42.\n- For PwBD, Plant Pathology has 1 post (deaf or hard of hearing). 2 posts are written for Fruit Science and Vegetable Science (a: deaf or hard of hearing; b: Multiple Disabilities, that is, more than one disability together, for which the notice has these names: one arm, both arms, one leg, cerebral palsy, cured leprosy, dwarfism, acid attack, mild autism, learning difficulty and mental illness. If you have only one of these disabilities, no separate post is written for it).\n- Reservation follows the rules of the Central Govt. The notice has no condition that you must be a resident of Bihar, so SC, ST, OBC, EWS and PwBD of UP and other states can also apply in their category. The certificate must be in the Central Govt format.\n\n## Pay and job conditions\n- The notice gives the pay as Pay Level 10, Pay Band 3 (₹15,600 to ₹39,100) and Grade Pay ₹5,400. It does not say how much you get in all every month.\n- 2 years of probation, which can be extended by 1 more year. If the work is not good even after that, you can be removed with 1 month's notice or 1 month's pay. You can also leave the job in the same way.\n- You cannot do any other work or job along with this job. During probation, a form for an outside job is usually not forwarded.\n- The New Pension Scheme applies in place of a pension.\n\n## Who cannot apply\n- People who have been convicted by any court or against whom a criminal case is going on.\n- People who married a second time while their husband or wife was living, or who married a person whose husband or wife is living. The university can relax this if the second marriage is valid in personal law.\n- People who are not citizens of India.\n- People whom the Government of India has held unfit for appointment.\n\n## Reasons for which a form is rejected\n- An incomplete form, a form without a signature or a form that comes late.\n- Not paying the full fee, when you have no fee relaxation.\n- Qualification not complete by the last date.\n- A difference between what is filled in the form and the original paper.\n- Getting someone to recommend you.\n\n## Address for the hard copy (only for people in a job)\n- The Deputy Registrar (Rectt.), Recruitment Section, Dr. Rajendra Prasad Central Agricultural University, Pusa, Samastipur - 848125, Bihar\n- Write on the envelope: Application for the Post of (name of the post), Advt. No. RPCAU/04/2026\n- You can also send the NOC by email to recruitment@rpcau.ac.in within 30 days after the last date, that is, by 17 February 2027.\n\n## If you need help\n- If there is a technical problem in the form, write to recruitment@rpcau.ac.in with a screenshot.\n- Any change in the notice will come only on rpcau.ac.in, so keep looking there from time to time.\n",
   "links": [
     {
       "kind": "apply",
-      "label": "Online Form: Registration और Login (SAMARTH Portal)",
+      "label": "Online form: registration and login (SAMARTH Portal)",
       "url": "https://rpcauagrirec.samarth.edu.in/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 11 Page)",
+      "label": "Full notice, English (PDF, 11 pages)",
       "url": "https://rpcau.ac.in/wp-content/uploads/2026/12/Detailed-advertisement-along-with-General-instructions-and-qualifications.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "Score Card: 80 अंकों का हिसाब (PDF, 3 Page)",
+      "label": "Score Card: how the 80 marks are counted (PDF, 3 pages)",
       "url": "https://rpcau.ac.in/wp-content/uploads/2026/12/Score-Card-for-the-posts-of-SMS.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "RPCAU का इस भर्ती वाला Page",
+      "label": "RPCAU page for this recruitment",
       "url": "https://rpcau.ac.in/advertisement-for-the-posts-of-subject-matter-specialist-sms-against-advt-no-rpcau-04-2026-dated-21-12-2026/",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "RPCAU पूसा की Website",
+      "label": "RPCAU Pusa website",
       "url": "https://rpcau.ac.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या NET के बिना Form भर सकते हैं?",
-      "a": "हाँ। Notice में साफ लिखा है कि इस पद के लिए NET ज़रूरी नहीं है। अपने विषय में Master's Degree चाहिए।"
+      "q": "Can I fill the form without NET?",
+      "a": "Yes. The notice clearly says that NET is not needed for this post. You need a Master's Degree in your subject."
     },
     {
-      "q": "क्या UP या दूसरे राज्य के लोग भर सकते हैं?",
-      "a": "हाँ। Notice में Bihar का निवासी होने की शर्त नहीं है, भारत का नागरिक होना ज़रूरी है। आरक्षण और उम्र की छूट Central Govt के नियम से है। Fee सबके लिए एक जैसी है: General, EWS और OBC के पुरुष ₹1,000; SC, ST, PwBD, Transgender और महिलाओं के लिए कोई Fee नहीं।"
+      "q": "Can people from UP or other states apply?",
+      "a": "Yes. The notice has no condition that you must be a resident of Bihar; you must be a citizen of India. Reservation and age relaxation follow the rules of the Central Govt. The fee is the same for people of all states: men of General, EWS and OBC ₹1,000; no fee for SC, ST, PwBD, Transgender and women."
     },
     {
-      "q": "मेरी उम्र 35 से ज़्यादा है, क्या भर सकता हूँ?",
-      "a": "Notice में \"Preferably below 35 years\" लिखा है। यह पक्की रोक नहीं है, पर भरोसा भी नहीं है कि Form माना जाएगा। SC, ST, OBC और PwBD को नियम से छूट मिलेगी। Fee वापस नहीं होती, इसलिए पहले recruitment@rpcau.ac.in पर पूछ लें।"
+      "q": "I am above 35. Can I apply?",
+      "a": "The notice says \"Preferably below 35 years\". This is not a firm bar, but there is also no assurance that the form will be accepted. SC, ST, OBC and PwBD get relaxation by the rules. The fee is not returned, so first ask at recruitment@rpcau.ac.in."
     },
     {
-      "q": "क्या Form का Print डाक से भेजना है?",
-      "a": "सिर्फ उन्हें जो अभी नौकरी करते हैं, विभाग के ज़रिए 17 फरवरी 2027 की शाम 5 बजे तक। बाकी लोग डाक से कुछ न भेजें। पर भरा हुआ Form और सभी कागज़ एक PDF में ईमेल से भेजना सबके लिए ज़रूरी है।"
+      "q": "Do I have to send the print of the form by post?",
+      "a": "Only people who have a job now, through their department by 5 pm on 17 February 2027. Other people should send nothing by post. But everyone must email the filled form and all papers as one PDF."
     },
     {
-      "q": "क्या Ph.D. के बिना चयन हो सकता है?",
-      "a": "Ph.D. ज़रूरी नहीं है, इसलिए Form भर सकते हैं। पर Score Card में Ph.D. के 9 अंक हैं, जो Ph.D. न होने पर नहीं मिलेंगे।"
+      "q": "Can I be selected without a Ph.D.?",
+      "a": "A Ph.D. is not compulsory, so you can fill the form. But the Score Card has 9 marks for a Ph.D., and you do not get them without a Ph.D."
     }
   ],
   "sources": [
     {
-      "name": "RPCAU का Notice RPCAU/04/2026",
+      "name": "RPCAU notice RPCAU/04/2026",
       "url": "https://rpcau.ac.in/wp-content/uploads/2026/12/Detailed-advertisement-along-with-General-instructions-and-qualifications.pdf",
       "date": "2026-12-21"
     },
     {
-      "name": "RPCAU का Score Card, Notice RPCAU/04/2026",
+      "name": "RPCAU Score Card, notice RPCAU/04/2026",
       "url": "https://rpcau.ac.in/wp-content/uploads/2026/12/Score-Card-for-the-posts-of-SMS.pdf",
       "date": "2026-12-21"
     },
     {
-      "name": "RPCAU का इस भर्ती वाला Page",
+      "name": "RPCAU page for this recruitment",
       "url": "https://rpcau.ac.in/advertisement-for-the-posts-of-subject-matter-specialist-sms-against-advt-no-rpcau-04-2026-dated-21-12-2026/",
       "date": "2026-12-21"
     }
@@ -459,7 +438,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "दिव्यांग वर्ग के 2 पद किसके लिए हैं, यह Notice के हिसाब से साफ किया।"
+      "text": "Made clear, according to the notice, whom the 2 posts for persons with disabilities are for."
     }
   ],
   "publishedOn": "2026-12-28"

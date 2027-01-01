@@ -4,10 +4,10 @@
   "status": "published",
   "sample": false,
   "featured": false,
-  "title": "IIT Delhi Non-Academic Recruitment 2026: 200 पद, 22 जनवरी तक",
-  "titleHi": "IIT Delhi में Administrative Assistant, Technical Assistant और 23 तरह के दूसरे पद",
-  "shortTitle": "IIT Delhi Non-Academic भर्ती 2026 (200 पद)",
-  "org": "भारतीय प्रौद्योगिकी संस्थान दिल्ली (IIT Delhi)",
+  "title": "IIT Delhi Non-Academic Recruitment 2026: 200 Posts, until 22 January",
+  "subtitle": "Administrative Assistant, Technical Assistant and 23 other kinds of posts at IIT Delhi",
+  "shortTitle": "IIT Delhi Non-Academic Recruitment 2026 (200 Posts)",
+  "org": "Indian Institute of Technology Delhi (IIT Delhi)",
   "advtNo": "Rectt./03/2026(DR)",
   "state": "delhi",
   "quals": [
@@ -19,7 +19,7 @@
   ],
   "exam": "iit-delhi-assistant-technical-assistant-2026",
   "totalPosts": 200,
-  "summary": "IIT Delhi में पढ़ाने के अलावा दूसरे कामों के 200 पद। बिना अनुभव वाले 113 पदों पर भर सकते हैं: Technical Assistant 70, Administrative Assistant 39 और Accounts & Audit Assistant 4। इनमें उम्र 30 साल तक और Degree या Diploma में कम से कम 55% अंक चाहिए। अंकों की इस शर्त में SC, ST और OBC को भी छूट नहीं है। Form और Fee दोनों की Last Date 22 जनवरी 2027, रात 11:55 बजे है।",
+  "summary": "IIT Delhi has 200 posts for work other than teaching. People without experience can apply for 113 of them: Technical Assistant 70, Administrative Assistant 39 and Accounts & Audit Assistant 4. For these the age limit is 30 years, and you need at least 55% marks in the degree or diploma. SC, ST and OBC get no relaxation in this marks condition either. The last date for both the form and the fee is 22 January 2027, 11:55 pm.",
   "dates": {
     "applyStart": "2026-12-23",
     "applyEnd": "2027-01-22",
@@ -32,58 +32,58 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form बंद होने का समय",
-      "text": "22 जनवरी 2027, रात 11:55 बजे (IIT Delhi की Website के अनुसार)"
+      "label": "Closing time of the form",
+      "text": "22 January 2027, 11:55 pm (according to the IIT Delhi website)"
     },
     {
-      "label": "उम्र, Qualification और अनुभव किस दिन तक के गिने जाएँगे",
-      "text": "22 जनवरी 2027"
+      "label": "By which day age, qualification and experience are counted",
+      "text": "22 January 2027"
     },
     {
-      "label": "सरकारी नौकरी वालों के Form का Print पहुँचना",
-      "text": "Last Date के 20 दिन के अंदर, यानी हमारी गिनती से 11 फरवरी 2027 तक, सिर्फ Speed Post से"
+      "label": "Arrival of the form print of people in a government job",
+      "text": "Within 20 days of the last date, that is, by 11 February 2027 by our count, only by Speed Post"
     },
     {
       "label": "Exam (Tier-I, Tier-II, Tier-III)",
-      "text": "तारीख Notice में नहीं दी गई"
+      "text": "The notice gives no date"
     },
     {
-      "label": "छँटनी की List पर आपत्ति",
-      "text": "List आने के 5 दिन के अंदर, सिर्फ Online"
+      "label": "Objection to the shortlisting list",
+      "text": "Within 5 days after the list comes, only online"
     }
   ],
   "fees": [
     {
-      "label": "General (UR), OBC और EWS",
+      "label": "General (UR), OBC and EWS",
       "amount": "₹1,500"
     },
     {
-      "label": "SC, ST, PwBD, महिला, Ex-Servicemen और IIT Delhi के Regular कर्मचारी",
+      "label": "SC, ST, PwBD, women, Ex-Servicemen and regular employees of IIT Delhi",
       "amount": "₹750"
     }
   ],
-  "feeNote": "₹1,500 में ₹750 Application Fee और ₹750 Processing Fee है। छूट सिर्फ Application Fee की है, ₹750 Processing Fee सबको देनी है। हर पद के लिए अलग Form और अलग Fee लगेगी। Fee किसी हाल में वापस नहीं होगी। 22 जनवरी के बाद Fee नहीं भर सकते, Payment अटक गया हो तब भी नहीं, इसलिए आखिरी दिन का इंतज़ार न करें।",
+  "feeNote": "The ₹1,500 is a ₹750 application fee and a ₹750 processing fee. Only the application fee is waived; everybody has to pay the ₹750 processing fee. Each post needs its own form and its own fee. The fee is not returned in any case. You cannot pay the fee after 22 January, even if a payment got stuck, so do not wait for the last day.",
   "age": {
     "asOn": "2027-01-22",
     "maxOn": "",
     "min": null,
     "max": 55,
-    "note": "हर पद की अधिकतम उम्र अलग है। 30 साल: Administrative Assistant, Technical Assistant, Accounts & Audit Assistant, Library Information Assistant, Hospitality Assistant, Assistant (Caretaking), Security Inspector। 35 साल: सभी Level 6 के पद, जैसे Junior Technical Officer और Junior Engineer (Civil)। 45 साल: सभी Level 10 के पद, जैसे Assistant Registrar और Technical Officer। 55 साल: सिर्फ Superintending Engineer। कम से कम उम्र Notice में नहीं दी गई। SC, ST और OBC को कितने साल की छूट मिलेगी, यह Notice में नहीं लिखा: उसमें सिर्फ भारत सरकार के नियम और IIT Delhi के Recruitment Rules 2022 का नाम है। PwBD (40% या ज़्यादा) को उम्र की छूट मिलेगी, पद आरक्षित न हो तब भी, अगर वह पद उनकी Disability के लिए सही माना गया है। Ex-Servicemen को भारत सरकार के नियम से छूट है।"
+    "note": "Each post has its own maximum age. 30 years: Administrative Assistant, Technical Assistant, Accounts & Audit Assistant, Library Information Assistant, Hospitality Assistant, Assistant (Caretaking), Security Inspector. 35 years: all Level 6 posts, such as Junior Technical Officer and Junior Engineer (Civil). 45 years: all Level 10 posts, such as Assistant Registrar and Technical Officer. 55 years: only Superintending Engineer. The notice gives no minimum age. The notice does not say how many years of relaxation SC, ST and OBC get: it only names the rules of the Government of India and the Recruitment Rules 2022 of IIT Delhi. PwBD (40% or more) get age relaxation even if the post is not reserved, if that post is accepted as suitable for their disability. Ex-Servicemen get relaxation by the rules of the Government of India."
   },
   "tables": [
     {
-      "title": "सभी 25 पद, वर्ग के हिसाब से",
+      "title": "All 25 posts, by category",
       "head": [
-        "पद",
+        "Posts",
         "UR",
         "EWS",
         "OBC",
         "SC",
         "ST",
-        "कुल",
+        "Total",
         "Group",
         "Pay Level",
-        "उम्र तक"
+        "Age up to"
       ],
       "rows": [
         [
@@ -96,7 +96,7 @@
           "4",
           "A",
           "10",
-          "45 साल"
+          "45 years"
         ],
         [
           "Assistant Administrative Officer",
@@ -108,7 +108,7 @@
           "5",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Administrative Assistant",
@@ -120,7 +120,7 @@
           "39",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Superintending Engineer",
@@ -132,7 +132,7 @@
           "1",
           "A",
           "13",
-          "55 साल"
+          "55 years"
         ],
         [
           "Assistant Executive Engineer (Civil)",
@@ -144,7 +144,7 @@
           "3",
           "A",
           "10",
-          "45 साल"
+          "45 years"
         ],
         [
           "Assistant Executive Engineer (Electrical)",
@@ -156,7 +156,7 @@
           "2",
           "A",
           "10",
-          "45 साल"
+          "45 years"
         ],
         [
           "Junior Engineer (Civil)",
@@ -168,7 +168,7 @@
           "6",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Fire Officer",
@@ -180,7 +180,7 @@
           "1",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Technical Officer",
@@ -192,7 +192,7 @@
           "5",
           "A",
           "10",
-          "45 साल"
+          "45 years"
         ],
         [
           "Junior Technical Officer",
@@ -204,7 +204,7 @@
           "26",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Technical Assistant",
@@ -216,7 +216,7 @@
           "70",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Security Inspector",
@@ -228,7 +228,7 @@
           "4",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Assistant Sports Officer",
@@ -240,7 +240,7 @@
           "1",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Application Analyst",
@@ -252,7 +252,7 @@
           "6",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Assistant Programme Coordinator",
@@ -264,7 +264,7 @@
           "1",
           "A",
           "10",
-          "45 साल"
+          "45 years"
         ],
         [
           "Production Manager",
@@ -276,7 +276,7 @@
           "1",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Junior Accounts & Audit Officer",
@@ -288,7 +288,7 @@
           "2",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Accounts & Audit Assistant",
@@ -300,7 +300,7 @@
           "4",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Library Information Assistant",
@@ -312,7 +312,7 @@
           "2",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Junior Superintendent (Hospitality)",
@@ -324,7 +324,7 @@
           "2",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Hospitality Assistant",
@@ -336,7 +336,7 @@
           "7",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Junior Superintendent (Caretaking)",
@@ -348,7 +348,7 @@
           "1",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Assistant (Caretaking)",
@@ -360,7 +360,7 @@
           "4",
           "C",
           "5",
-          "30 साल"
+          "30 years"
         ],
         [
           "Junior Counsellor",
@@ -372,7 +372,7 @@
           "2",
           "B",
           "6",
-          "35 साल"
+          "35 years"
         ],
         [
           "Medical Officer",
@@ -384,10 +384,10 @@
           "1",
           "A",
           "10",
-          "45 साल"
+          "45 years"
         ],
         [
-          "कुल",
+          "Total",
           "113",
           "11",
           "46",
@@ -401,190 +401,190 @@
       ]
     },
     {
-      "title": "किस पद के लिए क्या चाहिए (हर Degree और Diploma में कम से कम 55% अंक, Medical Officer में यह शर्त नहीं लिखी)",
+      "title": "What you need for which post (at least 55% marks in every degree and diploma; this condition is not written for Medical Officer)",
       "head": [
-        "पद",
+        "Posts",
         "Qualification",
-        "अनुभव"
+        "Experience"
       ],
       "rows": [
         [
           "Administrative Assistant",
-          "किसी भी विषय में Graduate",
-          "नहीं चाहिए"
+          "Graduate in any subject",
+          "Not needed"
         ],
         [
           "Technical Assistant",
-          "B.Sc. (Physics/Chemistry), B.Sc. Computer Science या BCA; या Engineering/Applied Science का Diploma; या B.E./B.Tech/AMIE; या M.Sc. (Physics/Chemistry), M.Sc. Computer Science या MCA। शाखाएँ नीचे लिखी हैं",
-          "नहीं चाहिए"
+          "B.Sc. (Physics/Chemistry), B.Sc. Computer Science or BCA; or a Diploma in Engineering/Applied Science; or B.E./B.Tech/AMIE; or M.Sc. (Physics/Chemistry), M.Sc. Computer Science or MCA. The branches are written below",
+          "Not needed"
         ],
         [
           "Accounts & Audit Assistant",
-          "B.Com या बराबर",
-          "नहीं चाहिए"
+          "B.Com or equivalent",
+          "Not needed"
         ],
         [
           "Hospitality Assistant",
-          "Hotel Management में Bachelor's Degree",
-          "1 साल। किसी भी विषय में Master's Degree भी हो तो अनुभव नहीं चाहिए"
+          "Bachelor's degree in Hotel Management",
+          "1 year. Not needed if you also have a Master's degree in any subject"
         ],
         [
           "Library Information Assistant",
-          "M.Lib.Sc./MLISc, या कोई भी Master's Degree के साथ B.Lib.Sc./BLISc",
-          "1 साल, किसी अच्छी Library में"
+          "M.Lib.Sc./MLISc, or any Master's degree with B.Lib.Sc./BLISc",
+          "1 year, in a good library"
         ],
         [
           "Security Inspector",
-          "किसी भी विषय में Graduate और मज़बूत शरीर",
-          "4 साल, Watch and Ward का। हथियार के License वाले और 8 साल सेवा कर चुके Supervisor स्तर के Ex-Servicemen को पसंद दी जाएगी"
+          "Graduate in any subject and a strong body",
+          "4 years in Watch and Ward. Ex-Servicemen of Supervisor level with an arms licence and 8 years of service get preference"
         ],
         [
           "Assistant (Caretaking)",
-          "Hotel Management में Bachelor's Degree",
-          "2 साल"
+          "Bachelor's degree in Hotel Management",
+          "2 years"
         ],
         [
           "Junior Engineer (Civil)",
-          "Civil Engineering में Bachelor's Degree या बराबर। Diploma का नाम Notice में नहीं है",
-          "2 साल"
+          "Bachelor's degree in Civil Engineering or equivalent. The notice does not name a Diploma",
+          "2 years"
         ],
         [
           "Junior Technical Officer",
-          "(क) M.Sc. (Physics/Chemistry), M.Sc. Computer Science, MCA या B.E./B.Tech/AMIE; या (ख) B.Sc. (Physics/Chemistry), B.Sc. Computer Science, BCA या Diploma",
-          "(क) 1 साल, (ख) 3 साल। दोनों में Regular/Permanent नौकरी का"
+          "(a) M.Sc. (Physics/Chemistry), M.Sc. Computer Science, MCA or B.E./B.Tech/AMIE; or (b) B.Sc. (Physics/Chemistry), B.Sc. Computer Science, BCA or Diploma",
+          "(a) 1 year, (b) 3 years. Both in a regular/permanent job"
         ],
         [
           "Application Analyst",
-          "M.Sc., M.Sc. Computer Science, MCA या B.E./B.Tech",
-          "3 साल: Java में ERP System का, या Laravel में Website बनाने और सुरक्षा का। दोनों में Database का अच्छा अनुभव"
+          "M.Sc., M.Sc. Computer Science, MCA or B.E./B.Tech",
+          "3 years: in an ERP system in Java, or in making and securing websites in Laravel. In both, good experience of databases"
         ],
         [
           "Production Manager",
-          "(क) MCA, M.Sc. या B.Tech; या (ख) B.Sc., B.Sc. Computer Science या BCA",
-          "(क) 1 साल, (ख) 3 साल"
+          "(a) MCA, M.Sc. or B.Tech; or (b) B.Sc., B.Sc. Computer Science or BCA",
+          "(a) 1 year, (b) 3 years"
         ],
         [
           "Assistant Sports Officer",
-          "Graduate और B.P.Ed. या बराबर",
-          "2 साल, University या संस्थान में Coaching का"
+          "Graduate and B.P.Ed. or equivalent",
+          "2 years, of coaching in a university or institute"
         ],
         [
           "Junior Accounts & Audit Officer",
-          "(क) M.Com, MBA (Finance), SAS, CA या ICMA; या (ख) B.Com",
-          "(क) 1 साल, (ख) 3 साल। सरकारी विभाग, University, PSU जैसी संस्था में Regular/Permanent नौकरी का"
+          "(a) M.Com, MBA (Finance), SAS, CA or ICMA; or (b) B.Com",
+          "(a) 1 year, (b) 3 years. In a regular/permanent job in a body such as a government department, university or PSU"
         ],
         [
           "Assistant Administrative Officer",
-          "(क) किसी भी विषय में Master's Degree; या (ख) किसी भी विषय में Graduate",
-          "(क) 1 साल, (ख) 3 साल। सरकारी विभाग, University, PSU जैसी संस्था में Regular/Permanent नौकरी का"
+          "(a) Master's degree in any subject; or (b) Graduate in any subject",
+          "(a) 1 year, (b) 3 years. In a regular/permanent job in a body such as a government department, university or PSU"
         ],
         [
           "Junior Superintendent (Hospitality)",
-          "Hotel Management में Bachelor's Degree",
-          "5 साल, Regular/Permanent नौकरी का"
+          "Bachelor's degree in Hotel Management",
+          "5 years, in a regular/permanent job"
         ],
         [
           "Junior Superintendent (Caretaking)",
-          "Hotel Management में Bachelor's Degree",
-          "5 साल, Regular/Permanent नौकरी का"
+          "Bachelor's degree in Hotel Management",
+          "5 years, in a regular/permanent job"
         ],
         [
           "Junior Counsellor",
-          "Psychology या Social Work में Master's Degree (Clinical, Counselling या Psychotherapy के साथ), और Graduation Psychology में",
-          "5 साल: 1 साल मानसिक स्वास्थ्य केंद्र में Clinical और 4 साल पूरे समय के Counsellor का"
+          "Master's degree in Psychology or Social Work (with Clinical, Counselling or Psychotherapy), and graduation in Psychology",
+          "5 years: 1 year clinical work in a mental health centre and 4 years as a full-time counsellor"
         ],
         [
           "Fire Officer",
-          "B.E. (Fire and Safety) या बराबर",
-          "5 साल, Fire Service या सरकारी उपक्रम में Sub-Officer या बराबर के पद पर"
+          "B.E. (Fire and Safety) or equivalent",
+          "5 years, on the post of Sub-Officer or equivalent in a fire service or government undertaking"
         ],
         [
           "Assistant Registrar",
-          "किसी भी विषय में Master's Degree",
-          "5 साल। सरकारी विभाग, University, PSU जैसी संस्था में Regular/Permanent नौकरी का"
+          "Master's degree in any subject",
+          "5 years. In a regular/permanent job in a body such as a government department, university or PSU"
         ],
         [
           "Technical Officer",
-          "(क) M.Tech/M.E./MS (Research); या (ख) M.Sc. (Physics/Chemistry), M.Sc. Computer Science, MCA या B.E./B.Tech/AMIE; या (ग) B.Sc. (Physics/Chemistry), B.Sc. Computer Science या BCA",
-          "(क) 2 साल, (ख) 4 साल, (ग) 5 साल। सब में Regular/Permanent नौकरी का"
+          "(a) M.Tech/M.E./MS (Research); or (b) M.Sc. (Physics/Chemistry), M.Sc. Computer Science, MCA or B.E./B.Tech/AMIE; or (c) B.Sc. (Physics/Chemistry), B.Sc. Computer Science or BCA",
+          "(a) 2 years, (b) 4 years, (c) 5 years. All in a regular/permanent job"
         ],
         [
           "Assistant Programme Coordinator",
-          "(क) M.Tech; या (ख) MCA, M.Sc. या B.Tech",
-          "(क) 5 साल, (ख) 7 साल"
+          "(a) M.Tech; or (b) MCA, M.Sc. or B.Tech",
+          "(a) 5 years, (b) 7 years"
         ],
         [
           "Assistant Executive Engineer (Civil)",
-          "Civil Engineering में (क) Master's Degree; या (ख) Bachelor's Degree या Diploma",
-          "(क) Assistant Engineer स्तर (Grade Pay ₹4,800) पर 6 साल या Junior Engineer स्तर (Level 6 या Grade Pay ₹4,200) पर 10 साल; (ख) वही स्तर, पर 8 साल या 12 साल"
+          "In Civil Engineering, (a) Master's degree; or (b) Bachelor's degree or Diploma",
+          "(a) 6 years at Assistant Engineer level (Grade Pay ₹4,800) or 10 years at Junior Engineer level (Level 6 or Grade Pay ₹4,200); (b) the same levels, but 8 years or 12 years"
         ],
         [
           "Assistant Executive Engineer (Electrical)",
-          "Electrical Engineering में (क) Master's Degree; या (ख) Bachelor's Degree या Diploma",
-          "(क) Assistant Engineer स्तर (Grade Pay ₹4,800) पर 6 साल या Junior Engineer स्तर (Level 6 या Grade Pay ₹4,200) पर 10 साल; (ख) वही स्तर, पर 8 साल या 12 साल"
+          "In Electrical Engineering, (a) Master's degree; or (b) Bachelor's degree or Diploma",
+          "(a) 6 years at Assistant Engineer level (Grade Pay ₹4,800) or 10 years at Junior Engineer level (Level 6 or Grade Pay ₹4,200); (b) the same levels, but 8 years or 12 years"
         ],
         [
           "Superintending Engineer",
-          "Engineering की सही शाखा में (क) Master's Degree; या (ख) Bachelor's Degree",
-          "(क) Executive Engineer स्तर पर Grade Pay ₹6,600 में 8 साल; (ख) Group A में 13 साल, जिसमें Grade Pay ₹6,600 में 9 साल और उसमें Executive Engineer के 4 साल"
+          "In the right branch of Engineering, (a) Master's degree; or (b) Bachelor's degree",
+          "(a) 8 years at Executive Engineer level in Grade Pay ₹6,600; (b) 13 years in Group A, of which 9 years in Grade Pay ₹6,600, and within these 4 years as Executive Engineer"
         ],
         [
           "Medical Officer",
-          "मान्य MBBS और पूरी की हुई Internship",
-          "Internship के बाद 3 साल, मान्य अस्पताल में"
+          "Recognised MBBS and a completed internship",
+          "3 years after the internship, in a recognised hospital"
         ]
       ]
     },
     {
-      "title": "PwBD के लिए आरक्षित पद (कुल पदों के अंदर)",
+      "title": "Posts reserved for PwBD (within the total posts)",
       "head": [
-        "पद",
-        "कितने",
-        "किसके लिए"
+        "Posts",
+        "How many",
+        "For whom"
       ],
       "rows": [
         [
           "Administrative Assistant",
           "3",
-          "1 मानसिक बीमारी, 1 दृष्टि (Blind, Low Vision), 1 चलने-फिरने की Disability"
+          "1 mental illness, 1 vision (Blind, Low Vision), 1 disability in moving"
         ],
         [
           "Technical Assistant",
           "2",
-          "1 सुनने की (Deaf, Hard of Hearing), 1 एक से ज़्यादा Disability"
+          "1 hearing (Deaf, Hard of Hearing), 1 multiple disability"
         ],
         [
           "Assistant Administrative Officer",
           "1",
-          "दृष्टि (Blind, Low Vision)"
+          "Vision (Blind, Low Vision)"
         ],
         [
           "Accounts & Audit Assistant",
           "1",
-          "दृष्टि (Blind, Low Vision)"
+          "Vision (Blind, Low Vision)"
         ],
         [
           "Junior Superintendent (Hospitality)",
           "1",
-          "दृष्टि (Low Vision)"
+          "Vision (Low Vision)"
         ],
         [
           "Assistant Executive Engineer (Civil)",
           "1",
-          "सुनने की (Deaf, Hard of Hearing)"
+          "Hearing (Deaf, Hard of Hearing)"
         ],
         [
           "Application Analyst",
           "1",
-          "Autism (Mild), सीखने की Disability या मानसिक बीमारी"
+          "Autism (Mild), learning disability or mental illness"
         ],
         [
           "Superintending Engineer",
           "1",
-          "चलने-फिरने की Disability"
+          "Disability in moving"
         ],
         [
-          "कुल",
+          "Total",
           "11",
           "-"
         ]
@@ -592,136 +592,115 @@
     }
   ],
   "selection": [
-    "पहले Form में भरी जानकारी से छँटनी होगी। Form बहुत ज़्यादा आए तो IIT Delhi छँटनी की शर्त ऊँची कर सकता है।",
-    "छँटनी में किसका Form माना गया और किसका नहीं, इसकी List IIT Delhi की Website पर वजह के साथ आएगी। जिनका नहीं माना गया वे 5 दिन के अंदर सिर्फ Online आपत्ति दे सकते हैं। इसके बाद Final List आएगी, उस पर आपत्ति नहीं मानी जाएगी।",
-    "Exam: Notice में Tier-I, Tier-II और Tier-III के नाम हैं। किस पद के लिए कौन सा Tier होगा, कितने अंक का और क्या Syllabus है, यह Notice में नहीं है। यह अलग फाइल \"Revised Scheme of Examination and Syllabus\" में है, जिसका Link Notice के Point 25 में और IIT Delhi के Jobs Page पर है।",
-    "Document की जाँच: असली Certificate लेकर खुद आना है।",
-    "हर चरण में खुद आना ज़रूरी है। तारीख, समय या जगह बदलने की माँग नहीं मानी जाएगी।",
-    "Admit Card मिल जाने का मतलब यह नहीं कि आपकी Qualification मान ली गई है। जाँच बाद में भी होगी और कमी मिली तो नाम कट जाएगा।"
+    "First the forms are shortlisted from what you fill in. If too many forms come, IIT Delhi can raise the shortlisting condition.",
+    "The list of whose form was accepted and whose was not will come on the IIT Delhi website with reasons. Those who were not accepted can object within 5 days, only online. After this the final list comes, and no objection to it is accepted.",
+    "Exam: the notice names Tier-I, Tier-II and Tier-III. The notice does not say which post has which tier, the marks or the syllabus. These are in a separate file, \"Revised Scheme of Examination and Syllabus\", whose link is in point 25 of the notice and on the IIT Delhi Jobs page.",
+    "Document check: you must come yourself with the original certificates.",
+    "You must come yourself to every stage. A request to change the date, time or place is not accepted.",
+    "Getting an admit card does not mean that your qualification has been accepted. It is checked later too, and if something is missing, your name is removed."
   ],
   "howTo": [
-    "IIT Delhi के Jobs Page पर \"Non-Academic Staff\" में \"Grp. 'A', 'B' & 'C' Positions\" खोलें और विज्ञापन Rectt./03/2026(DR) के नीचे \"Click here to Apply Online\" दबाएँ। Form cdn.digialm.com पर खुलेगा, Notice में भी यही पता छपा है। Website के अनुसार Form Android फोन और iPhone पर भी चलता है।",
-    "\"REGISTER\" दबाकर पद चुनें। नाम 10th के Certificate जैसा लिखें, फिर मोबाइल नंबर और ईमेल भरें। नाम, पद, मोबाइल नंबर और ईमेल बाद में नहीं बदलेंगे।",
-    "\"Generate OTP\" और \"Validate OTP\" करें। दोनों Declaration पर निशान लगाकर \"REVERIFY\" दबाएँ, हर जानकारी के सामने निशान लगाएँ, \"Submit\" करें और फिर \"I Agree\" और \"OK\" दबाएँ। User ID और Password मोबाइल और ईमेल पर आएँगे।",
-    "\"LOGIN\" करके \"CLICK HERE TO APPLY/MODIFY\" खोलें। चार हिस्से भरने हैं: Eligibility Criteria, Communication Details, Qualification & Experience Details, और Document and Payment। पहले हिस्से में जन्मतिथि, वर्ग, Aadhaar के आखिरी 4 अंक और, जहाँ पूछा जाए, Exam का शहर भरना है। हर हिस्से के बाद \"SAVE & NEXT\" दबाएँ।",
-    "पढ़ाई 10th से शुरू करके भरें और अनुभव में सबसे नई नौकरी पहले। CGPA हो तो अपने संस्थान के नियम से % निकालें और उसका Certificate लगाएँ।",
-    "Photo: हाल की Passport साइज़, सफेद background, 3.5 cm चौड़ी और 4.5 cm ऊँची, 200 dpi, JPG/JPEG, 100 से 200 KB। पूरी भर्ती में यही Photo काम आएगी।",
-    "Signature: JPG/JPEG, 80 से 150 KB। पूरा Page नहीं, सिर्फ Signature वाला हिस्सा Scan करें।",
-    "Certificate: हर फाइल 100 KB से 1 MB, JPG, JPEG या PDF, अपने Signature करके (Self-attested)। एक जगह कई कागज़ हों, जैसे अनुभव और Salary Slip, तो सबको जोड़कर एक फाइल बनाएँ।",
-    "Payment का तरीका \"Online\" चुनें और Declaration के सारे निशान लगाएँ। \"Preview\" में सब मिलाकर \"Submit\" और \"I Agree\" दबाएँ, फिर Online Fee भरें। Submit के बाद Form में कुछ नहीं बदलेगा।",
-    "स्क्रीन पर \"Payment is successful\" आना चाहिए। \"Payment is Pending\" आए तो फिर Login करके \"CLICK HERE TO APPLY/MODIFY\" से 22 जनवरी तक Fee भरें। आखिर में Form का Print और Fee की रसीद रख लें।"
+    "On the IIT Delhi Jobs page open \"Grp. 'A', 'B' & 'C' Positions\" under \"Non-Academic Staff\" and press \"Click here to Apply Online\" below advertisement Rectt./03/2026(DR). The form opens on cdn.digialm.com; the notice prints this same address. According to the website, the form also works on Android phones and iPhone.",
+    "Press \"REGISTER\" and choose the post. Write your name as in the 10th certificate, then fill in the mobile number and email. Name, post, mobile number and email cannot be changed later.",
+    "Do \"Generate OTP\" and \"Validate OTP\". Tick both declarations and press \"REVERIFY\", tick every detail, press \"Submit\" and then \"I Agree\" and \"OK\". The User ID and Password come by mobile and email.",
+    "Do \"LOGIN\" and open \"CLICK HERE TO APPLY/MODIFY\". Four parts have to be filled: Eligibility Criteria, Communication Details, Qualification & Experience Details, and Document and Payment. In the first part fill in the date of birth, category, the last 4 digits of Aadhaar and, where it is asked, the exam city. Press \"SAVE & NEXT\" after every part.",
+    "Fill in your education starting from 10th, and in experience the newest job first. If you have a CGPA, work out the % by the rule of your institute and attach its certificate.",
+    "Photo: recent passport size, white background, 3.5 cm wide and 4.5 cm high, 200 dpi, JPG/JPEG, 100 to 200 KB. This same photo is used in the whole recruitment.",
+    "Signature: JPG/JPEG, 80 to 150 KB. Scan only the part with the signature, not the whole page.",
+    "Certificates: each file 100 KB to 1 MB, JPG, JPEG or PDF, signed by yourself (self-attested). If one place needs several papers, such as experience and salary slips, join them into one file.",
+    "Choose \"Online\" as the way of payment and tick all the declarations. Check everything in \"Preview\", press \"Submit\" and \"I Agree\", then pay the fee online. Nothing in the form can be changed after Submit.",
+    "The screen must show \"Payment is successful\". If it shows \"Payment is Pending\", log in again and pay the fee from \"CLICK HERE TO APPLY/MODIFY\" by 22 January. At the end keep the print of the form and the fee receipt."
   ],
   "documents": [
-    "Photo, Signature और पहचान का प्रमाण",
-    "10th का Certificate और Marksheet",
-    "ज़रूरी Degree या Diploma और Graduation के Certificate और Marksheet",
-    "CGPA को % में बदलने का Certificate, अगर Marksheet में CGPA है",
-    "अनुभव के Certificate और Salary Slip",
-    "SC, ST या OBC का Certificate। जाति उस राज्य की केंद्र वाली सूची में हो",
-    "OBC (Non-Creamy Layer) का Certificate 1 अप्रैल 2026 से 31 मार्च 2027 के बीच बना हो। नहीं तो General (UR) में गिने जाएँगे",
-    "EWS का Certificate 2026-27 का हो, आय 2025-26 की, और 1 अप्रैल 2026 से 31 मार्च 2027 के बीच बना हो। नहीं तो General (UR) में गिने जाएँगे",
-    "PwBD का Certificate, जिसमें Disability का प्रकार और % साफ लिखा हो, और UDID",
-    "Ex-Servicemen का Certificate",
-    "नाम बदला हो तो उसका कागज़",
-    "Degree \"बराबर\" वाली हो तो Equivalence Certificate",
-    "सरकारी नौकरी वालों के लिए NOC और Notice के Annexure-I वाला Certificate",
-    "IDA या CDA Pay Scale पर काम करने वालों के लिए 7th CPC से बराबरी का Certificate"
+    "Photo, signature and proof of identity",
+    "10th certificate and marksheet",
+    "Certificates and marksheets of the required degree or diploma and of graduation",
+    "Certificate for changing CGPA into %, if the marksheet has a CGPA",
+    "Experience certificates and salary slips",
+    "SC, ST or OBC certificate. The caste must be in the central list for that state",
+    "The OBC (Non-Creamy Layer) certificate must be made between 1 April 2026 and 31 March 2027. If not, you are counted as General (UR)",
+    "The EWS certificate must be for 2026-27, on the income of 2025-26, and made between 1 April 2026 and 31 March 2027. If not, you are counted as General (UR)",
+    "PwBD certificate with the kind of disability and the % written clearly, and UDID",
+    "Ex-Servicemen certificate",
+    "If your name has changed, the paper for it",
+    "If the degree is an \"equivalent\" one, an Equivalence Certificate",
+    "For people in a government job, an NOC and the certificate in Annexure-I of the notice",
+    "For people on an IDA or CDA pay scale, a certificate of equality with the 7th CPC"
   ],
-  "body": "## कौन सा पद आपके लिए है\n- अनुभव नहीं है: Technical Assistant (70), Administrative Assistant (39) और Accounts & Audit Assistant (4)।\n- Hotel Management में Bachelor's Degree के साथ कोई Master's Degree भी है: Hospitality Assistant (7) में अनुभव नहीं चाहिए।\n- बाकी सभी पदों में 1 से 13 साल तक का अनुभव चाहिए। Notice में जहाँ Regular/Permanent लिखा है, वहाँ उसी तरह की नौकरी गिनी जाएगी।\n- सिर्फ 10th या 12th पास के लिए कोई पद नहीं है।\n- Technical Assistant में SC के 14 और OBC के 14 पद हैं, ST के 4 और EWS के 3।\n## Qualification की बारीक शर्तें\n- Technical Assistant, Junior Technical Officer और Technical Officer की Engineering शाखाएँ: Civil, Mechanical, Textiles, Biotechnology, Chemical, Biochemical, Electrical, Electronics, Communication, Instrumentation या Computer Science। इन तीन पदों में Diploma सिर्फ Technical Assistant और Junior Technical Officer के लिए चलेगा, और उसमें Applied Physics और Applied Chemistry भी मान्य हैं। Technical Officer के लिए Notice में Diploma का नाम नहीं है।\n- इन पदों में B.Sc. और M.Sc. के सामने Physics और Chemistry लिखा है। दूसरे विषय, जैसे Maths या Biology, का नाम Notice में नहीं है।\n- 55% अंक की शर्त में SC, ST, OBC, EWS या PwBD किसी को छूट नहीं है।\n- Graduation और Diploma कम से कम 3 साल का, और Post Graduation कम से कम 2 साल का होना चाहिए।\n- अनुभव वही गिना जाएगा जो ज़रूरी Qualification पूरी करने के बाद का हो।\n- Qualification 22 जनवरी 2027 तक पूरी होनी चाहिए।\n- जिन्हें किसी सरकारी नौकरी से Dismiss किया गया है, वे नहीं भर सकते।\n## आरक्षण\n- जिस पद में आपके वर्ग की सीट नहीं है, वह ऊपर की Table में 0 से दिखेगा। UR के पद पर चयन में SC, ST, OBC या PwBD को मानकों की छूट नहीं मिलेगी।\n- 11 पद PwBD के लिए हैं और ये 200 के अंदर ही हैं। Superintending Engineer का एक ही पद है और वह PwBD के लिए आरक्षित है।\n- Blind, दोनों हाथों की Disability या Cerebral Palsy वालों को माँगने पर Scribe मिलेगा। Scribe Exam कराने वाली Agency ही देगी। दूसरी Disability वालों को Notice के Appendix-I या Appendix-II वाला Certificate देना होगा।\n## वेतन और नौकरी\n- Notice में रुपये नहीं, सिर्फ 7th CPC का Level लिखा है: Group C के पद Level 5, Group B के पद Level 6, Group A के पद Level 10 और Superintending Engineer Level 13। भत्ते IIT Delhi के नियम से अलग मिलेंगे।\n- ये सीधी भर्ती (Direct Recruitment) के पद हैं, Contract का ज़िक्र Notice में नहीं है। Retirement 60 साल पर और Medical Officer का 65 साल पर है।\n- काम IIT Delhi के किसी भी Campus में करना पड़ सकता है।\n- पदों की संख्या घट या बढ़ सकती है और भर्ती रद्द भी हो सकती है।\n- Exam में आने-जाने का किराया सिर्फ उन SC/ST उम्मीदवारों को मिलेगा जो पहले से सरकारी नौकरी में नहीं हैं।\n## सरकारी नौकरी वाले ध्यान दें\n- सरकारी, PSU या Autonomous संस्था में काम करने वालों को Form का Print और सारे कागज़ अपने विभाग के रास्ते (Through Proper Channel) Annexure-I के साथ भेजने हैं।\n- पता: Recruitment Cell, Room No. 207/C-7, Adjoining to Dy. Director (Ops)'s Office, IIT Delhi, Hauz Khas, New Delhi - 110016। सिर्फ Speed Post से, हाथ से नहीं लिया जाएगा। लिफाफे के ऊपर बड़े English अक्षरों में \"APPLICATION FOR THE POST OF\", पद का नाम और विज्ञापन का नंबर और तारीख लिखनी है।\n- Annexure-I वाला Certificate Form के साथ Upload करें, या Document की जाँच के समय दें।\n- बाकी लोगों को डाक से कुछ नहीं भेजना है।\n## मदद\n- Form में दिक्कत हो तो Helpdesk: 7353275333, सोमवार से शनिवार, सुबह 9 से शाम 6 बजे तक।",
-  "en": {
-    "title": "IIT Delhi Non-Academic Recruitment 2026: 200 posts, last date 22 January 2027",
-    "org": "Indian Institute of Technology Delhi (IIT Delhi)",
-    "lead": "IIT Delhi has 200 posts for work other than teaching. People without experience can apply for 113 of them: Technical Assistant 70, Administrative Assistant 39 and Accounts & Audit Assistant 4. For these the age limit is 30 years, and you need at least 55% marks in the degree or diploma. SC, ST and OBC get no relaxation in this marks condition either. The last date for both the form and the fee is 22 January 2027, 11:55 pm.",
-    "points": [
-      "There are 25 different posts; the biggest are Technical Assistant 70, Administrative Assistant 39 and Junior Technical Officer 26. No experience is needed for Technical Assistant, Administrative Assistant and Accounts & Audit Assistant. All the others need 1 to 13 years, except Hospitality Assistant if you have any Master's degree along with a Bachelor's degree in Hotel Management. There is no post for people who have passed only 10th or 12th.",
-      "Administrative Assistant: a degree in any subject. Accounts & Audit Assistant: B.Com or equivalent. Technical Assistant: B.Sc. (Physics/Chemistry), B.Sc. Computer Science or BCA; or a diploma in Engineering/Applied Science; or B.E./B.Tech/AMIE; or M.Sc. (Physics/Chemistry), M.Sc. Computer Science or MCA. For this post the notice does not name other B.Sc. or M.Sc. subjects, such as Maths or Biology.",
-      "Engineering branches for Technical Assistant, Junior Technical Officer and Technical Officer: Civil, Mechanical, Textiles, Biotechnology, Chemical, Biochemical, Electrical, Electronics, Communication, Instrumentation or Computer Science. Of these three posts, a diploma is accepted only for Technical Assistant and Junior Technical Officer, and there Applied Physics and Applied Chemistry are accepted too. For Technical Officer the notice names no diploma.",
-      "Every degree and diploma needs at least 55% marks, with no relaxation for SC, ST, OBC, EWS or PwBD. Only for Medical Officer is this condition not written. Graduation and diploma must be of at least 3 years, and post-graduation of at least 2 years. The qualification must be complete by 22 January 2027, and only experience gained after completing it is counted. People dismissed from a government job cannot apply.",
-      "Hospitality Assistant: Bachelor's degree in Hotel Management and 1 year of experience. Assistant (Caretaking): the same degree and 2 years. Library Information Assistant: M.Lib.Sc./MLISc, or any Master's degree with B.Lib.Sc./BLISc, and 1 year in a good library. Security Inspector: any degree, a strong body and 4 years in Watch and Ward; ex-servicemen of Supervisor level with an arms licence and 8 years of service get preference.",
-      "Junior Technical Officer: 1 year of experience with M.Sc. (Physics/Chemistry), M.Sc. Computer Science, MCA or B.E./B.Tech/AMIE; or 3 years with B.Sc. (Physics/Chemistry), B.Sc. Computer Science, BCA or a diploma. Both must be in a regular/permanent job. Junior Engineer (Civil): a Bachelor's degree in Civil Engineering or equivalent and 2 years; the notice does not name a diploma. For the other posts, see the table on this page.",
-      "Age is counted on 22 January 2027. Up to 30 years: Technical Assistant, Administrative Assistant, Accounts & Audit Assistant, Library Information Assistant, Hospitality Assistant, Assistant (Caretaking) and Security Inspector. Up to 35: all Level 6 posts, such as Junior Technical Officer and Junior Engineer (Civil). Up to 45: all Level 10 posts, such as Technical Officer. Up to 55: only Superintending Engineer. The notice gives no minimum age.",
-      "The notice does not say how many years of age relaxation SC, ST and OBC get; it only names the rules of the Government of India and the IIT Delhi Recruitment Rules 2022. PwBD (40% or more) get age relaxation even if the post is not reserved, if that post is accepted as suitable for their disability. Ex-servicemen get it by the rules of the Government of India. 11 of the 200 posts are for PwBD, among them the only Superintending Engineer post.",
-      "Fee: ₹1,500 for General, OBC and EWS, which is ₹750 application fee and ₹750 processing fee. SC, ST, PwBD, women, ex-servicemen and regular employees of IIT Delhi pay ₹750, because everybody has to pay the processing fee. Each post needs its own form and its own fee; of several forms for the same post, only the last counts. The fee is never returned, and it cannot be paid after 22 January, even if a payment got stuck.",
-      "First the forms are shortlisted from what you fill in. If too many forms come, IIT Delhi can raise the shortlisting condition. The list of accepted and rejected forms comes on its website with reasons; if yours is rejected, you can object within 5 days, only online. You must come yourself to every stage and bring original certificates for the document check. Getting an admit card does not mean that your qualification has been accepted.",
-      "The notice names Tier-I, Tier-II and Tier-III for the exam, but gives no date and does not say which post has which tier, the marks or the syllabus. These are in a separate file, \"Revised Scheme of Examination and Syllabus\", linked on the IIT Delhi Jobs Page and in point 25 of the notice. Pay is given only as Levels, not in rupees: Group C Level 5, Group B Level 6, Group A Level 10 and Superintending Engineer Level 13.",
-      "On the IIT Delhi Jobs Page, find advertisement Rectt./03/2026(DR) under Non-Academic Staff and press \"Click here to Apply Online\". The form opens on cdn.digialm.com. Register, confirm the OTP, log in, fill the four parts, submit and pay online. Name, post, mobile number and e-mail cannot be changed after registration, and nothing can be changed after Submit. If you see \"Payment is Pending\", log in again and pay by 22 January.",
-      "Photo: recent, white background, 3.5 cm wide and 4.5 cm high, 200 dpi, JPG/JPEG, 100 to 200 KB. Signature: JPG/JPEG, 80 to 150 KB. Certificates: self-signed, each 100 KB to 1 MB, JPG, JPEG or PDF. Your caste (SC, ST, OBC) must be in the central list for the state. OBC (Non-Creamy Layer) and EWS certificates must be made between 1 April 2026 and 31 March 2027 (EWS for 2026-27, on the income of 2025-26); if not, you are counted as General (UR).",
-      "If you work in a government, PSU or autonomous body, send the form print and papers through your department with Annexure-I, only by Speed Post, to Recruitment Cell, Room No. 207/C-7, Adjoining to Dy. Director (Ops)'s Office, IIT Delhi, Hauz Khas, New Delhi - 110016, to reach by 11 February 2027 (last date + 20 days by our count). On the envelope: \"APPLICATION FOR THE POST OF\", post, advertisement number and date. Others send nothing by post."
-    ]
-  },
+  "body": "## Which post is for you\n- No experience: Technical Assistant (70), Administrative Assistant (39) and Accounts & Audit Assistant (4).\n- If you have any Master's degree along with a Bachelor's degree in Hotel Management: no experience is needed for Hospitality Assistant (7).\n- All the other posts need 1 to 13 years of experience. Where the notice says regular/permanent, only that kind of job is counted.\n- There is no post for people who have passed only 10th or 12th.\n- Technical Assistant has 14 posts for SC and 14 for OBC, 4 for ST and 3 for EWS.\n## Fine points of the qualification\n- Engineering branches for Technical Assistant, Junior Technical Officer and Technical Officer: Civil, Mechanical, Textiles, Biotechnology, Chemical, Biochemical, Electrical, Electronics, Communication, Instrumentation or Computer Science. Of these three posts, a Diploma is accepted only for Technical Assistant and Junior Technical Officer, and there Applied Physics and Applied Chemistry are accepted too. For Technical Officer the notice does not name a Diploma.\n- For these posts, Physics and Chemistry are written next to B.Sc. and M.Sc. The notice does not name other subjects, such as Maths or Biology.\n- There is no relaxation in the 55% marks condition for anyone, SC, ST, OBC, EWS or PwBD.\n- Graduation and Diploma must be of at least 3 years, and Post Graduation of at least 2 years.\n- Only experience gained after completing the required qualification is counted.\n- The qualification must be complete by 22 January 2027.\n- People who were dismissed from any government job cannot apply.\n## Reservation\n- If a post has no seat for your category, the table above shows 0. In selection on a UR post, SC, ST, OBC or PwBD get no relaxation of the standards.\n- 11 posts are for PwBD, and they are within the 200. Superintending Engineer has only one post, and it is reserved for PwBD.\n- People who are blind, or have a disability of both hands or cerebral palsy, get a scribe if they ask for one. Only the agency that holds the exam gives the scribe. People with other disabilities have to give the certificate in Appendix-I or Appendix-II of the notice.\n## Pay and job\n- The notice gives no rupees, only the 7th CPC level: Group C posts Level 5, Group B posts Level 6, Group A posts Level 10 and Superintending Engineer Level 13. Allowances are separate, by the rules of IIT Delhi.\n- These are direct recruitment posts; the notice does not mention a contract. Retirement is at 60 years, and at 65 years for Medical Officer.\n- You may have to work at any campus of IIT Delhi.\n- The number of posts can go up or down, and the recruitment can also be cancelled.\n- Travel fare for the exam is given only to those SC/ST candidates who are not already in a government job.\n## Note for people in a government job\n- People who work in a government, PSU or autonomous body must send the print of the form and all papers through their department (Through Proper Channel) with Annexure-I.\n- Address: Recruitment Cell, Room No. 207/C-7, Adjoining to Dy. Director (Ops)'s Office, IIT Delhi, Hauz Khas, New Delhi - 110016. Only by Speed Post; it is not taken by hand. On the envelope write in big English letters \"APPLICATION FOR THE POST OF\", the name of the post and the number and date of the advertisement.\n- Upload the certificate in Annexure-I with the form, or give it at the document check.\n- Other people do not have to send anything by post.\n## Help\n- If you have trouble with the form, the helpdesk is 7353275333, Monday to Saturday, 9 am to 6 pm.",
   "links": [
     {
       "kind": "apply",
-      "label": "IIT Delhi का Jobs Page: यहीं \"Click here to Apply Online\" है",
+      "label": "IIT Delhi Jobs page: \"Click here to Apply Online\" is here",
       "url": "https://home.iitd.ac.in/jobs-iitd/index.php",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "सीधे Online Form: Register और Login (TCS की Website, पता Notice में छपा है)",
+      "label": "Direct online form: register and login (TCS website; the address is printed in the notice)",
       "url": "https://cdn.digialm.com/EForms/configuredHtml/33192/103304/AamJuNu8JDERdVBIbc/Index.html",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, 18 Page (PDF, English)",
+      "label": "Full notice, 18 pages (PDF, English)",
       "url": "https://home.iitd.ac.in/jobs-iitd/uploads/Advt.%20No.%20Rectt.03.2026(DR)%20dated%2023.12.2026.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Form कैसे भरें (PDF, English)",
+      "label": "How to fill the form (PDF, English)",
       "url": "https://g03.tcsion.com/per/g03/pub/726/EForms/image/ImageDocUpload/71161/8/5101581061.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "Exam का तरीका और Syllabus: Jobs Page पर \"Revised Scheme of Examination and Syllabus\" के नीचे \"Click here\"",
+      "label": "Exam pattern and syllabus: \"Click here\" below \"Revised Scheme of Examination and Syllabus\" on the Jobs page",
       "url": "https://home.iitd.ac.in/jobs-iitd/index.php",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "IIT Delhi की RTI Website: Menu के Recruitment Rules में RR - 2022",
+      "label": "RTI website of IIT Delhi: RR - 2022 under Recruitment Rules in the menu",
       "url": "https://rti.iitd.ac.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "बिना अनुभव के किन पदों पर भर सकते हैं?",
-      "a": "Technical Assistant (70 पद), Administrative Assistant (39 पद) और Accounts & Audit Assistant (4 पद)। Hospitality Assistant में भी, अगर Hotel Management की Bachelor's Degree के साथ कोई Master's Degree है। बाकी पदों में अनुभव ज़रूरी है।"
+      "q": "Which posts can I apply for without experience?",
+      "a": "Technical Assistant (70 posts), Administrative Assistant (39 posts) and Accounts & Audit Assistant (4 posts). Also Hospitality Assistant, if you have any Master's degree along with a Bachelor's degree in Hotel Management. Experience is required for the other posts."
     },
     {
-      "q": "SC, ST या OBC को 55% अंक में छूट मिलेगी?",
-      "a": "नहीं। Notice में साफ लिखा है कि Qualification और कम से कम अंकों में किसी आरक्षित वर्ग को छूट नहीं है।"
+      "q": "Do SC, ST or OBC get relaxation in the 55% marks?",
+      "a": "No. The notice clearly says that no reserved category gets relaxation in the qualification and the minimum marks."
     },
     {
-      "q": "एक से ज़्यादा पद के लिए भर सकते हैं?",
-      "a": "हाँ, पर हर पद का अलग Form और अलग Fee लगेगी। एक ही पद के लिए कई Form भरे तो सबसे बाद वाला गिना जाएगा, और पहले वाली Fee वापस नहीं होगी।"
+      "q": "Can I apply for more than one post?",
+      "a": "Yes, but each post needs its own form and its own fee. If you fill several forms for the same post, the last one counts, and the earlier fee is not returned."
     },
     {
-      "q": "महिलाओं और SC/ST की Fee पूरी माफ है?",
-      "a": "नहीं। Application Fee माफ है, पर ₹750 Processing Fee देनी है। General, OBC और EWS के पुरुषों को ₹1,500 देने हैं।"
+      "q": "Is the whole fee waived for women and SC/ST?",
+      "a": "No. The application fee is waived, but they have to pay the ₹750 processing fee. Men of General, OBC and EWS have to pay ₹1,500."
     },
     {
-      "q": "Exam कब होगा और उसमें क्या आएगा?",
-      "a": "तारीख Notice में नहीं दी गई। Exam का तरीका और Syllabus IIT Delhi ने अलग फाइल में रखा है, उसका Link Jobs Page पर और Notice के Point 25 में है। नई सूचना IIT Delhi के Jobs Page पर आएगी।"
+      "q": "When is the exam and what comes in it?",
+      "a": "The notice gives no date. IIT Delhi has put the exam pattern and syllabus in a separate file; its link is on the Jobs page and in point 25 of the notice. New information will come on the IIT Delhi Jobs page."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "IIT Delhi का Notice, Rectt./03/2026(DR)",
+      "name": "IIT Delhi notice, Rectt./03/2026(DR)",
       "url": "https://home.iitd.ac.in/jobs-iitd/uploads/Advt.%20No.%20Rectt.03.2026(DR)%20dated%2023.12.2026.pdf",
       "date": "2026-12-23"
     },
     {
-      "name": "IIT Delhi का Jobs Page (Form खुलने और बंद होने का समय)",
+      "name": "IIT Delhi Jobs page (opening and closing time of the form)",
       "url": "https://home.iitd.ac.in/jobs-iitd/index.php"
     },
     {
-      "name": "Form भरने के निर्देश (Photo, Signature और Fee के चरण)",
+      "name": "Instructions for filling the form (steps for photo, signature and fee)",
       "url": "https://g03.tcsion.com/per/g03/pub/726/EForms/image/ImageDocUpload/71161/8/5101581061.pdf"
     }
   ],
@@ -732,7 +711,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "Technical Officer के लिए Notice में Diploma का नाम नहीं है, यह ठीक किया।"
+      "text": "Corrected: the notice does not name a Diploma for Technical Officer."
     }
   ],
   "publishedOn": "2026-12-28"

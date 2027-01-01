@@ -1,38 +1,32 @@
-# Copyright | हमारा हक और हटाने का अनुरोध
-> हमारी सामग्री, सरकारी सामग्री और Copyright की शिकायत का तरीका।
+# Copyright
+> Our content, government content and how to make a copyright complaint.
 
-**आखिरी बदलाव:** {{policyDate}}
+**Last change:** {{policyDate}}
 
-## हमारा क्या है
+## What is ours
 
-इस Website के लेख, सजावट, Logo और प्रोग्राम {{name}} के हैं। तारीख, Fee और पद संख्या जैसे तथ्यों पर हम हक नहीं जताते।
+The articles, design, logo and program of this website belong to {{name}}. We claim no right over facts such as dates, fees and the number of posts.
 
-## दूसरों का क्या है
+## What belongs to others
 
-आधिकारिक Notice, Logo और दस्तावेज़ संबंधित विभाग के हैं। हम उनकी कॉपी अपने Server पर रखने के बजाय आधिकारिक साइट का Link देते हैं।
+Official notices, logos and documents belong to the department concerned. Instead of keeping copies of them on our server, we link to the official site.
 
-## नई भर्ती की जानकारी हम कैसे लिखते हैं
+## How we write about a new recruitment
 
-नई भर्ती की खबर हमें कहीं से भी पता चल सकती है, पर हम किसी दूसरी Website का लेख, सूची या तस्वीर नहीं उतारते। तारीख, पद और Qualification सरकारी Notice खोलकर पढ़ते हैं और अपने शब्दों में लिखते हैं। जो Notice नहीं खुलता या जिसकी साइट मशीन से पढ़ने को मना करती है, वह भर्ती हम नहीं जोड़ते।
+We may hear of a new recruitment anywhere, but we do not copy articles, lists or pictures from any other website. We open the government notice, read the dates, posts and qualification there, and write them in our own words. If a notice does not open, or its site does not allow reading by machine, we do not add that recruitment.
 
-## Copyright की शिकायत
+## Copyright complaint
 
-आपको लगता है कि किसी Page पर आपकी रचना बिना अनुमति के है, तो {{grievanceEmail}} पर ये बातें लिखें:
+If you think that a page has your work without permission, write these points to {{grievanceEmail}}:
 
-1. आपका नाम, पता, ईमेल और फोन
-2. आपकी कौन-सी रचना है और आप उसके मालिक हैं, इसका सबूत
-3. हमारे Page का पूरा Link
-4. यह इस्तेमाल Copyright का उल्लंघन क्यों है और किसी छूट में क्यों नहीं आता
-5. यह वचन कि 21 दिन में अदालत का आदेश नहीं मिला तो Page वापस लाया जा सकता है
+1. Your name, address, email and phone
+2. Which work is yours, and proof that you own it
+3. The full link of our page
+4. Why this use infringes copyright and why it does not fall under any exception
+5. A statement that the page can be brought back if no court order is received within 21 days
 
-## हम क्या करेंगे
+## What we will do
 
-- 24 घंटे में शिकायत मिलने की सूचना देंगे।
-- शिकायत सही लगने पर 36 घंटे में सामग्री हटा देंगे या बंद कर देंगे।
-- शिकायत गलत लगने पर कारण बताएँगे।
-
-## In English
-
-We may hear of a new recruitment anywhere, but we do not copy articles, lists or pictures from other websites: dates, posts and qualifications are read in the official notice and written in our own words.
-
-To report copyright infringement, write to {{grievanceEmail}} with your contact details, proof of ownership, the exact page address on {{host}} and the reason the use is not permitted. We acknowledge complaints within 24 hours and remove or disable material within 36 hours when the complaint is well founded.
+- We confirm within 24 hours that we got the complaint.
+- If the complaint seems right, we remove or disable the material within 36 hours.
+- If the complaint seems wrong, we give the reason.

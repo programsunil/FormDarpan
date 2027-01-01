@@ -9,7 +9,7 @@ import { sandbox, post, TODAY } from './helpers.mjs';
 import { visit, LISTS } from './phone.mjs';
 
 const add = (n) => new Date(Date.parse(TODAY) + n * 864e5).toISOString().slice(0, 10);
-const row = (id, o = {}) => ({ id, org: 'Test Office', orgHi: 'जाँच विभाग', title: 'Helper ' + id, titleHi: 'सहायिका', posts: 5, state: 'bihar', quals: ['10th'], kind: 'regular', mode: 'offline', applyStart: '', applyEnd: add(9), notice: 'https://a.gov.in/' + id + '.pdf', checkedOn: TODAY, ...o });
+const row = (id, o = {}) => ({ id, org: 'Test Office', title: 'Helper ' + id, posts: 5, state: 'bihar', quals: ['10th'], kind: 'regular', mode: 'offline', applyStart: '', applyEnd: add(9), notice: 'https://a.gov.in/' + id + '.pdf', checkedOn: TODAY, ...o });
 const LIST = 'sabhi-bharti/index.html', ids = (d) => [...d.querySelectorAll('#rows>li')].map((x) => x.id.slice(2)).sort();
 /** What a finger does: calls the listeners of our scripts and waits for the list. */
 const fire = async (el, name) => { for (const f of el.on[name] ?? []) f({ target: el, preventDefault() {} }); await new Promise((r) => { setTimeout(r, 20); }); };
@@ -17,7 +17,7 @@ const made = (t) => build({ root: sandbox(t, { posts: [post()] }), write: false,
 
 test('the filter of last time is offered, not set; a press sets it, and clearing forgets it', async (t) => {
   const files = made(t), store = { 'fd-filter': JSON.stringify({ s: 'bihar', e: '10th', all: 1 }) }, d = await visit(files, LIST, TODAY, '', LISTS, store), bar = d.querySelector('#again');
-  assert.equal(bar.hidden, false); assert.match(bar.textContent, /Bihar.*10th पास/); assert.equal(d.querySelector('#f').state.value, '', 'nothing is filtered yet');
+  assert.equal(bar.hidden, false); assert.match(bar.textContent, /Bihar.*10th passed/); assert.equal(d.querySelector('#f').state.value, '', 'nothing is filtered yet');
   await fire(bar.querySelector('button'), 'click'); assert.deepEqual(ids(d), ['aaj', 'purani']); assert.equal(bar.hidden, true);
   await fire(d.querySelector('#clear'), 'click'); assert.equal(store['fd-filter'], undefined);
   for (const bad of ['{"s":"<b>","e":"x"}', 'null', '[', '{}']) assert.equal((await visit(files, LIST, TODAY, '', LISTS, { 'fd-filter': bad })).querySelector('#again').hidden, true, bad);
@@ -37,7 +37,7 @@ test('new since the last visit: nothing on the first day, a mark afterwards, the
 });
 
 test('the condition of the state: shown in the row, kept in the search file and the Excel table, and it can be hidden', async (t) => {
-  const files = made(t), html = files.get(LIST).toString(), li = /<li id="v-aaj"[\s\S]*?<\/li>/.exec(html)[0]; assert.match(li, /<b class="k rule">राज्य की शर्त<\/b>/); assert.equal(html.match(/class="k rule"/g).length, 1);
+  const files = made(t), html = files.get(LIST).toString(), li = /<li id="v-aaj"[\s\S]*?<\/li>/.exec(html)[0]; assert.match(li, /<b class="k rule">State condition<\/b>/); assert.equal(html.match(/class="k rule"/g).length, 1);
   assert.deepEqual(ids(await visit(files, LIST, TODAY, '#anyone=1', LISTS, {})).includes('aaj'), false); assert.equal(ids(await visit(files, LIST, TODAY, '#state=bihar', LISTS, {})).includes('aaj'), true);
   const v = cleanVacancy(row('x', { local: true })); assert.equal(packed(v, TODAY).v, 1); assert.equal(cleanVacancy(row('x', { local: 'yes' })).local, false);
   assert.equal(readTable(toCsv([v])).rows[0].row.local, true); assert.equal(readTable(toCsv([cleanVacancy(row('x'))])).rows[0].row.local, false);

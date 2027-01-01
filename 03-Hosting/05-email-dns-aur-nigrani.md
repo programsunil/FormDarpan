@@ -1,56 +1,56 @@
-# कदम 4: ईमेल की सुरक्षा, DNS और निगरानी
+# Step 4: Email Security, DNS And Monitoring
 
-यह [कदम 2](02-site-live-karne-ke-kadam.md) पूरा होने के बाद का काम है। करीब 40 मिनट, खर्च ₹0। ये सब आपके खातों में हैं, इसलिए आप ही करेंगे।
+This Is Work For After [Step 2](02-site-live-karne-ke-kadam.md) Is Complete. About 40 Minutes, Cost ₹0. All These Are In Your Accounts, So Only You Will Do It.
 
-**साइट Hostinger पर हो तो:** नीचे के Cloudflare वाले बटन, Email Routing की बातें और "से कुछ नहीं भेजते" वाली बात आप पर लागू नहीं होती, क्योंकि आप उसी मेलबॉक्स से जवाब देंगे। वहाँ मेल वाले हिस्से में डोमेन की *Domain settings* खोलें और देखें कि MX, SPF, DKIM और DMARC चारों ठीक दिखें ([Hostinger के कदम](06-hostinger-ke-kadam.md), कदम 20)। DKIM ठीक दिखने से पहले DMARC में `p=reject` न लिखें, नहीं तो आपके अपने जवाब रुक सकते हैं।
+**If The Site Is On Hostinger:** The Cloudflare Buttons Below, The Points About Email Routing And The "We Send Nothing From It" Point Do Not Apply To You, Because You Will Reply From That Same Mailbox. There, In The Mail Part, Open The Domain's *Domain Settings* And Check That MX, SPF, DKIM And DMARC All Four Show Fine ([Hostinger's Steps](06-hostinger-ke-kadam.md), Step 20). Do Not Write `p=reject` In DMARC Before DKIM Shows Fine, Otherwise Your Own Replies Can Be Blocked.
 
-## 1. कोई आपके नाम से नकली ईमेल न भेजे
+## 1. Nobody Should Send Fake Email In Your Name
 
-ऐसा न करने पर कोई भी `contact@formdarpan.com` बनकर लोगों से पैसे माँग सकता है। Cloudflare का DNS खोलकर तीन चीज़ें देखें:
+If You Do Not Do This, Anyone Can Pose As `contact@formdarpan.com` And Ask People For Money. Open Cloudflare's DNS And Look At Three Things:
 
-| नाम | कहाँ | क्या होना चाहिए |
+| Name | Where | What Should Be There |
 |---|---|---|
-| SPF | Type `TXT`, Name `@` | `v=spf1` से शुरू होने वाली **एक ही** लाइन। Email Routing इसे खुद डालता है। दूसरी कभी न बनाएँ |
-| DKIM | Name में `_domainkey` | यह भी Email Routing खुद डालता है |
-| DMARC | Type `TXT`, Name `_dmarc` | यह आपको डालना है, नीचे देखें |
+| SPF | Type `TXT`, Name `@` | **Only One** Line Starting With `v=spf1`. Email Routing Puts It Itself. Never Make A Second |
+| DKIM | `_domainkey` In Name | Email Routing Puts This Too By Itself |
+| DMARC | Type `TXT`, Name `_dmarc` | You Have To Put This, See Below |
 
-**DMARC तीन चरण में:**
+**DMARC In Three Stages:**
 
-1. पहले दिन `v=DMARC1; p=none; rua=mailto:contact@formdarpan.com` डालें। इससे कुछ रुकता नहीं, सिर्फ रिपोर्ट आती है। (Cloudflare में **Email → DMARC Management** चालू करें तो वह रिपोर्ट को पढ़ने लायक बनाकर दिखाता है और rua वाला पता खुद देता है।)
-2. चार हफ्ते बाद, रिपोर्ट में कोई अपना भेजने वाला न छूटा हो तो `p=quarantine` करें। नकली चिट्ठी स्पैम में जाएगी।
-3. और चार हफ्ते बाद `p=reject` करें। नकली चिट्ठी पहुँचेगी ही नहीं।
+1. On The First Day Put `v=DMARC1; p=none; rua=mailto:contact@formdarpan.com`. This Blocks Nothing, Only A Report Comes. (If You Turn On **Email → DMARC Management** In Cloudflare, It Shows The Report In A Readable Form And Gives The Rua Address Itself.)
+2. After Four Weeks, If No Sender Of Your Own Has Been Left Out In The Report, Make It `p=quarantine`. A Fake Letter Will Go To Spam.
+3. After Four More Weeks Make It `p=reject`. A Fake Letter Will Not Arrive At All.
 
-हम `contact@formdarpan.com` **से** कुछ नहीं भेजते, सिर्फ पाते हैं। इसलिए कड़ा नियम लगाने से हमारा कुछ नहीं रुकता। आगे न्यूज़लेटर शुरू करें तो पहले उसकी कंपनी को SPF और DKIM में जोड़ें।
+We Do Not Send Anything **From** `contact@formdarpan.com`, We Only Receive. So Putting A Strict Rule Stops Nothing Of Ours. If You Start A Newsletter Later, First Add Its Company To SPF And DKIM.
 
-**चिट्ठी न पहुँचे तो:** Email Routing के **Activity log** में देखें कि वह आई थी या नहीं, फिर अपने स्पैम फ़ोल्डर में। **कोई शिकायत करे कि आपके नाम से ठगी वाली चिट्ठी आई:** उससे चिट्ठी के पूरे header माँगें (यानी चिट्ठी किस रास्ते से आई, उसका ब्योरा; Gmail में कंप्यूटर पर **तीन बिंदु → Show original**, [Google की गाइड](https://support.google.com/mail/answer/29436?hl=en)), जिस कंपनी के सर्वर से वह भेजी गई उसे बताएँ, और साइट पर सूचना लगाएँ।
+**If A Letter Does Not Arrive:** Look In Email Routing's **Activity Log** Whether It Came Or Not, Then In Your Spam Folder. **If Someone Complains That A Cheating Letter Came In Your Name:** Ask Them For The Full Headers Of The Letter (That Is, Details Of The Route The Letter Came By; In Gmail On A Computer **Three Dots → Show Original**, [Google's Guide](https://support.google.com/mail/answer/29436?hl=en)), Tell The Company From Whose Server It Was Sent, And Put A Notice On The Site.
 
-## 2. DNS बदलने से पहले
+## 2. Before Changing DNS
 
-- **DNS → Records → Import and Export → Export** दबाकर फ़ाइल USB में रखें। हर बदलाव से पहले दोबारा। गलती हो तो यही फ़ाइल वापस डालनी है।
-- एक बार में एक ही बदलाव करें और साइट खोलकर देखें।
-- **DNSSEC** चालू हो और डोमेन दूसरी कंपनी में ले जाना हो, तो **पहले DNSSEC बंद करें और दो दिन रुकें**। Cloudflare ज़्यादातर डोमेन के लिए 24 से 48 घंटे बताता है ([गाइड](https://developers.cloudflare.com/dns/dnssec/))। नहीं तो साइट बहुत लोगों के लिए बंद हो सकती है।
+- Press **DNS → Records → Import And Export → Export** And Keep The File On A USB. Again Before Every Change. If There Is A Mistake, This Same File Has To Be Put Back.
+- Make Only One Change At A Time And Open The Site And Look.
+- If **DNSSEC** Is On And The Domain Has To Be Moved To Another Company, **First Turn DNSSEC Off And Wait Two Days**. Cloudflare Says 24 To 48 Hours For Most Domains ([Guide](https://developers.cloudflare.com/dns/dnssec/)). Otherwise The Site Can Be Down For Many People.
 
-## 3. साइट बंद हो तो फोन पर सूचना
+## 3. Notification On The Phone If The Site Is Down
 
-पूरा तरीका यहाँ है: [साइट बंद होने की घंटी](03-live-hone-ke-baad.md)। उसे इसी दिन लगा लें।
+The Full Method Is Here: [Site-Down Alarm](03-live-hone-ke-baad.md). Set It Up This Same Day.
 
-## 4. कितना चालू रहना चाहिए, और कब क्या करें
+## 4. How Long It Should Stay Up, And What To Do When
 
-| क्या | लक्ष्य |
+| What | Target |
 |---|---|
-| महीने में साइट चालू | 99.5% (बंद रहना 3 घंटे 40 मिनट से कम) |
-| "लाइव साइट जाँचें" में गड़बड़ | शून्य |
-| फोन पर होम पेज दिखना | 3 सेकंड के अंदर |
+| Site Up In A Month | 99.5% (Down Time Less Than 3 Hours 40 Minutes) |
+| Problems In "Check Live Site" | Zero |
+| Home Page Showing On A Phone | Within 3 Seconds |
 
-| साइट बंद हुए कितनी देर | क्या करें |
+| How Long The Site Has Been Down | What To Do |
 |---|---|
-| 5 मिनट | मोबाइल डेटा से खुद खोलें, cloudflarestatus.com देखें |
-| 30 मिनट | हाल में कुछ भेजा था तो पुराना रूप वापस लाएँ |
-| 2 घंटे | चैनल पर बताएँ, और आज बंद होने वाली भर्तियों के सरकारी लिंक वहीं दें |
-| पेज में कुछ अनजान दिखे | समय न देखें, तुरंत [हैक वाले कदम](../06-Security/03-hack-ho-jaye-to.md) |
+| 5 Minutes | Open It Yourself With Mobile Data, Look At cloudflarestatus.com |
+| 30 Minutes | If You Sent Something Recently, Bring Back The Old Version |
+| 2 Hours | Tell On The Channel, And Give There The Government Links Of Recruitments Closing Today |
+| Something Unknown Shows On The Page | Do Not Look At The Time, At Once The [Hack Steps](../06-Security/03-hack-ho-jaye-to.md) |
 
-## 5. डोमेन और पैसे की याद
+## 5. Reminders For Domain And Money
 
-- [ ] फोन के कैलेंडर में डोमेन की आखिरी तारीख से **60, 30 और 7 दिन पहले** की याद। Cloudflare के ईमेल पर अकेले भरोसा न करें
-- [ ] Auto-renew चालू, और कार्ड की आखिरी तारीख भी कैलेंडर में
-- [ ] Cloudflare में कोई पैसे वाली योजना लें तो उसी दिन **Alerts → Platform Notifications** में **Usage Based Billing** की सूचना चालू करें, और कार्ड पर महीने की सीमा लगाएँ
+- [ ] Reminders In The Phone Calendar **60, 30 And 7 Days Before** The Last Date Of The Domain. Do Not Trust Cloudflare's Email Alone
+- [ ] Auto-Renew On, And The Card's Last Date In The Calendar Too
+- [ ] If You Take Any Paid Plan In Cloudflare, That Same Day Turn On The **Usage Based Billing** Notification In **Alerts → Platform Notifications**, And Set A Monthly Limit On The Card

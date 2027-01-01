@@ -1,69 +1,69 @@
-# खातों की सूची: कौन सी चाबी किसके पास
+# List Of Accounts: Which Key Is With Whom
 
-**यह सूची आप भरेंगे।** इसका काम एक ही है: कल कोई मदद करने वाला चला जाए, फोन खो जाए या कोई खाता बंद हो जाए, तब भी साइट आपके हाथ में रहे।
+**You Will Fill In This List.** It Has Only One Job: If Some Helper Leaves Tomorrow, The Phone Is Lost Or An Account Is Closed, The Site Should Still Stay In Your Hands.
 
-> **यहाँ पासवर्ड, recovery code, PIN या OTP कभी न लिखें।** वे password manager में और कागज़ पर रहें। इस सूची में सिर्फ इतना लिखें कि वह चीज़ *कहाँ रखी है*।
+> **Never Write A Password, Recovery Code, PIN Or OTP Here.** They Should Stay In A Password Manager And On Paper. In This List Write Only *Where That Thing Is Kept*.
 
-## पहली सूची: लॉगिन
+## First List: Logins
 
-"कौन से ईमेल से" में पूरा पता न लिखें, सिर्फ इशारा लिखें, जैसे "गुप्त वाला" या पहले दो अक्षर।
+In "With Which Email" Do Not Write The Full Address, Only A Hint, Like "The Secret One" Or The First Two Letters.
 
-| खाता | किस काम का | किसके नाम | कौन से ईमेल से (इशारा) | दो-स्तर वाला लॉगिन | recovery code कहाँ रखा है | recovery फोन या ईमेल कब जाँचा |
+| Account | For What Work | In Whose Name | With Which Email (Hint) | Two-Step Login | Where The Recovery Code Is Kept | When The Recovery Phone Or Email Was Checked |
 |---|---|---|---|---|---|---|
-| गुप्त ईमेल | बाकी हर खाते की चाबी | आप | यही | [ ] | | |
-| चिट्ठी वाला ईमेल | पाठकों की चिट्ठियाँ यहीं आती हैं | आप | | [ ] | | |
-| डोमेन (Cloudflare Registrar) | साइट का नाम | आप | गुप्त वाला | [ ] | | |
-| Cloudflare (Pages, DNS, Email Routing) | साइट यहीं से खुलती है | आप | गुप्त वाला | [ ] | | |
-| Cloudflare Web Analytics | आने वालों की गिनती, चालू करें तभी | आप | ऊपर वाला खाता ही | वही | वही | वही |
-| GitHub | साइट के तैयार पेज | आप | गुप्त वाला | [ ] | | |
-| HetrixTools या UptimeRobot | साइट बंद होने की घंटी | आप | गुप्त वाला | [ ] | | |
-| Google (Search Console, AdSense) | खोज और कमाई | आप | गुप्त वाला | [ ] | | |
-| Telegram, WhatsApp, YouTube, Instagram, Facebook, X ([चुने हुए नाम](../03-Hosting/05-channel-aur-code.md)) | पाठकों को सूचना | आप, और एक भरोसेमंद दूसरा admin | फोन नंबर से | [ ] | | |
-| Microsoft खाता | Windows के अपडेट, डिस्क के ताले की चाबी | आप | | [ ] | | |
-| एडमिन पैनल | पोस्ट डालना, सिर्फ इसी कंप्यूटर पर | आप | ईमेल नहीं लगता | [ ] | | लागू नहीं |
+| Secret Email | The Key To All Other Accounts | You | This Itself | [ ] | | |
+| Letters Email | Readers' Letters Come Here | You | | [ ] | | |
+| Domain (Cloudflare Registrar) | Name Of The Site | You | The Secret One | [ ] | | |
+| Cloudflare (Pages, DNS, Email Routing) | The Site Opens From Here | You | The Secret One | [ ] | | |
+| Cloudflare Web Analytics | Count Of Visitors, Only When You Turn It On | You | The Account Above Itself | Same | Same | Same |
+| GitHub | Ready Pages Of The Site | You | The Secret One | [ ] | | |
+| HetrixTools Or UptimeRobot | Alarm For The Site Being Down | You | The Secret One | [ ] | | |
+| Google (Search Console, AdSense) | Search And Earning | You | The Secret One | [ ] | | |
+| Telegram, WhatsApp, YouTube, Instagram, Facebook, X ([Chosen Names](../03-Hosting/05-channel-aur-code.md)) | Information To Readers | You, And One Trusted Second Admin | By Phone Number | [ ] | | |
+| Microsoft Account | Windows Updates, Key Of The Disk Lock | You | | [ ] | | |
+| Admin Panel | Adding Posts, Only On This Computer | You | No Email Needed | [ ] | | Not Applicable |
 
-**गुप्त ईमेल सबसे ज़रूरी है।** वह हाथ से गया तो उससे जुड़े सारे खाते जा सकते हैं। उसमें recovery फोन और recovery ईमेल डालें, फिर किसी दूसरे फोन पर "पासवर्ड भूल गए" दबाकर देखें कि रास्ता सच में खुलता है। नया पासवर्ड बनाने की ज़रूरत नहीं, बस देखकर लौट आएँ। जिस दिन जाँचें, वह तारीख आखिरी खाने में लिखें।
+**The Secret Email Is The Most Important.** If It Goes Out Of Your Hands, All Accounts Linked To It Can Be Lost. Put A Recovery Phone And Recovery Email In It, Then Press "Forgot Password" On Another Phone And Check That The Way Really Opens. There Is No Need To Make A New Password, Just Look And Come Back. Write The Date On Which You Check In The Last Column.
 
-## दूसरी सूची: कब खत्म, और बंद हो जाए तो
+## Second List: When It Ends, And What If It Closes
 
-| चीज़ | कब खत्म या कब नया करना है | बंद या गुम हो जाए तो |
+| Thing | When It Ends Or When To Renew | If It Closes Or Is Lost |
 |---|---|---|
-| गुप्त ईमेल | खत्म नहीं होता, पर महीने में एक बार खोलें | सब खातों में दूसरा ईमेल डालना होगा |
-| `formdarpan.com` | खत्म होने की तारीख: ____________ [ ] auto-renew चालू [ ] कार्ड की तारीख देखी | Cloudflare Support। टिकट भेजा है तो case number: ____________ तारीख: ____________ |
-| `formdarpan.in` (लें तो) | खत्म होने की तारीख: ____________ [ ] auto-renew चालू | वही कंपनी जहाँ से लिया: ____________ |
-| भुगतान वाला कार्ड | कार्ड खत्म होने का महीना: ____________ (नंबर न लिखें) | डोमेन कंपनी में नया कार्ड डालें |
-| Cloudflare Pages | मुफ्त, खत्म नहीं होता | तैयार पेज किसी और होस्टिंग पर, नीचे देखें |
-| GitHub | मुफ्त, खत्म नहीं होता | नई जगह बनाकर फिर से भेज दें |
-| HetrixTools | मुफ्त, पर **90 दिन में एक बार लॉगिन ज़रूरी**। यह काम [महीने वाली सूची](../06-Security/02-niyamit-jaanch.md) में है | दूसरी सेवा लगाएँ ([कैसे](../03-Hosting/03-live-hone-ke-baad.md)) |
-| Windows 10 के सुरक्षा अपडेट (ESU) | 12 अक्टूबर 2027 | Windows 11 वाला कंप्यूटर |
-| एडमिन पैनल | खत्म नहीं होता | `6-password-bhool-gaye.bat` |
-| कोड का इतिहास (git) | इसी कंप्यूटर में है, इंटरनेट पर नहीं | USB वाली पूरी कॉपी में से वापस आता है |
-| USB पर पूरी कॉपी | **हर हफ्ते नई।** कहाँ रखी है: ____________ पासवर्ड वाला कागज़ कहाँ है: ____________ | दूसरी USB। साल में एक बार नई USB लें |
+| Secret Email | Does Not End, But Open It Once A Month | The Second Email Will Have To Be Put In All Accounts |
+| `formdarpan.com` | Expiry Date: ____________ [ ] Auto-Renew On [ ] Card Date Checked | Cloudflare Support. If A Ticket Has Been Sent, Case Number: ____________ Date: ____________ |
+| `formdarpan.in` (If Taken) | Expiry Date: ____________ [ ] Auto-Renew On | The Same Company It Was Taken From: ____________ |
+| Payment Card | Month The Card Expires: ____________ (Do Not Write The Number) | Put A New Card In The Domain Company |
+| Cloudflare Pages | Free, Does Not End | Ready Pages On Some Other Hosting, See Below |
+| GitHub | Free, Does Not End | Make A New Place And Send Again |
+| HetrixTools | Free, But **Login Once In 90 Days Is Necessary**. This Job Is In The [Monthly List](../06-Security/02-niyamit-jaanch.md) | Set Up Another Service ([How](../03-Hosting/03-live-hone-ke-baad.md)) |
+| Windows 10 Security Updates (ESU) | 12 October 2027 | A Computer With Windows 11 |
+| Admin Panel | Does Not End | `6-password-bhool-gaye.bat` |
+| History Of The Code (Git) | It Is On This Computer Only, Not On The Internet | Comes Back From The Full Copy On USB |
+| Full Copy On USB | **New Every Week.** Where It Is Kept: ____________ Where The Paper With The Password Is: ____________ | A Second USB. Take A New USB Once A Year |
 
-डेटाबेस और भुगतान का कोई खाता नहीं है, क्योंकि साइट में ये दोनों हैं ही नहीं।
+There Is No Database Or Payment Account, Because The Site Does Not Have These Two At All.
 
-**साल में दो बार** (जनवरी और जुलाई की पहली तारीख) यह पूरी सूची पढ़ें और हर खाते में एक बार लॉगिन करके देखें।
+**Twice A Year** (The First Day Of January And July) Read This Whole List And Log In Once To Every Account And Check.
 
-## चेतावनी सही आदमी तक पहुँचे
+## The Warning Should Reach The Right Person
 
-- [ ] **गुप्त ईमेल आपके फोन में जुड़ा हो और उसकी सूचना चालू हो।** डोमेन का नया न होना, अनजान लॉगिन, सर्टिफिकेट की गड़बड़ी: सबकी चिट्ठी वहीं आती है। फोन की सेटिंग में ऐसा करें कि लॉक स्क्रीन पर चिट्ठी के अंदर की बात न दिखे
-- [ ] साइट बंद होने की घंटी में **एक भरोसेमंद दूसरा आदमी** भी जुड़ा हो। उसे कोई पासवर्ड न दें, सिर्फ सूचना मिले
-- [ ] उस आदमी को पता हो कि घंटी बजे तो आपको फोन करना है
+- [ ] **The Secret Email Is Added To Your Phone And Its Notifications Are On.** Domain Not Renewed, Unknown Login, Certificate Problem: The Letter For All Of These Comes There. In The Phone Settings, Make Sure The Inside Of The Letter Does Not Show On The Lock Screen
+- [ ] **One Trusted Second Person** Is Also Added To The Site-Down Alarm. Give Them No Password, They Only Get The Notification
+- [ ] That Person Knows That If The Alarm Rings They Have To Phone You
 
-## किसी को मदद के लिए रखें तो
+## If You Keep Someone To Help
 
-1. अपना पासवर्ड कभी न दें। GitHub और Cloudflare में उसका **अलग नाम** जोड़ें और सिर्फ ज़रूरी अधिकार दें।
-2. काम खत्म होते ही उसका नाम हटाएँ, और जिस चीज़ की चाबी उसके पास थी वह बदलें।
-3. डोमेन कंपनी और सुरक्षित ईमेल में किसी को न जोड़ें।
+1. Never Give Your Password. Add Them Under A **Separate Name** In GitHub And Cloudflare And Give Only The Necessary Rights.
+2. As Soon As The Work Ends, Remove Their Name, And Change Whatever They Had The Key To.
+3. Do Not Add Anyone To The Domain Company And The Secure Email.
 
-## होस्टिंग बदलनी पड़े तो
+## If The Hosting Has To Be Changed
 
-साइट किसी एक कंपनी से बँधी नहीं है। `02-Website\live` में जाँची हुई पूरी साइट है और उसे कोई भी साधारण होस्टिंग चला सकती है। `dist` न डालें: वह सिर्फ आपके कंप्यूटर पर देखने के लिए है और उसकी सुरक्षा जाँच नहीं होती।
+The Site Is Not Tied To Any One Company. `02-Website\live` Has The Full Checked Site And Any Ordinary Hosting Can Run It. Do Not Upload `dist`: It Is Only For Viewing On Your Computer And It Is Not Security Checked.
 
-1. पैनल के **साइट बनाएँ और भेजें** में **लाइव भेजें** दबाएँ (GitHub न जुड़ा हो तो वहाँ **live फोल्डर तैयार करें** दिखेगा)। वह जाँच करके `live` नया बना देता है, चाहे आगे भेजना न हो पाए।
-2. नई होस्टिंग पर `live` के अंदर की सारी फाइलें डालें, सिर्फ `.git` फोल्डर छोड़कर। सुरक्षा के नियम दो रूप में साथ बनते हैं: `_headers` (Cloudflare और Netlify के लिए) और `.htaccess` (Apache और LiteSpeed वाली आम होस्टिंग के लिए)।
-3. नई जगह के टेस्ट वाले पते पर साइट खोलकर देखें।
-4. डोमेन की DNS सेटिंग में पता बदलें। पुरानी जगह दो दिन चालू रहने दें।
-5. एडमिन में **लाइव साइट जाँचें** दबाएँ।
+1. In The Panel's **Build And Send The Site** Press **Send Live** (If GitHub Is Not Connected, **Prepare The Live Folder** Will Show There). It Checks And Makes `live` New, Even If It Cannot Be Sent Further.
+2. Upload All Files Inside `live` To The New Hosting, Leaving Out Only The `.git` Folder. The Security Rules Are Made Together In Two Forms: `_headers` (For Cloudflare And Netlify) And `.htaccess` (For Common Hosting With Apache And LiteSpeed).
+3. Open The Site At The Test Address Of The New Place And Look.
+4. Change The Address In The DNS Settings Of The Domain. Let The Old Place Stay On For Two Days.
+5. In The Admin Press **Check Live Site**.
 
-डोमेन दूसरी कंपनी में ले जाना हो तो पहले transfer lock खोलना और auth code लेना पड़ता है। खरीदने, पिछली बार ले जाने या मालिक की जानकारी बदलने के 60 दिन के अंदर यह नहीं होता ([Cloudflare की गाइड](https://developers.cloudflare.com/registrar/account-options/transfer-out-from-cloudflare/))। DNSSEC चालू हो तो पहले [यह सावधानी](../03-Hosting/05-email-dns-aur-nigrani.md) पढ़ें।
+To Move The Domain To Another Company, You First Have To Open The Transfer Lock And Take The Auth Code. This Cannot Be Done Within 60 Days Of Buying, Moving It Last Time Or Changing The Owner's Information ([Cloudflare's Guide](https://developers.cloudflare.com/registrar/account-options/transfer-out-from-cloudflare/)). If DNSSEC Is On, First Read [This Caution](../03-Hosting/05-email-dns-aur-nigrani.md).

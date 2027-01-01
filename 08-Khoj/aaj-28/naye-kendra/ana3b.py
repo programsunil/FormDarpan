@@ -6,7 +6,8 @@ b=lambda u:re.sub(r"[^a-z0-9]","",unquote(unquote(u or "")).split("#")[0].split(
 full=lambda u:re.sub(r"[^a-z0-9]","",unquote(unquote(u or "")).lower().replace("www.","").replace("http:","https:"))
 kb={b(r["notice"]) for r in V}|{full(r["notice"]) for r in V}
 advs={re.sub(r"[^a-z0-9]","",(r["advt"] or "").lower()) for r in V}; advs={a for a in advs if len(a)>=8}
-J=re.compile(r"recruit|vacan|engage|walk.?in|interview|application|advert|advt|post of|posts? |position|apprent|fellow|JRF|SRF|consultant|scientist|officer|resident|professor|faculty|भर्ती|पद |hiring|project (ass|sta|eng)|trainee|technic",re.I)
+# Escaped letters: words for recruitment, appointment, vacancy, interview, advertisement, post and contract in Hindi and other Indian languages
+J=re.compile(r"recruit|vacan|engage|walk.?in|interview|application|advert|advt|post of|posts? |position|apprent|fellow|JRF|SRF|consultant|scientist|officer|resident|professor|faculty|\u092d\u0930\u094d\u0924\u0940|\u092a\u0926 |hiring|project (ass|sta|eng)|trainee|technic",re.I)
 N=re.compile(r"\bresults?\b|answer key|admit card|short.?list|provisional|syllabus|convocation|workshop|seminar|conference|symposium|webinar|admission|selected|select list|call letter|eligib|corrigend|addendum|extension|postpone|cancel|schedule|tender|quotation|ph\.?d|annual report|training|summer|intern\b|internship|newsletter|minutes|gradation|seniority|office order|transfer|holiday|recommended|merit|disclosure|policy|deputation|expression of interest|eoi|auction|certificate|panel|promotion|roster|notice regarding|screening|document verif|written test|exam",re.I)
 A=[];B=[]
 for s in S:

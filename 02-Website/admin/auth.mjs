@@ -79,15 +79,15 @@ const COMMON = [
   'darpan',
   'formdarpan',
   'portal',
-  'पासवर्ड',
-  'फॉर्मदर्पण',
-  'दर्पण',
-  'सरकारी',
-  'नौकरी',
-  'भर्ती',
-  'भारत',
-  'बिहार',
-  'जयश्रीराम',
+  '\u092a\u093e\u0938\u0935\u0930\u094d\u0921',
+  '\u092b\u0949\u0930\u094d\u092e\u0926\u0930\u094d\u092a\u0923',
+  '\u0926\u0930\u094d\u092a\u0923',
+  '\u0938\u0930\u0915\u093e\u0930\u0940',
+  '\u0928\u094c\u0915\u0930\u0940',
+  '\u092d\u0930\u094d\u0924\u0940',
+  '\u092d\u093e\u0930\u0924',
+  '\u092c\u093f\u0939\u093e\u0930',
+  '\u091c\u092f\u0936\u094d\u0930\u0940\u0930\u093e\u092e',
 ]
   .map((x) => x.normalize('NFKC'))
   .sort((a, b) => b.length - a.length);
@@ -98,16 +98,16 @@ const PHRASES =
   iloveyousomuch iloveyouforever iloveyoubaby iloveyou ilovemymom ilovemydad ilovemyfamily ilovemylife ilovemywife ilovemyself ilovemyindia ilovejesus iloveallah ihateyou imissyou loveforever foreverandever foreveryoung friendsforever bestfriendsforever bestfriend truelove mylove lovelove lovelylife lifeisgood lifeisbeautiful enjoylife livelaughlove babygirl babyboy sweetheart happybirthday happynewyear merrychristmas goodmorning goodnight godisgood godisgreat godislove godblessyou jesuschrist jesussaves jesuslovesme hallelujah
   maytheforcebewithyou theforcebewithyou starwars startrek harrypotter lordoftherings gameofthrones winteriscoming avengersassemble captainamerica spiderman ironman wonderwoman mickeymouse donaldduck tomandjerry hakunamatata tobeornottobe onceuponatime threemusketeers sherlockholmes jamesbond pikachu doraemon shinchan chhotabheem motupatlu minecraft fortnite freefire pubgmobile battleground callofduty counterstrike grandtheftauto grandtheft playstation manchesterunited manutd realmadrid fcbarcelona liverpoolfc chelseafc arsenalfc cristianoronaldo ronaldo leomessi messi michaeljordan chennaisuperkings mumbaiindians royalchallengers kolkataknightriders linkinpark metallica
   dilwaledulhania dilwaledulhanialejayenge kabhikhushi kabhigham kuchkuchhotahai sholay bahubali tumhiho tujhedekha merapyar mereliye sanamteri jaanumanu ekduniya saarejahanse saarejahanseachha sarejahanseacha jaijawanjaikisan jaijawan jaikisan jaibhim jaishriram sabkamalikek namastebharat namasteindia kaisehoaap kyahaalhai koibaatnahi mujhenahipata mujheyaadnahi yaadnahi bhoolgaya nahibataunga kisikomatbatana mujheyaadhai padhaikaro mehnatkaro sarkarinaukri naukrichahiye
-  सारेजहाँसे सारेजहांसे सारेजहाँसेअच्छा सारेजहांसेअच्छा जयजवानजयकिसान जयजवान जयकिसान जयभीम सबकामालिकएक मुझेनहींपता मुझेयादनहीं यादनहीं भूलगया नहींबताऊँगा नहींबताऊंगा किसीकोमतबताना कैसेहोआप क्याहालहै कोईबातनहीं मेरापासवर्ड यहपासवर्डहै गुप्तशब्द खुलजासिमसिम जन्मदिनमुबारक नयासालमुबारक मेहनतकरो सरकारीनौकरीचाहिए
+  \u0938\u093e\u0930\u0947\u091c\u0939\u093e\u0901\u0938\u0947 \u0938\u093e\u0930\u0947\u091c\u0939\u093e\u0902\u0938\u0947 \u0938\u093e\u0930\u0947\u091c\u0939\u093e\u0901\u0938\u0947\u0905\u091a\u094d\u091b\u093e \u0938\u093e\u0930\u0947\u091c\u0939\u093e\u0902\u0938\u0947\u0905\u091a\u094d\u091b\u093e \u091c\u092f\u091c\u0935\u093e\u0928\u091c\u092f\u0915\u093f\u0938\u093e\u0928 \u091c\u092f\u091c\u0935\u093e\u0928 \u091c\u092f\u0915\u093f\u0938\u093e\u0928 \u091c\u092f\u092d\u0940\u092e \u0938\u092c\u0915\u093e\u092e\u093e\u0932\u093f\u0915\u090f\u0915 \u092e\u0941\u091d\u0947\u0928\u0939\u0940\u0902\u092a\u0924\u093e \u092e\u0941\u091d\u0947\u092f\u093e\u0926\u0928\u0939\u0940\u0902 \u092f\u093e\u0926\u0928\u0939\u0940\u0902 \u092d\u0942\u0932\u0917\u092f\u093e \u0928\u0939\u0940\u0902\u092c\u0924\u093e\u090a\u0901\u0917\u093e \u0928\u0939\u0940\u0902\u092c\u0924\u093e\u090a\u0902\u0917\u093e \u0915\u093f\u0938\u0940\u0915\u094b\u092e\u0924\u092c\u0924\u093e\u0928\u093e \u0915\u0948\u0938\u0947\u0939\u094b\u0906\u092a \u0915\u094d\u092f\u093e\u0939\u093e\u0932\u0939\u0948 \u0915\u094b\u0908\u092c\u093e\u0924\u0928\u0939\u0940\u0902 \u092e\u0947\u0930\u093e\u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u092f\u0939\u092a\u093e\u0938\u0935\u0930\u094d\u0921\u0939\u0948 \u0917\u0941\u092a\u094d\u0924\u0936\u092c\u094d\u0926 \u0916\u0941\u0932\u091c\u093e\u0938\u093f\u092e\u0938\u093f\u092e \u091c\u0928\u094d\u092e\u0926\u093f\u0928\u092e\u0941\u092c\u093e\u0930\u0915 \u0928\u092f\u093e\u0938\u093e\u0932\u092e\u0941\u092c\u093e\u0930\u0915 \u092e\u0947\u0939\u0928\u0924\u0915\u0930\u094b \u0938\u0930\u0915\u093e\u0930\u0940\u0928\u094c\u0915\u0930\u0940\u091a\u093e\u0939\u093f\u090f
   horsebatterystaple staplebatteryhorsecorrect corecthorse troubador troubadour quickbrownfoxes twinkletwinkle littlestar allyourbase belongtous youshallnotpass nevergonnagiveyouup nevergonna iamyourfather supercalifragilistic expialidocious hastalavista
   jinglebells wewillrockyou letitgo yeswecan justdoit stairwaytoheaven bohemianrhapsody highwaytohell smellsliketeenspirit teenspirit toinfinityandbeyond infinityandbeyond elementarymydearwatson mydearwatson houstonwehaveaproblem wehaveaproblem boxofchocolates lifeislikea inthebeginning godcreated ourfatherwhoart whoartinheaven thelordismyshepherd ismyshepherd godblessamerica livelongandprosper oneringtorulethemall rulethemall expectopatronum avadakedavra wingardiumleviosa podbaydoors dothereisnotry thereisnotry thecakeisalie knockknock whoisthere rosesarered violetsareblue humptydumpty satonawall maryhadalittlelamb alittlelamb anappleaday earlybird catchestheworm practicemakesperfect honestyisthebestpolicy thebestpolicy knowledgeispower bewithyou thatisthequestion mysecretpassword mynewpassword passwordissecret soverymuch loveyousomuch
   dilwaledulhaniya dulhaniyalejayenge lejayenge sarejahanseaccha jahanseaccha jahanseachha hindustanhamara jaivigyan nahimaloom khushikabhi kabhiegham bahubaliko kyumara kattappane mogambokhushhua kitneaadmithe kitneadmithe zindaginamilegidobara namilegidobara badhkarek acchedin aanewalehain betibachao betipadhao pyarkiyatodarnakya darnakya merepaasmaahai paasmaahai tareekhpetareekh kaunbanegacrorepati banegacrorepati taarakmehta ooltahchashmah diltopagalhai humaapkehain kalhonaho chakdeindia chakde alliswell aalizzwell yedosti dostihum nahitodenge ganpatibappa bappamorya janaganamana janaganman adhinayaka sabkasaath sabkavikas harekrishna harerama jaisiyaram jaishrikrishna jaishreekrishna waheguruji jikakhalsa allahuakbar rahmanrahim hirrahman satyamevajayate vandemataram omjaijagdish jagdishhare machhlijalkirani jalkirani
-  गणपतिबप्पा बप्पामोरया हरेकृष्णा हरेराम जयश्रीकृष्णा सबकासाथ सबकाविकास बेटीबचाओ बेटीपढ़ाओ कितनेआदमीथे जनगणमन जनगणमनअधिनायक अधिनायक ओमजयजगदीश जयजगदीशहरे जगदीशहरे मेरेपासमाँहै मेरेपासमांहै पासमाँहै मछलीजलकीरानी जलकीरानी जीवनउसकापानी`
+  \u0917\u0923\u092a\u0924\u093f\u092c\u092a\u094d\u092a\u093e \u092c\u092a\u094d\u092a\u093e\u092e\u094b\u0930\u092f\u093e \u0939\u0930\u0947\u0915\u0943\u0937\u094d\u0923\u093e \u0939\u0930\u0947\u0930\u093e\u092e \u091c\u092f\u0936\u094d\u0930\u0940\u0915\u0943\u0937\u094d\u0923\u093e \u0938\u092c\u0915\u093e\u0938\u093e\u0925 \u0938\u092c\u0915\u093e\u0935\u093f\u0915\u093e\u0938 \u092c\u0947\u091f\u0940\u092c\u091a\u093e\u0913 \u092c\u0947\u091f\u0940\u092a\u0922\u093c\u093e\u0913 \u0915\u093f\u0924\u0928\u0947\u0906\u0926\u092e\u0940\u0925\u0947 \u091c\u0928\u0917\u0923\u092e\u0928 \u091c\u0928\u0917\u0923\u092e\u0928\u0905\u0927\u093f\u0928\u093e\u092f\u0915 \u0905\u0927\u093f\u0928\u093e\u092f\u0915 \u0913\u092e\u091c\u092f\u091c\u0917\u0926\u0940\u0936 \u091c\u092f\u091c\u0917\u0926\u0940\u0936\u0939\u0930\u0947 \u091c\u0917\u0926\u0940\u0936\u0939\u0930\u0947 \u092e\u0947\u0930\u0947\u092a\u093e\u0938\u092e\u093e\u0901\u0939\u0948 \u092e\u0947\u0930\u0947\u092a\u093e\u0938\u092e\u093e\u0902\u0939\u0948 \u092a\u093e\u0938\u092e\u093e\u0901\u0939\u0948 \u092e\u091b\u0932\u0940\u091c\u0932\u0915\u0940\u0930\u093e\u0928\u0940 \u091c\u0932\u0915\u0940\u0930\u093e\u0928\u0940 \u091c\u0940\u0935\u0928\u0909\u0938\u0915\u093e\u092a\u093e\u0928\u0940`
     .trim()
     .split(/\s+/)
     .map((w) => w.normalize('NFKC'))
     .sort((a, b) => b.length - a.length);
-/** Names, places, gods, slogans, counting and exam words. One of them inside a long passphrase does no harm; a password made of nothing else is guessed first. Words that are also everyday things (लाल, आशा) stay out. */
+/** Names, places, gods, slogans, counting and exam words. One of them inside a long passphrase does no harm; a password made of nothing else is guessed first. Words that are also everyday things (red, hope) stay out. NAMES_HI holds the same words in Hindi letters, written as code points: people here type them too. */
 const NAMES =
   words(`ravi raju raja lakshman laxman lakhan janki rajan rajiv rajeev raj rajkumar ram shyam sunita anita geeta gita sita seeta rita rekha reena meena leela sheela usha kiran suman seema sima rajesh mukesh suresh ramesh mahesh dinesh rakesh naresh umesh kamlesh mithilesh santosh vikas vikash vijay ajay sanjay manoj pankaj neeraj niraj dheeraj dhiraj suraj deepak dipak ashok vinod pramod anil sunil amit sumit rohit mohit rahul vishal aman ankit ankur abhishek alok pooja puja priya priyanka neha nisha kavita savita babita mamta poonam punam jyoti khushbu khushboo kajal anjali aarti arti rani rinku pinku chintu pintu guddu munna bablu sonu monu golu chandan gopal govind mohan sohan arjun karan shivam satyam sachin saurabh sourav gaurav manish ashish satish harish girish nitish nitin naveen praveen prakash subhash rajendra rajender narendra surendra virendra birendra dharmendra jitendra upendra mahendra yogendra devendra shailendra akhilesh awadhesh brijesh durgesh rupesh sandeep pradeep kuldeep sandip pradip lalu nand kishor kishore bihari nath ranjan raman salman shahrukh imran irfan sahil arman aditya aryan ayush ayushi roshan raushan ritesh sushil sushila urmila kanchan sangeeta sapna amitabh bachchan virat kohli dhoni tendulkar modi gandhi nehru bhagat ambedkar
   kumar kumari singh sinha devi yadav sharma verma varma gupta prasad mishra mishr tiwari tiwary pandey pandeya dubey chaubey choubey jha thakur paswan manjhi mahto mahato ansari khan ali ahmad ahmed mohammad mohammed muhammad mohd begum khatun khatoon chaudhary choudhary chaudhari rai roy ray das shah sah saini patel mandal mondal bharti kushwaha maurya rajput chauhan chouhan rathore srivastava shrivastava agarwal agrawal jain soni meena gurjar gujjar jat babu bhai bhaiya didi maa mummy papa love jaan pyar pyaar beta
@@ -116,12 +116,12 @@ const NAMES =
   india bharat hindustan bihar patna gaya muzaffarpur darbhanga bhagalpur siwan chhapra chapra begusarai purnia purnea arrah samastipur katihar nalanda vaishali madhubani champaran sitamarhi rohtas aurangabad nawada jamui munger saharsa supaul araria kishanganj delhi mumbai kolkata chennai lucknow kanpur varanasi banaras allahabad prayagraj ayodhya mathura agra ranchi dhanbad jamshedpur bokaro jaipur jodhpur udaipur kota bhopal indore gwalior jabalpur raipur nagpur pune surat ahmedabad hyderabad bangalore bengaluru gurgaon noida ghaziabad gorakhpur meerut bareilly aligarh dehradun haridwar shimla amritsar ludhiana chandigarh guwahati cuttack bhubaneswar punjab haryana rajasthan gujarat maharashtra bengal odisha orissa jharkhand chhattisgarh uttar pradesh madhya uttarakhand himachal assam kerala karnataka tamil nadu telangana andhra kashmir
   exam pariksha student padhai ssc upsc bpsc bssc rrb ntpc railway railways group police constable daroga sipahi teacher shikshak army officer ias ips ibps clerk selection topper success vacancy form online offline admit card answer key matric inter board government sarkar job jobs syllabus notes mock test`);
 const NAMES_HI =
-  words(`रवि राजू राजा लक्ष्मण लखन जानकी राजन राजीव राज राजकुमार राम श्याम सुनीता अनीता गीता सीता रीता रेखा रीना मीना लीला शीला उषा सुमन सीमा राजेश मुकेश सुरेश रमेश महेश दिनेश राकेश नरेश उमेश कमलेश मिथिलेश सन्तोष विकास विजय अजय सञ्जय संजय मनोज पङ्कज पंकज नीरज धीरज सूरज दीपक अशोक विनोद प्रमोद अनिल सुनील अमित सुमित रोहित मोहित राहुल विशाल अमन अंकित अंकुर अभिषेक आलोक पूजा प्रिया प्रियंका नेहा निशा कविता सविता बबीता ममता पूनम ज्योति खुशबू काजल अंजलि आरती रानी रिंकू पिंकू चिंटू पिंटू गुड्डू मुन्ना बबलू सोनू मोनू गोलू चन्दन गोपाल गोविन्द मोहन सोहन अर्जुन करण शिवम सत्यम सचिन सौरभ गौरव मनीष आशीष सतीश हरीश गिरीश नीतीश नितिन नवीन प्रवीण प्रकाश सुभाष राजेन्द्र नरेन्द्र सुरेन्द्र वीरेन्द्र बीरेन्द्र धर्मेन्द्र जितेन्द्र उपेन्द्र महेन्द्र योगेन्द्र देवेन्द्र शैलेन्द्र अखिलेश अवधेश ब्रजेश संदीप प्रदीप कुलदीप लालू नन्द किशोर बिहारी नाथ रंजन रमन सलमान इमरान आदित्य आर्यन आयुष रोशन रौशन रितेश सुशील सुशीला उर्मिला कंचन संगीता सपना अमिताभ बच्चन विराट कोहली धोनी तेंदुलकर मोदी गांधी गाँधी नेहरू भगत अम्बेडकर
-  कुमार कुमारी सिंह सिन्हा देवी यादव शर्मा वर्मा गुप्ता प्रसाद मिश्रा मिश्र तिवारी पाण्डेय पाण्डे दुबे चौबे झा ठाकुर पासवान मांझी महतो अंसारी खान अली अहमद मोहम्मद मुहम्मद बेगम खातून चौधरी राय रॉय दास शाह साह सैनी पटेल मण्डल भारती कुशवाहा मौर्य मौर्या राजपूत चौहान राठौर श्रीवास्तव अग्रवाल जैन सोनी बाबू भाई भैया दीदी माँ मां मम्मी पापा प्यार जान बेटा
-  कृष्ण कृष्णा शिव शिवा लक्ष्मी सरस्वती दुर्गा काली पार्वती राधा राधे गणेश गणपति महादेव भोलेनाथ भोले शंकर बजरंग बजरंगबली बली हनुमान चालीसा साईं साई बाबा गुरु अल्लाह अकबर बिस्मिल्लाह वाहेगुरु सतनाम ॐ ओम ओम् नमः नमो शिवाय भगवते वासुदेवाय हरे हर जय श्री श्रीराम सियाराम की का के को माता वन्दे मातरम् मातरम हिन्द इन्कलाब इंकलाब जिन्दाबाद ज़िन्दाबाद सत्यमेव जयते मेरा मेरी देश महान
-  शून्य एक दो तीन चार पाँच पांच छह छः छे छ सात आठ नौ दस ग्यारह बारह तेरह बीस तीस सौ हज़ार हजार लाख करोड़
-  भारत हिन्दुस्तान हिन्दुस्तां बिहार पटना गया मुजफ्फरपुर मुज़फ्फरपुर दरभंगा भागलपुर सीवान सिवान छपरा बेगूसराय पूर्णिया आरा समस्तीपुर कटिहार नालन्दा वैशाली मधुबनी चम्पारण सीतामढ़ी रोहतास औरंगाबाद नवादा जमुई मुंगेर सहरसा सुपौल अररिया किशनगंज दिल्ली मुम्बई कोलकाता चेन्नई लखनऊ कानपुर वाराणसी बनारस इलाहाबाद प्रयागराज अयोध्या मथुरा आगरा राँची रांची धनबाद जमशेदपुर बोकारो जयपुर जोधपुर उदयपुर कोटा भोपाल इन्दौर ग्वालियर रायपुर नागपुर पुणे सूरत अहमदाबाद हैदराबाद बेंगलुरु नोएडा गाजियाबाद गोरखपुर मेरठ बरेली अलीगढ़ देहरादून हरिद्वार पंजाब हरियाणा राजस्थान गुजरात महाराष्ट्र बंगाल ओडिशा झारखण्ड छत्तीसगढ़ उत्तर प्रदेश मध्य उत्तराखण्ड हिमाचल असम केरल कर्नाटक तमिलनाडु तेलंगाना कश्मीर
-  परीक्षा छात्र पढ़ाई रेलवे ग्रुप पुलिस सिपाही दरोगा शिक्षक सेना अधिकारी क्लर्क चयन सफलता फॉर्म ऑनलाइन बोर्ड मैट्रिक इण्टर सरकार`);
+  words(`\u0930\u0935\u093f \u0930\u093e\u091c\u0942 \u0930\u093e\u091c\u093e \u0932\u0915\u094d\u0937\u094d\u092e\u0923 \u0932\u0916\u0928 \u091c\u093e\u0928\u0915\u0940 \u0930\u093e\u091c\u0928 \u0930\u093e\u091c\u0940\u0935 \u0930\u093e\u091c \u0930\u093e\u091c\u0915\u0941\u092e\u093e\u0930 \u0930\u093e\u092e \u0936\u094d\u092f\u093e\u092e \u0938\u0941\u0928\u0940\u0924\u093e \u0905\u0928\u0940\u0924\u093e \u0917\u0940\u0924\u093e \u0938\u0940\u0924\u093e \u0930\u0940\u0924\u093e \u0930\u0947\u0916\u093e \u0930\u0940\u0928\u093e \u092e\u0940\u0928\u093e \u0932\u0940\u0932\u093e \u0936\u0940\u0932\u093e \u0909\u0937\u093e \u0938\u0941\u092e\u0928 \u0938\u0940\u092e\u093e \u0930\u093e\u091c\u0947\u0936 \u092e\u0941\u0915\u0947\u0936 \u0938\u0941\u0930\u0947\u0936 \u0930\u092e\u0947\u0936 \u092e\u0939\u0947\u0936 \u0926\u093f\u0928\u0947\u0936 \u0930\u093e\u0915\u0947\u0936 \u0928\u0930\u0947\u0936 \u0909\u092e\u0947\u0936 \u0915\u092e\u0932\u0947\u0936 \u092e\u093f\u0925\u093f\u0932\u0947\u0936 \u0938\u0928\u094d\u0924\u094b\u0937 \u0935\u093f\u0915\u093e\u0938 \u0935\u093f\u091c\u092f \u0905\u091c\u092f \u0938\u091e\u094d\u091c\u092f \u0938\u0902\u091c\u092f \u092e\u0928\u094b\u091c \u092a\u0919\u094d\u0915\u091c \u092a\u0902\u0915\u091c \u0928\u0940\u0930\u091c \u0927\u0940\u0930\u091c \u0938\u0942\u0930\u091c \u0926\u0940\u092a\u0915 \u0905\u0936\u094b\u0915 \u0935\u093f\u0928\u094b\u0926 \u092a\u094d\u0930\u092e\u094b\u0926 \u0905\u0928\u093f\u0932 \u0938\u0941\u0928\u0940\u0932 \u0905\u092e\u093f\u0924 \u0938\u0941\u092e\u093f\u0924 \u0930\u094b\u0939\u093f\u0924 \u092e\u094b\u0939\u093f\u0924 \u0930\u093e\u0939\u0941\u0932 \u0935\u093f\u0936\u093e\u0932 \u0905\u092e\u0928 \u0905\u0902\u0915\u093f\u0924 \u0905\u0902\u0915\u0941\u0930 \u0905\u092d\u093f\u0937\u0947\u0915 \u0906\u0932\u094b\u0915 \u092a\u0942\u091c\u093e \u092a\u094d\u0930\u093f\u092f\u093e \u092a\u094d\u0930\u093f\u092f\u0902\u0915\u093e \u0928\u0947\u0939\u093e \u0928\u093f\u0936\u093e \u0915\u0935\u093f\u0924\u093e \u0938\u0935\u093f\u0924\u093e \u092c\u092c\u0940\u0924\u093e \u092e\u092e\u0924\u093e \u092a\u0942\u0928\u092e \u091c\u094d\u092f\u094b\u0924\u093f \u0916\u0941\u0936\u092c\u0942 \u0915\u093e\u091c\u0932 \u0905\u0902\u091c\u0932\u093f \u0906\u0930\u0924\u0940 \u0930\u093e\u0928\u0940 \u0930\u093f\u0902\u0915\u0942 \u092a\u093f\u0902\u0915\u0942 \u091a\u093f\u0902\u091f\u0942 \u092a\u093f\u0902\u091f\u0942 \u0917\u0941\u0921\u094d\u0921\u0942 \u092e\u0941\u0928\u094d\u0928\u093e \u092c\u092c\u0932\u0942 \u0938\u094b\u0928\u0942 \u092e\u094b\u0928\u0942 \u0917\u094b\u0932\u0942 \u091a\u0928\u094d\u0926\u0928 \u0917\u094b\u092a\u093e\u0932 \u0917\u094b\u0935\u093f\u0928\u094d\u0926 \u092e\u094b\u0939\u0928 \u0938\u094b\u0939\u0928 \u0905\u0930\u094d\u091c\u0941\u0928 \u0915\u0930\u0923 \u0936\u093f\u0935\u092e \u0938\u0924\u094d\u092f\u092e \u0938\u091a\u093f\u0928 \u0938\u094c\u0930\u092d \u0917\u094c\u0930\u0935 \u092e\u0928\u0940\u0937 \u0906\u0936\u0940\u0937 \u0938\u0924\u0940\u0936 \u0939\u0930\u0940\u0936 \u0917\u093f\u0930\u0940\u0936 \u0928\u0940\u0924\u0940\u0936 \u0928\u093f\u0924\u093f\u0928 \u0928\u0935\u0940\u0928 \u092a\u094d\u0930\u0935\u0940\u0923 \u092a\u094d\u0930\u0915\u093e\u0936 \u0938\u0941\u092d\u093e\u0937 \u0930\u093e\u091c\u0947\u0928\u094d\u0926\u094d\u0930 \u0928\u0930\u0947\u0928\u094d\u0926\u094d\u0930 \u0938\u0941\u0930\u0947\u0928\u094d\u0926\u094d\u0930 \u0935\u0940\u0930\u0947\u0928\u094d\u0926\u094d\u0930 \u092c\u0940\u0930\u0947\u0928\u094d\u0926\u094d\u0930 \u0927\u0930\u094d\u092e\u0947\u0928\u094d\u0926\u094d\u0930 \u091c\u093f\u0924\u0947\u0928\u094d\u0926\u094d\u0930 \u0909\u092a\u0947\u0928\u094d\u0926\u094d\u0930 \u092e\u0939\u0947\u0928\u094d\u0926\u094d\u0930 \u092f\u094b\u0917\u0947\u0928\u094d\u0926\u094d\u0930 \u0926\u0947\u0935\u0947\u0928\u094d\u0926\u094d\u0930 \u0936\u0948\u0932\u0947\u0928\u094d\u0926\u094d\u0930 \u0905\u0916\u093f\u0932\u0947\u0936 \u0905\u0935\u0927\u0947\u0936 \u092c\u094d\u0930\u091c\u0947\u0936 \u0938\u0902\u0926\u0940\u092a \u092a\u094d\u0930\u0926\u0940\u092a \u0915\u0941\u0932\u0926\u0940\u092a \u0932\u093e\u0932\u0942 \u0928\u0928\u094d\u0926 \u0915\u093f\u0936\u094b\u0930 \u092c\u093f\u0939\u093e\u0930\u0940 \u0928\u093e\u0925 \u0930\u0902\u091c\u0928 \u0930\u092e\u0928 \u0938\u0932\u092e\u093e\u0928 \u0907\u092e\u0930\u093e\u0928 \u0906\u0926\u093f\u0924\u094d\u092f \u0906\u0930\u094d\u092f\u0928 \u0906\u092f\u0941\u0937 \u0930\u094b\u0936\u0928 \u0930\u094c\u0936\u0928 \u0930\u093f\u0924\u0947\u0936 \u0938\u0941\u0936\u0940\u0932 \u0938\u0941\u0936\u0940\u0932\u093e \u0909\u0930\u094d\u092e\u093f\u0932\u093e \u0915\u0902\u091a\u0928 \u0938\u0902\u0917\u0940\u0924\u093e \u0938\u092a\u0928\u093e \u0905\u092e\u093f\u0924\u093e\u092d \u092c\u091a\u094d\u091a\u0928 \u0935\u093f\u0930\u093e\u091f \u0915\u094b\u0939\u0932\u0940 \u0927\u094b\u0928\u0940 \u0924\u0947\u0902\u0926\u0941\u0932\u0915\u0930 \u092e\u094b\u0926\u0940 \u0917\u093e\u0902\u0927\u0940 \u0917\u093e\u0901\u0927\u0940 \u0928\u0947\u0939\u0930\u0942 \u092d\u0917\u0924 \u0905\u092e\u094d\u092c\u0947\u0921\u0915\u0930
+  \u0915\u0941\u092e\u093e\u0930 \u0915\u0941\u092e\u093e\u0930\u0940 \u0938\u093f\u0902\u0939 \u0938\u093f\u0928\u094d\u0939\u093e \u0926\u0947\u0935\u0940 \u092f\u093e\u0926\u0935 \u0936\u0930\u094d\u092e\u093e \u0935\u0930\u094d\u092e\u093e \u0917\u0941\u092a\u094d\u0924\u093e \u092a\u094d\u0930\u0938\u093e\u0926 \u092e\u093f\u0936\u094d\u0930\u093e \u092e\u093f\u0936\u094d\u0930 \u0924\u093f\u0935\u093e\u0930\u0940 \u092a\u093e\u0923\u094d\u0921\u0947\u092f \u092a\u093e\u0923\u094d\u0921\u0947 \u0926\u0941\u092c\u0947 \u091a\u094c\u092c\u0947 \u091d\u093e \u0920\u093e\u0915\u0941\u0930 \u092a\u093e\u0938\u0935\u093e\u0928 \u092e\u093e\u0902\u091d\u0940 \u092e\u0939\u0924\u094b \u0905\u0902\u0938\u093e\u0930\u0940 \u0916\u093e\u0928 \u0905\u0932\u0940 \u0905\u0939\u092e\u0926 \u092e\u094b\u0939\u092e\u094d\u092e\u0926 \u092e\u0941\u0939\u092e\u094d\u092e\u0926 \u092c\u0947\u0917\u092e \u0916\u093e\u0924\u0942\u0928 \u091a\u094c\u0927\u0930\u0940 \u0930\u093e\u092f \u0930\u0949\u092f \u0926\u093e\u0938 \u0936\u093e\u0939 \u0938\u093e\u0939 \u0938\u0948\u0928\u0940 \u092a\u091f\u0947\u0932 \u092e\u0923\u094d\u0921\u0932 \u092d\u093e\u0930\u0924\u0940 \u0915\u0941\u0936\u0935\u093e\u0939\u093e \u092e\u094c\u0930\u094d\u092f \u092e\u094c\u0930\u094d\u092f\u093e \u0930\u093e\u091c\u092a\u0942\u0924 \u091a\u094c\u0939\u093e\u0928 \u0930\u093e\u0920\u094c\u0930 \u0936\u094d\u0930\u0940\u0935\u093e\u0938\u094d\u0924\u0935 \u0905\u0917\u094d\u0930\u0935\u093e\u0932 \u091c\u0948\u0928 \u0938\u094b\u0928\u0940 \u092c\u093e\u092c\u0942 \u092d\u093e\u0908 \u092d\u0948\u092f\u093e \u0926\u0940\u0926\u0940 \u092e\u093e\u0901 \u092e\u093e\u0902 \u092e\u092e\u094d\u092e\u0940 \u092a\u093e\u092a\u093e \u092a\u094d\u092f\u093e\u0930 \u091c\u093e\u0928 \u092c\u0947\u091f\u093e
+  \u0915\u0943\u0937\u094d\u0923 \u0915\u0943\u0937\u094d\u0923\u093e \u0936\u093f\u0935 \u0936\u093f\u0935\u093e \u0932\u0915\u094d\u0937\u094d\u092e\u0940 \u0938\u0930\u0938\u094d\u0935\u0924\u0940 \u0926\u0941\u0930\u094d\u0917\u093e \u0915\u093e\u0932\u0940 \u092a\u093e\u0930\u094d\u0935\u0924\u0940 \u0930\u093e\u0927\u093e \u0930\u093e\u0927\u0947 \u0917\u0923\u0947\u0936 \u0917\u0923\u092a\u0924\u093f \u092e\u0939\u093e\u0926\u0947\u0935 \u092d\u094b\u0932\u0947\u0928\u093e\u0925 \u092d\u094b\u0932\u0947 \u0936\u0902\u0915\u0930 \u092c\u091c\u0930\u0902\u0917 \u092c\u091c\u0930\u0902\u0917\u092c\u0932\u0940 \u092c\u0932\u0940 \u0939\u0928\u0941\u092e\u093e\u0928 \u091a\u093e\u0932\u0940\u0938\u093e \u0938\u093e\u0908\u0902 \u0938\u093e\u0908 \u092c\u093e\u092c\u093e \u0917\u0941\u0930\u0941 \u0905\u0932\u094d\u0932\u093e\u0939 \u0905\u0915\u092c\u0930 \u092c\u093f\u0938\u094d\u092e\u093f\u0932\u094d\u0932\u093e\u0939 \u0935\u093e\u0939\u0947\u0917\u0941\u0930\u0941 \u0938\u0924\u0928\u093e\u092e \u0950 \u0913\u092e \u0913\u092e\u094d \u0928\u092e\u0903 \u0928\u092e\u094b \u0936\u093f\u0935\u093e\u092f \u092d\u0917\u0935\u0924\u0947 \u0935\u093e\u0938\u0941\u0926\u0947\u0935\u093e\u092f \u0939\u0930\u0947 \u0939\u0930 \u091c\u092f \u0936\u094d\u0930\u0940 \u0936\u094d\u0930\u0940\u0930\u093e\u092e \u0938\u093f\u092f\u093e\u0930\u093e\u092e \u0915\u0940 \u0915\u093e \u0915\u0947 \u0915\u094b \u092e\u093e\u0924\u093e \u0935\u0928\u094d\u0926\u0947 \u092e\u093e\u0924\u0930\u092e\u094d \u092e\u093e\u0924\u0930\u092e \u0939\u093f\u0928\u094d\u0926 \u0907\u0928\u094d\u0915\u0932\u093e\u092c \u0907\u0902\u0915\u0932\u093e\u092c \u091c\u093f\u0928\u094d\u0926\u093e\u092c\u093e\u0926 \u091c\u093c\u093f\u0928\u094d\u0926\u093e\u092c\u093e\u0926 \u0938\u0924\u094d\u092f\u092e\u0947\u0935 \u091c\u092f\u0924\u0947 \u092e\u0947\u0930\u093e \u092e\u0947\u0930\u0940 \u0926\u0947\u0936 \u092e\u0939\u093e\u0928
+  \u0936\u0942\u0928\u094d\u092f \u090f\u0915 \u0926\u094b \u0924\u0940\u0928 \u091a\u093e\u0930 \u092a\u093e\u0901\u091a \u092a\u093e\u0902\u091a \u091b\u0939 \u091b\u0903 \u091b\u0947 \u091b \u0938\u093e\u0924 \u0906\u0920 \u0928\u094c \u0926\u0938 \u0917\u094d\u092f\u093e\u0930\u0939 \u092c\u093e\u0930\u0939 \u0924\u0947\u0930\u0939 \u092c\u0940\u0938 \u0924\u0940\u0938 \u0938\u094c \u0939\u091c\u093c\u093e\u0930 \u0939\u091c\u093e\u0930 \u0932\u093e\u0916 \u0915\u0930\u094b\u0921\u093c
+  \u092d\u093e\u0930\u0924 \u0939\u093f\u0928\u094d\u0926\u0941\u0938\u094d\u0924\u093e\u0928 \u0939\u093f\u0928\u094d\u0926\u0941\u0938\u094d\u0924\u093e\u0902 \u092c\u093f\u0939\u093e\u0930 \u092a\u091f\u0928\u093e \u0917\u092f\u093e \u092e\u0941\u091c\u092b\u094d\u092b\u0930\u092a\u0941\u0930 \u092e\u0941\u091c\u093c\u092b\u094d\u092b\u0930\u092a\u0941\u0930 \u0926\u0930\u092d\u0902\u0917\u093e \u092d\u093e\u0917\u0932\u092a\u0941\u0930 \u0938\u0940\u0935\u093e\u0928 \u0938\u093f\u0935\u093e\u0928 \u091b\u092a\u0930\u093e \u092c\u0947\u0917\u0942\u0938\u0930\u093e\u092f \u092a\u0942\u0930\u094d\u0923\u093f\u092f\u093e \u0906\u0930\u093e \u0938\u092e\u0938\u094d\u0924\u0940\u092a\u0941\u0930 \u0915\u091f\u093f\u0939\u093e\u0930 \u0928\u093e\u0932\u0928\u094d\u0926\u093e \u0935\u0948\u0936\u093e\u0932\u0940 \u092e\u0927\u0941\u092c\u0928\u0940 \u091a\u092e\u094d\u092a\u093e\u0930\u0923 \u0938\u0940\u0924\u093e\u092e\u0922\u093c\u0940 \u0930\u094b\u0939\u0924\u093e\u0938 \u0914\u0930\u0902\u0917\u093e\u092c\u093e\u0926 \u0928\u0935\u093e\u0926\u093e \u091c\u092e\u0941\u0908 \u092e\u0941\u0902\u0917\u0947\u0930 \u0938\u0939\u0930\u0938\u093e \u0938\u0941\u092a\u094c\u0932 \u0905\u0930\u0930\u093f\u092f\u093e \u0915\u093f\u0936\u0928\u0917\u0902\u091c \u0926\u093f\u0932\u094d\u0932\u0940 \u092e\u0941\u092e\u094d\u092c\u0908 \u0915\u094b\u0932\u0915\u093e\u0924\u093e \u091a\u0947\u0928\u094d\u0928\u0908 \u0932\u0916\u0928\u090a \u0915\u093e\u0928\u092a\u0941\u0930 \u0935\u093e\u0930\u093e\u0923\u0938\u0940 \u092c\u0928\u093e\u0930\u0938 \u0907\u0932\u093e\u0939\u093e\u092c\u093e\u0926 \u092a\u094d\u0930\u092f\u093e\u0917\u0930\u093e\u091c \u0905\u092f\u094b\u0927\u094d\u092f\u093e \u092e\u0925\u0941\u0930\u093e \u0906\u0917\u0930\u093e \u0930\u093e\u0901\u091a\u0940 \u0930\u093e\u0902\u091a\u0940 \u0927\u0928\u092c\u093e\u0926 \u091c\u092e\u0936\u0947\u0926\u092a\u0941\u0930 \u092c\u094b\u0915\u093e\u0930\u094b \u091c\u092f\u092a\u0941\u0930 \u091c\u094b\u0927\u092a\u0941\u0930 \u0909\u0926\u092f\u092a\u0941\u0930 \u0915\u094b\u091f\u093e \u092d\u094b\u092a\u093e\u0932 \u0907\u0928\u094d\u0926\u094c\u0930 \u0917\u094d\u0935\u093e\u0932\u093f\u092f\u0930 \u0930\u093e\u092f\u092a\u0941\u0930 \u0928\u093e\u0917\u092a\u0941\u0930 \u092a\u0941\u0923\u0947 \u0938\u0942\u0930\u0924 \u0905\u0939\u092e\u0926\u093e\u092c\u093e\u0926 \u0939\u0948\u0926\u0930\u093e\u092c\u093e\u0926 \u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941 \u0928\u094b\u090f\u0921\u093e \u0917\u093e\u091c\u093f\u092f\u093e\u092c\u093e\u0926 \u0917\u094b\u0930\u0916\u092a\u0941\u0930 \u092e\u0947\u0930\u0920 \u092c\u0930\u0947\u0932\u0940 \u0905\u0932\u0940\u0917\u0922\u093c \u0926\u0947\u0939\u0930\u093e\u0926\u0942\u0928 \u0939\u0930\u093f\u0926\u094d\u0935\u093e\u0930 \u092a\u0902\u091c\u093e\u092c \u0939\u0930\u093f\u092f\u093e\u0923\u093e \u0930\u093e\u091c\u0938\u094d\u0925\u093e\u0928 \u0917\u0941\u091c\u0930\u093e\u0924 \u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930 \u092c\u0902\u0917\u093e\u0932 \u0913\u0921\u093f\u0936\u093e \u091d\u093e\u0930\u0916\u0923\u094d\u0921 \u091b\u0924\u094d\u0924\u0940\u0938\u0917\u0922\u093c \u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936 \u092e\u0927\u094d\u092f \u0909\u0924\u094d\u0924\u0930\u093e\u0916\u0923\u094d\u0921 \u0939\u093f\u092e\u093e\u091a\u0932 \u0905\u0938\u092e \u0915\u0947\u0930\u0932 \u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0924\u092e\u093f\u0932\u0928\u093e\u0921\u0941 \u0924\u0947\u0932\u0902\u0917\u093e\u0928\u093e \u0915\u0936\u094d\u092e\u0940\u0930
+  \u092a\u0930\u0940\u0915\u094d\u0937\u093e \u091b\u093e\u0924\u094d\u0930 \u092a\u0922\u093c\u093e\u0908 \u0930\u0947\u0932\u0935\u0947 \u0917\u094d\u0930\u0941\u092a \u092a\u0941\u0932\u093f\u0938 \u0938\u093f\u092a\u093e\u0939\u0940 \u0926\u0930\u094b\u0917\u093e \u0936\u093f\u0915\u094d\u0937\u0915 \u0938\u0947\u0928\u093e \u0905\u0927\u093f\u0915\u093e\u0930\u0940 \u0915\u094d\u0932\u0930\u094d\u0915 \u091a\u092f\u0928 \u0938\u092b\u0932\u0924\u093e \u092b\u0949\u0930\u094d\u092e \u0911\u0928\u0932\u093e\u0907\u0928 \u092c\u094b\u0930\u094d\u0921 \u092e\u0948\u091f\u094d\u0930\u093f\u0915 \u0907\u0923\u094d\u091f\u0930 \u0938\u0930\u0915\u093e\u0930`);
 const KNOWN = [...COMMON, ...PHRASES];
 /** By first sign, the longest first. `once`: as they look when doubled letters are read as one. */
 const WEAK = [false, true].map((once) => {
@@ -130,12 +130,12 @@ const WEAK = [false, true].map((once) => {
     m.set(w[0], [...(m.get(w[0]) ?? []), w]);
   return m;
 });
-/** One word list; the short way of writing nasal letters (वंदे for वन्दे) is added by itself. */
+/** One word list; the short way of writing nasal letters (a dot above instead of the half letter) is added by itself. */
 function words(t) {
   return t
     .trim()
     .split(/\s+/)
-    .flatMap((w) => [w, w.replace(/[ङञणनम]्(?=[क-ह])/g, 'ं')])
+    .flatMap((w) => [w, w.replace(/[\u0919\u091e\u0923\u0928\u092e]\u094d(?=[\u0915-\u0939])/g, '\u0902')])
     .map((w) => w.normalize('NFKC'));
 }
 const PLAIN = { '@': 'a', 4: 'a', 8: 'b', 3: 'e', 9: 'g', 1: 'i', '!': 'i', '|': 'i', 0: 'o', $: 's', 5: 's', 7: 't', '+': 't' }; // P@ssw0rd is still "password"
@@ -165,9 +165,9 @@ const WALKS = [
   '1z2x3c4v5b6n7m8',
   'abcdefghijklmnopqrstuvwxyz',
   '01234567890123456789',
-  'अआइईउऊऋएऐओऔ',
-  'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह',
-  'कखगघचछजझटठडढतथदधन',
+  '\u0905\u0906\u0907\u0908\u0909\u090a\u090b\u090f\u0910\u0913\u0914',
+  '\u0915\u0916\u0917\u0918\u0919\u091a\u091b\u091c\u091d\u091e\u091f\u0920\u0921\u0922\u0923\u0924\u0925\u0926\u0927\u0928\u092a\u092b\u092c\u092d\u092e\u092f\u0930\u0932\u0935\u0936\u0937\u0938\u0939',
+  '\u0915\u0916\u0917\u0918\u091a\u091b\u091c\u091d\u091f\u0920\u0921\u0922\u0924\u0925\u0926\u0927\u0928',
 ].flatMap((w) => [w, [...w].reverse().join('')]);
 
 /** Marks in `gone` every sign that adds length but no strength. `map` turns look-alike signs into letters; `bare` reads over dots and dashes, `once` over doubled letters, `letters` over digits. */
@@ -231,15 +231,15 @@ function markWeak(signs, gone, { map = {}, bare = true, once = false, letters = 
 }
 
 export function passwordProblem(p) {
-  if (typeof p !== 'string' || p.length < 12) return 'पासवर्ड कम से कम 12 अक्षर का रखें। चार अलग-अलग शब्द जोड़ना सबसे आसान है।';
-  if (p.length > 200) return 'पासवर्ड 200 अक्षर से छोटा रखें';
-  if (new Set(p.toLowerCase()).size < 6) return 'पासवर्ड में एक ही अक्षर बार-बार है';
+  if (typeof p !== 'string' || p.length < 12) return 'Use at least 12 letters or signs for the password. The easiest way is to join four different words.';
+  if (p.length > 200) return 'Keep the password shorter than 200 letters';
+  if (new Set(p.toLowerCase()).size < 6) return 'The password has the same letter again and again';
   // What is left without the weak parts must be ten letters, or 14 mixed signs as a password manager makes them.
   const signs = [
       ...p
         .normalize('NFKC')
         .toLowerCase()
-        .replace(/[०-९]/g, (d) => d.charCodeAt(0) - 0x966),
+        .replace(/[\u0966-\u096f]/g, (d) => d.charCodeAt(0) - 0x966),
     ],
     gone = new Set();
   for (const o of [
@@ -253,7 +253,7 @@ export function passwordProblem(p) {
     markWeak(signs, gone, o);
   const rest = signs.filter((_, i) => !gone.has(i));
   if (rest.length < 14 && rest.filter((x) => /[\p{L}\p{M}]/u.test(x)).length < 10)
-    return 'यह पासवर्ड आसानी से बूझा जा सकता है। चार-पाँच बेमेल शब्द जोड़ें';
+    return 'This password is easy to guess. Join four or five words that do not belong together';
   return '';
 }
 
@@ -275,7 +275,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
       rec = JSON.parse(readFileSync(file, 'utf8'));
       if (!rec.salt || !rec.check) throw 0;
     } catch {
-      throw new Error('लॉगिन वाली फाइल (data/admin.json) टूट गई है। 6-password-bhool-gaye.bat चलाकर नया लॉगिन बनाएँ; पोस्ट सुरक्षित हैं।');
+      throw new Error('The login file (data/admin.json) is damaged. Run 6-password-bhool-gaye.bat to make a new login; the posts are safe.');
     }
   }
   const sessions = new Map();
@@ -302,13 +302,13 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
         /* it stays; the next writing replaces it */
       }
       throw Object.assign(
-        new Error(said + ' लॉगिन वाली फाइल में लिखा नहीं जा सका: देखें कि डिस्क में जगह है, फिर दोबारा करें।', { cause: e }),
+        new Error(said + ' The login file could not be written: see that the disk has space, then do it again.', { cause: e }),
         { fault: true },
       );
     }
   };
   const oldNode = () =>
-    Object.assign(new Error('इस कंप्यूटर का Node.js पुराना है। nodejs.org से नया LTS रूप लगाएँ, फिर लॉगिन करें'), { fault: true });
+    Object.assign(new Error('Node.js on this computer is old. Install the new LTS version from nodejs.org, then log in'), { fault: true });
   const derive = async (password, salt, c = cost) => {
     if (c.alg === 'argon2id' && !argon2) throw oldNode();
     const text = password.normalize('NFKC'),
@@ -346,7 +346,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
   const prove = async (password, code, wrong, onLock) => {
     const wait = rec.lockedUntil - now();
     if (wait > 0)
-      throw Object.assign(new Error(`बहुत बार गलत कोशिश। ${Math.ceil(wait / 60e3)} मिनट बाद कोशिश करें।`), {
+      throw Object.assign(new Error(`Too many wrong tries. Try again after ${Math.ceil(wait / 60e3)} minutes.`), {
         locked: true,
         until: rec.lockedUntil,
       });
@@ -354,7 +354,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
     // Count the attempt before checking it, so closing the program in between does not give a free try.
     const fails = rec.fails + 1,
       lock = fails >= FREE_TRIES;
-    put({ ...rec, fails, ...(lock ? { lockedUntil: now() + Math.min(60, 2 ** (fails - FREE_TRIES)) * 60e3 } : {}) }, 'अभी जाँच नहीं हुई।');
+    put({ ...rec, fails, ...(lock ? { lockedUntil: now() + Math.min(60, 2 ** (fails - FREE_TRIES)) * 60e3 } : {}) }, 'Nothing was checked yet.');
     if (lock) onLock?.();
     const { check, key } = await derive(typed(password), Buffer.from(rec.salt, 'base64'), rec.cost),
       next = { ...rec, fails: 0, lockedUntil: 0 };
@@ -375,7 +375,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
       }
     }
     if (!used) throw new Error(wrong);
-    put(next, 'पासवर्ड और कोड सही थे, पर काम पूरा नहीं हुआ।');
+    put(next, 'The password and the code were correct, but the work was not finished.');
     return { key, used };
   };
 
@@ -385,13 +385,13 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
     },
     setupCode,
     async setupStart(code, password) {
-      if (rec) throw new Error('पैनल पहले से सेट है');
+      if (rec) throw new Error('The panel is already set up');
       if (++setupTries > 10)
-        throw Object.assign(new Error('बहुत बार गलत कोड। पैनल बंद करके दोबारा खोलें।'), {
-          wrong: setupTries === 11 ? 'और नहीं लिखे जाएँगे' : '',
+        throw Object.assign(new Error('Too many wrong codes. Close the panel and open it again.'), {
+          wrong: setupTries === 11 ? 'no more will be written down' : '',
         });
       if (!same(sha(readCode(code)), sha(setupCode)))
-        throw Object.assign(new Error('सेटअप कोड गलत है। काली विंडो में लिखा कोड डालें।'), { wrong: 'काली विंडो वाला' });
+        throw Object.assign(new Error('The setup code is wrong. Enter the code written in the black window.'), { wrong: 'the one from the black window' });
       const bad = passwordProblem(password);
       if (bad) throw new Error(bad);
       const salt = randomBytes(16),
@@ -424,22 +424,22 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
       return { secret, codes };
     },
     setupFinish(code) {
-      if (rec || !pending || pending.until < now()) throw new Error('सेटअप फिर से शुरू करें');
+      if (rec || !pending || pending.until < now()) throw new Error('Start the setup again');
       if (++pending.tries > 5) {
         pending = null;
-        throw Object.assign(new Error('बहुत बार गलत कोड। सेटअप फिर से शुरू करें।'), { wrong: 'फोन वाला, सेटअप फिर से शुरू करना होगा' });
+        throw Object.assign(new Error('Too many wrong codes. Start the setup again.'), { wrong: 'the one from the phone, the setup must be started again' });
       }
       const step = totp.verify(pending.secret, typed(code), 0, now());
-      if (!step) throw Object.assign(new Error('6 अंकों का कोड नहीं मिला। फोन और कंप्यूटर का समय "ऑटोमैटिक" रखें।'), { wrong: 'फोन वाला' });
-      put({ ...pending.rec, lastStep: step }, 'लॉगिन अभी नहीं बना।');
+      if (!step) throw Object.assign(new Error('The 6-digit code does not match. Keep the time of the phone and the computer on "automatic".'), { wrong: 'the one from the phone' });
+      put({ ...pending.rec, lastStep: step }, 'The login is not made yet.');
       const { key } = pending;
       pending = null;
       return start(key);
     },
     login: (password, code) =>
       alone(async () => {
-        if (!rec) throw new Error('पहले सेटअप करें');
-        const { key, used } = await prove(password, code, 'पासवर्ड या कोड गलत है');
+        if (!rec) throw new Error('Do the setup first');
+        const { key, used } = await prove(password, code, 'The password or the code is wrong');
         sessions.clear(); // one owner, one open login: an older one ends at this moment
         return { ...start(key), used, recoveryLeft: rec.recovery.length };
       }),
@@ -464,8 +464,8 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
         const bad = passwordProblem(newPw);
         if (bad) throw new Error(bad); // said first, so that a weak new password does not use up the code
         if (typed(oldPw).normalize('NFKC') === newPw.normalize('NFKC'))
-          throw new Error('नया पासवर्ड वही है जो पुराने वाले खाने में लिखा है। कुछ नहीं बदला; दूसरा पासवर्ड चुनें।'); // compares only what was typed, so it tells nothing about the real one
-        const cur = await prove(oldPw, code, 'पुराना पासवर्ड या कोड गलत है', () => sessions.clear());
+          throw new Error('The new password is the same as the one written in the old password box. Nothing was changed; choose another password.'); // compares only what was typed, so it tells nothing about the real one
+        const cur = await prove(oldPw, code, 'The old password or the code is wrong', () => sessions.clear());
         const salt = randomBytes(16),
           n = await derive(newPw, salt);
         put(
@@ -477,7 +477,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
             totp: seal(n.key, open(cur.key, rec.totp)),
             box: Object.fromEntries(Object.entries(rec.box).map(([k, v]) => [k, seal(n.key, open(cur.key, v))])),
           },
-          'पासवर्ड नहीं बदला, पुराना पासवर्ड ही चलेगा। फोन में नया कोड आने दें।',
+          'The password was not changed, the old password still works. Wait for a new code on the phone.',
         );
         sessions.clear();
         return { ...start(n.key), used: cur.used };
@@ -489,7 +489,7 @@ export function createAuth(file, { now = Date.now, argon2 = argon, cost = argon2
       const box = { ...rec.box };
       if (value) box[name] = seal(s.key, value);
       else delete box[name];
-      put({ ...rec, box }, 'यह सेव नहीं हुआ।');
+      put({ ...rec, box }, 'This was not saved.');
       return true;
     },
     getSecret(s, name) {

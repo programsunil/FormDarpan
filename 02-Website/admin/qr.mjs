@@ -40,7 +40,7 @@ export function qr(text) {
     cap = TOTAL[v] - EC[v] * BLOCKS[v];
     if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= cap * 8) break;
   }
-  if (v > 10) throw new Error('QR: text too long');
+  if (v > 10) throw new RangeError('QR: text too long');
   const bits = [];
   const add = (x, n) => {
     for (let i = n - 1; i >= 0; i--) bits.push((x >>> i) & 1);
@@ -202,5 +202,5 @@ export function qrSvg(text) {
       if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`;
     }),
   );
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" role="img" aria-label="QR कोड" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path d="${d}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" role="img" aria-label="QR code" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path d="${d}"/></svg>`;
 }

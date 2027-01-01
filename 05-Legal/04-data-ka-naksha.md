@@ -1,75 +1,75 @@
-# डेटा का नक्शा: किसका क्या, कहाँ, कब तक
+# Data Map: Whose What, Where, Till When
 
-**रूप:** 1, 27 दिसंबर 2026। इस पन्ने से दो काम होते हैं: कोई पाठक पूछे कि "मेरा क्या-क्या आपके पास है" तो जवाब यहीं है, और प्राइवेसी पॉलिसी को इसी से मिलाया जाता है।
+**Version:** 1, 27 December 2026. This Page Does Two Jobs: If A Reader Asks "What All Of Mine Do You Have", The Answer Is Here, And The Privacy Policy Is Matched Against This.
 
-**जिम्मेदार एक ही आदमी है: साइट का मालिक, यानी आप।** Cloudflare और ईमेल कंपनी आपके लिए काम करती हैं, पर जवाब आपको देना है।
+**Only One Person Is Responsible: The Owner Of The Site, That Is You.** Cloudflare And The Email Company Work For You, But You Have To Answer.
 
-## पाठकों का डेटा जो फोन से बाहर जाता है
+## Readers' Data That Goes Out Of The Phone
 
-| क्या | क्यों | किसके पास जाता है | कब तक | मिटाना कैसे | कौन करे |
+| What | Why | Who It Goes To | Till When | How To Erase | Who Does It |
 |---|---|---|---|---|---|
-| IP पता, समय, ब्राउज़र का प्रकार, खोले गए पेज का पता। जिस लिंक पर उँगली या माउस रुके, उसका पता भी जा सकता है। खोज के खाने में लिखे शब्द भी इसी पते में जाते हैं | पेज भेजना, हमला रोकना | Cloudflare | हम नहीं रखते। Cloudflare ने दिनों की गिनती नहीं लिखी, सिर्फ "जब तक काम के लिए ज़रूरी हो" ([नीति, भाग 11](https://www.cloudflare.com/privacypolicy/)) | हमारे हाथ में नहीं है। पूछने वाले को यही सच बताएँ और उनकी नीति का लिंक दें | Cloudflare |
-| आपको लिखी चिट्ठी: ईमेल पता, नाम, जो उसने लिखा | जवाब देना, शिकायत सुलझाना | पहले Cloudflare Email Routing, फिर चिट्ठी वाली ईमेल कंपनी: ____________ (यहाँ नाम लिखें) | Cloudflare के पास भेजने वाले का पता, विषय और समय **31 दिन** ([उनकी गाइड](https://developers.cloudflare.com/email-service/observability/metrics-analytics/))। ईमेल खाते में जब तक आप न मिटाएँ। हमारा वादा: काम पूरा होने के **12 महीने** बाद मिटाना | [मिटाने के कदम](02-shikayat-aaye-to.md) | आप |
-| शिकायतों का हिसाब (Excel या कॉपी): नाम, ईमेल, शिकायत, नतीजा | दिखा सकें कि समय पर जवाब दिया | किसी के पास नहीं | नाम और ईमेल 12 महीने, फिर सिर्फ तारीख, संख्या और नतीजा | वही कदम। USB वाली कॉपी न भूलें | आप |
-| "WhatsApp पर Share करें" दबाने पर पोस्ट का नाम और लिंक | पाठक खुद किसी को भेज रहा है | WhatsApp | उनकी नीति के मुताबिक | पाठक अपने WhatsApp से | पाठक |
-| चैनल के सदस्य (Telegram, WhatsApp) | सूचना पहुँचाना | वही कंपनियाँ। हम सदस्यों की कोई सूची अपने पास नहीं उतारते | जब तक सदस्य चैनल न छोड़े | पाठक चैनल छोड़े | पाठक |
+| IP Address, Time, Type Of Browser, Address Of The Page Opened. The Address Of A Link On Which A Finger Or Mouse Stops Can Also Go. Words Written In The Search Field Also Go In This Address | To Send The Page, Stop Attacks | Cloudflare | We Do Not Keep It. Cloudflare Has Not Written A Number Of Days, Only "As Long As Necessary For The Work" ([Policy, Section 11](https://www.cloudflare.com/privacypolicy/)) | It Is Not In Our Hands. Tell The Person Asking Exactly This Truth And Give The Link Of Their Policy | Cloudflare |
+| A Letter Written To You: Email Address, Name, What They Wrote | To Reply, Solve The Complaint | First Cloudflare Email Routing, Then The Letters Email Company: ____________ (Write The Name Here) | With Cloudflare The Sender's Address, Subject And Time **31 Days** ([Their Guide](https://developers.cloudflare.com/email-service/observability/metrics-analytics/)). In The Email Account Until You Erase It. Our Promise: Erase **12 Months** After The Work Is Complete | [Steps To Erase](02-shikayat-aaye-to.md) | You |
+| Record Of Complaints (Excel Or Notebook): Name, Email, Complaint, Result | To Be Able To Show That We Replied In Time | No One | Name And Email 12 Months, Then Only Date, Number And Result | The Same Steps. Do Not Forget The USB Copy | You |
+| Name And Link Of The Post On Pressing "Share On WhatsApp" | The Reader Is Sending It To Someone Themselves | WhatsApp | According To Their Policy | The Reader From Their WhatsApp | Reader |
+| Members Of The Channel (Telegram, WhatsApp) | To Deliver Notices | Those Companies. We Do Not Take Down Any List Of Members To Keep With Us | Until The Member Leaves The Channel | The Reader Leaves The Channel | Reader |
 
-## इन कंपनियों की डेटा वाली शर्तें
+## Data Terms Of These Companies
 
-27 दिसंबर 2026 को हर पता खोलकर देखा। शर्तें खाता बनाते या नियम मानते समय अपने-आप लागू होती हैं; अलग से कुछ भरना नहीं है। साल में एक बार दोबारा देखें।
+Every Address Was Opened And Seen On 27 December 2026. The Terms Apply By Themselves On Making An Account Or Accepting The Terms; Nothing Has To Be Filled Separately. Look Again Once A Year.
 
-| कंपनी | किस काम की | उनकी शर्तें | कब से |
+| Company | For What Work | Their Terms | From When |
 |---|---|---|---|
-| Cloudflare | पेज भेजना, ईमेल आगे भेजना, डोमेन | [डेटा की शर्तें (DPA)](https://www.cloudflare.com/cloudflare-customer-dpa/), रूप 6.4, 3 अप्रैल 2026 से; साधारण खाते पर भी लागू। [उनकी सहायक कंपनियाँ](https://www.cloudflare.com/gdpr/subprocessors/) | डोमेन खरीदने के दिन से: ____ |
-| Telegram | चैनल | [प्राइवेसी नीति](https://telegram.org/privacy)। चैनल पर लिखी बात सबको दिखती है। अलग से डेटा की शर्त नहीं देते | 27 दिसंबर 2026 |
-| WhatsApp | चैनल | [चैनल वाली नीति](https://www.whatsapp.com/legal/channels-privacy-policy) | 27 दिसंबर 2026 |
-| UptimeRobot या HetrixTools | साइट बंद होने की घंटी। पाठक का कोई डेटा नहीं, सिर्फ आपका ईमेल | [UptimeRobot की शर्तें](https://uptimerobot.com/dpa/), [HetrixTools की नीति](https://hetrixtools.com/privacy-policy/) | चालू नहीं |
-| Google (विज्ञापन) | बंद है | [विज्ञापन वाली शर्तें](https://business.safety.google/adscontrollerterms/) | चालू नहीं |
-| चिट्ठी वाली ईमेल कंपनी | पाठक की चिट्ठी | नाम तय होने पर यहाँ लिखें | ____ |
+| Cloudflare | Sending Pages, Forwarding Email, Domain | [Data Terms (DPA)](https://www.cloudflare.com/cloudflare-customer-dpa/), Version 6.4, From 3 April 2026; Applies To An Ordinary Account Too. [Their Helper Companies](https://www.cloudflare.com/gdpr/subprocessors/) | From The Day Of Buying The Domain: ____ |
+| Telegram | Channel | [Privacy Policy](https://telegram.org/privacy). What Is Written On A Channel Is Visible To Everyone. Does Not Give Separate Data Terms | 27 December 2026 |
+| WhatsApp | Channel | [Channel Policy](https://www.whatsapp.com/legal/channels-privacy-policy) | 27 December 2026 |
+| UptimeRobot Or HetrixTools | Site-Down Alarm. No Data Of The Reader, Only Your Email | [UptimeRobot's Terms](https://uptimerobot.com/dpa/), [HetrixTools's Policy](https://hetrixtools.com/privacy-policy/) | Not On |
+| Google (Advertisements) | Off | [Advertisement Terms](https://business.safety.google/adscontrollerterms/) | Not On |
+| Letters Email Company | Reader's Letters | Write Here When The Name Is Decided | ____ |
 
-## जो अभी बंद है, चालू करने से पहले यह पन्ना और नीति दोनों बदलें
+## What Is Off Now: Change Both This Page And The Policy Before Turning It On
 
-| क्या | क्यों | किसके पास जाएगा | कब तक | हाल |
+| What | Why | Who It Will Go To | Till When | Status |
 |---|---|---|---|---|
-| आने वालों की गिनती (Cloudflare Web Analytics) | कौन सा पेज पढ़ा जाता है | Cloudflare। वे [लिखते हैं](https://developers.cloudflare.com/web-analytics/about/) कि इसमें पाठक का निजी डेटा नहीं लिया जाता | गिनती रहती है, आदमी की पहचान नहीं | **बंद** |
-| विज्ञापन (Google AdSense): कुकी, IP पता, पेज का पता | विज्ञापन दिखाना और गिनना | Google और उसके साथी | [Google का पन्ना](https://policies.google.com/technologies/cookies?hl=en-US): `_gads` 13 महीने। `IDE` और `id` भारत में 24 महीने | **बंद।** पहले सहमति वाली पट्टी बनेगी ([क्यों](../03-Hosting/03-live-hone-ke-baad.md)) |
+| Count Of Visitors (Cloudflare Web Analytics) | Which Page Is Read | Cloudflare. They [Write](https://developers.cloudflare.com/web-analytics/about/) That No Private Data Of The Reader Is Taken In It | The Count Stays, Not The Identity Of The Person | **Off** |
+| Advertisements (Google AdSense): Cookie, IP Address, Page Address | To Show And Count Advertisements | Google And Its Partners | [Google's Page](https://policies.google.com/technologies/cookies?hl=en-US): `_gads` 13 Months. `IDE` And `id` 24 Months In India | **Off.** First The Consent Bar Will Be Made ([Why](../03-Hosting/03-live-hone-ke-baad.md)) |
 
-## पाठक का डेटा जो उसके अपने फोन में ही रहता है
+## Readers' Data That Stays Only On Their Own Phone
 
-यह हमारे पास आता ही नहीं। नाम वही हैं जो प्रोग्राम में हैं (`02-Website/src/assets` में 27 दिसंबर 2026 को देखे)।
+It Does Not Come To Us At All. The Names Are The Ones In The Program (Seen On 27 December 2026 In `02-Website/src/assets`).
 
-| प्रोग्राम में नाम | क्या है | क्यों | कब तक | मिटाना कैसे |
+| Name In The Program | What It Is | Why | Till When | How To Erase |
 |---|---|---|---|---|
-| `fd-list` | "मेरी List" में रखी भर्तियाँ, ज़्यादा से ज़्यादा 500 | बाद में देखने के लिए | जब तक पाठक न हटाए | "मेरी List" पेज के नीचे **"इस फोन से मेरी List और देखे हुए Page मिटाएँ"** |
-| `saved` | "मेरी List" में रखी पोस्ट, ज़्यादा से ज़्यादा 200 | वही | वही | वही बटन |
-| `pages-v5` | देखे हुए पेज, ज़्यादा से ज़्यादा 60 | बिना इंटरनेट के पढ़ना | नए पेज पुरानों की जगह ले लेते हैं | वही बटन |
-| `help-v1` | हमारा "इंटरनेट नहीं है" वाला एक पेज और उसकी सजावट। पाठक की कोई जानकारी नहीं | इंटरनेट बंद होने पर समझ आने वाला पेज दिखे | जब तक पाठक न हटाए | ब्राउज़र में साइट का डेटा मिटाएँ |
-| (रखा नहीं जाता) | "मेरे लिए Jobs" और Age Calculator की जन्मतिथि, पढ़ाई | हिसाब उसी समय होता है | पेज बंद होते ही खत्म | कुछ नहीं करना |
-| (रखा नहीं जाता) | Photo Resize वाले टूल की फोटो | वही | वही | कुछ नहीं करना |
-| (रखा नहीं जाता) | "Website Check" में डाला गया पता | जाँच फोन में ही होती है | पेज बंद होते ही खत्म | कुछ नहीं करना |
-| (पते में, `#` के बाद) | भर्तियों की सूची में चुनी हुई पढ़ाई और राज्य | लिंक दोबारा खोलने पर वही छँटाई मिले | ब्राउज़र के इतिहास तक | ब्राउज़र का इतिहास मिटाएँ। `#` के बाद की बात सर्वर को नहीं जाती |
+| `fd-list` | Recruitments Kept In "My List", At Most 500 | To Look Later | Until The Reader Removes Them | **"Erase My List And Seen Pages From This Phone"** At The Bottom Of The "My List" Page |
+| `saved` | Posts Kept In "My List", At Most 200 | Same | Same | Same Button |
+| `pages-v5` | Pages Seen, At Most 60 | Reading Without Internet | New Pages Take The Place Of Old Ones | Same Button |
+| `help-v1` | Our One "No Internet" Page And Its Decoration. No Information Of The Reader | So That An Understandable Page Shows When The Internet Is Off | Until The Reader Removes It | Erase The Site's Data In The Browser |
+| (Not Kept) | Date Of Birth And Education Of "Jobs For Me" And Age Calculator | The Working Is Done At That Time | Ends As Soon As The Page Is Closed | Nothing To Do |
+| (Not Kept) | Photo Of The Photo Resize Tool | Same | Same | Nothing To Do |
+| (Not Kept) | Address Put In "Website Check" | The Check Is Done On The Phone Itself | Ends As Soon As The Page Is Closed | Nothing To Do |
+| (In The Address, After `#`) | Education And State Chosen In The Recruitment List | So That The Same Filtering Is Found On Opening The Link Again | As Long As The Browser History | Erase The Browser History. What Is After `#` Does Not Go To The Server |
 
-जन्मतिथि, फोटो और खोज वाले पेज बिना इंटरनेट वाली जगह (`pages-v5`) में **नहीं** रखे जाते।
+The Date Of Birth, Photo And Search Pages Are **Not** Kept In The Without-Internet Place (`pages-v5`).
 
-## आपका अपना डेटा
+## Your Own Data
 
-| क्या | कहाँ | कौन देख सकता है | कब तक |
+| What | Where | Who Can See | Till When |
 |---|---|---|---|
-| आपका नाम, शहर और साइट वाला ईमेल | साइट के "हमारे बारे में" और "संपर्क" पेज पर | सब लोग। इसके बिना प्रोग्राम लाइव साइट बनाता ही नहीं | जब तक साइट है |
-| पैनल का लॉगिन | `02-Website\data\admin.json`। पासवर्ड वहाँ पढ़ने लायक रूप में नहीं होता; फोन का कोड और Telegram का token ताले में होते हैं | सिर्फ यह कंप्यूटर | नया लॉगिन बनने तक |
-| काम का रिकॉर्ड: कब लॉगिन, क्या बदला | `02-Website\data\audit.jsonl`, रोज़ के बैकअप के पास उसकी कॉपी, और USB (रोज़ वाली कॉपी बिना ताले के) | आप, और जिसके हाथ वह USB लगे | कभी नहीं मिटाया जाता ([क्यों](../06-Security/02-niyamit-jaanch.md))। इसमें किसी पाठक का नाम नहीं होता |
-| कमाई और खर्च की डायरी | `02-Website\data` और USB | आप, और CA को उसकी कॉपी | CA जितने साल कहे |
-| जिलों के नए नोटिस की सूची: सरकारी साइट पर छपे नाम और पते | `02-Website\data\notices.json`। नोटिस पढ़ते समय सरकारी साइटों को आपके इंटरनेट का IP पता दिखता है, जैसे साइट खुद खोलने पर; आपका या साइट का नाम नहीं भेजा जाता | आप | साइट से हटने के 30 दिन बाद, या तारीख न हो तो 60 दिन में अपने आप हटता है |
-| साइट बंद होने की घंटी वाला खाता | HetrixTools या UptimeRobot | वह कंपनी: आपका ईमेल, Telegram group का नंबर, साइट का पता | जब तक खाता है |
-| खरीद की जानकारी: नाम, पता, फोन, कार्ड | Cloudflare और `.in` वाली कंपनी | वे कंपनियाँ | उनकी नीति के मुताबिक |
+| Your Name, City And The Site's Email | On The "About Us" And "Contact" Pages Of The Site | Everyone. Without This The Program Does Not Make The Live Site At All | As Long As The Site Exists |
+| Panel Login | `02-Website\data\admin.json`. The Password Is Not There In Readable Form; The Phone Code And Telegram Token Are Locked | Only This Computer | Until A New Login Is Made |
+| Work Record: When Logged In, What Was Changed | `02-Website\data\audit.jsonl`, Its Copy Beside The Daily Backup, And The USB (The Daily Copy Without A Lock) | You, And Whoever Gets That USB | Never Erased ([Why](../06-Security/02-niyamit-jaanch.md)). It Has No Reader's Name |
+| Earning And Expense Diary | `02-Website\data` And USB | You, And A Copy Of It To The CA | As Many Years As The CA Says |
+| List Of New District Notices: Names And Addresses Printed On The Government Site | `02-Website\data\notices.json`. While Reading Notices The Government Sites See Your Internet's IP Address, As When You Open A Site Yourself; Your Name Or The Site's Name Is Not Sent | You | Removed By Itself 30 Days After Being Removed From The Site, Or In 60 Days If There Is No Date |
+| Account Of The Site-Down Alarm | HetrixTools Or UptimeRobot | That Company: Your Email, Telegram Group Number, Site Address | As Long As The Account Exists |
+| Purchase Information: Name, Address, Phone, Card | Cloudflare And The `.in` Company | Those Companies | According To Their Policy |
 
-## यह पन्ना कब बदलें
+## When To Change This Page
 
-नीचे में से कुछ भी हो तो **उसी दिन** यह पन्ना, प्राइवेसी पॉलिसी और "नीति की तारीख" तीनों बदलें:
+If Any Of The Below Happens, **The Same Day** Change All Three: This Page, The Privacy Policy And The "Date Of The Policy":
 
-- [ ] कोई नई सेवा जुड़ी (गिनती, विज्ञापन, नया चैनल, दूसरी ईमेल कंपनी)
-- [ ] साइट पाठक के फोन में कोई नई चीज़ रखने लगी
-- [ ] पाठक से कुछ पूछने वाला नया खाना बना
-- [ ] होस्टिंग कंपनी बदली
+- [ ] A New Service Was Added (Counting, Advertisement, New Channel, Another Email Company)
+- [ ] The Site Started Keeping Some New Thing On The Reader's Phone
+- [ ] A New Field That Asks The Reader Something Was Made
+- [ ] The Hosting Company Changed
 
-साल में दो बार (जनवरी और जुलाई) इसे प्राइवेसी पॉलिसी के साथ आमने-सामने रखकर पढ़ें। **13 मई 2027 से** डेटा कानून (DPDP) की मुख्य ज़िम्मेदारियाँ लागू होंगी ([बोर्ड के सवाल-जवाब](https://dpbi.gov.in/faqs/), सवाल 3), इसलिए अप्रैल 2027 में वकील को यही पन्ना दिखाएँ।
+Twice A Year (January And July) Read It Side By Side With The Privacy Policy. **From 13 May 2027** The Main Responsibilities Of The Data Law (DPDP) Will Apply ([Board's Questions And Answers](https://dpbi.gov.in/faqs/), Question 3), So Show This Same Page To A Lawyer In April 2027.

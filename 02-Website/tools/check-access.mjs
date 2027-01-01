@@ -35,7 +35,7 @@ const VIEWS = [
   { name: '320', w: 320, h: 640 },
   { name: '375', w: 375, h: 812, deep: true },
   { name: '375-bade-akshar', w: 375, h: 812, font: 32 },
-  { name: '390-kuchh-bade', w: 390, h: 844, font: 24 },
+  { name: '390-larger', w: 390, h: 844, font: 24 },
   { name: 'aada-phone', w: 812, h: 375 },
   { name: '768', w: 768, h: 1024 },
   { name: '960', w: 960, h: 800 },
@@ -46,9 +46,9 @@ const VIEWS = [
 
 /** Every page of the site is opened once in these, only to see whether it moves sideways: what stands in a list changes daily, and a long date in it can push a page nobody has on a list. */
 const EVERY = [
-  { name: 'हर पेज, 320', w: 320, h: 640 },
-  { name: 'हर पेज, 360', w: 360, h: 740 },
-  { name: 'हर पेज, 390-kuchh-bade', w: 390, h: 844, font: 24 },
+  { name: 'every page, 320', w: 320, h: 640 },
+  { name: 'every page, 360', w: 360, h: 740 },
+  { name: 'every page, 390-larger', w: 390, h: 844, font: 24 },
 ];
 
 /** Runs inside the page. What is folded away is opened for the measuring: a reader opens it too. */
@@ -81,14 +81,14 @@ export const wide = () => {
       .map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} "${e.textContent.trim().slice(0, 24)}"`);
   const px = d.scrollWidth - d.clientWidth;
   fold(false);
-  return [`पेज ${px}px दाएँ-बाएँ हिलता है (${out.join(', ')})`];
+  return [`the page moves sideways by ${px}px (${out.join(', ')})`];
 };
 /** A name squeezed to nothing makes no page wider, so the check above does not see it. */
 const squeezed = () => {
   const n = [...document.querySelectorAll('.rows h3,.news h3,.act .btn')].filter(
     (e) => e.checkVisibility() && (e.getBoundingClientRect().width < 80 || e.scrollWidth > e.clientWidth + 1),
   );
-  return n.length ? [`${n.length} नाम या बटन दबकर पढ़े नहीं जाते, जैसे "${n[0].textContent.trim().slice(0, 40)}"`] : [];
+  return n.length ? [`${n.length} names or buttons are squeezed and cannot be read, such as "${n[0].textContent.trim().slice(0, 40)}"`] : [];
 };
 export const deep = async () => {
   const bad = [],
@@ -96,12 +96,12 @@ export const deep = async () => {
   let last = 0;
   for (const h of document.querySelectorAll('h1,h2,h3,h4')) {
     const n = +h.tagName[1];
-    if (n > last + 1) bad.push(`शीर्षक h${last} के बाद सीधे h${n}: ${h.textContent.slice(0, 30)}`);
+    if (n > last + 1) bad.push(`heading h${last} is followed directly by h${n}: ${h.textContent.slice(0, 30)}`);
     last = n;
   }
   for (const e of document.querySelectorAll('a[href],button,input,select')) {
     const name = e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent;
-    if (shown(e) && !name.trim()) bad.push(`बिना नाम का बटन या खाना: ${e.outerHTML.slice(0, 80)}`);
+    if (shown(e) && !name.trim()) bad.push(`button or box without a name: ${e.outerHTML.slice(0, 80)}`);
   }
   const lum = (c) => {
       const [r, g, b] = c.map((v) => {
@@ -147,7 +147,7 @@ export const deep = async () => {
     if (r < (big ? 3 : 4.5) && !seen.has(k)) {
       seen.add(k);
       bad.push(
-        `रंग का अंतर ${r.toFixed(2)}:1, "${walk.currentNode.data.trim().slice(0, 25)}" (${fg.map(Math.round)} / ${bg.map(Math.round)})`,
+        `colour contrast ${r.toFixed(2)}:1, "${walk.currentNode.data.trim().slice(0, 25)}" (${fg.map(Math.round)} / ${bg.map(Math.round)})`,
       );
     }
   }
@@ -184,7 +184,7 @@ export async function checkAccess({
   views = VIEWS,
   every = pages === PAGES,
 } = {}) {
-  if (!browser) throw new Error('Edge या Chrome नहीं मिला');
+  if (!browser) throw new Error('Edge or Chrome was not found');
   const site = previewServer({ dir, port }),
     prof = mkdtempSync(join(tmpdir(), 'access-'));
   if (shots) mkdirSync(shots, { recursive: true });
@@ -205,7 +205,7 @@ export async function checkAccess({
   try {
     const ws = await new Promise((ok, no) => {
       let t = '';
-      const late = setTimeout(() => no(new Error('ब्राउज़र नहीं खुला')), 20000);
+      const late = setTimeout(() => no(new Error('the browser did not open')), 20000);
       edge.stderr.on('data', (d) => {
         t += d;
         const m = /ws:\/\/[^\s]+/.exec(t);
@@ -273,11 +273,11 @@ export async function checkAccess({
           at = is && new URL(is.at),
           slash = (u) => u.origin + u.pathname.replace(/\/$/, '');
         if (!at || slash(at) !== slash(want) || is.status !== 200) {
-          out.push({ page: p, view: v.name, bad: ['पेज नहीं खुला' + (is?.status ? ` (${is.status})` : '')] });
+          out.push({ page: p, view: v.name, bad: ['the page did not open' + (is?.status ? ` (${is.status})` : '')] });
           continue;
         }
-        const bad = [...((await run(wide)) ?? ['जाँच नहीं चली']), ...((await run(squeezed)) ?? ['जाँच नहीं चली'])];
-        if (v.deep) bad.push(...((await run(deep)) ?? ['जाँच नहीं चली']));
+        const bad = [...((await run(wide)) ?? ['the check did not run']), ...((await run(squeezed)) ?? ['the check did not run'])];
+        if (v.deep) bad.push(...((await run(deep)) ?? ['the check did not run']));
         looked++;
         if (shots) {
           const s = await go('Page.captureScreenshot', { format: 'jpeg', quality: 60 });
@@ -304,8 +304,8 @@ export async function checkAccess({
               r = await run(reached);
             }
             if (!r || r.end) break;
-            if (r.hidden) bad.push(`कीबोर्ड यहाँ पहुँचा पर दिखा नहीं: ${r.id}`);
-            if (r.plain) bad.push(`कीबोर्ड का घेरा नहीं दिखता: ${r.id}`);
+            if (r.hidden) bad.push(`the keyboard reached this, but it is not seen: ${r.id}`);
+            if (r.plain) bad.push(`the ring of the keyboard is not seen: ${r.id}`);
           }
         if (bad.length) out.push({ page: p, view: v.name, bad: [...new Set(bad)] });
       }
@@ -322,7 +322,7 @@ export async function checkAccess({
       for (const p of all) {
         await visit(p);
         const is = await run(opened),
-          bad = is?.status === 200 ? ((await run(wide)) ?? ['जाँच नहीं चली']) : [`पेज नहीं खुला (${is?.status})`];
+          bad = is?.status === 200 ? ((await run(wide)) ?? ['the check did not run']) : [`the page did not open (${is?.status})`];
         looked++;
         if (bad.length) out.push({ page: p, view: v.name, bad });
       }
@@ -345,7 +345,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     shots,
     ...(pages.length ? { pages: pages.map((p) => '/' + p.replace(/^\/+/, '')) } : {}),
   });
-  console.log(`${r.looked} बार पेज खोले: छोटी-बड़ी स्क्रीन, दुगने अक्षर, कीबोर्ड, रंग का अंतर, नाम और शीर्षक।`);
+  console.log(`Pages opened ${r.looked} times: small and large screens, double letters, keyboard, colour contrast, names and headings.`);
   for (const x of r.out)
     console.log(
       `\n${x.page} (${x.view}):\n${x.bad
@@ -353,6 +353,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         .map((b) => '  - ' + b)
         .join('\n')}`,
     );
-  if (!r.out.length) console.log('सब ठीक है।');
+  if (!r.out.length) console.log('Everything is fine.');
   setTimeout(() => process.exit(r.out.length ? 1 : 0), 1700);
 }

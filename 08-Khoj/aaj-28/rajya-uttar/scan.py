@@ -13,8 +13,10 @@ def dom(h):
 for r in V:
     for k in('notice','apply'):
         u=r.get(k) or ''; by[dom(urlparse(u).hostname)].add(r['applyEnd']); urls.add(unquote(u).rstrip('/').split('/')[-1].lower())
-mon=dict(jan=1,feb=2,mar=3,apr=4,may=5,jun=6,jul=7,aug=8,sep=9,oct=10,nov=11,dec=12); mon.update({'जनवरी':1,'फरवरी':2,'दिसंबर':12,'दिसम्बर':12})
-P=re.compile(r'(?<!\d)(\d{1,2})\s?(?:st|nd|rd|th)?[-/._ ,]*(\d{1,2}|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|dec(?:ember)?|जनवरी|फरवरी|दिसंबर|दिसम्बर)[-/._ ,]*(20\d\d|2[67])(?!\d)',re.I)
+# Devanagari letters below are escaped: Hindi month names
+mon=dict(jan=1,feb=2,mar=3,apr=4,may=5,jun=6,jul=7,aug=8,sep=9,oct=10,nov=11,dec=12); mon.update({'\u091c\u0928\u0935\u0930\u0940':1,'\u092b\u0930\u0935\u0930\u0940':2,'\u0926\u093f\u0938\u0902\u092c\u0930':12,'\u0926\u093f\u0938\u092e\u094d\u092c\u0930':12})
+# Devanagari letters below are escaped: Hindi month names
+P=re.compile(r'(?<!\d)(\d{1,2})\s?(?:st|nd|rd|th)?[-/._ ,]*(\d{1,2}|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|dec(?:ember)?|\u091c\u0928\u0935\u0930\u0940|\u092b\u0930\u0935\u0930\u0940|\u0926\u093f\u0938\u0902\u092c\u0930|\u0926\u093f\u0938\u092e\u094d\u092c\u0930)[-/._ ,]*(20\d\d|2[67])(?!\d)',re.I)
 P2=re.compile(r'(jan|feb|dec)[a-z]*\.? ?(\d{1,2})(?:st|nd|rd|th)?,? ?(20\d\d)',re.I); P3=re.compile(r'(20\d\d)-(\d\d)-(\d\d)')
 def dates(l):
     o=set()
@@ -24,8 +26,10 @@ def dates(l):
     for m,d,y in P2.findall(l): o.add(f'{y}-{mon[m.lower()]:02d}-{int(d):02d}')
     for y,m,d in P3.findall(l): o.add(f'{y}-{m}-{d}')
     return {x for x in o if x>='2026-12-28' and x<'2027-12-31'}
-JOB=re.compile(r'recruit|vacan|career|walk.?in|interview|advert|engag|bharti|jobs?\b|posts? |assistant|professor|fellow|associate|officer|engineer|teacher|faculty|nurse|staff|apprentic|resident|consultant|भर्ती|भरती|नियुक्ति|रिक्त|साक्षात्कार|विज्ञापन|पद|संविदा|चयन',re.I)
-BAD=re.compile(r'tender|निविदा|quotation|admission|holiday|semester|exam(?:ination)? schedule|date sheet|hall ticket|admit card|bid |auction|conference|workshop|seminar|symposium|convocation|scholarship|webinar|roster|cause ?list|budget|vacation|counsel+ing',re.I)
+# Escaped letters: words for recruitment, appointment, vacancy, interview, advertisement, post and contract in Hindi and other Indian languages
+JOB=re.compile(r'recruit|vacan|career|walk.?in|interview|advert|engag|bharti|jobs?\b|posts? |assistant|professor|fellow|associate|officer|engineer|teacher|faculty|nurse|staff|apprentic|resident|consultant|\u092d\u0930\u094d\u0924\u0940|\u092d\u0930\u0924\u0940|\u0928\u093f\u092f\u0941\u0915\u094d\u0924\u093f|\u0930\u093f\u0915\u094d\u0924|\u0938\u093e\u0915\u094d\u0937\u093e\u0924\u094d\u0915\u093e\u0930|\u0935\u093f\u091c\u094d\u091e\u093e\u092a\u0928|\u092a\u0926|\u0938\u0902\u0935\u093f\u0926\u093e|\u091a\u092f\u0928',re.I)
+# Escaped Hindi word "nivida" (tender)
+BAD=re.compile(r'tender|\u0928\u093f\u0935\u093f\u0926\u093e|quotation|admission|holiday|semester|exam(?:ination)? schedule|date sheet|hall ticket|admit card|bid |auction|conference|workshop|seminar|symposium|convocation|scholarship|webinar|roster|cause ?list|budget|vacation|counsel+ing',re.I)
 mode=sys.argv[1]; seen=set(); n=0
 if mode=='dates':
   for x in A:

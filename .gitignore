@@ -1,10 +1,10 @@
-# निजी: लॉगिन, चाबियाँ, बैकअप, हिसाब की डायरी। ये कभी इतिहास में नहीं जाते।
+# Private: login, keys, backups, account diary. These never go into history.
 02-Website/data/
 02-Website/live/
 *.key
 *.pem
 .env*
-# अपने आप बनने वाली चीज़ें
+# Things that are made automatically
 02-Website/dist/
 02-Website/dist.build-files.json
 02-Website/dist*/
@@ -12,15 +12,15 @@ node_modules/
 coverage/
 .vercel/
 .wrangler/
-# Claude Code: सिर्फ इस कंप्यूटर की सेटिंग और अलग कार्य-प्रतियाँ
+# Claude Code: only the settings of this computer and separate working copies
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
-# खोज के औज़ार और कच्चा डेटा: इनमें इस कंप्यूटर के फोल्डर के नाम हैं
+# Search tools and raw data: they contain folder names of this computer
 08-Khoj/*
 !08-Khoj/README.md
 *.log
 Thumbs.db
 desktop.ini
-# निजी: खातों की सूची (मेल का पता इसमें है)
+# Private: list of accounts (it has the mail address)
 09-Niji/

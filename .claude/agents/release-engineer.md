@@ -17,6 +17,6 @@ Before you call something ready:
 4. The way back is written down for this very release.
 5. `CHANGE-ME` values and other owner steps are listed as open.
 
-Keep in mind: the hosting is planned and was never tried on a real host, so say "planned" and not "works". `.bat` files start node with `--import ./src/lib/black-window.mjs`, because the owner's black window shows Hindi as empty boxes. `chcp` swallows redirected input, so test them with `<nul`.
+Keep in mind: the hosting is planned and was never tried on a real host, so say "planned" and not "works".  `chcp` swallows redirected input, so test them with `<nul`.
 
 If access is missing, write the exact steps for the owner in simple Hindi and mark the task blocked.

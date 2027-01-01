@@ -1,50 +1,50 @@
-# चैनल, बॉट और कोड: क्या भर दिया, क्या आप बनाएँगे
+# Channels, Bot And Codes: What Has Been Filled, What You Will Make
 
-**हाल: 27 दिसंबर 2026, सुबह 8:55।** Telegram चैनल, Telegram बॉट, WhatsApp चैनल, YouTube, Instagram, X और LinkedIn पेज **बन गए हैं**: एक ही नाम, लोगो, बैनर और परिचय के साथ। **Facebook पेज अभी छोड़ दिया गया है।** लोगो, बैनर और हर जगह का परिचय: [brand/parichay.md](brand/parichay.md)।
+**Status: 27 December 2026, 8:55 In The Morning.** The Telegram Channel, Telegram Bot, WhatsApp Channel, YouTube, Instagram, X And LinkedIn Page **Have Been Made**: With The Same Name, Logo, Banner And Introduction. **The Facebook Page Has Been Left For Now.** Logo, Banners And The Introduction For Every Place: [brand/parichay.md](brand/parichay.md).
 
-> Facebook का खाना सेटिंग में खाली रखा है, ताकि साइट किसी अनजान पेज पर न भेजे। पेज जब भी बने, उसका पता पैनल → सेटिंग में भरते ही लिंक साइट पर आ जाएगा।
+> The Facebook Field Is Kept Empty In The Settings, So That The Site Does Not Send Anyone To An Unknown Page. Whenever The Page Is Made, The Link Will Come On The Site As Soon As Its Address Is Filled In Panel → Settings.
 
-## 1. नाम और हाल
+## 1. Names And Status
 
-| कहाँ | नाम (जो दिखेगा) | पता | हाल |
+| Where | Name (That Will Show) | Address | Status |
 |---|---|---|---|
-| Telegram चैनल | फॉर्म दर्पण | `t.me/formdarpan` | बन गया |
-| Telegram बॉट | FormDarpan Post | `@formdarpan_post_bot` | बन गया; चैनल में सिर्फ पोस्ट भेजने का अधिकार है |
-| WhatsApp चैनल | फॉर्म दर्पण | `whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V` | बन गया |
-| YouTube | फॉर्म दर्पण | `@formdarpan` | बन गया; Telegram, WhatsApp, Instagram, X और LinkedIn के लिंक लगे हैं |
-| Instagram | फॉर्म दर्पण \| सरकारी भर्ती | `formdarpan` | बन गया, बिज़नेस खाता; दबने वाला लिंक सिर्फ फोन के ऐप से जुड़ता है |
-| Facebook Page | फॉर्म दर्पण | `formdarpan` | अभी छोड़ा; सेटिंग में पता खाली है |
-| X | फॉर्म दर्पण \| सरकारी भर्ती | `formdarpan` | बन गया (मालिक का पुराना खाता बदला गया); 8 पुरानी निजी पोस्ट अभी दिखती हैं |
-| LinkedIn पेज | फॉर्म दर्पण (FormDarpan) | `linkedin.com/company/formdarpan` | बन गया; साइट में हर पन्ने के नीचे जुड़ा है |
+| Telegram Channel | FormDarpan | `t.me/formdarpan` | Made |
+| Telegram Bot | FormDarpan Post | `@formdarpan_post_bot` | Made; Has Only The Right To Send Posts In The Channel |
+| WhatsApp Channel | FormDarpan | `whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V` | Made |
+| YouTube | FormDarpan | `@formdarpan` | Made; Links Of Telegram, WhatsApp, Instagram, X And LinkedIn Are Put |
+| Instagram | FormDarpan \| Government Jobs | `formdarpan` | Made, Business Account; The Clickable Link Can Be Added Only From The Phone App |
+| Facebook Page | FormDarpan | `formdarpan` | Left For Now; The Address Is Empty In The Settings |
+| X | FormDarpan \| Government Jobs | `formdarpan` | Made (The Owner's Old Account Was Changed); 8 Old Personal Posts Still Show |
+| LinkedIn Page | FormDarpan | `linkedin.com/company/formdarpan` | Made; Linked At The Bottom Of Every Page Of The Site |
 
-**हर जगह का परिचय** [brand/parichay.md](brand/parichay.md) में है। एक बात हर जगह लिखी है: यह निजी सेवा है, सरकारी नहीं।
+**The Introduction For Every Place** Is In [brand/parichay.md](brand/parichay.md). One Thing Is Written Everywhere: This Is A Private Service, Not Government.
 
-फोटो: `brand/logo-1024.png` और उसी फोल्डर के बैनर। किसी सरकारी विभाग का निशान कभी नहीं।
+Photos: `brand/logo-1024.png` And The Banners In The Same Folder. Never The Symbol Of Any Government Department.
 
-## 2. बॉट की चाबी पैनल में डालना (3 मिनट, सिर्फ आप)
+## 2. Putting The Bot's Key Into The Panel (3 Minutes, Only You)
 
-1. [ ] Telegram में **BotFather** (नीले निशान वाला) की चैट खोलें। वहाँ "Use this token" के नीचे एक लंबी लाइन है। उस पर दबाने से वह कॉपी हो जाती है।
-2. [ ] **यह चाबी है: किसी को न भेजें, मुझे भी नहीं, और तस्वीर न लें।** जिसके पास यह होगी, वह आपके चैनल पर पोस्ट डाल सकेगा।
-3. [ ] पैनल → **सेटिंग**: "Telegram चैनल" में `@formdarpan` लिखें, "Telegram bot token" में चाबी चिपकाएँ और सेव करें।
+1. [ ] Open The Chat Of **BotFather** (The One With The Blue Tick) In Telegram. There Is A Long Line Under "Use This Token". Pressing It Copies It.
+2. [ ] **This Is A Key: Do Not Send It To Anyone, Not Even Me, And Do Not Take A Picture.** Whoever Has It Will Be Able To Put Posts On Your Channel.
+3. [ ] Panel → **Settings**: Write `@formdarpan` In "Telegram Channel", Paste The Key In "Telegram Bot Token" And Save.
 
-चाबी किसी को दिख जाए तो BotFather में `/revoke` भेजकर नई बनाएँ।
+If Someone Sees The Key, Send `/revoke` In BotFather And Make A New One.
 
-## 3. चैनल चलाते समय
+## 3. While Running The Channel
 
-- साइट ऑनलाइन होने से पहले चैनल पर कुछ न डालें।
-- WhatsApp चैनल पर लिखा आता है कि AI से बनी चीज़ पर इसका निशान लगाना होगा। पोस्ट डालते समय वह सूचना पढ़ लें।
-- Telegram और WhatsApp, दोनों में दो-स्तर वाला लॉगिन (Two-Step Verification) चालू रखें।
+- Do Not Put Anything On The Channel Before The Site Is Online.
+- The WhatsApp Channel Says That Its Mark Must Be Put On Things Made With AI. Read That Notice While Putting Up A Post.
+- Keep Two-Step Login (Two-Step Verification) On In Both Telegram And WhatsApp.
 
-## 4. ये खाने अभी खाली ही रहेंगे
+## 4. These Fields Will Stay Empty For Now
 
-इनका कोड कंपनी देती है। मन से लिखा कोड काम नहीं करता और साइट की गलत पहचान बना सकता है।
+The Company Gives Their Code. A Code Written From Your Own Head Does Not Work And Can Create A Wrong Identity Of The Site.
 
-| खाना | कोड कहाँ से आएगा | कब |
+| Field | Where The Code Will Come From | When |
 |---|---|---|
-| Google Search Console कोड | search.google.com/search-console | साइट ऑनलाइन होने के बाद |
-| Bing कोड | bing.com/webmasters | साइट ऑनलाइन होने के बाद |
-| Cloudflare Analytics token | Cloudflare → Web Analytics | साइट ऑनलाइन होने के बाद, चाहें तो |
-| AdSense नंबर और तीन ad slot | google.com/adsense, मंज़ूरी के बाद | 30 से 50 पूरी पोस्ट होने पर |
-| विज्ञापन | **बंद** ही रखें | मंज़ूरी मिलने तक |
-| दूसरी बैकअप जगह | आपकी पेन ड्राइव का फोल्डर, जैसे `E:\backup` | पेन ड्राइव लगाने पर |
-| ब्राउज़र को सिर्फ https पर रोकना | पहला कदम ही रहने दें | साइट एक हफ्ता ठीक चलने के बाद |
+| Google Search Console Code | search.google.com/search-console | After The Site Is Online |
+| Bing Code | bing.com/webmasters | After The Site Is Online |
+| Cloudflare Analytics Token | Cloudflare → Web Analytics | After The Site Is Online, If You Wish |
+| AdSense Number And Three Ad Slots | google.com/adsense, After Approval | When There Are 30 To 50 Full Posts |
+| Advertisements | Keep **Off** | Until Approval Is Received |
+| Second Backup Place | A Folder On Your Pen Drive, Like `E:\backup` | On Plugging In The Pen Drive |
+| Forcing The Browser To Https Only | Keep It At The First Step | After The Site Has Run Well For A Week |

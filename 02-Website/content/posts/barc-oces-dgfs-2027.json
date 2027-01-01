@@ -4,10 +4,10 @@
   "status": "published",
   "sample": false,
   "featured": false,
-  "title": "BARC OCES DGFS 2027: Scientific Officer, Last Date 12 जनवरी",
-  "titleHi": "BARC Training School से Scientific Officer: B.Tech और M.Sc. वालों के लिए",
+  "title": "BARC OCES DGFS 2027: Scientific Officer, Last Date 12 January",
+  "subtitle": "Scientific Officer from the BARC Training School: for people with B.Tech and M.Sc.",
   "shortTitle": "BARC Scientific Officer (OCES/DGFS 2027)",
-  "org": "भाभा परमाणु अनुसंधान केंद्र (BARC)",
+  "org": "Bhabha Atomic Research Centre (BARC)",
   "advtNo": "OCES-2027 / DGFS-2027",
   "state": "all-india",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "barc-oces-dgfs-2027",
   "totalPosts": null,
-  "summary": "BARC के Training School में चुने गए लोग Training पूरी करके Group A के Scientific Officer बनते हैं। Engineering की 8 तय शाखाओं में B.E./B.Tech, या Physics, Chemistry, Biosciences या Geology में M.Sc. चाहिए, 60% अंकों के साथ। IT, AI या Data Science नाम की B.Tech, सिर्फ B.Sc., BCA, MCA या Diploma से Form नहीं भर सकते, और General की उम्र 1 अगस्त 2027 को 26 साल तक ही हो। Form की Last Date 12 जनवरी 2027 है। पदों की संख्या Notice में नहीं दी गई।",
+  "summary": "People selected for the BARC Training School become Group A Scientific Officers after completing the training. You need a B.E./B.Tech in one of 8 fixed engineering branches, or an M.Sc. in Physics, Chemistry, Biosciences or Geology, with 60% marks. You cannot apply with a B.Tech named IT, AI or Data Science, or with only a B.Sc., BCA, MCA or Diploma. General candidates can be at most 26 years old on 1 August 2027. The last date of the form is 12 January 2027. The notice does not give the number of posts.",
   "dates": {
     "applyStart": "2026-12-21",
     "applyEnd": "2027-01-12",
@@ -32,205 +32,205 @@
   ],
   "otherDates": [
     {
-      "label": "Form बंद होने का समय",
-      "text": "Notice में सिर्फ तारीख 12 जनवरी 2027 है, समय नहीं दिया गया"
+      "label": "Closing time of the form",
+      "text": "The notice has only the date 12 January 2027, no time is given"
     },
     {
-      "label": "Form में सुधार",
-      "text": "22 से 27 जनवरी 2027"
+      "label": "Correction of the form",
+      "text": "22 to 27 January 2027"
     },
     {
-      "label": "Exam में बैठने की पुष्टि और शहर मिलना",
-      "text": "29 जनवरी से 4 फरवरी 2027, Website पर Login करके। पुष्टि के बिना Admit Card नहीं बनेगा"
+      "label": "Confirming that you will sit in the exam, and getting a city",
+      "text": "29 January to 4 February 2027, by logging in on the website. Without the confirmation no admit card is made"
     },
     {
       "label": "Admit Card",
-      "text": "Brochure के अनुसार Exam से करीब 2 से 3 दिन पहले। Download 14 मार्च 2027 तक"
+      "text": "About 2 to 3 days before the exam, according to the brochure. Download until 14 March 2027"
     },
     {
       "label": "Online Exam",
-      "text": "13 और 14 मार्च 2027 (संभावित)"
+      "text": "13 and 14 March 2027 (tentative)"
     },
     {
-      "label": "GATE-2027 का Score Upload",
-      "text": "26 से 31 मार्च 2027"
+      "label": "Upload of the GATE-2027 score",
+      "text": "26 to 31 March 2027"
     },
     {
-      "label": "Interview के लिए चुने गए लोगों की List",
-      "text": "अप्रैल 2027 का दूसरा हफ्ता"
+      "label": "List of people selected for the interview",
+      "text": "Second week of April 2027"
     },
     {
-      "label": "Interview का दिन चुनना",
-      "text": "21 से 26 अप्रैल 2027, पहले आओ पहले पाओ"
+      "label": "Choosing the interview day",
+      "text": "21 to 26 April 2027, first come, first served"
     },
     {
       "label": "Interview",
-      "text": "11 मई से 11 जून 2027"
+      "text": "11 May to 11 June 2027"
     },
     {
       "label": "Final List",
-      "text": "OCES की जून 2027 के तीसरे हफ्ते में, DGFS की जुलाई 2027 के दूसरे हफ्ते में"
+      "text": "OCES in the third week of June 2027, DGFS in the second week of July 2027"
     },
     {
-      "label": "Medical जाँच",
-      "text": "1 जुलाई, और 20 से 29 जुलाई 2027"
+      "label": "Medical check",
+      "text": "1 July, and 20 to 29 July 2027"
     },
     {
-      "label": "Training शुरू",
-      "text": "Website के अनुसार 30 जुलाई 2027 (Notice में अगस्त 2027 लिखा है)"
+      "label": "Training starts",
+      "text": "30 July 2027 according to the website (the notice says August 2027)"
     }
   ],
   "fees": [
     {
-      "label": "General और OBC के पुरुष",
-      "amount": "₹500 + बैंक चार्ज"
+      "label": "Men of General and OBC",
+      "amount": "₹500 + bank charge"
     },
     {
-      "label": "महिला, Transgender, SC, ST और PwBD (40% या ज़्यादा)",
-      "amount": "कोई Fee नहीं"
+      "label": "Women, Transgender, SC, ST and PwBD (40% or more)",
+      "amount": "No fee"
     },
     {
-      "label": "कार्रवाई में शहीद हुए रक्षा कर्मियों के आश्रित (DODPKIA)",
-      "amount": "कोई Fee नहीं"
+      "label": "Dependants of defence personnel killed in action (DODPKIA)",
+      "amount": "No fee"
     }
   ],
-  "feeNote": "Fee वापस नहीं होगी, दो बार भर दी तब भी नहीं। पैसा कट जाए पर Application Number न मिले तो कम से कम 24 घंटे रुकें और Helpline से पूछें, तुरंत दोबारा न भरें। Fee की अलग Last Date नहीं दी गई, इसलिए इसे भी 12 जनवरी तक भर दें। 1984 के दंगों के आश्रित या Kashmir Division वाली छूट लेने वाले General और OBC पुरुषों को भी Fee देनी है। Fee की छूट लेने वाले Exam के दिन उसका मान्य Certificate साथ ले जाएँ। Form में EWS का अलग विकल्प नहीं है और EWS के लिए Fee की छूट भी नहीं लिखी है।",
+  "feeNote": "The fee is not returned, even if you pay it twice. If the money is cut but you do not get an Application Number, wait at least 24 hours and ask the helpline; do not pay again at once. No separate last date is given for the fee, so pay it by 12 January too. General and OBC men who take the relaxation for dependants of the 1984 riots or for Kashmir Division also have to pay the fee. People who take the fee relaxation must take its valid certificate with them on the exam day. The form has no separate option for EWS, and no fee relaxation is written for EWS.",
   "age": {
     "asOn": "2027-08-01",
     "maxOn": "",
     "min": 18,
     "max": 26,
-    "note": "26 साल General के लिए है: जन्म 1 अगस्त 2001 को या उसके बाद। OBC (Non-Creamy Layer): 29 साल, जन्म 1 अगस्त 1998 को या उसके बाद। SC/ST: 31 साल, जन्म 1 अगस्त 1996 को या उसके बाद। EWS को उम्र में कोई छूट नहीं है। PwBD (40% या ज़्यादा): 10 साल और। 1984 के दंगों में मारे गए लोगों के आश्रित: 5 साल और। 1 जनवरी 1980 से 31 दिसंबर 1989 तक Kashmir Division में रहने वाले: 5 साल और। ये छूट जुड़ती हैं: जैसे SC के PwBD की उम्र 41 साल तक हो सकती है (26 + 5 + 10)।"
+    "note": "26 years is for General: born on or after 1 August 2001. OBC (Non-Creamy Layer): 29 years, born on or after 1 August 1998. SC/ST: 31 years, born on or after 1 August 1996. EWS get no age relaxation. PwBD (40% or more): 10 years more. Dependants of people killed in the 1984 riots: 5 years more. People who lived in Kashmir Division from 1 January 1980 to 31 December 1989: 5 years more. These relaxations add up: for example, a PwBD candidate of SC can be up to 41 years old (26 + 5 + 10)."
   },
   "tables": [
     {
-      "title": "कौन सी Degree किस विषय में चलेगी",
+      "title": "Which degree is accepted for which subject",
       "head": [
         "Code",
-        "विषय",
-        "कौन सी Degree चलेगी",
+        "Subject",
+        "Which degree is accepted",
         "GATE Paper"
       ],
       "rows": [
         [
           "21",
           "Mechanical",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Mechanical Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Mechanical Engineering",
           "ME"
         ],
         [
           "22",
           "Chemical",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Chemical या Electro-chemical Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Chemical or Electro-chemical Engineering",
           "CH"
         ],
         [
           "23",
           "Metallurgy",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Metallurgy, Metallurgical, Materials Engineering या Materials Science and Engineering (Notice में दिए नामों में से)",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Metallurgy, Metallurgical, Materials Engineering or Materials Science and Engineering (from the names given in the notice)",
           "MT"
         ],
         [
           "24",
           "Electrical",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Electrical या Electrical and Electronics Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Electrical or Electrical and Electronics Engineering",
           "EE"
         ],
         [
           "25",
           "Electronics",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Electronics, Electrical, Electronics and Communication, Electronics and Telecommunication, Electronics and Controls, Electrical and Electronics या Electronic System Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Electronics, Electrical, Electronics and Communication, Electronics and Telecommunication, Electronics and Controls, Electrical and Electronics or Electronic System Engineering",
           "EC"
         ],
         [
           "26",
           "Computer Science",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Computer Science, Computer Engineering या Computer Science and Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Computer Science, Computer Engineering or Computer Science and Engineering",
           "CS"
         ],
         [
           "27",
           "Instrumentation",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Instrumentation, Instrumentation and Controls, Applied Electronics and Instrumentation या Electronics and Instrumentation Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Instrumentation, Instrumentation and Controls, Applied Electronics and Instrumentation or Electronics and Instrumentation Engineering",
           "IN"
         ],
         [
           "28",
           "Civil",
-          "B.E. / B.Tech / B.Sc. (Engineering) / 5 साल का Integrated M.Tech: Civil Engineering",
+          "B.E. / B.Tech / B.Sc. (Engineering) / 5-year Integrated M.Tech: Civil Engineering",
           "CE"
         ],
         [
           "41",
           "Physics",
-          "M.Sc. / Integrated M.Sc. Physics (B.Sc. में Physics और Maths दोनों), या B.E. / B.Tech / Integrated M.Tech Engineering Physics",
-          "PH (Engineering Physics वालों का XE भी)"
+          "M.Sc. / Integrated M.Sc. Physics (both Physics and Maths in B.Sc.), or B.E. / B.Tech / Integrated M.Tech Engineering Physics",
+          "PH (also XE for people with Engineering Physics)"
         ],
         [
           "42",
           "Chemistry",
-          "M.Sc. / Integrated M.Sc. Chemistry (B.Sc. तक Physics, और Maths 12th या B.Sc. में)",
+          "M.Sc. / Integrated M.Sc. Chemistry (Physics up to B.Sc., and Maths in 12th or B.Sc.)",
           "CY"
         ],
         [
           "43",
           "Biosciences",
-          "M.Sc. / Integrated M.Sc.: Life Sciences, Biochemistry, Microbiology, Biotechnology, Genetics, Botany, Zoology, Agriculture, Food Technology और Notice में लिखे मिलते-जुलते विषय (B.Sc. में Physics, Chemistry, Biochemistry या Agriculture Chemistry में से एक), या B.E. / B.Tech Food Technology",
-          "XL या BT"
+          "M.Sc. / Integrated M.Sc.: Life Sciences, Biochemistry, Microbiology, Biotechnology, Genetics, Botany, Zoology, Agriculture, Food Technology and similar subjects written in the notice (one of Physics, Chemistry, Biochemistry or Agriculture Chemistry in B.Sc.), or B.E. / B.Tech Food Technology",
+          "XL or BT"
         ],
         [
           "45",
           "Geology",
-          "M.Sc. / Integrated M.Sc. / बराबर का M.Tech: Geology या Applied Geology (B.Sc. में Geology, साथ में Maths, Physics, Chemistry में से दो; 12th में Maths पास)",
+          "M.Sc. / Integrated M.Sc. / equivalent M.Tech: Geology or Applied Geology (Geology in B.Sc., along with two of Maths, Physics, Chemistry; Maths passed in 12th)",
           "GG"
         ]
       ]
     },
     {
-      "title": "Online Exam का तरीका",
+      "title": "Online exam pattern",
       "head": [
-        "बात",
-        "जानकारी"
+        "Note",
+        "Details"
       ],
       "rows": [
         [
-          "सवाल",
-          "100, हर सवाल में एक ही सही जवाब"
+          "Questions",
+          "100, each question has only one right answer"
         ],
         [
-          "समय",
-          "120 मिनट"
+          "Time",
+          "120 minutes"
         ],
         [
-          "सही जवाब",
-          "3 अंक"
+          "Right answer",
+          "3 marks"
         ],
         [
-          "गलत जवाब",
-          "1 अंक कटेगा"
+          "Wrong answer",
+          "1 mark is cut"
         ],
         [
-          "छोड़ा हुआ सवाल",
-          "कुछ नहीं कटेगा"
+          "Question left out",
+          "Nothing is cut"
         ],
         [
-          "भाषा",
-          "सिर्फ English"
+          "Language",
+          "Only English"
         ],
         [
           "Syllabus",
-          "चुने हुए विषय का: Engineering में B.E./B.Tech स्तर, Science में M.Sc. स्तर। General English, GK और Aptitude नहीं पूछे जाते"
+          "Of the subject you chose: B.E./B.Tech level in Engineering, M.Sc. level in Science. General English, GK and aptitude are not asked"
         ],
         [
           "Calculator",
-          "अपना नहीं ले जा सकते, स्क्रीन पर मिलेगा"
+          "You cannot take your own; you get one on the screen"
         ]
       ]
     },
     {
-      "title": "DGFS में कौन सा M.Tech कहाँ",
+      "title": "Which M.Tech is where in DGFS",
       "head": [
-        "आपकी Degree",
+        "Your degree",
         "IIT Bombay",
         "IIT Madras"
       ],
@@ -263,145 +263,124 @@
         [
           "Computer Science",
           "Computer Science and Engineering",
-          "Computer Science and Engineering (इसमें Electronics वाली Degree भी चलेगी)"
+          "Computer Science and Engineering (an Electronics degree is also accepted in this)"
         ]
       ]
     }
   ],
   "selection": [
-    "पहला चरण, छँटनी: इसके दो रास्ते हैं, Online Exam या GATE-2025, GATE-2026 या GATE-2027 का Score। Form में एक रास्ता चुन सकते हैं या दोनों। BARC की सलाह दोनों चुनने की है।",
-    "Online Exam: 100 सवाल, 120 मिनट, सिर्फ English में। इसमें बैठने के लिए 29 जनवरी से 4 फरवरी के बीच Login करके पुष्टि करनी है।",
-    "GATE: Score उसी Paper का हो जो आपके विषय के सामने लिखा है। एक से ज़्यादा साल का Score हो तो सबसे ऊँचा गिना जाएगा। Cut-off Online Exam के बाद तय होगी।",
-    "दूसरा चरण, Interview: Mumbai में, और Geology वालों का Hyderabad में। दिन आपको Website पर खुद चुनना है।",
-    "Final चयन सिर्फ Interview के आधार पर होगा। Online Exam या GATE के अंक इसमें नहीं जुड़ेंगे।",
-    "Medical जाँच DAE के अस्पताल में होगी। Stipend इसमें Fit होने के बाद ही मिलेगा।",
-    "DGFS के लिए अलग Form नहीं है। OCES में चुने गए Engineering वाले जो उसी साल IIT Bombay या IIT Madras में तय M.Tech में दाखिला ले लेते हैं, उनमें से Interview के आधार पर चुने जाएँगे। दाखिले की जानकारी जुलाई 2027 के पहले हफ्ते तक देनी होगी। दाखिला मिलने भर से DGFS पक्का नहीं होता।"
+    "First stage, shortlisting: it has two ways, the online exam or a GATE-2025, GATE-2026 or GATE-2027 score. In the form you can choose one way or both. BARC advises you to choose both.",
+    "Online exam: 100 questions, 120 minutes, only in English. To sit in it you have to log in between 29 January and 4 February and confirm.",
+    "GATE: the score must be in the paper written in front of your subject. If you have a score for more than one year, the highest counts. The cut-off is fixed after the online exam.",
+    "Second stage, interview: in Mumbai, and for Geology people in Hyderabad. You have to choose the day yourself on the website.",
+    "The final selection is only on the basis of the interview. The marks of the online exam or GATE are not added to it.",
+    "The medical check is in a DAE hospital. You get the stipend only after you are found fit in it.",
+    "DGFS has no separate form. From the Engineering people selected in OCES who take admission in a fixed M.Tech at IIT Bombay or IIT Madras in the same year, some are chosen on the basis of the interview. They have to report the admission by the first week of July 2027. Admission alone does not make DGFS certain."
   ],
   "howTo": [
-    "Form कंप्यूटर या लैपटॉप पर भरें। Website के FAQ में लिखा है कि मोबाइल फोन से Form नहीं भरा जा सकता। नया Chrome, Edge या Firefox रखें।",
-    "www.barcocesexam.in खोलें। Engineering के 8 विषयों के लिए \"Engineering\" और Physics, Chemistry, Biosciences, Geology के लिए \"Science\" चुनें। निर्देश पढ़कर \"OK, I Understand\" दबाएँ और अगले Page पर \"Apply Now\"।",
-    "Registration: नाम सरकारी ID के हिसाब से, माँ का पूरा नाम, ईमेल, मोबाइल नंबर, Login ID, Password, वर्ग, जन्मतिथि, विषय और Degree भरकर \"Preview & Submit\" दबाएँ। Engineering वालों से OCES/DGFS और DDFS, दोनों के लिए \"Yes\" या \"No\" पूछा जाएगा: DDFS अलग है, वह Ph.D. की Fellowship है और उसकी Fee अलग लगती है। यहाँ भरी हुई बातें बाद में नहीं बदलेंगी, इसलिए विषय सोचकर चुनें।",
-    "मोबाइल पर आया OTP भरें और ईमेल की भी पुष्टि करें। इसके बाद \"Candidate Login\" से जितनी बार चाहें Login करके Form पूरा कर सकते हैं।",
-    "पता, माता-पिता की जानकारी और 10th से लेकर Degree तक के अंक भरें। 59.99% को 60% न लिखें, यह नहीं चलेगा। Final Year वाले अब तक के सबसे नए Semester की Marksheet लगाएँ।",
-    "Screening में Online Exam, GATE या दोनों चुनें। Online Exam के लिए 3 अलग शहर पसंद के क्रम में दें। GATE-2025 या GATE-2026 का Score 1000 में से भरें और Score Card लगाएँ। GATE-2027 देने वालों को भी Form 12 जनवरी तक ही भरना है।",
-    "Photo: हाल की Passport साइज़, 4.5 x 3.5 cm, JPG/JPEG, 20 से 50 KB, Selfie नहीं। Signature: 2 x 4.5 cm, JPG/JPEG, 10 KB से ज़्यादा और 20 KB तक।",
-    "Fee की छूट के Certificate PDF में लगाएँ। Brochure में इनकी साइज़ एक जगह 150 KB और दूसरी जगह 200 KB तक लिखी है, इसलिए 150 KB के अंदर रखें।",
-    "Preview में सब मिलाकर \"Final Submission\" करें। इसके बाद Form में बदलाव नहीं होगा। सुधार के लिए 22 से 27 जनवरी का समय है, पर उसमें क्या बदल सकेंगे यह नहीं लिखा है। जिन्हें Fee देनी है वे \"Make Payment\" से Net Banking, UPI, Debit Card या Credit Card से भरें।",
-    "Fee भरने वालों को Application Number और छूट वालों को Registration Number मिलेगा। इसे लिख लें और Form का Print रख लें। BARC को डाक से कुछ नहीं भेजना है।"
+    "Fill the form on a computer or laptop. The website's FAQ says that the form cannot be filled from a mobile phone. Keep a new Chrome, Edge or Firefox.",
+    "Open www.barcocesexam.in. Choose \"Engineering\" for the 8 engineering subjects and \"Science\" for Physics, Chemistry, Biosciences and Geology. Read the instructions and press \"OK, I Understand\", and \"Apply Now\" on the next page.",
+    "Registration: fill in your name as on the government ID, full name of your mother, email, mobile number, Login ID, password, category, date of birth, subject and degree, and press \"Preview & Submit\". Engineering people are asked \"Yes\" or \"No\" for both OCES/DGFS and DDFS: DDFS is separate, it is a fellowship for a Ph.D. and has a separate fee. What you fill in here cannot be changed later, so think before you choose the subject.",
+    "Enter the OTP that comes on your mobile and confirm the email too. After this you can log in from \"Candidate Login\" as many times as you like and complete the form.",
+    "Fill in your address, details of your parents and the marks from 10th to the degree. Do not write 59.99% as 60%; it is not accepted. Final-year students attach the marksheet of their latest semester so far.",
+    "In Screening choose the online exam, GATE or both. For the online exam give 3 different cities in order of preference. Fill in the GATE-2025 or GATE-2026 score out of 1000 and attach the score card. People who take GATE-2027 also have to fill the form by 12 January itself.",
+    "Photo: recent passport size, 4.5 x 3.5 cm, JPG/JPEG, 20 to 50 KB, not a selfie. Signature: 2 x 4.5 cm, JPG/JPEG, more than 10 KB and up to 20 KB.",
+    "Attach the certificates for fee relaxation as PDF. The brochure gives their size as up to 150 KB in one place and up to 200 KB in another, so keep them within 150 KB.",
+    "Check everything in the preview and do \"Final Submission\". After this the form cannot be changed. There is time from 22 to 27 January for correction, but it is not written what can be changed in it. Those who have to pay the fee pay it from \"Make Payment\" by net banking, UPI, debit card or credit card.",
+    "People who pay the fee get an Application Number, and people with the relaxation get a Registration Number. Write it down and keep a print of the form. Nothing has to be sent to BARC by post."
   ],
   "documents": [
-    "Form भरते समय: Photo और Signature",
-    "GATE-2025 या GATE-2026 का Score Card, अगर उससे भर रहे हैं",
-    "Fee की छूट के लिए जाति, PwBD या DODPKIA का Certificate",
-    "Final Year या Result के इंतज़ार वाले: सबसे नए Semester की Marksheet",
-    "Exam के दिन: छपा हुआ Admit Card और एक असली Photo ID (Aadhaar, Voter Card, PAN, Driving License, Passport या College ID)। ID की फोटोकॉपी नहीं चलेगी",
-    "Exam के दिन: Fee या उम्र की छूट ली है तो उसका मान्य Certificate, और PwBD वालों का Certificate",
-    "Interview के दिन: पढ़ाई, जन्मतिथि और जाति के असली Certificate। जाति का Certificate भारत सरकार के Format में हो, और OBC में Creamy Layer की बात साफ लिखी हो। PwBD वाले अपना Certificate भी लाएँ",
-    "Interview के दिन: सरकारी नौकरी, PSU या सरकारी मदद वाली संस्था में हैं तो NOC। NOC न होने पर Interview रुक सकता है",
-    "Training शुरू होने के दिन: Result बाकी हो तो College का Certificate कि पढ़ाई और Exam की सारी शर्तें पूरी हो चुकी हैं"
+    "When you fill the form: photo and signature",
+    "GATE-2025 or GATE-2026 score card, if you apply with it",
+    "Caste, PwBD or DODPKIA certificate for the fee relaxation",
+    "Final-year students or those waiting for the result: marksheet of the latest semester",
+    "On the exam day: the printed admit card and one original photo ID (Aadhaar, voter card, PAN, driving licence, passport or college ID). A photocopy of the ID is not accepted",
+    "On the exam day: if you took a fee or age relaxation, its valid certificate, and for PwBD people their certificate",
+    "On the interview day: original certificates of study, date of birth and caste. The caste certificate must be in the format of the Government of India, and for OBC the Creamy Layer point must be written clearly. PwBD people bring their certificate too",
+    "On the interview day: an NOC if you are in a government job, a PSU or a government-aided body. Without the NOC the interview can be stopped",
+    "On the day the training starts: if the result is pending, a certificate from the college that all conditions of study and exam are complete"
   ],
-  "body": "## Form भरने से पहले समझ लें\n- OCES एक साल की Training है, Engineering और Science दोनों के लिए। DGFS दो साल का है, सिर्फ Engineering वालों के लिए: IIT Bombay या IIT Madras से M.Tech, और साथ में DAE की नौकरी।\n- एक ही विषय में Form भरें। एक से ज़्यादा विषय में भरा तो सारे Form रद्द हो जाएँगे।\n- Degree के नाम में ऊपर की Table वाला विषय हो और साथ में कोई Specialisation हो, तो वह चलेगी।\n- सिर्फ GATE चुना तो Online Exam में नहीं बैठ सकते, और सिर्फ Online Exam चुना तो GATE का Score नहीं गिना जाएगा। Final Submission के बाद यह पसंद नहीं बदलेगी।\n- Notice में लिखा है कि सारी तारीखें संभावित हैं। Website देखते रहें।\n## कौन Form नहीं भर सकता\n- Information Technology, Artificial Intelligence, Machine Learning, Data Science या IoT नाम की Degree वाले। Website के FAQ के अनुसार Computer Science या CSE की Degree हो और उसमें AI या Data Science Specialisation हो, तो वह चलेगी।\n- MCA, M.Sc. Computer Science, B.Sc. Computer Science और M.Sc. Electronics वाले।\n- Automobile, Aeronautical, Production, Mechatronics, Mining, Biotechnology, Biomedical, Chemical Technology, Petrochemical, Textile, Power, Software, Environmental, Electronics and Computer जैसी Engineering वाले। सिर्फ Communication Engineering भी नहीं चलेगी, Electronics and Communication चलेगी। पूरी List Notice में है।\n- दो बड़ी शाखाओं को मिलाकर बनी (Hybrid) Degree वाले।\n- M.Sc. में Applied Physics, Medical Physics, Applied Chemistry, Industrial Chemistry, Pharmaceutical Chemistry, Environmental Science, Horticulture या Forestry वाले।\n- Distance, Correspondence या Part Time से पढ़े हुए। पूरे समय की Regular पढ़ाई ज़रूरी है, नीचे वाली Degree में भी।\n## अंकों की शर्त\n- Degree में कुल 60% अंक। M.Sc. वालों को B.Sc. में भी 60% चाहिए, सिर्फ 5 साल के Integrated M.Sc. वालों को नहीं।\n- CGPA को % में अपनी University के नियम से बदलें। University का नियम न हो तो 10 में से कम से कम 6.0 CGPA चाहिए।\n- Notice में अंकों की यह शर्त किसी वर्ग के लिए कम नहीं की गई है।\n- Final Year वाले भर सकते हैं। पढ़ाई और Exam की सारी शर्तें 31 जुलाई 2027 से पहले पूरी हों और Final Marksheet 31 दिसंबर 2027 तक देनी होगी। Stipend भी तभी मिलेगा जब Final Marksheet या Degree जमा हो जाए।\n## Exam के शहर\n- Bihar में Patna और Darbhanga। UP में Lucknow, Kanpur, Prayagraj, Varanasi और Noida।\n- पास के दूसरे शहर: Delhi, Ranchi, Dehradun, Jabalpur, Gwalior, Siliguri। पूरी List Brochure के आखिरी Page पर है।\n- Delhi, Gurugram और Noida में से एक ही शहर चुन सकते हैं।\n- PwBD वालों को Exam में नियम के हिसाब से ज़्यादा समय मिलेगा और Scribe की अनुमति मिल सकती है। Certificate साथ ले जाएँ।\n- Exam में आने-जाने का खर्च नहीं मिलेगा। बाहर से Interview में आने वालों को AC-III का किराया मिलेगा, असली टिकट दिखाने पर।\n## Stipend और वेतन\n- Training में हर महीने ₹74,000। OCES में किताबों के लिए एक बार ₹30,000 अलग।\n- DGFS में ₹74,000 महीना दो साल तक, M.Tech की पूरी Tuition Fee, और Project के खर्च के लिए साल का ₹60,000। Project के सामान के लिए ₹4 लाख तक अलग से, जितना असल में खर्च हो।\n- Training के बाद Scientific Officer (C), Level 10, मूल वेतन ₹56,100। प्रदर्शन के हिसाब से OCES वालों को 2 या 3 और DGFS वालों को 3 या 4 Increment मिलते हैं। प्रदर्शन तय सीमा से नीचे रहा तो एक भी नहीं।\n- NPCIL, BHAVINI और UCIL सरकारी कंपनियाँ हैं, वहाँ नौकरी के नियम कंपनी के अपने होंगे।\n- Mumbai में शुरुआत में भत्ते मिलाकर करीब ₹1,37,000 महीना (3 Increment मानकर)।\n- Training के दौरान Hostel में रहना ज़रूरी है।\n## Bond की शर्त\n- Training बीच में छोड़ी तो अब तक मिले कुल Stipend और किताबों के पैसे का 3 गुना लौटाना होगा। DGFS में Tuition Fee और Project का पैसा भी इसमें गिना जाएगा।\n- Training के बाद कम से कम 3 साल DAE में काम करने का Bond भरना होगा।\n- Posting BARC, IGCAR, NPCIL, NFC, UCIL, AERB जैसी DAE की किसी भी इकाई में, भारत में कहीं भी हो सकती है। जगह विभाग तय करेगा। Geology वालों की Training Hyderabad में और Posting AMDER के दफ्तरों में होगी। DGFS वालों की Posting BARC (IIT Bombay से M.Tech) या IGCAR, Kalpakkam (IIT Madras से M.Tech) में ही होगी।\n## मदद\n- Helpline: 044-40007999, सुबह 9:30 से रात 9:30 तक। शिकायत के लिए Website पर \"Raise a Complaint / Query\" है।",
-  "en": {
-    "title": "BARC OCES / DGFS 2027: Scientific Officer, last date 12 January 2027",
-    "org": "Bhabha Atomic Research Centre (BARC)",
-    "lead": "People selected for the BARC Training School become Group A Scientific Officers after completing the training. You need a B.E./B.Tech in one of 8 fixed engineering branches, or an M.Sc. in Physics, Chemistry, Biosciences or Geology, with 60% marks. You cannot apply with a B.Tech named IT, AI or Data Science, or with only a B.Sc., BCA, MCA or Diploma. General candidates can be at most 26 years old on 1 August 2027. The last date of the form is 12 January 2027. The notice does not give the number of posts.",
-    "points": [
-      "OCES is a one-year training for both Engineering and Science. DGFS is for 2 years and only for Engineering: an M.Tech from IIT Bombay or IIT Madras together with a job in DAE. It has no separate form: from the Engineering people selected in OCES who take admission in a listed M.Tech there in the same year, and report it by the first week of July 2027, some are chosen on the basis of the interview. Admission alone does not make DGFS certain.",
-      "Engineering: B.E., B.Tech, B.Sc. (Engineering) or a 5-year integrated M.Tech in Mechanical, Chemical, Metallurgy, Electrical, Electronics, Computer Science, Instrumentation or Civil. The degree name must be one of those listed in the notice for that branch; a listed name with a specialisation added is accepted. Branches such as Automobile, Production, Mining, Petrochemical, Power, Software and Environmental are not (full list in the notice).",
-      "Physics: M.Sc. with Physics and Maths in B.Sc., or a B.E./B.Tech/integrated M.Tech in Engineering Physics. Chemistry: M.Sc. with Physics up to B.Sc. and Maths in 12th or B.Sc. Geology: M.Sc. or equivalent M.Tech in Geology or Applied Geology, with Geology plus two of Maths, Physics, Chemistry in B.Sc. and Maths passed in 12th. Integrated M.Sc. counts too. Not accepted: Applied or Medical Physics; Applied, Industrial or Pharmaceutical Chemistry.",
-      "Biosciences: M.Sc. or integrated M.Sc. in Life Sciences, Biochemistry, Microbiology, Biotechnology, Genetics, Botany, Zoology, Agriculture, Food Technology or a similar subject written in the notice, with one of Physics, Chemistry, Biochemistry or Agriculture Chemistry in B.Sc. A B.E./B.Tech in Food Technology is also accepted. M.Sc. in Environmental Science, Horticulture or Forestry is not accepted.",
-      "Marks: 60% in total in the degree, and for M.Sc. people 60% in B.Sc. too (not for the 5-year integrated M.Sc.). 59.99% is not taken as 60%. Change CGPA into % by your university's rule; if it has none, at least 6.0 out of 10 is needed. The notice does not lower this for any category. Final year students can apply if all conditions of study and exam are complete before 31 July 2027 and the final marksheet is given by 31 December 2027.",
-      "Born on or after: General 1 August 2001, OBC (Non-Creamy Layer) 1 August 1998, SC/ST 1 August 1996. That is at most 26, 29 and 31 years on 1 August 2027. EWS gets no age relaxation. PwBD (40% or more) get 10 years more. Dependants of people killed in the 1984 riots, and people who lived in Kashmir Division from 1 January 1980 to 31 December 1989, get 5 years more. These are added together: an SC candidate with PwBD can be up to 41.",
-      "Fee: ₹500 plus bank charge for General and OBC men, even if they take the 1984 riots or Kashmir Division relaxation. Women, transgender, SC, ST and PwBD (40% or more) candidates and dependants of defence personnel killed in action pay nothing. No fee relaxation is written for EWS. The fee is not returned, even if paid twice. No separate last date is given for it, so pay by 12 January 2027.",
-      "Shortlisting has two ways: the online exam, or a GATE-2025, GATE-2026 or GATE-2027 score in the paper listed for your subject. You can choose one or both; BARC advises both. If you choose only one, the other does not count. The interview is in Mumbai (Hyderabad for Geology). Final selection is only on the basis of the interview; exam or GATE marks are not added. A medical check in a DAE hospital follows.",
-      "Online exam: 100 questions in 120 minutes, only in English, on your subject (B.E./B.Tech level for Engineering, M.Sc. level for Science). A right answer gives 3 marks, a wrong one cuts 1, and a question left out cuts nothing. General English, GK and aptitude are not asked. You get a calculator on the screen; your own is not allowed. The dates, 13 and 14 March 2027, are tentative. Cities include Patna, Darbhanga and Lucknow.",
-      "Log in from 29 January to 4 February 2027 and confirm that you will sit in the exam; without this no admit card is made. Cities are given first come, first served. The admit card comes about 2 to 3 days before the exam. GATE-2027 scores are uploaded from 26 to 31 March 2027, but the form must be filled by 12 January. Choose your interview day from 21 to 26 April; interviews are from 11 May to 11 June 2027. The notice calls all dates tentative.",
-      "Fill the form at www.barcocesexam.in on a computer or laptop; the website's FAQ says a mobile phone will not work. Choose Engineering or Science, register, confirm the OTP and email, log in, choose the online exam, GATE or both, and give 3 cities for the exam. Registration details, such as the subject, cannot be changed later; the rest is fixed after \"Final Submission\". Correction is from 22 to 27 January 2027, but what can change is not written.",
-      "Photo: recent, passport size, 4.5 x 3.5 cm, JPG/JPEG, 20 to 50 KB, not a selfie. Signature: 2 x 4.5 cm, JPG/JPEG, more than 10 KB and up to 20 KB. Keep fee relaxation certificates (PDF) within 150 KB. Upload the GATE-2025 or GATE-2026 score card if you use it, and in final year the latest semester marksheet. On the exam day take the printed admit card, an original photo ID (no photocopy) and the certificate of any fee or age relaxation.",
-      "Stipend: ₹74,000 a month in training; OCES also gives ₹30,000 once for books, DGFS the full M.Tech tuition fee. Then Scientific Officer (C), Level 10, basic pay ₹56,100, posted anywhere in India (DGFS only BARC or IGCAR, Kalpakkam; Geology in AMDER offices). You sign a bond to work in DAE for at least 3 years after training. If you leave midway, you pay back 3 times the stipend and book money received (in DGFS also tuition fee and project money).",
-      "Not accepted: degrees named Information Technology, AI, Machine Learning, Data Science or IoT (Computer Science or CSE with AI or Data Science as specialisation is fine, says the website's FAQ), MCA, B.Sc. Computer Science, M.Sc. Computer Science, M.Sc. Electronics, hybrid degrees of two main branches, and distance, correspondence or part-time study, also in the lower degree. If you apply in more than one subject, all your forms are cancelled."
-    ]
-  },
+  "body": "## Understand this before you fill the form\n- OCES is a one-year training, for both Engineering and Science. DGFS is for two years, only for Engineering people: an M.Tech from IIT Bombay or IIT Madras, together with a job in DAE.\n- Fill the form in only one subject. If you fill it in more than one subject, all the forms are cancelled.\n- If the degree name has a subject from the table above and a specialisation along with it, it is accepted.\n- If you chose only GATE you cannot sit in the online exam, and if you chose only the online exam the GATE score is not counted. This choice cannot be changed after the Final Submission.\n- The notice says that all dates are tentative. Keep watching the website.\n## Who cannot apply\n- People with a degree named Information Technology, Artificial Intelligence, Machine Learning, Data Science or IoT. According to the website's FAQ, if the degree is Computer Science or CSE and has AI or Data Science as the specialisation, it is accepted.\n- People with MCA, M.Sc. Computer Science, B.Sc. Computer Science and M.Sc. Electronics.\n- People with engineering such as Automobile, Aeronautical, Production, Mechatronics, Mining, Biotechnology, Biomedical, Chemical Technology, Petrochemical, Textile, Power, Software, Environmental, Electronics and Computer. Only Communication Engineering is not accepted either; Electronics and Communication is accepted. The full list is in the notice.\n- People with a (hybrid) degree made by joining two main branches.\n- People with an M.Sc. in Applied Physics, Medical Physics, Applied Chemistry, Industrial Chemistry, Pharmaceutical Chemistry, Environmental Science, Horticulture or Forestry.\n- People who studied by distance, correspondence or part-time. Full-time regular study is required, also in the lower degree.\n## Marks condition\n- 60% marks in total in the degree. M.Sc. people also need 60% in B.Sc.; only people with the 5-year Integrated M.Sc. do not.\n- Change CGPA into % by the rule of your university. If the university has no rule, you need a CGPA of at least 6.0 out of 10.\n- The notice does not lower this marks condition for any category.\n- Final-year students can apply. All conditions of study and exam must be complete before 31 July 2027, and the final marksheet has to be given by 31 December 2027. The stipend too comes only when the final marksheet or degree has been given.\n## Exam cities\n- Patna and Darbhanga in Bihar. Lucknow, Kanpur, Prayagraj, Varanasi and Noida in UP.\n- Other cities nearby: Delhi, Ranchi, Dehradun, Jabalpur, Gwalior, Siliguri. The full list is on the last page of the brochure.\n- You can choose only one city out of Delhi, Gurugram and Noida.\n- PwBD people get more time in the exam by the rules and may be allowed a scribe. Take the certificate with you.\n- No travel money is given for the exam. People who come from outside for the interview get the AC-III fare, on showing the original ticket.\n## Stipend and pay\n- ₹74,000 every month during training. In OCES, ₹30,000 once for books on top.\n- In DGFS ₹74,000 a month for two years, the full M.Tech tuition fee, and ₹60,000 a year for project expenses. Up to ₹4 lakh more for project material, as much as is really spent.\n- After training, Scientific Officer (C), Level 10, basic pay ₹56,100. By performance, OCES people get 2 or 3 increments and DGFS people 3 or 4. If the performance is below the fixed limit, not even one.\n- NPCIL, BHAVINI and UCIL are government companies; the job rules there are the company's own.\n- In Mumbai about ₹1,37,000 a month at the start with allowances (taking 3 increments).\n- You must live in the hostel during the training.\n## Bond condition\n- If you leave the training midway, you have to pay back 3 times the total stipend and book money received so far. In DGFS the tuition fee and project money are also counted in this.\n- You have to sign a bond to work in DAE for at least 3 years after the training.\n- The posting can be in any DAE unit, such as BARC, IGCAR, NPCIL, NFC, UCIL or AERB, anywhere in India. The department decides the place. For Geology people the training is in Hyderabad and the posting in AMDER offices. For DGFS people the posting is only in BARC (M.Tech from IIT Bombay) or IGCAR, Kalpakkam (M.Tech from IIT Madras).\n## Help\n- Helpline: 044-40007999, 9:30 am to 9:30 pm. For complaints the website has \"Raise a Complaint / Query\".",
   "links": [
     {
       "kind": "apply",
-      "label": "Online Form की Website (Engineering और Science दोनों)",
+      "label": "Website of the online form (both Engineering and Science)",
       "url": "https://www.barcocesexam.in/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "BARC का पूरा Notice (PDF, English)",
+      "label": "Full BARC notice (PDF, English)",
       "url": "https://www.barc.gov.in/careers/vacancy30.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Information Brochure (PDF, English): Exam का तरीका, शहर और Form के चरण",
+      "label": "Information Brochure (PDF, English): exam pattern, cities and steps of the form",
       "url": "https://documents-oces-dgfs-ddfs.onlinereg.in/common/Information_brochure_OCES_DGFS-2027.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "तारीखों वाला Page (Engineering)",
+      "label": "Page with the dates (Engineering)",
       "url": "https://www.barcocesexam.in/engineering/important-dates.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "तारीखों वाला Page (Science)",
+      "label": "Page with the dates (Science)",
       "url": "https://www.barcocesexam.in/science/important-dates.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BARC का Recruitment Page",
+      "label": "BARC Recruitment page",
       "url": "https://www.barc.gov.in/careers/recruitment.html",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "GATE नहीं दिया है, तब भी Form भर सकते हैं?",
-      "a": "हाँ। Form में Online Exam चुनें। GATE का Score सिर्फ छँटनी का दूसरा रास्ता है। दोनों में से किसी एक से Interview तक पहुँच सकते हैं।"
+      "q": "I have not taken GATE. Can I still fill the form?",
+      "a": "Yes. Choose the online exam in the form. A GATE score is only the second way of shortlisting. You can reach the interview through either of the two."
     },
     {
-      "q": "B.Tech IT या AI वाले भर सकते हैं?",
-      "a": "Degree का नाम Information Technology, Artificial Intelligence या Data Science है तो नहीं। Degree का नाम Computer Science या CSE है और उसमें AI, Machine Learning या Data Science Specialisation है, तो Website के FAQ के अनुसार भर सकते हैं।"
+      "q": "Can people with a B.Tech in IT or AI apply?",
+      "a": "No, if the degree name is Information Technology, Artificial Intelligence or Data Science. If the degree name is Computer Science or CSE and its specialisation is AI, Machine Learning or Data Science, you can apply, according to the website's FAQ."
     },
     {
-      "q": "Form भरने के बाद Admit Card अपने आप आ जाएगा?",
-      "a": "नहीं। 29 जनवरी से 4 फरवरी 2027 के बीच Website पर Login करके Exam में बैठने की पुष्टि करनी है। शहर पहले आओ पहले पाओ से मिलते हैं। पुष्टि के बिना Admit Card नहीं बनेगा।"
+      "q": "Does the admit card come by itself after I fill the form?",
+      "a": "No. You have to log in on the website between 29 January and 4 February 2027 and confirm that you will sit in the exam. Cities are given first come, first served. Without the confirmation no admit card is made."
     },
     {
-      "q": "Final Year वाले भर सकते हैं?",
-      "a": "हाँ, 2026-27 में पढ़ाई पूरी करने वाले भर सकते हैं। सारी शर्तें 31 जुलाई 2027 से पहले पूरी हों, अंक 60% से कम न हों और Final Marksheet 31 दिसंबर 2027 तक जमा करनी होगी।"
+      "q": "Can final-year students apply?",
+      "a": "Yes, people who complete their study in 2026-27 can apply. All conditions must be complete before 31 July 2027, the marks must not be below 60%, and the final marksheet has to be given by 31 December 2027."
     },
     {
-      "q": "कुल कितने पद हैं?",
-      "a": "Notice और Brochure दोनों में पदों की संख्या नहीं दी गई है। इसलिए हमने भी कोई संख्या नहीं लिखी।"
+      "q": "How many posts are there in all?",
+      "a": "Neither the notice nor the brochure gives the number of posts. So we have not written any number either."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "BARC का Notice, OCES-2027 और DGFS-2027",
+      "name": "BARC notice, OCES-2027 and DGFS-2027",
       "url": "https://www.barc.gov.in/careers/vacancy30.pdf"
     },
     {
-      "name": "OCES/DGFS-2027 की Information Brochure",
+      "name": "Information Brochure of OCES/DGFS-2027",
       "url": "https://documents-oces-dgfs-ddfs.onlinereg.in/common/Information_brochure_OCES_DGFS-2027.pdf"
     },
     {
-      "name": "Form की Website: तारीखें",
+      "name": "Form website: dates",
       "url": "https://www.barcocesexam.in/engineering/important-dates.html"
     },
     {
-      "name": "Form की Website: उम्र और Fee",
+      "name": "Form website: age and fee",
       "url": "https://www.barcocesexam.in/engineering/oces-dgfs-eligibility.html"
     },
     {
-      "name": "Form की Website: FAQ",
+      "name": "Form website: FAQ",
       "url": "https://www.barcocesexam.in/engineering/faq.html"
     }
   ],

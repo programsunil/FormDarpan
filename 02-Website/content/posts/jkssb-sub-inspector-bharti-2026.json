@@ -6,10 +6,10 @@
   "featured": false,
   "cancelled": false,
   "noExam": false,
-  "title": "JKSSB Sub-Inspector भर्ती 2026: 274 पद, Last Date 20 फरवरी 2027",
-  "titleHi": "जम्मू-कश्मीर पुलिस Sub-Inspector और Sub-Inspector (Telecommunication) भर्ती, सिर्फ जम्मू-कश्मीर के Domicile वालों के लिए",
-  "shortTitle": "JKSSB Sub-Inspector 2026 (274 पद)",
-  "org": "जम्मू-कश्मीर सेवा चयन बोर्ड (JKSSB)",
+  "title": "JKSSB Sub-Inspector Recruitment 2026: 274 Posts, Last Date 20 February 2027",
+  "subtitle": "Jammu and Kashmir Police Sub-Inspector and Sub-Inspector (Telecommunication) recruitment, only for people with a Domicile of Jammu and Kashmir",
+  "shortTitle": "JKSSB Sub-Inspector 2026 (274 Posts)",
+  "org": "Jammu and Kashmir Services Selection Board (JKSSB)",
   "advtNo": "14 of 2026",
   "state": "jammu-kashmir",
   "quals": [
@@ -18,7 +18,7 @@
   ],
   "exam": "jkssb-sub-inspector-14-2026",
   "totalPosts": 274,
-  "summary": "Form सिर्फ वही लोग भर सकते हैं जिनके पास जम्मू-कश्मीर का Domicile Certificate है; इसके बिना Bihar, UP या किसी और राज्य के लोग Form नहीं भर सकते। जम्मू-कश्मीर पुलिस में कुल 274 पद हैं: Sub-Inspector के 244 (Graduate) और Sub-Inspector (Telecommunication) के 30 (तय Branch में BE या B.Tech)। उम्र 1 जनवरी 2026 को 18 से 28 साल हो; Form की तारीख: 22 जनवरी से 20 फरवरी 2027।",
+  "summary": "Only people who hold a Domicile Certificate of Jammu and Kashmir can fill this form; without it, people from Bihar, UP or any other state cannot apply. The Jammu and Kashmir Police has 274 posts in all: 244 for Sub-Inspector (graduates) and 30 for Sub-Inspector (Telecommunication) (BE or B.Tech in fixed branches). Age must be 18 to 28 years on 1 January 2026, and the form is open from 22 January to 20 February 2027.",
   "dates": {
     "applyStart": "2027-01-22",
     "applyEnd": "2027-02-20",
@@ -32,44 +32,44 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Notice जारी हुआ",
-      "text": "26 दिसंबर 2026"
+      "label": "Notice released",
+      "text": "26 December 2026"
     },
     {
-      "label": "Form शुरू और बंद होने का समय",
-      "text": "Notice में सिर्फ तारीखें हैं, समय नहीं दिया गया"
+      "label": "Opening and closing time of the form",
+      "text": "The notice has only the dates, no time is given"
     },
     {
-      "label": "Fee की Last Date",
-      "text": "Notice में अलग से नहीं दी गई। बिना Fee का Form रद्द माना जाएगा"
+      "label": "Last Date of the fee",
+      "text": "Not given separately in the notice. A form without the fee is treated as rejected"
     },
     {
-      "label": "Form में सुधार",
-      "text": "Notice के अनुसार कोई मौका नहीं। जमा होने के बाद कुछ नहीं बदलेगा"
+      "label": "Correction of the form",
+      "text": "No chance, according to the notice. Nothing can be changed after submission"
     },
     {
-      "label": "उम्र किस दिन की गिनी जाएगी",
-      "text": "1 जनवरी 2026"
+      "label": "The day on which age is counted",
+      "text": "1 January 2026"
     },
     {
-      "label": "Qualification, Domicile Certificate और वर्ग का Certificate कब तक के हों",
-      "text": "20 फरवरी 2027 या उससे पहले के"
+      "label": "By when the qualification, Domicile Certificate and category certificate must be dated",
+      "text": "On or before 20 February 2027"
     },
     {
-      "label": "लिखित Exam",
-      "text": "अगस्त या सितंबर 2027 (JKSSB के Exam Calendar 2027 में संभावित महीना, दिन नहीं दिया गया)"
+      "label": "Written exam",
+      "text": "August or September 2027 (tentative month in the JKSSB Exam Calendar 2027, no day is given)"
     },
     {
-      "label": "कद, सीना और दौड़ की जाँच (PST और PET)",
-      "text": "अक्टूबर या नवंबर 2027 (उसी Exam Calendar में संभावित)"
+      "label": "Check of height, chest and running (PST and PET)",
+      "text": "October or November 2027 (tentative, in the same Exam Calendar)"
     },
     {
       "label": "Admit Card",
-      "text": "Exam से करीब एक हफ्ता पहले, JKSSB की Website पर। डाक से नहीं आएगा"
+      "text": "About one week before the exam, on the JKSSB website. It will not come by post"
     },
     {
       "label": "Syllabus",
-      "text": "JKSSB की Website पर अलग से। तारीख Notice में नहीं दी गई"
+      "text": "Separately on the JKSSB website. The notice gives no date"
     }
   ],
   "fees": [
@@ -78,26 +78,26 @@
       "amount": "₹600"
     },
     {
-      "label": "Open Merit (General), OBC, RBA, ALC/IB और बाकी सभी",
+      "label": "Open Merit (General), OBC, RBA, ALC/IB and all others",
       "amount": "₹700"
     }
   ],
-  "feeNote": "Fee सिर्फ Online भरी जाएगी: Net Banking, Credit Card या Debit Card से। एक बार भरी Fee किसी हाल में वापस नहीं होगी और किसी दूसरे Exam में भी नहीं जुड़ेगी। गलती से ज़्यादा पैसा कट जाए तो सिर्फ वह ज़्यादा रकम JKSSB के सरकारी ईमेल पर (पता JKSSB की Website के पहले Page पर है) लिखकर वापस माँग सकते हैं; Bank से Chargeback नहीं माना जाएगा। महिलाओं और Ex-Servicemen के लिए Fee में छूट Notice में नहीं है। दोनों पदों के लिए Form भरने पर Fee एक बार लगेगी या दो बार, यह Notice में साफ नहीं लिखा है।",
+  "feeNote": "The fee is paid only online: by net banking, credit card or debit card. A fee once paid is not returned in any case and is not moved to any other exam. If extra money is cut by mistake, you can ask back only that extra amount by writing to the official email of JKSSB (the address is on the first page of the JKSSB website); a chargeback from the bank is not accepted. The notice has no fee relaxation for women and Ex-Servicemen. The notice does not say clearly whether the fee is charged once or twice when you apply for both posts.",
   "age": {
     "asOn": "2026-01-01",
     "maxOn": "",
     "min": 18,
     "max": 28,
-    "note": "जन्म 1 जनवरी 1998 से 1 जनवरी 2008 के बीच हो (दोनों दिन शामिल)। ध्यान दें: SC, ST-1, ST-2, OBC, EWS, RBA और ALC/IB के लिए भी सीमा 28 साल ही है, इन्हें ऊपरी उम्र में कोई छूट नहीं दी गई। महिलाओं के लिए भी अलग छूट Notice में नहीं है। पहले से पुलिस में नौकरी कर रहे (In-Service) लोग: 30 साल तक, यानी जन्म 1 जनवरी 1996 से 1 जनवरी 2008 के बीच। Ex-Servicemen: असली उम्र में से सेना की नौकरी के साल घटाएँ; जो उम्र बचे वह ऊपरी सीमा से 3 साल से ज़्यादा ऊपर न हो। इनका जन्म भी 1 जनवरी 2008 के बाद का न हो।"
+    "note": "You must be born between 1 January 1998 and 1 January 2008 (both days included). Note: the limit is 28 years for SC, ST-1, ST-2, OBC, EWS, RBA and ALC/IB too; they get no relaxation in the upper age. The notice has no separate relaxation for women either. People already serving in the police (In-Service): up to 30 years, that is, born between 1 January 1996 and 1 January 2008. Ex-Servicemen: take away the years of military service from the actual age; the age that remains must not be more than 3 years above the upper limit. They too must not be born after 1 January 2008."
   },
   "tables": [
     {
-      "title": "किस वर्ग के कितने पद",
+      "title": "How many posts for each category",
       "head": [
-        "वर्ग",
+        "Category",
         "Sub-Inspector",
         "Sub-Inspector (Telecommunication)",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
@@ -131,13 +131,13 @@
           "21"
         ],
         [
-          "ALC/IB (सीमा से लगे इलाकों के निवासी)",
+          "ALC/IB (residents of areas along the border)",
           "9",
           "2",
           "11"
         ],
         [
-          "RBA (पिछड़े इलाकों के निवासी)",
+          "RBA (residents of backward areas)",
           "24",
           "3",
           "27"
@@ -149,7 +149,7 @@
           "26"
         ],
         [
-          "कुल",
+          "Total",
           "244",
           "30",
           "274"
@@ -157,11 +157,11 @@
       ]
     },
     {
-      "title": "किस पद के लिए कौन सी Degree, और Pay",
+      "title": "Which degree for which post, and pay",
       "head": [
         "Item No.",
-        "पद",
-        "कुल पद",
+        "Posts",
+        "Total posts",
         "Qualification",
         "Pay (₹)"
       ],
@@ -170,265 +170,244 @@
           "343",
           "Sub-Inspector",
           "244",
-          "मान्यता प्राप्त University से Bachelor's Degree। विषय की शर्त नहीं लिखी है",
-          "Level-6C: 35,700 से 1,13,100"
+          "Bachelor's Degree from a recognised university. No condition about the subject is written",
+          "Level-6C: 35,700 to 1,13,100"
         ],
         [
           "344",
           "Sub-Inspector (Telecommunication)",
           "30",
-          "4 साल की BE या B.Tech, इन 9 Branch में से किसी एक में: Computer Science Engineering; Electronics & Communication Engineering; Telecommunication Engineering; Information Technology; Mechatronics; Data Science; Electrical and Electronics Engineering; Artificial Intelligence and Machine Learning; Cyber Security",
-          "Level-6C: 35,700 से 1,13,100"
+          "A 4-year BE or B.Tech in any one of these 9 branches: Computer Science Engineering; Electronics & Communication Engineering; Telecommunication Engineering; Information Technology; Mechatronics; Data Science; Electrical and Electronics Engineering; Artificial Intelligence and Machine Learning; Cyber Security",
+          "Level-6C: 35,700 to 1,13,100"
         ]
       ]
     },
     {
-      "title": "कद और सीना (PST), कम से कम इतना हो",
+      "title": "Height and chest (PST), at least this much",
       "head": [
         "",
-        "कद",
-        "सीना, बिना फुलाए",
-        "सीना, फुलाने पर"
+        "Height",
+        "Chest, not expanded",
+        "Chest, expanded"
       ],
       "rows": [
         [
-          "पुरुष",
-          "5 फुट 6 इंच (करीब 167.6 सेमी)",
-          "32 इंच (करीब 81.3 सेमी)",
-          "33½ इंच (करीब 85.1 सेमी)"
+          "Men",
+          "5 feet 6 inches (about 167.6 cm)",
+          "32 inches (about 81.3 cm)",
+          "33½ inches (about 85.1 cm)"
         ],
         [
-          "महिला",
-          "5 फुट 2 इंच (करीब 157.5 सेमी)",
-          "Notice में नहीं दिया गया",
-          "Notice में नहीं दिया गया"
+          "Women",
+          "5 feet 2 inches (about 157.5 cm)",
+          "Not given in the notice",
+          "Not given in the notice"
         ],
         [
-          "Gorkha समुदाय और Bot जनजाति",
-          "ऊपर के कद में 2 इंच की छूट",
-          "छूट नहीं लिखी है",
-          "छूट नहीं लिखी है"
+          "Gorkha community and Bot tribe",
+          "2 inches of relaxation in the height above",
+          "No relaxation is written",
+          "No relaxation is written"
         ]
       ]
     },
     {
-      "title": "दौड़ और ताकत की जाँच (PET)",
+      "title": "Test of running and strength (PET)",
       "head": [
         "",
-        "दौड़",
-        "दूसरी जाँच"
+        "Running",
+        "Second test"
       ],
       "rows": [
         [
-          "पुरुष",
-          "1600 मीटर, 6 मिनट 30 सेकंड में",
-          "20 Push-up (एक बार नीचे जाकर ऊपर आना एक गिना जाएगा)"
+          "Men",
+          "1600 metres in 6 minutes 30 seconds",
+          "20 push-ups (going down once and coming up counts as one)"
         ],
         [
-          "महिला",
-          "1000 मीटर, 6 मिनट 30 सेकंड में",
-          "4 किलो का गोला (Shot Put) 14½ फुट दूर, तीन मौकों में"
+          "Women",
+          "1000 metres in 6 minutes 30 seconds",
+          "4 kg shot put to 14½ feet, in three chances"
         ]
       ]
     },
     {
-      "title": "Ex-Servicemen के लिए PET (उम्र 1 जनवरी 2026 की असली उम्र)",
+      "title": "PET for Ex-Servicemen (age means the actual age on 1 January 2026)",
       "head": [
-        "उम्र",
-        "पुरुष: 1600 मीटर दौड़",
-        "पुरुष: Push-up",
-        "महिला: 1000 मीटर दौड़",
-        "महिला: 4 किलो का गोला, तीन मौकों में"
+        "Age",
+        "Men: 1600 metre run",
+        "Men: push-ups",
+        "Women: 1000 metre run",
+        "Women: 4 kg shot put, in three chances"
       ],
       "rows": [
         [
-          "30 साल तक",
-          "6½ मिनट",
+          "Up to 30 years",
+          "6½ minutes",
           "20",
-          "6½ मिनट",
-          "14½ फुट"
+          "6½ minutes",
+          "14½ feet"
         ],
         [
-          "30 से ऊपर, 40 साल तक",
-          "7½ मिनट",
+          "Above 30, up to 40 years",
+          "7½ minutes",
           "16",
-          "7½ मिनट",
-          "12½ फुट"
+          "7½ minutes",
+          "12½ feet"
         ],
         [
-          "40 साल से ऊपर",
-          "8½ मिनट",
+          "Above 40 years",
+          "8½ minutes",
           "12",
-          "8½ मिनट",
-          "10½ फुट"
+          "8½ minutes",
+          "10½ feet"
         ]
       ]
     }
   ],
   "selection": [
-    "लिखित Exam: Objective सवाल (MCQ), सिर्फ English में, OMR Sheet पर। Merit इसी के अंकों से बनेगी। कुल सवाल, कुल अंक और समय इस Notice में नहीं दिए गए।",
-    "Negative Marking: हर गलत जवाब पर उस सवाल के अंक का एक चौथाई कटेगा।",
-    "NCC Certificate वालों को Bonus अंक मिलेंगे, Exam के कुल अंकों के हिसाब से: \"C\" Certificate पर 5%, \"B\" पर 3% और \"A\" पर 2%।",
-    "Physical Standard Test (PST): लिखित Exam की Merit से हर वर्ग में पदों के 6 गुना लोग बुलाए जाएँगे। इसमें कद और पुरुषों का सीना नापा जाएगा।",
-    "Physical Endurance Test (PET): जो PST में पास होंगे, उनकी दौड़ होगी; पुरुषों को Push-up और महिलाओं को गोला फेंकना होगा।",
-    "PST और PET में सिर्फ पास होना है, इनके अंक नहीं हैं।",
-    "Document Verification: बुलाए गए लोगों के Original Certificate देखे जाएँगे। तय दिन नहीं पहुँचे या Original नहीं दिखा पाए तो चयन नहीं होगा। यह PST और PET से पहले होगी या बाद में, Notice में नहीं लिखा है।",
-    "Medical: चुने गए लोगों की शारीरिक और Medical Fitness देखी जाएगी।",
-    "दोनों पदों के लिए Form भरा हो तो पद Merit और आपकी पसंद के क्रम से मिलेगा। Interview का ज़िक्र Notice में नहीं है।"
+    "Written exam: objective questions (MCQ), only in English, on an OMR sheet. The merit is made from its marks. This notice does not give the total questions, total marks and time.",
+    "Negative marking: each wrong answer cuts one fourth of the marks of that question.",
+    "NCC Certificate holders get bonus marks, based on the total marks of the exam: 5% for the \"C\" Certificate, 3% for \"B\" and 2% for \"A\".",
+    "Physical Standard Test (PST): from the merit of the written exam, 6 times as many people as posts are called in each category. Height is measured, and for men the chest.",
+    "Physical Endurance Test (PET): those who pass the PST have to run; men also have to do push-ups and women have to throw the shot put.",
+    "PST and PET only have to be passed; they carry no marks.",
+    "Document verification: the original certificates of the people who are called are checked. If you do not reach on the fixed day or cannot show the originals, you are not selected. The notice does not say whether this comes before or after PST and PET.",
+    "Medical: the physical and medical fitness of the selected people is checked.",
+    "If you applied for both posts, the post is given by merit and your order of preference. The notice does not mention an interview."
   ],
   "howTo": [
-    "Notice में लिखा है कि Form भरने के निर्देश JKSSB की Website पर अलग से दिए जाएँगे। पहले उन्हें पढ़ें। नीचे के बटन JKSSB की Website से और उसकी Warder भर्ती के 23 दिसंबर 2026 वाले निर्देशों से लिए गए हैं, इस भर्ती में थोड़ा फर्क हो सकता है।",
-    "jkssb.nic.in पर \"Login\" वाले Menu में \"Apply for Various Posts\" दबाएँ। पहली बार आए हैं तो \"New User / Sign Up\" से Registration करें। चालू ईमेल और मोबाइल नंबर चाहिए।",
-    "नाम, पिता का नाम, माता का नाम और जन्मतिथि बिल्कुल वैसे भरें जैसे 10वीं के Certificate में हैं। फर्क मिला तो उम्मीदवारी रद्द हो सकती है। Registration में ही पूछा जाता है कि आप जम्मू-कश्मीर के Domicile हैं या नहीं।",
-    "ईमेल पर आए Code से खाता चालू करें। Code न आए तो \"Get Activation Link\" दबाएँ। Login में ईमेल की जगह Username डालें।",
-    "पहले One-Time Registration (OTR) वाला Form पूरा करें। फिर \"Active Advertisement\" में जाकर इस भर्ती के सामने \"Apply\" दबाएँ।",
-    "पद ध्यान से चुनें: Sub-Inspector का Item No. 343 है और Sub-Inspector (Telecommunication) का 344। भरी हुई पसंद बाद में नहीं बदलेगी। हर हिस्से के बाद \"SAVE & CONTINUE\" दबाएँ।",
-    "Notice में Live Photo माँगी गई है, यानी Form भरते समय कैमरे से ली हुई। चालू कैमरे वाला मोबाइल या कंप्यूटर रखें। Warder भर्ती के निर्देशों में पहले से खींची Photo लगाना मना है। चेहरा सीधा हो, उस पर बराबर रोशनी पड़े, टोपी, मास्क या काला चश्मा न हो।",
-    "Signature की फाइल 10 KB से 20 KB की हो; Warder भर्ती के निर्देशों में नाप 1.5 सेमी ऊँचा और 3.5 सेमी चौड़ा है। वर्ग का Certificate और अपने Signature किया हुआ (Self Attested) Qualification Certificate PDF में लगाएँ, हर एक 200 KB तक। धुंधली Photo या Signature पर Form रद्द होगा।",
-    "जमा करने से पहले पूरा Form दोबारा पढ़ें। जमा होने के बाद कोई सुधार नहीं होगा।",
-    "\"Pay Now\" से Fee भरें और देखें कि Fee के आगे \"Submitted\" लिखा आया या नहीं। Form का Print रखें, यह Document Verification में देना है। इसे डाक या ईमेल से JKSSB को न भेजें।"
+    "The notice says that the instructions for filling the form will be given separately on the JKSSB website. Read them first. The buttons below are taken from the JKSSB website and from the instructions of 23 December 2026 for its Warder recruitment; this recruitment may differ a little.",
+    "On jkssb.nic.in press \"Apply for Various Posts\" in the \"Login\" menu. If you are here for the first time, register through \"New User / Sign Up\". You need a working email and mobile number.",
+    "Fill in your name, father's name, mother's name and date of birth exactly as in the 10th certificate. If a difference is found, the candidature may be cancelled. The registration itself asks whether you are a Domicile of Jammu and Kashmir.",
+    "Start the account with the code that comes by email. If the code does not come, press \"Get Activation Link\". In the login, enter the username in place of the email.",
+    "First complete the One-Time Registration (OTR) form. Then go to \"Active Advertisement\" and press \"Apply\" in front of this recruitment.",
+    "Choose the post with care: the Item No. of Sub-Inspector is 343, and of Sub-Inspector (Telecommunication) 344. The preference you fill in cannot be changed later. Press \"SAVE & CONTINUE\" after every part.",
+    "The notice asks for a live photo, that is, one taken by camera while you fill the form. Keep a mobile or computer with a working camera. The instructions of the Warder recruitment do not allow a photo taken earlier. The face must be straight with even light on it, and there must be no cap, mask or dark glasses.",
+    "The signature file must be 10 KB to 20 KB; the instructions of the Warder recruitment give the size as 1.5 cm high and 3.5 cm wide. Attach the category certificate and the qualification certificate signed by yourself (self attested) as PDF, each up to 200 KB. A form with a blurred photo or signature is rejected.",
+    "Read the whole form again before you submit it. No correction is possible after submission.",
+    "Pay the fee through \"Pay Now\" and see whether \"Submitted\" appears next to the fee. Keep the print of the form; you have to give it at document verification. Do not send it to JKSSB by post or email."
   ],
   "documents": [
-    "जम्मू-कश्मीर का Domicile Certificate, तय Format में, 20 फरवरी 2027 या उससे पहले का बना और उस दिन मान्य। Form में इसे Upload करना है या नहीं, यह Notice में साफ नहीं है; Document Verification में Original दिखाना होगा",
-    "Degree का Certificate, जिससे साबित हो कि Qualification 20 फरवरी 2027 तक पूरी हो चुकी थी",
-    "वर्ग का Certificate (SC, ST-1, ST-2, OBC, EWS, RBA या ALC/IB), तय Format में और 20 फरवरी 2027 को मान्य। इसे Form के साथ ही Upload करना है, बाद में मौका नहीं मिलेगा",
-    "जन्म का Certificate, और 10वीं का Certificate, क्योंकि नाम, माता-पिता का नाम और जन्मतिथि उसी से मिलनी चाहिए",
-    "Degree जम्मू-कश्मीर के बाहर की University से है (Central University छोड़कर): वहाँ के Controller या Registrar से JKSSB के Format में Bonafide Certificate",
-    "Bonus अंक चाहिए तो NCC का \"A\", \"B\" या \"C\" Certificate। Warder भर्ती के निर्देशों में लिखा है कि ऐसा लाभ तभी मिलता है जब उसे Form में भरा गया हो",
-    "Ex-Servicemen: सक्षम अधिकारी का Form-XIV वाला Certificate। Ex-Servicemen के आरक्षण के लिए First Class Judicial Magistrate के सामने बना शपथ पत्र भी",
-    "पहले से सरकारी नौकरी वाले (In-Service): भरे हुए Form का Print, उसके आखिर में दिया Certificate भरकर और मुहर लगवाकर, विभाग के मुखिया के ज़रिए JKSSB के सचिव के दफ्तर में। यह Document Verification के आखिरी दिन तक पहुँचना चाहिए। Form में भी बताना होगा कि आप In-Service हैं",
-    "Document Verification के दिन: सब Original, हर कागज़ और Online Form की Self Attested कॉपी, 2 नई रंगीन Passport Size Photo और Original Photo ID",
-    "Exam के दिन: Admit Card का Print, 2 रंगीन Passport Size Photo (6 महीने से पुरानी न हों, उन पर तारीख लिखी हो) और Original Photo ID, जैसे आधार कार्ड, वोटर कार्ड, Driving Licence, PAN कार्ड या Passport"
+    "Domicile Certificate of Jammu and Kashmir, in the fixed format, made on or before 20 February 2027 and valid on that day. The notice does not say clearly whether it has to be uploaded in the form; the original has to be shown at document verification",
+    "Degree certificate that proves that the qualification was complete by 20 February 2027",
+    "Category certificate (SC, ST-1, ST-2, OBC, EWS, RBA or ALC/IB), in the fixed format and valid on 20 February 2027. It has to be uploaded with the form itself; you get no chance later",
+    "Birth certificate, and 10th certificate, because your name, parents' names and date of birth must match it",
+    "If the degree is from a university outside Jammu and Kashmir (except a Central University): a Bonafide Certificate in the JKSSB format from its Controller or Registrar",
+    "NCC \"A\", \"B\" or \"C\" Certificate if you want the bonus marks. The instructions of the Warder recruitment say that such a benefit is given only if it was filled in the form",
+    "Ex-Servicemen: the Form-XIV certificate of the competent officer. For the reservation of Ex-Servicemen, also an affidavit made before a First Class Judicial Magistrate",
+    "People already in a government job (In-Service): a print of the filled form, with the certificate at its end filled in and stamped, to the office of the Secretary of JKSSB through the head of the department. It must reach by the last day of document verification. You must also say in the form that you are In-Service",
+    "On the day of document verification: all originals, self attested copies of every paper and of the online form, 2 new colour passport-size photos and an original photo ID",
+    "On the exam day: a print of the admit card, 2 colour passport-size photos (not older than 6 months, with the date written on them) and an original photo ID, such as Aadhaar card, voter card, driving licence, PAN card or passport"
   ],
-  "body": "## Bihar और UP के लोग पहले यह समझ लें\n- यह भर्ती सिर्फ जम्मू-कश्मीर के Domicile वालों के लिए है। दूसरे राज्य का निवास Certificate यहाँ नहीं चलेगा।\n- Domicile Certificate 20 फरवरी 2027 या उससे पहले का बना होना चाहिए। \"बाद में बनवा लूँगा\" सोचकर Form न भरें, Fee वापस नहीं होगी।\n- Domicile न होने की बात Document Verification में पकड़ी गई तो उम्मीदवारी रद्द होगी। गलत दावे पर मुकदमा भी हो सकता है।\n## Qualification\n- Sub-Inspector: किसी मान्यता प्राप्त University की Bachelor's Degree। कम से कम प्रतिशत की शर्त Notice में नहीं दी गई।\n- Sub-Inspector (Telecommunication): सिर्फ ऊपर की Table में लिखी 9 Branch की 4 साल की BE या B.Tech। Civil या Mechanical जैसी Branch इस List में नहीं है; ऐसे लोग Sub-Inspector वाला पद देखें।\n- Final Year वालों के लिए Notice में अलग से कुछ नहीं लिखा है। नियम यह है कि Qualification 20 फरवरी 2027 तक पूरी हो चुकी हो और Document Verification में इसका Original Certificate दिखाया जाए, नहीं तो उम्मीदवारी रद्द होगी।\n- जो बराबर की (Equivalent) Degree का दावा करें, उन्हें Equivalence Certificate देना होगा।\n## कौन Form नहीं भर सकता\n- जिसके पास जम्मू-कश्मीर का मान्य Domicile Certificate नहीं है।\n- PwBD उम्मीदवार। Notice में लिखा है कि वे इन पदों के लिए पात्र नहीं हैं।\n- जिसकी उम्र 1 जनवरी 2026 को 18 साल से कम या तय सीमा से ज़्यादा है, चाहे वह SC, ST या OBC का हो।\n## आरक्षण की ज़रूरी बातें\n- वर्ग का Certificate तय Format में ही चलेगा। दूसरे Format वाला Certificate नहीं माना जाएगा और Form रद्द होगा।\n- Document Verification में वर्ग का Certificate नहीं दिखाया तो विचार Open Merit में होगा।\n- महिलाओं के लिए 15% पद आरक्षित हैं। ये पद हर वर्ग के अंदर से ही गिने जाते हैं। कितने पद बनते हैं, यह संख्या Notice में नहीं दी गई।\n- Ex-Servicemen के लिए भी आरक्षण है, पर पदों की संख्या नहीं दी गई। जो यह आरक्षण लेकर किसी नौकरी में जा चुके हैं, उन्हें यह दोबारा नहीं मिलेगा।\n- Ex-Servicemen को भी लिखित Exam पास करना होगा और कद, सीने और Medical की शर्तें पूरी करनी होंगी।\n## Exam में क्या आएगा\n- इस भर्ती का Syllabus और अंकों का बँटवारा Notice में नहीं है। Notice के अनुसार वह JKSSB की Website पर अलग से दिया जाएगा।\n- नीचे की दो बातें पिछली भर्तियों की हैं। इनसे सिर्फ अंदाज़ा लगाएँ, इस बार का Pattern बदल सकता है।\n- पिछली Sub-Inspector भर्ती (विज्ञापन 02 of 2024): 100 सवाल, 200 अंक, 120 मिनट। General Intelligence & Reasoning 40, General Awareness 40, Quantitative Aptitude 30, English 30, Mathematical Abilities 30, Computer Proficiency 30 अंक।\n- पिछली Sub-Inspector (Telecommunication) भर्ती (विज्ञापन 11 of 2025): 100 सवाल, 200 अंक, 120 मिनट। 60 अंक सामान्य ज्ञान, जम्मू-कश्मीर की जानकारी, English, Reasoning और गणित के; 140 अंक तकनीकी विषयों के, जैसे Electronics, Communication, Computer और Cyber Security।\n## Exam के दिन\n- Exam का शहर और Centre JKSSB तय करेगा। बदलने की माँग नहीं मानी जाएगी। शहरों की List Notice में नहीं दी गई।\n- मोबाइल (बंद हो तब भी), Smart Watch, Bluetooth, Pen Drive और बैग न ले जाएँ। Centre पर सामान रखने का इंतज़ाम नहीं होगा।\n- तलाशी, Biometric, चेहरे की पहचान और आधार से जाँच हो सकती है।\n- लिखित Exam और Document Verification के लिए आने-जाने का खर्च नहीं मिलेगा।\n## Pay और नौकरी की शर्तें\n- दोनों पद गृह विभाग के हैं और इनकी नियुक्ति Director General of Police करेंगे। Pay Level-6C है, ₹35,700 से ₹1,13,100।\n- ये UT Cadre के पद हैं, किसी एक जिले के नहीं।\n- नौकरी की शर्तें जम्मू-कश्मीर सरकार के नियमों से चलेंगी। Training, Probation या Bond की बात Notice में नहीं दी गई।\n## और बातें\n- पदों की संख्या घट या बढ़ सकती है। भर्ती पर अदालत में चल रहे मामलों का असर भी पड़ सकता है।\n- एक पद के लिए एक ही Form भरें। दो भर दिए तो सबसे बाद वाला माना जाएगा। एक ही पद का Exam दो बार दिया तो उम्मीदवारी रद्द होगी और आगे के Exam से भी रोका जाएगा।\n- कद, सीने और गोले की दूरी Notice में फुट और इंच में है। सेमी वाली संख्या हमने हिसाब से निकाली है।\n- JKSSB की Helpline: Jammu 0191-2461335, Srinagar 0194-2435089।",
-  "en": {
-    "title": "JKSSB Sub-Inspector Recruitment 2026: 274 posts, last date 20 February 2027",
-    "org": "Jammu and Kashmir Services Selection Board (JKSSB)",
-    "lead": "Only people who hold a Domicile Certificate of Jammu and Kashmir can fill this form; without it, people from Bihar, UP or any other state cannot apply. The Jammu and Kashmir Police has 274 posts in all: 244 for Sub-Inspector (graduates) and 30 for Sub-Inspector (Telecommunication) (BE or B.Tech in fixed branches). Age must be 18 to 28 years on 1 January 2026, and the form is open from 22 January to 20 February 2027.",
-    "points": [
-      "Sub-Inspector is Item No. 343 (244 posts) and Sub-Inspector (Telecommunication) is Item No. 344 (30 posts). In all: 110 Open Merit (General), 23 SC, 28 ST-1, 28 ST-2, 21 OBC, 11 ALC/IB (border area residents), 27 RBA (backward area residents) and 26 EWS. For women, 15% posts are reserved inside each category; the notice does not give the number. Pay is Level-6C, ₹35,700 to ₹1,13,100. The number of posts can go up or down.",
-      "Sub-Inspector needs a Bachelor's Degree from a recognised university; no subject or minimum percentage is given. Sub-Inspector (Telecommunication) needs a 4-year BE or B.Tech in one of 9 branches: Computer Science Engineering; Electronics & Communication Engineering; Telecommunication Engineering; Electrical & Electronics Engineering; Information Technology; Mechatronics; Data Science; Artificial Intelligence & Machine Learning; Cyber Security.",
-      "Branches like Civil or Mechanical are not in this list; such people can look at the Sub-Inspector post. The qualification must be complete by 20 February 2027, and the notice writes no separate relaxation for Final Year students. If the original certificate at Document Verification does not prove this, the candidature will be cancelled. Anyone who claims an equivalent degree must give an Equivalence Certificate.",
-      "You must be born between 1 January 1998 and 1 January 2008, both days included. SC, ST-1, ST-2, OBC, EWS, RBA and ALC/IB get no relaxation in the upper age, and no separate relaxation for women is in the notice. People already serving in the police (In-Service) can be up to 30 years, that is, born between 1 January 1996 and 1 January 2008.",
-      "For Ex-Servicemen, the years of military service are taken away from the actual age. The age that remains must not be more than 3 years above the upper limit. They too must not be born after 1 January 2008. They also have to pass the written exam and meet the height, chest and medical conditions.",
-      "The fee is ₹600 for SC, ST-1, ST-2 and EWS, and ₹700 for Open Merit, OBC, RBA, ALC/IB and all others. It is paid only online and is never refunded; only an extra amount cut by mistake can be asked back by email. A form without the fee is rejected. The notice has no fee relaxation for women or Ex-Servicemen. It does not clearly say if the fee is charged once or twice when you apply for both posts.",
-      "The written exam has objective questions (MCQ) in English only, on an OMR sheet, and merit is made from its marks. Each wrong answer cuts one fourth of that question's marks. NCC Certificate holders get bonus marks based on the total marks of the exam: 5% for \"C\", 3% for \"B\" and 2% for \"A\". The Warder recruitment instructions say such a benefit is given only if it is filled in the form.",
-      "From the written merit, 6 times the posts in each category are called for the Physical Standard Test (PST). Men need a height of 5 feet 6 inches and a chest of 32 inches, 33½ inches when expanded. Women need a height of 5 feet 2 inches; no chest size is given for them. The Gorkha community and the Bot tribe get 2 inches of relaxation in height; none is written for the chest.",
-      "Those who pass the PST take the Physical Endurance Test (PET). Men run 1600 metres in 6 minutes 30 seconds and do 20 push-ups. Women run 1000 metres in 6 minutes 30 seconds and throw a 4 kg shot put 14½ feet, with three chances. For Ex-Servicemen above 30 years (actual age on 1 January 2026) the limits are easier. PST and PET carry no marks, you only have to pass. There is also Document Verification and a medical check.",
-      "The notice says JKSSB will give form instructions separately on its website; read them first. Going by its website and its Warder recruitment, the steps are: sign up on jkssb.nic.in, complete the One-Time Registration (OTR), press \"Apply\" under \"Active Advertisement\", choose the Item No. and your order of preference, then pay. This recruitment may differ a little. Nothing can be changed after submission. Keep a print of the form.",
-      "Fill your name, parents' names and date of birth exactly as in the 10th certificate, or the candidature may be cancelled. The notice asks for a live photo, taken by camera while you fill the form. The signature file must be 10 KB to 20 KB. The category certificate and the self-attested qualification certificate go in as PDF, up to 200 KB each. A form with a blurred photo or signature will be rejected.",
-      "The category certificate must be in the fixed format, made by and valid on 20 February 2027, and uploaded with the form, not later. For a degree from a university outside Jammu and Kashmir (not a Central University), get a Bonafide Certificate in JKSSB format from its Controller or Registrar. Do not post or email the form; only In-Service government employees send a stamped print through their department by the last day of Document Verification.",
-      "Do not apply without a valid Domicile Certificate of Jammu and Kashmir, in the fixed format and made on or before 20 February 2027. If this is found missing at Document Verification, the candidature will be cancelled, and a false claim can also lead to a court case. PwBD candidates cannot apply: the notice says they are not eligible for these posts.",
-      "The notice does not give the exam date, total marks, exam time or syllabus. The JKSSB Exam Calendar 2027 shows only tentative months: August or September 2027 for the written exam, and October or November 2027 for PST and PET. The notice does not say if Document Verification comes before or after PST and PET, and it does not mention an interview."
-    ]
-  },
+  "body": "## People from Bihar and UP, understand this first\n- This recruitment is only for people with a Domicile of Jammu and Kashmir. A residence certificate of another state is not accepted here.\n- The Domicile Certificate must be made on or before 20 February 2027. Do not fill the form thinking \"I will get it made later\"; the fee is not returned.\n- If it is found at document verification that you have no Domicile, the candidature is cancelled. A false claim can also lead to a court case.\n## Qualification\n- Sub-Inspector: a Bachelor's Degree from any recognised university. The notice gives no condition of a minimum percentage.\n- Sub-Inspector (Telecommunication): only a 4-year BE or B.Tech in the 9 branches written in the table above. Branches like Civil or Mechanical are not in this list; such people can look at the Sub-Inspector post.\n- The notice writes nothing separate for final-year students. The rule is that the qualification must be complete by 20 February 2027 and its original certificate must be shown at document verification, otherwise the candidature is cancelled.\n- People who claim an equivalent degree must give an Equivalence Certificate.\n## Who cannot apply\n- People who do not have a valid Domicile Certificate of Jammu and Kashmir.\n- PwBD candidates. The notice says that they are not eligible for these posts.\n- People whose age on 1 January 2026 is below 18 years or above the fixed limit, even if they are SC, ST or OBC.\n## Important points about reservation\n- The category certificate is accepted only in the fixed format. A certificate in another format is not accepted and the form is rejected.\n- If you do not show the category certificate at document verification, you are considered in Open Merit.\n- 15% of the posts are reserved for women. These posts are counted inside each category. The notice does not give the number of posts this makes.\n- There is reservation for Ex-Servicemen too, but the number of posts is not given. Those who already got a job with this reservation do not get it again.\n- Ex-Servicemen also have to pass the written exam and meet the conditions of height, chest and medical.\n## What comes in the exam\n- The notice does not have the syllabus and division of marks for this recruitment. According to the notice, they will be given separately on the JKSSB website.\n- The two points below are from earlier recruitments. Use them only to get an idea; the pattern can change this time.\n- Last Sub-Inspector recruitment (advertisement 02 of 2024): 100 questions, 200 marks, 120 minutes. General Intelligence & Reasoning 40, General Awareness 40, Quantitative Aptitude 30, English 30, Mathematical Abilities 30, Computer Proficiency 30 marks.\n- Last Sub-Inspector (Telecommunication) recruitment (advertisement 11 of 2025): 100 questions, 200 marks, 120 minutes. 60 marks for general knowledge, knowledge of Jammu and Kashmir, English, reasoning and maths; 140 marks for technical subjects, such as Electronics, Communication, Computer and Cyber Security.\n## On the day of the exam\n- JKSSB decides the exam city and centre. A request to change it is not accepted. The notice gives no list of cities.\n- Do not take a mobile (even switched off), smart watch, Bluetooth, pen drive or bag. There will be no arrangement to keep things at the centre.\n- You may be searched, and there may be biometric, face recognition and Aadhaar checks.\n- No travel money is given for the written exam and document verification.\n## Pay and job conditions\n- Both posts are in the Home Department, and the Director General of Police makes the appointment. Pay is Level-6C, ₹35,700 to ₹1,13,100.\n- These are UT Cadre posts, not of any one district.\n- The job conditions follow the rules of the Jammu and Kashmir government. The notice says nothing about training, probation or a bond.\n## More points\n- The number of posts can go up or down. Cases running in court can also affect the recruitment.\n- Fill only one form for one post. If you fill two, the last one counts. If you take the exam of the same post twice, the candidature is cancelled and you are also barred from later exams.\n- The notice gives height, chest and shot put distance in feet and inches. We worked out the numbers in cm ourselves.\n- JKSSB helpline: Jammu 0191-2461335, Srinagar 0194-2435089.",
   "links": [
     {
       "kind": "apply",
-      "label": "Online Form: JKSSB का Login Page (नया Registration भी यहीं से)",
+      "label": "Online form: JKSSB login page (new registration is here too)",
       "url": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
       "from": "2027-01-22"
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, विज्ञापन 14 of 2026 (PDF, 18 Page, English में)",
+      "label": "Full notice, advertisement 14 of 2026 (PDF, 18 pages, in English)",
       "url": "https://jkssb.nic.in/Pdf/Advertisement_Notification_14OF2026_26122026.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "JKSSB की Website",
+      "label": "JKSSB website",
       "url": "https://jkssb.nic.in/",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "JKSSB का Syllabus Page",
+      "label": "JKSSB syllabus page",
       "url": "https://jkssb.nic.in/Syllabus.html",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "JKSSB का Exam Calendar 2027 (PDF, संभावित महीने)",
+      "label": "JKSSB Exam Calendar 2027 (PDF, tentative months)",
       "url": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Bonafide Certificate का Format (PDF)",
+      "label": "Bonafide Certificate format (PDF)",
       "url": "https://jkssb.nic.in/Pdf/bonafideCertificate.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Warder भर्ती के Form के निर्देश, बटन समझने के लिए (PDF)",
+      "label": "Form instructions of the Warder recruitment, to understand the buttons (PDF)",
       "url": "https://jkssb.nic.in/Pdf/Instructions_Notice_Warder_23122026.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "पिछली Sub-Inspector भर्ती (02 of 2024) का Syllabus (PDF)",
+      "label": "Syllabus of the last Sub-Inspector recruitment (02 of 2024) (PDF)",
       "url": "https://jkssb.nic.in/Pdf/Syllabus_SI_Home_Department_26122024.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "पिछली Sub-Inspector (Telecommunication) भर्ती (11 of 2025) का Syllabus (PDF)",
+      "label": "Syllabus of the last Sub-Inspector (Telecommunication) recruitment (11 of 2025) (PDF)",
       "url": "https://jkssb.nic.in/Pdf/Syllabus_SITELECOMMUNICATION_10042026.pdf",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या Bihar या UP के लोग JKSSB Sub-Inspector का Form भर सकते हैं?",
-      "a": "नहीं, जब तक उनके पास जम्मू-कश्मीर का मान्य Domicile Certificate न हो। यह Certificate 20 फरवरी 2027 या उससे पहले का होना चाहिए। Bihar या UP का निवास Certificate नहीं चलेगा, और Fee वापस नहीं होती।"
+      "q": "Can people from Bihar or UP fill the JKSSB Sub-Inspector form?",
+      "a": "No, unless they have a valid Domicile Certificate of Jammu and Kashmir. This certificate must be made on or before 20 February 2027. A residence certificate of Bihar or UP is not accepted, and the fee is not returned."
     },
     {
-      "q": "SC, ST और OBC को उम्र में कितनी छूट है?",
-      "a": "कोई छूट नहीं। Notice की Table में Open Merit, SC, ST-1, ST-2, OBC, EWS, RBA और ALC/IB सबके लिए सीमा 28 साल है, यानी जन्म 1 जनवरी 1998 से पहले का न हो। ज़्यादा सीमा सिर्फ पहले से पुलिस में नौकरी कर रहे लोगों (30 साल) और Ex-Servicemen के लिए है।"
+      "q": "How much age relaxation do SC, ST and OBC get?",
+      "a": "No relaxation. In the table of the notice the limit is 28 years for everyone, Open Merit, SC, ST-1, ST-2, OBC, EWS, RBA and ALC/IB, that is, you must not be born before 1 January 1998. Only people already serving in the police (30 years) and Ex-Servicemen have a higher limit."
     },
     {
-      "q": "Final Year में हूँ, क्या Form भर सकता हूँ?",
-      "a": "तभी, जब Qualification 20 फरवरी 2027 तक पूरी हो जाए। Final Year वालों के लिए Notice में अलग से कोई छूट नहीं लिखी है। Document Verification में Original Certificate से देखा जाएगा कि Qualification उस दिन तक पूरी थी या नहीं; पूरी न हुई हो तो उम्मीदवारी रद्द होगी।"
+      "q": "I am in the final year. Can I fill the form?",
+      "a": "Only if the qualification is complete by 20 February 2027. The notice writes no separate relaxation for final-year students. At document verification the original certificate is used to see whether the qualification was complete by that day; if it was not, the candidature is cancelled."
     },
     {
-      "q": "क्या Sub-Inspector और Sub-Inspector (Telecommunication) दोनों के लिए Form भर सकते हैं?",
-      "a": "हाँ, अगर दोनों की Qualification पूरी हो। Form में दोनों Item No. (343 और 344) और अपनी पसंद का क्रम साफ भरना होगा; बाद में यह नहीं बदलेगा। पद Merit और पसंद के हिसाब से मिलेगा। Fee एक बार लगेगी या दो बार, यह Notice में साफ नहीं है।"
+      "q": "Can I apply for both Sub-Inspector and Sub-Inspector (Telecommunication)?",
+      "a": "Yes, if you have the qualification for both. You must clearly fill in both Item Nos. (343 and 344) and your order of preference in the form; it cannot be changed later. The post is given by merit and preference. The notice is not clear on whether the fee is charged once or twice."
     },
     {
-      "q": "JKSSB Sub-Inspector का Exam कब होगा?",
-      "a": "Notice में तारीख नहीं दी गई। JKSSB के 24 दिसंबर 2026 के Exam Calendar में लिखित Exam का संभावित समय अगस्त या सितंबर 2027 है, और PST और PET का अक्टूबर या नवंबर 2027। Notice के अनुसार पक्की तारीख JKSSB अपनी Website पर अलग से बताएगा।"
+      "q": "When is the JKSSB Sub-Inspector exam?",
+      "a": "The notice gives no date. In the JKSSB Exam Calendar of 24 December 2026 the tentative time of the written exam is August or September 2027, and of PST and PET October or November 2027. According to the notice, JKSSB will tell the final date separately on its website."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "JKSSB का पूरा Notice, विज्ञापन 14 of 2026",
+      "name": "Full JKSSB notice, advertisement 14 of 2026",
       "url": "https://jkssb.nic.in/Pdf/Advertisement_Notification_14OF2026_26122026.pdf",
       "date": "2026-12-26"
     },
     {
-      "name": "JKSSB का Exam Calendar 2027 (लिखित Exam, PST और PET के संभावित महीने)",
+      "name": "JKSSB Exam Calendar 2027 (tentative months of the written exam, PST and PET)",
       "url": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
       "date": "2026-12-24"
     },
     {
-      "name": "JKSSB की Warder भर्ती के Form के निर्देश (Form के बटन, Photo और Signature)",
+      "name": "Form instructions of the JKSSB Warder recruitment (form buttons, photo and signature)",
       "url": "https://jkssb.nic.in/Pdf/Instructions_Notice_Warder_23122026.pdf",
       "date": "2026-12-23"
     },
     {
-      "name": "JKSSB का Registration Page (Form में क्या पूछा जाता है)",
+      "name": "JKSSB registration page (what the form asks)",
       "url": "https://jkssb.nic.in/dynamic-jkssb-test/Pages/Applicant/Signup.aspx",
       "date": ""
     },
     {
-      "name": "पिछली Sub-Inspector भर्ती (02 of 2024) का Syllabus",
+      "name": "Syllabus of the last Sub-Inspector recruitment (02 of 2024)",
       "url": "https://jkssb.nic.in/Pdf/Syllabus_SI_Home_Department_26122024.pdf",
       "date": "2024-12-26"
     },
     {
-      "name": "पिछली Sub-Inspector (Telecommunication) भर्ती (11 of 2025) का Syllabus",
+      "name": "Syllabus of the last Sub-Inspector (Telecommunication) recruitment (11 of 2025)",
       "url": "https://jkssb.nic.in/Pdf/Syllabus_SITELECOMMUNICATION_10042026.pdf",
       "date": "2026-04-09"
     }

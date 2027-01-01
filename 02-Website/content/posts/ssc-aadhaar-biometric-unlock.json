@@ -5,16 +5,16 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "SSC परीक्षा से पहले Aadhaar Biometric Unlock: 10 मिनट वाला काफी नहीं",
-  "titleHi": "SSC की आधार वाली सलाह, 17 नवंबर 2026",
-  "shortTitle": "SSC आधार बायोमेट्रिक सलाह",
-  "org": "कर्मचारी चयन आयोग (SSC)",
+  "title": "Aadhaar Biometric Unlock before an SSC Exam: 10 Minutes is not enough",
+  "subtitle": "SSC advice about Aadhaar, 17 November 2026",
+  "shortTitle": "SSC advice on Aadhaar biometrics",
+  "org": "Staff Selection Commission (SSC)",
   "advtNo": "",
   "state": "all-india",
   "quals": [],
   "exam": "",
   "totalPosts": null,
-  "summary": "SSC ने सभी उम्मीदवारों को सलाह दी है कि परीक्षा के पूरे समय आधार की बायोमेट्रिक स्थायी रूप से खुली रखें। कुछ देर वाला अनलॉक सिर्फ 10 मिनट चलता है और केंद्र की जाँच के लिए काफी नहीं है।",
+  "summary": "SSC has advised all candidates to keep their Aadhaar biometrics permanently unlocked for the whole time of the exam. The temporary unlock works for only 10 minutes and is not enough for the checks at the exam centre.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -38,57 +38,41 @@
   "tables": [],
   "selection": [],
   "howTo": [
-    "देखें कि आधार में नाम, जन्मतिथि और पता सही है। गलत है तो पहले ठीक कराएँ।",
-    "अंगुलियों, आँखों और चेहरे की जानकारी पुरानी है तो आधार केंद्र जाकर अपडेट कराएँ।",
-    "UIDAI की Website या उसके आधिकारिक आधार ऐप में देखें कि बायोमेट्रिक लॉक तो नहीं है।",
-    "लॉक है तो स्थायी (permanent) अनलॉक चुनें, कुछ देर वाला (temporary) नहीं।",
-    "परीक्षा पूरी होने के बाद चाहें तो बायोमेट्रिक फिर से लॉक कर दें।"
+    "See whether the name, birth date and address in your Aadhaar are correct. If something is wrong, get it corrected first.",
+    "If the record of your fingers, eyes and face is old, go to an Aadhaar centre and get it updated.",
+    "Look on the UIDAI website or in its official Aadhaar app whether your biometrics are locked.",
+    "If they are locked, choose the permanent unlock, not the temporary one.",
+    "After the exam is complete you can lock the biometrics again if you want."
   ],
   "documents": [],
-  "body": "## यह क्यों ज़रूरी है\nकेंद्र पर पहचान एक बार नहीं, कई बार होती है: अंदर जाते समय, बायोमेट्रिक के समय, परीक्षा के बीच में और बाहर निकलते समय। 10 मिनट वाला अनलॉक बीच में ही बंद हो जाता है।\n\n## सुरक्षा का ध्यान\n- आधार का OTP किसी को न बताएँ। अनलॉक खुद करें, साइबर कैफे वाले के फोन पर नहीं।\n- \"SSC आधार अनलॉक\" नाम के किसी Link या ऐप पर भरोसा न करें। सिर्फ UIDAI की साइट या ऐप पर जाएँ।\n- परीक्षा पूरी होने के बाद चाहें तो बायोमेट्रिक दोबारा लॉक कर दें। इससे आपके आधार की जानकारी ज़्यादा सुरक्षित रहती है।\n\nआखिरी दिन की भागदौड़ से बचने के लिए यह काम परीक्षा से कई दिन पहले कर लें।",
-  "en": {
-    "title": "Aadhaar Biometric Unlock before an SSC exam: the 10-minute unlock is not enough",
-    "org": "Staff Selection Commission (SSC)",
-    "lead": "SSC has advised all candidates to keep their Aadhaar biometrics permanently unlocked for the whole time of the exam. The temporary unlock works for only 10 minutes and is not enough for the checks at the exam centre.",
-    "points": [
-      "At the centre your identity is checked not once but several times: when you go in, at the biometric step, during the exam and when you leave. A 10-minute unlock ends in the middle of this.",
-      "First see whether the name, date of birth and address in your Aadhaar are correct. If something is wrong, get it corrected first.",
-      "If the record of your fingers, eyes and face is old, go to an Aadhaar centre and get it updated.",
-      "Look on the UIDAI website or in its official Aadhaar app whether your biometrics are locked. If they are, choose the permanent unlock and not the temporary one.",
-      "Do this several days before the exam, so that you do not have to rush on the last day.",
-      "After the exam is properly over you can lock the biometrics again if you wish. This keeps your Aadhaar details safer.",
-      "Never tell your Aadhaar OTP to anyone. Do the unlock yourself, and not on the phone of a cyber cafe owner.",
-      "Do not trust any link or app with a name like \"SSC Aadhaar unlock\". Use only the UIDAI website or app.",
-      "The advice of 17 November 2026 does not name any one exam. It is for all SSC candidates."
-    ]
-  },
+  "body": "## Why this is needed\nAt the centre your identity is checked not once but several times: when you go in, at the biometric step, during the exam and when you leave. A 10-minute unlock ends in the middle of this.\n\n## Stay safe\n- Never tell your Aadhaar OTP to anyone. Do the unlock yourself, not on the phone of a cyber cafe owner.\n- Do not trust any link or app with the name \"SSC Aadhaar unlock\". Go only to the UIDAI site or app.\n- After the exam is complete you can lock the biometrics again if you want. This keeps your Aadhaar details safer.\n\nDo this several days before the exam, so that you do not have to rush on the last day.",
   "links": [
     {
       "kind": "official",
-      "label": "UIDAI (आधार) की Website",
+      "label": "Website of UIDAI (Aadhaar)",
       "url": "https://uidai.gov.in/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "SSC की सलाह, 17 नवंबर 2026 (PDF)",
+      "label": "SSC advice, 17 November 2026 (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/DFA_notice_17112026.pdf",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या यह सिर्फ एक परीक्षा के लिए है?",
-      "a": "Notice में किसी एक परीक्षा का नाम नहीं है। यह SSC के सभी उम्मीदवारों के लिए सलाह है।"
+      "q": "Is this for only one exam?",
+      "a": "The notice does not name any one exam. It is advice for all SSC candidates."
     },
     {
-      "q": "परीक्षा के बाद क्या करें?",
-      "a": "Notice के अनुसार परीक्षा ठीक से पूरी होने के बाद आप चाहें तो बायोमेट्रिक फिर से लॉक कर सकते हैं।"
+      "q": "What should I do after the exam?",
+      "a": "According to the notice, you can lock the biometrics again if you want after the exam is properly complete."
     }
   ],
   "sources": [
     {
-      "name": "SSC की सलाह, 17-11-2026",
+      "name": "SSC advice, 17-11-2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/DFA_notice_17112026.pdf",
       "date": "2026-11-17"
     }

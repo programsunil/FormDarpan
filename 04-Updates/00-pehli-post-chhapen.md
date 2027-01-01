@@ -1,107 +1,107 @@
-# पहली पोस्ट छापें: शुरू से आखिर तक
+# Publish The First Post: From Start To End
 
-समय: पहली बार करीब 20 मिनट, अगली बार से 3 मिनट। डोमेन की ज़रूरत नहीं है।
+Time: About 20 Minutes The First Time, 3 Minutes From The Next Time. No Domain Is Needed.
 
-**इससे कुछ भी इंटरनेट पर नहीं जाएगा।** यहाँ "छापें" का मतलब है कि पोस्ट आपके कंप्यूटर वाली साइट में जुड़ जाएगी। गलती हो जाए तो पोस्ट वापस ड्राफ्ट बन सकती है।
+**Nothing Goes To The Internet With This.** Here "Publish" Means The Post Is Added To The Site On Your Computer. If There Is A Mistake, The Post Can Become A Draft Again.
 
-## पास में रखें
+## Keep Near You
 
-- [ ] आपका मोबाइल, जिसमें Play Store से **Google Authenticator** ऐप डला हो (बनाने वाले का नाम **Google LLC**)
-- [ ] **दो अलग** कागज़ और पेन
+- [ ] Your Mobile, With The **Google Authenticator** App Installed From Play Store (Maker's Name **Google LLC**)
+- [ ] **Two Separate** Papers And A Pen
 
-## भाग 1: पैनल खोलें (पहली बार)
+## Part 1: Open The Panel (First Time)
 
-1. [ ] कंप्यूटर में `D:\Research Website\02-Website` फोल्डर खोलें।
-2. [ ] **`1-admin-kholen`** पर दो बार दबाएँ।
-3. [ ] एक काली विंडो खुलेगी और साथ में ब्राउज़र भी। **काली विंडो बंद मत करें**, उसे छोटा कर सकते हैं। वह ब्राउज़र के पीछे छिप जाए तो स्क्रीन की सबसे नीचे वाली पट्टी में उसके काले निशान पर दबाएँ।
-4. [ ] ब्राउज़र में **"पहली बार का सेटअप"** लिखा दिखेगा। तीन खाने भरें:
+1. [ ] On The Computer Open The Folder `D:\Research Website\02-Website`.
+2. [ ] Double Click **`1-admin-kholen`**.
+3. [ ] A Black Window Will Open And The Browser With It. **Do Not Close The Black Window**, You Can Make It Small. If It Hides Behind The Browser, Press Its Black Icon In The Bar At The Very Bottom Of The Screen.
+4. [ ] **"First-Time Setup"** Will Show In The Browser. Fill Three Fields:
 
-| खाना | क्या भरें |
+| Field | What To Fill |
 |---|---|
-| सेटअप कोड | **अपने आप भरा हुआ मिलेगा**, कुछ नहीं लिखना है। खाली हो तभी काली विंडो में **SETUP CODE:** के आगे लिखा कोड भरें |
-| नया पासवर्ड | **मज़बूत पासवर्ड बना दो** बटन दबाएँ। पासवर्ड अपने आप बनकर दोनों खानों में भर जाता है और ऊपर बड़े अक्षरों में दिखता है। खुद लिखना हो तो अंग्रेज़ी अक्षरों में चार-पाँच बेमेल शब्द, कम से कम 12 अक्षर; नाम, देवी-देवता, नारे या गिनती नहीं |
-| वही पासवर्ड दोबारा | बटन दबाया है तो यह भी भर चुका है |
+| Setup Code | **You Will Find It Already Filled**, Nothing To Write. Only If It Is Empty, Fill The Code Written Next To **SETUP CODE:** In The Black Window |
+| New Password | Press The **Make A Strong Password** Button. A Password Is Made By Itself, Filled In Both Fields And Shown On Top In Big Letters. If You Want To Write It Yourself, Four Or Five Unrelated Words In English Letters, At Least 12 Characters; No Names, Gods And Goddesses, Slogans Or Counting |
+| The Same Password Again | If You Pressed The Button, This Is Filled Too |
 
-5. [ ] पासवर्ड **पहले कागज़** पर लिख लें, फिर **आगे बढ़ें** दबाएँ।
-6. [ ] ब्राउज़र पासवर्ड सुझाए तो न लें। सेव करने को पूछे तो **Never** (कभी नहीं) दबाएँ।
+5. [ ] Write The Password **On Paper First**, Then Press **Go On**.
+6. [ ] If The Browser Suggests A Password, Do Not Take It. If It Asks To Save, Press **Never**.
 
-ब्राउज़र अपने-आप न खुले तो काली विंडो में **PANEL:** के आगे लिखा पूरा पता माउस से चुनें और **Enter** दबाएँ, वह कॉपी हो जाएगा। फिर ब्राउज़र में ऊपर पते वाली जगह **Ctrl+V** और Enter दबाएँ।
+If The Browser Does Not Open By Itself, Select With The Mouse The Full Address Written Next To **PANEL:** In The Black Window And Press **Enter**, It Will Be Copied. Then Press **Ctrl+V** And Enter In The Address Place At The Top Of The Browser.
 
-## भाग 2: मोबाइल जोड़ें (सिर्फ पहली बार, 30 मिनट के अंदर)
+## Part 2: Connect The Mobile (First Time Only, Within 30 Minutes)
 
-बीच में पेज बंद या रीफ्रेश न करें।
+Do Not Close Or Refresh The Page In Between.
 
-1. [ ] अब **"दूसरा कदम: फोन जोड़ें"** और एक चौकोर QR दिखेगा।
-2. [ ] मोबाइल में Google Authenticator खोलें, **+** दबाएँ, **Scan a QR code** चुनें और कैमरा QR पर रखें। ऐप पहली बार खुला है और खाते से जोड़ने को पूछे तो बिना खाते वाला विकल्प चुन सकते हैं। ऐप में पुराने कोड हों तो उन्हें न छेड़ें।
-3. [ ] स्क्रीन पर 10 **रिकवरी कोड** लिखे हैं। सब **दूसरे कागज़** पर उतार लें, पासवर्ड वाले कागज़ पर नहीं। फोन खो जाए तो इन्हीं से लॉगिन होगा। दोनों कागज़ अलग-अलग जगह संभालकर रखें। इनका फोटो मोबाइल में न रखें।
-4. [ ] **"मैंने रिकवरी कोड कागज़ पर लिख लिए"** पर निशान लगाएँ।
-5. [ ] मोबाइल ऐप में **Portal Admin** नाम के नीचे दिख रहा **6 अंकों का कोड** भरें। वह हर 30 सेकंड में बदलता है, इसलिए जल्दी भरें।
-6. [ ] **सेटअप पूरा करें** दबाएँ। **"लॉगिन बन गया"** लिखा आए, तभी काम पूरा है। वहीं **नाम और शहर भरें** दबाकर अपनी जानकारी भर दें।
+1. [ ] Now **"Second Step: Connect The Phone"** And A Square QR Will Show.
+2. [ ] Open Google Authenticator On The Mobile, Press **+**, Choose **Scan A QR Code** And Hold The Camera On The QR. If The App Is Opened For The First Time And Asks To Connect To An Account, You Can Choose The Option Without An Account. If There Are Old Codes In The App, Do Not Touch Them.
+3. [ ] 10 **Recovery Codes** Are Written On The Screen. Copy All Of Them Onto The **Second Paper**, Not Onto The Password Paper. If The Phone Is Lost, You Will Log In With These. Keep The Two Papers Safe In Different Places. Do Not Keep A Photo Of Them On The Mobile.
+4. [ ] Tick **"I Have Written The Recovery Codes On Paper"**.
+5. [ ] Fill The **6-digit Code** Showing Under The Name **Portal Admin** In The Mobile App. It Changes Every 30 Seconds, So Fill It Quickly.
+6. [ ] Press **Finish Setup**. The Work Is Complete Only When **"The Login Is Made"** Is Written. Right There Press **Fill In Name And City** And Fill In Your Information.
 
-## भाग 3: पोस्ट चुनें और मिलाएँ
+## Part 3: Choose A Post And Check It
 
-> 26 दिसंबर को यह पोस्ट और 13 दूसरी पोस्ट आपके कहने पर छप चुकी हैं। अभ्यास के लिए इसी को खोलें: बटन पर **छापें** की जगह **बदलाव छापें** लिखा होगा।
+> On 26 December This Post And 13 Other Posts Were Already Published At Your Word. Open This Same One For Practice: On The Button, **Publish Changes** Will Be Written In Place Of **Publish**.
 
-पहली पोस्ट के लिए **SSC आधार बायोमेट्रिक सलाह** लें। यह छोटी है और इसकी तारीख नहीं निकलती।
+For The First Post Take **SSC Aadhaar Biometric Advice**. It Is Small And Its Date Does Not Run Out.
 
-1. [ ] अब **आज** वाला पन्ना दिखेगा। वहाँ "साइट अभी इंटरनेट पर नहीं भेजी गई है" लिखा होना ठीक है। सबसे ऊपर **पोस्ट** दबाएँ, सूची खुलेगी। उसमें ऊपर **"नाम से छाँटें"** वाले खाने में `aadhaar` लिखें।
-2. [ ] एक ही लाइन बचेगी, जिसमें **ड्राफ्ट** लिखा है। उस लाइन में सबसे बाईं तरफ **खोलें** दबाएँ।
-3. [ ] दाईं तरफ **"अपने-आप जाँच"** देखें। वहाँ हरे डिब्बे में **"सब ठीक है, छप सकती है।"** लिखा होगा।
-4. [ ] नीचे **"6. लिंक"** तक जाएँ। "SSC की सलाह, 17 नवंबर 2026 (PDF)" वाली लाइन में **यह लिंक खोलकर देखें** दबाएँ। नई टैब में SSC का नोटिस खुलेगा। उसी लाइन का लाल **हटाएँ** बटन न दबाएँ।
-5. [ ] नोटिस में ये तीन बातें खुद देखें:
-   - सबसे नीचे तारीख **17.11.2026** है।
-   - लिखा है कि कुछ देर वाला अनलॉक सिर्फ **10 minutes** चलता है।
-   - लिखा है कि बायोमेट्रिक पूरी परीक्षा के दौरान **permanently unlocked** रहे।
-6. [ ] तीनों सही मिलें तो ऊपर पैनल वाली टैब पर लौटें। कुछ अलग मिले तो छापें नहीं, मुझे बताएँ।
+1. [ ] Now The **Today** Page Will Show. It Is Fine If "The Site Has Not Been Sent To The Internet Yet" Is Written There. Press **Posts** At The Very Top, The List Will Open. In The **"Filter By Name"** Field At Its Top Write `aadhaar`.
+2. [ ] Only One Line Will Remain, In Which **Draft** Is Written. Press **Open** At The Far Left Of That Line.
+3. [ ] Look At **"Automatic Check"** On The Right. "**All Is Fine, It Can Be Published.**" Will Be Written There In A Green Box.
+4. [ ] Go Down To **"6. Links"**. In The Line "SSC's Advice, 17 November 2026 (PDF)" Press **Open This Link And Look**. SSC's Notice Will Open In A New Tab. Do Not Press The Red **Remove** Button Of That Line.
+5. [ ] See These Three Things Yourself In The Notice:
+   - The Date At The Very Bottom Is **17.11.2026**.
+   - It Is Written That The Short Unlock Runs Only For **10 Minutes**.
+   - It Is Written That The Biometric Should Stay **Permanently Unlocked** During The Whole Exam.
+6. [ ] If All Three Are Found Right, Return To The Panel Tab. If Something Is Different, Do Not Publish, Tell Me.
 
-नोटिस खुलने के बजाय डाउनलोड हो जाए तो ब्राउज़र में ऊपर दाईं तरफ दिख रही फाइल पर दबाकर खोलें। SSC की साइट न खुले तो थोड़ी देर बाद कोशिश करें। **नोटिस देखे बिना छापें नहीं।**
+If The Notice Downloads Instead Of Opening, Press The File Showing At The Top Right Of The Browser And Open It. If SSC's Site Does Not Open, Try After A While. **Do Not Publish Without Seeing The Notice.**
 
-## भाग 4: छापें
+## Part 4: Publish
 
-1. [ ] दाईं तरफ हरे बटन के ऊपर देखें। वहाँ **"बदलाव सेव नहीं हुआ"** लिखा हो तो गलती से कुछ बदल गया है। तब छापें नहीं: सबसे ऊपर **पोस्ट** दबाएँ, "छोड़ दें?" पूछे तो **OK** दबाएँ और पोस्ट दोबारा खोलें।
-2. [ ] कुछ न लिखा हो तो हरा **छापें** बटन दबाएँ।
-3. [ ] बटन का नाम बदलकर **बदलाव छापें** हो जाए, यानी पोस्ट छप गई। नीचे काली पट्टी में भी 3-4 सेकंड के लिए "पोस्ट छप गई" लिखा आएगा।
+1. [ ] Look Above The Green Button On The Right. If **"The Change Is Not Saved"** Is Written There, Something Was Changed By Mistake. Then Do Not Publish: Press **Posts** At The Very Top, Press **OK** If It Asks "The Changes Are Not Saved. Leave?" And Open The Post Again.
+2. [ ] If Nothing Is Written, Press The Green **Publish** Button.
+3. [ ] The Button's Name Changes To **Publish Changes**, That Means The Post Is Published. "The Post Is Published In The Site On This Computer" Will Also Be Written In The Black Bar At The Bottom For 3-4 Seconds.
 
-## भाग 5: अपने कंप्यूटर पर देखें
+## Part 5: See It On Your Computer
 
-1. [ ] सबसे ऊपर पीली पट्टी में **साइट बनाएँ और भेजें** दबाएँ।
-2. [ ] **"पहला कदम: साइट बनाएँ"** वाले डिब्बे में हरा **साइट बनाएँ** बटन दबाएँ।
-3. [ ] पेज अपने-आप नीचे **"नतीजा"** वाले डिब्बे पर जाएगा। वहाँ **"साइट बन गई: 47 पेज, 14 पोस्ट, 20 ड्राफ्ट"** जैसा लिखा होगा।
-4. [ ] उसी में "लाइव करने से पहले … भरें" लिखा दिखे तो घबराएँ नहीं। वह डोमेन लेने के बाद का काम है।
-5. [ ] ऊपर जाकर **बनी हुई साइट देखें** दबाएँ। नई टैब में आपकी साइट खुलेगी।
-6. [ ] होम पेज पर नीचे **"Syllabus, और काम की जानकारी"** वाले डिब्बे में **SSC आधार बायोमेट्रिक सलाह** दिखेगी। उस पर दबाकर पूरी पोस्ट पढ़ें।
+1. [ ] Press **Build And Send The Site** In The Yellow Bar At The Very Top.
+2. [ ] In The Box **"Step 1: Build The Site"** Press The Green **Build Site** Button.
+3. [ ] The Page Will Go By Itself To The **"Result"** Box Below. Something Like **"Site Built: 47 Pages, 14 Posts, 20 Drafts"** Will Be Written There.
+4. [ ] If You See "Fill In site.config.json Before Going Live: …" In It, Do Not Worry. That Is Work For After Taking The Domain.
+5. [ ] Go Up And Press **Open Built Site**. Your Site Will Open In A New Tab.
+6. [ ] On The Home Page, In The Box **"Syllabus And Useful Information"** Below, **SSC Aadhaar Biometric Advice** Will Show. Press It And Read The Full Post.
 
-**हो गया। आपकी पहली पोस्ट छप गई।**
+**Done. Your First Post Is Published.**
 
-अभी **live फोल्डर तैयार करें** और **लाइव साइट जाँचें** वाले बटन न दबाएँ। उनका काम साइट को इंटरनेट पर डालते समय आएगा।
+Do Not Press The **Prepare The Live Folder** And **Check Live Site** Buttons Yet. Their Work Comes When Putting The Site On The Internet.
 
-## काम खत्म हो तो
+## When The Work Is Over
 
-1. [ ] ऊपर दाईं तरफ **लॉगआउट** दबाएँ।
-2. [ ] काली विंडो बंद कर दें।
+1. [ ] Press **Logout** At The Top Right.
+2. [ ] Close The Black Window.
 
-## अगली बार (3 मिनट)
+## Next Time (3 Minutes)
 
-1. `1-admin-kholen` पर दो बार दबाएँ। पासवर्ड और मोबाइल का 6 अंकों का कोड डालें, **लॉगिन करें**।
-2. पोस्ट **खोलें**, लिंक से मुख्य तारीख मिलाएँ, **छापें**। अगली पोस्ट के लिए सबसे ऊपर **पोस्ट** दबाएँ, सूची फिर आ जाएगी।
-3. सारी पोस्ट छापने के बाद एक ही बार **साइट बनाएँ** दबाएँ।
+1. Double Click `1-admin-kholen`. Put In The Password And The 6 Digit Code From The Mobile, **Sign In**.
+2. **Open** The Post, Match The Main Date With The Link, **Publish**. For The Next Post Press **Posts** At The Very Top, The List Will Come Again.
+3. After Publishing All Posts Press **Build Site** Only Once.
 
-किस क्रम में छापना है: [तैयार ड्राफ्ट की सूची](03-taiyar-draft.md)। रेलवे वाली 6 पोस्ट अभी न छापें।
+In Which Order To Publish: [List Of Ready Drafts](03-taiyar-draft.md). Do Not Publish The 6 Railway Posts Yet.
 
-## कुछ अटक जाए तो
+## If Something Gets Stuck
 
-| क्या दिखा | क्या करें |
+| What You Saw | What To Do |
 |---|---|
-| "सेटअप कोड गलत है" | काली विंडो वाला कोड फिर देखकर डालें। उसमें 0 और 1 कभी नहीं होते; वे अक्षर O और I हैं। विंडो बंद करके दोबारा खोली है तो कोड नया होगा |
-| "यह पासवर्ड आसानी से बूझा जा सकता है" | एक-दो और बेमेल शब्द जोड़ें। सिर्फ नामों, देवी-देवताओं, नारों या गिनती से बना पासवर्ड नहीं चलता |
-| काली विंडो में `Is computer ka Node.js purana hai`, या लॉगिन पर "Node.js पुराना है" | nodejs.org से नया LTS रूप लगाएँ, फिर फाइल दोबारा खोलें। पोस्ट और लॉगिन सुरक्षित हैं, और यह गलत कोशिश नहीं गिनी जाती |
-| "6 अंकों का कोड नहीं मिला" | मोबाइल और कंप्यूटर, दोनों का समय "ऑटोमैटिक" करें। ऐप में नया कोड आने पर वही डालें |
-| "समय निकल गया या बहुत बार गलत कोड डला" | पैनल अपने-आप शुरुआत पर ले आया है। ऐप में पुराना "Portal Admin" हटाएँ, कागज़ पर पुराने रिकवरी कोड काट दें और भाग 1 के कदम 4 से फिर करें |
-| "पासवर्ड या कोड गलत है" | मोबाइल में नया कोड आने तक रुकें, फिर दोनों डालें। एक कोड एक ही बार चलता है। Caps Lock बंद हो और कीबोर्ड अंग्रेज़ी पर हो |
-| "बहुत बार गलत कोशिश" | जितने मिनट लिखे हैं, उतना रुकें। यह सुरक्षा के लिए है |
-| "समय पूरा हो गया। फिर से लॉगिन करें।" | 15 मिनट कुछ न करने पर ऐसा होता है। दोबारा लॉगिन करें |
-| काली विंडो में `panel nahin khula: 4700` | पैनल की दूसरी काली विंडो पहले से खुली है तो उसी का पता इस्तेमाल करें। दूसरी विंडो न मिले तो **ब्राउज़र में पासवर्ड न डालें**, कंप्यूटर दोबारा चालू करें |
-| गलत पोस्ट छप गई | पोस्ट खोलें, **साइट से हटाकर ड्राफ्ट करें** दबाएँ, फिर **साइट बनाएँ** |
-| पासवर्ड भूल गए | पहले पैनल की काली विंडो बंद करें। फिर `6-password-bhool-gaye` चलाएँ, बड़े अक्षरों में `RESET` लिखकर Enter दबाएँ। इसके बाद भाग 1 और भाग 2 दोबारा करें। पुराने रिकवरी कोड नहीं चलेंगे। पोस्ट सुरक्षित रहती हैं |
+| "The Setup Code Is Wrong" | Look At The Code In The Black Window Again And Put It In. It Never Has 0 And 1; Those Are The Letters O And I. If You Closed And Reopened The Window, The Code Will Be New |
+| "This Password Is Easy To Guess" | Add One Or Two More Unrelated Words. A Password Made Only Of Names, Gods And Goddesses, Slogans Or Counting Does Not Work |
+| In The Black Window `Node.js on this computer is old`, Or The Same At Login | Install The New LTS Version From nodejs.org, Then Open The File Again. Posts And Login Are Safe, And This Is Not Counted As A Wrong Try |
+| "The 6-digit Code Does Not Match" | Set The Time Of Both Mobile And Computer To "Automatic". Put In The New Code When It Comes In The App |
+| "The Time Is Over Or A Wrong Code Was Entered Too Often" | The Panel Has Brought You Back To The Start By Itself. Remove The Old "Portal Admin" In The App, Strike Out The Old Recovery Codes On Paper And Do Again From Step 4 Of Part 1 |
+| "The Password Or The Code Is Wrong" | Wait Until A New Code Comes On The Mobile, Then Put In Both. One Code Works Only Once. Caps Lock Should Be Off And The Keyboard In English |
+| "Too Many Wrong Tries" | Wait As Many Minutes As Written. This Is For Security |
+| "Time Is Over. Log In Again." | This Happens After 15 Minutes Of Doing Nothing. Log In Again |
+| In The Black Window `panel did not open: 4700` | If A Second Black Window Of The Panel Is Already Open, Use Its Address. If The Second Window Is Not Found, **Do Not Put The Password In The Browser**, Restart The Computer |
+| A Wrong Post Got Published | Open The Post, Press **Take Off The Site, Make It A Draft**, Then **Build Site** |
+| Forgot The Password | First Close The Panel's Black Window. Then Run `6-password-bhool-gaye`, Write `RESET` In Capital Letters And Press Enter. After This Do Part 1 And Part 2 Again. The Old Recovery Codes Will Not Work. Posts Stay Safe |
 
-**पासवर्ड, 6 अंकों का कोड, QR और रिकवरी कोड किसी को न बताएँ, मुझे भी नहीं।** अटकें तो सिर्फ स्क्रीन पर लिखा संदेश यहाँ लिख दें।
+**Do Not Tell The Password, 6 Digit Code, QR And Recovery Codes To Anyone, Not Even Me.** If Stuck, Write Here Only The Message Written On The Screen.

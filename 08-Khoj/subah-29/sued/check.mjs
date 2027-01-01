@@ -1,3 +1,3 @@
 import{readFileSync}from'node:fs';import{pathToFileURL}from'node:url';const W='D:/Research Website/02-Website',imp=p=>import(pathToFileURL(W+'/'+p)),J=f=>JSON.parse(readFileSync(f,'utf8'));
 const{cleanVacancy,checkVacancy,noteFaults,lostRow}=await imp('src/lib/vacancies.mjs');const listed=J(W+'/official-domains.json').domains.map(d=>d.domain),ids=new Set(J(W+'/content/vacancies.json').items.map(v=>v.id));
-for(const r of J(process.argv[2])){const v=cleanVacancy(r);console.log(r.id,ids.has(r.id)?'EXISTS':'new','note',r.note.length,'en',r.noteEn.length,'title',r.title.length,[...checkVacancy(v,{today:'2026-12-29',listed}).errors,...noteFaults(v),...lostRow(r)].join('; ')||'ok')}
+for(const r of J(process.argv[2])){const v=cleanVacancy(r);console.log(r.id,ids.has(r.id)?'EXISTS':'new','note',r.note.length,'title',r.title.length,[...checkVacancy(v,{today:'2026-12-29',listed}).errors,...noteFaults(v),...lostRow(r)].join('; ')||'ok')}

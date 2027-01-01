@@ -1,81 +1,81 @@
-# शिकायत या कानूनी नोटिस आए तो
+# If A Complaint Or Legal Notice Comes
 
-## समय की सीमा
+## Time Limits
 
-| क्या आया | कब तक |
+| What Came | By When |
 |---|---|
-| कोई भी शिकायत | 24 घंटे में "मिल गई" का जवाब, 15 दिन में हल |
-| कॉपीराइट की पूरी शिकायत | 36 घंटे में वह सामग्री बंद |
-| जानकारी गलत है | उसी दिन जाँचें और सुधारें |
-| "मेरा डेटा दिखाओ" या "मिटाओ" | 24 घंटे में "मिल गई" का जवाब, 15 दिन में काम पूरा ([नीचे देखें](#डेटा-दिखाने-या-मिटाने-की-माँग)) |
-| वकील या कोर्ट का नोटिस | खुद जवाब न लिखें, उसी दिन वकील से मिलें |
-| हैक या डेटा लीक | [6 घंटे वाला कागज़](../06-Security/03-hack-ho-jaye-to.md) |
+| Any Complaint | "Received" Reply Within 24 Hours, Solution Within 15 Days |
+| Full Copyright Complaint | That Material Closed Within 36 Hours |
+| Information Is Wrong | Check And Correct The Same Day |
+| "Show My Data" Or "Erase It" | "Received" Reply Within 24 Hours, Work Complete Within 15 Days ([See Below](#request-to-see-or-erase-data)) |
+| Notice Of A Lawyer Or Court | Do Not Write The Reply Yourself, Meet A Lawyer The Same Day |
+| Hack Or Data Leak | [6 Hour Paper](../06-Security/03-hack-ho-jaye-to.md) |
 
-## तैयार जवाब
+## Ready Replies
 
-**1. शिकायत मिल गई**
+**1. Complaint Received**
 
-> नमस्ते,
-> आपकी शिकायत [तारीख] को मिल गई है। शिकायत संख्या: [संख्या]।
-> हम इसकी जाँच कर रहे हैं और 15 दिन के अंदर आपको बताएँगे।
-> [आपका नाम], शिकायत अधिकारी, [साइट का नाम]
+> Hello,
+> Your Complaint Was Received On [Date]. Complaint Number: [Number].
+> We Are Checking It And Will Tell You Within 15 Days.
+> [Your Name], Grievance Officer, [Site Name]
 
-**2. गलती सुधार दी**
+**2. Mistake Corrected**
 
-> नमस्ते,
-> आपने सही बताया। [पेज का पता] पर [क्या गलत था] को [तारीख, समय] पर ठीक कर दिया है। पेज पर सुधार की तारीख भी लिखी है।
-> ध्यान दिलाने के लिए धन्यवाद।
+> Hello,
+> You Told It Right. [What Was Wrong] On [Page Address] Has Been Corrected On [Date, Time]. The Date Of Correction Is Also Written On The Page.
+> Thank You For Pointing It Out.
 
-**3. कॉपीराइट की शिकायत में जानकारी अधूरी है**
+**3. The Information In A Copyright Complaint Is Incomplete**
 
-> नमस्ते,
-> कृपया ये बातें भेजें ताकि हम तुरंत काम कर सकें: (1) आपकी मूल रचना कौन-सी है और उसका सबूत, (2) हमारे किस पेज पर है, (3) आपका नाम और पता, (4) आप मालिक हैं या उनकी ओर से लिख रहे हैं।
-> तब तक हम भी उस पेज की जाँच कर रहे हैं।
+> Hello,
+> Please Send These So That We Can Work At Once: (1) Which Is Your Original Work And Its Proof, (2) On Which Of Our Pages It Is, (3) Your Name And Address, (4) Whether You Are The Owner Or Writing On Their Behalf.
+> Until Then We Are Also Checking That Page.
 
-**4. "पैसे दो नहीं तो नोटिस भेजेंगे" वाला ईमेल**
+**4. Email Saying "Pay Money Or We Will Send A Notice"**
 
-पैसे न भेजें और लिंक न खोलें। ईमेल सँभालकर रखें और वकील को दिखाएँ।
+Do Not Send Money And Do Not Open The Link. Keep The Email Safely And Show It To A Lawyer.
 
-## डेटा दिखाने या मिटाने की माँग
+## Request To See Or Erase Data
 
-प्राइवेसी पॉलिसी में हमने वादा किया है कि पाठक अपना डेटा देख, सुधरवा और मिटवा सकता है। हमारे पास पाठक का डेटा सिर्फ उसकी **चिट्ठियों** में होता है ([डेटा का नक्शा](04-data-ka-naksha.md))। करना यह है:
+In The Privacy Policy We Have Promised That The Reader Can See, Get Corrected And Get Erased Their Data. We Have A Reader's Data Only In Their **Letters** ([Data Map](04-data-ka-naksha.md)). This Is What To Do:
 
-1. [ ] "मिल गई" वाला जवाब भेजें (ऊपर नंबर 1)।
-2. [ ] **पक्का करें कि माँग उसी आदमी की है:** चिट्ठी उसी ईमेल पते से आई हो जिसका डेटा है। दूसरे पते से आई हो तो पुराने पते पर लिखकर पूछें। आधार या फोटो **न माँगें**।
-3. [ ] उसका ईमेल पता इन सब जगह खोजें:
-   - [ ] चिट्ठी वाले ईमेल का **Inbox**
-   - [ ] **Sent** (आपके भेजे जवाबों में भी उसकी चिट्ठी जुड़ी रहती है)
-   - [ ] **Spam** और **Trash**
-   - [ ] **Drafts**, और archive या label वाले फोल्डर
-   - [ ] शिकायतों के हिसाब वाली Excel फाइल या कॉपी
-   - [ ] उस Excel की USB वाली कॉपी
-   - [ ] फोन और कंप्यूटर में सेव की हुई फोटो या फाइल, जो उसने भेजी हो
-4. [ ] **सिर्फ देखना चाहता है:** जो मिला उसकी सूची भेजें: कौन सी तारीख की चिट्ठी, क्या लिखा है, किसे दिखाई गई।
-5. [ ] **मिटवाना चाहता है:** हर जगह से मिटाएँ, फिर **Trash भी खाली करें**। हिसाब में सिर्फ इतना रहने दें: माँग की तारीख, शिकायत संख्या और "मिटाया गया"। नाम और ईमेल नहीं।
-6. [ ] USB उस समय पास न हो तो उस पर कागज़ चिपकाएँ: "शिकायत संख्या ____ मिटानी है", और अगली बार लगाते ही मिटाएँ।
-7. [ ] नीचे वाला जवाब भेजें। **यह जवाब भेजने के बाद** Sent में से वह भी मिटाएँ।
+1. [ ] Send The "Received" Reply (Number 1 Above).
+2. [ ] **Make Sure The Request Is From That Same Person:** The Letter Should Have Come From The Same Email Address Whose Data It Is. If It Came From Another Address, Write To The Old Address And Ask. **Do Not Ask** For Aadhaar Or A Photo.
+3. [ ] Search Their Email Address In All These Places:
+   - [ ] **Inbox** Of The Letters Email
+   - [ ] **Sent** (Their Letter Is Also Attached In The Replies You Sent)
+   - [ ] **Spam** And **Trash**
+   - [ ] **Drafts**, And Archive Or Label Folders
+   - [ ] The Excel File Or Notebook Of Complaint Records
+   - [ ] The USB Copy Of That Excel
+   - [ ] Photos Or Files Saved On The Phone And Computer That They Sent
+4. [ ] **Only Wants To See:** Send The List Of What Was Found: Letter Of Which Date, What Is Written, To Whom It Was Shown.
+5. [ ] **Wants It Erased:** Erase From Every Place, Then **Empty The Trash Too**. In The Record Keep Only This Much: Date Of The Request, Complaint Number And "Erased". Not The Name And Email.
+6. [ ] If The USB Is Not At Hand At That Time, Stick A Paper On It: "Erase Complaint Number ____", And Erase As Soon As You Plug It In Next.
+7. [ ] Send The Reply Below. **After Sending This Reply** Erase It Too From Sent.
 
-Cloudflare के पास चिट्ठी का विषय और भेजने वाले का पता 31 दिन रहता है और फिर अपने-आप हटता है ([उनकी गाइड](https://developers.cloudflare.com/email-service/observability/metrics-analytics/))। उसे हम नहीं मिटा सकते; पाठक पूछे तो यही बताएँ।
+Cloudflare Keeps The Letter's Subject And Sender's Address For 31 Days And Then Removes Them By Itself ([Their Guide](https://developers.cloudflare.com/email-service/observability/metrics-analytics/)). We Cannot Erase That; If The Reader Asks, Tell Exactly This.
 
-**कब न मिटाएँ:** मामला कोर्ट, पुलिस या वकील के पास हो, या उसी आदमी की शिकायत अभी चल रही हो। तब वकील से पूछें और पाठक को वजह लिखें। **13 मई 2027 से** एक नियम यह भी कहता है कि ऐसा डेटा कम से कम एक साल रखा जाए ([नियम 8(3)](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf))। उस दिन के बाद एक साल से नई चिट्ठी मिटाने से पहले [वकील का जवाब](01-launch-se-pehle.md) देखें।
+**When Not To Erase:** The Matter Is With A Court, Police Or Lawyer, Or A Complaint Of That Same Person Is Still Running. Then Ask The Lawyer And Write The Reason To The Reader. **From 13 May 2027** A Rule Also Says That Such Data Should Be Kept At Least One Year ([Rule 8(3)](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)). After That Day, Before Erasing A Letter Newer Than One Year, See [The Lawyer's Answer](01-launch-se-pehle.md).
 
-**5. डेटा मिटा दिया**
+**5. Data Erased**
 
-> नमस्ते,
-> आपकी माँग [संख्या] पर हमने [तारीख] को आपकी चिट्ठियाँ, आपका नाम और ईमेल पता अपने ईमेल खाते और हिसाब से मिटा दिया है। हमने सिर्फ माँग की तारीख और संख्या रखी है, ताकि दिखा सकें कि काम हुआ।
-> वेबसाइट पर आपका कोई खाता नहीं था। "मेरी List" में रखी भर्तियाँ सिर्फ आपके फोन में हैं। उन्हें वहीं "मेरी List" पेज के नीचे वाले बटन से मिटा सकते हैं।
-> [आपका नाम], [साइट का नाम], [साइट वाला ईमेल]
+> Hello,
+> On Your Request [Number] We Have Erased On [Date] Your Letters, Your Name And Email Address From Our Email Account And Records. We Have Kept Only The Date And Number Of The Request, So That We Can Show The Work Was Done.
+> You Had No Account On The Website. The Recruitments Kept In "My List" Are Only On Your Phone. You Can Erase Them There With The Button At The Bottom Of The "My List" Page.
+> [Your Name], [Site Name], [Site Email]
 
-**6. हमारे पास आपका कुछ नहीं है**
+**6. We Have Nothing Of Yours**
 
-> नमस्ते,
-> हमने [तारीख] को अपना ईमेल खाता और शिकायतों का हिसाब देखा। उनमें [ईमेल पता] से जुड़ी इस चिट्ठी के सिवा कुछ नहीं मिला। यह चिट्ठी भी [तारीख] को मिटा देंगे।
-> [आपका नाम], [साइट का नाम], [साइट वाला ईमेल]
+> Hello,
+> On [Date] We Looked At Our Email Account And Complaint Records. Nothing Was Found In Them Linked To [Email Address] Other Than This Letter. We Will Erase This Letter Too On [Date].
+> [Your Name], [Site Name], [Site Email]
 
-नाम और ईमेल इसलिए कि **13 मई 2027 से** ऐसी माँग के हर जवाब में उस आदमी का पता देना होगा जो सवालों का जवाब दे सके ([नियम 9](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf))।
+The Name And Email Are There Because **From 13 May 2027** Every Reply To Such A Request Must Give The Address Of The Person Who Can Answer Questions ([Rule 9](https://dpbi.gov.in/wp-content/uploads/2026/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)).
 
-## हिसाब रखें
+## Keep A Record
 
-एक कॉपी या Excel में लिखें: तारीख, शिकायत संख्या, किसने लिखा, क्या शिकायत थी, क्या किया, कब बंद हुई। पेज बदलने से पहले उसकी फोटो रखें।
+Write In A Notebook Or Excel: Date, Complaint Number, Who Wrote, What The Complaint Was, What Was Done, When Closed. Before Changing The Page Keep A Photo Of It.
 
-**हर महीने की पहली तारीख को** 12 महीने पहले बंद हुई शिकायतें देखें: चिट्ठियाँ मिटाएँ, और हिसाब में से नाम और ईमेल हटाएँ। तारीख, संख्या और नतीजा रह सकता है। यह काम [महीने वाली सूची](../06-Security/02-niyamit-jaanch.md) में भी लिखा है।
+**On The First Day Of Every Month** Look At Complaints Closed 12 Months Ago: Erase The Letters, And Remove Name And Email From The Record. Date, Number And Result Can Stay. This Job Is Also Written In The [Monthly List](../06-Security/02-niyamit-jaanch.md).

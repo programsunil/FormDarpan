@@ -1,745 +1,745 @@
-# विज्ञापन और कमाई: AdSense के नियम, असली अनुमान और हमारा प्लान
+# Ads And Income: AdSense Rules, Honest Estimates And Our Plan
 
-**तारीख:** 26 दिसंबर 2026. सारे स्रोत इसी दिन खोले गए।
+**Date:** 26 December 2026. All Sources Were Opened On This Day.
 
-**ज़रूरी बात:** कमाई के आँकड़े अनुमान हैं, वादा नहीं। टैक्स वाला हिस्सा सामान्य जानकारी है। अपने मामले के लिए CA से पूछिए।
+**Important:** The Income Figures Are Estimates, Not A Promise. The Tax Part Is General Information. Ask A CA About Your Own Case.
 
-**निशान का मतलब:** [1], [2] = नीचे दिए स्रोत का नंबर। "हमारा नियम" = Google का नियम नहीं, हमारी अपनी सावधानी। "मेरी गिनती" = स्रोत के आँकड़ों से मैंने खुद निकाला।
+**What The Marks Mean:** [1], [2] = Number Of The Source Listed Below. "Our Rule" = Not A Google Rule, Our Own Caution. "My Calculation" = I Worked It Out Myself From The Figures In The Sources.
 
-**कुछ शब्द, एक बार में:**
-- **AdSense** = Google की सेवा, जो आपकी साइट पर विज्ञापन दिखाकर आपको हिस्सा देती है।
-- **Page view** = एक पेज का एक बार खुलना।
-- **RPM** = 1,000 page view पर कमाई। **CPC** = एक क्लिक पर कमाई।
-- **Publisher** = जिसकी साइट पर विज्ञापन दिखता है, यानी आप।
-
----
-
-## सीधी बात
-
-- **शुरुआत सिर्फ AdSense से कीजिए।** हिंदी साइट चलती है [44], कोई न्यूनतम ट्रैफिक शर्त Google के पात्रता पेज पर नहीं लिखी [1], और भारत में पैसा सीधे बैंक में आता है [49]।
-- **शुरू में कमाई बहुत कम होगी।** महीने में 1 लाख page view पर करीब ₹2,000 से ₹15,000, बीच का अनुमान ₹5,000। 10 लाख page view पर बीच का अनुमान ₹50,000 है (हमारा अनुमान, सेक्शन 8)। दो बड़ी साइटों के अपने बताए आँकड़ों से हर 1,000 पाठकों पर करीब ₹53 और ₹79 निकलता है [60][90], यानी बीच का अनुमान इनके आसपास है।
-- **सबसे बड़ा खतरा: "Low value content"।** हर नौकरी साइट वही सरकारी सूचना लिखती है। जिस पेज में अपनी मेहनत नहीं दिखती, उस पर मंज़ूरी अटकती है [3][5][10]।
-- **दूसरा बड़ा खतरा: Apply या Download बटन के पास विज्ञापन।** Google इसे गलती से क्लिक कराना मानता है, चाहे इरादा न हो [17][18]। हमारी साइट में बटन और विज्ञापन कभी पास नहीं होंगे।
-- **एक पोस्ट पर मोबाइल में ज़्यादा से ज़्यादा 3 विज्ञापन।** छोटी पोस्ट पर 1। होम पेज पर शुरू में 0। शीर्षक के ऊपर कभी नहीं।
-- **"विज्ञापन देखो तब पेज खुलेगा" वाली दीवार मत लगाइए।** दोनों बड़ी साइटें लगाती हैं [87][88]। हमारी साइट का फायदा यही होगा कि जानकारी तुरंत खुले।
-- **Popunder और redirect वाले नेटवर्क कभी नहीं** (पीछे से अपने-आप खुलने वाला विज्ञापन)। इनसे पाठक के फोन में ठगी या virus पहुँच सकता है और AdSense भी जा सकता है [12][16][69]।
-- **अपने विज्ञापन पर खुद कभी क्लिक मत कीजिए, किसी से करवाइए भी मत।** खाता बंद हुआ तो दूसरा नहीं खुलता [19][54]।
+**A Few Words, Explained Once:**
+- **AdSense** = A Google Service That Shows Ads On Your Site And Gives You A Share.
+- **Page View** = One Page Opened Once.
+- **RPM** = Income Per 1,000 Page Views. **CPC** = Income Per Click.
+- **Publisher** = The Person Whose Site Shows The Ad, That Is, You.
 
 ---
 
-## 1. AdSense के लिए पात्रता और मंज़ूरी
+## The Short Answer
 
-### कौन आवेदन कर सकता है
+- **Start With AdSense Only.** Hindi Sites Are Allowed [44], Google's Eligibility Page States No Minimum Traffic Condition [1], And In India The Money Comes Straight To The Bank [49].
+- **Income Will Be Very Low At First.** At 1 Lakh Page Views A Month About ₹2,000 To ₹15,000, Middle Estimate ₹5,000. At 10 Lakh Page Views The Middle Estimate Is ₹50,000 (Our Estimate, Section 8). Figures That Two Large Sites State About Themselves Come To About ₹53 And ₹79 Per 1,000 Readers [60][90], So The Middle Estimate Is Close To These.
+- **The Biggest Danger: "Low Value Content".** Every Job Site Writes The Same Government Information. A Page That Does Not Show Your Own Work Gets Stuck At Approval [3][5][10].
+- **The Second Big Danger: An Ad Near An Apply Or Download Button.** Google Treats This As Causing Accidental Clicks, Even If That Was Not The Intention [17][18]. On Our Site, Buttons And Ads Will Never Be Close Together.
+- **At Most 3 Ads On One Post On Mobile.** 1 On A Short Post. 0 On The Home Page At First. Never Above The Title.
+- **Do Not Put Up A Wall That Says "See An Ad And Then The Page Will Open".** Both Large Sites Do This [87][88]. The Advantage Of Our Site Will Be That Information Opens At Once.
+- **Never Use Popunder Or Redirect Networks** (An Ad That Opens By Itself Behind The Page). They Can Bring Fraud Or A Virus To The Reader's Phone, And You Can Also Lose AdSense [12][16][69].
+- **Never Click Your Own Ads, And Do Not Get Anyone Else To Click Them.** If The Account Is Closed, You Cannot Open Another One [19][54].
 
-| शर्त | मतलब |
+---
+
+## 1. Eligibility And Approval For AdSense
+
+### Who Can Apply
+
+| Condition | Meaning |
 |---|---|
-| उम्र 18 या ज़्यादा [1] | कम उम्र हो तो माता-पिता के नाम से खाता बनता है |
-| अपनी, मौलिक सामग्री [1] | दूसरी साइट से उठाई हुई नहीं |
-| साइट के HTML कोड पर आपका नियंत्रण [1] | हमारी साइट में है |
-| Program policies का पालन [1][16] | नीचे सेक्शन 2 से 4 |
-| एक व्यक्ति का एक ही खाता [54] | दूसरा खाता बनाने पर भुगतान रुक सकता है |
+| Age 18 Or More [1] | If Younger, The Account Is Made In A Parent's Name |
+| Your Own, Original Content [1] | Not Lifted From Another Site |
+| You Control The Site's HTML Code [1] | Our Site Has This |
+| Following The Program Policies [1][16] | Sections 2 To 4 Below |
+| Only One Account Per Person [54] | Making A Second Account Can Stop Payments |
 
-- **हिंदी** AdSense की समर्थित भाषाओं में है [44]। अलग से अंग्रेज़ी पोस्ट लिखना ज़रूरी नहीं।
-- कितनी पोस्ट या कितना ट्रैफिक चाहिए, यह Google के इन पेजों पर नहीं लिखा [1][2]। "30 पोस्ट", "6 महीने पुरानी साइट" जैसी बातें ब्लॉग वालों का अनुभव हैं, Google का नियम नहीं।
+- **Hindi** Is One Of The Languages AdSense Supports [44]. Writing Separate English Posts Is Not Required.
+- These Google Pages Do Not Say How Many Posts Or How Much Traffic Is Needed [1][2]. Claims Such As "30 Posts" Or "A Site 6 Months Old" Are The Experience Of Bloggers, Not A Google Rule.
 
-### मंज़ूरी के लिए क्या तैयार हो
+### What Should Be Ready For Approval
 
-1. हर पोस्ट में ऐसी चीज़ जो सरकारी नोटिस में सीधे नहीं मिलती: आसान सारांश, किसे भरना चाहिए, आम गलतियाँ, पिछली बार से क्या बदला [2][5]।
-2. ऊपर साफ menu, जो मोबाइल पर ठीक खुले [2]।
-3. एक जैसी पोस्ट न हों। एक भर्ती के लगभग एक जैसे 5 पेज बनाने से अच्छा है एक मज़बूत पेज [5]।
-4. हर पेज पर वही लंबा डिस्क्लेमर न दोहराएँ। छोटी पट्टी रखें और पूरा पेज अलग [5]।
-5. ऐसा कोई लिंक न हो जो खाली या "जल्द आएगा" पेज पर ले जाए [5][16]।
-6. Privacy Policy, About, Contact पेज चालू हों। Privacy Policy में विज्ञापन वाली ज़रूरी बातें हों (सेक्शन 5)।
-7. साइट HTTPS पर चले और Google का crawler (पेज पढ़ने वाला प्रोग्राम) robots.txt में रोका न गया हो [3]।
+1. Every Post Has Something That Is Not Found Directly In The Government Notice: A Simple Summary, Who Should Fill The Form, Common Mistakes, What Changed Since Last Time [2][5].
+2. A Clear Menu At The Top That Opens Properly On Mobile [2].
+3. No Posts That Look The Same. One Strong Page Is Better Than 5 Almost Identical Pages About One Recruitment [5].
+4. Do Not Repeat The Same Long Disclaimer On Every Page. Keep A Small Strip And A Separate Full Page [5].
+5. No Link That Leads To An Empty Page Or A "Coming Soon" Page [5][16].
+6. Privacy Policy, About And Contact Pages Are Working. The Privacy Policy Contains The Required Points About Ads (Section 5).
+7. The Site Runs On HTTPS And Google's Crawler (The Program That Reads Pages) Is Not Blocked In robots.txt [3].
 
-### साइट जोड़ना: सबसे सुरक्षित तरीका
+### Adding The Site: The Safest Way
 
-AdSense तीन तरीके देता है: AdSense कोड, `ads.txt` की लाइन, या एक meta tag (पेज के head में एक छोटी लाइन) [4]।
+AdSense Gives Three Ways: The AdSense Code, An `ads.txt` Line, Or A Meta Tag (A Small Line In The Head Of The Page) [4].
 
-एक चौथा रास्ता भी है: साइट का मालिकाना Google Search Console (Google का मुफ्त जाँच औज़ार) में पक्का हो, तो AdSense उसे भी मान लेता है। तब इनमें से कुछ भी साइट पर नहीं लगाना पड़ता [3]।
+There Is Also A Fourth Way: If Ownership Of The Site Is Confirmed In Google Search Console (Google's Free Checking Tool), AdSense Accepts That Too. Then None Of These Has To Be Put On The Site [3].
 
-**हम Search Console, नहीं तो meta tag या ads.txt लेंगे।** इससे मंज़ूरी आने तक Google की कोई script पाठक के ब्राउज़र में नहीं चलेगी। प्राइवेसी और स्पीड दोनों बचती हैं।
+**We Will Use Search Console, Or Else A Meta Tag Or ads.txt.** This Way No Google Script Runs In The Reader's Browser Until Approval Comes. This Protects Both Privacy And Speed.
 
-### मंज़ूरी में समय और मना होने के कारण
+### Approval Time And Reasons For Rejection
 
-जाँच में आम तौर पर कुछ दिन लगते हैं, कभी-कभी 2 से 4 हफ्ते [3]।
+The Review Usually Takes A Few Days, Sometimes 2 To 4 Weeks [3].
 
-| कारण | असल में क्या होता है | हमारा इलाज |
+| Reason | What Actually Happens | Our Fix |
 |---|---|---|
-| Site not ready: कोड नहीं मिला या साइट नहीं खुली [3] | गलत URL, password, SSL (ताला) खराब, crawler रोका हुआ | live होने के बाद जाँच वाला tool चलाना |
-| Low value content [3][5] | कम लिखाई, नकल, सिर्फ लिंक की सूची | हर पोस्ट में अपना हिस्सा |
-| Navigation खराब [2] | टूटा menu, बंद रास्ते | build के समय टूटे लिंक की जाँच |
-| Policy violation [3] | नकली पहचान, चोरी की सामग्री | सेक्शन 2 |
+| Site Not Ready: Code Not Found Or Site Did Not Open [3] | Wrong URL, Password, Bad SSL (The Lock), Crawler Blocked | Run The Checking Tool After Going Live |
+| Low Value Content [3][5] | Too Little Writing, Copying, Only A List Of Links | Our Own Part In Every Post |
+| Bad Navigation [2] | Broken Menu, Dead Ends | Check For Broken Links At Build Time |
+| Policy Violation [3] | Fake Identity, Stolen Content | Section 2 |
 
-**असली उदाहरण:** मार्च 2023 में एक सरकारी नौकरी वाली साइट "सामग्री कम है" कहकर लौटाई गई। मालिक ने कहा कि जानकारी तो सरकारी नोटिस वाली ही होगी। मंच पर जवाब मिला कि सिर्फ नौकरी की सूची अक्सर कम कीमत की मानी जाती है [6]। यह जवाब community का है, Google का आधिकारिक फैसला नहीं। फिर भी हमारे लिए सीधी चेतावनी है।
+**A Real Example:** In March 2023 A Government Job Site Was Sent Back With "Not Enough Content". The Owner Said The Information Would Naturally Be What Is In The Government Notice. The Reply On The Forum Was That A Mere List Of Jobs Is Often Considered Low Value [6]. This Reply Is From The Community, Not An Official Google Decision. Still, It Is A Direct Warning For Us.
 
-मना होने पर दोबारा आवेदन किया जा सकता है। पहले कारण ठीक कीजिए।
+After A Rejection You Can Apply Again. Fix The Reason First.
 
 ---
 
-## 2. किन पेजों पर विज्ञापन नहीं लग सकता
+## 2. Pages That Cannot Carry Ads
 
-| Google का नियम | हमारी साइट पर असर |
+| Google Rule | Effect On Our Site |
 |---|---|
-| खाली, बन रहे, सिर्फ navigation वाले, धन्यवाद या error पेज पर विज्ञापन मना [7] | 404, search, "सेव की हुई पोस्ट", contact, नीति वाले पेज: 0 विज्ञापन |
-| विज्ञापन publisher की सामग्री से ज़्यादा न हों [8] | छोटी पोस्ट पर कम विज्ञापन |
-| गिनती में **अपनी साइट के दूसरे पेजों के लिंक, header, footer और खाली जगह "सामग्री" नहीं माने जाते** [8] | होम और category पेज ज़्यादातर लिंक ही हैं। वहाँ विज्ञापन जोखिम है |
-| नकल, या हल्का-सा बदलकर लिखी सामग्री पर मना [10] | हर पोस्ट अपने शब्दों में |
-| बिना इंसानी जाँच के अपने-आप बनी सामग्री पर मना [7][10] | AI से मसौदा बने तो भी इंसान पढ़े, मिलाए, फिर छापे |
-| सरकार या किसी संस्था से झूठा संबंध दिखाना मना [11] | अशोक स्तंभ, विभाग का logo, "official" शब्द नहीं |
-| झूठे बटन, नकली message, back बटन की छेड़छाड़, अपने-आप redirect मना। यह पेज पर चल रहे दूसरे नेटवर्क के विज्ञापन पर भी लागू [12] | सिर्फ एक भरोसेमंद नेटवर्क |
+| Ads Are Banned On Empty, Under-Construction, Navigation-Only, Thank-You Or Error Pages [7] | 404, Search, "Saved Posts", Contact And Policy Pages: 0 Ads |
+| Ads Must Not Be More Than The Publisher's Content [8] | Fewer Ads On A Short Post |
+| In This Count, **Links To Other Pages Of Your Own Site, The Header, The Footer And Empty Space Are Not Treated As "Content"** [8] | Home And Category Pages Are Mostly Links. Ads There Are A Risk |
+| Banned On Copied Content, Or Content Rewritten With Only Slight Changes [10] | Every Post In Our Own Words |
+| Banned On Automatically Made Content Without Human Review [7][10] | Even If AI Makes A Draft, A Person Reads It, Compares It, And Only Then Publishes |
+| Showing A False Connection With The Government Or Any Institution Is Banned [11] | No Ashoka Pillar, No Department Logo, No Word "Official" |
+| False Buttons, Fake Messages, Tampering With The Back Button And Automatic Redirects Are Banned. This Also Applies To Ads From Other Networks Running On The Page [12] | Only One Trustworthy Network |
 
-**सबसे ज़रूरी लाइन लिंक वाली है।** sarkariresult.com जैसा होम पेज लगभग पूरा लिंक से बना होता है। वे बड़ी और पुरानी साइट हैं। नई साइट को यह जोखिम नहीं लेना चाहिए।
+**The Most Important Line Is The One About Links.** A Home Page Like sarkariresult.com Is Made Almost Entirely Of Links. They Are Big, Old Sites. A New Site Should Not Take This Risk.
 
 ---
 
-## 3. विज्ञापन कहाँ और कैसे लगें: Google के नियम
+## 3. Where And How Ads May Be Placed: Google's Rules
 
-### बटन, लिंक और menu के पास
+### Near Buttons, Links And Menus
 
-- Google कहता है कि download लिंक के पास विज्ञापन पाठक को भ्रम में डालता है, इसलिए दूर रखें [18]।
-- विज्ञापन menu, navigation या download लिंक जैसा नहीं दिखना चाहिए [17]।
-- गलती से क्लिक होने वाली बनावट पर भी कार्रवाई हो सकती है, चाहे इरादा न हो [17]।
-- बटनों के लिए Google ने **कोई पक्की pixel दूरी नहीं लिखी**। 150 pixel की सलाह सिर्फ games के लिए है [17]।
+- Google Says An Ad Near A Download Link Confuses The Reader, So Keep It Away [18].
+- An Ad Must Not Look Like A Menu, Navigation Or Download Link [17].
+- A Design That Causes Accidental Clicks Can Also Lead To Action, Even If That Was Not The Intention [17].
+- Google Has **Not Written Any Fixed Pixel Distance** For Buttons. The 150 Pixel Advice Is Only For Games [17].
 
-हमारी साइट पर सबसे ज़्यादा दबने वाली चीज़ें Apply Online, Download Admit Card और Result हैं। इसलिए यह नियम हमारे लिए सबसे अहम है।
+The Things Pressed Most On Our Site Are Apply Online, Download Admit Card And Result. So This Rule Matters Most To Us.
 
-### विज्ञापन के ऊपर क्या लिखें
+### What To Write Above An Ad
 
-- अंग्रेज़ी में सिर्फ "Advertisements" या "Sponsored Links" [17][18]।
-- Google के हिंदी पेज पर यही दो label "विज्ञापन" और "प्रायोजित लिंक" लिखे हैं [17]। यानी **"विज्ञापन" लिखना ठीक है**।
-- "काम के लिंक", "आज के ऑफर", "Resources" जैसे label मना हैं [16][17]।
-- विज्ञापन की तरफ तीर, पास में तस्वीर, या "इस पर क्लिक करके मदद करें" मना है [16][17]।
+- In English, Only "Advertisements" Or "Sponsored Links" [17][18].
+- Google's Hindi Page Gives The Hindi Forms Of These Same Two Labels, "Advertisements" And "Sponsored Links" [17]. That Means **The Hindi Word For "Advertisement" Is Fine As A Label**.
+- Labels Such As "Useful Links", "Today's Offers" Or "Resources" Are Banned [16][17].
+- Arrows Pointing At An Ad, A Picture Next To It, Or "Help Us By Clicking This" Are Banned [16][17].
 
-### कितने विज्ञापन
+### How Many Ads
 
-Google ने कोई पक्की गिनती नहीं दी। तीन सीमाएँ एक साथ लागू होती हैं:
+Google Has Given No Fixed Number. Three Limits Apply Together:
 
-1. विज्ञापन सामग्री से ज़्यादा नहीं [8]।
-2. **Better Ads Standards** (विज्ञापन उद्योग के वे नियम जिन्हें Google अनिवार्य मानता है [13]): मोबाइल पर मुख्य सामग्री की ऊँचाई का 30% से ज़्यादा विज्ञापन नहीं, desktop पर 50% से ज़्यादा नहीं [34][35]।
-3. पहली screen पर इतना विज्ञापन न हो कि सामग्री नीचे धकेली जाए [9][18]।
+1. No More Ads Than Content [8].
+2. **Better Ads Standards** (The Advertising Industry's Rules That Google Treats As Compulsory [13]): On Mobile, Ads Not More Than 30% Of The Height Of The Main Content; On Desktop, Not More Than 50% [34][35].
+3. The First Screen Must Not Have So Many Ads That The Content Is Pushed Down [9][18].
 
-30% ऐसे निकलता है: मुख्य सामग्री के अंदर के सब विज्ञापनों की ऊँचाई ÷ मुख्य सामग्री की ऊँचाई। Header, footer और "ये भी देखें" वाली सूची नहीं गिनी जाती [35]।
+The 30% Is Worked Out Like This: Height Of All Ads Inside The Main Content ÷ Height Of The Main Content. The Header, Footer And "See Also" List Are Not Counted [35].
 
-**उदाहरण (मेरी गिनती):** पोस्ट मोबाइल पर 5,000 pixel लंबी है। 250 pixel के 3 विज्ञापन = 750 pixel = 15%। ठीक है। वही 3 विज्ञापन 2,000 pixel की छोटी पोस्ट में 37.5% हो जाएँगे। यह सीमा से ऊपर है।
+**Example (My Calculation):** A Post Is 5,000 Pixels Long On Mobile. 3 Ads Of 250 Pixels = 750 Pixels = 15%. Fine. The Same 3 Ads In A Short Post Of 2,000 Pixels Become 37.5%. That Is Above The Limit.
 
-### चिपके रहने वाले (sticky) विज्ञापन
+### Sticky Ads
 
-- अपनी script से तैरता हुआ डिब्बा बनाकर विज्ञापन डालना मना है [16]।
-- Desktop के side में sticky चलता है: चौड़ाई 300 pixel तक, एक समय में एक ही, सामग्री से सटा या उस पर चढ़ा हुआ नहीं। **मोबाइल और tablet पर अपनी बनाई sticky इकाई मना** [85]।
-- मोबाइल पर नीचे चिपका विज्ञापन चाहिए तो Google का अपना **Anchor ad** ही लें [25]। Screen के 30% से बड़ी चिपकी पट्टी खराब विज्ञापन गिनी जाती है [36]।
+- Making Your Own Floating Box With A Script And Putting An Ad In It Is Banned [16].
+- Sticky Is Allowed At The Side On Desktop: Up To 300 Pixels Wide, Only One At A Time, Not Touching Or Overlapping The Content. **Self-Made Sticky Units Are Banned On Mobile And Tablet** [85].
+- If You Want An Ad Stuck To The Bottom On Mobile, Use Only Google's Own **Anchor Ad** [25]. A Sticky Strip Larger Than 30% Of The Screen Counts As A Bad Ad [36].
 
 ### Popup
 
-- एक साइट पर ज़्यादा से ज़्यादा 3 popup, और popunder एक भी नहीं [17]।
-- पूरे पेज को ढकने वाली चीज़ें Google Search में भी नुकसान कर सकती हैं [86]।
+- At Most 3 Popups On One Site, And Not A Single Popunder [17].
+- Things That Cover The Whole Page Can Also Do Harm In Google Search [86].
 
 ---
 
-## 4. गलत क्लिक (invalid traffic): खाता बंद होने का सबसे बड़ा कारण
+## 4. Invalid Traffic (Wrong Clicks): The Biggest Reason Accounts Get Closed
 
-**Invalid traffic** = ऐसे क्लिक या view जो असली रुचि से नहीं आए।
+**Invalid Traffic** = Clicks Or Views That Did Not Come From Real Interest.
 
-इसमें आता है [19][20]:
-- खुद अपने विज्ञापन पर क्लिक, या बार-बार पेज खोलना।
-- दोस्त, परिवार, Telegram group से क्लिक करवाना।
-- "विज्ञापन देखकर सहयोग करें" लिखना।
-- bot (नकली visitor), paid traffic, सस्ते ट्रैफिक वाली सेवाएँ।
+It Includes [19][20]:
+- Clicking Your Own Ads, Or Opening Pages Again And Again.
+- Getting Friends, Family Or A Telegram Group To Click.
+- Writing "Support Us By Seeing An Ad".
+- Bots (Fake Visitors), Paid Traffic, Cheap Traffic Services.
 
-ज़िम्मेदारी आपकी है, भले कोई दूसरा करे [19]। नतीजे:
+The Responsibility Is Yours, Even If Someone Else Does It [19]. Results:
 
-| नतीजा | क्या होता है |
+| Result | What Happens |
 |---|---|
-| Ad serving limit | विज्ञापन कुछ समय कम दिखते हैं, आम तौर पर 30 दिन से कम, पर कभी-कभी ज़्यादा भी [22] |
-| कमाई में कटौती | गलत क्लिक का पैसा वापस काट लिया जाता है। इस कटौती पर अपील नहीं [18] |
-| खाता बंद | ज़्यादातर इन्हीं कारणों से होता है [21]। एक ही बार अपील [18]। पक्का बंद हुआ तो नया खाता नहीं [54] |
+| Ad Serving Limit | Fewer Ads Are Shown For Some Time, Usually Less Than 30 Days, But Sometimes More [22] |
+| Cut In Earnings | Money From Wrong Clicks Is Taken Back. There Is No Appeal Against This Cut [18] |
+| Account Closed | This Happens Mostly For These Reasons [21]. Only One Appeal [18]. If Closed For Good, No New Account [54] |
 
-**बचाव:** अपना विज्ञापन देखना हो तो AdSense के अंदर **Ad review center** से देखिए [20]। अपनी साइट रोज़ देखने के लिए local preview चलाइए, जिसमें असली विज्ञापन नहीं होते। अचानक किसी अनजान जगह से ट्रैफिक बढ़े तो विज्ञापन कुछ दिन बंद कर दीजिए।
+**Protection:** If You Want To See Your Own Ad, See It In The **Ad Review Center** Inside AdSense [20]. To Look At Your Own Site Every Day, Run The Local Preview, Which Has No Real Ads. If Traffic Suddenly Rises From An Unknown Place, Turn Ads Off For A Few Days.
 
 ---
 
-## 5. प्राइवेसी: क्या लिखना ज़रूरी है और क्या सेटिंग रखें
+## 5. Privacy: What Must Be Written And Which Settings To Keep
 
-### Privacy Policy में ये बातें ज़रूरी हैं [14][15]
+### The Privacy Policy Must Say These Things [14][15]
 
-1. Google सहित दूसरी कंपनियाँ cookie (ब्राउज़र में रखी छोटी फाइल) से विज्ञापन दिखाती हैं।
-2. विज्ञापन पाठक की पिछली visits के आधार पर हो सकते हैं।
-3. इसे बंद करने का रास्ता: Google Ads Settings और aboutads.info।
-4. दूसरे नेटवर्क जोड़ें तो उनके नाम और लिंक भी।
-5. विज्ञापन के साथ cookie, web beacon (छिपा गिनती चिह्न) और IP address इस्तेमाल हो सकते हैं।
+1. Other Companies, Including Google, Show Ads Using Cookies (A Small File Kept In The Browser).
+2. Ads May Be Based On The Reader's Earlier Visits.
+3. How To Turn This Off: Google Ads Settings And aboutads.info.
+4. If You Add Other Networks, Their Names And Links Too.
+5. Cookies, Web Beacons (A Hidden Counting Mark) And The IP Address May Be Used With Ads.
 
-पाठक का नाम, email, मोबाइल या roll number Google को कभी नहीं जाना चाहिए [14]। इसलिए ऐसी जानकारी URL (पेज के पते) में भी न आए।
+The Reader's Name, Email, Mobile Or Roll Number Must Never Go To Google [14]. So Such Information Must Not Appear In The URL (The Page Address) Either.
 
-### यूरोप, ब्रिटेन और स्विट्ज़रलैंड के पाठक
+### Readers In Europe, Britain And Switzerland
 
-इनको रुचि वाले विज्ञापन दिखाने के लिए **CMP** चाहिए (सहमति पूछने वाला प्रमाणित popup)। EEA और ब्रिटेन में 16 जनवरी 2024 से, स्विट्ज़रलैंड में 31 जुलाई 2024 से [37]। Google का अपना CMP मुफ्त बनता है: AdSense > Privacy & messaging [37][38]।
+To Show Them Interest-Based Ads You Need A **CMP** (A Certified Popup That Asks For Consent). In The EEA And Britain From 16 January 2024, In Switzerland From 31 July 2024 [37]. Google's Own CMP Can Be Made Free: AdSense > Privacy & Messaging [37][38].
 
-हमारे पाठक भारत के हैं, पर वहाँ रहने वाला कोई भारतीय भी खोल सकता है। इसलिए Google का CMP इन्हीं देशों के लिए चालू रखेंगे।
+Our Readers Are In India, But An Indian Living There May Also Open The Site. So We Will Keep Google's CMP On For These Countries.
 
-### बिना रुचि वाले विज्ञापन (NPA)
+### Non-Personalised Ads (NPA)
 
-**NPA** = पाठक की पुरानी आदतें देखे बिना, सिर्फ पेज के विषय और मोटे तौर पर जगह के हिसाब से विज्ञापन। यह सेटिंग किसी भी देश के लिए चुनी जा सकती है। NPA में भी cookie लगती है: एक ही विज्ञापन बार-बार न दिखे इसकी गिनती के लिए, और विज्ञापन की कुल गिनती वाली रिपोर्ट के लिए [39]। इसलिए Privacy Policy में "हम cookie नहीं लगाते" लिखना गलत होगा।
+**NPA** = Ads Chosen Only By The Page's Subject And Rough Location, Without Looking At The Reader's Past Habits. This Setting Can Be Chosen For Any Country. Cookies Are Used In NPA Too: To Count So That The Same Ad Is Not Shown Again And Again, And For Reports On Total Ad Counts [39]. So Writing "We Do Not Use Cookies" In The Privacy Policy Would Be Wrong.
 
-हमारी साइट के कोड में NPA की माँग पहले से है। यह सही फैसला है। इससे कमाई कुछ घटेगी, पर विद्यार्थियों की प्राइवेसी बचेगी।
+Our Site's Code Already Asks For NPA. This Is The Right Decision. It Will Reduce Income A Little, But Students' Privacy Will Be Protected.
 
-### बच्चे और किशोर
+### Children And Teenagers
 
-Google ने 18 मई 2026 को पुराने दो निशान हटाकर एक नया निशान बताया: `data-tag-for-age-treatment` [28][41]।
+On 18 May 2026 Google Removed The Two Old Tags And Announced One New Tag: `data-tag-for-age-treatment` [28][41].
 
-| मान | असर [40][41] |
+| Value | Effect [40][41] |
 |---|---|
-| `1` (बच्चा) | रुचि वाले विज्ञापन बंद, दूसरी कंपनियों को सीधी माँग बंद |
-| `2` (किशोर) | रुचि वाले विज्ञापन बंद, साथ में शराब, जुआ, dating, वज़न घटाने, सट्टे जैसे विज्ञापन रुकते हैं [42] |
-| `0` | कोई खास निशान नहीं |
+| `1` (Child) | Interest-Based Ads Off, Direct Requests To Other Companies Off |
+| `2` (Teenager) | Interest-Based Ads Off, And Also Ads Such As Alcohol, Gambling, Dating, Weight Loss And Betting Are Stopped [42] |
+| `0` | No Special Tag |
 
-**मेरा सुझाव:** पूरी साइट पर `2`। कक्षा 10 और 12 के रिजल्ट, admission और scholarship पढ़ने वाले किशोर हैं। एक ही सेटिंग से भूल की गुंजाइश नहीं रहती। भारतीय कानून वाला पक्ष report 05 में है।
+**My Suggestion:** `2` On The Whole Site. The People Reading Class 10 And 12 Results, Admission And Scholarship Pages Are Teenagers. One Setting Leaves No Room For Mistakes. The Indian Law Side Is In Report 05.
 
-### कौन-से विज्ञापन रोकें
+### Which Ads To Block
 
-AdSense > Brand safety में संवेदनशील category रोकी जा सकती हैं: जल्दी अमीर बनो, dating, ज्योतिष, download वाले software, राजनीति [43]। जुआ और शराब शुरू से बंद रहते हैं [43]।
+Sensitive Categories Can Be Blocked In AdSense > Brand Safety: Get Rich Quick, Dating, Astrology, Downloadable Software, Politics [43]. Gambling And Alcohol Are Blocked From The Start [43].
 
-दो कमियाँ याद रखें [43]:
-- यह रोक 17 भाषाओं के विज्ञापनों पर चलती है। उनमें अंग्रेज़ी है, **हिंदी नहीं**। हिंदी में लिखा ठगी वाला विज्ञापन इससे छूट सकता है।
-- "Loan" वाली category सिर्फ जापानी और कोरियाई विज्ञापनों के लिए है। भारत के loan विज्ञापन इससे नहीं रुकेंगे।
+Remember Two Weak Points [43]:
+- This Block Works On Ads In 17 Languages. English Is Among Them, **Hindi Is Not**. A Fraud Ad Written In Hindi Can Slip Past It.
+- The "Loan" Category Is Only For Japanese And Korean Ads. Indian Loan Ads Will Not Be Stopped By It.
 
-इसलिए हर हफ्ते Ad review center खुद देखिए और गलत विज्ञापन वहीं से रोकिए।
+So Check The Ad Review Center Yourself Every Week And Block Wrong Ads From There.
 
 ---
 
-## 6. Google की विज्ञापन सुविधाएँ: क्या लें, क्या नहीं
+## 6. Google's Ad Features: What To Take And What Not
 
-| सुविधा | क्या है | हमारा फैसला |
+| Feature | What It Is | Our Decision |
 |---|---|---|
-| **ads.txt** | साइट पर एक फाइल, जिसमें लिखा है कि आपकी जगह कौन बेच सकता है। Google कहता है अनिवार्य नहीं, पर ज़ोर देकर सलाह देता है। असर में कुछ दिन से एक महीना [23] | **हाँ।** एक ही लाइन |
-| **Auto ads** | Google खुद जगह चुनकर विज्ञापन लगाता है [24] | **नहीं।** Apply बटन के पास लगने का डर |
-| **Anchor** | screen के नीचे चिपका विज्ञापन [25] | बाद में, सिर्फ नीचे [26], बंद करने लायक |
-| **Vignette** | एक पेज से दूसरे पर जाते समय पूरी screen का विज्ञापन [27] | **नहीं** |
-| Vignette के additional triggers | tab पर लौटने, 30 सेकंड रुकने या लेख के अंत पर भी। फरवरी 2026 से अपने-आप चालू [27] | **बंद करें** |
-| **Ad intents** | आपके लेख के शब्दों को विज्ञापन लिंक बना देता है। जून 2026 से AI से लिखी सामग्री भी [28][29] | **कभी नहीं।** सरकारी जानकारी के बीच AI की लिखाई भ्रम देगी |
-| **Side rail** | चौड़े desktop पर किनारे का विज्ञापन [24] | वैकल्पिक |
-| **Offerwall** | विज्ञापन देखो, तब पेज खुले [30] | **नहीं** |
+| **ads.txt** | A File On The Site That Says Who May Sell Your Ad Space. Google Says It Is Not Compulsory, But Strongly Advises It. Takes Effect In A Few Days To A Month [23] | **Yes.** Just One Line |
+| **Auto Ads** | Google Itself Picks The Spots And Places Ads [24] | **No.** Fear Of An Ad Landing Near The Apply Button |
+| **Anchor** | An Ad Stuck To The Bottom Of The Screen [25] | Later, Bottom Only [26], And Closable |
+| **Vignette** | A Full-Screen Ad While Going From One Page To Another [27] | **No** |
+| Vignette's Additional Triggers | Also On Returning To The Tab, After Pausing 30 Seconds, Or At The End Of An Article. On By Default Since February 2026 [27] | **Turn Off** |
+| **Ad Intents** | Turns Words In Your Article Into Ad Links. Since June 2026 AI-Written Content Too [28][29] | **Never.** AI Writing In The Middle Of Government Information Will Confuse |
+| **Side Rail** | Side Ads On A Wide Desktop [24] | Optional |
+| **Offerwall** | See An Ad, Then The Page Opens [30] | **No** |
 
-Google ने 15 जून 2026 से back बटन दबाने पर vignette दिखाना बंद किया, क्योंकि Google Search ने back बटन की छेड़छाड़ पर नीति बनाई [28]। मतलब, पाठक को रोकने वाले तरीके धीरे-धीरे Google खुद बंद कर रहा है।
+From 15 June 2026 Google Stopped Showing A Vignette When The Back Button Is Pressed, Because Google Search Made A Policy Against Tampering With The Back Button [28]. In Other Words, Google Itself Is Slowly Closing Ways Of Stopping The Reader.
 
-### Offerwall के बारे में पूरी बात
+### All About The Offerwall
 
-- 13 अप्रैल 2026 से AdSense में सबके लिए खुला है [28]। AdSense कोड साइट पर चाहिए और setup Privacy & messaging में होता है [31]। हिंदी चलती है [30]।
-- तय कर सकते हैं कि कितने पेज के बाद दिखे और किन पेजों पर नहीं [30]।
-- कम से कम कितना ट्रैफिक चाहिए, यह Google ने नहीं लिखा।
-- Google का दावा: Offerwall कब दिखे, यह Google की मशीन तय करे तो हाथ से की गई सेटिंग के मुकाबले कुल विज्ञापन कमाई 8.15% ज़्यादा रही [33]। यह "Offerwall बनाम बिना Offerwall" की तुलना नहीं है, और नौकरी साइटों का आँकड़ा भी नहीं।
-- Rewarded (देखने पर इनाम वाले) विज्ञापन के नियम में पाठक की मर्ज़ी साफ होनी चाहिए और "हमें सहयोग करें" जैसी अपील मना है [32]।
+- Open To Everyone In AdSense Since 13 April 2026 [28]. The AdSense Code Is Needed On The Site And Setup Is Done In Privacy & Messaging [31]. Hindi Is Supported [30].
+- You Can Set After How Many Pages It Appears And On Which Pages It Does Not [30].
+- Google Has Not Written How Much Traffic Is Needed At Least.
+- Google's Claim: When Google's Machine Decided When To Show The Offerwall, Total Ad Income Was 8.15% Higher Than With Manual Settings [33]. This Is Not A Comparison Of "Offerwall Versus No Offerwall", And It Is Not A Figure For Job Sites Either.
+- The Rules For Rewarded Ads (Reward For Watching) Say The Reader's Choice Must Be Clear, And Appeals Such As "Support Us" Are Banned [32].
 
-**क्यों नहीं:** फॉर्म की आखिरी तारीख पर घबराया विद्यार्थी दीवार देखकर दूसरी साइट पर चला जाएगा। Search में पूरे पेज को ढकने वाली चीज़ का नुकसान भी हो सकता है [86]। हमारी साइट ने कुकी और विज्ञापन नीति में लिखा भी है कि जानकारी के लिए विज्ञापन देखना ज़रूरी नहीं।
-
----
-
-## 7. "Government documents" नीति: हम पर लागू है या नहीं
-
-यह सवाल अक्सर गलत समझा जाता है।
-
-**यह नीति Google Ads की है, AdSense की नहीं।** यानी यह **विज्ञापन खरीदने वालों** पर है। सरकारी कागज़ या सेवा सीधे दिलवाने का विज्ञापन सिर्फ सरकार या अधिकृत सेवा देने वाला दे सकता है [45]। सूची में पासपोर्ट, driving licence, जन्म प्रमाणपत्र और भारत का **राशन कार्ड** भी है [45]। सरकारी भर्ती, admit card या रिजल्ट का नाम इस सूची में मुझे नहीं मिला [45]। नियम 5 अक्टूबर 2026 को ताज़ा हुए [46]।
-
-| स्थिति | असर |
-|---|---|
-| हम AdSense से विज्ञापन **दिखाते** हैं | यह नीति सीधे नहीं रोकती |
-| हम Google Ads **खरीदकर** राशन कार्ड या प्रमाणपत्र वाले पेज का प्रचार करें | रोक लग सकती है। ऐसा प्रचार मत कीजिए |
-| कोई एजेंट हमसे सीधा विज्ञापन माँगे: "राशन कार्ड बनवाएँ" | मत लीजिए |
-
-**जो सीधे लागू है, वह Publisher Policies की गलत पहचान वाली नीति है** [11]। हमारे लिए काम की बातें:
-- हर पेज पर छोटी पट्टी: "यह सरकारी वेबसाइट नहीं है"। हमारी साइट में है।
-- सरकारी चिह्न, तिरंगे वाला logo, "Gov", "Official" जैसा नाम नहीं।
-- असली नाम और संपर्क छिपाना नहीं।
+**Why Not:** A Student Worried About A Form's Last Date Will See The Wall And Go To Another Site. Something That Covers The Whole Page Can Also Do Harm In Search [86]. Our Site Also Says In Its Cookie And Ad Policy That Seeing An Ad Is Not Required To Get Information.
 
 ---
 
-## 8. कमाई का सच्चा अनुमान
+## 7. "Government Documents" Policy: Does It Apply To Us Or Not
 
-### Google क्या बताता है
+This Question Is Often Misunderstood.
 
-- Google भारत का कोई RPM या CPC नहीं छापता।
-- AdSense में विज्ञापनदाता का platform शुल्क कटने के बाद publisher को 80% मिलता है। Google Ads से आए विज्ञापन में यह कुल का करीब 68% बैठता है [55]।
-- Google का अपना calculator "Jobs & Education" और "Asia & Pacific" पर हर 1,000 page view का **$1.69** लगाता है [56]। आज की दर ₹92.83 [61] पर यह करीब **₹157** है (मेरी गिनती)। इसमें जापान, ऑस्ट्रेलिया जैसे महँगे देश भी हैं और Google इसे गारंटी नहीं कहता [56]।
+**This Is A Google Ads Policy, Not An AdSense Policy.** That Is, It Applies To **Those Who Buy Ads**. Only The Government Or An Authorised Service Provider May Run Ads Offering To Get Government Papers Or Services Directly [45]. The List Includes Passports, Driving Licences, Birth Certificates And India's **Ration Card** [45]. I Did Not Find The Names Government Recruitment, Admit Card Or Result In This List [45]. The Rules Were Updated On 5 October 2026 [46].
 
-### असली आँकड़ा 1: दिल्ली हाई कोर्ट का रिकॉर्ड (2017 से 2020)
-
-दिल्ली हाई कोर्ट के 5 जुलाई 2022 के आदेश में sarkariresult.com के पक्ष के बताए आँकड़े दर्ज हैं [60]:
-
-| समय | विज्ञापन की कमाई |
+| Situation | Effect |
 |---|---|
-| 30 सितंबर 2017 से 31 मार्च 2018 | $2,79,343 (₹2.06 करोड़) |
-| अप्रैल 2018 से मार्च 2019 | $6,90,889 (₹5.09 करोड़) |
-| अप्रैल 2019 से मार्च 2020 | $5,68,232 (₹4.19 करोड़) |
-| मार्च से अगस्त 2020 | $1,04,878 (₹77 लाख) |
+| We **Show** Ads Through AdSense | This Policy Does Not Stop It Directly |
+| We **Buy** Google Ads To Promote A Ration Card Or Certificate Page | It May Be Blocked. Do Not Do Such Promotion |
+| An Agent Asks Us For A Direct Ad: "Get Your Ration Card Made" | Do Not Take It |
 
-उसी आदेश में जनवरी 2018 से सितंबर 2020 तक 210.3 करोड़ visitors का दावा है [60]।
+**What Applies Directly Is The Publisher Policies Rule On Misrepresentation** [11]. What Matters For Us:
+- A Small Strip On Every Page: "This Is Not A Government Website". Our Site Has It.
+- No Government Emblem, Tricolour Logo, Or Names Like "Gov" Or "Official".
+- Do Not Hide The Real Name And Contact.
 
-**मेरी गिनती:** इस समय की कमाई करीब ₹11.1 करोड़ बैठती है (2018 के पहले तीन महीने के लिए पहली लाइन का आधा माना)। इसे 210.3 करोड़ से भाग दें तो **हर 1,000 visitors पर करीब ₹53**। आज की dollar दर से करीब ₹66। हिसाब में दो ढीली बातें हैं: मार्च 2020 दो पंक्तियों में आता है, और visitors की गिनती सितंबर 2020 तक है जबकि कमाई अगस्त तक की।
+---
 
-ध्यान रखें: यह एक पक्ष का दावा है, अदालत की जाँची हुई संख्या नहीं। 6 से 8 साल पुराना है। दूसरे मुकदमे के कागज़ों में आँकड़े मेल नहीं खाते (report 01)। एक visit में एक से ज़्यादा पेज खुलते हैं, इसलिए page RPM इससे भी कम रहा होगा।
+## 8. An Honest Income Estimate
 
-### असली आँकड़ा 2: दूसरे पक्ष की नई कमाई (2018 से 2025)
+### What Google Says
 
-sarkariexam.com चलाने वाली I Think Apps ने अक्टूबर 2026 के एक डोमेन विवाद में अपनी कमाई की तालिका दी [90]:
+- Google Does Not Publish Any RPM Or CPC For India.
+- In AdSense, After The Advertiser-Side Platform Fee Is Cut, The Publisher Gets 80%. For Ads Coming From Google Ads This Works Out To About 68% Of The Total [55].
+- Google's Own Calculator Puts **$1.69** Per 1,000 Page Views For "Jobs & Education" And "Asia & Pacific" [56]. At Today's Rate Of ₹92.83 [61] This Is About **₹157** (My Calculation). This Also Includes Costly Countries Such As Japan And Australia, And Google Does Not Call It A Guarantee [56].
 
-| साल | बताई गई कमाई |
+### Real Figure 1: Delhi High Court Record (2017 To 2020)
+
+The Delhi High Court Order Of 5 July 2022 Records Figures Stated By The sarkariresult.com Side [60]:
+
+| Period | Ad Income |
 |---|---|
-| 2018-19 | ₹2.55 करोड़ |
-| 2019-20 | ₹2.40 करोड़ |
-| 2020-21 | ₹1.42 करोड़ |
-| 2021-22 | ₹1.06 करोड़ |
-| 2022-23 | ₹64 लाख |
-| 2023-24 | ₹65.7 लाख |
-| 2024-25 (20 मार्च 2025 तक) | ₹51.4 लाख |
+| 30 September 2017 To 31 March 2018 | $2,79,343 (₹2.06 Crore) |
+| April 2018 To March 2019 | $6,90,889 (₹5.09 Crore) |
+| April 2019 To March 2020 | $5,68,232 (₹4.19 Crore) |
+| March To August 2020 | $1,04,878 (₹77 Lakh) |
 
-उसी कागज़ में सितंबर 2023 से जनवरी 2025 तक करीब 10.5 करोड़ लोगों के आने की बात है [90]।
+The Same Order Has A Claim Of 210.3 Crore Visitors From January 2018 To September 2020 [60].
 
-**गिनती (जाँचकर्ता की):** इन 17 महीनों के हिस्से की कमाई करीब ₹82 लाख बैठती है। यानी **हर 1,000 लोगों पर करीब ₹79**। यह पहले आँकड़े (₹53) के आसपास ही है। एक आदमी कई पेज खोलता है, इसलिए 1,000 page view पर कमाई इससे कम होगी।
+**My Calculation:** Income For This Period Comes To About ₹11.1 Crore (For The First Three Months Of 2018 I Took Half Of The First Row). Divide This By 210.3 Crore And You Get **About ₹53 Per 1,000 Visitors**. At Today's Dollar Rate About ₹66. There Are Two Loose Points In The Sum: March 2020 Falls In Two Rows, And Visitors Are Counted Up To September 2020 While Income Is Counted Up To August.
 
-यह भी एक पक्ष का अपना दावा है। इलाहाबाद हाई कोर्ट के रिकॉर्ड में इसी पक्ष के कुछ सालों के आँकड़े अलग हैं (जैसे 2020-21 में ₹34.9 लाख) [91]। दो बातें फिर भी काम की हैं। पहली, हर 1,000 पाठकों पर ₹50 से ₹80 वाला दायरा दो अलग कागज़ों से निकलता है। दूसरी, इस साइट की कुल कमाई 2018-19 के ₹2.55 करोड़ से घटकर 2023-24 में ₹65.7 लाख रह गई। यानी पुरानी, बड़ी साइट की कमाई भी तेज़ी से गिर सकती है।
+Keep In Mind: This Is One Side's Claim, Not A Figure Checked By The Court. It Is 6 To 8 Years Old. The Figures In Papers Of Another Case Do Not Match (Report 01). More Than One Page Opens In One Visit, So The Page RPM Must Have Been Even Lower.
 
-### दूसरे अनुमान
+### Real Figure 2: The Other Side's Newer Income (2018 To 2025)
 
-| स्रोत | भारत के लिए अनुमान | तारीख | भरोसा |
+I Think Apps, Which Runs sarkariexam.com, Gave A Table Of Its Income In A Domain Dispute Of October 2026 [90]:
+
+| Year | Income Stated |
+|---|---|
+| 2018-19 | ₹2.55 Crore |
+| 2019-20 | ₹2.40 Crore |
+| 2020-21 | ₹1.42 Crore |
+| 2021-22 | ₹1.06 Crore |
+| 2022-23 | ₹64 Lakh |
+| 2023-24 | ₹65.7 Lakh |
+| 2024-25 (Up To 20 March 2025) | ₹51.4 Lakh |
+
+The Same Paper Says About 10.5 Crore People Came From September 2023 To January 2025 [90].
+
+**Calculation (The Checker's):** The Share Of Income For These 17 Months Comes To About ₹82 Lakh. That Is **About ₹79 Per 1,000 People**. This Is Close To The First Figure (₹53). One Person Opens Many Pages, So Income Per 1,000 Page Views Will Be Lower Than This.
+
+This Too Is One Side's Own Claim. In The Allahabad High Court Record This Same Side's Figures For Some Years Are Different (For Example ₹34.9 Lakh In 2020-21) [91]. Two Things Are Still Useful. First, The Range Of ₹50 To ₹80 Per 1,000 Readers Comes Out Of Two Separate Papers. Second, This Site's Total Income Fell From ₹2.55 Crore In 2018-19 To ₹65.7 Lakh In 2023-24. So Even An Old, Big Site's Income Can Fall Fast.
+
+### Other Estimates
+
+| Source | Estimate For India | Date | Reliability |
 |---|---|---|---|
-| upGrowth (marketing agency) [57] | Education और tech: RPM ₹165 से ₹415, CPC ₹8 से ₹33। खबर और मनोरंजन: RPM ₹40 से ₹165, CPC ₹4 से ₹16 | दिसंबर 2026 | कम, तरीका नहीं बताया |
-| desijugad.co.in [58] | Education, भारतीय ट्रैफिक: ₹10 से ₹40 | 2026 | कम, एक ब्लॉग |
-| techconda.com [59] | भारत: $0.50 से $5 | फरवरी 2026 | कम, एक ब्लॉग |
-| Semrush के ad keyword भाव (report 02) | इन keywords पर प्रति क्लिक लगभग 0 से 2 cent | नवंबर 2026 | बीच का, पर यह Search विज्ञापन का भाव है |
+| upGrowth (Marketing Agency) [57] | Education And Tech: RPM ₹165 To ₹415, CPC ₹8 To ₹33. News And Entertainment: RPM ₹40 To ₹165, CPC ₹4 To ₹16 | December 2026 | Low, Method Not Stated |
+| desijugad.co.in [58] | Education, Indian Traffic: ₹10 To ₹40 | 2026 | Low, One Blog |
+| techconda.com [59] | India: $0.50 To $5 | February 2026 | Low, One Blog |
+| Semrush's Ad Keyword Prices (Report 02) | About 0 To 2 Cents Per Click On These Keywords | November 2026 | Medium, But This Is The Price Of Search Ads |
 
-आँकड़े आपस में दस गुना तक अलग हैं। इसलिए एक संख्या पर भरोसा मत कीजिए।
+The Figures Differ From Each Other By Up To Ten Times. So Do Not Trust Any Single Number.
 
-### हमारी तालिका (यह हमारा अनुमान है, 26 दिसंबर 2026)
+### Our Table (This Is Our Estimate, 26 December 2026)
 
-- **कम: ₹20** प्रति 1,000 page view (ब्लॉग वाले नीचे के अनुमान के पास)
-- **बीच: ₹50** (अदालत और डोमेन विवाद वाले दोनों आँकड़ों से थोड़ा नीचे)
-- **ज़्यादा: ₹150** (Google calculator के पास)
+- **Low: ₹20** Per 1,000 Page Views (Near The Lower Blog Estimate)
+- **Middle: ₹50** (A Little Below Both The Court And Domain Dispute Figures)
+- **High: ₹150** (Near Google's Calculator)
 
-| महीने के page view | कम | बीच | ज़्यादा |
+| Page Views Per Month | Low | Middle | High |
 |---:|---:|---:|---:|
-| 10 हज़ार | ₹200 | ₹500 | ₹1,500 |
-| 1 लाख | ₹2,000 | ₹5,000 | ₹15,000 |
-| 10 लाख | ₹20,000 | ₹50,000 | ₹1,50,000 |
-| 1 करोड़ | ₹2,00,000 | ₹5,00,000 | ₹15,00,000 |
+| 10 Thousand | ₹200 | ₹500 | ₹1,500 |
+| 1 Lakh | ₹2,000 | ₹5,000 | ₹15,000 |
+| 10 Lakh | ₹20,000 | ₹50,000 | ₹1,50,000 |
+| 1 Crore | ₹2,00,000 | ₹5,00,000 | ₹15,00,000 |
 
-**खर्च "कम" वाले खाने से तय कीजिए।** ऊपर के दोनों आँकड़े पाठकों पर हैं, page view पर नहीं, और बड़ी पुरानी साइटों के हैं। इसलिए hosting या दूसरा कोई खर्च "बीच" वाले खाने के भरोसे मत लीजिए।
+**Decide Spending From The "Low" Column.** Both Figures Above Are Per Reader, Not Per Page View, And They Come From Big, Old Sites. So Do Not Take On Hosting Or Any Other Cost Counting On The "Middle" Column.
 
-यह टैक्स, बैंक शुल्क और गलत क्लिक की कटौती से पहले का है। NPA, कम विज्ञापन और Offerwall न लगाने से हम शुरू में बीच वाले अनुमान से नीचे भी रह सकते हैं।
+This Is Before Tax, Bank Charges And Cuts For Wrong Clicks. With NPA, Fewer Ads And No Offerwall, We May Even Stay Below The Middle Estimate At First.
 
-**पहला भुगतान कब:** AdSense $100 (करीब ₹9,283) पूरा होने पर पैसा भेजता है [47]। बीच के अनुमान पर कुल मिलाकर करीब 1.86 लाख page view लगेंगे। कम वाले पर 4.64 लाख, ज़्यादा वाले पर 62 हज़ार। यह कई महीनों में जुड़कर भी पूरा हो सकता है।
+**When The First Payment Comes:** AdSense Sends Money When $100 (About ₹9,283) Is Reached [47]. At The Middle Estimate This Needs About 1.86 Lakh Page Views In All. At The Low One 4.64 Lakh, At The High One 62 Thousand. It Can Also Be Reached By Adding Up Over Many Months.
 
-**इसका मतलब:** पहले 6 महीने इसे कमाई का साधन मत मानिए। असली कमाई ट्रैफिक से आती है, ज़्यादा विज्ञापन ठूँसने से नहीं।
+**What This Means:** Do Not Treat This As A Source Of Income For The First 6 Months. Real Income Comes From Traffic, Not From Stuffing In More Ads.
 
 ---
 
-## 9. पैसा कैसे मिलेगा
+## 9. How The Money Comes
 
-| कदम | कब | बात |
+| Step | When | Detail |
 |---|---|---|
-| पहचान की जाँच | कुछ देशों में सीमा $0 है, यानी विज्ञापन दिखने से **पहले** पहचान ज़रूरी [47]। अपने खाते में देखें | सरकारी ID, माँगने के 45 दिन के अंदर [48] |
-| पता जाँच (PIN) | कमाई $10 होने पर [47] | डाक से 2 से 3 हफ्ते। 4 महीने में PIN न डाला तो विज्ञापन रुकते हैं। 3 बार गलत डालने पर भी [48] |
-| भुगतान तरीका | $10 के बाद चुन सकते हैं [47] | **भारत में सिर्फ wire transfer** (बैंक से बैंक)। cheque, EFT नहीं [49] |
-| बैंक जानकारी | एक बार | खाताधारक का नाम, बैंक का नाम, SWIFT code, खाता नंबर [51] |
-| भुगतान | कुल $100 पर, हर महीने 21 से 26 तारीख के बीच [47][52] | बैंक तक पहुँचने में 15 कामकाजी दिन तक [50] |
-| Tax info form | खाता माँगे तो | Payments info में अमेरिकी टैक्स जानकारी का form। Google का guide सही form चुनने में मदद करता है [53] |
+| Identity Check | In Some Countries The Limit Is $0, So Identity Is Needed **Before** Ads Show [47]. Check In Your Account | Government ID, Within 45 Days Of Being Asked [48] |
+| Address Check (PIN) | When Income Reaches $10 [47] | 2 To 3 Weeks By Post. If The PIN Is Not Entered In 4 Months, Ads Stop. Also If It Is Entered Wrongly 3 Times [48] |
+| Payment Method | Can Be Chosen After $10 [47] | **In India Only Wire Transfer** (Bank To Bank). No Cheque Or EFT [49] |
+| Bank Details | Once | Account Holder's Name, Bank Name, SWIFT Code, Account Number [51] |
+| Payment | At $100 In Total, Between The 21st And 26th Of Each Month [47][52] | Up To 15 Working Days To Reach The Bank [50] |
+| Tax Info Form | If The Account Asks | The US Tax Information Form In Payments Info. Google's Guide Helps Choose The Right Form [53] |
 
-सुझाव:
-- AdSense में नाम और पता वही लिखें जो बैंक और ID में है। PIN सादी डाक से आता है, इसलिए पिन कोड और मकान नंबर सही हो।
-- PIN, password या OTP किसी को न बताएँ। AdSense खाते और उसके Gmail पर 2-Step Verification (दो ताले) लगाएँ।
-- बैंक से पूछ लें कि बाहर से आने वाले wire पर कितना शुल्क लगता है। यह शुल्क आपका होता है [54]।
+Suggestions:
+- Write In AdSense The Same Name And Address That Are In Your Bank And ID. The PIN Comes By Ordinary Post, So The Pin Code And House Number Must Be Correct.
+- Do Not Tell Anyone Your PIN, Password Or OTP. Put 2-Step Verification (Two Locks) On The AdSense Account And Its Gmail.
+- Ask Your Bank What It Charges On A Wire Coming From Abroad. This Charge Is Yours [54].
 
 ---
 
-## 10. AdSense के अलावा रास्ते
+## 10. Ways Other Than AdSense
 
-### विज्ञापन कंपनियाँ
+### Ad Companies
 
-| कंपनी | शर्त | हमारे लिए |
+| Company | Condition | For Us |
 |---|---|---|
-| **Ezoic** | 19 फरवरी 2026 के बाद नई साइट के लिए महीने के 2.5 लाख सक्रिय पाठक [62] | बहुत बाद में सोचें |
-| **Mediavine** | साल की कम से कम $5,000 विज्ञापन कमाई [63] | अभी नहीं |
-| **Journey (Mediavine)** | महीने के 5,000 sessions अमेरिका, ब्रिटेन, कनाडा, ऑस्ट्रेलिया जैसे देशों से [64] | भारतीय ट्रैफिक नहीं गिना जाता |
-| **Raptive** | 25,000 page view, जिनमें 50% अमेरिका, ब्रिटेन, कनाडा, ऑस्ट्रेलिया, न्यूज़ीलैंड से। 1 लाख से ऊपर 40%। Domain 6 महीने पुराना [65] | पात्र नहीं |
-| **Media.net** | न्यूनतम ट्रैफिक सार्वजनिक नहीं लिखा [66] | अभी ज़रूरत नहीं |
-| **Google AdX / Ad Manager** | सीधा पहुँचने के लिए AdExchanger के अनुसार करीब 1 से 2 करोड़ page view। छोटी साइटें Google के partner से जुड़ती हैं [67] | 10 लाख page view के बाद सिर्फ Google की सूची वाला partner |
+| **Ezoic** | 2.5 Lakh Monthly Active Readers For A New Site After 19 February 2026 [62] | Think About It Much Later |
+| **Mediavine** | At Least $5,000 Of Ad Income A Year [63] | Not Now |
+| **Journey (Mediavine)** | 5,000 Sessions A Month From Countries Such As America, Britain, Canada And Australia [64] | Indian Traffic Is Not Counted |
+| **Raptive** | 25,000 Page Views, With 50% From America, Britain, Canada, Australia And New Zealand. 40% Above 1 Lakh. Domain 6 Months Old [65] | Not Eligible |
+| **Media.net** | Minimum Traffic Not Stated Publicly [66] | Not Needed Now |
+| **Google AdX / Ad Manager** | According To AdExchanger, About 1 To 2 Crore Page Views To Reach It Directly. Small Sites Join Through Google's Partners [67] | Only A Partner From Google's List, After 10 Lakh Page Views |
 
-बड़ी कंपनियाँ जोड़ने से ads.txt लंबी होती है और पाठक का डेटा ज़्यादा हाथों में जाता है। sarkariresult.com की ads.txt में 1,031 लाइनें थीं (report 00)। हमारी साइट का वादा प्राइवेसी है। इसलिए पहले साल सिर्फ AdSense।
+Adding Big Companies Makes ads.txt Long And Puts Readers' Data In More Hands. sarkariresult.com's ads.txt Had 1,031 Lines (Report 00). Our Site's Promise Is Privacy. So Only AdSense In The First Year.
 
-### Popunder, push और redirect वाले नेटवर्क: क्यों नहीं
+### Popunder, Push And Redirect Networks: Why Not
 
-Adsterra और Monetag (पहले PropellerAds का publisher हिस्सा) popunder, push और smartlink बेचते हैं और मंज़ूरी मिनटों में देते हैं [68]। यही आसानी जाल है।
+Adsterra And Monetag (Earlier The Publisher Part Of PropellerAds) Sell Popunder, Push And Smartlink And Give Approval In Minutes [68]. This Ease Is The Trap.
 
-1. **AdSense के नियम से टकराव।** जिस पेज पर popunder, redirect या नकली बटन हों, वहाँ Google विज्ञापन मना है, चाहे वे किसी और नेटवर्क से आए हों [12][16][17]।
-2. **पाठक को खतरा।** सुरक्षा कंपनी Infoblox ने 16 सितंबर 2025 को "Vane Viper" नाम के जाल का ढाँचा उस समूह से जोड़ा जो PropellerAds और Monetag का मालिक है। उसने push का दुरुपयोग, redirect की कड़ियाँ और Android trojan (चोरी करने वाला app) पहुँचना दर्ज किया [69]। Infoblox ने इस जुड़ाव पर मध्यम से ऊँचा भरोसा बताया, पर यह साबित नहीं किया कि कंपनी के लोग खुद यह कर रहे थे।
-3. Adsterra ऐसे आरोपों से इनकार करता है [70]। उसके खिलाफ वैसी स्वतंत्र रिपोर्ट मुझे नहीं मिली। फिर भी popunder की वजह से बात वही रहती है।
+1. **Clash With AdSense Rules.** Google Ads Are Banned On A Page That Has Popunders, Redirects Or Fake Buttons, Even If They Came From Some Other Network [12][16][17].
+2. **Danger To The Reader.** On 16 September 2025 The Security Company Infoblox Linked The Setup Of A Network Named "Vane Viper" To The Group That Owns PropellerAds And Monetag. It Recorded Push Abuse, Redirect Chains And Delivery Of Android Trojans (Apps That Steal) [69]. Infoblox Stated Medium To High Confidence In This Link, But Did Not Prove That The Company's People Were Doing It Themselves.
+3. Adsterra Denies Such Accusations [70]. I Found No Independent Report Of That Kind Against It. Still, Because Of The Popunder, The Point Stays The Same.
 
-"एक घंटे में मंज़ूरी, ज़्यादा RPM" वाला message आए तो मना कर दीजिए।
+If You Get A Message Saying "Approval In One Hour, Higher RPM", Refuse It.
 
-### सीधा विज्ञापन (coaching, किताब, library)
+### Direct Ads (Coaching, Books, Library)
 
-सबसे साफ कमाई यही है। Google का हिस्सा नहीं कटता और पाठक का डेटा कहीं नहीं जाता। नियम:
-- साफ "विज्ञापन" लिखा हो, लिंक में `rel="sponsored"` हो।
-- तस्वीर हमारे server पर हो। विज्ञापनदाता की कोई script नहीं।
-- न लें: नौकरी की गारंटी, "setting", leak paper, सट्टा और पैसे वाले game, बिना लाइसेंस वाला loan, सरकारी कागज़ बनवाने वाले एजेंट।
-- Apply बटन के पास नहीं, और सरकारी सूचना जैसा दिखने वाला नहीं।
-- महीने का तय भाव रखें, प्रति क्लिक नहीं। इससे गलत क्लिक का झगड़ा नहीं होता।
+This Is The Cleanest Income. Google Takes No Share And Readers' Data Goes Nowhere. Rules:
+- "Advertisement" Is Written Clearly, And The Link Has `rel="sponsored"`.
+- The Picture Is On Our Server. No Script From The Advertiser.
+- Do Not Take: Job Guarantees, "Setting", Leaked Papers, Betting And Money Games, Unlicensed Loans, Agents Who Get Government Papers Made.
+- Not Near The Apply Button, And Not Looking Like Government Information.
+- Charge A Fixed Monthly Price, Not Per Click. This Avoids Fights Over Wrong Clicks.
 
-### Affiliate (किसी का सामान बिकवाकर कमीशन)
+### Affiliate (Commission For Selling Someone's Goods)
 
-- Amazon India की दिसंबर 2026 की तालिका में किताबों पर कमीशन **1%** है [71]। कई ब्लॉग इससे ज़्यादा बताते हैं, वे पुराने हैं। ₹300 की किताब पर ₹3। यानी कमाई छोटी है।
-- Testbook, Adda247 और Oliveboard की affiliate दरें सार्वजनिक पेज पर नहीं मिलीं।
-- हर affiliate लिंक के पास लिखें कि कमीशन मिलता है। सिर्फ वही किताब सुझाएँ जो सच में काम की हो।
+- Amazon India's Table Of December 2026 Shows A Commission Of **1%** On Books [71]. Many Blogs State More Than This, But They Are Old. ₹3 On A Book Of ₹300. So The Income Is Small.
+- The Affiliate Rates Of Testbook, Adda247 And Oliveboard Were Not Found On Public Pages.
+- Write Near Every Affiliate Link That You Get A Commission. Suggest Only Books That Are Really Useful.
 
-### अपना app और AdMob
+### Our Own App And AdMob
 
-- **AdMob** = app के अंदर विज्ञापन वाली Google सेवा। भुगतान सीमा वही $100 [72]।
-- Google Play का खाता एक बार $25। 13 नवंबर 2023 के बाद बने निजी खाते को 12 testers के साथ 14 दिन जाँच करनी होती है [73]।
-- Play सरकार से झूठा संबंध दिखाने वाले app हटाता है [73]।
-- App में विज्ञापन SDK (कंपनी का बना कोड) जोड़ना पड़ता है, इसलिए प्राइवेसी का नया मोर्चा खुलता है।
+- **AdMob** = The Google Service For Ads Inside An App. The Payment Limit Is The Same $100 [72].
+- A Google Play Account Costs $25 Once. A Personal Account Made After 13 November 2023 Has To Test For 14 Days With 12 Testers [73].
+- Play Removes Apps That Show A False Connection With The Government [73].
+- An App Needs An Ad SDK (Code Made By A Company), Which Opens A New Front For Privacy.
 
-पहले साल app नहीं। वेबसाइट को ही फोन की home screen पर जोड़ने की सुविधा काफी है।
+No App In The First Year. The Option To Add The Website Itself To The Phone's Home Screen Is Enough.
 
 ---
 
-## 11. टैक्स: सामान्य बातें (CA से पूछें)
+## 11. Tax: General Points (Ask A CA)
 
 ### GST
 
-- AdSense में आप Google को विज्ञापन की जगह देते हैं। भारत वाले AdSense terms की जो दो फाइलें मिलीं, उनमें सामने वाली कंपनी Google LLC (अमेरिका) या Google Asia Pacific (सिंगापुर) है [54]। दोनों भारत से बाहर हैं। आपके खाते में कौन है, यह account के Terms में दिखेगा।
-- ऐसी सेवा **export of services** (सेवा का निर्यात) बन सकती है, अगर पाँचों शर्तें पूरी हों: देने वाला भारत में, लेने वाला बाहर, सेवा की जगह बाहर, पैसा विदेशी मुद्रा में (या RBI से मान्य रुपये में), और दोनों एक ही संस्था की शाखाएँ न हों [74]।
-- Finance Act 2026 ने बिचौलिये (intermediary) वाली वह धारा हटाई जिससे पहले विवाद होता था, IGST धारा 13(8)(b) [75]। GST Council के मार्च 2026 newsletter के अनुसार यह लागू हो चुका है [76]।
-- निर्यात पर बिना IGST दिए काम करने के लिए **LUT** (सरकार को दिया लिखित वचन) चाहिए [77]।
-- सेवा का सालाना कारोबार आम तौर पर ₹20 लाख (कुछ राज्यों में ₹10 लाख) तक हो तो पंजीकरण की छूट है। यह report 05 में विस्तार से है। हमारे बीच के अनुमान पर ₹20 लाख साल का मतलब हर महीने करीब 33 लाख page view है (मेरी गिनती)।
-- भारत के coaching वाले को सीधा विज्ञापन बेचना निर्यात नहीं है। वह सामान्य घरेलू GST में आता है।
+- In AdSense You Give Google Space For Ads. In The Two AdSense Terms Files For India That Were Found, The Other Party Is Google LLC (America) Or Google Asia Pacific (Singapore) [54]. Both Are Outside India. Which One Applies To Your Account Will Show In The Account's Terms.
+- Such A Service Can Become **Export Of Services** If All Five Conditions Are Met: The Giver Is In India, The Receiver Is Abroad, The Place Of The Service Is Abroad, The Money Comes In Foreign Currency (Or In Rupees Allowed By RBI), And The Two Are Not Branches Of The Same Institution [74].
+- The Finance Act 2026 Removed The Intermediary Section That Used To Cause Disputes, IGST Section 13(8)(b) [75]. According To The GST Council's March 2026 Newsletter This Has Come Into Force [76].
+- To Work Without Paying IGST On Exports You Need An **LUT** (A Written Undertaking Given To The Government) [77].
+- If Yearly Service Turnover Is Generally Up To ₹20 Lakh (₹10 Lakh In Some States), Registration Is Not Required. This Is Explained In Detail In Report 05. At Our Middle Estimate ₹20 Lakh A Year Means About 33 Lakh Page Views Every Month (My Calculation).
+- Selling A Direct Ad To A Coaching Business In India Is Not Export. It Comes Under Normal Domestic GST.
 
-### Income tax
+### Income Tax
 
-- AdSense की कमाई आय है और return में दिखानी होती है। आम तौर पर business या profession की आय मानी जाती है।
-- नई व्यवस्था की दरें, AY 2026-27 [78]:
+- AdSense Earnings Are Income And Must Be Shown In The Return. It Is Generally Treated As Business Or Profession Income.
+- New Regime Rates, AY 2026-27 [78]:
 
-| आय | दर |
+| Income | Rate |
 |---|---|
-| ₹4 लाख तक | 0 |
-| ₹4 से 8 लाख | 5% |
-| ₹8 से 12 लाख | 10% |
-| ₹12 से 16 लाख | 15% |
-| ₹16 से 20 लाख | 20% |
-| ₹20 से 24 लाख | 25% |
-| ₹24 लाख से ऊपर | 30% |
+| Up To ₹4 Lakh | 0 |
+| ₹4 To 8 Lakh | 5% |
+| ₹8 To 12 Lakh | 10% |
+| ₹12 To 16 Lakh | 15% |
+| ₹16 To 20 Lakh | 20% |
+| ₹20 To 24 Lakh | 25% |
+| Above ₹24 Lakh | 30% |
 
-- ₹12 लाख तक कर योग्य आय पर ₹60,000 तक की छूट, और टैक्स पर 4% cess [78]।
-- 1 अप्रैल 2026 से नया Income-tax Act 2025 लागू है। इसकी धारा 58 छोटे कारोबार को अनुमान से टैक्स देने देती है: बैंक या online से आई रकम का 6%, बाकी का 8% मुनाफा माना जाता है, ₹2 करोड़ तक (cash 5% से कम हो तो ₹3 करोड़)। Commission की आय और कुछ पेशे इससे बाहर हैं [79]। Affiliate कमीशन इसे उलझा सकता है।
-- धारा 58 की दो बातें और [79]: तय किए हुए पेशों के लिए अलग नियम है, जिसमें रसीदों का 50% मुनाफा माना जाता है (₹50 लाख तक, cash 5% से कम हो तो ₹75 लाख)। और कारोबार वाला यह रास्ता एक बार लेकर अगले पाँच साल में छोड़ दिया, तो उसके बाद पाँच साल तक यह दोबारा नहीं मिलता। इसलिए CA से पूछे बिना न चुनें।
-- अप्रैल 2026 से मार्च 2027 की कमाई नए कानून में **"tax year 2026-27"** कहलाती है। ऊपर की AY 2026-27 वाली दरें उससे पिछले साल की कमाई की हैं, इसलिए return भरते समय ताज़ा दर CA से पक्की करें।
+- A Rebate Of Up To ₹60,000 On Taxable Income Up To ₹12 Lakh, And 4% Cess On The Tax [78].
+- The New Income-Tax Act 2025 Applies From 1 April 2026. Its Section 58 Lets Small Businesses Pay Tax On An Estimated Basis: 6% Of Money Received Through Bank Or Online, And 8% Of The Rest, Is Treated As Profit, Up To ₹2 Crore (₹3 Crore If Cash Is Less Than 5%). Commission Income And Some Professions Are Outside It [79]. Affiliate Commission Can Make This Complicated.
+- Two More Points Of Section 58 [79]: There Is A Separate Rule For Specified Professions, In Which 50% Of Receipts Is Treated As Profit (Up To ₹50 Lakh, ₹75 Lakh If Cash Is Less Than 5%). And If You Take This Business Route Once And Then Leave It Within The Next Five Years, You Do Not Get It Again For Five Years After That. So Do Not Choose It Without Asking A CA.
+- Income From April 2026 To March 2027 Is Called **"Tax Year 2026-27"** In The New Law. The AY 2026-27 Rates Above Are For The Income Of The Year Before That, So Confirm The Latest Rate With A CA When Filing The Return.
 
-### CA से पूछने की सूची
+### List Of Questions To Ask A CA
 
-1. मेरी AdSense आय business है या profession? धारा 58 मिलेगी?
-2. मेरे खाते में सामने Google की कौन-सी कंपनी है, और यह export गिनी जाएगी?
-3. GST पंजीकरण कब लेना है? LUT कब भरना है?
-4. बैंक से कौन-सा कागज़ लेना है जो विदेश से पैसा आने का सबूत हो?
-5. Domain, hosting, computer का खर्च कैसे दिखाऊँ?
+1. Is My AdSense Income Business Or Profession? Will I Get Section 58?
+2. Which Google Company Is The Other Party In My Account, And Will This Count As Export?
+3. When Must I Take GST Registration? When Must I File The LUT?
+4. Which Paper Should I Take From The Bank As Proof Of Money Coming From Abroad?
+5. How Do I Show The Cost Of The Domain, Hosting And Computer?
 
-पहले दिन से दो चीज़ें रखिए: हर महीने की AdSense payment रसीद और खर्च के बिल।
+Keep Two Things From The First Day: The Monthly AdSense Payment Receipt And The Bills Of Expenses.
 
 ---
 
-## 12. दोनों बड़ी साइटें विज्ञापन कैसे लगाती हैं
+## 12. How The Two Big Sites Place Ads
 
-मैंने 26 दिसंबर 2026 को दोनों साइटें खोलकर विज्ञापन की **जगहें** नापीं। मेरे ब्राउज़र में कई जगहें खाली रहीं, इसलिए यह जगह की नाप है, असली विज्ञापन की नहीं। Auto ads हर बार बदल सकते हैं।
+On 26 December 2026 I Opened Both Sites And Measured The Ad **Slots**. Many Slots Stayed Empty In My Browser, So This Is A Measure Of The Space, Not Of Real Ads. Auto Ads Can Change Each Time.
 
-### sarkariresult.com की एक भर्ती पोस्ट [87]
+### A Recruitment Post On sarkariresult.com [87]
 
-कोड में 4 तय जगहें हैं, बाकी Auto ads:
-1. Menu के नीचे, **शीर्षक से ऊपर**
-2. संक्षिप्त जानकारी के बाद, Telegram/Join लिंक से ठीक पहले
-3. लिंक वाले हिस्से के बाद, FAQ से पहले
-4. पेज के अंत के पास
+There Are 4 Fixed Slots In The Code, The Rest Are Auto Ads:
+1. Below The Menu, **Above The Title**
+2. After The Short Information, Just Before The Telegram/Join Link
+3. After The Links Section, Before The FAQ
+4. Near The End Of The Page
 
-| नाप | मोबाइल (375 × 812) | चौड़ी screen (1024 × 768) |
+| Measure | Mobile (375 × 812) | Wide Screen (1024 × 768) |
 |---|---|---|
-| पहला विज्ञापन | 171 pixel पर, 375 pixel ऊँचा | 246 pixel पर, 280 ऊँचा |
-| पोस्ट का शीर्षक | 553 pixel पर | 535 pixel पर |
-| पूरी जगहें (`ins`) | 8 | 13 |
-| पेज की ऊँचाई | 6,915 pixel | 8,165 pixel |
+| First Ad | At 171 Pixels, 375 Pixels High | At 246 Pixels, 280 High |
+| Post Title | At 553 Pixels | At 535 Pixels |
+| All Slots (`ins`) | 8 | 13 |
+| Page Height | 6,915 Pixel | 8,165 Pixel |
 
-मोबाइल की पहली screen का करीब 46% विज्ञापन की जगह है (मेरी गिनती)। ऊपर से Offerwall और नीचे चिपका anchor।
+About 46% Of The First Mobile Screen Is Ad Space (My Calculation). On Top Of That, An Offerwall And An Anchor Stuck At The Bottom.
 
-### rojgarbihar.com की एक भर्ती पोस्ट [88]
+### A Recruitment Post On rojgarbihar.com [88]
 
-- HTML में कोई तय जगह नहीं, सब Auto ads।
-- मोबाइल पर पहली जगह 147 pixel पर, शीर्षक 626 पर।
-- बाकी 5 बड़ी जगहें 19,000 pixel के बाद, यानी लेख के आखिर में। पूरा पेज 25,274 pixel लंबा है।
-- Offerwall 30 सेकंड का विज्ञापन दिखाकर 24 घंटे का प्रवेश देता है, और सहयोग की अपील करता है। Google के rewarded नियम में ऐसी अपील मना है [32], इसलिए यह हमारे लिए नकल करने लायक नहीं (मेरी राय)।
+- No Fixed Slot In The HTML, All Auto Ads.
+- On Mobile The First Slot Is At 147 Pixels, The Title At 626.
+- The Other 5 Big Slots Come After 19,000 Pixels, That Is, At The End Of The Article. The Whole Page Is 25,274 Pixels Long.
+- The Offerwall Shows A 30 Second Ad, Gives 24 Hours Of Access, And Appeals For Support. Such An Appeal Is Banned In Google's Rewarded Rules [32], So It Is Not Worth Copying For Us (My View).
 
-### हम क्या सीखें
+### What We Learn
 
-| वे करते हैं | हम करेंगे |
+| They Do | We Will Do |
 |---|---|
-| शीर्षक से पहले बड़ा विज्ञापन | पहले शीर्षक, सारांश, तारीखें |
-| Offerwall | जानकारी तुरंत |
-| Auto ads, जगह हर बार अलग | तय जगह, जाँची हुई दूरी |
-| विज्ञापन आने पर पेज का कूदना | जगह पहले से आरक्षित |
+| A Big Ad Before The Title | First The Title, Summary, Dates |
+| Offerwall | Information At Once |
+| Auto Ads, Place Differs Each Time | Fixed Place, Checked Distance |
+| Page Jumps When An Ad Arrives | Space Reserved In Advance |
 
 ---
 
-## 13. स्पीड: विज्ञापन लगे, पेज धीमा न हो
+## 13. Speed: Ads On, Page Not Slow
 
-- विज्ञापन script `async` हो (पेज को रोके बिना उतरे) [80]।
-- पहली screen पर विज्ञापन का बोझ कम रखें, नीचे वाले बाद में लोड हों [80]।
-- **CLS** (पढ़ते समय पेज का उछलना) 0.1 से कम रखें। इसके लिए विज्ञापन की ऊँचाई CSS से पहले ही आरक्षित करें [81][82]।
-- खाली रह गई जगह पर Google `data-ad-status="unfilled"` लिखता है। उसे CSS से छिपाने की अनुमति है [83]।
-- **मोबाइल पर एक जाल:** दोनों साइटों में पूरी चौड़ाई वाली इकाई 375 pixel ऊँची बनी। अगर 280 ही आरक्षित हो तो पेज 95 pixel कूदेगा। इलाज: हर screen के लिए तय माप, जो Google की मान्य विधि है [84]। या full-width वाली सेटिंग बंद।
-- **CSP** (ब्राउज़र को बताना कि कौन-सी script चले) विज्ञापन वाले पेज पर ढीली करनी पड़ती है। Google सिर्फ हर बार बदलने वाले nonce के साथ सख्त CSP मानता है [89], जो static साइट में नहीं बनता। इसलिए बिना विज्ञापन वाले पेज पूरी सख्ती पर रहें। हमारी साइट यही करती है।
+- The Ad Script Should Be `async` (Load Without Holding Up The Page) [80].
+- Keep The Ad Load On The First Screen Low, And Let The Lower Ones Load Later [80].
+- Keep **CLS** (The Page Jumping While You Read) Below 0.1. For This, Reserve The Ad's Height With CSS In Advance [81][82].
+- On A Space That Stayed Empty, Google Writes `data-ad-status="unfilled"`. It Is Allowed To Hide It With CSS [83].
+- **A Trap On Mobile:** On Both Sites The Full-Width Unit Became 375 Pixels High. If Only 280 Is Reserved, The Page Will Jump 95 Pixels. Fix: A Fixed Size For Each Screen, Which Is A Method Google Accepts [84]. Or Turn Off The Full-Width Setting.
+- **CSP** (Telling The Browser Which Scripts May Run) Has To Be Loosened On A Page With Ads. Google Accepts Only A Strict CSP With A Nonce That Changes Every Time [89], Which Cannot Be Made On A Static Site. So Pages Without Ads Should Stay Fully Strict. Our Site Does This.
 
 ---
 
-## हमारी वेबसाइट के लिए सुझाव
+## Suggestions For Our Website
 
-### क. चार चरण
+### A. Four Stages
 
-| चरण | कब | क्या |
+| Stage | When | What |
 |---|---|---|
-| **0** | Live होने से मंज़ूरी तक | कोई विज्ञापन script नहीं। 30 से 40 अच्छी पोस्ट के बाद आवेदन (हमारा नियम, Google ने संख्या नहीं दी)। पुष्टि meta tag या ads.txt से |
-| **1** | मंज़ूरी के बाद 2 से 3 महीने | सिर्फ पोस्ट पेज पर हाथ से तय जगहें। Auto ads पूरी तरह बंद |
-| **2** | रोज़ 5,000+ page view | चाहें तो नीचे का छोटा anchor। पहले 2 हफ्ते नापें कि पाठक भाग तो नहीं रहे |
-| **3** | महीने के 10 लाख page view | सीधा विज्ञापन, फिर Google का मान्य partner। नया नेटवर्क जोड़ने से पहले सुरक्षा जाँच |
+| **0** | From Going Live To Approval | No Ad Script. Apply After 30 To 40 Good Posts (Our Rule, Google Gave No Number). Verify With A Meta Tag Or ads.txt |
+| **1** | 2 To 3 Months After Approval | Hand-Fixed Slots On Post Pages Only. Auto Ads Fully Off |
+| **2** | 5,000+ Page Views A Day | If You Like, A Small Anchor At The Bottom. For The First 2 Weeks, Measure That Readers Are Not Running Away |
+| **3** | 10 Lakh Page Views A Month | Direct Ads, Then A Google-Approved Partner. Safety Check Before Adding A New Network |
 
-चरण 2 और 3 की संख्याएँ हमारी अपनी सीमा हैं।
+The Numbers In Stages 2 And 3 Are Our Own Limits.
 
-### ख. विज्ञापन की जगहें
+### B. Ad Slots
 
-**पोस्ट पेज (ऊपर से नीचे):**
+**Post Page (Top To Bottom):**
 
-1. शीर्षक, सारांश, आधिकारिक बटन, मुख्य बातें: **कोई विज्ञापन नहीं**
-2. ज़रूरी तारीखें और फीस
-3. **जगह 1**
-4. उम्र, योग्यता, पदों की तालिका
-5. **जगह 2**
-6. चयन, फॉर्म कैसे भरें, कागज़
-7. ज़रूरी लिंक (Apply, Notification, Admit Card): **ऊपर और नीचे कोई विज्ञापन नहीं**
-8. सवाल-जवाब
-9. **जगह 3** (सिर्फ जब सवाल-जवाब हों)
-10. स्रोत, सुधार, "ये भी देखें"
+1. Title, Summary, Official Buttons, Main Points: **No Ads**
+2. Important Dates And Fees
+3. **Slot 1**
+4. Age, Qualification, Table Of Posts
+5. **Slot 2**
+6. Selection, How To Fill The Form, Papers
+7. Important Links (Apply, Notification, Admit Card): **No Ads Above Or Below**
+8. Questions And Answers
+9. **Slot 3** (Only When There Are Questions And Answers)
+10. Sources, Corrections, "See Also"
 
-Desktop पर चौथी जगह दाएँ किनारे में हो सकती है, चौड़ाई 300 pixel तक, एक ही।
+On Desktop A Fourth Slot Can Be In The Right Side, Up To 300 Pixels Wide, Only One.
 
-| पेज | मोबाइल | Desktop |
+| Page | Mobile | Desktop |
 |---|---:|---:|
-| पोस्ट, 600 से ज़्यादा शब्द | 3 | 4 |
-| पोस्ट, 300 से 600 शब्द | 2 | 2 |
-| पोस्ट, 300 से कम शब्द | 1 | 1 |
-| Category सूची | 0 (बाद में 1) | 0 (बाद में 1) |
-| होम पेज | 0 (बाद में 1, लिखाई वाले हिस्से के नीचे) | 0 (बाद में 1) |
-| "आखिरी तारीख" बोर्ड, tools, search, 404, सेव की पोस्ट, About, Contact, नीतियाँ, शिकायत | 0 | 0 |
+| Post, More Than 600 Words | 3 | 4 |
+| Post, 300 To 600 Words | 2 | 2 |
+| Post, Fewer Than 300 Words | 1 | 1 |
+| Category List | 0 (Later 1) | 0 (Later 1) |
+| Home Page | 0 (Later 1, Below The Writing Part) | 0 (Later 1) |
+| "Last Date" Board, Tools, Search, 404, Saved Posts, About, Contact, Policies, Complaints | 0 | 0 |
 
-शब्दों की सीमा और गिनती हमारा नियम है, Google का नहीं।
+The Word Limits And Counts Are Our Rule, Not Google's.
 
-**दूरी का नियम (हमारा):** किसी भी Apply, Download, Result बटन, Join लिंक, page नंबर या menu से कम से कम 150 pixel, और बीच में कम से कम एक पूरा हिस्सा। कुल विज्ञापन मुख्य सामग्री का 20% से ज़्यादा नहीं (Better Ads की सीमा 30%)।
+**Distance Rule (Ours):** At Least 150 Pixels From Any Apply, Download Or Result Button, Join Link, Page Number Or Menu, And At Least One Full Section In Between. Total Ads Not More Than 20% Of The Main Content (The Better Ads Limit Is 30%).
 
-### ग. हमारे कोड में अभी क्या बदलना चाहिए
+### C. What Should Change In Our Code Now
 
-मैंने 26 दिसंबर को `02-Website` का कोड सिर्फ पढ़ा, कुछ बदला नहीं। विज्ञापन अभी बंद हैं।
+On 26 December I Only Read The Code Of `02-Website` And Changed Nothing. Ads Are Off For Now.
 
-**जो पहले से सही है:** NPA की माँग Google की script से पहले, script सिर्फ विज्ञापन वाले पेज पर, ads.txt अपने-आप, "Advertisements" label, जगह आरक्षित, बिना विज्ञापन वाले पेजों की CSP सख्त, "सरकारी वेबसाइट नहीं" वाली पट्टी की जाँच।
+**Already Correct:** NPA Request Before Google's Script, Script Only On Pages With Ads, ads.txt Automatic, "Advertisements" Label, Space Reserved, Strict CSP On Pages Without Ads, Check For The "Not A Government Website" Strip.
 
-**जो विज्ञापन चालू करने से पहले ठीक हो:**
+**To Be Fixed Before Turning Ads On:**
 
-| # | कहाँ | दिक्कत | इलाज |
+| # | Where | Problem | Fix |
 |---|---|---|---|
-| 1 | `src/templates/post.mjs`, जगह `postEnd` | सवाल-जवाब न हों तो विज्ञापन सीधे "ज़रूरी लिंक" तालिका के नीचे आएगा। अभी 13 में से 3 पोस्ट ऐसी हैं (मेरी गिनती) | सवाल-जवाब न हों तो यह जगह न बने |
-| 2 | `src/templates/list.mjs`, जगह `list` | विज्ञापन "अगला पेज" लिंक के ठीक नीचे है | हटाएँ, या बीच में असली लिखाई रखें |
-| 3 | `src/templates/home.mjs`, `homeTop` और `homeMid` | दोनों लिंक की सूचियों के बीच हैं | दोनों हटाएँ। बाद में एक, सबसे नीचे के परिचय के बाद |
-| 4 | `postTop` | आधिकारिक बटनों के नीचे, बीच में सिर्फ छोटी तथ्य सूची | तारीख और फीस वाले हिस्से के बाद ले जाएँ |
-| 5 | सब पोस्ट | छोटी पोस्ट पर भी उतने ही विज्ञापन | शब्द गिनकर सीमा |
-| 6 | `layout.mjs`, `strict.mjs` | किशोर वाला निशान नहीं | `data-tag-for-age-treatment="2"` जोड़ें और जाँच वाली सूची में भी मान्य करें |
-| 7 | `layout.mjs`, `style.css` | `data-full-width-responsive="true"` से मोबाइल पर ऊँचाई 375 तक | तय माप: मोबाइल 300×250 या 336×280 |
+| 1 | `src/templates/post.mjs`, Slot `postEnd` | If There Are No Questions And Answers, The Ad Will Come Directly Below The "Important Links" Table. At Present 3 Of 13 Posts Are Like This (My Count) | Do Not Create This Slot If There Are No Questions And Answers |
+| 2 | `src/templates/list.mjs`, Slot `list` | The Ad Is Just Below The "Next Page" Link | Remove It, Or Put Real Writing In Between |
+| 3 | `src/templates/home.mjs`, `homeTop` And `homeMid` | Both Are Between Lists Of Links | Remove Both. Later One, After The Introduction At The Very Bottom |
+| 4 | `postTop` | Below The Official Buttons, With Only A Small List Of Facts In Between | Move It After The Dates And Fees Section |
+| 5 | All Posts | Same Number Of Ads Even On A Short Post | Limit By Counting Words |
+| 6 | `layout.mjs`, `strict.mjs` | No Teenager Tag | Add `data-tag-for-age-treatment="2"` And Accept It In The Checklist Too |
+| 7 | `layout.mjs`, `style.css` | With `data-full-width-responsive="true"` The Height On Mobile Goes Up To 375 | Fixed Size: Mobile 300×250 Or 336×280 |
 
-### घ. AdSense खाते की सेटिंग (मंज़ूरी के दिन)
+### D. AdSense Account Settings (On The Day Of Approval)
 
-- [ ] Auto ads: बंद। Vignette, additional triggers, ad intents, dynamic anchor: बंद
-- [ ] Offerwall: न बनाएँ
-- [ ] Privacy & messaging: यूरोप, ब्रिटेन, स्विट्ज़रलैंड का संदेश चालू
-- [ ] पूरा IP address साझा करने वाली सेटिंग [28]: बंद
-- [ ] संवेदनशील category रोकें: जल्दी अमीर बनो, dating, ज्योतिष, download वाले software, राजनीति (हिंदी और loan वाले विज्ञापन इससे नहीं रुकते, उन्हें Ad review center में देखें)
-- [ ] 2-Step Verification चालू
-- [ ] Privacy Policy की तारीख उसी दिन बदलें
+- [ ] Auto Ads: Off. Vignette, Additional Triggers, Ad Intents, Dynamic Anchor: Off
+- [ ] Offerwall: Do Not Create
+- [ ] Privacy & Messaging: Message For Europe, Britain And Switzerland On
+- [ ] Setting That Shares The Full IP Address [28]: Off
+- [ ] Block Sensitive Categories: Get Rich Quick, Dating, Astrology, Downloadable Software, Politics (This Does Not Stop Hindi And Loan Ads, Check Those In The Ad Review Center)
+- [ ] 2-Step Verification On
+- [ ] Change The Privacy Policy Date The Same Day
 
-### ङ. हर हफ्ते 10 मिनट
+### E. 10 Minutes Every Week
 
-1. AdSense का Policy center: कोई चेतावनी?
-2. Ad review center: नकली नौकरी, नकली "Download" बटन वाले विज्ञापन रोकें।
-3. एक पोस्ट मोबाइल पर देखें, पर विज्ञापन पर उँगली न लगे।
-4. ads.txt खोलकर देखें कि एक ही लाइन है। दूसरी लाइन दिखे और आपने न जोड़ी हो, तो यह hack का संकेत है।
-
----
-
-## जो पता नहीं चल सका
-
-- **सरकारी नौकरी साइटों का आज का असली RPM।** दिल्ली वाला आँकड़ा 2017 से 2020 का है और दूसरा आँकड़ा (हर 1,000 पाठकों पर करीब ₹79) सितंबर 2023 से जनवरी 2025 का। दोनों एक-एक पक्ष के दावे हैं। असली संख्या अपने खाते से 2 से 3 महीने बाद ही पता चलेगी।
-- **NPA से कमाई कितनी घटती है,** भारत के लिए कोई आँकड़ा नहीं मिला।
-- **बटन से विज्ञापन की पक्की दूरी** Google ने नहीं लिखी। 150 pixel हमारा नियम है।
-- **Offerwall के लिए न्यूनतम ट्रैफिक** Google ने नहीं छापा।
-- **AdSense के विज्ञापन को अपने कोड से देर में लोड करने** (lazy load) पर AdSense का अपना साफ पेज नहीं मिला। इसलिए शुरू में सामान्य तरीका रखें।
-- **नए भारतीय खाते में Google की कौन-सी कंपनी होगी,** यह खाता बनने पर ही दिखेगा।
-- **अमेरिकी tax कटौती** भारतीय publisher पर कितनी होगी, यह form भरने पर ही पता चलेगा।
-- **AdSense आय का GST में पक्का दर्जा** हर मामले में अलग हो सकता है। CBIC का कानून वाला पेज certificate की गड़बड़ी से नहीं खुला, इसलिए gazette, circular और GST Council के कागज़ देखे।
-- **Media.net और AdX की आधिकारिक न्यूनतम सीमा** सार्वजनिक नहीं है।
-- **Testbook, Adda247, Oliveboard की affiliate दरें** नहीं मिलीं (पेज बंद या खराब थे)।
-- **Adsterra का जून 2026 वाला बयान** मैंने सिर्फ search नतीजे में देखा, पूरा पेज नहीं पढ़ा।
+1. AdSense Policy Center: Any Warning?
+2. Ad Review Center: Block Ads For Fake Jobs And Fake "Download" Buttons.
+3. Look At One Post On Mobile, But Do Not Let Your Finger Touch An Ad.
+4. Open ads.txt And See That There Is Only One Line. If A Second Line Shows That You Did Not Add, It Is A Sign Of A Hack.
 
 ---
 
-## स्रोत
+## What Could Not Be Found Out
 
-सब 26 दिसंबर 2026 को खोले गए।
+- **Today's Real RPM Of Government Job Sites.** The Delhi Figure Is From 2017 To 2020 And The Second Figure (About ₹79 Per 1,000 Readers) From September 2023 To January 2025. Both Are Claims By One Side Each. The Real Number Will Be Known Only From Your Own Account After 2 To 3 Months.
+- **How Much NPA Reduces Income:** No Figure Was Found For India.
+- Google Has Not Written **A Fixed Distance Of Ads From Buttons**. 150 Pixels Is Our Rule.
+- Google Has Not Published **A Minimum Traffic For The Offerwall**.
+- No Clear AdSense Page Of Its Own Was Found On **Loading AdSense Ads Late With Your Own Code** (Lazy Load). So Keep The Normal Method At First.
+- **Which Google Company A New Indian Account Will Have** Will Be Seen Only When The Account Is Made.
+- How Much **US Tax Deduction** An Indian Publisher Will Have Will Be Known Only On Filling The Form.
+- **The Exact GST Status Of AdSense Income** Can Differ From Case To Case. CBIC's Law Page Did Not Open Because Of A Certificate Fault, So Gazette, Circular And GST Council Papers Were Checked.
+- **The Official Minimum Limits Of Media.net And AdX** Are Not Public.
+- **The Affiliate Rates Of Testbook, Adda247, Oliveboard** Were Not Found (Pages Were Closed Or Broken).
+- I Saw **Adsterra's Statement Of June 2026** Only In A Search Result, And Did Not Read The Full Page.
 
-**पात्रता, मंज़ूरी, सामग्री**
+---
 
-1. https://support.google.com/adsense/answer/9724 : AdSense की पात्रता
-2. https://support.google.com/adsense/answer/7299563 : साइट तैयार है या नहीं, menu और मौलिक सामग्री
-3. https://support.google.com/adsense/answer/12176698 : "Site not ready" के कारण और समय
-4. https://support.google.com/adsense/answer/12169212 : साइट जोड़ने के तीन तरीके
-5. https://support.google.com/adsense/answer/10015918 : सामग्री की गुणवत्ता, दोहराव, खाली लिंक
-6. https://support.google.com/adsense/thread/205767653 : सरकारी नौकरी साइट के लौटाए जाने का मंच वाला उदाहरण, 2023
-7. https://support.google.com/publisherpolicies/answer/11112688 : किन पेजों पर विज्ञापन मना
-8. https://support.google.com/publisherpolicies/answer/11169917 : विज्ञापन सामग्री से ज़्यादा नहीं, लिंक सामग्री नहीं
-9. https://support.google.com/publisherpolicies/answer/11035030 : विज्ञापन menu या बटन पर, पास या सामग्री पर चढ़ा हुआ
-10. https://support.google.com/publisherpolicies/answer/11190248 : नकल और बिना जाँच वाली सामग्री
-11. https://support.google.com/publisherpolicies/answer/11185754 : गलत पहचान, झूठा संबंध
-12. https://support.google.com/publisherpolicies/answer/11128079 : धोखे वाले अनुभव, redirect, back बटन
-13. https://support.google.com/publisherpolicies/answer/11127848 : Better Ads Standards अनिवार्य
-14. https://support.google.com/adsense/answer/10502938 : Google Publisher Policies, प्राइवेसी
-15. https://support.google.com/adsense/answer/1348695 : Privacy Policy में ज़रूरी बातें
+## Sources
 
-**विज्ञापन लगाने के नियम**
+All Were Opened On 26 December 2026.
 
-16. https://support.google.com/adsense/answer/48182 : Program policies (आखिरी बदलाव 4 अगस्त 2026)
-17. https://support.google.com/adsense/answer/1346295 : जगह के नियम, label, popup। हिंदी पेज: https://support.google.com/adsense/answer/1346295?hl=hi
-18. https://support.google.com/adsense/answer/3394713 : नीति के सवाल-जवाब, download बटन, कटौती, अपील
-19. https://support.google.com/adsense/answer/16737 : Invalid traffic क्या है
-20. https://support.google.com/adsense/answer/1112983 : उससे बचाव
-21. https://support.google.com/adsense/answer/2660562 : खाता बंद होने के आम कारण
-22. https://support.google.com/adsense/answer/9437976 : Ad serving limit
+**Eligibility, Approval, Content**
+
+1. https://support.google.com/adsense/answer/9724 : AdSense Eligibility
+2. https://support.google.com/adsense/answer/7299563 : Whether The Site Is Ready, Menu And Original Content
+3. https://support.google.com/adsense/answer/12176698 : Reasons For "Site Not Ready" And Time Taken
+4. https://support.google.com/adsense/answer/12169212 : Three Ways To Add A Site
+5. https://support.google.com/adsense/answer/10015918 : Content Quality, Repetition, Empty Links
+6. https://support.google.com/adsense/thread/205767653 : Forum Example Of A Government Job Site Being Sent Back, 2023
+7. https://support.google.com/publisherpolicies/answer/11112688 : Pages Where Ads Are Banned
+8. https://support.google.com/publisherpolicies/answer/11169917 : Ads Not More Than Content, Links Are Not Content
+9. https://support.google.com/publisherpolicies/answer/11035030 : Ads On, Near Or Over A Menu, Button Or Content
+10. https://support.google.com/publisherpolicies/answer/11190248 : Copied And Unreviewed Content
+11. https://support.google.com/publisherpolicies/answer/11185754 : Misrepresentation, False Connection
+12. https://support.google.com/publisherpolicies/answer/11128079 : Deceptive Experiences, Redirect, Back Button
+13. https://support.google.com/publisherpolicies/answer/11127848 : Better Ads Standards Compulsory
+14. https://support.google.com/adsense/answer/10502938 : Google Publisher Policies, Privacy
+15. https://support.google.com/adsense/answer/1348695 : Required Points In The Privacy Policy
+
+**Rules For Placing Ads**
+
+16. https://support.google.com/adsense/answer/48182 : Program Policies (Last Changed 4 August 2026)
+17. https://support.google.com/adsense/answer/1346295 : Placement Rules, Label, Popup. Hindi Page: https://support.google.com/adsense/answer/1346295?hl=hi
+18. https://support.google.com/adsense/answer/3394713 : Policy Questions And Answers, Download Button, Cuts, Appeal
+19. https://support.google.com/adsense/answer/16737 : What Invalid Traffic Is
+20. https://support.google.com/adsense/answer/1112983 : Protection From It
+21. https://support.google.com/adsense/answer/2660562 : Common Reasons For Account Closure
+22. https://support.google.com/adsense/answer/9437976 : Ad Serving Limit
 23. https://support.google.com/adsense/answer/12171612 : ads.txt
-24. https://support.google.com/adsense/answer/9261805 : Auto ads
-25. https://support.google.com/adsense/answer/9305577 : Auto ads की सेटिंग, anchor
-26. https://support.google.com/adsense/answer/7478225 : Anchor को कोड से नीचे रखना
-27. https://support.google.com/adsense/answer/16531962 : Vignette और additional triggers
-28. https://support.google.com/adsense/announcements/9189068 : 2026 की घोषणाएँ
-29. https://support.google.com/adsense/answer/13844047 : Ad intents
+24. https://support.google.com/adsense/answer/9261805 : Auto Ads
+25. https://support.google.com/adsense/answer/9305577 : Auto Ads Settings, Anchor
+26. https://support.google.com/adsense/answer/7478225 : Putting The Anchor At The Bottom By Code
+27. https://support.google.com/adsense/answer/16531962 : Vignette And Additional Triggers
+28. https://support.google.com/adsense/announcements/9189068 : Announcements Of 2026
+29. https://support.google.com/adsense/answer/13844047 : Ad Intents
 30. https://support.google.com/adsense/answer/13865318 : Offerwall
-31. https://support.google.com/adsense/answer/12726063 : Offerwall का setup
-32. https://support.google.com/adsense/answer/9121589 : Rewarded विज्ञापन के नियम
-33. https://support.google.com/adsense/answer/16776170 : Offerwall optimization का 8.15% वाला दावा
+31. https://support.google.com/adsense/answer/12726063 : Offerwall Setup
+32. https://support.google.com/adsense/answer/9121589 : Rewarded Ad Rules
+33. https://support.google.com/adsense/answer/16776170 : The 8.15% Claim For Offerwall Optimization
 34. https://www.betterads.org/standards/ : Better Ads Standards
-35. https://www.betterads.org/mobile-ad-density-higher-than-30/ : 30% कैसे गिनें
-36. https://www.betterads.org/mobile-large-sticky-ad/ : बड़ी चिपकी पट्टी
+35. https://www.betterads.org/mobile-ad-density-higher-than-30/ : How To Count 30%
+36. https://www.betterads.org/mobile-large-sticky-ad/ : Large Sticky Strip
 
-**प्राइवेसी, उम्र, category, भाषा**
+**Privacy, Age, Categories, Language**
 
-37. https://support.google.com/adsense/answer/13554116 : प्रमाणित CMP
-38. https://support.google.com/adsense/answer/7670013 : यूरोप के संदेश की setup
-39. https://support.google.com/adsense/answer/9007336 : रुचि वाले और बिना रुचि वाले विज्ञापन
-40. https://support.google.com/adsense/answer/3248194 : उम्र वाला निशान कोड में
-41. https://support.google.com/adsense/answer/9007197 : निशान के मान और असर
-42. https://support.google.com/adsense/answer/12171027 : किशोरों की सुरक्षा
-43. https://support.google.com/adsense/answer/164131 : संवेदनशील category
-44. https://support.google.com/adsense/answer/9727 : समर्थित भाषाएँ
-45. https://support.google.com/adspolicy/answer/13156083 : Government documents and official services (Google Ads)
-46. https://support.google.com/adspolicy/answer/17260489 : अक्टूबर 2026 का बदलाव
+37. https://support.google.com/adsense/answer/13554116 : Certified CMP
+38. https://support.google.com/adsense/answer/7670013 : Setup Of The Europe Message
+39. https://support.google.com/adsense/answer/9007336 : Personalised And Non-Personalised Ads
+40. https://support.google.com/adsense/answer/3248194 : Age Tag In The Code
+41. https://support.google.com/adsense/answer/9007197 : Tag Values And Effect
+42. https://support.google.com/adsense/answer/12171027 : Protection Of Teenagers
+43. https://support.google.com/adsense/answer/164131 : Sensitive Categories
+44. https://support.google.com/adsense/answer/9727 : Supported Languages
+45. https://support.google.com/adspolicy/answer/13156083 : Government Documents And Official Services (Google Ads)
+46. https://support.google.com/adspolicy/answer/17260489 : The Change Of October 2026
 
-**भुगतान**
+**Payments**
 
-47. https://support.google.com/adsense/answer/1709871 : सारी सीमाएँ ($10, $100)
-48. https://support.google.com/adsense/answer/1709858 और https://support.google.com/adsense/answer/157667 : पहचान, पता, PIN
-49. https://support.google.com/adsense/answer/1714397 : देश के हिसाब से भुगतान तरीका, भारत
-50. https://support.google.com/adsense/answer/7164701 : Wire transfer का समय
-51. https://support.google.com/adsense/answer/3372975 : बैंक की ज़रूरी जानकारी
-52. https://support.google.com/adsense/answer/7164703 : भुगतान की तारीखें
-53. https://support.google.com/adsense/answer/2490070 : अमेरिकी tax info
-54. https://www.gstatic.com/adsense/tc/2018/India_USA_.html और https://www.gstatic.com/adsense/tc/2018/India_SGP_.html : भारत वाले AdSense terms
-55. https://support.google.com/adsense/answer/180195 : Publisher का हिस्सा
+47. https://support.google.com/adsense/answer/1709871 : All Limits ($10, $100)
+48. https://support.google.com/adsense/answer/1709858 And https://support.google.com/adsense/answer/157667 : Identity, Address, PIN
+49. https://support.google.com/adsense/answer/1714397 : Payment Method By Country, India
+50. https://support.google.com/adsense/answer/7164701 : Time For Wire Transfer
+51. https://support.google.com/adsense/answer/3372975 : Required Bank Details
+52. https://support.google.com/adsense/answer/7164703 : Payment Dates
+53. https://support.google.com/adsense/answer/2490070 : US Tax Info
+54. https://www.gstatic.com/adsense/tc/2018/India_USA_.html And https://www.gstatic.com/adsense/tc/2018/India_SGP_.html : AdSense Terms For India
+55. https://support.google.com/adsense/answer/180195 : Publisher's Share
 
-**कमाई के आँकड़े**
+**Income Figures**
 
-56. https://adsense.google.com/start/ (आँकड़े: https://adsense.google.com/start/calculator-data.json) : Google का calculator
-57. https://upgrowth.in/how-to-calculate-google-adsense-earnings-india/ : भारत के RPM/CPC अनुमान, 14 दिसंबर 2026
-58. https://desijugad.co.in/blog/adsense-revenue-calculator-guide.html : Education ₹10 से ₹40
-59. https://www.techconda.com/2026/02/adsense-rpm-benchmarks.html : $0.50 से $5
-60. https://www.livelaw.in/pdf_upload/nac05072022sc4222020182855-425068.pdf : दिल्ली हाई कोर्ट, CS(COMM) 422/2020, 5 जुलाई 2022, पैरा 8
-61. https://rbi.org.in/ : ₹92.8311 प्रति dollar, 24 दिसंबर 2026
+56. https://adsense.google.com/start/ (Figures: https://adsense.google.com/start/calculator-data.json) : Google's Calculator
+57. https://upgrowth.in/how-to-calculate-google-adsense-earnings-india/ : RPM/CPC Estimates For India, 14 December 2026
+58. https://desijugad.co.in/blog/adsense-revenue-calculator-guide.html : Education ₹10 To ₹40
+59. https://www.techconda.com/2026/02/adsense-rpm-benchmarks.html : $0.50 To $5
+60. https://www.livelaw.in/pdf_upload/nac05072022sc4222020182855-425068.pdf : Delhi High Court, CS(COMM) 422/2020, 5 July 2022, Paragraph 8
+61. https://rbi.org.in/ : ₹92.8311 Per Dollar, 24 December 2026
 
-**दूसरे रास्ते**
+**Other Ways**
 
-62. https://support.ezoic.com/kb/article/getting-started-ezoics-requirements : Ezoic की शर्त
-63. https://www.mediavine.com/application-requirements/ : Mediavine की शर्त
-64. https://www.mediavine.com/blog/introducing-journey-new-ad-management/ : Journey की शर्त, 17 नवंबर 2026
-65. https://help.raptive.com/hc/en-us/articles/360032840891-Who-is-eligible-for-Raptive : Raptive की शर्त, 27 नवंबर 2026
+62. https://support.ezoic.com/kb/article/getting-started-ezoics-requirements : Ezoic's Condition
+63. https://www.mediavine.com/application-requirements/ : Mediavine's Condition
+64. https://www.mediavine.com/blog/introducing-journey-new-ad-management/ : Journey's Condition, 17 November 2026
+65. https://help.raptive.com/hc/en-us/articles/360032840891-Who-is-eligible-for-Raptive : Raptive's Condition, 27 November 2026
 66. https://www.media.net/publishers/ : Media.net
-67. https://www.adexchanger.com/publishers/heads-up-publishers-google-is-overhauling-its-channel-partner-program-on-sept-30/ : AdX की सीमा का अनुमान। Google का पेज: https://support.google.com/admanager/answer/9611105
-68. https://adsterra.com/publishers/ और https://monetag.com/ : popunder, push, smartlink
-69. https://www.infoblox.com/blog/threat-intelligence/deniability-by-design-dns-driven-insights-into-a-malicious-ad-network : Vane Viper रिपोर्ट, 16 सितंबर 2025
-70. https://adsterra.com/blog/official-statement-no-tolerance-for-illegal-traffic-sources/ : Adsterra का बयान (सिर्फ search से)
-71. https://affiliate-program.amazon.in/help/node/topic/GRXPHT8U84RAYDXZ : Amazon India कमीशन तालिका
-72. https://support.google.com/admob/answer/2772208 : AdMob की भुगतान सीमा
-73. https://support.google.com/googleplay/android-developer/answer/6112435 ($25), https://support.google.com/googleplay/android-developer/answer/14151465 (12 testers), https://support.google.com/googleplay/android-developer/answer/17006354 (सरकार से झूठा संबंध)
+67. https://www.adexchanger.com/publishers/heads-up-publishers-google-is-overhauling-its-channel-partner-program-on-sept-30/ : Estimate Of The AdX Limit. Google's Page: https://support.google.com/admanager/answer/9611105
+68. https://adsterra.com/publishers/ And https://monetag.com/ : Popunder, Push, Smartlink
+69. https://www.infoblox.com/blog/threat-intelligence/deniability-by-design-dns-driven-insights-into-a-malicious-ad-network : Vane Viper Report, 16 September 2025
+70. https://adsterra.com/blog/official-statement-no-tolerance-for-illegal-traffic-sources/ : Adsterra's Statement (From Search Only)
+71. https://affiliate-program.amazon.in/help/node/topic/GRXPHT8U84RAYDXZ : Amazon India Commission Table
+72. https://support.google.com/admob/answer/2772208 : AdMob Payment Limit
+73. https://support.google.com/googleplay/android-developer/answer/6112435 ($25), https://support.google.com/googleplay/android-developer/answer/14151465 (12 Testers), https://support.google.com/googleplay/android-developer/answer/17006354 (False Connection With Government)
 
-**टैक्स**
+**Tax**
 
-74. https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-202-14-2023.pdf : निर्यात की पाँच शर्तें
-75. https://egazette.gov.in/WriteReadData/2026/271439.pdf : Finance Act 2026, धारा 157
-76. https://gstcouncil.gov.in/sites/default/files/2026-04/newsletter-march-2026.pdf : लागू होने की बात
+74. https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-202-14-2023.pdf : The Five Conditions Of Export
+75. https://egazette.gov.in/WriteReadData/2026/271439.pdf : Finance Act 2026, Section 157
+76. https://gstcouncil.gov.in/sites/default/files/2026-04/newsletter-march-2026.pdf : The Point About Coming Into Force
 77. https://cbic-gst.gov.in/sectoral-faq.html : LUT
-78. https://www.incometax.gov.in/iec/foportal/help/individual-business-profession : दरें, छूट, cess
-79. https://www.incometaxindia.gov.in/w/section-58-144 : धारा 58
+78. https://www.incometax.gov.in/iec/foportal/help/individual-business-profession : Rates, Rebate, Cess
+79. https://www.incometaxindia.gov.in/w/section-58-144 : Section 58
 
-**स्पीड, कोड और अपनी जाँच**
+**Speed, Code And Own Check**
 
-80. https://web.dev/articles/loading-ads-page-speed : विज्ञापन और स्पीड
-81. https://developers.google.com/publisher-tag/guides/minimize-layout-shift : जगह आरक्षित करना
+80. https://web.dev/articles/loading-ads-page-speed : Ads And Speed
+81. https://developers.google.com/publisher-tag/guides/minimize-layout-shift : Reserving Space
 82. https://web.dev/articles/optimize-cls : CLS
-83. https://support.google.com/adsense/answer/10762946 : खाली विज्ञापन छिपाना
-84. https://support.google.com/adsense/answer/9183363 : विज्ञापन कोड में मान्य बदलाव, तय माप
-85. https://support.google.com/adsense/answer/10734935 : Sticky विज्ञापन के नियम
-86. https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials : पूरे पेज को ढकने वाली चीज़ें
-87. https://www.sarkariresult.com/2027/up-police-constable-dec26/ : मेरी नाप
-88. https://rojgarbihar.com/crpf-paramedical-recruitment-2027/ : मेरी नाप
-89. https://support.google.com/adsense/answer/16283098 : AdSense और CSP
+83. https://support.google.com/adsense/answer/10762946 : Hiding Empty Ads
+84. https://support.google.com/adsense/answer/9183363 : Accepted Changes To Ad Code, Fixed Size
+85. https://support.google.com/adsense/answer/10734935 : Sticky Ad Rules
+86. https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials : Things That Cover The Whole Page
+87. https://www.sarkariresult.com/2027/up-police-constable-dec26/ : My Measurement
+88. https://rojgarbihar.com/crpf-paramedical-recruitment-2027/ : My Measurement
+89. https://support.google.com/adsense/answer/16283098 : AdSense And CSP
 
-**तथ्य-जाँच में जोड़े गए**
+**Added During Fact Check**
 
-90. https://web.nixiregistry.in/s3-assets/award,-case-no.-2155.pdf : INDRP मामला 2155, 8 अक्टूबर 2026, sarkariexam.com वाले पक्ष की बताई कमाई और पाठक
-91. https://lawtrend.in/wp-content/uploads/2025/09/COPLA_24_2025_250923_170241.pdf : इलाहाबाद हाई कोर्ट, 23 सितंबर 2025, पैरा 5 की आय तालिका
+90. https://web.nixiregistry.in/s3-assets/award,-case-no.-2155.pdf : INDRP Case 2155, 8 October 2026, Income And Readers Stated By The sarkariexam.com Side
+91. https://lawtrend.in/wp-content/uploads/2025/09/COPLA_24_2025_250923_170241.pdf : Allahabad High Court, 23 September 2025, Income Table In Paragraph 5
 
-## तथ्य-जाँच (26 दिसंबर 2026)
+## Fact Check (26 December 2026)
 
-एक अलग जाँचकर्ता ने मूल स्रोत खुद खोलकर ये दावे मिलाए। "सुधारा गया" वाली बातें ऊपर रिपोर्ट में बदल दी गई हैं।
+A Separate Checker Opened The Original Sources And Matched These Claims. Points Marked "Corrected" Have Been Changed In The Report Above.
 
-| दावा | नतीजा | स्रोत और टिप्पणी |
+| Claim | Result | Source And Remark |
 |---|---|---|
-| पात्रता: 18 साल, अपनी सामग्री, HTML पर नियंत्रण; ट्रैफिक की शर्त नहीं लिखी | सही | [1] |
-| साइट जोड़ने के तीन तरीके | सुधारा गया | [4] सही है; Search Console वाला चौथा रास्ता [3] में लिखा है |
-| जाँच का समय कुछ दिन, कभी 2 से 4 हफ्ते | सही | [3] |
-| लिंक, header, footer "सामग्री" नहीं; विज्ञापन सामग्री से ज़्यादा नहीं | सही | [8] |
-| सिर्फ "विज्ञापन" या "प्रायोजित लिंक" label | सही | [17] का हिंदी पेज |
-| 150 pixel सिर्फ games के लिए; बटन की कोई पक्की दूरी नहीं | सही | [17] |
-| मोबाइल 30%, desktop 50% | सही | [34][35] |
-| Ad limit 30 दिन से कम | सुधारा गया | Google लिखता है कि कभी-कभी ज़्यादा समय लगता है [22] |
-| NPA में cookie "धोखा रोकने" के लिए | गलत निकला | पेज पर बार-बार दिखने की सीमा और कुल रिपोर्ट लिखी है [39] |
-| Loan category रोकी जा सकती है | गलत निकला | सिर्फ जापानी और कोरियाई के लिए; सूची की 17 भाषाओं में हिंदी नहीं [43] |
-| CMP की तारीखें, उम्र वाला निशान (18 मई 2026), किशोर वाली रोक | सही | [28][37][41][42] |
-| Vignette, ad intents, Offerwall की 2026 की तारीखें और 8.15% | सही | [27][28][33] |
-| राशन कार्ड वाली नीति Google Ads की है, 5 अक्टूबर 2026 से लागू | सही | [45][46] |
-| 80%, 68%, calculator का $1.69, ₹92.83 | सही | [55][56][61] |
-| दिल्ली वाले आँकड़े और ₹53 | सही, सावधानी जोड़ी | [60]; भाग मेरे हिसाब से भी करीब ₹53 |
-| "यही एकमात्र सीधा आँकड़ा मिला" | गलत निकला | [90] में 2025 तक की कमाई है; उससे हर 1,000 पाठकों पर करीब ₹79 निकलता है, जो ₹53 के करीब है |
-| $10, $100, 45 दिन, PIN 4 महीने, 3 गलती, भारत में सिर्फ wire, 15 कामकाजी दिन, 21 से 26 तारीख | सही | [47] से [52] |
-| Ezoic, Mediavine, Journey, Raptive की शर्तें | सही | [62] से [65] |
-| AdX के लिए 1 से 2 करोड़ page view | सही (अख़बारी अनुमान) | [67]; Google ने नहीं छापा |
-| Infoblox की रिपोर्ट | सही | [69] |
-| Amazon India किताबें 1% | सही | [71]; Kindle ebook पर 0 |
-| निर्यात की पाँच शर्तें, धारा 13(8)(b) का हटना | सही | [74][75][76] |
-| Income tax की दरें, ₹12 लाख तक छूट, 4% cess | सही | [78]; ये AY 2026-27 की हैं |
-| धारा 58 | सही, जानकारी जोड़ी | [79]; पेशे वाला नियम और पाँच साल की रोक जोड़ी |
-| दोनों बड़ी साइटों की pixel वाली नाप | पक्का नहीं हो सका | रिपोर्ट लिखने वाले की अपनी नाप, दोबारा नहीं नापी |
-| Adsterra का इनकार वाला बयान [70] | पक्का नहीं हो सका | मूल पेज नहीं पढ़ा गया |
+| Eligibility: 18 Years, Own Content, Control Over HTML; No Traffic Condition Stated | Correct | [1] |
+| Three Ways To Add A Site | Corrected | [4] Is Correct; The Fourth Way Through Search Console Is Written In [3] |
+| Review Takes A Few Days, Sometimes 2 To 4 Weeks | Correct | [3] |
+| Links, Header, Footer Are Not "Content"; Ads Not More Than Content | Correct | [8] |
+| Only "Advertisements" Or "Sponsored Links" Labels | Correct | Hindi Page Of [17] |
+| 150 Pixels Is Only For Games; No Fixed Distance For Buttons | Correct | [17] |
+| Mobile 30%, Desktop 50% | Correct | [34][35] |
+| Ad Limit Less Than 30 Days | Corrected | Google Writes That Sometimes It Takes Longer [22] |
+| Cookie In NPA Is "To Stop Fraud" | Found Wrong | It Says Frequency Capping On The Page And Total Reports [39] |
+| The Loan Category Can Be Blocked | Found Wrong | Only For Japanese And Korean; Hindi Is Not Among The 17 Languages In The List [43] |
+| CMP Dates, Age Tag (18 May 2026), Blocks For Teenagers | Correct | [28][37][41][42] |
+| 2026 Dates Of Vignette, Ad Intents, Offerwall, And 8.15% | Correct | [27][28][33] |
+| The Ration Card Policy Is A Google Ads One, In Force From 5 October 2026 | Correct | [45][46] |
+| 80%, 68%, The Calculator's $1.69, ₹92.83 | Correct | [55][56][61] |
+| The Delhi Figures And ₹53 | Correct, Caution Added | [60]; The Division Also Gives About ₹53 In My Calculation |
+| "This Was The Only Direct Figure Found" | Found Wrong | [90] Has Income Up To 2025; From It Comes About ₹79 Per 1,000 Readers, Which Is Close To ₹53 |
+| $10, $100, 45 Days, PIN 4 Months, 3 Mistakes, Only Wire In India, 15 Working Days, 21st To 26th | Correct | [47] To [52] |
+| Conditions Of Ezoic, Mediavine, Journey, Raptive | Correct | [62] To [65] |
+| 1 To 2 Crore Page Views For AdX | Correct (Newspaper Estimate) | [67]; Google Has Not Published It |
+| Infoblox's Report | Correct | [69] |
+| Amazon India Books 1% | Correct | [71]; 0 On Kindle Ebooks |
+| The Five Conditions Of Export, Removal Of Section 13(8)(b) | Correct | [74][75][76] |
+| Income Tax Rates, Rebate Up To ₹12 Lakh, 4% Cess | Correct | [78]; These Are For AY 2026-27 |
+| Section 58 | Correct, Information Added | [79]; Added The Profession Rule And The Five-Year Bar |
+| Pixel Measurements Of Both Big Sites | Could Not Be Confirmed | The Report Writer's Own Measurement, Not Measured Again |
+| Adsterra's Denial Statement [70] | Could Not Be Confirmed | Original Page Not Read |

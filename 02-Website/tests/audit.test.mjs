@@ -33,11 +33,11 @@ test('a link in the place of our folder on the stick is refused and nothing behi
 });
 test('a foreign channel is asked about although an own channel stands in the settings', (t) => {
   const social = { telegram: 'https://t.me/formdarpan' }, scan = (body) => { const root = sandbox(t, { posts: [post({ body })], config: { social } }), site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8')); return scanFiles(build({ root, write: false, today: TODAY }).files, { site, base: new URL(site.url).origin, listed: [] }).hosts; };
-  assert.ok(!scan('सादा पाठ').some((h) => h.startsWith('t.me'))); assert.ok(scan('[चैनल](https://t.me/fraud_bot)').includes('t.me/fraud_bot'));
-  for (const u of ['www.instagram.com/ssc.gov.in', 't.me/fraud_bot/x.gov.in', 'www.youtube.com/watch?v=abc']) assert.ok(scan(`[लिंक](https://${u})`).includes(u), `${u}: a path that looks official is no official site`);
+  assert.ok(!scan('plain text').some((h) => h.startsWith('t.me'))); assert.ok(scan('[channel](https://t.me/fraud_bot)').includes('t.me/fraud_bot'));
+  for (const u of ['www.instagram.com/ssc.gov.in', 't.me/fraud_bot/x.gov.in', 'www.youtube.com/watch?v=abc']) assert.ok(scan(`[link](https://${u})`).includes(u), `${u}: a path that looks official is no official site`);
 });
 test('a post says so when it names an address that belongs to strangers now, and a dot at the end hides no short link', () => {
-  assert.ok(check({ body: 'फॉर्म upjn.org पर भरें' }).warnings.some((w) => w.includes('upjn.org'))); assert.ok(check({ body: 'पहली लाइन\nupjn.org पर भरें' }).warnings.some((w) => w.includes('upjn.org')), 'at the start of a line'); assert.ok(!check({ body: 'फॉर्म ssc.gov.in पर भरें' }).warnings.some((w) => w.includes('ssc.gov.in')));
+  assert.ok(check({ body: 'Fill the form on upjn.org' }).warnings.some((w) => w.includes('upjn.org'))); assert.ok(check({ body: 'First line\nfill it on upjn.org' }).warnings.some((w) => w.includes('upjn.org')), 'at the start of a line'); assert.ok(!check({ body: 'Fill the form on ssc.gov.in' }).warnings.some((w) => w.includes('ssc.gov.in')));
   for (const u of ['https://bit.ly./x', 'https://wa.me./919999999999']) assert.ok(check({ links: [{ kind: 'other', url: u }] }).errors.length, u);
 });
 test('the finder sends nothing when its script has not run: no field has a name', () => {

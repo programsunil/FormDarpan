@@ -1,439 +1,434 @@
-# Data and API
+# Data And API
 
-For the next developer or AI session. Covers requirement sections 08 and 09. The overall design, trust boundaries and known defects are in [ARCHITECTURE.md](ARCHITECTURE.md).
+For The Next Developer Or AI Session. Covers Requirement Sections 08 And 09. The Overall Design, Trust Boundaries And Known Defects Are In [ARCHITECTURE.md](ARCHITECTURE.md).
 
-There is no database and no public API. Data is in files; the only API is the local admin panel's. SQL, migrations, connection pools, object storage and signed URLs do not apply.
+There Is No Database And No Public API. Data Is In Files; The Only API Is The Local Admin Panel's. SQL, Migrations, Connection Pools, Object Storage And Signed URLs Do Not Apply.
 
-Code is cited by file and function, not by line; all paths are under `02-Website/` unless a citation says otherwise. Checked against commit `5ff69dd`; sources, the panel routes named in section 5 and `data/` again on `9641282`.
+Code Is Cited By File And Function, Not By Line; All Paths Are Under `02-Website/` Unless A Citation Says Otherwise. Checked Against Commit `5ff69dd`; Sources, The Panel Routes Named In Section 5 And `data/` Again On `9641282`.
 
-In Hindi and shorter, for the owner: [pages and fields](../00-Yojana/04-dhaancha.md). Personal data, who gets it and for how long: [data map](../05-Legal/04-data-ka-naksha.md). Panel login and input checks against a standard: [ASVS list](../06-Security/05-asvs.md).
+Shorter, For The Owner: [Pages And Fields](../00-Yojana/04-dhaancha.md). Personal Data, Who Gets It And For How Long: [Data Map](../05-Legal/04-data-ka-naksha.md). Panel Login And Input Checks Against A Standard: [ASVS List](../06-Security/05-asvs.md).
 
-## 1. Files and how they relate
+## 1. Files And How They Relate
 
 | File | Holds | Key |
 |---|---|---|
-| `content/posts/<slug>.json` | One full post | `slug`, must equal the file name (`loadPosts()`) |
-| `content/vacancies.json` | All short vacancy rows | `id`, unique |
-| `content/pages/<slug>.md` | Policy and about pages | File name |
-| `content/pages/redirects.json` | Old addresses and where they lead now. Optional; does not exist yet | Old slug |
-| `official-domains.json` | Checked official sites outside government endings | `domain` |
-| `district-sites.json` | Sites the finder reads: `state`, `name`, `hi`, `host`, `body` (zila parishad), `skip`, `since`; districts without a known site in `missing`. Public addresses only | `host` |
-| `ask-first.json` | Official sites that want to be asked before somebody links to them, with their own words and the day of a permission (`askFirst()` in `src/lib/ask.mjs`) | `host` |
-| `site.config.json` | Name, address, contact, ads, HTTPS step | One object |
-| `data/` | Login, history, trash, log, backups, records of tests and releases. Never published | See section 7 |
+| `content/posts/<slug>.json` | One Full Post | `slug`, Must Equal The File Name (`loadPosts()`) |
+| `content/vacancies.json` | All Short Vacancy Rows | `id`, Unique |
+| `content/pages/<slug>.md` | Policy And About Pages | File Name |
+| `content/pages/redirects.json` | Old Addresses And Where They Lead Now. Optional; Does Not Exist Yet | Old Slug |
+| `official-domains.json` | Checked Official Sites Outside Government Endings | `domain` |
+| `district-sites.json` | Sites The Finder Reads: `state`, `name`, `hi`, `host`, `body` (Zila Parishad), `skip`, `since`; Districts Without A Known Site In `missing`. Public Addresses Only | `host` |
+| `ask-first.json` | Official Sites That Want To Be Asked Before Somebody Links To Them, With Their Own Words And The Day Of A Permission (`askFirst()` In `src/lib/ask.mjs`) | `host` |
+| `site.config.json` | Name, Address, Contact, Ads, HTTPS Step | One Object |
+| `data/` | Login, History, Trash, Log, Backups, Records Of Tests And Releases. Never Published | See Section 7 |
 
 Relations:
 
-- `vacancy.post` -> `post.slug`, optional. The slug's form is checked, but not that the post exists; an unknown one gives no link and a warning in the build (`withPosts()`).
-- An open `job` or `admission` post joins the vacancy list and replaces the row that names it in `post`, or the only row with the same state and notice link (`withPosts()` in `src/lib/vacancies.mjs`).
-- `post.exam` groups posts. The year at its end is ignored; two or more posts make a page at `/pariksha/<exam>/` (`examKey()` in `src/lib/util.mjs`, `build()`).
-- Link hosts in posts and rows are checked against `official-domains.json`.
+- `vacancy.post` -> `post.slug`, Optional. The Slug's Form Is Checked, But Not That The Post Exists; An Unknown One Gives No Link And A Warning In The Build (`withPosts()`).
+- An Open `job` Or `admission` Post Joins The Vacancy List And Replaces The Row That Names It In `post`, Or The Only Row With The Same State And Notice Link (`withPosts()` In `src/lib/vacancies.mjs`).
+- `post.exam` Groups Posts. The Year At Its End Is Ignored; Two Or More Posts Make A Page At `/pariksha/<exam>/` (`examKey()` In `src/lib/util.mjs`, `build()`).
+- Link Hosts In Posts And Rows Are Checked Against `official-domains.json`.
 
-Common types:
+Common Types:
 
 | Type | Rule |
 |---|---|
-| date | Real calendar date, `YYYY-MM-DD` (`isDate()` in `src/lib/util.mjs`). "Today" is the date in India (`todayIST()`) |
-| slug | `a-z`, `0-9` and single hyphens, up to 80 characters, no Windows device names (`isSlug()`) |
-| official host | Ends in `.gov.in`, `.nic.in`, `.mil.in` or the Hindi government ending, or is on our list, subdomains included (`officialKind()` in `src/lib/taxonomy.mjs`) |
+| Date | Real Calendar Date, `YYYY-MM-DD` (`isDate()` In `src/lib/util.mjs`). "Today" Is The Date In India (`todayIST()`) |
+| Slug | `a-z`, `0-9` And Single Hyphens, Up To 80 Characters, No Windows Device Names (`isSlug()`) |
+| Official Host | Ends In `.gov.in`, `.nic.in`, `.mil.in` Or The Government Ending In Hindi Letters (`xn--11b7cb3a6a.xn--h2brj9c`), Or Is On Our List, Subdomains Included (`officialKind()` In `src/lib/taxonomy.mjs`) |
 
-Empty text is `""`, an empty number is `null`. Unknown fields are dropped and long text is cut on loading. The panel refuses to save instead of cutting (`lost()` in `src/lib/content.mjs`, `vet` in `admin/server.mjs`); for posts this does not cover `slug` and `exam`, which are cut.
+**Every Text Field Is In English.** A Letter Between U+0900 And U+0DFF In A Post, A Vacancy Or An Exam Is An Error (`INDIAN` In `src/lib/util.mjs`), So Hindi From A Notice Can Never Slip Onto A Page.
 
-### Shape number
+Empty Text Is `""`, An Empty Number Is `null`. Unknown Fields Are Dropped And Long Text Is Cut On Loading. The Panel Refuses To Save Instead Of Cutting (`lost()` In `src/lib/content.mjs`, `vet` In `admin/server.mjs`); For Posts This Does Not Cover `slug` And `exam`, Which Are Cut.
 
-Posts, `vacancies.json` and backups carry `v`. `SHAPE` in `src/lib/shape.mjs` is 2. A file without `v` counts as 1. `raise()` brings an older one up in memory when it is read; the file itself changes at the next save. A higher number is refused, because this program would lose what it does not know. Shape 2 added `publishedOn` to posts. A new shape means: raise `SHAPE` and add a line to `STEPS`. Test `admin`: "data has a number for its shape...".
+### Shape Number
+
+Posts, `vacancies.json` And Backups Carry `v`. `SHAPE` In `src/lib/shape.mjs` Is 2. A File Without `v` Counts As 1. `raise()` Brings An Older One Up In Memory When It Is Read; The File Itself Changes At The Next Save. A Higher Number Is Refused, Because This Program Would Lose What It Does Not Know. Shape 2 Added `publishedOn` To Posts. A New Shape Means: Raise `SHAPE` And Add A Line To `STEPS`. Test `admin`: "Data Has A Number For Its Shape...".
 
 ## 2. Posts
 
-Fields and sizes: `cleanPost()` in `src/lib/content.mjs`. Checks: `checkPost()`.
+Fields And Sizes: `cleanPost()` In `src/lib/content.mjs`. Checks: `checkPost()`.
 
-| Field | Type and limit | Rule |
+| Field | Type And Limit | Rule |
 |---|---|---|
-| `v` | whole number | Shape number, set by the program |
-| `slug` | slug | Required. Must not be an address of the site itself. Cannot change after publishing |
+| `v` | Whole Number | Shape Number, Set By The Program |
+| `slug` | Slug | Required. Must Not Be An Address Of The Site Itself. Cannot Change After Publishing |
 | `type` | `job`, `admit-card`, `result`, `answer-key`, `syllabus`, `admission`, `yojana`, `service` | Required |
-| `status` | `draft` or `published` | Anything else becomes `draft` |
-| `sample` | boolean | Left out of the live site |
-| `featured` | boolean | |
-| `reviseOn` | date or empty | The day on which a sentence of this post grows old. From then on the build warns and the page "आज" of the panel names the post |
-| `noExam` | boolean | No written exam: chosen from marks or an interview. The status line then shows no "Admit Card" and "Exam" still to come and calls the last step Merit List |
-| `cancelled` | boolean | Recruitment cancelled; for `job` and `admission` it also hides the matching vacancy row |
-| `title` | text, 140 | At least 10; no `<` or `>`; warning above 75 |
-| `titleHi` | text, 160 | |
-| `shortTitle` | text, 80 | No `<` or `>` |
-| `org` | text, 160 | Required |
-| `advtNo` | text, 80 | |
-| `state` | key of `STATES` (`src/lib/taxonomy.mjs`) | Required |
-| `quals` | keys of `QUALS` (same file) | Warning if empty for `job` or `admission` |
-| `exam` | text, 60 | Group key, for example `ssc-gd-2026` |
-| `totalPosts` | whole number or `null` | 0 or more, below 100 million |
-| `summary` | text, 600 | At least 40 |
-| `dates` | object: `applyStart`, `applyEnd`, `lateEnd` (last date with a late fee, after `applyEnd`), `feeEnd`, `correctionEnd`, `admitDate`, `examDate`, `resultDate` | Valid and in order; most wrong orders are errors, two are warnings. Warning if over 730 days away |
-| `tentative` | list of the date names above | Only for dates that are filled |
-| `otherDates` | up to 12 of `label` 120, `text` 160 | Both parts needed |
-| `fees` | up to 12 of `label` 160, `amount` 80 | Both parts needed. Text, not a number |
-| `feeNote` | text, 600 | |
-| `age` | `asOn`, `maxOn` dates; `min`, `max` whole numbers; `note` 1,000 | `min` not above `max` |
-| `tables` | up to 8 of `title` 160, `head` 12 x 120, `rows` 300 x 12 x 400 | |
-| `selection`, `howTo`, `documents` | up to 15, 20, 25 lines of 600 | |
-| `body` | small Markdown, 12000 | No e-mail, WhatsApp or short links |
-| `en` | the post in English: `title` 140, `org` 160, `lead` 800, `points` 14 lines of 500 | Lead needed when anything is filled; no Hindi letters; every number, day and month must stand in the Hindi post too (addresses of links do not count), and a last date named in title or lead must be one of `applyEnd`, `lateEnd`, `feeEnd`, `correctionEnd` or stand in the other dates (`enFaults()`, `staleDays()`; for the Hindi title and short text the same is a warning). Empty in a published post: warning |
-| `links` | up to 25 of `kind`, `label` 140, `url` 900, `from` date | `url` may be empty only with `from` (link not open yet). All kinds except `syllabus` and `other` must go to an official host. Warning for `http://` and for a second `http(s)://` inside the address |
-| `faq` | up to 12 of `q` 240, `a` 900 | Both parts needed |
-| `practice` | up to 20 of `q` 400, `options` 2 to 5 of 200, `answer`, `why` 600 | Our own questions. `answer` counts from 0 and must name an option; options must differ; warning without `why` |
-| `sources` | up to 10 of `name` 160, `url` 900, `date` | Every address valid, and at least one on an official or listed host, else an error; warnings for a further unofficial host, a bare home page, `http://` and a second `http(s)://` inside the address. `date` is the day printed on the notice, optional and never guessed: not a real day, before 2000 or in the future is an error; after `checkedOn` or more than three years before it is a warning |
-| `checkedOn` | date | Required, not in the future. When it was compared with the notice |
-| `checkedBy` | `owner` or empty | Set by the panel when the owner saves a new `checkedOn`. Empty means compared by computer, and the page says so |
-| `createdOn`, `publishedOn`, `updatedOn` | date | Set by the panel. `publishedOn` is the first day of publishing and stays. `updatedOn` moves for a published post only when a change is written down (`POST save`) |
-| `changes` | last 40 of `on` date, `text` 300 | Correction history |
+| `status` | `draft` Or `published` | Anything Else Becomes `draft` |
+| `sample` | Boolean | Left Out Of The Live Site |
+| `featured` | Boolean | |
+| `reviseOn` | Date Or Empty | The Day On Which A Sentence Of This Post Grows Old. From Then On The Build Warns And The Page "Today" Of The Panel Names The Post |
+| `noExam` | Boolean | No Written Exam: Chosen From Marks Or An Interview. The Status Line Then Shows No "Admit Card" And "Exam" Still To Come And Calls The Last Step Merit List |
+| `cancelled` | Boolean | Recruitment Cancelled; For `job` And `admission` It Also Hides The Matching Vacancy Row |
+| `title` | Text, 140 | At Least 10; No `<` Or `>`; Warning Above 75 |
+| `subtitle` | Text, 160 | A Second Line Below The Title, Or Empty |
+| `shortTitle` | Text, 80 | No `<` Or `>` |
+| `org` | Text, 160 | Required |
+| `advtNo` | Text, 80 | |
+| `state` | Key Of `STATES` (`src/lib/taxonomy.mjs`) | Required |
+| `quals` | Keys Of `QUALS` (Same File) | Warning If Empty For `job` Or `admission` |
+| `exam` | Text, 60 | Group Key, For Example `ssc-gd-2026` |
+| `totalPosts` | Whole Number Or `null` | 0 Or More, Below 100 Million |
+| `summary` | Text, 600 | At Least 40 |
+| `dates` | Object: `applyStart`, `applyEnd`, `lateEnd` (Last Date With A Late Fee, After `applyEnd`), `feeEnd`, `correctionEnd`, `admitDate`, `examDate`, `resultDate` | Valid And In Order; Most Wrong Orders Are Errors, Two Are Warnings. Warning If Over 730 Days Away |
+| `tentative` | List Of The Date Names Above | Only For Dates That Are Filled |
+| `otherDates` | Up To 12 Of `label` 120, `text` 160 | Both Parts Needed |
+| `fees` | Up To 12 Of `label` 160, `amount` 80 | Both Parts Needed. Text, Not A Number |
+| `feeNote` | Text, 600 | |
+| `age` | `asOn`, `maxOn` Dates; `min`, `max` Whole Numbers; `note` 1,000 | `min` Not Above `max` |
+| `tables` | Up To 8 Of `title` 160, `head` 12 X 120, `rows` 300 X 12 X 400 | |
+| `selection`, `howTo`, `documents` | Up To 15, 20, 25 Lines Of 600 | |
+| `body` | Small Markdown, 12000 | No E-Mail, WhatsApp Or Short Links |
+| `links` | Up To 25 Of `kind`, `label` 140, `url` 900, `from` Date | `url` May Be Empty Only With `from` (Link Not Open Yet). All Kinds Except `syllabus` And `other` Must Go To An Official Host. Warning For `http://` And For A Second `http(s)://` Inside The Address |
+| `faq` | Up To 12 Of `q` 240, `a` 900 | Both Parts Needed |
+| `practice` | Up To 20 Of `q` 400, `options` 2 To 5 Of 200, `answer`, `why` 600 | Our Own Questions. `answer` Counts From 0 And Must Name An Option; Options Must Differ; Warning Without `why` |
+| `sources` | Up To 10 Of `name` 160, `url` 900, `date` | Every Address Valid, And At Least One On An Official Or Listed Host, Else An Error; Warnings For A Further Unofficial Host, A Bare Home Page, `http://` And A Second `http(s)://` Inside The Address. `date` Is The Day Printed On The Notice, Optional And Never Guessed: Not A Real Day, Before 2000 Or In The Future Is An Error; After `checkedOn` Or More Than Three Years Before It Is A Warning |
+| `checkedOn` | Date | Required, Not In The Future. When It Was Compared With The Notice |
+| `checkedBy` | `owner` Or Empty | Set By The Panel When The Owner Saves A New `checkedOn`. Empty Means Compared By Computer, And The Page Says So |
+| `createdOn`, `publishedOn`, `updatedOn` | Date | Set By The Panel. `publishedOn` Is The First Day Of Publishing And Stays. `updatedOn` Moves For A Published Post Only When A Change Is Written Down (`POST save`) |
+| `changes` | Last 40 Of `on` Date, `text` 300 | Correction History |
 
-Errors block publishing, not saving a draft. Betting words and Japanese or Chinese text are errors (`SPAM` in `src/lib/util.mjs`); so are links to bare numbers or home-network names (`publicUrl()`).
+Errors Block Publishing, Not Saving A Draft. Betting Words And Japanese Or Chinese Text Are Errors (`SPAM` In `src/lib/util.mjs`); So Are Links To Bare Numbers Or Home-Network Names (`publicUrl()`).
 
-States: `draft` and `published`, in both directions; a post set back to `draft` leaves the site at the next publish. "Expired" is not stored: it is worked out from `applyEnd`, and after it from `lateEnd` (`stage()`; `lastDay()`, `isLate()`, `isShut()` in `src/lib/util.mjs`; the browser does the same in `app.js` and `lookup.js`). Not built: scheduled publishing, a separate review step, a reviewer name (there is one user).
+States: `draft` And `published`, In Both Directions; A Post Set Back To `draft` Leaves The Site At The Next Publish. "Expired" Is Not Stored: It Is Worked Out From `applyEnd`, And After It From `lateEnd` (`stage()`; `lastDay()`, `isLate()`, `isShut()` In `src/lib/util.mjs`; The Browser Does The Same In `app.js` And `lookup.js`). Not Built: Scheduled Publishing, A Separate Review Step, A Reviewer Name (There Is One User).
 
 ## 3. Vacancies
 
-`content/vacancies.json` is `{ "v": 2, "updatedOn": date, "items": [row] }`, up to 3000 rows (`MAX_ROWS` in `src/lib/vacancies.mjs`). The present file has no `v` yet; the panel adds it with its first change. Fields: `cleanVacancy()`. Checks: `checkVacancy()`.
+`content/vacancies.json` Is `{ "v": 2, "updatedOn": date, "items": [row] }`, Up To 3000 Rows (`MAX_ROWS` In `src/lib/vacancies.mjs`). The Present File Has No `v` Yet; The Panel Adds It With Its First Change. Fields: `cleanVacancy()`. Checks: `checkVacancy()`.
 
-| Field | Type and limit | Rule |
+| Field | Type And Limit | Rule |
 |---|---|---|
-| `id` | slug | Required, unique. The panel makes one if empty |
-| `org`, `orgHi` | text, 120 | Required, at least 2 |
-| `title`, `titleHi` | text, 130 | Required, at least 2; no `<` or `>` |
-| `posts` | whole number above 0, below 10 million, or `null` | `null` means "see the notice" |
-| `state` | key of `STATES` | Required |
-| `quals` | keys of `QUALS` | At least one |
+| `id` | Slug | Required, Unique. The Panel Makes One If Empty |
+| `org` | Text, 120 | Required, At Least 2 |
+| `title` | Text, 130 | Required, At Least 2; No `<` Or `>` |
+| `posts` | Whole Number Above 0, Below 10 Million, Or `null` | `null` Means "See The Notice" |
+| `state` | Key Of `STATES` | Required |
+| `quals` | Keys Of `QUALS` | At Least One |
 | `kind` | `regular`, `contract`, `apprentice`, `walkin`, `exam` | Required |
 | `mode` | `online`, `offline`, `walkin` | Required |
-| `level` | `central`, `state`, `district`, `city`, `village` | Filled in if missing: `central` for all India, otherwise `state` |
-| `place` | text, 80 | |
-| `advt` | text, 80 | Advertisement number |
-| `applyStart` | date | Not after `applyEnd` |
-| `applyEnd` | date | Needed unless `note` is filled; not over 400 days ahead |
-| `lateEnd` | date or empty | Last date with a late fee, after `applyEnd`. Until then the row stays, with this day and the words "Late Fee के साथ" |
-| `notice` | address, 900 | Required, `https://`, official host |
-| `apply` | address, 900 | Same rules if filled; warning if empty for `online` |
-| `note` | text, 220 | Shown to readers |
-| `noteEn` | text, 330 | The same in English, shown in the sheet of the vacancy. No Hindi letters, no number, day or month that `note` does not have (`noteFaults()`, `strangers()` in `src/lib/english.mjs`): such a remark is left out and named, the row stays. When `note` changes and `noteEn` does not, the store empties it (`noteOf()` in `admin/store.mjs`), also for the sentences the panel puts in front of `note` by itself |
-| `post` | slug | See section 1 |
-| `checkedOn` | date | Required, not in the future |
-| `checkedBy` | `owner` or empty | As for posts |
-| `addedOn` | date | Day the row came into the list. Set by the panel |
-| `local` | true or false | The notice asks for residence, schooling or registration in the state or area. Not for posts that are only reserved or preferred for its people |
-| `proof` | text, 400 | Where the notice says so. Not published |
-| `hidden` | boolean | Kept but not shown |
+| `level` | `central`, `state`, `district`, `city`, `village` | Filled In If Missing: `central` For All India, Otherwise `state` |
+| `place` | Text, 80 | |
+| `advt` | Text, 120 | Advertisement Number |
+| `applyStart` | Date | Not After `applyEnd` |
+| `applyEnd` | Date | Needed Unless `note` Is Filled; Not Over 400 Days Ahead |
+| `lateEnd` | Date Or Empty | Last Date With A Late Fee, After `applyEnd`. Until Then The Row Stays, With This Day And The Words "With Late Fee" |
+| `notice` | Address, 900 | Required, `https://`, Official Host |
+| `apply` | Address, 900 | Same Rules If Filled; Warning If Empty For `online` |
+| `note` | Text, 330 | Shown To Readers, In The Row And In The Sheet |
+| `post` | Slug | See Section 1 |
+| `checkedOn` | Date | Required, Not In The Future |
+| `checkedBy` | `owner` Or Empty | As For Posts |
+| `addedOn` | Date | Day The Row Came Into The List. Set By The Panel |
+| `local` | True Or False | The Notice Asks For Residence, Schooling Or Registration In The State Or Area. Not For Posts That Are Only Reserved Or Preferred For Its People |
+| `proof` | Text, 400 | Where The Notice Says So. Not Published |
+| `hidden` | Boolean | Kept But Not Shown |
 
-Betting words, short links and addresses known to be dead are errors, as in posts.
+Betting Words, Short Links And Addresses Known To Be Dead Are Errors, As In Posts.
 
-A row with an error is left out of the site and named; it does not stop the build. Hidden rows and rows past `applyEnd` are left out quietly. Without `applyEnd`, a warning comes 21 days after `checkedOn` (`openVacancies()`).
+A Row With An Error Is Left Out Of The Site And Named; It Does Not Stop The Build. Hidden Rows And Rows Past `applyEnd` Are Left Out Quietly. Without `applyEnd`, A Warning Comes 21 Days After `checkedOn` (`openVacancies()`).
 
-When the panel changes `applyEnd`, `posts`, `quals`, `apply` or `notice` and `note` was not changed, it puts a sentence for readers in front of `note`, for example "पद 10 से बदलकर 12 हुए।" (`moved` in `admin/server.mjs`). The next change replaces the sentences of the last one, also when the fact was taken out. The owner's words are never cut: if 220 signs are not enough, our sentence stays away. No sentence for a first number, for schooling that was "any", or for a row that came into the list the same day. Rows written by the collecting tools do not get such a sentence.
+When The Panel Changes `applyEnd`, `posts`, `quals`, `apply` Or `notice` And `note` Was Not Changed, It Puts A Sentence For Readers In Front Of `note`, For Example "Posts Changed From 10 To 12." (`moved` In `admin/server.mjs`). The Next Change Replaces The Sentences Of The Last One, Also When The Fact Was Taken Out. The Owner's Words Are Never Cut: If 220 Signs Are Not Enough, Our Sentence Stays Away. No Sentence For A First Number, For Schooling That Was "Any", Or For A Row That Came Into The List The Same Day. Rows Written By The Collecting Tools Do Not Get Such A Sentence.
 
-### The table for Excel
+### The Table For Excel
 
-`src/lib/table.mjs` turns rows into CSV and back. The columns are in `COLUMNS`: every field above, with Hindi headings; the field's own name also works as a heading.
+`src/lib/table.mjs` Turns Rows Into CSV And Back. The Columns Are In `COLUMNS`: Every Field Above, With Plain Headings; The Field's Own Name Also Works As A Heading.
 
-- Out (`toCsv()`): UTF-8 with a byte order mark, words instead of codes, months in Hindi, an apostrophe before a cell that starts like a formula.
-- In (`readTable()`): tab, comma or semicolon. Only the columns present are changed, so a table of `id` and `applyEnd` changes nothing else. Unknown headings are named and ignored; unknown words and dates are errors; `05/01/2027` is read as day first, with a warning where day and month could be swapped.
-- Refused as a whole: question marks in place of Hindi, no known heading, the same heading twice, more than 1000 lines.
+- Out (`toCsv()`): UTF-8 With A Byte Order Mark, Words Instead Of Codes, Months As Words, An Apostrophe Before A Cell That Starts Like A Formula.
+- In (`readTable()`): Tab, Comma Or Semicolon. Only The Columns Present Are Changed, So A Table Of `id` And `applyEnd` Changes Nothing Else. Unknown Headings Are Named And Ignored; Unknown Words And Dates Are Errors; `05/01/2027` Is Read As Day First, With A Warning Where Day And Month Could Be Swapped.
+- Refused As A Whole: Question Marks In Place Of Letters, No Known Heading, The Same Heading Twice, More Than 1000 Lines.
 
-How rows are collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-suchi.md).
+How Rows Are Collected: [04-Updates/05-bharti-suchi.md](../04-Updates/05-bharti-suchi.md).
 
-## 4. Text pages, official domains, settings
+## 4. Text Pages, Official Domains, Settings
 
-**`content/pages/*.md`.** First line `# title`, then `> description`, then text. `{{name}}` and other settings are filled in; `{{host}}` is the site's host name. `{{#ads}}` and `{{^ads}}` blocks, and the same for `analytics`, follow what is switched on (`build()`). A new page must also be listed in `NO_AD_PATHS` (`src/lib/headers.mjs`), or the build stops. The panel cannot edit these pages.
+**`content/pages/*.md`.** First Line `# title`, Then `> description`, Then Text. `{{name}}` And Other Settings Are Filled In; `{{host}}` Is The Site's Host Name. `{{#ads}}` And `{{^ads}}` Blocks, And The Same For `analytics`, Follow What Is Switched On (`build()`). A New Page Must Also Be Listed In `NO_AD_PATHS` (`src/lib/headers.mjs`), Or The Build Stops. The Panel Cannot Edit These Pages.
 
-**`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, for posts that were renamed, merged or removed. The old address must be a slug without a live page, the new one a live page of ours, or the build stops. It becomes `_redirects` and rules in `.htaccess` (302, because the panel can take a way back), and `strictFiles()` checks both again. The panel writes it when a published post is set back to draft or removed and the owner chooses where its old address shall lead (`wayFor`, `reroute` in `admin/server.mjs`): to one of the lists that are always there (`goals` in `GET state`) or to another published post that is no sample. Anything else is refused before the post is touched. The entry goes when the post is published again. When a page goes to which old addresses lead, they follow it to its new address or end, and the answer names them; `data/moves-led.json` remembers them (what the owner decides later about such an address itself counts more; a restored backup sets the memory aside), and they lead to it again when it comes back (`led`). While an entry stands, a look at the draft uses the address `<slug>-dekhen`, because the build allows only a page or a way, not both. A damaged file is never written over. Nor is a loss covered up: the panel stops when the file is gone although it or the last publishing knew one, and a list that somebody else changed does not become ours by being saved once more, so publishing asks about it. Both read the same rule, `movesKnown()` in `tools/mark.mjs`: the panel's own fingerprint, or the list the last preparing went on with if that is younger (the panel counts its writings, `_redirectsNo`). A restored backup from before the first old address leaves an empty list, and publishing asks once. By hand other pages of ours are possible too. Tests `admin`: "an old address leads only to a list of ours or a published post", "the build takes every page the panel offers", "a page to which old addresses lead can go too"; `seo`: "an old address leads to a page of our own and nowhere else". Not tried on a real host.
+**`content/pages/redirects.json`.** `{ "old-slug": "/new-page/" }`, For Posts That Were Renamed, Merged Or Removed. The Old Address Must Be A Slug Without A Live Page, The New One A Live Page Of Ours, Or The Build Stops. It Becomes `_redirects` And Rules In `.htaccess` (302, Because The Panel Can Take A Way Back), And `strictFiles()` Checks Both Again. The Panel Writes It When A Published Post Is Set Back To Draft Or Removed And The Owner Chooses Where Its Old Address Shall Lead (`wayFor`, `reroute` In `admin/server.mjs`): To One Of The Lists That Are Always There (`goals` In `GET state`) Or To Another Published Post That Is No Sample. Anything Else Is Refused Before The Post Is Touched. The Entry Goes When The Post Is Published Again. When A Page Goes To Which Old Addresses Lead, They Follow It To Its New Address Or End, And The Answer Names Them; `data/moves-led.json` Remembers Them (What The Owner Decides Later About Such An Address Itself Counts More; A Restored Backup Sets The Memory Aside), And They Lead To It Again When It Comes Back (`led`). While An Entry Stands, A Look At The Draft Uses The Address `<slug>-dekhen`, Because The Build Allows Only A Page Or A Way, Not Both. A Damaged File Is Never Written Over. Nor Is A Loss Covered Up: The Panel Stops When The File Is Gone Although It Or The Last Publishing Knew One, And A List That Somebody Else Changed Does Not Become Ours By Being Saved Once More, So Publishing Asks About It. Both Read The Same Rule, `movesKnown()` In `tools/mark.mjs`: The Panel's Own Fingerprint, Or The List The Last Preparing Went On With If That Is Younger (The Panel Counts Its Writings, `_redirectsNo`). A Restored Backup From Before The First Old Address Leaves An Empty List, And Publishing Asks Once. By Hand Other Pages Of Ours Are Possible Too. Tests `admin`: "An Old Address Leads Only To A List Of Ours Or A Published Post", "The Build Takes Every Page The Panel Offers", "A Page To Which Old Addresses Lead Can Go Too"; `seo`: "An Old Address Leads To A Page Of Our Own And Nowhere Else". Not Tried On A Real Host.
 
-**`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` says where the proof came from: 5 to 160 characters in the panel. The part before the first `;` is shown to readers as the name (`build()`). Shared endings such as `co.in` or `bihar.in`, and hosts where anybody can publish, with every name below them (`docs.google.com`, `t.me`, `x.github.io`, `*.amazonaws.com`), are refused in the panel. If one stands in the file, every post has an error, so the build stops at the first published one (`sharedHost()` in `src/lib/content.mjs`). An entry can be taken out again (`POST domain-remove`).
+**`official-domains.json`.** `{ "domains": [ { "domain", "note", "addedOn" } ] }`. `note` Says Where The Proof Came From: 5 To 160 Characters In The Panel. The Part Before The First `;` Is Shown To Readers As The Name (`build()`). Shared Endings Such As `co.in` Or `bihar.in`, And Hosts Where Anybody Can Publish, With Every Name Below Them (`docs.google.com`, `t.me`, `x.github.io`, `*.amazonaws.com`), Are Refused In The Panel. If One Stands In The File, Every Post Has An Error, So The Build Stops At The First Published One (`sharedHost()` In `src/lib/content.mjs`). An Entry Can Be Taken Out Again (`POST domain-remove`).
 
-**`site.config.json`.** Rules in the panel: `POST settings` in `admin/server.mjs`.
+**`site.config.json`.** Rules In The Panel: `POST settings` In `admin/server.mjs`.
 
 | Field | Rule |
 |---|---|
-| `name`, `nameEn` | 160; refused if it looks like a government name or a disputed one (`nameProblem()`). Once filled it cannot be emptied |
-| `ownerName`, `city` | 160, free text. Once filled they cannot be emptied; never filled, they stay `CHANGE-ME` |
-| `tagline`, `hostName`, `policyDate` | 160, free text |
-| `url` | `https://` and a host, nothing after it; the same name check |
-| `email`, `grievanceEmail`, `securityEmail` | E-mail form |
-| `hostPolicy` | `https://` link, 300 |
-| `startedYear` | Number. Not editable in the panel |
-| `social` | `telegram`, `whatsapp`, `youtube`, `instagram`, `facebook`, `x`, `linkedin`; `https://` or empty; no `wa.me` |
-| `googleVerification`, `bingVerification`, `cloudflareAnalyticsToken` | 160, or empty |
-| `ads.mode` | `off`, `preview`, `live`. `live` needs `ads.client` as `ca-pub-` and 16 digits |
-| `ads.slots` | `postTop`, `postMid`, `postEnd`; 6 to 14 digits or empty |
-| `ads.extraAdsTxt` | List of lines. Not editable in the panel |
-| `blockAiTraining` | Boolean, for `robots.txt`. Not editable in the panel |
-| `httpsStep` | 1 to 4, how long browsers remember HTTPS (`HSTS` in `src/lib/headers.mjs`) |
+| `name` | 160; Refused If It Looks Like A Government Name Or A Disputed One (`nameProblem()`). Once Filled It Cannot Be Emptied |
+| `ownerName`, `city` | 160, Free Text. Once Filled They Cannot Be Emptied; Never Filled, They Stay `CHANGE-ME` |
+| `tagline`, `hostName`, `policyDate` | 160, Free Text |
+| `url` | `https://` And A Host, Nothing After It; The Same Name Check |
+| `email`, `grievanceEmail`, `securityEmail` | E-Mail Form |
+| `hostPolicy` | `https://` Link, 300 |
+| `startedYear` | Number. Not Editable In The Panel |
+| `social` | `telegram`, `whatsapp`, `youtube`, `instagram`, `facebook`, `x`, `linkedin`; `https://` Or Empty; No `wa.me` |
+| `googleVerification`, `bingVerification`, `cloudflareAnalyticsToken` | 160, Or Empty |
+| `ads.mode` | `off`, `preview`, `live`. `live` Needs `ads.client` As `ca-pub-` And 16 Digits |
+| `ads.slots` | `postTop`, `postMid`, `postEnd`; 6 To 14 Digits Or Empty |
+| `ads.extraAdsTxt` | List Of Lines. Not Editable In The Panel |
+| `blockAiTraining` | Boolean, For `robots.txt`. Not Editable In The Panel |
+| `httpsStep` | 1 To 4, How Long Browsers Remember HTTPS (`HSTS` In `src/lib/headers.mjs`) |
 
-A production build stops while any value still holds `CHANGE-ME`, or while a name, `ownerName`, `city` or an e-mail address is empty (`build()`).
+A Production Build Stops While Any Value Still Holds `CHANGE-ME`, Or While A Name, `ownerName`, `city` Or An E-Mail Address Is Empty (`build()`).
 
 ## 5. Panel API
 
-Server: `admin/server.mjs`. Address: `http://panel-<20 hex characters>.localhost:4700`. The random name is kept in `data/panel-name.txt` (`createAdmin()`). The same server gives out `/`, `/admin.css` and `/admin.js` without a login.
+Server: `admin/server.mjs`. Address: `http://panel-<20 hex characters>.localhost:4700`. The Random Name Is Kept In `data/panel-name.txt` (`createAdmin()`). The Same Server Gives Out `/`, `/admin.css` And `/admin.js` Without A Login.
 
-### Rules for every request
+### Rules For Every Request
 
-Checked in this order (`handler`):
+Checked In This Order (`handler`):
 
 | Check | Error |
 |---|---|
-| `Host` is exactly the panel address | 421 |
-| Path is a panel file or starts with `/api/` | 404 |
-| `Sec-Fetch-Site`, if sent, is `same-origin` | 403 |
-| Method is GET or POST | 405 |
-| POST: `Origin` is the panel | 403 |
-| POST: content type is `application/json` | 415 |
-| POST: body is at most 600 KB; 4 MB for `vacancy-import` and `vacancy-import-check` with a valid session | 413. Above 40 MB the connection is closed (`readBody()`) |
-| POST: body is a JSON object | 400 |
-| Session cookie `__Host-sid` is valid | 401 |
-| POST: `x-csrf` header matches the session | 403 |
-| Route exists | 404 |
+| `Host` Is Exactly The Panel Address | 421 |
+| Path Is A Panel File Or Starts With `/api/` | 404 |
+| `Sec-Fetch-Site`, If Sent, Is `same-origin` | 403 |
+| Method Is GET Or POST | 405 |
+| POST: `Origin` Is The Panel | 403 |
+| POST: Content Type Is `application/json` | 415 |
+| POST: Body Is At Most 600 KB; 4 MB For `vacancy-import` And `vacancy-import-check` With A Valid Session | 413. Above 40 MB The Connection Is Closed (`readBody()`) |
+| POST: Body Is A JSON Object | 400 |
+| Session Cookie `__Host-sid` Is Valid | 401 |
+| POST: `x-csrf` Header Matches The Session | 403 |
+| Route Exists | 404 |
 
-Success is 200 with JSON. An error is `{ "error": "message" }`, in Hindi except a few such as `not found`. Messages the code wrote itself are shown with 400 unless another code is named; anything unexpected, and every report of the computer itself, is 500 with a number (`ours`); the same number stands in the activity log and, with the detail, in the console. If the log cannot be written, the message names the console only.
+Success Is 200 With JSON. An Error Is `{ "error": "message" }`. Messages The Code Wrote Itself Are Shown With 400 Unless Another Code Is Named; Anything Unexpected, And Every Report Of The Computer Itself, Is 500 With A Number (`ours`); The Same Number Stands In The Activity Log And, With The Detail, In The Console. If The Log Cannot Be Written, The Message Names The Console Only.
 
-Any successful answer may also hold `notice`: the work is done, but its log line or the mark of the log could not be written. After a login it also holds the warning about a new break in the log (`settle`). The screen shows it above the page until it is read (`beside` in `admin/ui/admin.js`).
+Any Successful Answer May Also Hold `notice`: The Work Is Done, But Its Log Line Or The Mark Of The Log Could Not Be Written. After A Login It Also Holds The Warning About A New Break In The Log (`settle`). The Screen Shows It Above The Page Until It Is Read (`beside` In `admin/ui/admin.js`).
 
-Requests refused for a foreign origin or a wrong CSRF mark are logged, together at most 20 an hour (`stopped`), those under a wrong `Host` with 20 lines of their own (`strayed`), all with the path but without the foreign name or anything behind "?"; tries that failed because the login file could not be written likewise (`halted`). Tries during a lock give a line at the first, one with their number so far at 10, 100, 1000 and so on, and one with the whole number afterwards (`failed`, `heldEnd`). The steps are there because a closed window or a power cut leaves no time for a last line; wrong codes of the first set-up are logged too (`guess`), those from the window at most 11 lines per start.
+Requests Refused For A Foreign Origin Or A Wrong CSRF Mark Are Logged, Together At Most 20 An Hour (`stopped`), Those Under A Wrong `Host` With 20 Lines Of Their Own (`strayed`), All With The Path But Without The Foreign Name Or Anything Behind "?"; Tries That Failed Because The Login File Could Not Be Written Likewise (`halted`). Tries During A Lock Give A Line At The First, One With Their Number So Far At 10, 100, 1000 And So On, And One With The Whole Number Afterwards (`failed`, `heldEnd`). The Steps Are There Because A Closed Window Or A Power Cut Leaves No Time For A Last Line; Wrong Codes Of The First Set-Up Are Logged Too (`guess`), Those From The Window At Most 11 Lines Per Start.
 
-Server limits: 30 s per request to arrive, 10 s for headers, 60 headers (`createAdmin()`). Build and tools: 180 s, last 20000 characters of output (`run()`). There is no general rate limit and no pagination: `state` and `vacancies` return everything.
+Server Limits: 30 S Per Request To Arrive, 10 S For Headers, 60 Headers (`createAdmin()`). Build And Tools: 180 S, Last 20000 Characters Of Output (`run()`). There Is No General Rate Limit And No Pagination: `state` And `vacancies` Return Everything.
 
-### Routes without a session
+### Routes Without A Session
 
-| Method and path | Body | Answer | Limits and errors |
+| Method And Path | Body | Answer | Limits And Errors |
 |---|---|---|---|
 | GET `/api/hello` | | `ready`, `in`, `csrf` | |
-| POST `/api/setup-start` | `code`, `password` | `secret`, `codes`, `qr` | 400 if a login exists, the code is wrong, more than 10 tries, or the password is weak (`setupStart`) |
-| POST `/api/setup-finish` | `code` | `csrf`, sets the cookie | 400; 5 tries, within 30 minutes (`setupFinish`) |
-| POST `/api/login` | `password`, `code` (one-time or recovery) | `csrf`, `recoveryLeft`, sets the cookie | 401 wrong; 429 locked; 500 when the login file cannot be written or Node.js is too old for this login, which counts as no wrong try. From the fifth failure a wait of 1, 2, 4 minutes and so on, up to 60 (`prove` in `admin/auth.mjs`) |
+| POST `/api/setup-start` | `code`, `password` | `secret`, `codes`, `qr` | 400 If A Login Exists, The Code Is Wrong, More Than 10 Tries, Or The Password Is Weak (`setupStart`) |
+| POST `/api/setup-finish` | `code` | `csrf`, Sets The Cookie | 400; 5 Tries, Within 30 Minutes (`setupFinish`) |
+| POST `/api/login` | `password`, `code` (One-Time Or Recovery) | `csrf`, `recoveryLeft`, Sets The Cookie | 401 Wrong; 429 Locked; 500 When The Login File Cannot Be Written Or Node.js Is Too Old For This Login, Which Counts As No Wrong Try. From The Fifth Failure A Wait Of 1, 2, 4 Minutes And So On, Up To 60 (`prove` In `admin/auth.mjs`) |
 
-A login ends any older session. It also makes a backup if none exists yet for that day (UTC date), as does starting the panel (`daily()`).
+A Login Ends Any Older Session. It Also Makes A Backup If None Exists Yet For That Day (UTC Date), As Does Starting The Panel (`daily()`).
 
-### Routes with a session
+### Routes With A Session
 
-A POST also needs `x-csrf`. All are in `api` in `admin/server.mjs`, except `logout`, which is in `handler`.
+A POST Also Needs `x-csrf`. All Are In `api` In `admin/server.mjs`, Except `logout`, Which Is In `handler`.
 
-**General and posts**
+**General And Posts**
 
-| Method and path | Body | What it does | Own errors |
+| Method And Path | Body | What It Does | Own Errors |
 |---|---|---|---|
-| POST `/api/logout` | | Ends the session | |
-| GET `/api/state` | | Settings, fixed lists, domains, post list, pages an old address may lead to (`goals`) and where some lead now (`moves`), damaged files, last 5 backups. Also looks into the second folder and notes the day of its newest copy (`backupTrouble()`) | |
-| GET `/api/today` | | Page of the day: open vacancies, closing soon, not compared for 14 days, drafts, broken links, last backup, changes not sent yet; `trouble` and `online`, see below | |
-| POST `/api/get` | `slug` | One post, its versions and `rev` | 404; 400 bad slug |
-| POST `/api/version` | `slug`, `name` | One older version | 404; 400 bad slug |
-| POST `/api/check` | `post`, `was` | Errors, warnings, host kinds. Saves nothing | |
-| POST `/api/preview` | `post`, `was` | Builds the site with this post into `data/preview/`; answers its address on port 4702. Publishes nothing. Before that it asks the port a fresh question which only this panel's own server can answer (`X-Look`, `lookOpen()`) | 400 bad slug or mistakes; 409 another program sits on port 4702: no address is given and nothing is built |
-| POST `/api/save` | `post`, `was`, `rev`, `change`, `to` | Saves; keeps the old file in history. Answers the new `rev`. `to` counts when a post that was published becomes or stays a draft: the page its old address leads to, `""` for none, left out: as it is (section 4, `redirects.json`) | 409 changed elsewhere; 400: text would be cut, bad slug, slug taken, slug of a once published post changed, errors in a published post, a fact changed on a published post without `change`, `change` over 300 characters, `to` is no page an old address may lead to, or the post is published or never was |
-| POST `/api/trash` | `slug`, `to` | Moves the post to the trash; `to` as in `save` | 400 not found, or `to` as in `save` |
-| GET `/api/trash` | | Newest 60 removed posts and 60 removed groups of vacancies | |
-| POST `/api/trash-restore` | `kind` (`posts` or `vacancies`), `file` | Puts it back. A post published before comes back as a draft if it lay there for more than a day; one that comes back published takes its address back. Of a group, rows whose `id` is in the list again stay in the trash | 409 gone, or address taken; 400 bad name or list full |
+| POST `/api/logout` | | Ends The Session | |
+| GET `/api/state` | | Settings, Fixed Lists, Domains, Post List, Pages An Old Address May Lead To (`goals`) And Where Some Lead Now (`moves`), Damaged Files, Last 5 Backups. Also Looks Into The Second Folder And Notes The Day Of Its Newest Copy (`backupTrouble()`) | |
+| GET `/api/today` | | Page Of The Day: Open Vacancies, Closing Soon, Not Compared For 14 Days, Drafts, Broken Links, Last Backup, Changes Not Sent Yet; `trouble` And `online`, See Below | |
+| POST `/api/get` | `slug` | One Post, Its Versions And `rev` | 404; 400 Bad Slug |
+| POST `/api/version` | `slug`, `name` | One Older Version | 404; 400 Bad Slug |
+| POST `/api/check` | `post`, `was` | Errors, Warnings, Host Kinds. Saves Nothing | |
+| POST `/api/preview` | `post`, `was` | Builds The Site With This Post Into `data/preview/`; Answers Its Address On Port 4702. Publishes Nothing. Before That It Asks The Port A Fresh Question Which Only This Panel's Own Server Can Answer (`X-Look`, `lookOpen()`) | 400 Bad Slug Or Mistakes; 409 Another Program Sits On Port 4702: No Address Is Given And Nothing Is Built |
+| POST `/api/save` | `post`, `was`, `rev`, `change`, `to` | Saves; Keeps The Old File In History. Answers The New `rev`. `to` Counts When A Post That Was Published Becomes Or Stays A Draft: The Page Its Old Address Leads To, `""` For None, Left Out: As It Is (Section 4, `redirects.json`) | 409 Changed Elsewhere; 400: Text Would Be Cut, Bad Slug, Slug Taken, Slug Of A Once Published Post Changed, Errors In A Published Post, A Fact Changed On A Published Post Without `change`, `change` Over 300 Characters, `to` Is No Page An Old Address May Lead To, Or The Post Is Published Or Never Was |
+| POST `/api/trash` | `slug`, `to` | Moves The Post To The Trash; `to` As In `save` | 400 Not Found, Or `to` As In `save` |
+| GET `/api/trash` | | Newest 60 Removed Posts And 60 Removed Groups Of Vacancies | |
+| POST `/api/trash-restore` | `kind` (`posts` Or `vacancies`), `file` | Puts It Back. A Post Published Before Comes Back As A Draft If It Lay There For More Than A Day; One That Comes Back Published Takes Its Address Back. Of A Group, Rows Whose `id` Is In The List Again Stay In The Trash | 409 Gone, Or Address Taken; 400 Bad Name Or List Full |
 
-Facts on a published post are dates, other dates, the `tentative` marks, fees and fee note, age, number of posts, qualifications, links, tables and `cancelled` (`FACTS`). A missing field against an empty one, empty cells at the end of a row and another order of ticks are no change (`bare`).
+Facts On A Published Post Are Dates, Other Dates, The `tentative` Marks, Fees And Fee Note, Age, Number Of Posts, Qualifications, Links, Tables And `cancelled` (`FACTS`). A Missing Field Against An Empty One, Empty Cells At The End Of A Row And Another Order Of Ticks Are No Change (`bare`).
 
-Two parts of the answer of `GET /api/today`:
+Two Parts Of The Answer Of `GET /api/today`:
 
 | Part | Fields |
 |---|---|
-| `trouble` (`backupTrouble()` in `admin/store.mjs`) | `own`: the backup here failed; `second`: the second folder was there and could not be written; `late`: no new copy seen there for more than 8 days, no fault. Empty text means nothing to say |
-| `online` (`online` in `admin/server.mjs`, from `data/releases.jsonl`) | `sent` (`at`, `pages`, `posts`) or `null`; `check` (`at`, `ok`, `bad`, `looked`, `before`: older than the last sending, `trial`: the trial address or empty) or `null`; `due`: no good check of the real address since the last sending; `passed`: the real address has passed a check at least once, ever; `trialOk`: it has not, and the last check of the trial address since the sending was good. A failed check of the real address does not end `trialOk`. While `passed` is `false` the page names both ways, the trial command and the button |
+| `trouble` (`backupTrouble()` In `admin/store.mjs`) | `own`: The Backup Here Failed; `second`: The Second Folder Was There And Could Not Be Written; `late`: No New Copy Seen There For More Than 8 Days, No Fault. Empty Text Means Nothing To Say |
+| `online` (`online` In `admin/server.mjs`, From `data/releases.jsonl`) | `sent` (`at`, `pages`, `posts`) Or `null`; `check` (`at`, `ok`, `bad`, `looked`, `before`: Older Than The Last Sending, `trial`: The Trial Address Or Empty) Or `null`; `due`: No Good Check Of The Real Address Since The Last Sending; `passed`: The Real Address Has Passed A Check At Least Once, Ever; `trialOk`: It Has Not, And The Last Check Of The Trial Address Since The Sending Was Good. A Failed Check Of The Real Address Does Not End `trialOk`. While `passed` Is `false` The Page Names Both Ways, The Trial Command And The Button |
 
 **Vacancies**
 
-| Method and path | Body | What it does | Own errors |
+| Method And Path | Body | What It Does | Own Errors |
 |---|---|---|---|
-| GET `/api/vacancies` | | All rows with `rev`, errors, warnings; `over` | 400 damaged file |
-| POST `/api/vacancy-check` | `row`, `id`, `rev` | Errors, warnings, proposed `id` | |
-| POST `/api/vacancy-save` | `row`, `id`, `rev` | Adds (no `id` and `rev`) or replaces a row | 400 mistakes, same vacancy already there, or list full; 409 changed elsewhere |
-| POST `/api/vacancy-mark` | `id`, `rev`, `what`: `hide`, `show`, `checked` | Small change. `hide` works even on a row with mistakes | 400; 409 |
-| POST `/api/vacancy-delete` | `id`, `rev` | Removes a row; a copy goes to the trash | 409 |
-| POST `/api/vacancy-clear` | `rev` (the `over` value) | Backup, then removes all rows past their date | 409 |
-| POST `/api/vacancy-export` | `ids`, or nothing for all | The rows as CSV text | |
-| POST `/api/vacancy-import-check` | `text` | Compares a table with the list: each line is `new`, `change`, `same`, `twin` (looks like one we have) or `bad`. `hosts` names the site of `notice` and of `apply` for every new line, for an old one only of an address that changes: `what`, `host` ('' = no address), `kind` `gov`, `listed` or `null` = neither official nor on the checked list; the screen marks that one red and shows all lines. Answers `mark`. Writes nothing | 400 table not readable or over 1000 lines |
-| POST `/api/vacancy-import` | `text`, `mark`, `change`, `twins` (line numbers) | Compares again, makes a backup, adds the new lines and the named twins; changes rows only with `change: true` | 409 list changed since the check; 400 nothing to do |
-| POST `/api/vacancy-bulk-check` | `keys` (`id`, `rev`; up to 1000), `set` | Shows what the step would do, first 200 rows | 400; 409 |
-| POST `/api/vacancy-bulk` | the same and `sure`, the number of rows | Backup, then all rows or none | 400 wrong number or a row with a mistake; 409 |
-| POST `/api/vacancy-undo` | `file` (the `was` value of the bulk answer) | Takes a bulk change back; rows changed again since stay as they are | 409; 400 |
-| GET `/api/notices` | | New notices of the district sites: `items`, `running`, `on`, `all`, `read`, `never`, `trouble` (why which sites were not read), `missing`. Links are checked again here with `safeLinks()`; others are only counted (`strange`) | `off: true` without `district-sites.json` |
-| POST `/api/notices-find` | | Starts `tools/find-notices.mjs` and does not wait. `started: false` when one runs already | 400 |
-| POST `/api/notices-mark` | `ids`, `done` | Puts notices aside or takes them back. Never touches the vacancies | 409 none of them is kept any more |
-| POST `/api/notices-auto` | `on` | Once a day by itself, or only by the button | |
+| GET `/api/vacancies` | | All Rows With `rev`, Errors, Warnings; `over` | 400 Damaged File |
+| POST `/api/vacancy-check` | `row`, `id`, `rev` | Errors, Warnings, Proposed `id` | |
+| POST `/api/vacancy-save` | `row`, `id`, `rev` | Adds (No `id` And `rev`) Or Replaces A Row | 400 Mistakes, Same Vacancy Already There, Or List Full; 409 Changed Elsewhere |
+| POST `/api/vacancy-mark` | `id`, `rev`, `what`: `hide`, `show`, `checked` | Small Change. `hide` Works Even On A Row With Mistakes | 400; 409 |
+| POST `/api/vacancy-delete` | `id`, `rev` | Removes A Row; A Copy Goes To The Trash | 409 |
+| POST `/api/vacancy-clear` | `rev` (The `over` Value) | Backup, Then Removes All Rows Past Their Date | 409 |
+| POST `/api/vacancy-export` | `ids`, Or Nothing For All | The Rows As CSV Text | |
+| POST `/api/vacancy-import-check` | `text` | Compares A Table With The List: Each Line Is `new`, `change`, `same`, `twin` (Looks Like One We Have) Or `bad`. `hosts` Names The Site Of `notice` And Of `apply` For Every New Line, For An Old One Only Of An Address That Changes: `what`, `host` ('' = No Address), `kind` `gov`, `listed` Or `null` = Neither Official Nor On The Checked List; The Screen Marks That One Red And Shows All Lines. Answers `mark`. Writes Nothing | 400 Table Not Readable Or Over 1000 Lines |
+| POST `/api/vacancy-import` | `text`, `mark`, `change`, `twins` (Line Numbers) | Compares Again, Makes A Backup, Adds The New Lines And The Named Twins; Changes Rows Only With `change: true` | 409 List Changed Since The Check; 400 Nothing To Do |
+| POST `/api/vacancy-bulk-check` | `keys` (`id`, `rev`; Up To 1000), `set` | Shows What The Step Would Do, First 200 Rows | 400; 409 |
+| POST `/api/vacancy-bulk` | The Same And `sure`, The Number Of Rows | Backup, Then All Rows Or None | 400 Wrong Number Or A Row With A Mistake; 409 |
+| POST `/api/vacancy-undo` | `file` (The `was` Value Of The Bulk Answer) | Takes A Bulk Change Back; Rows Changed Again Since Stay As They Are | 409; 400 |
+| GET `/api/notices` | | New Notices Of The District Sites: `items`, `running`, `on`, `all`, `read`, `never`, `trouble` (Why Which Sites Were Not Read), `missing`. Links Are Checked Again Here With `safeLinks()`; Others Are Only Counted (`strange`) | `off: true` Without `district-sites.json` |
+| POST `/api/notices-find` | | Starts `tools/find-notices.mjs` And Does Not Wait. `started: false` When One Runs Already | 400 |
+| POST `/api/notices-mark` | `ids`, `done` | Puts Notices Aside Or Takes Them Back. Never Touches The Vacancies | 409 None Of Them Is Kept Any More |
+| POST `/api/notices-auto` | `on` | Once A Day By Itself, Or Only By The Button | |
 
-`set.what` is `field`, `hide`, `show` or `delete`. `field` takes `set.field` and `set.value` for `applyEnd`, `applyStart`, `state`, `level`, `place`, `kind`, `mode` or `note` (`BULK`). "Compared today" is not offered for many rows, because each notice has to be opened. A bulk removal is taken back through the trash.
+`set.what` Is `field`, `hide`, `show` Or `delete`. `field` Takes `set.field` And `set.value` For `applyEnd`, `applyStart`, `state`, `level`, `place`, `kind`, `mode` Or `note` (`BULK`). "Checked Today" Is Not Offered For Many Rows, Because Each Notice Has To Be Opened. A Bulk Removal Is Taken Back Through The Trash.
 
-**Site, settings, sending**
+**Site, Settings, Sending**
 
-| Method and path | Body | What it does | Own errors |
+| Method And Path | Body | What It Does | Own Errors |
 |---|---|---|---|
-| POST `/api/build` | | Builds `dist/`. Builds and publishing run one after another | `ok: false` with output |
-| POST `/api/backup` | | Makes a backup, also in the second folder if set. Answers `name`, `files`, `second` (words for the owner), `away`: `true` when the second folder is not there now, `problem`: empty unless something went wrong; a folder that is away is no problem | 400 the backup here could not be made |
-| POST `/api/domain` | `domain`, `note` | Adds an official site. Answers `domains` | 400 bad address, shared ending, host where anybody can publish, or note under 5 characters |
-| POST `/api/domain-remove` | `domain` | Makes a backup, then takes the site out of the list. Answers `domains` and `gone`, the entry removed | 404 not in the list; 409 a link or source of a published post, or an open vacancy, still needs it; the message names them (`needs`). Drafts and hidden rows do not count |
-| POST `/api/settings` | `site`, `prefs` | Saves settings, see section 4. Answers `away`: `true` when the second folder is not there now | 400 per field, also for emptying `name`, `nameEn`, `ownerName` or `city` once filled, and for a second folder that is in the network, not a full address, or inside the project (`badPlace` in `admin/store.mjs`); nothing is written then |
-| POST `/api/telegram-token` | `token` | Stores it encrypted; empty removes it | 400 |
-| POST `/api/telegram` | `slug`, `text` (cut at 3500), `again` | Sends a message about a published post. 15 s limit | 409 the same message was sent before, unless `again` is `true`; 400; 502 Telegram refused or not reached |
-| POST `/api/publish` | `send`, `accept` | Production build and scan; sends if `send` is `true` | `ok: false`; `ask: true` with `key` means the owner must confirm |
-| POST `/api/check-live` | | Compares the online site with what was sent | `ok: false` with output |
-| POST `/api/check-links` | | Opens outside links | `ok: false` with output |
-| POST `/api/password` | `old`, `fresh`, `code` (one-time or recovery) | New password; ends all sessions, returns a new one. A weak new password, or one equal to `old`, is refused before the code is used up. Failures count as failed logins; at the fifth all sessions end (`changePassword`, `prove`) | 400, also while locked |
-| GET `/api/audit` | | Last 150 log lines, `ok` (log is unbroken), `cut` (the end does not fit the mark), `fresh` (breaks the owner was not told yet), `old` (breaks he was told at a login) | |
+| POST `/api/build` | | Builds `dist/`. Builds And Publishing Run One After Another | `ok: false` With Output |
+| POST `/api/backup` | | Makes A Backup, Also In The Second Folder If Set. Answers `name`, `files`, `second` (Words For The Owner), `away`: `true` When The Second Folder Is Not There Now, `problem`: Empty Unless Something Went Wrong; A Folder That Is Away Is No Problem | 400 The Backup Here Could Not Be Made |
+| POST `/api/domain` | `domain`, `note` | Adds An Official Site. Answers `domains` | 400 Bad Address, Shared Ending, Host Where Anybody Can Publish, Or Note Under 5 Characters |
+| POST `/api/domain-remove` | `domain` | Makes A Backup, Then Takes The Site Out Of The List. Answers `domains` And `gone`, The Entry Removed | 404 Not In The List; 409 A Link Or Source Of A Published Post, Or An Open Vacancy, Still Needs It; The Message Names Them (`needs`). Drafts And Hidden Rows Do Not Count |
+| POST `/api/settings` | `site`, `prefs` | Saves Settings, See Section 4. Answers `away`: `true` When The Second Folder Is Not There Now | 400 Per Field, Also For Emptying `name`, `ownerName` Or `city` Once Filled, And For A Second Folder That Is In The Network, Not A Full Address, Or Inside The Project (`badPlace` In `admin/store.mjs`); Nothing Is Written Then |
+| POST `/api/telegram-token` | `token` | Stores It Encrypted; Empty Removes It | 400 |
+| POST `/api/telegram` | `slug`, `text` (Cut At 3500), `again` | Sends A Message About A Published Post. 15 S Limit | 409 The Same Message Was Sent Before, Unless `again` Is `true`; 400; 502 Telegram Refused Or Not Reached |
+| POST `/api/publish` | `send`, `accept` | Production Build And Scan; Sends If `send` Is `true` | `ok: false`; `ask: true` With `key` Means The Owner Must Confirm |
+| POST `/api/check-live` | | Compares The Online Site With What Was Sent | `ok: false` With Output |
+| POST `/api/check-links` | | Opens Outside Links | `ok: false` With Output |
+| POST `/api/password` | `old`, `fresh`, `code` (One-Time Or Recovery) | New Password; Ends All Sessions, Returns A New One. A Weak New Password, Or One Equal To `old`, Is Refused Before The Code Is Used Up. Failures Count As Failed Logins; At The Fifth All Sessions End (`changePassword`, `prove`) | 400, Also While Locked |
+| GET `/api/audit` | | Last 150 Log Lines, `ok` (Log Is Unbroken), `cut` (The End Does Not Fit The Mark), `fresh` (Breaks The Owner Was Not Told Yet), `old` (Breaks He Was Told At A Login) | |
 
-A failed build, publish or check still answers 200: read `ok`, not the status.
+A Failed Build, Publish Or Check Still Answers 200: Read `ok`, Not The Status.
 
-### Concurrency and repeats
+### Concurrency And Repeats
 
-- **Vacancies:** `rev` is a fingerprint of the row as it was shown. If it no longer matches, nothing is written (`vacAt()`, `manyVacancies()` in `admin/store.mjs`). `mark` is the same for the whole list.
-- **Posts:** `rev` is a fingerprint of the file. The panel always sends it; a request that leaves it out is not checked.
-- **Repeating a request:** a new vacancy equal in name, organisation, notice, state, place and last date is refused; one with only the same name and organisation gives a warning (`vet`). Saving a new post twice is refused because the slug is taken. The same Telegram message needs `again`. There are no idempotency keys.
+- **Vacancies:** `rev` Is A Fingerprint Of The Row As It Was Shown. If It No Longer Matches, Nothing Is Written (`vacAt()`, `manyVacancies()` In `admin/store.mjs`). `mark` Is The Same For The Whole List.
+- **Posts:** `rev` Is A Fingerprint Of The File. The Panel Always Sends It; A Request That Leaves It Out Is Not Checked.
+- **Repeating A Request:** A New Vacancy Equal In Name, Organisation, Notice, State, Place And Last Date Is Refused; One With Only The Same Name And Organisation Gives A Warning (`vet`). Saving A New Post Twice Is Refused Because The Slug Is Taken. The Same Telegram Message Needs `again`. There Are No Idempotency Keys.
 
 ### Roles
 
-One login with all rights. Editor, author and reader roles, account suspension and a user list are **not built**, because there is one owner and the panel is not online.
+One Login With All Rights. Editor, Author And Reader Roles, Account Suspension And A User List Are **Not Built**, Because There Is One Owner And The Panel Is Not Online.
 
-## 6. Files the site publishes for browsers
+## 6. Files The Site Publishes For Browsers
 
-All are static, read-only and public. No route accepts data from readers. The full list of allowed file names is in `FILE` in `src/lib/strict.mjs`.
+All Are Static, Read-Only And Public. No Route Accepts Data From Readers. The Full List Of Allowed File Names Is In `FILE` In `src/lib/strict.mjs`.
 
 ### `/assets/bharti.<hash>.json`
 
-The open vacancies, one column per field: `{"i": [ids], "t": [titles], ...}`, every column as long as `i`, an empty place is `""`. This packs a quarter smaller than one object per row. Made by `packed()` in `src/templates/parts.mjs` and `toColumns()` in `src/lib/vacancies.mjs`, turned back into rows by `rowsOf` in `src/assets/lookup.js` (reader) and `fromColumns()` (scan, tests), checked by `vacancyFile()` in `src/lib/strict.mjs`. The name changes with the content; pages give it in `data-src`.
+The Open Vacancies, One Column Per Field: `{"i": [ids], "t": [titles], ...}`, Every Column As Long As `i`, An Empty Place Is `""`. This Packs A Quarter Smaller Than One Object Per Row. Made By `packed()` In `src/templates/parts.mjs` And `toColumns()` In `src/lib/vacancies.mjs`, Turned Back Into Rows By `rowsOf` In `src/assets/lookup.js` (Reader) And `fromColumns()` (Scan, Tests), Checked By `vacancyFile()` In `src/lib/strict.mjs`. The Name Changes With The Content; Pages Give It In `data-src`.
 
 | Key | Meaning | Key | Meaning |
 |---|---|---|---|
-| `i` | id | `u` | notice address |
-| `t` | short Hindi title | `a` | apply address |
-| `o` | who, in Hindi, with the place | `m` | mode |
-| `s` | state | `w` | note, in Hindi |
-| `l` | level | `d` | advertisement number |
-| `k` | kind, or `admission` | `g` | our own page, if any |
-| `q` | qualifications, list | `p` | id of the row that a post replaced |
-| `n` | posts, 0 if unknown | `c` | checked on |
-| `b`, `e` | first and last date | `x` | the body in English, empty when the name says it already, then a bar and the Hindi name (second line of the row); `t` is the English name; `f` only for the search: the other names of a vacancy with a full post |
-| `h` | 1 if the owner compared it | | |
+| `i` | Id | `u` | Notice Address |
+| `t` | Short Title | `a` | Apply Address |
+| `o` | Who, With The Place | `m` | Mode |
+| `s` | State | `w` | Note |
+| `l` | Level | `d` | Advertisement Number |
+| `k` | Kind, Or `admission` | `g` | Our Own Page, If Any |
+| `q` | Qualifications, List | `p` | Id Of The Row That A Post Replaced |
+| `n` | Posts, 0 If Unknown | `c` | Checked On |
+| `b`, `e` | First And Last Date | `f` | Only For The Search: The Other Names Of A Vacancy With A Full Post |
+| `h` | 1 If The Owner Compared It | | |
 
-A new key must also go into `COLUMNS` in `src/lib/vacancies.mjs` and `ROW` in `src/lib/strict.mjs`, or it does not reach the reader and publishing stops.
-
-### `/assets/shart.<hash>.json`
-
-The remarks in English: `{"<id>": "<text>"}`, only rows without a page of their own that have one. Kept apart so that the lists do not get heavier: `app.js` fetches it once, when the first vacancy is opened (`inEnglish()`); pages with rows name it in `data-en` of `#said`. Without the file, or for a row without English, the sheet says that the conditions are in Hindi. Checked by `remarkFile()` in `src/lib/strict.mjs`: plain text up to 330 letters, no address.
+A New Key Must Also Go Into `COLUMNS` In `src/lib/vacancies.mjs` And `ROW` In `src/lib/strict.mjs`, Or It Does Not Reach The Reader And Publishing Stops.
 
 ### `/search-index.json`
 
-Up to 6000 published posts, newest first (`build()`).
+Up To 6000 Published Posts, Newest First (`build()`).
 
 | Key | Meaning | Key | Meaning |
 |---|---|---|---|
-| `s` | slug | `a` | `[minimum age, maximum age]`, `null` if unknown; `y`: the upper limit stands only in words, and the finder says so |
-| `t` | title | `o` | age counted on |
-| `o2` | organisation | `m` | date for the maximum age, if different |
-| `k` | more words for search | `b`, `bt` | form opens; date is tentative |
-| `c` | type | `e`, `l` | last date; date is tentative |
-| `r` | state | `x` | cancelled |
-| `q` | qualifications | `u` | updated on |
+| `s` | Slug | `a` | `[minimum age, maximum age]`, `null` If Unknown; `y`: The Upper Limit Stands Only In Words, And The Finder Says So |
+| `t` | Title | `o` | Age Counted On |
+| `o2` | Organisation | `m` | Date For The Maximum Age, If Different |
+| `k` | More Words For Search | `b`, `bt` | Form Opens; Date Is Tentative |
+| `c` | Type | `e`, `l` | Last Date; Date Is Tentative |
+| `r` | State | `x` | Cancelled |
+| `q` | Qualifications | `u` | Updated On |
 
-The browser gives up on either file after 25 s and offers a retry (`read`, `failed` in `src/assets/lookup.js`).
+The Browser Gives Up On Either File After 25 S And Offers A Retry (`read`, `failed` In `src/assets/lookup.js`).
 
-### Other files
+### Other Files
 
-Made by `build()` unless another file is named.
-
-| Path | Content |
-|---|---|
-| `/feed.xml` | RSS, newest 40 posts |
-| `/sitemap.xml` | Pages open to search engines. Above 5000 addresses it becomes an index of `sitemap-1.xml` and so on |
-| `/robots.txt` | Allows search engines; refuses AI training robots if `blockAiTraining` is on |
-| `/ads.txt` | Only with live ads |
-| `/.well-known/security.txt` | Only when the security e-mail is filled; expires 330 days after the build |
-| `/site.webmanifest`, icons, `/og.png`, `/favicon.svg` | App name and pictures |
-| `/sw.js` | Offline copies. Never keeps `/mere-liye/`, `/tools/`, `/search/`; shows `/offline/` instead when there is no connection (`src/assets/sw.js`) |
-| `/speculation.json` | Which pages a browser may load early (`SPECULATION` in `src/lib/headers.mjs`) |
-| `/assets/*.js`, `/assets/*.css` | Hash in the name; may be cached for a year (`cloudflareHeaders()`) |
-| `_headers`, `.htaccess` | Read by the host, not meant for readers. `_headers` also keeps the host's trial addresses out of search engines |
-| `_redirects` | Only if `redirects.json` has entries. Read by the host (`redirectText()`) |
-
-Kept in the reader's own browser and never sent: `saved` (posts), `fd-list` (vacancies) and `fd-seen` (the day of this visit and of the one before) in local storage (`src/assets/app.js`), `fd-filter` (state and qualification chosen last, `src/assets/list.js`), and the offline copies in the caches `pages-v5` and `help-v1` (`src/assets/sw.js`). Purpose and deletion: [data map](../05-Legal/04-data-ka-naksha.md).
-
-These files are not a promised public API: keys may change with any build.
-
-## 7. The `data/` folder
-
-Private. Not in git (`.gitignore`) and never published. Backups also go to the owner's second folder, the full copy to a USB stick.
+Made By `build()` Unless Another File Is Named.
 
 | Path | Content |
 |---|---|
-| `admin.json` | Login: password check value, encrypted secrets, hashed recovery codes, lockout (`createAuth()`). `admin.old-<time>.json` after a reset |
-| `panel-name.txt` | Random name of the panel address |
+| `/feed.xml` | RSS, Newest 40 Posts |
+| `/sitemap.xml` | Pages Open To Search Engines. Above 5000 Addresses It Becomes An Index Of `sitemap-1.xml` And So On |
+| `/robots.txt` | Allows Search Engines; Refuses AI Training Robots If `blockAiTraining` Is On |
+| `/ads.txt` | Only With Live Ads |
+| `/.well-known/security.txt` | Only When The Security E-Mail Is Filled; Expires 330 Days After The Build |
+| `/site.webmanifest`, Icons, `/og.png`, `/favicon.svg` | App Name And Pictures |
+| `/sw.js` | Offline Copies. Never Keeps `/mere-liye/`, `/tools/`, `/search/`; Shows `/offline/` Instead When There Is No Connection (`src/assets/sw.js`) |
+| `/speculation.json` | Which Pages A Browser May Load Early (`SPECULATION` In `src/lib/headers.mjs`) |
+| `/assets/*.js`, `/assets/*.css` | Hash In The Name; May Be Cached For A Year (`cloudflareHeaders()`) |
+| `_headers`, `.htaccess` | Read By The Host, Not Meant For Readers. `_headers` Also Keeps The Host's Trial Addresses Out Of Search Engines |
+| `_redirects` | Only If `redirects.json` Has Entries. Read By The Host (`redirectText()`) |
+
+Kept In The Reader's Own Browser And Never Sent: `saved` (Posts), `fd-list` (Vacancies) And `fd-seen` (The Day Of This Visit And Of The One Before) In Local Storage (`src/assets/app.js`), `fd-filter` (State And Qualification Chosen Last, `src/assets/list.js`), And The Offline Copies In The Caches `pages-v5` And `help-v1` (`src/assets/sw.js`). Purpose And Deletion: [Data Map](../05-Legal/04-data-ka-naksha.md).
+
+These Files Are Not A Promised Public API: Keys May Change With Any Build.
+
+## 7. The `data/` Folder
+
+Private. Not In Git (`.gitignore`) And Never Published. Backups Also Go To The Owner's Second Folder, The Full Copy To A USB Stick.
+
+| Path | Content |
+|---|---|
+| `admin.json` | Login: Password Check Value, Encrypted Secrets, Hashed Recovery Codes, Lockout (`createAuth()`). `admin.old-<time>.json` After A Reset |
+| `panel-name.txt` | Random Name Of The Panel Address |
 | `prefs.json` | `backupDir`, `telegramChat` (`POST settings`) |
-| `history/<slug>/<time>.json` | Post as it was before each save. The panel lists the newest 50 (`versions`); older ones stay on disk |
-| `history/_redirects/<time>.json` | `redirects.json` as it was before each change by the panel (`saveMoves`) |
-| `history/_vacancies/`, `trash/_vacancies/` | Rows before a change, and removed rows. After a bulk change, `many.<time>.json` also holds the new fingerprints in `after`, which undo needs (`vacAside()`) |
-| `trash/<slug>.<time>.json` | Removed posts. Never emptied automatically; restoring one takes it out |
-| `backups/backup-<time>.json` | All of `content/`, `site.config.json`, `official-domains.json` and `ask-first.json` (`LISTS` in `admin/store.mjs`), with a SHA-256 value. An older backup without `ask-first.json` leaves the present one when it is restored. Keeps the newest 20, plus the first of each day for 60 days that have one (`backup`). In the second folder nothing is removed |
-| `backups/audit-<time>.jsonl` | The activity log as it was at that backup, also in the second folder; removed together with its backup (`logOf`). A restore never puts it back: an older log in the place of today's would itself be a cut. It names posts, sites and files, never a password, code or token. Test `admin`: "the activity log lies beside every backup" |
-| `backup-last.json` | Last backup: `at`, `own` (what went wrong here), and for the second folder `dir`, `since` (day it was first asked about), `reached` (day of the newest copy seen there), `second`, `failedOn` (last failure and its day). Days in the future are not believed. The full copy writes `reached` too. `secondNow`, `copyNote` in `admin/store.mjs` |
-| `audit.jsonl` | One line per action: `at`, `action`, `detail`, `p` (previous fingerprint), `h`. A changed or removed line shows (`log`, `audit`). See "Breaks in the log" below |
-| `posts-seen.json` | Fingerprint of each file as the panel wrote it (`mark`) |
-| `published.json` | What was last prepared or sent: outside sites, page count, settings, fingerprints of programs and posts, for the questions before the next one; `sent` holds the same for the last real sending (`remember` in `tools/publish.mjs`) |
-| `sent.json` | The last real sending: `at`, `commit`, and for each file its SHA-256 and git fingerprint. The live check compares with this (`publish()`, `checkLive()`) |
-| `releases.jsonl` | One line per sending: `at`, `what`, `url`, `commit`, `pages`, `posts`, `open`, `code`, `node`. Once the file exists, each live check adds `at`, `what`, `url`, `ok`, `looked`, `bad` |
-| `opener.json` | Marks of the openers that full copies have put on a stick, `mark` and `on`, the last 60. Without it the next copy cannot say whether the program on the stick was changed (`openerChanged()`) |
-| `moves-led.json` | Per post that went: the old addresses that led to it, so that they lead there again when it comes back, in the order in which the posts went (`led()`, `saveLed()`) |
-| `tests.json` | Written by `tools/run-tests.mjs` when every test passed: `at`, `pass`, `code`, `tests`. `code` is the fingerprint of the programs, `tests` that of the tests (`tools/mark.mjs`); if the program changed and this does not match it, preparing asks and sending stops (`codeMark()`) |
-| `telegram-sent.json` | Fingerprint and day of the last 500 messages sent |
-| `preview/`, `preview.build-files.json` | The last draft that was looked at |
-| `links.json`, `links-last.json` | Last result for each outside link; summary of the last run (`checkLinks()`) |
-| `notices.json` | Written only by `tools/find-notices.mjs`. `sites`: per host the last reading, why it failed, its lists (searched anew every 7 days), robots.txt, and fingerprints of the notices seen (kept 200 days, at most 8000). `items`: new notices, kept until 30 days after the site takes them down, or 60 days where it names no day, at most 300 per site and 4000 in all; `last`: the last round and what the owner should know of it; `on`: the last round over all sites |
-| `notices.json.kharab` | A memory that could not be read, put aside by the next round |
-| `notices-seen.json` | Written only by the panel (`admin/notices.mjs`): notices put aside, and whether the daily round is on |
-| `notices.lock` | While a round runs: process number, start, progress |
-| `opened-<time>/`, `before-restore-<time>/` | Made by a restore (`restore()`) |
+| `history/<slug>/<time>.json` | Post As It Was Before Each Save. The Panel Lists The Newest 50 (`versions`); Older Ones Stay On Disk |
+| `history/_redirects/<time>.json` | `redirects.json` As It Was Before Each Change By The Panel (`saveMoves`) |
+| `history/_vacancies/`, `trash/_vacancies/` | Rows Before A Change, And Removed Rows. After A Bulk Change, `many.<time>.json` Also Holds The New Fingerprints In `after`, Which Undo Needs (`vacAside()`) |
+| `trash/<slug>.<time>.json` | Removed Posts. Never Emptied Automatically; Restoring One Takes It Out |
+| `backups/backup-<time>.json` | All Of `content/`, `site.config.json`, `official-domains.json` And `ask-first.json` (`LISTS` In `admin/store.mjs`), With A SHA-256 Value. An Older Backup Without `ask-first.json` Leaves The Present One When It Is Restored. Keeps The Newest 20, Plus The First Of Each Day For 60 Days That Have One (`backup`). In The Second Folder Nothing Is Removed |
+| `backups/audit-<time>.jsonl` | The Activity Log As It Was At That Backup, Also In The Second Folder; Removed Together With Its Backup (`logOf`). A Restore Never Puts It Back: An Older Log In The Place Of Today's Would Itself Be A Cut. It Names Posts, Sites And Files, Never A Password, Code Or Token. Test `admin`: "The Activity Log Lies Beside Every Backup" |
+| `backup-last.json` | Last Backup: `at`, `own` (What Went Wrong Here), And For The Second Folder `dir`, `since` (Day It Was First Asked About), `reached` (Day Of The Newest Copy Seen There), `second`, `failedOn` (Last Failure And Its Day). Days In The Future Are Not Believed. The Full Copy Writes `reached` Too. `secondNow`, `copyNote` In `admin/store.mjs` |
+| `audit.jsonl` | One Line Per Action: `at`, `action`, `detail`, `p` (Previous Fingerprint), `h`. A Changed Or Removed Line Shows (`log`, `audit`). See "Breaks In The Log" Below |
+| `posts-seen.json` | Fingerprint Of Each File As The Panel Wrote It (`mark`) |
+| `published.json` | What Was Last Prepared Or Sent: Outside Sites, Page Count, Settings, Fingerprints Of Programs And Posts, For The Questions Before The Next One; `sent` Holds The Same For The Last Real Sending (`remember` In `tools/publish.mjs`) |
+| `sent.json` | The Last Real Sending: `at`, `commit`, And For Each File Its SHA-256 And Git Fingerprint. The Live Check Compares With This (`publish()`, `checkLive()`) |
+| `releases.jsonl` | One Line Per Sending: `at`, `what`, `url`, `commit`, `pages`, `posts`, `open`, `code`, `node`. Once The File Exists, Each Live Check Adds `at`, `what`, `url`, `ok`, `looked`, `bad` |
+| `opener.json` | Marks Of The Openers That Full Copies Have Put On A Stick, `mark` And `on`, The Last 60. Without It The Next Copy Cannot Say Whether The Program On The Stick Was Changed (`openerChanged()`) |
+| `moves-led.json` | Per Post That Went: The Old Addresses That Led To It, So That They Lead There Again When It Comes Back, In The Order In Which The Posts Went (`led()`, `saveLed()`) |
+| `tests.json` | Written By `tools/run-tests.mjs` When Every Test Passed: `at`, `pass`, `code`, `tests`. `code` Is The Fingerprint Of The Programs, `tests` That Of The Tests (`tools/mark.mjs`); If The Program Changed And This Does Not Match It, Preparing Asks And Sending Stops (`codeMark()`) |
+| `telegram-sent.json` | Fingerprint And Day Of The Last 500 Messages Sent |
+| `preview/`, `preview.build-files.json` | The Last Draft That Was Looked At |
+| `links.json`, `links-last.json` | Last Result For Each Outside Link; Summary Of The Last Run (`checkLinks()`) |
+| `notices.json` | Written Only By `tools/find-notices.mjs`. `sites`: Per Host The Last Reading, Why It Failed, Its Lists (Searched Anew Every 7 Days), robots.txt, And Fingerprints Of The Notices Seen (Kept 200 Days, At Most 8000). `items`: New Notices, Kept Until 30 Days After The Site Takes Them Down, Or 60 Days Where It Names No Day, At Most 300 Per Site And 4000 In All; `last`: The Last Round And What The Owner Should Know Of It; `on`: The Last Round Over All Sites |
+| `notices.json.kharab` | A Memory That Could Not Be Read, Put Aside By The Next Round |
+| `notices-seen.json` | Written Only By The Panel (`admin/notices.mjs`): Notices Put Aside, And Whether The Daily Round Is On |
+| `notices.lock` | While A Round Runs: Process Number, Start, Progress |
+| `opened-<time>/`, `before-restore-<time>/` | Made By A Restore (`restore()`) |
 
-**Breaks in the log.** A break is a place where a line does not follow the one before it, or a last line that no longer fits the mark in the login file. It is named by the two lines it lies between, so any further change beside it gives it another name. A login that finds a name it does not know warns: a line "चेतावनी" in the log with the place, and a `notice` on the screen. The name goes into the encrypted login file, behind the mark, with the next request of that browser; an answer that never arrived is given again. From then on a login only notes "पहले बताई हुई टूट … वैसी ही है". Who can write into the log alone cannot make a break known, nor hide one behind another. At most 200 names are kept; a log with more breaks warns at every login (`settle`, `anchor` in `admin/server.mjs`). Tests `admin`: "a break in the log is warned about once", "nobody can hide a break". Not covered: login file and log both put back to an older state together.
+**Breaks In The Log.** A Break Is A Place Where A Line Does Not Follow The One Before It, Or A Last Line That No Longer Fits The Mark In The Login File. It Is Named By The Two Lines It Lies Between, So Any Further Change Beside It Gives It Another Name. A Login That Finds A Name It Does Not Know Warns: A Line "Warning" In The Log With The Place, And A `notice` On The Screen. The Name Goes Into The Encrypted Login File, Behind The Mark, With The Next Request Of That Browser; An Answer That Never Arrived Is Given Again. From Then On A Login Only Notes "The Break Reported Before … Is Still The Same". Who Can Write Into The Log Alone Cannot Make A Break Known, Nor Hide One Behind Another. At Most 200 Names Are Kept; A Log With More Breaks Warns At Every Login (`settle`, `anchor` In `admin/server.mjs`). Tests `admin`: "A Break In The Log Is Warned About Once", "Nobody Can Hide A Break". Not Covered: Login File And Log Both Put Back To An Older State Together.
 
-Backups do not hold `data/` itself, so the login, history and trash are not in them; a copy of the log lies beside them. They are not encrypted, also not in the second folder. The full copy (`tools/full-copy.mjs`, file `formdarpan-<date>.copy`) is one encrypted file with the git history, the newest backup, the log, `releases.jsonl` and the programs and text files of `08-Khoj/` (which is not in git), also without the login; the newest 8 are kept. The password is not stored anywhere. Times in names and in the log are UTC; dates in content are India dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
+Backups Do Not Hold `data/` Itself, So The Login, History And Trash Are Not In Them; A Copy Of The Log Lies Beside Them. They Are Not Encrypted, Also Not In The Second Folder. The Full Copy (`tools/full-copy.mjs`, File `formdarpan-<date>.copy`) Is One Encrypted File With The Git History, The Newest Backup, The Log, `releases.jsonl` And The Programs And Text Files Of `08-Khoj/` (Which Is Not In Git), Also Without The Login; The Newest 8 Are Kept. The Password Is Not Stored Anywhere. Times In Names And In The Log Are UTC; Dates In Content Are India Dates. Restoring: [06-Security/04-backup-aur-wapsi.md](../06-Security/04-backup-aur-wapsi.md).
 
-Not in this folder: half-written work of a post or a vacancy lies in the owner's browser (`localStorage`, key `adhura-kaam`, only under the panel's address) in case the power goes. It is removed after a successful save, when the owner answers "yes" to throwing the changes away, when the post goes to the trash, and at logout. Closing the page keeps it; the page "आज" then offers it. Test `vacancies-admin`: "screen: thrown away means gone".
+Not In This Folder: Half-Written Work Of A Post Or A Vacancy Lies In The Owner's Browser (`localStorage`, Key `adhura-kaam`, Only Under The Panel's Address) In Case The Power Goes. It Is Removed After A Successful Save, When The Owner Answers "Yes" To Throwing The Changes Away, When The Post Goes To The Trash, And At Logout. Closing The Page Keeps It; The Page "Today" Then Offers It. Test `vacancies-admin`: "Screen: Thrown Away Means Gone".
 
-No automatic deletion exists for history, trash or the log.
+No Automatic Deletion Exists For History, Trash Or The Log.
 
-## 8. Section 08 and 09 items that are not built
+## 8. Section 08 And 09 Items That Are Not Built
 
 | Item | Why |
 |---|---|
-| Users, roles, sessions table | One owner, no reader accounts |
-| Exams, attempts, results, payments | No mock tests and nothing sold |
-| Media library and uploads | Posts link to the original notice; the panel has no upload route. A table for Excel is sent as text and not kept |
-| Background queue | Builds and checks are started by the owner |
-| Notifications to readers | Only a Telegram channel message, sent by hand |
-| A page for all old addresses in the panel | The panel asks only when a published post goes (section 4). Without an answer its address gives 404 after publishing. Other entries of `content/pages/redirects.json` are written by hand |
-| Database alerts | No database |
-| OpenAPI file | This page is the inventory; the only client is the panel's own script |
+| Users, Roles, Sessions Table | One Owner, No Reader Accounts |
+| Exams, Attempts, Results, Payments | No Mock Tests And Nothing Sold |
+| Media Library And Uploads | Posts Link To The Original Notice; The Panel Has No Upload Route. A Table For Excel Is Sent As Text And Not Kept |
+| Background Queue | Builds And Checks Are Started By The Owner |
+| Notifications To Readers | Only A Telegram Channel Message, Sent By Hand |
+| A Page For All Old Addresses In The Panel | The Panel Asks Only When A Published Post Goes (Section 4). Without An Answer Its Address Gives 404 After Publishing. Other Entries Of `content/pages/redirects.json` Are Written By Hand |
+| Database Alerts | No Database |
+| OpenAPI File | This Page Is The Inventory; The Only Client Is The Panel's Own Script |
 
-## 9. Exam calendar
+## 9. Exam Calendar
 
-`content/exams.json` is `{ "v": 1, "items": [row] }`, up to 500 rows (`MAX_EXAMS` in `src/lib/exams.mjs`). Dates of coming exams that have no full post, or whose post does not say everything. No file is an empty list. `v` has its own count (`EXAMS_SHAPE`), apart from `SHAPE` in section 1; a file without it counts as 1, any other number is refused. Written by hand; the panel cannot edit it, but it refuses to take a listed site away that a coming exam needs (`needs`). Steps for the owner: [04-Updates/06](../04-Updates/06-exam-calendar.md). Fields: `cleanExam()`. Checks: `checkExam()`.
+`content/exams.json` Is `{ "v": 1, "items": [row] }`, Up To 500 Rows (`MAX_EXAMS` In `src/lib/exams.mjs`). Dates Of Coming Exams That Have No Full Post, Or Whose Post Does Not Say Everything. No File Is An Empty List. `v` Has Its Own Count (`EXAMS_SHAPE`), Apart From `SHAPE` In Section 1; A File Without It Counts As 1, Any Other Number Is Refused. Written By Hand; The Panel Cannot Edit It, But It Refuses To Take A Listed Site Away That A Coming Exam Needs (`needs`). Steps For The Owner: [04-Updates/06](../04-Updates/06-exam-calendar.md). Fields: `cleanExam()`. Checks: `checkExam()`.
 
-| Field | Type and limit | Rule |
+| Field | Type And Limit | Rule |
 |---|---|---|
-| `id` | slug | Required, unique. The jump address of the line is `#v-<id>` |
-| `exam` | text, 90 | Required. The name people search, in English letters; Hindi letters are an error. Shown first |
-| `examHi` | text, 120 | Required, with Hindi letters. Shown smaller below |
-| `org` | text, 120 | Required, Hindi name of the body |
-| `state` | key of `STATES` | Required |
-| `from` | date, or month `YYYY-MM` | Required. A month only when the official calendar names no day; the page then says "महीना तय, तारीख बाकी", or "महीना संभावित" where the notice is tentative |
-| `to` | date, month or empty | Last day, or last month ("May-June"). With a day in `from` and only a month here the last day is not known: the line stays until that month is over and says "से शुरू" (`openEnd()`). Not before `from`, not over 200 days after it |
-| `tentative` | `true` or `false` | Required, anything else is an error. Shown as "(संभावित)" |
-| `notice` | address, 900 | Required. The same rules as `notice` of a vacancy: `https://`, official or listed host, not on `UNSAFE`, no short link, no dead old address |
-| `noticeDate` | date or empty | Day printed on the notice. Not in the future; after `checkedOn` is a warning |
-| `checkedOn` | date | Required, not in the future. An exam that was already over on this day is an error: the year is wrong |
-| `post` | slug or empty | Our post about this exam. An unknown one gives a warning and the link to the notice |
-| `note` | text, 160 | One short sentence for readers with Hindi letters, or empty. One without is not shown, and the build says so |
+| `id` | Slug | Required, Unique. The Jump Address Of The Line Is `#v-<id>` |
+| `exam` | Text, 90 | Required. The Name People Search |
+| `org` | Text, 120 | Required, Name Of The Body |
+| `state` | Key Of `STATES` | Required |
+| `from` | Date, Or Month `YYYY-MM` | Required. A Month Only When The Official Calendar Names No Day; The Page Then Says "Month Fixed, Date Still To Come", Or "Month Tentative" Where The Notice Is Tentative |
+| `to` | Date, Month Or Empty | Last Day, Or Last Month ("May-June"). With A Day In `from` And Only A Month Here The Last Day Is Not Known: The Line Stays Until That Month Is Over And Says "Starts From" (`openEnd()`). Not Before `from`, Not Over 200 Days After It |
+| `tentative` | `true` Or `false` | Required, Anything Else Is An Error. Shown As "(Tentative)" |
+| `notice` | Address, 900 | Required. The Same Rules As `notice` Of A Vacancy: `https://`, Official Or Listed Host, Not On `UNSAFE`, No Short Link, No Dead Old Address |
+| `noticeDate` | Date Or Empty | Day Printed On The Notice. Not In The Future; After `checkedOn` Is A Warning |
+| `checkedOn` | Date | Required, Not In The Future. An Exam That Was Already Over On This Day Is An Error: The Year Is Wrong |
+| `post` | Slug Or Empty | Our Post About This Exam. An Unknown One Gives A Warning And The Link To The Notice |
+| `note` | Text, 160 | One Short Sentence For Readers, Or Empty |
 
-Differences to the vacancies: **a wrong row stops the build**, and all wrong rows are named with their `id`; a wrong vacancy is only left out. Too long text is an error, it is never cut. `from` more than two years ahead is an error.
+Differences To The Vacancies: **A Wrong Row Stops The Build**, And All Wrong Rows Are Named With Their `id`; A Wrong Vacancy Is Only Left Out. Too Long Text Is An Error, It Is Never Cut. `from` More Than Two Years Ahead Is An Error.
 
-- **Over.** `openExams()` drops a row at the build after its last day, or after its last month. A row that is over is still checked, except for its link. An exam that runs today stands under the present month.
-- **One line per exam.** `examLines()` joins the rows with the exams of our published posts (`dates.examDate`). A row belongs to a post when `post` names it, when `id` is the slug or the `exam` of the post, or when the post it names is about the same `exam`. Each post gives its day to the one row nearest in time, whatever the order of the file. Same day, or a day inside the month of the row: one line, linked to the post; the line goes after that day. Two months in a row may mean "for so long" or "some time in these", so the build tells the owner to write the first day and the last day or month when the exam goes on. Up to 30 days apart (`ONE_EXAM`): one of the two is out of date; the page shows the day of the post without the note of the row, or nothing when the post says that the exam is over, and the build warns every time. Farther apart: another stage (Mains, Tier 2); the row keeps its own day and the post has its own line. A row that names a post in force stays although an older post of the same exam was cancelled.
-- **Sites that want to be asked first** (`askFirst()`): their rows stay off the live site as vacancies do, with a warning.
-- `build()` makes the list once (`ctx.exams`), because the menu of every page asks whether it is empty. Page: `examPage()` in `src/templates/pages.mjs`. Hidden from search engines below three exams. `lastmod` in the site map is the newest `checkedOn`.
+- **Over.** `openExams()` Drops A Row At The Build After Its Last Day, Or After Its Last Month. A Row That Is Over Is Still Checked, Except For Its Link. An Exam That Runs Today Stands Under The Present Month.
+- **One Line Per Exam.** `examLines()` Joins The Rows With The Exams Of Our Published Posts (`dates.examDate`). A Row Belongs To A Post When `post` Names It, When `id` Is The Slug Or The `exam` Of The Post, Or When The Post It Names Is About The Same `exam`. Each Post Gives Its Day To The One Row Nearest In Time, Whatever The Order Of The File. Same Day, Or A Day Inside The Month Of The Row: One Line, Linked To The Post; The Line Goes After That Day. Two Months In A Row May Mean "For So Long" Or "Some Time In These", So The Build Tells The Owner To Write The First Day And The Last Day Or Month When The Exam Goes On. Up To 30 Days Apart (`ONE_EXAM`): One Of The Two Is Out Of Date; The Page Shows The Day Of The Post Without The Note Of The Row, Or Nothing When The Post Says That The Exam Is Over, And The Build Warns Every Time. Farther Apart: Another Stage (Mains, Tier 2); The Row Keeps Its Own Day And The Post Has Its Own Line. A Row That Names A Post In Force Stays Although An Older Post Of The Same Exam Was Cancelled.
+- **Sites That Want To Be Asked First** (`askFirst()`): Their Rows Stay Off The Live Site As Vacancies Do, With A Warning.
+- `build()` Makes The List Once (`ctx.exams`), Because The Menu Of Every Page Asks Whether It Is Empty. Page: `examPage()` In `src/templates/pages.mjs`. Hidden From Search Engines Below Three Exams. `lastmod` In The Site Map Is The Newest `checkedOn`.
 
-Tests: `exams`, and "exam calendar" in `realsite`.
+Tests: `exams`, And "Exam Calendar" In `realsite`.

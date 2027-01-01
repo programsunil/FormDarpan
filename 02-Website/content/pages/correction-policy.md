@@ -1,22 +1,18 @@
-# Correction Policy | गलती सुधार नीति
-> किसी Page में गलती मिले तो कैसे बताएँ और हम उसे कैसे सुधारते हैं।
+# Correction Policy
+> How to tell us about a mistake on a page and how we correct it.
 
-हम पूरी सावधानी रखते हैं, फिर भी गलती हो सकती है। विभाग भी तारीखें बदलते रहते हैं।
+We take full care, but mistakes can still happen. Departments also keep changing dates.
 
-## गलती कैसे बताएँ
+## How to report a mistake
 
-{{email}} पर Page का Link, गलत बात और सही जानकारी का आधिकारिक स्रोत भेजें।
+Send the link of the page, what is wrong and the official source of the right information to {{email}}.
 
-## हम क्या करते हैं
+## What we do
 
-1. तारीख, Fee, उम्र और Link की गलती सबसे पहले देखी जाती है।
-2. आधिकारिक Notice से मिलाकर Page सुधारा जाता है।
-3. पूरी पोस्ट में सुधार उसी Page के नीचे तारीख के साथ लिखा जाता है: क्या बदला और कब।
-4. पूरी पोस्ट की ज़रूरी बात चुपचाप नहीं बदली जाती।
-5. "सभी Jobs" वाली छोटी सूची में Last Date, पदों की गिनती, Qualification, Form का पता या Notice बदले तो आम तौर पर वह उसी भर्ती के साथ लिखा जाता है। नाम या वर्तनी जैसी छोटी गलतियाँ सीधे सुधारी जाती हैं। हर भर्ती के साथ Notice का Link रहता है।
+1. Mistakes in dates, fees, age and links are looked at first.
+2. We compare the page with the official notice and correct it.
+3. In a full post the correction is written at the foot of the same page with its date: what changed and when.
+4. An important fact of a full post is not changed silently.
+5. In the short list "All Jobs", if the Last Date, number of posts, qualification, form address or notice changes, this is usually written with that recruitment. Small mistakes such as a name or spelling are corrected directly. Every recruitment has a link to its notice.
 
-जिस भर्ती की Last Date निकल जाती है, उस पर "Form बंद" लिखा आ जाता है।
-
-## In English
-
-If you find a mistake, send the page link, what is wrong and the official source of the right information to {{email}}. Mistakes in dates, fees, age limits and links are looked at first. We compare the page with the official notice and correct it. In a full post the correction is written at the foot of the page with its date; important facts are not changed silently. In the short list of all jobs, a changed last date, number of posts, qualification, form address or notice is usually noted beside the entry; small spelling mistakes are corrected directly.
+When the Last Date of a recruitment has passed, it is marked "Form closed".

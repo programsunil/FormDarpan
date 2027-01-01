@@ -18,14 +18,14 @@ async function panel(t, extra = {}) {
   const s1 = await send('POST', '/api/setup-start', { body: { code: a.auth.setupCode, password: 'neela-hathi-udta-patang' } }); const s2 = await send('POST', '/api/setup-finish', { body: { code: codeAt(s1.json.secret, Math.floor(Date.now() / 30000)) } });
   const auth = { Cookie: s2.headers['set-cookie'][0].split(';')[0], 'X-CSRF': s2.json.csrf }; return { root, a, origin, p, send, auth, look: p + 1000, call: (name, body) => send('POST', '/api/' + name, { body, headers: auth }) };
 }
-const HEAD = 'titleHi,title,orgHi,org,posts,state,quals,kind,mode,applyEnd,notice,apply,checkedOn,checkedBy';
-const line = (i, apply, by = 'मैंने') => `भर्ती नंबर ${i} चालक,Driver number ${i},विभाग ${i},Office ${i},10,bihar,10th,regular,online,${dateHi(add(9))},https://a${i}.bihar.gov.in/n.pdf,${apply},${dateHi(todayIST())},${by}`;
+const HEAD = 'title,org,posts,state,quals,kind,mode,applyEnd,notice,apply,checkedOn,checkedBy';
+const line = (i, apply, by = 'me') => `Driver number ${i},Office ${i},10,bihar,10th,regular,online,${dateHi(add(9))},https://a${i}.bihar.gov.in/n.pdf,${apply},${dateHi(todayIST())},${by}`;
 test('A foreign Excel table', async (t) => {
   const { call, root } = await panel(t); const url = 'https://www.example-office.gov.in/redirect?url=https%3A%2F%2Ffraud.example%2Fform';
   const text = [HEAD, line(1, url)].join('\n'), c = await call('vacancy-import-check', { text });
   console.log('kind:', c.json.out[0].kind, '| errors', c.json.out[0].errors, '| warnings', c.json.out[0].warnings); console.log('fields the owner is shown:', Object.keys(c.json.out[0]).join(' ')); console.log('address anywhere in the answer:', /redirect|gov\.in/.test(c.text));
   const y = await call('vacancy-import', { text, mark: c.json.mark }); console.log('import:', y.code, y.json); const row = JSON.parse(readFileSync(join(root, 'content/vacancies.json'), 'utf8')).items[0]; console.log('saved: checkedBy =', row.checkedBy, 'checkedOn =', row.checkedOn, 'apply =', row.apply);
-  const r = build({ root, out: join(root, 'dist'), write: false }), html = r.files.get('sabhi-bharti/index.html').toString(); console.log('page says a person compared it (data-h):', /data-h="1"/.test(html), '| button:', /<a href="([^"]+)"[^>]*>फॉर्म भरें/.exec(html)?.[1]);
+  const r = build({ root, out: join(root, 'dist'), write: false }), html = r.files.get('sabhi-bharti/index.html').toString(); console.log('page says a person compared it (data-h):', /data-h="1"/.test(html), '| button:', /<a href="([^"]+)"[^>]*>Apply</.exec(html)?.[1]);
   const many = [HEAD, ...Array.from({ length: 400 }, (_, i) => line(i + 10, `https://b${i}.bihar.gov.in/a`))].join('\n'), m = await call('vacancy-import-check', { text: many }); console.log('400 lines: new', m.json.out.filter((x) => x.kind === 'new').length, '(the page draws the first 300, admin.js:265)');
 });
 test('B names and paths', async (t) => {

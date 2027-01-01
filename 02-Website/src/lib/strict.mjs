@@ -14,20 +14,20 @@ const any = /^/,
   day = /^(\d{4}-\d\d-\d\d)?$/,
   word = /^[\w-]+$/,
   yes = /^true$/;
-const heading = { id: word, class: word, lang: /^(hi|en)$/, 'aria-hidden': /^true$/ };
+const heading = { id: word, class: word, 'aria-hidden': /^true$/ };
 /** tag -> attributes it may have -> what the value may look like */
 const TAGS = {
-  html: { lang: /^hi$/ },
+  html: { lang: /^en$/ },
   head: {},
   title: {},
   body: { class: /^[a-z -]{1,40}$/ },
-  b: { lang: /^en$/, id: /^(total|posts)$/, class: /^(k|k late|k rule|h\d\d?)$/ },
+  b: { id: /^(total|posts)$/, class: /^(k|k late|k rule|h\d\d?)$/ },
   strong: { 'data-left': date },
   em: {},
   br: {},
   dt: {},
   dd: {},
-  ol: { class: word, lang: /^en$/, id: /^rows$/, 'data-src': /^\/assets\/bharti\.[0-9a-f]{10}\.json$/ },
+  ol: { class: word, id: /^rows$/, 'data-src': /^\/assets\/bharti\.[0-9a-f]{10}\.json$/ },
   summary: {},
   details: {},
   thead: {},
@@ -35,7 +35,7 @@ const TAGS = {
   fieldset: {},
   legend: {},
   noscript: {},
-  h3: { lang: /^en$/ },
+  h3: {},
   meta: {
     charset: /^utf-8$/,
     name: /^(viewport|description|robots|twitter:card|theme-color|google-site-verification|msvalidate\.01)$/,
@@ -55,7 +55,6 @@ const TAGS = {
   a: {
     href: any,
     class: any,
-    lang: /^en$/,
     'data-mail': /^[\w.+-]+@[\w.-]+$/,
     id: /^dl$/,
     'aria-label': any,
@@ -121,8 +120,8 @@ const TAGS = {
   header: { class: any },
   footer: { class: any },
   main: { id: /^main$/, class: any },
-  div: { class: any, lang: /^en$/, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day, 'data-late': date, 'data-then': any },
-  dl: { class: any, lang: /^en$/ },
+  div: { class: any, id: /^lv$/, hidden: empty, role: /^region$/, tabindex: /^0$/, 'aria-label': any, 'data-big': date, 'data-from': day, 'data-late': date, 'data-then': any },
+  dl: { class: any },
   ul: { class: any, id: /^(hits|saved|hosts|moved)$/ },
   li: {
     class: any,
@@ -142,16 +141,15 @@ const TAGS = {
     'data-c': day,
     'data-y': date,
   },
-  small: { class: any, lang: /^en$/ },
+  small: { class: any },
   article: { class: any, 'data-slug': word, 'data-title': any },
   section: { class: any, id: /^(top|admit|result|help)$/, 'aria-label': any, 'aria-labelledby': word },
   nav: { class: any, id: /^pages$/, 'aria-label': any },
-  span: { lang: /^en$/, class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day, 'data-late': date, 'data-fee': empty },
+  span: { class: any, 'aria-hidden': /^true$/, 'aria-current': /^page$/, 'data-from': day, 'data-to': day, 'data-late': date, 'data-fee': empty },
   time: { datetime: date },
-  i: { lang: /^en$/ },
+  i: {},
   p: {
     class: any,
-    lang: /^en$/,
     id: /^(said|found|saved-none|out|out-en|on|none|more|qual-err|again|fresh)$/,
     'data-in': date,
     role: /^(status|alert)$/,
@@ -160,11 +158,10 @@ const TAGS = {
     'data-guess': empty,
     'data-late': date,
     'data-then': any,
-    'data-en': /^\/assets\/shart\.[0-9a-f]{10}\.json$/,
   },
   h1: heading,
   h2: heading,
-  h4: { lang: /^en$/ },
+  h4: {},
   table: { class: any },
   tr: { class: any, 'data-to': date },
   td: { class: any, 'data-l': any },
@@ -177,7 +174,7 @@ const TOKEN = new RegExp(
   'y',
 );
 const FILE =
-  /^(?:(?:[a-z0-9-]+\/)*index\.html|404\.html|assets\/[a-z-]+\.[0-9a-f]{10}\.(?:js|css)|sw\.js|assets\/(?:bharti|shart)\.[0-9a-f]{10}\.json|search-index\.json|speculation\.json|feed\.xml|sitemap(?:-\d+)?\.xml|robots\.txt|ads\.txt|\.well-known\/security\.txt|_headers|_redirects|\.htaccess|site\.webmanifest|icon-(?:192|512)\.png|og\.png|favicon\.svg)$/;
+  /^(?:(?:[a-z0-9-]+\/)*index\.html|404\.html|assets\/[a-z-]+\.[0-9a-f]{10}\.(?:js|css)|sw\.js|assets\/bharti\.[0-9a-f]{10}\.json|search-index\.json|speculation\.json|feed\.xml|sitemap(?:-\d+)?\.xml|robots\.txt|ads\.txt|\.well-known\/security\.txt|_headers|_redirects|\.htaccess|site\.webmanifest|icon-(?:192|512)\.png|og\.png|favicon\.svg)$/;
 const plain = (v) => v.replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
 /** One of our own pages, a full web address without a user name, an e-mail link, or a jump inside the page. */
 function address(v) {
@@ -201,18 +198,18 @@ function page(f, s, base, bad, site, files) {
     TOKEN.lastIndex = i;
     const m = TOKEN.exec(s);
     if (!m) {
-      bad(f, `यह लिखावट हमारे प्रोग्राम की नहीं है: ${s.slice(i, i + 60).replace(/\s+/g, ' ')}`);
+      bad(f, `this markup is not from our program: ${s.slice(i, i + 60).replace(/\s+/g, ' ')}`);
       return '';
     }
     i = TOKEN.lastIndex;
     const tag = m[2];
     if (m[1] && !TAGS[m[1]]) {
-      bad(f, `अनजान टैग </${m[1]}>`);
+      bad(f, `unknown tag </${m[1]}>`);
       return '';
     }
     if (!tag) continue;
     if (!Object.hasOwn(TAGS, tag)) {
-      bad(f, `<${tag}> मिला, हमारी साइट में यह कभी नहीं होता`);
+      bad(f, `<${tag}> found, our site never has this`);
       return '';
     }
     seen[tag] = (seen[tag] || 0) + 1;
@@ -220,49 +217,49 @@ function page(f, s, base, bad, site, files) {
     for (const [, k, v = ''] of m[3].matchAll(/ ([a-zA-Z][a-zA-Z0-9:-]*)(?:="([^"]*)")?/g)) {
       const n = k.toLowerCase(),
         val = plain(v);
-      if (Object.hasOwn(a, n)) bad(f, `<${tag}> में ${n} दो बार है`);
+      if (Object.hasOwn(a, n)) bad(f, `<${tag}> has ${n} twice`);
       a[n] = val;
       const rule = Object.hasOwn(TAGS[tag], n) ? TAGS[tag][n] : null;
-      if (!rule) bad(f, `<${tag}> में अनजान चीज़: ${n}`);
-      else if (!rule.test(val)) bad(f, `<${tag} ${n}> में अनजान मान: ${val.slice(0, 60)}`);
-      if (['href', 'src', 'action'].includes(n) && !address(val)) bad(f, `छिपा या टूटा पता: ${val.slice(0, 80)}`);
+      if (!rule) bad(f, `<${tag}> has something unknown: ${n}`);
+      else if (!rule.test(val)) bad(f, `<${tag} ${n}> has an unknown value: ${val.slice(0, 60)}`);
+      if (['href', 'src', 'action'].includes(n) && !address(val)) bad(f, `hidden or broken address: ${val.slice(0, 80)}`);
     }
     if (tag === 'meta' && a.name === 'robots') {
       robots = a.content;
-      if (!ROBOTS.includes(robots)) bad(f, `robots का मान बदला हुआ है: ${robots}`);
+      if (!ROBOTS.includes(robots)) bad(f, `the value of robots was changed: ${robots}`);
     }
     for (const [n, want] of [
       ['google-site-verification', site.googleVerification],
       ['msvalidate.01', site.bingVerification],
     ])
       if (tag === 'meta' && a.name === n) {
-        if (a.content !== want || seen[n]) bad(f, `${n}: यह कोड सेटिंग का नहीं है। कोई और साइट को अपने नाम कर सकता है`);
+        if (a.content !== want || seen[n]) bad(f, `${n}: this code is not from the settings. Somebody else could claim the site`);
         seen[n] = 1;
       }
-    if (a['data-src'] && !files.has(a['data-src'].slice(1))) bad(f, `भर्तियों की फाइल नहीं है: ${a['data-src']}`);
+    if (a['data-src'] && !files.has(a['data-src'].slice(1))) bad(f, `the file of jobs is missing: ${a['data-src']}`);
     if (tag === 'meta' && a.property === 'og:url' && f !== '404.html' && a.content !== own)
-      bad(f, `पेज अपना पता गलत बता रहा है: ${a.content}`);
+      bad(f, `the page gives a wrong address of itself: ${a.content}`);
     if (tag === 'link' && a.rel === 'canonical') {
       canonical = a.href;
-      if (canonical !== own) bad(f, `पेज अपना असली पता गलत बता रहा है: ${canonical}`);
-    } else if (tag === 'link' && !/^\/(?!\/)/.test(a.href || '')) bad(f, `<link> बाहर जा रहा है: ${a.href}`);
+      if (canonical !== own) bad(f, `the page gives a wrong real address of itself: ${canonical}`);
+    } else if (tag === 'link' && !/^\/(?!\/)/.test(a.href || '')) bad(f, `<link> goes outside: ${a.href}`);
     if (tag === 'a' && /^https:\/\/wa\.me\//.test(a.href) && !/^https:\/\/wa\.me\/\?text=[^&#]*$/.test(a.href))
-      bad(f, `WhatsApp का अनजान लिंक: ${a.href.slice(0, 80)}`);
-    if ('hidden' in a && !a.id && !('data-save' in a) && !a['data-ics']) bad(f, `छिपाया हुआ <${tag}> मिला`);
+      bad(f, `unknown WhatsApp link: ${a.href.slice(0, 80)}`);
+    if ('hidden' in a && !a.id && !('data-save' in a) && !a['data-ics']) bad(f, `hidden <${tag}> found`);
     if (tag === 'script') {
       if (a.type) i = Math.max(i, s.indexOf('</script>', i));
-      else if (!s.startsWith('</script>', i)) bad(f, 'स्क्रिप्ट के अंदर कोड लिखा है');
+      else if (!s.startsWith('</script>', i)) bad(f, 'code is written inside the script');
     }
   }
   for (const t of ['html', 'head', 'title', 'body', 'main', 'h1', 'footer'])
-    if (seen[t] !== 1) bad(f, `<${t}> एक बार होना चाहिए, ${seen[t] || 0} बार है`);
-  if (!s.startsWith('<!doctype html>') || !s.endsWith('</html>')) bad(f, 'पेज की शुरुआत या आखिरी हिस्सा बदला हुआ है');
-  if (!s.includes('<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b> <i lang="en">Private, not government</i></p>')) bad(f, '"यह सरकारी वेबसाइट नहीं है" वाली पट्टी गायब है');
-  if (!robots) bad(f, 'robots वाली लाइन गायब है');
-  if (robots === ROBOTS[1] && !canonical) bad(f, 'असली पता बताने वाली लाइन गायब है');
+    if (seen[t] !== 1) bad(f, `<${t}> must be there once, it is there ${seen[t] || 0} times`);
+  if (!s.startsWith('<!doctype html>') || !s.endsWith('</html>')) bad(f, 'the beginning or the end of the page was changed');
+  if (!s.includes('<p class="notgov">Private website, <b>not government</b></p>')) bad(f, '"This is not a government website" : this line is missing');
+  if (!robots) bad(f, 'the robots line is missing');
+  if (robots === ROBOTS[1] && !canonical) bad(f, 'the line with the real address is missing');
   // Google punishes ads beside download buttons, and so do readers. Ads belong in posts only, three at most, never next to a button.
   const ads = s.split('<aside class="ad"');
-  if (ads.length > 1 && (!s.includes('<article class="post"') || ads.length > 4)) bad(f, 'विज्ञापन ऐसी जगह है जहाँ नहीं होना चाहिए');
+  if (ads.length > 1 && (!s.includes('<article class="post"') || ads.length > 4)) bad(f, 'an ad is at a place where it must not be');
   for (let i = 1; i < ads.length; i++) {
     const next = ads[i].slice(ads[i].indexOf('</aside>'));
     if (
@@ -270,7 +267,7 @@ function page(f, s, base, bad, site, files) {
         ads[i - 1].slice(Math.max(0, ads[i - 1].lastIndexOf('<section'))) + next.slice(0, next.indexOf('</section>')),
       )
     )
-      bad(f, 'विज्ञापन बटन या लिंक की तालिका से सटा है');
+      bad(f, 'an ad touches a button or a table of links');
   }
   return robots === ROBOTS[1] ? own : '';
 }
@@ -297,7 +294,6 @@ const ROW = {
   h: 'number',
   y: 'string', // day it came into the list, only for the last two weeks
   v: 'number', // only people of the state, or who studied or are registered there
-  x: 'string',
   f: 'string',
   z: 'string', // last day with a late fee
   j: 'number', // that day is the one that counts already
@@ -309,9 +305,9 @@ function vacancyFile(f, s, files, listed, bad) {
   try {
     l = fromColumns(JSON.parse(s));
   } catch {
-    return bad(f, 'भर्तियों की सूची टूटी है');
+    return bad(f, 'the list of jobs is broken');
   }
-  if (!l) return bad(f, 'भर्तियों की सूची टूटी है');
+  if (!l) return bad(f, 'the list of jobs is broken');
   for (const v of l) {
     const id = String(v?.i).slice(0, 60),
       own = /^\/([a-z0-9-]+)\/$/.exec(v?.g ?? '');
@@ -331,27 +327,14 @@ function vacancyFile(f, s, files, listed, bad) {
       (v.z && !(v.z > v.e)) ||
       /[<>]/.test(v.t);
     if (wrong) {
-      bad(f, `अनजान या गलत चीज़ वाली भर्ती: ${id}`);
+      bad(f, `job with something unknown or wrong: ${id}`);
       continue;
     }
-    if (v.g && !(own && files.has(own[1] + '/index.html'))) bad(f, `ऐसा पेज नहीं है: ${id}`);
+    if (v.g && !(own && files.has(own[1] + '/index.html'))) bad(f, `there is no such page: ${id}`);
     for (const u of [v.u, v.a])
       if (u && !(safeUrl(u) && u.startsWith('https://') && officialKind(hostOf(u), listed)))
-        bad(f, `बिना जाँचा पता: ${id}: ${u.slice(0, 80)}`);
+        bad(f, `unchecked address: ${id}: ${u.slice(0, 80)}`);
   }
-}
-
-/** The remarks in English: one plain sentence for the id of a vacancy, without an address in it. */
-function remarkFile(f, s, bad) {
-  let l;
-  try {
-    l = JSON.parse(s);
-  } catch {
-    l = null;
-  }
-  if (!l || typeof l !== 'object' || Array.isArray(l)) return bad(f, 'English टिप्पणियों की फाइल टूटी है');
-  for (const [id, t] of Object.entries(l))
-    if (!/^[a-z0-9-]+$/.test(id) || typeof t !== 'string' || t.length > 330 || /[<>\u0900-\u097f]|https?:|www\./i.test(t)) bad(f, `अनजान या गलत टिप्पणी: ${id.slice(0, 60)}`);
 }
 
 /** @returns {string[]} everything in the finished site that our own generator would not have written */
@@ -361,14 +344,14 @@ export function strictFiles(files, { site, base, listed = [] }) {
   const open = new Set(),
     mapped = new Set(),
     text = (f) => files.get(f)?.toString('utf8');
-  if (files.size > 20000) bad('साइट', `${files.size} फाइलें हैं; Cloudflare के मुफ्त प्लान की सीमा 20,000 है`);
+  if (files.size > 20000) bad('site', `${files.size} files; the limit of the free plan of Cloudflare is 20,000`);
   for (const [f, body] of files) {
     if (!FILE.test(f)) {
-      bad(f, 'इस नाम की फाइल हमारी साइट में नहीं होती');
+      bad(f, 'our site has no file with this name');
       continue;
     }
     if (/\.png$/.test(f)) {
-      if (body.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') bad(f, 'यह असली PNG फोटो नहीं है');
+      if (body.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') bad(f, 'this is not a real PNG picture');
       continue;
     }
     const s = body.toString('utf8');
@@ -378,24 +361,23 @@ export function strictFiles(files, { site, base, listed = [] }) {
     }
     const mark = /^assets\/[a-z-]+\.([0-9a-f]{10})\./.exec(f)?.[1];
     if (mark && createHash('sha256').update(body).digest('hex').slice(0, 10) !== mark)
-      bad(f, 'फाइल के अंदर की चीज़ उसके नाम की पहचान से नहीं मिलती');
-    if (/\.css$/.test(f) && /@import|url\s*\(|\\|image-set|https?:|\/\/[\w-]/i.test(s)) bad(f, 'CSS बाहर से कुछ मँगा रहा है');
+      bad(f, 'the content of the file does not fit its name');
+    if (/\.css$/.test(f) && /@import|url\s*\(|\\|image-set|https?:|\/\/[\w-]/i.test(s)) bad(f, 'the CSS loads something from outside');
     if (/\.js$/.test(f) && /["'`]\/\/[\w-]|\bimport\s*\(|\bself\s*\[|\bwindow\s*\[|document\s*\.\s*referrer|new\s+Image\b/.test(s))
-      bad(f, 'शक वाला कोड: छिपा पता या छिपी पहचान');
+      bad(f, 'suspicious code: hidden address or hidden identity');
     if (/\.xml$/.test(f)) {
-      if (/<\?xml-stylesheet|<!/.test(s)) bad(f, 'XML में अनजान चीज़');
+      if (/<\?xml-stylesheet|<!/.test(s)) bad(f, 'something unknown in the XML');
       for (const m of s.matchAll(/<(loc|link|guid)\b[^>]*>([^<]*)</g)) {
-        if (!m[2].startsWith(base + '/')) bad(f, `बाहर का पता: ${m[2].slice(0, 80)}`);
+        if (!m[2].startsWith(base + '/')) bad(f, `outside address: ${m[2].slice(0, 80)}`);
         if (m[1] === 'loc' && !m[2].endsWith('.xml')) mapped.add(m[2]);
       }
-      for (const m of s.matchAll(/\bhref="([^"]*)"/g)) if (!m[1].startsWith(base + '/')) bad(f, `बाहर का पता: ${m[1].slice(0, 80)}`);
+      for (const m of s.matchAll(/\bhref="([^"]*)"/g)) if (!m[1].startsWith(base + '/')) bad(f, `outside address: ${m[1].slice(0, 80)}`);
     }
     if (/^assets\/bharti\./.test(f)) vacancyFile(f, s, files, listed, bad);
-    if (/^assets\/shart\./.test(f)) remarkFile(f, s, bad);
-    if (f === 'favicon.svg' && /href|script|<style|<image|\son\w+=/i.test(s)) bad(f, 'आइकन में अनजान चीज़');
+    if (f === 'favicon.svg' && /href|script|<style|<image|\son\w+=/i.test(s)) bad(f, 'something unknown in the icon');
   }
-  for (const u of open) if (!mapped.has(u)) bad('sitemap.xml', `यह पेज सूची में नहीं है: ${u}`);
-  for (const u of mapped) if (!open.has(u)) bad('sitemap.xml', `यह पता सूची में है पर Google के लिए खुला पेज नहीं है: ${u}`);
+  for (const u of open) if (!mapped.has(u)) bad('sitemap.xml', `this page is not in the list: ${u}`);
+  for (const u of mapped) if (!open.has(u)) bad('sitemap.xml', `this address is in the list but is no page open to Google: ${u}`);
   const robots = text('robots.txt') ?? '';
   if (
     !robots.startsWith('User-agent: *\nAllow: /\n\n') ||
@@ -403,15 +385,15 @@ export function strictFiles(files, { site, base, listed = [] }) {
     [...robots.matchAll(/^Sitemap: (.*)$/gm)].map((m) => m[1]).join() !== base + '/sitemap.xml' ||
     (robots.match(/^User-agent: \*$/gm) || []).length !== 1
   )
-    bad('robots.txt', 'Google को दिए निर्देश बदले हुए हैं');
+    bad('robots.txt', 'the instructions for Google were changed');
   const live = site.ads.mode === 'live',
     ads = text('ads.txt'),
     want = live
       ? [`google.com, ${site.ads.client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`, ...site.ads.extraAdsTxt].join('\n') + '\n'
       : undefined;
-  if (ads !== want) bad('ads.txt', 'विज्ञापन बेचने वालों की सूची सेटिंग से नहीं मिलती');
-  if (text('speculation.json') !== JSON.stringify(SPECULATION)) bad('speculation.json', 'अगला पेज पहले मँगाने का नियम बदला हुआ है');
-  if (text('_headers') !== cloudflareHeaders(site)) bad('_headers', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
+  if (ads !== want) bad('ads.txt', 'the list of ad sellers does not fit the settings');
+  if (text('speculation.json') !== JSON.stringify(SPECULATION)) bad('speculation.json', 'the rule for loading the next page early was changed');
+  if (text('_headers') !== cloudflareHeaders(site)) bad('_headers', 'the file of security headers was changed');
   // Sending people on is allowed only from an address without a page to a page of our own.
   const moves = [...(text('_redirects') ?? '').matchAll(/^\/([a-z0-9-]+) (\/(?:[a-z0-9-]+\/)*) 302$/gm)].map((m) => [m[1], m[2]]);
   if (
@@ -420,23 +402,23 @@ export function strictFiles(files, { site, base, listed = [] }) {
       text('_redirects') !== redirectText(moves) ||
       moves.some(([from, to]) => files.has(`${from}/index.html`) || !files.has(`${to.slice(1)}index.html`)))
   )
-    bad('_redirects', 'पुराने पते कहीं और भेजे जा रहे हैं');
-  if (text('.htaccess') !== htaccess(site, moves)) bad('.htaccess', 'सुरक्षा हेडर वाली फाइल बदली हुई है');
+    bad('_redirects', 'old addresses are sent somewhere else');
+  if (text('.htaccess') !== htaccess(site, moves)) bad('.htaccess', 'the file of security headers was changed');
   try {
     for (const p of JSON.parse(text('search-index.json')))
       if (!files.has(`${p.s}/index.html`)) {
-        bad('search-index.json', `ऐसा पेज नहीं है: ${String(p.s).slice(0, 60)}`);
+        bad('search-index.json', `there is no such page: ${String(p.s).slice(0, 60)}`);
         break;
       }
   } catch {
-    bad('search-index.json', 'खोज की सूची टूटी है');
+    bad('search-index.json', 'the search list is broken');
   }
   try {
     const m = JSON.parse(text('site.webmanifest'));
     if (m.start_url !== '/' || m.scope !== '/' || m.icons.some((x) => !/^\/icon-\d+\.png$/.test(x.src)))
-      bad('site.webmanifest', 'ऐप वाली फाइल बदली हुई है');
+      bad('site.webmanifest', 'the app file was changed');
   } catch {
-    bad('site.webmanifest', 'ऐप वाली फाइल टूटी है');
+    bad('site.webmanifest', 'the app file is broken');
   }
   return out;
 }

@@ -1,6 +1,6 @@
 # FormDarpan: rules for every session
 
-Hindi static site that lists open government vacancies. Plain Node.js (24.7 or newer), **zero packages**. Admin panel runs only on the owner's PC. Not online yet.
+Static site in English that lists open government vacancies. Plain Node.js (24.7 or newer), **zero packages**. Admin panel runs only on the owner's PC. Not online yet.
 
 ## Read first, in this order
 
@@ -39,7 +39,7 @@ The session the owner talks to is the lead: it splits, joins and checks the work
 
 ## Always
 
-- Every page speaks Hindi and English: Hindi sentences with the everyday job words in English letters, headings in both, and an English part on every page; a post is finished only with its `en` ([WORDS](docs/WORDS.md)). The owner asked for it.
+- Every text of the project is in English only since 2 January 2027, by order of the owner. Only the chat with the owner stays in Hindi. This covers pages, posts, the panel, documents, comments and messages. Write plain, simple English for readers who are not strong in English. Every word that people see begins with a capital letter: the style sheets do it on the site and in the panel, in documents and commit titles you do it ([WORDS](docs/WORDS.md)).
 - `main` takes a changed program only after `node tools/run-tests.mjs` has passed for it (a git hook asks; [TESTING](docs/TESTING.md)).
 - Work with several agents follows [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md): one lead, at most three or four workers, and who writes which file. Roles are in `.claude/agents/`, starting commands in `.claude/skills/`. Start sessions in the project root, never in `02-Website`.
 - One writer per file. Check `git status`, `git worktree list` and other running sessions first; for parallel work use a worktree under `.claude/worktrees/`.

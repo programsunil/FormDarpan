@@ -1,36 +1,25 @@
-# About Us | हमारे बारे में
-> {{name}} कौन चलाता है, क्या काम करता है और क्या नहीं करता।
+# About Us
+> Who runs {{name}}, what it does and what it does not do.
 
-**{{name}} ({{nameEn}})** एक निजी सूचना सेवा है। हम सरकारी भर्ती, Admit Card, Result, Answer Key, Syllabus, Admission और योजनाओं के आधिकारिक Notice पढ़ते हैं और काम की बात सरल हिंदी में लिखते हैं।
+**{{name}}** is a private information service. We read the official notices of government recruitment, Admit Cards, Results, Answer Keys, Syllabus, admissions and schemes, and write the useful points in simple English.
 
-## इसे कौन चलाता है
+## Who runs it
 
-- संचालक और संपादक: {{ownerName}}
-- स्थान: {{city}}
-- ईमेल: {{email}}
+- Owner and editor: {{ownerName}}
+- Place: {{city}}
+- Email: {{email}}
 
-## हम क्या नहीं करते
-
-- हम किसी सरकार, आयोग, बोर्ड या विभाग से जुड़े नहीं हैं।
-- हम आपका Form नहीं भरते और कोई Fee नहीं लेते।
-- हम Roll Number, आधार, OTP या बैंक की जानकारी नहीं माँगते। उम्र और Photo वाले Tool में डाली चीज़ आपके फोन में ही रहती है।
-- हम किसी को नौकरी दिलाने का वादा नहीं करते।
-
-कोई व्यक्ति हमारे नाम से पैसे या OTP माँगे तो वह धोखा है। उसकी सूचना {{email}} पर दें।
-
-## खर्च कैसे चलता है
-
-Website सबके लिए मुफ्त है। {{#ads}}इसका खर्च विज्ञापन से चलता है{{/ads}}{{^ads}}इसका खर्च विज्ञापन से चलाने की योजना है{{/ads}}। विज्ञापन देने वाला हमारी सूचना नहीं बदलवा सकता। ब्योरा [Cookie और विज्ञापन नीति](/cookies-and-ads/) में है।
-
-जानकारी कैसे जाँची जाती है, यह [यहाँ पढ़ें](/editorial-policy/)।
-
-## In English
-
-**{{nameEn}}** is a private information service run by {{ownerNameEn}}, {{cityEn}}. We read the official notices of government recruitments, admit cards, results, answer keys, syllabi, admissions and schemes, and explain them in simple words. Write to us at {{email}}.
+## What we do not do
 
 - We are not connected with any government, commission, board or department.
 - We do not fill in your form and we take no fee.
-- We never ask for your roll number, Aadhaar, OTP or bank details. What you enter in the age and photo tools stays on your phone.
-- We do not promise anybody a job. If someone asks for money or an OTP in our name, it is a fraud: please tell us.
+- We never ask for your Roll Number, Aadhaar, OTP or bank details. What you enter in the age and photo tools stays on your phone.
+- We do not promise to get anybody a job.
 
-The website is free for everybody. {{#ads}}Advertisements pay for it{{/ads}}{{^ads}}It is planned to pay for it with advertisements{{/ads}}. An advertiser cannot have our information changed.
+If anyone asks for money or an OTP in our name, it is a fraud. Report it to {{email}}.
+
+## How the cost is paid
+
+The website is free for everybody. {{#ads}}Its cost is paid by advertisements{{/ads}}{{^ads}}It is planned to pay its cost with advertisements{{/ads}}. An advertiser cannot have our information changed. Details are in the [Cookie and Advertisement Policy](/cookies-and-ads/).
+
+[Read here](/editorial-policy/) how the information is checked.

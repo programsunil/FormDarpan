@@ -5,10 +5,10 @@
   "noExam": true,
   "sample": false,
   "featured": false,
-  "title": "Eastern Railway Apprentice 2026-27: 3,304 पद, Last Date 21 जनवरी",
-  "titleHi": "पूर्व रेलवे (RRC ER) में Act Apprentice की Training, साल 2026-27",
-  "shortTitle": "Eastern Railway Apprentice 2026-27 (3,304 पद)",
-  "org": "RRC Eastern Railway (पूर्व रेलवे), कोलकाता",
+  "title": "Eastern Railway Apprentice 2026-27: 3,304 Posts, Last Date 21 January",
+  "subtitle": "Act Apprentice training in Eastern Railway (RRC ER), year 2026-27",
+  "shortTitle": "Eastern Railway Apprentice 2026-27 (3,304 Posts)",
+  "org": "Railway Recruitment Cell (RRC), Eastern Railway, Kolkata",
   "advtNo": "RRC/ER/Act Apprentices/2026-27",
   "state": "all-india",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "rrc-er-apprentice-2026",
   "totalPosts": 3304,
-  "summary": "पूर्व रेलवे में Act Apprentice की 3,304 Training Seat हैं। इनमें जमालपुर Workshop की 667, आसनसोल Division की 412 और मालदा Division की 131 Seat हैं। 10वीं में 50% अंक और उसी Trade का ITI, दोनों चाहिए। Online Form 21 जनवरी 2027 को शाम 6 बजे तक भरा जाएगा। यह Training है, पक्की नौकरी नहीं।",
+  "summary": "Eastern Railway has 3,304 training seats for Act Apprentices. Of these, 667 are in Jamalpur Workshop, 412 in Asansol Division and 131 in Malda Division. You need 50% marks in Class 10 and also an ITI in the same trade. The online form is open until 6 pm on 21 January 2027. This is training, not a permanent job.",
   "dates": {
     "applyStart": "2026-12-22",
     "applyEnd": "2027-01-21",
@@ -29,42 +29,42 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "22 दिसंबर 2026, सुबह 10:00 बजे"
+      "label": "Opening time of the form",
+      "text": "22 December 2026, 10:00 am"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "21 जनवरी 2027, शाम 6:00 बजे"
+      "label": "Closing time of the form",
+      "text": "21 January 2027, 6:00 pm"
     },
     {
-      "label": "Merit List और Document Verification",
-      "text": "Notice में तारीख नहीं दी गई"
+      "label": "Merit list and document verification",
+      "text": "The notice gives no date"
     }
   ],
   "fees": [
     {
-      "label": "General, OBC, EWS (महिला और PwBD को छोड़कर)",
+      "label": "General, OBC, EWS (except women and PwBD)",
       "amount": "₹100"
     },
     {
-      "label": "SC, ST, PwBD और सभी महिलाएँ",
-      "amount": "₹0 (Fee नहीं)"
+      "label": "SC, ST, PwBD and all women",
+      "amount": "₹0 (no fee)"
     }
   ],
-  "feeNote": "Fee वापस नहीं होती। Payment Form भरते समय Online होगा: Debit Card, Credit Card, Internet Banking जैसे तरीकों से। Transaction Charge लगे तो वह आपको देना है। Payment अटक जाए तो फिर से Login करके कोशिश करें। Fee की अलग Last Date Notice में नहीं दी गई, इसलिए Form और Fee दोनों 21 जनवरी 2027 को शाम 6 बजे से पहले पूरे करें।",
+  "feeNote": "The fee is not returned. Payment is online while you fill the form: by ways such as debit card, credit card and internet banking. If there is a transaction charge, you have to pay it. If the payment gets stuck, log in again and try. The notice gives no separate last date for the fee, so complete both form and fee before 6 pm on 21 January 2027.",
   "age": {
     "asOn": "2027-01-21",
     "maxOn": "",
     "min": 15,
     "max": 24,
-    "note": "Form लेने की Last Date को 15 साल पूरे हों और 24 साल पूरे न हुए हों। Upper Age में छूट: SC/ST को 5 साल, OBC (Non-Creamy Layer) को 3 साल, PwBD को 10 साल। भूतपूर्व सैनिक को सेना में सेवा के साल (ज़्यादा से ज़्यादा 10) और ऊपर से 3 साल, अगर कम से कम 6 महीने लगातार सेवा की हो। जो भूतपूर्व सैनिक इसी कोटे से सरकारी Civil नौकरी पा चुके हैं, उन्हें यह छूट नहीं है। SC, ST या OBC वाले General (UR) की Seat पर गिने जाएँ तो उम्र की छूट नहीं मिलती।"
+    "note": "On the last date for taking forms you must have completed 15 years and must not have completed 24 years. Upper age relaxation: SC/ST 5 years, OBC (Non-Creamy Layer) 3 years, PwBD 10 years. Ex-servicemen get their years of army service (at most 10) plus 3 years, if they served for at least 6 months without a break. Ex-servicemen who already got a civil government job through this same quota do not get this relaxation. SC, ST or OBC people who are counted on a General (UR) seat get no age relaxation."
   },
   "tables": [
     {
-      "title": "किस Division या Workshop में कितने पद (Training Seat)",
+      "title": "How many posts (training seats) in which division or workshop",
       "head": [
         "Division / Workshop",
-        "कुल पद",
+        "Total posts",
         "General (UR)",
         "EWS",
         "SC",
@@ -136,7 +136,7 @@
           "181"
         ],
         [
-          "IOH और CPOH, Kanchrapara (Civil Engineering)",
+          "IOH and CPOH, Kanchrapara (Civil Engineering)",
           "106",
           "61",
           "6",
@@ -154,7 +154,7 @@
           "13"
         ],
         [
-          "कुल",
+          "Total",
           "3,304",
           "1,361",
           "325",
@@ -165,11 +165,11 @@
       ]
     },
     {
-      "title": "जमालपुर, आसनसोल और मालदा: Trade और वर्ग के हिसाब से पद",
+      "title": "Jamalpur, Asansol and Malda: posts by trade and category",
       "head": [
-        "जगह",
+        "Place",
         "Trade",
-        "कुल पद",
+        "Total posts",
         "General (UR)",
         "EWS",
         "SC",
@@ -239,7 +239,7 @@
         ],
         [
           "Jamalpur Workshop",
-          "सभी Trade",
+          "All trades",
           "667",
           "268",
           "67",
@@ -299,7 +299,7 @@
         ],
         [
           "Asansol Division",
-          "सभी Trade",
+          "All trades",
           "412",
           "167",
           "41",
@@ -349,7 +349,7 @@
         ],
         [
           "Malda Division",
-          "सभी Trade",
+          "All trades",
           "131",
           "51",
           "14",
@@ -360,11 +360,11 @@
       ]
     },
     {
-      "title": "किस Trade में कुल कितने पद और कहाँ",
+      "title": "How many posts in which trade in all, and where",
       "head": [
         "Trade",
-        "कुल पद",
-        "कहाँ कितनी Seat"
+        "Total posts",
+        "How many seats where"
       ],
       "rows": [
         [
@@ -463,7 +463,7 @@
           "IOH/CPOH Kanchrapara 5"
         ],
         [
-          "कुल",
+          "Total",
           "3,304",
           ""
         ]
@@ -471,131 +471,110 @@
     }
   ],
   "selection": [
-    "चयन सिर्फ Merit से होगा। Notice में किसी लिखित Exam या Interview की बात नहीं है।",
-    "Merit ऐसे बनेगी: 10वीं का प्रतिशत और ITI का प्रतिशत जोड़कर आधा किया जाएगा। दोनों का वज़न बराबर है। Notice का उदाहरण: 10वीं में 80.58% और ITI में 91.68% हो तो Merit 86.13 बनेगी।",
-    "10वीं में \"Best of 5\" या \"Best of 4\" विषय नहीं चलेंगे। Merit Form में भरे अंकों से बनती है, इसलिए गलत अंक भरे तो उम्मीदवारी रद्द होगी।",
-    "दो लोगों के अंक बराबर हों तो ज़्यादा उम्र वाले को पहले रखेंगे। जन्मतिथि भी एक हो तो जिसने 10वीं पहले पास की, उसे।",
-    "पूरे पूर्व रेलवे की एक Merit List नहीं बनेगी। हर Trade, Unit और वर्ग की List अलग बनेगी।",
-    "जितनी Seat हैं, उसके डेढ़ गुना लोग Document Verification (DV) के लिए बुलाए जाएँगे। इसलिए DV में बुलाया जाना चयन नहीं है।",
-    "जितनी Seat हैं, Merit में ऊपर के उतने लोगों को उनकी पसंद के हिसाब से एक Unit और एक Trade में रखा जाएगा। उनके बाद वाले लोगों को DV का मौका तभी मिलेगा जब उनकी चुनी हुई Unit में उस Trade की जगह बचे।",
-    "DV के बाद अपने वर्ग की Merit से उतने ही लोग चुने जाएँगे जितनी Seat हैं। Medical में Fit होना ज़रूरी है। एक उम्मीदवार का चयन एक ही Unit में होगा।"
+    "Selection is only by merit. The notice mentions no written exam or interview.",
+    "How the merit is made: the 10th percentage and the ITI percentage are added and divided by two. Both have equal weight. Example from the notice: 80.58% in 10th and 91.68% in ITI give a merit of 86.13.",
+    "\"Best of 5\" or \"Best of 4\" subjects are not accepted in 10th. The merit is made from the marks filled in the form, so if you fill in wrong marks, the candidature is cancelled.",
+    "If two people have equal marks, the older one is placed first. If the date of birth is also the same, the one who passed 10th earlier.",
+    "There is no single merit list for the whole Eastern Railway. Each trade, unit and category has a separate list.",
+    "One and a half times as many people as seats are called for document verification (DV). So a DV call is not a selection.",
+    "As many people at the top of the merit as there are seats are placed in one unit and one trade according to their choice. People after them get a DV chance only if there is room left for that trade in the unit they chose.",
+    "After DV, only as many people as there are seats are chosen, by the merit of their category. You must be fit in the medical. One candidate is selected in only one unit."
   ],
   "howTo": [
-    "rrcer.org खोलें और \"Notice Board\" पर जाएँ। वहाँ \"Link of Online Application for Engagement of Act Apprentices\" दबाएँ। Form rrcrecruit.co.in/ActAprt2627Lv01 पर खुलता है। यह पता RRC के Notice Board पर ही दिया है।",
-    "Instructions पढ़कर सबसे नीचे \"Click To Proceed Further\" दबाएँ।",
-    "Stage 1: Trade चुनें और नाम, Email, Mobile Number जैसी जानकारी भरें। PwBD हैं तो दिव्यांगता का प्रकार भी चुनें। नाम, पिता का नाम और जन्मतिथि ठीक वैसे ही लिखें जैसे 10वीं के Certificate में हैं। पहले ऊपर की Table में देख लें कि आपके ITI Trade की Seat है।",
-    "Stage 2: Registration Number Email पर आएगा। उसे लिखकर रख लें। Email और Mobile Number आखिर तक चालू रखें, सारी सूचना इन्हीं पर आएगी, डाक से नहीं।",
-    "Stage 3: Registration Number और Password से Login करें और Division या Workshop अपनी पसंद के क्रम में चुनें। जिस जगह सबसे ज़्यादा जाना चाहते हैं, उसे पहले रखें।",
-    "Stage 4: Photo, Signature, बाएँ अंगूठे का निशान और Documents Upload करें। Photo रंगीन, साफ और 3 महीने से पुरानी न हो, टोपी या धूप का चश्मा न हो। Photo और Signature JPG/JPEG में, बाकी Documents PDF में। KB वाला Size Notice में नहीं दिया गया, वह Form में लिखा मिलेगा।",
-    "आरक्षण वाले उम्मीदवार जाति और बाकी ज़रूरी Certificate इसी समय Upload करें। Certificate Upload न हो या सही अधिकारी का बना न हो तो Form रद्द होगा।",
-    "Signature English के बड़े अक्षरों (Capital Letters) में न करें और अंगूठे का निशान धुंधला न हो। इन दोनों पर Form रद्द होता है।",
-    "Stage 5: Fee लगती है तो ₹100 Online भरें। Submit करने से पहले सब दोबारा जाँचें। Final Submit के बाद कोई सुधार नहीं होगा।",
-    "भरे हुए Form का Print निकालकर रखें। RRC को डाक से कुछ नहीं भेजना है।"
+    "Open rrcer.org and go to \"Notice Board\". There press \"Link of Online Application for Engagement of Act Apprentices\". The form opens on rrcrecruit.co.in/ActAprt2627Lv01. This address is given on the Notice Board of RRC itself.",
+    "Read the instructions and press \"Click To Proceed Further\" at the very bottom.",
+    "Stage 1: choose the trade and fill in details such as name, email and mobile number. If you are PwBD, also choose the kind of disability. Write your name, father's name and date of birth exactly as in the 10th certificate. First see in the table above that there is a seat for your ITI trade.",
+    "Stage 2: the Registration Number comes by email. Write it down and keep it. Keep the email and mobile number working until the end; all information comes on these, not by post.",
+    "Stage 3: log in with the Registration Number and password, and choose divisions or workshops in your order of preference. Put the place where you want to go most first.",
+    "Stage 4: upload the photo, signature, left thumb impression and documents. The photo must be colour, clear and not older than 3 months, with no cap or sunglasses. Photo and signature in JPG/JPEG, other documents in PDF. The notice does not give the size in KB; it is written in the form.",
+    "Candidates with reservation upload the caste and other necessary certificates at this same time. If a certificate is not uploaded or is not made by the right officer, the form is rejected.",
+    "Do not sign in English capital letters, and the thumb impression must not be blurred. The form is rejected for either of these.",
+    "Stage 5: if you have to pay a fee, pay ₹100 online. Check everything again before you submit. No correction is possible after Final Submit.",
+    "Print the filled form and keep it. Nothing has to be sent to RRC by post."
   ],
   "documents": [
-    "10वीं की Marksheet (PDF)",
-    "उम्र के लिए 10वीं का Certificate, या सरकारी मान्यता वाले दफ्तर का Birth Certificate। कुंडली, Affidavit और नगर निगम का Birth Extract नहीं चलेगा",
-    "NCVT या SCVT का ITI Certificate (PDF)",
-    "SC, ST, OBC या EWS का Certificate (PDF), Notice के साथ लगे Format में: SC/ST Annexure I, OBC Annexure II, EWS Annexure VI। OBC के लिए Non-Creamy Layer वाला, और साथ में Annexure IIA का Declaration",
-    "PwBD Certificate (PDF), जिस पर लागू हो, Annexure III, IV या V के Format में",
-    "रंगीन Photo और पूरा Signature (JPG/JPEG)। वही Photo 10 और बनवाकर रखें",
-    "बाएँ अंगूठे का निशान",
-    "भूतपूर्व सैनिक: Discharge Certificate और Pension Papers। सैनिक के बच्चों के लिए माता या पिता के ये कागज़ या Serving Certificate, Document Verification में",
-    "Document Verification के दिन Medical Certificate, Notice के साथ लगे Format में। इस पर केंद्र या राज्य सरकार के अस्पताल के Gazetted डॉक्टर के दस्तखत हों, जो Assistant Surgeon से नीचे के पद का न हो"
+    "10th marksheet (PDF)",
+    "For age, the 10th certificate, or a birth certificate from a government-recognised office. A horoscope, affidavit or municipal birth extract is not accepted",
+    "ITI certificate of NCVT or SCVT (PDF)",
+    "SC, ST, OBC or EWS certificate (PDF), in the format attached to the notice: SC/ST Annexure I, OBC Annexure II, EWS Annexure VI. For OBC it must be the Non-Creamy Layer one, along with the declaration in Annexure IIA",
+    "PwBD certificate (PDF), if it applies to you, in the format of Annexure III, IV or V",
+    "Colour photo and full signature (JPG/JPEG). Get 10 more copies of the same photo and keep them",
+    "Left thumb impression",
+    "Ex-servicemen: discharge certificate and pension papers. For the children of a soldier, these papers of the mother or father, or the serving certificate, at document verification",
+    "On the day of document verification a medical certificate, in the format attached to the notice. It must be signed by a Gazetted doctor of a central or state government hospital, not below the post of Assistant Surgeon"
   ],
-  "body": "## पहले यह समझ लें\n- यह Apprentices Act, 1961 के तहत Training है, नौकरी नहीं। Notice के शब्द: \"purely for apprenticeship training and not for employment\"। यानी Training कर लेने भर से रेलवे में नियुक्ति का कोई अधिकार नहीं बनता।\n- एक फायदा Notice में लिखा है: रेलवे की Level-1 भर्ती के 20% पद उन लोगों को पहले दिए जाते हैं जिन्होंने रेलवे में Apprentice Training पूरी की हो और जिनके पास National Apprenticeship Certificate हो। उन्हें भी लिखित परीक्षा में न्यूनतम अंक लाने होते हैं और बाकी शर्तें पूरी करनी होती हैं।\n- Seat की संख्या अभी अंतिम नहीं है। Notice के अनुसार यह घट या बढ़ सकती है, शून्य भी हो सकती है, और रेलवे पूरी प्रक्रिया रद्द भी कर सकता है।\n- Stipend तय नियम से मिलेगा, पर कितने रुपये, यह Notice में नहीं दिया गया। Training कितने महीने की है, यह भी Notice में नहीं दिया गया।\n\n## Qualification\n- 10वीं पास, कुल अंक कम से कम 50%, मान्यता वाले Board से। इस शर्त में किसी वर्ग के लिए छूट Notice में नहीं लिखी है।\n- साथ में उसी Trade का National Trade Certificate (ITI), जो NCVT या SCVT ने दिया हो। सिर्फ 10वीं या सिर्फ ITI से काम नहीं चलेगा।\n- \"Wood Work Technician\" का ITI (CTS) वाले Carpenter Trade में Form भर सकते हैं।\n- Form में ITI Certificate Upload करना है। जिनका Result बाकी है, उनके लिए Notice में कोई छूट नहीं लिखी है।\n\n## बिहार में और उसके पास की Seat\n- जमालपुर बिहार के मुंगेर ज़िले में है। जमालपुर Workshop 667, आसनसोल Division 412 और मालदा Division 131, कुल मिलाकर 1,210 Seat।\n- जमालपुर में सबसे ज़्यादा Seat Fitter (251) और Welder (218) की हैं। मालदा में Welder की एक भी Seat नहीं है।\n- Form में पसंद का क्रम देना होता है, इसलिए दूसरी जगहें भी चुनी जा सकती हैं।\n\n## आरक्षण के नियम\n- SC, ST और OBC वाले General (UR) की Seat पर भी गिने जा सकते हैं, पर तब General की सभी शर्तें पूरी करनी होंगी और उम्र की छूट नहीं मिलेगी।\n- PwBD और भूतपूर्व सैनिक कोटे की Seat कुल 3,304 के अंदर ही हैं, अलग से नहीं जुड़तीं। भूतपूर्व सैनिक कोटे में सैनिकों के बच्चे भी आते हैं।\n- PwBD उम्मीदवार Notice का Page 11 और 12 देखें। वहाँ लिखा है कि किस Trade में कौन सी दिव्यांगता मान्य है। Notice के Page 12 पर सिर्फ चलने-फिरने वाली (OH, कम से कम 40%) और सुनने वाली (HH) दिव्यांगता को योग्य लिखा है, जबकि Seat की Table में नज़र वाली दिव्यांगता के खाने भी हैं। ऐसे में Form से पहले RRC से पूछ लें। सुनने की मशीन (Hearing Aid) की अनुमति नहीं है।\n- Fee की छूट Notice में सिर्फ SC, ST, PwBD और महिलाओं को है। Notice के साथ \"EBC\" का एक Income Certificate Format भी लगा है। वहाँ EBC का मतलब सालाना ₹50,000 से कम आमदनी वाला परिवार है, बिहार का अत्यंत पिछड़ा वर्ग नहीं। Fee वाले हिस्से में EBC की छूट नहीं लिखी है।\n\n## Medical में क्या देखेंगे\n- लंबाई कम से कम 137 cm, वज़न कम से कम 25.4 kg और सीने का फुलाव कम से कम 3.8 cm। इनमें कमी हो तब भी सरकारी डॉक्टर उस Trade के लिए लिखकर Fit बता दे तो लिया जा सकता है।\n\n## नकली Website से बचें\n- RRC पूर्व रेलवे की सही Website rrcer.org है, यही Notice में छपी है। Form का Link हमेशा इसी के Notice Board से खोलें। मिलते-जुलते नाम वाले किसी दूसरे पते (जैसे .com वाले) पर अपनी जानकारी न भरें।\n- Notice में लिखा है कि रेलवे ने इस चयन के लिए कोई Coaching या मदद केंद्र नहीं बनाया है। कोई चयन का वादा करे तो पुलिस को बताएँ।\n\n## RRC से पूछना हो तो\n- RRC की Website के Contact Page पर Act Apprentice के लिए Phone Number 03322227904 दिया है। दफ्तर में मिलने का समय शुक्रवार, दोपहर 3:30 से 4:00 बजे लिखा है।\n\n## Table के बारे में\n- Notice में हर Unit का जोड़ अलग छपा है, सबका कुल नहीं। 9 Unit के जोड़ मिलाकर 3,304 हमने निकाला है। हर Unit का जोड़ उसकी Trade वाली पंक्तियों से मिलता है।",
-  "en": {
-    "title": "RRC Eastern Railway Apprentice 2026-27: 3,304 training seats, last date 21 January 2027",
-    "org": "Railway Recruitment Cell (RRC), Eastern Railway, Kolkata",
-    "lead": "Eastern Railway has 3,304 training seats for Act Apprentices. Of these, 667 are in Jamalpur Workshop, 412 in Asansol Division and 131 in Malda Division. You need at least 50% marks in Class 10 and also an ITI in the same trade. The online form is open until 6 pm on 21 January 2027. This is training, not a permanent job.",
-    "points": [
-      "The seats are in 9 units, among them Jamalpur Workshop, Howrah Division (659), Liluah Workshop (612) and Sealdah Division (440). The trades with the most seats are Fitter (1,432), Welder (686) and Electrician (537). The notice prints a total for each unit only; we added them up to 3,304. The number may go down or up, may even become zero, and the railway can also cancel the whole process.",
-      "Jamalpur is in Munger district of Bihar. Jamalpur Workshop, Asansol Division and Malda Division together have 1,210 seats. In Jamalpur the most seats are for Fitter (251) and Welder (218), while Malda has no Welder seat at all. The notice is for Indian citizens and does not ask you to be a resident of any particular state.",
-      "This is training under the Apprentices Act, 1961 and gives no right to a railway job. The notice mentions one benefit: 20% of the posts in Level-1 railway recruitment are first given to people who completed apprentice training in the railways and hold the National Apprenticeship Certificate. They too must get the minimum marks in the written exam and meet the other conditions.",
-      "Qualification: Class 10 passed from a recognised board with at least 50% marks in total, with no relaxation mentioned for any category, and a National Trade Certificate (ITI) in the same trade from NCVT or SCVT. Only Class 10 or only ITI is not enough. Those with the \"Wood Work Technician\" ITI (CTS) can apply in the Carpenter trade. The notice mentions no relaxation for those whose result is still awaited.",
-      "Age: on the last date of the form you must have completed 15 years but not 24 years. Upper age relaxation: SC and ST 5 years, OBC (Non-Creamy Layer) 3 years, PwBD 10 years. Ex-servicemen with at least 6 months of unbroken service get their years of service (at most 10) plus 3 years, but not if they already got a civil government job through this quota. SC, ST or OBC candidates counted on a General seat get no age relaxation.",
-      "Fee: ₹100 for General, OBC and EWS candidates. SC, ST and PwBD candidates and all women pay nothing. Pay online while filling the form. It is not refunded; any transaction charge is yours. No separate last date for the fee is given, so finish form and fee before 6 pm on 21 January 2027. The fee section mentions no relaxation for EBC, which in this notice means a family with yearly income below ₹50,000, not the EBC category of Bihar.",
-      "Selection is only by merit; the notice mentions no written exam or interview. Merit is the average of your Class 10 and ITI percentages. Example from the notice: 80.58% in Class 10 and 91.68% in ITI give a merit of 86.13. \"Best of 5\" or \"Best of 4\" subjects are not accepted, and wrong marks in the form cancel your candidature. There is a separate list for each trade, unit and category, not one list for the whole railway.",
-      "For document verification (DV), one and a half times as many people as seats are called, so a DV call is not a selection. After DV, only as many as there are seats are chosen, by merit in their category. Being fit in the medical is necessary: height at least 137 cm, weight at least 25.4 kg, chest expansion at least 3.8 cm. With less, you can still be taken if a government doctor certifies in writing that you are fit for that trade.",
-      "How to apply: open rrcer.org, go to \"Notice Board\" and use the online application link there; the form opens on rrcrecruit.co.in. Do not give your details on a look-alike site. Choose your trade, register, log in with the Registration Number sent by email, put divisions and workshops in your order of choice, upload the papers, pay the fee if it applies and keep a print. No correction is possible after final submit. Send nothing to RRC by post.",
-      "Photo: colour, clear, not older than 3 months, no cap or sunglasses. Photo and signature are JPG/JPEG, other papers PDF. The size in KB is not in the notice; see the form. A signature in English capital letters or a blurred left thumb impression gets the form rejected. Keep 10 extra prints. For document verification you need a medical certificate in the notice format from a Gazetted doctor of a government hospital, not below Assistant Surgeon.",
-      "Papers: Class 10 marksheet, ITI certificate and proof of age: the Class 10 certificate or a birth certificate from a government-recognised office, not a horoscope, an affidavit or a municipal birth extract. SC, ST, OBC (Non-Creamy Layer, with the Annexure IIA declaration), EWS and PwBD certificates must be in the format given with the notice and be uploaded with the form. If one is missing or not made by the right officer, the form is rejected.",
-      "PwBD candidates should read pages 11 and 12 of the notice, which show the disabilities accepted in each trade. Page 12 names only disability of movement (OH, at least 40%) and of hearing (HH) as eligible, but the seat table also has columns for disability of sight, so ask RRC before you fill the form. PwBD seats are inside the total of 3,304, not extra. A hearing aid is not allowed.",
-      "If you have an ITI in two trades, ask RRC before you fill a second form. The instructions page asks for a separate form for each trade and only one form in one trade, but the notice also lists more than one form from one candidate among the forms that are rejected. In any case you are selected for only one seat.",
-      "Not in the notice: the stipend in rupees, the length of the training in months, and the dates of the merit list and document verification."
-    ]
-  },
+  "body": "## Understand this first\n- This is training under the Apprentices Act, 1961, not a job. The words of the notice: \"purely for apprenticeship training and not for employment\". That is, doing the training alone gives no right to an appointment in the railways.\n- The notice mentions one benefit: 20% of the posts in Level-1 railway recruitment are first given to people who completed apprentice training in the railways and hold the National Apprenticeship Certificate. They too must get the minimum marks in the written exam and meet the other conditions.\n- The number of seats is not final yet. According to the notice it may go down or up, may even become zero, and the railway can also cancel the whole process.\n- The stipend follows the fixed rule, but the notice does not say how many rupees. It also does not say how many months the training is.\n\n## Qualification\n- 10th pass, at least 50% marks in total, from a recognised board. The notice writes no relaxation in this condition for any category.\n- Along with it a National Trade Certificate (ITI) in the same trade, given by NCVT or SCVT. Only 10th or only ITI is not enough.\n- People with the \"Wood Work Technician\" ITI (CTS) can apply in the Carpenter trade.\n- The ITI certificate has to be uploaded in the form. The notice writes no relaxation for those whose result is pending.\n\n## Seats in Bihar and near it\n- Jamalpur is in Munger district of Bihar. Jamalpur Workshop 667, Asansol Division 412 and Malda Division 131, 1,210 seats in all.\n- In Jamalpur the most seats are for Fitter (251) and Welder (218). Malda has no Welder seat at all.\n- The form asks for an order of preference, so other places can be chosen too.\n\n## Reservation rules\n- SC, ST and OBC people can also be counted on a General (UR) seat, but then they must meet all General conditions and get no age relaxation.\n- The seats of the PwBD and ex-servicemen quota are inside the total of 3,304; they are not added on top. The ex-servicemen quota also includes the children of soldiers.\n- PwBD candidates, see pages 11 and 12 of the notice. They say which disability is accepted in which trade. Page 12 of the notice names only disability of movement (OH, at least 40%) and of hearing (HH) as eligible, while the seat table also has columns for disability of sight. So ask RRC before the form. A hearing aid is not allowed.\n- In the notice the fee relaxation is only for SC, ST, PwBD and women. An income certificate format for \"EBC\" is also attached to the notice. There EBC means a family with an income below ₹50,000 a year, not the Extremely Backward Class of Bihar. The fee section writes no relaxation for EBC.\n\n## What the medical looks at\n- Height at least 137 cm, weight at least 25.4 kg and chest expansion at least 3.8 cm. Even if you fall short, you can be taken if a government doctor gives in writing that you are fit for that trade.\n\n## Keep away from fake websites\n- The right website of RRC Eastern Railway is rrcer.org; this is the one printed in the notice. Always open the form link from its Notice Board. Do not fill in your details at any other address with a similar name (such as one with .com).\n- The notice says that the railway has made no coaching or help centre for this selection. If anyone promises you a selection, tell the police.\n\n## If you want to ask RRC\n- The contact page of the RRC website gives the phone number 03322227904 for Act Apprentice. The time to meet at the office is given as Friday, 3:30 to 4:00 pm.\n\n## About the tables\n- The notice prints a separate total for each unit, not the total of all. We added the totals of the 9 units to get 3,304. The total of each unit matches its trade rows.",
   "links": [
     {
       "kind": "apply",
-      "label": "Online Form: Instructions और Registration",
+      "label": "Online form: instructions and registration",
       "url": "https://rrcrecruit.co.in/ActAprt2627Lv01/",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 26 Page)",
+      "label": "Full notice, English (PDF, 26 pages)",
       "url": "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "RRC का Notice Board (Form का Link यहीं से है)",
+      "label": "Notice Board of RRC (the form link is here)",
       "url": "https://www.rrcer.org/notice_board.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "RRC Eastern Railway की Website",
+      "label": "RRC Eastern Railway website",
       "url": "https://www.rrcer.org/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या यह रेलवे की पक्की नौकरी है?",
-      "a": "नहीं। Notice साफ कहता है कि यह सिर्फ Apprentice की Training है और इससे नियुक्ति का अधिकार नहीं बनता। Training पूरी करके National Apprenticeship Certificate पाने वालों को Level-1 भर्ती के 20% पदों पर पहले मौका मिलता है, पर उसकी लिखित परीक्षा और बाकी शर्तें पूरी करनी होती हैं।"
+      "q": "Is this a permanent railway job?",
+      "a": "No. The notice clearly says that this is only apprentice training and gives no right to an appointment. People who complete the training and get the National Apprenticeship Certificate get the first chance on 20% of the posts of Level-1 recruitment, but they have to meet its written exam and other conditions."
     },
     {
-      "q": "क्या बिहार, झारखंड और UP के लोग भर सकते हैं?",
-      "a": "हाँ। Notice भारतीय नागरिकों के लिए है और उसमें किसी राज्य का निवासी होने की शर्त नहीं है। जमालपुर Workshop बिहार में ही है। आसनसोल और मालदा Division की Seat भी हैं।"
+      "q": "Can people from Bihar, Jharkhand and UP apply?",
+      "a": "Yes. The notice is for Indian citizens and has no condition that you must be a resident of any state. Jamalpur Workshop is in Bihar itself. There are also seats in Asansol and Malda Division."
     },
     {
-      "q": "मेरे 10वीं में 50% से कम अंक हैं पर ITI में अच्छे अंक हैं, क्या भर सकता हूँ?",
-      "a": "नहीं। 10वीं में कुल अंक कम से कम 50% होना ज़रूरी है। ITI के अंक इस कमी को पूरा नहीं करते।"
+      "q": "I have less than 50% marks in 10th but good marks in ITI. Can I apply?",
+      "a": "No. You must have at least 50% total marks in 10th. ITI marks do not make up for this."
     },
     {
-      "q": "दो Trade में ITI है तो क्या दो Form भर सकते हैं?",
-      "a": "Form के Instructions Page पर लिखा है कि हर Trade का अलग Form भरें और एक Trade में एक ही Form। पर Notice में रद्द होने वाले Form की सूची में \"एक उम्मीदवार के एक से ज़्यादा Form\" भी है। दोनों बातें मेल नहीं खातीं, इसलिए दूसरा Form भरने से पहले RRC से पूछ लें। चयन हर हाल में एक ही Seat पर होगा।"
+      "q": "I have an ITI in two trades. Can I fill two forms?",
+      "a": "The instructions page of the form says to fill a separate form for each trade and only one form in one trade. But the list of rejected forms in the notice also has \"more than one form from one candidate\". The two do not agree, so ask RRC before you fill a second form. In any case you are selected on only one seat."
     },
     {
-      "q": "DV के लिए बुलावा आया तो क्या चयन पक्का है?",
-      "a": "नहीं। Seat से डेढ़ गुना लोग DV में बुलाए जाते हैं। आखिरी चयन Merit, कागज़ की जाँच और Medical के बाद उतने ही लोगों का होगा जितनी Seat हैं।"
+      "q": "If I am called for DV, is the selection certain?",
+      "a": "No. One and a half times as many people as seats are called to DV. The final selection, after merit, check of papers and medical, is only of as many people as there are seats."
     }
   ],
   "sources": [
     {
-      "name": "RRC Eastern Railway का Notice RRC/ER/Act Apprentices/2026-27",
+      "name": "RRC Eastern Railway notice RRC/ER/Act Apprentices/2026-27",
       "url": "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
       "date": "2026-12-15"
     },
     {
-      "name": "RRC Eastern Railway का Notice Board",
+      "name": "Notice Board of RRC Eastern Railway",
       "url": "https://www.rrcer.org/notice_board.html",
       "date": ""
     },
     {
-      "name": "Online Form का Instructions Page (Notice Board से जुड़ा)",
+      "name": "Instructions page of the online form (linked from the Notice Board)",
       "url": "https://rrcrecruit.co.in/ActAprt2627Lv01/",
       "date": ""
     },
     {
-      "name": "RRC Eastern Railway का Contact Page",
+      "name": "Contact page of RRC Eastern Railway",
       "url": "https://www.rrcer.org/contacts.html",
       "date": ""
     },
     {
-      "name": "मुंगेर ज़िला प्रशासन: Subdivision और Block की सूची (जमालपुर कहाँ है)",
+      "name": "Munger district administration: list of subdivisions and blocks (where Jamalpur is)",
       "url": "https://munger.nic.in/subdivision-blocks/",
       "date": ""
     }

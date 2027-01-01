@@ -1,6 +1,6 @@
 ---
 name: site-sudhar
-description: FormDarpan के पेज बेहतर करना, दूसरी साइटों को चलाकर सीखना पर नकल न करना, नया फीचर जोड़ना और पूरा जाँचकर GitHub पर भेजना। Use when the owner says "वेबसाइट बेहतर करो", "UI ठीक करो", "sarkari result जैसी साइट देखो", "नए फीचर जोड़ो", "landing page".
+description: Make the pages of FormDarpan better, learn by using other sites but do not copy them, add a new feature, check fully and send to GitHub. Use when the owner says "make the website better", "fix the UI", "look at sites like sarkari result", "add new features", "landing page".
 ---
 
 The owner wants a site that is easier than the large ones. Learn what people look for there, build it in our own way, prove it.

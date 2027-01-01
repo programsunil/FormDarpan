@@ -5,16 +5,16 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "BPSC Research Officer Mains Form 2026: 28 जनवरी तक भरें",
-  "titleHi": "शोध पदाधिकारी मुख्य परीक्षा, राजस्व एवं भूमि सुधार विभाग (विज्ञापन 08/2026)",
+  "title": "BPSC Research Officer Mains Form 2026: fill it by 28 January 2027",
+  "subtitle": "Research Officer main exam, Revenue and Land Reforms Department (advertisement 08/2026)",
   "shortTitle": "BPSC Research Officer Mains Form",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "08/2026",
   "state": "bihar",
   "quals": [],
   "exam": "bpsc-research-officer-2026",
   "totalPosts": 3,
-  "summary": "BPSC शोध पदाधिकारी (विज्ञापन 08/2026) की मुख्य परीक्षा का Form 29 दिसंबर 2026 से 28 जनवरी 2027 तक भरेगा। सिर्फ PT में पास 33 उम्मीदवार भर सकते हैं। कोई Fee नहीं है।",
+  "summary": "The main exam form of BPSC Research Officer (advertisement 08/2026) can be filled from 29 December 2026 to 28 January 2027. Only the 33 candidates who passed the PT can fill it. There is no fee.",
   "dates": {
     "applyStart": "2026-12-29",
     "applyEnd": "2027-01-28",
@@ -27,18 +27,18 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "प्रारंभिक परीक्षा",
-      "text": "15 जुलाई 2026 (हो चुकी)"
+      "label": "Preliminary exam",
+      "text": "15 July 2026 (already held)"
     },
     {
-      "label": "मुख्य परीक्षा",
-      "text": "तारीख अभी नहीं आई"
+      "label": "Main exam",
+      "text": "Date not announced yet"
     }
   ],
   "fees": [
     {
-      "label": "मुख्य परीक्षा की Fee, सभी वर्ग",
-      "amount": "₹0 (कोई Fee नहीं)"
+      "label": "Fee for the main exam, all categories",
+      "amount": "₹0 (no fee)"
     }
   ],
   "feeNote": "",
@@ -51,156 +51,137 @@
   },
   "tables": [
     {
-      "title": "मुख्य परीक्षा के पाँच Paper (लिखकर, हर Paper 3 घंटे) और साक्षात्कार",
+      "title": "Five papers of the main exam (written, 3 hours each) and the interview",
       "head": [
         "Paper",
-        "अंक",
-        "बात"
+        "Marks",
+        "Note"
       ],
       "rows": [
         [
-          "सामान्य हिंदी",
+          "General Hindi",
           "100",
-          "सिर्फ पास होना है, कम से कम 40"
+          "Only has to be passed, at least 40"
         ],
         [
-          "सामान्य अंग्रेज़ी",
+          "General English",
           "100",
-          "सिर्फ पास होना है, कम से कम 40"
+          "Only has to be passed, at least 40"
         ],
         [
-          "सामान्य अध्ययन, Paper 1",
+          "General Studies, Paper 1",
           "300",
-          "Merit में जुड़ेगा"
+          "Added to the merit"
         ],
         [
-          "सामान्य अध्ययन, Paper 2",
+          "General Studies, Paper 2",
           "300",
-          "Merit में जुड़ेगा"
+          "Added to the merit"
         ],
         [
-          "वैकल्पिक विषय",
+          "Optional subject",
           "300",
-          "Merit में जुड़ेगा"
+          "Added to the merit"
         ],
         [
-          "साक्षात्कार",
+          "Interview",
           "110 + 10",
-          "कम से कम 2 साल के शोध कार्य के अनुभव पर 10 अंक"
+          "10 marks for at least 2 years of research work experience"
         ]
       ]
     },
     {
-      "title": "मुख्य परीक्षा में न्यूनतम अंक",
+      "title": "Minimum marks in the main exam",
       "head": [
-        "वर्ग",
-        "प्रतिशत"
+        "Category",
+        "Percentage"
       ],
       "rows": [
         [
-          "सामान्य",
+          "General",
           "40%"
         ],
         [
-          "पिछड़ा वर्ग",
+          "Backward Class",
           "36.5%"
         ],
         [
-          "अत्यंत पिछड़ा वर्ग",
+          "Extremely Backward Class",
           "34%"
         ],
         [
-          "SC, ST, महिला और दिव्यांग",
+          "SC, ST, women and persons with disabilities",
           "32%"
         ]
       ]
     }
   ],
   "selection": [
-    "मुख्य लिखित परीक्षा",
-    "पदों के ढाई गुना उम्मीदवार साक्षात्कार के लिए बुलाए जाएँगे",
-    "मुख्य परीक्षा, साक्षात्कार और अनुभव के अंक जोड़कर Merit"
+    "Main written exam",
+    "Two and a half times as many candidates as posts are called for the interview",
+    "Merit is made by adding the marks of the main exam, interview and experience"
   ],
   "howTo": [
-    "BPSC के पोर्टल पर अपने Login से अंदर जाएँ।",
-    "\"New Application\" में Research Officer, Department of Revenue & Land Reforms (Main) के आगे Apply दबाएँ।",
-    "PT के Form वाली जानकारी पहले से भरी मिलेगी और बदली नहीं जा सकेगी। खाली खाने भरें।",
-    "वैकल्पिक विषय और बाकी सारी जानकारी जाँचकर ही Form जमा करें। जमा होने के बाद कुछ भी नहीं बदलेगा।",
-    "जमा करने के बाद Form की 2 कॉपी निकालें। देखें कि हर Page पर Application Number, Application ID और Bar Code छपा हो। इनमें से एक भी न हुआ तो Form अधूरा माना जाएगा।",
-    "डाक से कुछ नहीं भेजना है।"
+    "Log in to the BPSC portal with your own Login.",
+    "In \"New Application\", press Apply in front of Research Officer, Department of Revenue & Land Reforms (Main).",
+    "The details from the PT form are already filled in and cannot be changed. Fill in the empty boxes.",
+    "Submit the form only after you check the optional subject and all other details. After you submit it, nothing can be changed.",
+    "After you submit, take out 2 copies of the form. See that the Application Number, Application ID and Bar Code are printed on every page. If even one of them is missing, the form is treated as incomplete.",
+    "Nothing has to be sent by post."
   ],
   "documents": [
-    "ये मूल कागज़ Document सत्यापन या साक्षात्कार के समय दिखाने होंगे:",
-    "10वीं का प्रमाणपत्र या अंकपत्र",
-    "स्नातकोत्तर का प्रमाणपत्र और अंकपत्र",
-    "कम से कम 2 साल के शोध कार्य का अनुभव प्रमाणपत्र, अगर 10 अंक का दावा है (विश्वविद्यालय के रजिस्ट्रार, या सरकारी या सरकार से मान्यता प्राप्त सामाजिक शोध संस्थान के निदेशक स्तर से)। साथ में उसी अनुभव का नियुक्ति या प्रोन्नति पत्र, प्रभार ग्रहण प्रतिवेदन (जॉइनिंग का कागज़) और सैलरी स्लिप या ITR की कॉपी भी देनी होगी। वही अनुभव माना जाएगा जो PT के Form में लिखा था",
-    "CGPA या ग्रेड को प्रतिशत में बदलने का प्रमाणपत्र",
-    "अत्यंत पिछड़ा वर्ग के लिए क्रीमीलेयर रहित प्रमाणपत्र (महिला का यह प्रमाणपत्र पिता के नाम और पते से बना हो)",
-    "उम्र में छूट ली है तो उसका प्रमाणपत्र (बिहार सरकार के कर्मचारी या भूतपूर्व सैनिक)",
-    "सरकारी नौकरी में हैं तो अनापत्ति प्रमाणपत्र (NOC)",
-    "Form वाला Photo पहचान पत्र और 4 Photo",
-    "मुख्य परीक्षा के Form की कॉपी"
+    "You must show these original papers at document verification or the interview:",
+    "10th certificate or marksheet",
+    "Post-graduate certificate and marksheet",
+    "Experience certificate for at least 2 years of research work, if you claim the 10 marks (from the registrar of a university, or from director level of a social research institute that is run or recognised by the government). With it you must also give the appointment or promotion letter for the same experience, the joining report, and a copy of the salary slip or ITR. Only the experience written in the PT form is accepted",
+    "Certificate for changing CGPA or grade into percentage",
+    "Non-creamy-layer certificate for Extremely Backward Class (for a woman, it must be made with her father's name and address)",
+    "If you took an age relaxation, its certificate (Bihar government employee or ex-serviceman)",
+    "No Objection Certificate (NOC) if you have a government job",
+    "The photo identity card given in the form and 4 photos",
+    "Copy of the main exam form"
   ],
-  "body": "## ध्यान रखें\n- कुल 3 पद हैं: 2 अनारक्षित और 1 अत्यंत पिछड़ा वर्ग।\n- सभी प्रमाणपत्र **18 फरवरी 2026** तक के बने होने चाहिए। यह PT के Form की Last Date थी।\n- सामान्य हिंदी और सामान्य अंग्रेज़ी, दोनों में कम से कम 40-40 अंक ज़रूरी हैं। विज्ञापन में इस शर्त पर किसी वर्ग के लिए छूट नहीं लिखी है।\n- वैकल्पिक विषय इनमें से एक: इतिहास, अर्थशास्त्र, मानव विज्ञान, भूगोल, दर्शन शास्त्र, राजनीति विज्ञान एवं अंतर्राष्ट्रीय संबंध, मनोविज्ञान, समाज शास्त्र।\n- भाषा के Paper छोड़कर बाकी के जवाब हिंदी, अंग्रेज़ी या उर्दू में से किसी एक भाषा में लिख सकते हैं।\n- कॉपी दोबारा जाँचने (पुनर्मूल्यांकन) का नियम इस भर्ती में नहीं है।",
-  "en": {
-    "title": "BPSC Research Officer Mains Form 2026: fill it by 28 January 2027",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "The Mains form of BPSC Research Officer (Advt No. 08/2026) can be filled from 29 December 2026 to 28 January 2027. Only the 33 candidates who passed the PT can fill it. There is no fee.",
-    "points": [
-      "This recruitment has 3 posts of Research Officer in the Revenue and Land Reforms Department: 2 unreserved and 1 for Extremely Backward Class (EBC).",
-      "New people cannot fill this form. It is only for the 33 people who passed the preliminary exam (PT) of 15 July 2026. No category has to pay any fee for the Mains.",
-      "The Mains has five written papers of 3 hours each. General Hindi and General English have 100 marks each; you only have to pass them, with at least 40 marks in each. The notice writes no relaxation in this condition for any category. General Studies Paper 1, General Studies Paper 2 and the optional subject have 300 marks each and are added to merit.",
-      "The optional subject is one of these: History, Economics, Anthropology, Geography, Philosophy, Political Science and International Relations, Psychology, Sociology. Except in the language papers, you can write answers in any one of Hindi, English or Urdu.",
-      "Minimum marks in the Mains are 40% for general, 36.5% for Backward Class (BC), 34% for EBC, and 32% for SC, ST, women and PwD.",
-      "Two and a half times the number of posts are called for the interview. The interview has 110 marks, and 10 more marks are for at least 2 years of research work experience. Merit is made by adding the marks of the Mains, interview and experience.",
-      "Log in on the BPSC portal and press Apply in \"New Application\" in front of Research Officer, Department of Revenue & Land Reforms (Main). Details from the PT form are already filled and cannot be changed; fill the empty boxes. Check the optional subject and all other details before you submit, because nothing changes after that.",
-      "After submitting, take out 2 copies of the form. See that the Application Number, Application ID and Bar Code are printed on every page. If even one of them is missing, the form is treated as incomplete. Nothing has to be sent by post.",
-      "All certificates must be made by 18 February 2026, which was the last date of the PT form. EBC candidates need a non-creamy layer certificate; for a woman it must be made in her father's name and address. If you took an age relaxation as a Bihar government employee or ex-serviceman, its certificate is needed.",
-      "To claim the 10 marks, you need a certificate of at least 2 years of research work from a university registrar, or from director level of a social research institute that is run or recognised by the government. For the same experience, also give the appointment or promotion letter, the joining report, and a copy of the salary slip or ITR. Only experience written in the PT form is accepted.",
-      "At document verification or interview, show the originals: 10th certificate or marksheet, post-graduate certificate and marksheet, the certificate for changing CGPA or grade into percentage, the photo ID given in the form, 4 photos and a copy of the Mains form. People in a government job also need an NOC.",
-      "The date of the Mains has not been announced yet. This recruitment has no rule for checking the answer copies again (re-evaluation)."
-    ]
-  },
+  "body": "## Keep in mind\n- There are 3 posts in all: 2 unreserved and 1 Extremely Backward Class.\n- All certificates must be made by **18 February 2026**. This was the last date of the PT form.\n- You must get at least 40 marks each in both General Hindi and General English. The advertisement writes no relaxation in this condition for any category.\n- The optional subject is one of these: History, Economics, Anthropology, Geography, Philosophy, Political Science and International Relations, Psychology, Sociology.\n- Except in the language papers, you can write the answers in any one of Hindi, English or Urdu.\n- This recruitment has no rule for checking the answer copies again (re-evaluation).",
   "links": [
     {
       "kind": "apply",
-      "label": "BPSC Login (29 दिसंबर से Form)",
+      "label": "BPSC Login (form from 29 December)",
       "url": "https://bpsconline.bihar.gov.in/candidate/login",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "मुख्य परीक्षा का पूरा विज्ञापन (PDF)",
+      "label": "Full advertisement of the main exam (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-082026-Research-Officer-Main_BPSC-20261225-db7yp4.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "तारीखों वाली सूचना (PDF)",
+      "label": "Notice with the dates (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Notice-1_BPSC-20261225-2rcpk6.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या नए लोग यह Form भर सकते हैं?",
-      "a": "नहीं। यह Form सिर्फ उन 33 लोगों के लिए है जो 15 जुलाई 2026 की प्रारंभिक परीक्षा में पास हुए।"
+      "q": "Can new people fill this form?",
+      "a": "No. This form is only for the 33 people who passed the preliminary exam of 15 July 2026."
     }
   ],
   "sources": [
     {
-      "name": "BPSC मुख्य परीक्षा का विज्ञापन 08/2026",
+      "name": "BPSC main exam advertisement 08/2026",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-082026-Research-Officer-Main_BPSC-20261225-db7yp4.pdf",
       "date": "2026-12-24"
     },
     {
-      "name": "BPSC की आवश्यक सूचना",
+      "name": "Important notice of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Notice-1_BPSC-20261225-2rcpk6.pdf",
       "date": "2026-12-24"
     }

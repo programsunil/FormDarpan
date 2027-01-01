@@ -1,24 +1,18 @@
-# Advertise | विज्ञापन दें
-> {{name}} पर विज्ञापन के प्रकार, नियम और मनाही की सूची।
+# Advertise
+> Kinds of advertisements on {{name}}, the rules and the list of what is not allowed.
 
-विज्ञापन के लिए {{email}} पर लिखें।
+To advertise, write to {{email}}.
 
-## हमारे नियम
+## Our rules
 
-- पैसे देकर दिखाई गई हर चीज़ पर "विज्ञापन" या "प्रायोजित" लिखा होगा।
-- विज्ञापन देने से भर्ती की सूचना, तारीख या क्रम नहीं बदलेगा।
-- विज्ञापन सरकारी बटन, Admit Card या Result जैसा नहीं दिखेगा।
+- Everything that is shown for money is marked "Advertisement" or "Sponsored".
+- An advertisement does not change a recruitment notice, a date or the order.
+- An advertisement does not look like an official button, an Admit Card or a Result.
 
-## ये विज्ञापन नहीं लिए जाते
+## Advertisements we do not accept
 
-- सट्टा और पैसे वाले गेम
-- नौकरी या चयन की गारंटी, "सेटिंग", परीक्षा में मदद
-- लीक पेपर या उसका दावा
-- बिना लाइसेंस वाले लोन App
-- शराब, तंबाकू और चमत्कारी इलाज
-
-## In English
-
-To advertise, write to {{email}}. Everything that is paid for is marked as an advertisement or as sponsored. An advertisement never changes a recruitment notice, a date or the order of a list, and it never looks like an official button, an admit card or a result.
-
-We do not accept advertisements for betting and money games, guaranteed jobs or selection, help in examinations, leaked papers, loan apps without a licence, alcohol, tobacco or miracle cures.
+- Betting and money games
+- Guaranteed jobs or selection, "setting" (fixing a selection), help in examinations
+- Leaked papers or a claim to have them
+- Loan apps without a licence
+- Alcohol, tobacco and miracle cures

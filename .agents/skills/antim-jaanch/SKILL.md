@@ -1,6 +1,6 @@
 ---
 name: antim-jaanch
-description: FormDarpan की छापने से पहले वाली पूरी स्वतंत्र जाँच, मास्टर प्रॉम्प्ट के हिस्से 00 से 24 तक। Use before the first launch or a large release, or when the owner says "अंतिम जाँच", "पूरी जाँच करो", "final audit".
+description: The full independent check of FormDarpan before publishing, sections 00 to 24 of the master prompt. Use before the first launch or a large release, or when the owner says "final check", "do the full check", "final audit".
 ---
 
 Work inside `d:\Research Website\Research Website`.

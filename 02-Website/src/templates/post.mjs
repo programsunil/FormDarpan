@@ -1,19 +1,19 @@
-import { html, raw, dateHi, dateEn, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween, brief, isLate, lastDay, isShut } from '../lib/util.mjs';
-import { TYPES, STATES_EN, QUAL_NAME, QUAL_EN, LINK_KINDS, DATE_FIELDS, officialKind } from '../lib/taxonomy.mjs';
+import { html, raw, dateEn, isDate, inr, hostOf, safeUrl, examKey, examName, daysBetween, brief, isLate, lastDay, isShut } from '../lib/util.mjs';
+import { TYPES, QUAL_NAME, LINK_KINDS, DATE_FIELDS, officialKind } from '../lib/taxonomy.mjs';
 import { md } from '../lib/markdown.mjs';
 import { layout, band, adSlot } from './layout.mjs';
-import { icon, chip, newsItem, rows, shortDay, weekday, longDay, duo, stateText, stateOf, LATE } from './parts.mjs';
+import { icon, chip, newsItem, rows, shortDay, weekday, longDay, duo, stateText, LATE } from './parts.mjs';
 import { postLd } from '../lib/seo.mjs';
 
 /** On the two big buttons there is room for a short name only. */
 const BUTTON = {
-  apply: 'Apply Online करें',
-  login: 'Login करें',
+  apply: 'Apply Online',
+  login: 'Login',
   admit: 'Admit Card Download',
-  result: 'Result देखें',
-  key: 'Answer Key देखें',
-  syllabus: 'Syllabus देखें',
-  notification: 'Notice पढ़ें',
+  result: 'See the Result',
+  key: 'See the Answer Key',
+  syllabus: 'See the syllabus',
+  notification: 'Read the notice',
   official: 'Official Website',
 };
 /** Shorter still when two buttons stand side by side. */
@@ -27,10 +27,10 @@ const BESIDE = {
 };
 /** The one button of a phone when both links are of the same kind. */
 const TWINS = {
-  result: 'Result के Links देखें',
-  key: 'Answer Key के Links देखें',
-  admit: 'Admit Card के Links देखें',
-  notification: 'Notice के Links देखें',
+  result: 'See the result links',
+  key: 'See the answer key links',
+  admit: 'See the admit card links',
+  notification: 'See the notice links',
 };
 const BUTTON_ORDER = ['apply', 'login', 'admit', 'result', 'key', 'notification', 'syllabus', 'official'];
 
@@ -38,7 +38,7 @@ function route(ctx, p, siblings) {
   // Chosen from marks or an interview: an admit card or an exam is only shown when the notice gives its day.
   const merit = p.noExam;
   const stations = [
-    ['applyStart', 'Form शुरू', 'job'],
+    ['applyStart', 'Form starts', 'job'],
     ['applyEnd', 'Last Date', 'job'],
     ['admitDate', 'Admit Card', 'admit-card'],
     ['examDate', 'Exam', null],
@@ -54,12 +54,12 @@ function route(ctx, p, siblings) {
       isDate(p.dates[k]) ||
       !stations.slice(i + 1).some(([n]) => isDate(p.dates[n]) && (type === 'job' ? !n.startsWith('apply') : p.dates[n] <= ctx.today)),
   );
-  return html`<section class="route" aria-labelledby="h-route"><h2 id="h-route">${duo('Status', 'भर्ती अभी कहाँ तक पहुँची')}</h2><ol>${shown.map(
+  return html`<section class="route" aria-labelledby="h-route"><h2 id="h-route">${duo('Status', 'where this recruitment stands now')}</h2><ol>${shown.map(
     ([k, label, type]) => {
       const d = p.dates[k];
       const sib = type && type !== p.type ? siblings.find((s) => s.type === type) : null;
       const cls = !isDate(d) ? 'wait' : d < ctx.today ? 'done' : k === next ? 'now' : 'wait';
-      return html`<li class="${cls}"${isDate(d) ? html` data-on="${d}"` : ''}><b>${sib ? html`<a href="/${sib.slug}/">${label}</a>` : label}</b><span>${isDate(d) ? dateHi(d) + (p.tentative.includes(k) ? ' (संभावित)' : '') : 'तारीख आनी बाकी'}</span></li>`;
+      return html`<li class="${cls}"${isDate(d) ? html` data-on="${d}"` : ''}><b>${sib ? html`<a href="/${sib.slug}/">${label}</a>` : label}</b><span>${isDate(d) ? dateEn(d) + (p.tentative.includes(k) ? ' (expected)' : '') : 'date not announced'}</span></li>`;
     },
   )}</ol></section>`;
 }
@@ -68,10 +68,10 @@ function linkRow(ctx, l, shut = false) {
   const u = safeUrl(l.url);
   const label = l.label || LINK_KINDS[l.kind];
   const waiting = !u || (l.from && l.from > ctx.today);
-  if (!u) return html`<li><b>${label}</b><small>${dateHi(l.from)} को चालू होगा</small></li>`;
+  if (!u) return html`<li><b>${label}</b><small>works from ${dateEn(l.from)}</small></li>`;
   const host = hostOf(u);
   const k = officialKind(host, ctx.listed);
-  return html`<li><a class="go" href="${u}" target="_blank" rel="noopener"><b>${label}</b><small>${host}${k === 'gov' ? ', सरकारी पता' : k === 'listed' ? ', जाँचा हुआ पता' : ''}${waiting ? `, ${dateHi(l.from)} से चालू` : ''}${shut && l.kind === 'apply' ? ', Form बंद हो चुका' : ''}</small></a></li>`;
+  return html`<li><a class="go" href="${u}" target="_blank" rel="noopener"><b>${label}</b><small>${host}${k === 'gov' ? ', government address' : k === 'listed' ? ', checked address' : ''}${waiting ? `, works from ${dateEn(l.from)}` : ''}${shut && l.kind === 'apply' ? ', form closed' : ''}</small></a></li>`;
 }
 
 /** Which ad positions this post may use. Our own rule: short posts carry fewer, and no ad ever touches a button or the list of links. */
@@ -99,79 +99,35 @@ export function adSpots(p) {
   return new Set(spots.slice(0, words < 300 ? 1 : words < 600 ? 2 : 3));
 }
 
-/** The yellow box: how many days are left to fill in the form. */
 /** The form of this post can no longer be filled in. */
 const over = (ctx, p) => ['job', 'admission'].includes(p.type) && isShut(p.dates, ctx.today);
+/** The yellow box: how many days are left to fill in the form. */
 function clock(ctx, p) {
   const { applyStart: a, lateEnd } = p.dates,
     late = isLate(p.dates, ctx.today),
     e = lastDay(p.dates, ctx.today),
-    day = (d) => `${weekday(d)}वार, ${longDay(ctx, d)}`,
-    guess = p.tentative.includes('lateEnd') ? ' (संभावित)' : '';
+    day = (d) => `${weekday(d)}, ${longDay(ctx, d)}`,
+    guess = p.tentative.includes('lateEnd') ? ' (expected)' : '';
   if (!p.cancelled && over(ctx, p))
-    return html`<div class="big done"><p><b>बंद</b><span>हो चुका</span></p><p class="til">Last Date थी<br><strong>${dateHi(lateEnd || e)}</strong></p></div>`;
+    return html`<div class="big done"><p><b>Closed</b><span>form over</span></p><p class="til">The Last Date was<br><strong>${dateEn(lateEnd || e)}</strong></p></div>`;
   if (p.cancelled || !['job', 'admission'].includes(p.type) || !isDate(e) || e < ctx.today) return '';
   if (a > ctx.today)
-    return html`<div class="big soon"><p><b>${+a.slice(8)}</b><span>${dateHi(a).split(' ')[1]} से शुरू${p.tentative.includes('applyStart') ? ' (संभावित)' : ''}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${longDay(ctx, e)}</strong></p></div>`;
+    return html`<div class="big soon"><p><b>${+a.slice(8)}</b><span>${dateEn(a).split(' ')[1]}: form starts${p.tentative.includes('applyStart') ? ' (expected)' : ''}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (expected)' : ''}<br><strong>${longDay(ctx, e)}</strong></p></div>`;
   if (late) {
     const n = daysBetween(ctx.today, e);
-    return html`<div class="big${n ? '' : ' now'}" data-big="${e}"><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">${LATE}${guess}<br><strong>${day(e)}</strong></p></div>`;
+    return html`<div class="big${n ? '' : ' now'}" data-big="${e}"><p><b>${n || 'Today'}</b><span>${n ? (n === 1 ? 'day left' : 'days left') : 'last day'}</span></p><p class="til">${LATE}${guess}<br><strong>${day(e)}</strong></p></div>`;
   }
   const n = daysBetween(ctx.today, e),
     all = isDate(a) ? daysBetween(a, e) : 0;
-  return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"${lateEnd ? raw(` data-late="${lateEnd}" data-then="${day(lateEnd)}${guess}"`) : ''}><p><b>${n || 'आज'}</b><span>${n ? 'दिन बाकी' : 'आखिरी दिन'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (संभावित)' : ''}<br><strong>${day(e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="Form भरने का कितना समय निकल गया"></progress><p class="ends"><span>Form शुरू ${shortDay(a)}</span><span>${shortDay(e)} ${lateEnd ? 'तक बिना Late Fee' : 'को बंद'}</span></p>` : ''}</div>`;
-}
-/** The names of the days in English, in the order of a recruitment. */
-const DAY_EN = {
-  applyStart: 'Form opens',
-  applyEnd: 'Last date for the form',
-  lateEnd: 'Last date with late fee',
-  feeEnd: 'Last date for the fee',
-  correctionEnd: 'Corrections until',
-  admitDate: 'Admit card',
-  examDate: 'Exam',
-  resultDate: 'Result',
-};
-/** The post once more in English. Days, posts, age and qualification come from the same fields as the Hindi page, so the two can never differ. */
-function english(ctx, p, unsure) {
-  if (!p.en.lead) return '';
-  const { age } = p,
-    guess = (k) => (p.tentative.includes(k) ? ' (tentative)' : ''),
-    range = age.min !== null && age.max !== null ? `${age.min} to ${age.max} years` : age.max !== null ? `up to ${age.max} years` : age.min !== null ? `${age.min} years or older` : '',
-    // some boards count the upper limit on an earlier day: then each limit has its own day
-    years = age.max !== null && isDate(age.maxOn) && age.maxOn !== age.asOn
-      ? `${age.min !== null ? `at least ${age.min} years${isDate(age.asOn) ? ` on ${dateEn(age.asOn)}` : ''}, ` : ''}at most ${age.max} years on ${dateEn(age.maxOn)}`
-      : range && range + (isDate(age.asOn) ? `, counted on ${dateEn(age.asOn)}` : ''),
-    has = (...kinds) => p.links.some((l) => kinds.includes(l.kind)),
-    form = !p.cancelled && !over(ctx, p) && (has('apply') || (['job', 'admission'].includes(p.type) && has('login'))), // on a page about a result the login leads to an account, not to a form
-    where = form && has('notification') ? 'The links to the form and to the official notice are' : has('notification') ? 'The link to the official notice is' : form ? 'The link to the form is' : p.links.length ? 'The official links are' : '';
-  const facts = [
-    p.en.org && ['Organisation', p.en.org],
-    p.advtNo && !/[\u0900-\u097f]/.test(p.advtNo) && ['Advertisement number', p.advtNo],
-    p.totalPosts !== null && ['Total posts', inr(p.totalPosts)],
-    ...Object.entries(DAY_EN)
-      .filter(([k]) => isDate(p.dates[k]))
-      .map(([k, n]) => [k === 'resultDate' && p.type === 'answer-key' ? 'Answer key' : n, dateEn(p.dates[k]) + guess(k)]),
-    p.quals.length && ['Qualification', p.quals.map((q) => QUAL_EN[q]).join(', ')],
-    years && ['Age limit before relaxation', years],
-    ['State', STATES_EN[p.state]],
-    ['Compared with the notice', dateEn(p.checkedOn) + (p.checkedBy === 'owner' ? '' : ', by computer')],
-  ].filter(Boolean);
-  return html`<section class="en" aria-labelledby="h-en"><h2 id="h-en">${duo('In English', 'यही जानकारी English में')}</h2>
-${p.en.title ? html`<h3 lang="en">${p.en.title}</h3>` : ''}
-${p.cancelled ? html`<p lang="en"><b>This recruitment has been cancelled.</b> Do not fill in the form or pay a fee.</p>` : over(ctx, p) ? html`<p lang="en"><b>The form is closed.</b></p>` : ''}
-<dl class="pay" lang="en">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-${unsure.length ? html`<p lang="en">We could not confirm: ${unsure.join(', ')}. See the official notice.</p>` : ''}
-${p.en.points.length ? html`<div class="prose" lang="en"><ul>${p.en.points.map((s) => html`<li>${s}</li>`)}</ul></div>` : ''}
-<p class="note" lang="en">${p.tables.length ? 'The tables stand only once on this page, in the part above. ' : ''}${where ? `${where} under Important Links. ` : ''}${ctx.site.nameEn} is a private website, not a government website. If this page and the official notice differ, the notice is right.</p></section>`;
+  return html`<div class="big${n ? '' : ' now'}" data-big="${e}" data-from="${a}"${lateEnd ? raw(` data-late="${lateEnd}" data-then="${day(lateEnd)}${guess}"`) : ''}><p><b>${n || 'Today'}</b><span>${n ? (n === 1 ? 'day left' : 'days left') : 'last day'}</span></p><p class="til">Last Date${p.tentative.includes('applyEnd') ? ' (expected)' : ''}<br><strong>${day(e)}</strong></p>${all > 0 ? html`<progress max="${all}" value="${Math.max(0, all - n)}" aria-label="How much of the time for the form is over"></progress><p class="ends"><span>Form opened ${shortDay(a)}</span><span>${shortDay(e)} ${lateEnd ? 'last day without late fee' : 'closing'}</span></p>` : ''}</div>`;
 }
 const table = (t, i) =>
-  html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details', 'पदों का विवरण')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details, पदों का विवरण'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(कुल|योग|total)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
+  html`<section aria-labelledby="h-t${i}"><h2 id="h-t${i}">${t.title || duo('Vacancy Details')}</h2><div class="tw" role="region" tabindex="0" aria-label="${t.title || 'Vacancy Details'}"><table><thead><tr>${t.head.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${t.rows.map((r) => html`<tr${/^(total|sum)/i.test(r[0] ?? '') ? raw(' class="sum"') : ''}>${t.head.map((_, j) => html`<td${/^[-–\d,.₹%\s]+$/.test(r[j] ?? '') && r[j] ? raw(' class="num"') : (r[j] ?? '').length > 45 ? raw(' class="wide"') : ''}>${r[j] ?? ''}</td>`)}</tr>`)}</tbody></table></div></section>`;
 
 export function postPage(ctx, p) {
   const spots = adSpots(p),
     ad = (id) => (spots.has(id) ? adSlot(ctx, id) : ''),
-    maybe = (k) => (p.tentative.includes(k) ? ' (संभावित)' : '');
+    maybe = (k) => (p.tentative.includes(k) ? ' (expected)' : '');
   const T = TYPES[p.type];
   const siblings = p.exam ? ctx.posts.filter((x) => x.exam === p.exam && x.slug !== p.slug) : [];
   const links = p.cancelled ? p.links.filter((l) => !['apply', 'login'].includes(l.kind)) : p.links,
@@ -190,12 +146,12 @@ export function postPage(ctx, p) {
   const { age } = p,
     years =
       age.min !== null && age.max !== null
-        ? html`${age.min} से ${age.max} <i>साल</i>`
+        ? html`${age.min} to ${age.max} <i>years</i>`
         : age.max !== null
-          ? html`${age.max} <i>साल तक</i>`
-          : html`${age.min} <i>साल से${age.note ? '; पूरी बात नीचे पढ़ें' : ''}</i>`;
+          ? html`${age.max} <i>years at most</i>`
+          : html`${age.min} <i>years or older${age.note ? '; read the details below' : ''}</i>`;
   // For a result or an admit card the first question is since when it is out. A day we do not know is left out: it does not mean "not yet".
-  const day = (k) => html`<i>${dateHi(p.dates[k])}${p.tentative.includes(k) ? ' (संभावित)' : ''}</i>`,
+  const day = (k) => html`<i>${dateEn(p.dates[k])}${p.tentative.includes(k) ? ' (expected)' : ''}</i>`,
     out =
       {
         result: [
@@ -215,7 +171,7 @@ export function postPage(ctx, p) {
     ...out.filter(([, k]) => isDate(p.dates[k])).map(([n, k]) => [n, day(k)]),
     p.totalPosts !== null && ['Total Posts', inr(p.totalPosts)],
     p.quals.length && ['Qualification', p.quals.map((q) => QUAL_NAME[q]).join(', ')],
-    (age.min !== null || age.max !== null) && ['Age Limit (बिना छूट)', years],
+    (age.min !== null || age.max !== null) && ['Age Limit (without relaxation)', years],
     ['State', ctx.groups.state[p.state] ? html`<a href="/state/${p.state}/">${stateText(p.state)}</a>` : stateText(p.state)],
   ].filter(Boolean);
   const related = ctx.posts
@@ -232,20 +188,19 @@ export function postPage(ctx, p) {
     ? (ctx.biggest[p.state] || []).filter((r) => r.id !== p.slug && !related.some((x) => x.slug === r.id)).slice(0, 5)
     : [];
   const url = ctx.base + `/${p.slug}/`;
-  const name = p.cancelled ? `भर्ती रद्द: ${p.title}` : p.title; // wherever the page is named without its warning beside it
+  const name = p.cancelled ? `Cancelled: ${p.title}` : p.title; // wherever the page is named without its warning beside it
   const share = 'https://wa.me/?text=' + encodeURIComponent(`${name}\n${url}`);
   const report = ctx.site.email.includes('CHANGE-ME')
     ? '/contact/'
-    : `mailto:${ctx.site.email}?subject=${encodeURIComponent('गलती: ' + p.slug)}`;
+    : `mailto:${ctx.site.email}?subject=${encodeURIComponent('Mistake: ' + p.slug)}`;
   const ageShown = age.min !== null || age.max !== null || age.note,
     dated = dates.length || p.otherDates.length;
   const toc = [
-    [p.en.lead, 'h-en', 'In English'], // first, because the part itself stands far down in a long post
-    [dated, 'h-dates', 'तारीखें'],
+    [dated, 'h-dates', 'dates to know'],
     [p.fees.length || p.feeNote, 'h-fee', 'Fee'],
     [ageShown, 'h-age', 'Age Limit'],
     [p.tables.length, 'h-t0', p.type === 'job' ? 'Posts' : 'Table'],
-    [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'Form कैसे भरें' : 'कैसे करें'],
+    [p.howTo.length, 'h-how', p.type === 'job' || p.type === 'admission' ? 'how to fill in the form' : 'how it works'],
     [p.selection.length, 'h-sel', 'Selection'],
     [links.length, 'h-links', 'Links'],
     [p.practice.length, 'h-prac', 'Practice'],
@@ -272,52 +227,50 @@ export function postPage(ctx, p) {
     [`/${T.path}/`, T.name],
     [`/${p.slug}/`, p.shortTitle || p.title],
   ];
-  const body = html`${band(p.title, html`${p.titleHi && p.titleHi !== p.title ? html`${p.titleHi}<br>` : ''}${p.org}${p.advtNo ? `, Advt No ${p.advtNo}` : ''}`, crumbs)}
+  const body = html`${band(p.title, html`${p.subtitle && p.subtitle !== p.title ? html`${p.subtitle}<br>` : ''}${p.org}${p.advtNo ? `, Advt No ${p.advtNo}` : ''}`, crumbs)}
 <div class="w pg">
-<aside class="side" aria-label="Form और Notice">${clock(ctx, p)}
-${buttons.length ? html`<div class="act${twins ? ' twins' : ''}"><button type="button" class="hm" id="share" hidden>${icon('send')}<span>Share</span></button>${buttons.map((l, i) => html`<a class="btn${i ? ' alt' : ''}"${l.kind === 'apply' ? raw(' data-kind="apply"') : ''} href="${safeUrl(l.url)}" target="_blank" rel="noopener">${twins && l.label ? l.label : names[l.kind] || LINK_KINDS[l.kind]}${l.from > ctx.today ? html`<small>${dateHi(l.from)} से चालू</small>` : html`<small class="host">${hostOf(l.url)}</small>`}</a>`)}${twins ? html`<a class="btn jump" href="#h-links">${TWINS[buttons[0].kind] || 'Important Links देखें'}<small class="host">${links.length} Links, इसी Page में</small></a>` : ''}</div>` : ''}</aside>
+<aside class="side" aria-label="form and notice">${clock(ctx, p)}
+${buttons.length ? html`<div class="act${twins ? ' twins' : ''}"><button type="button" class="hm" id="share" hidden>${icon('send')}<span>Share</span></button>${buttons.map((l, i) => html`<a class="btn${i ? ' alt' : ''}"${l.kind === 'apply' ? raw(' data-kind="apply"') : ''} href="${safeUrl(l.url)}" target="_blank" rel="noopener">${twins && l.label ? l.label : names[l.kind] || LINK_KINDS[l.kind]}${l.from > ctx.today ? html`<small>works from ${dateEn(l.from)}</small>` : html`<small class="host">${hostOf(l.url)}</small>`}</a>`)}${twins ? html`<a class="btn jump" href="#h-links">${TWINS[buttons[0].kind] || 'See Important Links'}<small class="host">${links.length} links on this page</small></a>` : ''}</div>` : ''}</aside>
 <article class="post" data-slug="${p.slug}" data-title="${p.shortTitle || p.title}">
-${p.sample ? html`<p class="warn"><b>यह सिर्फ नमूना (Sample) पोस्ट है।</b> इसमें दी गई भर्ती असली नहीं है।</p>` : ''}
-${p.cancelled ? html`<p class="warn"><b>यह भर्ती रद्द हो चुकी है।</b> अब इसका Form या Fee न भरें। रद्द होने का Notice नीचे "यह जानकारी कहाँ से ली" में है। <i lang="en">This recruitment has been cancelled. Do not fill in the form or pay a fee.</i></p>` : ''}
+${p.sample ? html`<p class="warn"><b>This is only a sample post.</b> The recruitment in it is not real.</p>` : ''}
+${p.cancelled ? html`<p class="warn"><b>This recruitment has been cancelled.</b> Do not fill in the form or pay a fee. The notice of cancellation is below under "Source".</p>` : ''}
 <dl class="nums">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-${unsure.length ? html`<p class="note">इन बातों की पुष्टि नहीं हो पाई: ${unsure.join(', ')}। Official Notice में देखें।</p>` : ''}
+${unsure.length ? html`<p class="note">We could not confirm: ${unsure.join(', ')}. See the official notice.</p>` : ''}
 <p class="lead">${p.summary}</p>
-${p.en.lead ? html`<p class="lead en" lang="en">${p.en.lead} <a href="#h-en">More in English</a></p>` : ''}
-<p class="stamp">${chip(ctx, p)} <span>Update: <time datetime="${p.updatedOn || p.createdOn}">${dateHi(p.updatedOn || p.createdOn)}</time></span> <span>Notice से मिलान: <time datetime="${p.checkedOn}">${dateHi(p.checkedOn)}</time>${p.checkedBy === 'owner' ? '' : ', कंप्यूटर से'}</span></p>
-<p class="pair"><button class="mini" type="button" data-save hidden>मेरी List में रखें</button>${!p.cancelled && isDate(p.dates.applyEnd) && !isShut(p.dates, ctx.today) ? html` <button class="mini" type="button" data-ics="${lastDay(p.dates, ctx.today)}"${p.dates.lateEnd && !isLate(p.dates, ctx.today) ? raw(` data-late="${p.dates.lateEnd}"`) : ''} hidden>Reminder लगाएँ</button>` : ''}</p>
-${toc.length > 2 ? html`<nav class="toc" aria-label="इस Page में"><ol>${toc.map(([, id, t]) => html`<li><a href="#${id}">${t}</a></li>`)}</ol></nav>` : ''}
+<p class="stamp">${chip(ctx, p)} <span>Update: <time datetime="${p.updatedOn || p.createdOn}">${dateEn(p.updatedOn || p.createdOn)}</time></span> <span>Compared with the notice: <time datetime="${p.checkedOn}">${dateEn(p.checkedOn)}</time>${p.checkedBy === 'owner' ? '' : ', by computer'}</span></p>
+<p class="pair"><button class="mini" type="button" data-save hidden>Keep in My List</button>${!p.cancelled && isDate(p.dates.applyEnd) && !isShut(p.dates, ctx.today) ? html` <button class="mini" type="button" data-ics="${lastDay(p.dates, ctx.today)}"${p.dates.lateEnd && !isLate(p.dates, ctx.today) ? raw(` data-late="${p.dates.lateEnd}"`) : ''} hidden>Remind me</button>` : ''}</p>
+${toc.length > 2 ? html`<nav class="toc" aria-label="On this page"><ol>${toc.map(([, id, t]) => html`<li><a href="#${id}">${t}</a></li>`)}</ol></nav>` : ''}
 ${route(ctx, p, siblings)}
-${dated ? html`<section aria-labelledby="h-dates"><h2 id="h-dates">${duo('Important Dates', 'ज़रूरी तारीखें')}</h2><ol class="line">${dates.map(([k, n]) => html`<li${p.dates[k] < ctx.today ? raw(' class="past"') : ''}><b>${dateHi(p.dates[k])}${maybe(k)}</b><span>${n}${!p.cancelled && ['applyEnd', 'lateEnd', 'feeEnd'].includes(k) && p.dates[k] >= ctx.today ? html` <strong data-left="${p.dates[k]}">${daysBetween(ctx.today, p.dates[k]) || 'आज तक ही'}${p.dates[k] > ctx.today ? ' दिन बाकी' : ''}</strong>` : ''}</span></li>`)}${p.otherDates.map((d) => html`<li><b>${d.text}</b><span>${d.label}</span></li>`)}</ol></section>` : ''}
-${p.fees.length || p.feeNote ? html`<section aria-labelledby="h-fee"><h2 id="h-fee">${duo('Application Fee', 'कितने पैसे लगेंगे')}</h2>${p.fees.length ? html`<dl class="pay">${p.fees.map((f) => html`<div><dt>${f.label}</dt><dd>${f.amount}</dd></div>`)}</dl>` : ''}${p.feeNote ? html`<p>${p.feeNote}</p>` : ''}</section>` : ''}
+${dated ? html`<section aria-labelledby="h-dates"><h2 id="h-dates">${duo('Important Dates', 'dates to know')}</h2><ol class="line">${dates.map(([k, n]) => html`<li${p.dates[k] < ctx.today ? raw(' class="past"') : ''}><b>${dateEn(p.dates[k])}${maybe(k)}</b><span>${n}${!p.cancelled && ['applyEnd', 'lateEnd', 'feeEnd'].includes(k) && p.dates[k] >= ctx.today ? html` <strong data-left="${p.dates[k]}">${daysBetween(ctx.today, p.dates[k]) || 'until today only'}${p.dates[k] > ctx.today ? (daysBetween(ctx.today, p.dates[k]) === 1 ? ' day left' : ' days left') : ''}</strong>` : ''}</span></li>`)}${p.otherDates.map((d) => html`<li><b>${d.text}</b><span>${d.label}</span></li>`)}</ol></section>` : ''}
+${p.fees.length || p.feeNote ? html`<section aria-labelledby="h-fee"><h2 id="h-fee">${duo('Application Fee', 'how much to pay')}</h2>${p.fees.length ? html`<dl class="pay">${p.fees.map((f) => html`<div><dt>${f.label}</dt><dd>${f.amount}</dd></div>`)}</dl>` : ''}${p.feeNote ? html`<p>${p.feeNote}</p>` : ''}</section>` : ''}
 ${ad('postTop')}
-${ageShown ? html`<section aria-labelledby="h-age"><h2 id="h-age">${duo('Age Limit', `उम्र सीमा${isDate(age.asOn) ? ` (${dateHi(age.asOn)} को)` : ''}`)}</h2>${age.min !== null || age.max !== null ? html`<p class="fig">${age.min !== null ? html`<b>${age.min}</b> साल से` : ''} ${age.max !== null ? html`<b>${age.max}</b> साल तक${isDate(age.maxOn) && age.maxOn !== age.asOn ? ` (यह उम्र ${dateHi(age.maxOn)} को गिनी जाती है)` : ''}` : ''}</p>` : ''}${age.note ? html`<p>${age.note}</p>` : ''}${isDate(age.maxOn) && isDate(age.asOn) && age.maxOn !== age.asOn ? html`<p><a href="/tools/umar-calculator/?on=${age.maxOn}">देखें कि Age ज़्यादा तो नहीं (${dateHi(age.maxOn)} को)</a></p><p><a href="/tools/umar-calculator/?on=${age.asOn}">देखें कि Age कम तो नहीं (${dateHi(age.asOn)} को)</a></p>` : html`<p><a href="/tools/umar-calculator/${isDate(age.maxOn) || isDate(age.asOn) ? `?on=${isDate(age.asOn) ? age.asOn : age.maxOn}` : ''}">Age Calculator: इसी तारीख पर अपनी उम्र निकालें</a></p>`}</section>` : ''}
+${ageShown ? html`<section aria-labelledby="h-age"><h2 id="h-age">${duo('Age Limit', isDate(age.asOn) ? `on ${dateEn(age.asOn)}` : '')}</h2>${age.min !== null || age.max !== null ? html`<p class="fig">${age.min !== null ? html`<b>${age.min}</b> years or older` : ''} ${age.max !== null ? html`<b>${age.max}</b> years at most${isDate(age.maxOn) && age.maxOn !== age.asOn ? ` (this age is counted on ${dateEn(age.maxOn)})` : ''}` : ''}</p>` : ''}${age.note ? html`<p>${age.note}</p>` : ''}${isDate(age.maxOn) && isDate(age.asOn) && age.maxOn !== age.asOn ? html`<p><a href="/tools/umar-calculator/?on=${age.maxOn}">Check that you are not too old (on ${dateEn(age.maxOn)})</a></p><p><a href="/tools/umar-calculator/?on=${age.asOn}">Check that you are not too young (on ${dateEn(age.asOn)})</a></p>` : html`<p><a href="/tools/umar-calculator/${isDate(age.maxOn) || isDate(age.asOn) ? `?on=${isDate(age.asOn) ? age.asOn : age.maxOn}` : ''}">Age Calculator: find your age on this date</a></p>`}</section>` : ''}
 ${p.tables.map(table)}
 ${ad('postMid')}
 ${p.body ? html`<section class="prose">${md(p.body)}</section>` : ''}
-${p.selection.length ? html`<section aria-labelledby="h-sel"><h2 id="h-sel">${duo('Selection Process', 'चयन कैसे होगा')}</h2><ol class="steps">${p.selection.map((s) => html`<li>${s}</li>`)}</ol></section>` : ''}
-${p.howTo.length ? html`<section aria-labelledby="h-how"><h2 id="h-how">${p.type === 'job' || p.type === 'admission' ? duo('How to Apply', 'Form कैसे भरें') : duo('Step by Step', 'कैसे करें')}</h2><ol class="steps">${p.howTo.map((s) => html`<li>${s}</li>`)}</ol></section>` : ''}
-${p.documents.length ? html`<section aria-labelledby="h-doc"><h2 id="h-doc">${duo('Documents', 'ये कागज़ पास रखें')}</h2><ul class="ticks">${p.documents.map((s) => html`<li>${s}</li>`)}</ul><p><a href="/tools/photo-resize/">Photo और Signature Resize करें</a></p></section>` : ''}
-${links.length ? html`<section aria-labelledby="h-links"><h2 id="h-links">${duo('Important Links', 'ज़रूरी लिंक')}</h2><ul class="golist">${links.map((l) => linkRow(ctx, l, over(ctx, p)))}</ul></section>` : ''}
-${english(ctx, p, unsure)}
-${p.practice.length ? html`<section aria-labelledby="h-prac"><h2 id="h-prac">${duo('Practice Questions', 'अभ्यास प्रश्न')}</h2><p class="note">ये ${p.practice.length} सवाल हमने अपने शब्दों में लिखे हैं। ये किसी आयोग के जारी किए हुए सवाल नहीं हैं।</p><ol class="quiz">${p.practice.map((x) => html`<li><p>${x.q}</p><ul>${x.options.map((o, k) => html`<li><b>${'ABCDE'[k]}</b> ${o}</li>`)}</ul><details><summary>Answer देखें</summary><p><b>${'ABCDE'[x.answer]}: ${x.options[x.answer]}</b>${x.why ? html`<br>${x.why}` : ''}</p></details></li>`)}</ol></section>` : ''}
-${p.faq.length ? html`<section aria-labelledby="h-faq"><h2 id="h-faq">${duo('FAQ', 'लोग यह पूछते हैं')}</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
+${p.selection.length ? html`<section aria-labelledby="h-sel"><h2 id="h-sel">${duo('Selection Process', 'how people are chosen')}</h2><ol class="steps">${p.selection.map((s) => html`<li>${s}</li>`)}</ol></section>` : ''}
+${p.howTo.length ? html`<section aria-labelledby="h-how"><h2 id="h-how">${p.type === 'job' || p.type === 'admission' ? duo('How to Apply', 'how to fill in the form') : duo('Step by Step', 'how it works')}</h2><ol class="steps">${p.howTo.map((s) => html`<li>${s}</li>`)}</ol></section>` : ''}
+${p.documents.length ? html`<section aria-labelledby="h-doc"><h2 id="h-doc">${duo('Documents', 'keep these papers ready')}</h2><ul class="ticks">${p.documents.map((s) => html`<li>${s}</li>`)}</ul><p><a href="/tools/photo-resize/">Resize photo and signature</a></p></section>` : ''}
+${links.length ? html`<section aria-labelledby="h-links"><h2 id="h-links">${duo('Important Links', 'links you need')}</h2><ul class="golist">${links.map((l) => linkRow(ctx, l, over(ctx, p)))}</ul></section>` : ''}
+${p.practice.length ? html`<section aria-labelledby="h-prac"><h2 id="h-prac">${duo('Practice Questions')}</h2><p class="note">We wrote these ${p.practice.length} questions in our own words. They are not questions released by a commission.</p><ol class="quiz">${p.practice.map((x) => html`<li><p>${x.q}</p><ul>${x.options.map((o, k) => html`<li><b>${'ABCDE'[k]}</b> ${o}</li>`)}</ul><details><summary>See the answer</summary><p><b>${'ABCDE'[x.answer]}: ${x.options[x.answer]}</b>${x.why ? html`<br>${x.why}` : ''}</p></details></li>`)}</ol></section>` : ''}
+${p.faq.length ? html`<section aria-labelledby="h-faq"><h2 id="h-faq">${duo('FAQ', 'what people ask')}</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
 ${ad('postEnd')}
-<section class="trust" aria-labelledby="h-src"><h2 id="h-src">${duo('Source', 'यह जानकारी कहाँ से ली')}</h2><ul>${p.sources.map((s) => html`<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${s.name || hostOf(s.url)}</a> <small>${hostOf(s.url)}${s.date ? html`, Notice की तारीख: <time datetime="${s.date}">${dateHi(s.date)}</time>` : ''}</small></li>`)}</ul>
-<p>आखिरी मिलान: ${dateHi(p.checkedOn)}. Notice और इस Page में फर्क दिखे तो Official Notice ही सही मानें और <a href="${report}">हमें गलती बताएँ</a>.</p>
-${p.changes.length ? html`<h3>${duo('Updates', 'इस Page में क्या बदला')}</h3><ul>${[...p.changes].reverse().map((c) => html`<li><time datetime="${c.on}">${dateHi(c.on)}</time>: ${c.text}</li>`)}</ul>` : ''}</section>
-<p class="acts"><a class="mini" href="${share}" target="_blank" rel="noopener">WhatsApp पर Share करें</a></p>
-${channels.length ? html`<p class="note">नई Update सीधे चाहिए तो हमारे Channel से जुड़ें: ${channels.map(([u, n], i) => html`${i ? ' या ' : ''}<a href="${u}" target="_blank" rel="noopener">${n}</a>`)}। वहाँ आपका नंबर दूसरों को नहीं दिखता।</p>` : ''}
+<section class="trust" aria-labelledby="h-src"><h2 id="h-src">${duo('Source', 'where this information comes from')}</h2><ul>${p.sources.map((s) => html`<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${s.name || hostOf(s.url)}</a> <small>${hostOf(s.url)}${s.date ? html`, date of the notice: <time datetime="${s.date}">${dateEn(s.date)}</time>` : ''}</small></li>`)}</ul>
+<p>Last compared: ${dateEn(p.checkedOn)}. If this page and the notice differ, the official notice is right; <a href="${report}">tell us about the mistake</a>.</p>
+${p.changes.length ? html`<h3>${duo('Updates', 'what changed on this page')}</h3><ul>${[...p.changes].reverse().map((c) => html`<li><time datetime="${c.on}">${dateEn(c.on)}</time>: ${c.text}</li>`)}</ul>` : ''}</section>
+<p class="acts"><a class="mini" href="${share}" target="_blank" rel="noopener">Share on WhatsApp</a></p>
+${channels.length ? html`<p class="note">For new updates join our channel: ${channels.map(([u, n], i) => html`${i ? ' or ' : ''}<a href="${u}" target="_blank" rel="noopener">${n}</a>`)}. Others cannot see your number there.</p>` : ''}
 </article>
 </div>
 <div class="w after">
-${siblings.length ? html`<section class="news"><h2>${duo('More Updates', 'इसी भर्ती की दूसरी सूचनाएँ')}</h2><ul>${siblings.map((x) => newsItem(ctx, x))}</ul></section>` : ''}
-${ctx.groups.exam[examKey(p.exam)] ? html`<p class="all"><a href="/pariksha/${examKey(p.exam)}/">${examName(examKey(p.exam))} की सभी Updates, हर साल की</a></p>` : ''}
-${more.length ? html`<section class="lvl${ctx.biggest[p.state].length > more.length ? ' cut' : ''}"><h2>${duo(`${STATES_EN[p.state]} Jobs`, `${stateOf(p.state)} की और भर्तियाँ`)}</h2>${rows(ctx, more)}${ctx.groups.state[p.state] ? html`<a class="more" href="/state/${p.state}/">${stateOf(p.state)} की सभी Jobs देखें</a>` : ''}</section>` : ''}
-${related.length ? html`<section class="news"><h2>${duo('Latest Updates', 'ये भी देखें')}</h2><ul>${related.map((x) => newsItem(ctx, x))}</ul></section>` : ''}</div>`;
+${siblings.length ? html`<section class="news"><h2>${duo('More Updates', 'of this recruitment')}</h2><ul>${siblings.map((x) => newsItem(ctx, x))}</ul></section>` : ''}
+${ctx.groups.exam[examKey(p.exam)] ? html`<p class="all"><a href="/pariksha/${examKey(p.exam)}/">All updates of ${examName(examKey(p.exam))}, every year</a></p>` : ''}
+${more.length ? html`<section class="lvl${ctx.biggest[p.state].length > more.length ? ' cut' : ''}"><h2>${duo(`More ${stateText(p.state)} Jobs`)}</h2>${rows(ctx, more)}${ctx.groups.state[p.state] ? html`<a class="more" href="/state/${p.state}/">See all jobs: ${stateText(p.state)}</a>` : ''}</section>` : ''}
+${related.length ? html`<section class="news"><h2>${duo('Latest Updates')}</h2><ul>${related.map((x) => newsItem(ctx, x))}</ul></section>` : ''}</div>`;
   return layout(ctx, {
     cls: buttons.length ? 'one bar' : 'one',
     title: name,
-    desc: brief(`${p.cancelled ? 'यह भर्ती रद्द हो चुकी है। ' : over(ctx, p) ? 'Form बंद हो चुका है। ' : isLate(p.dates, ctx.today) ? `अब Form ${LATE} ${dateHi(p.dates.lateEnd)}${p.tentative.includes('lateEnd') ? ' (संभावित)' : ''} तक। ` : ''}${p.summary}`),
+    desc: brief(`${p.cancelled ? 'This recruitment has been cancelled. ' : over(ctx, p) ? 'The form is closed. ' : isLate(p.dates, ctx.today) ? `The form is open ${LATE.toLowerCase()} until ${dateEn(p.dates.lateEnd)}${p.tentative.includes('lateEnd') ? ' (expected)' : ''}. ` : ''}${p.summary}`),
     path: `/${p.slug}/`,
     body,
     ogType: 'article',

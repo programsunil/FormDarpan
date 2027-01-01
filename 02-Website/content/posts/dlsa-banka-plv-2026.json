@@ -6,10 +6,10 @@
   "featured": false,
   "cancelled": false,
   "noExam": true,
-  "title": "DLSA Banka Para Legal Volunteer 2026: 100 पद, Last Date 20 जनवरी",
-  "titleHi": "बांका में पारा विधिक स्वयंसेवक (PLV) का चयन, सरकारी नौकरी नहीं",
-  "shortTitle": "DLSA Banka PLV 2026 (100 पद)",
-  "org": "जिला विधिक सेवा प्राधिकार (DLSA), बांका",
+  "title": "DLSA Banka Para Legal Volunteer 2026: 100 Posts, Last Date 20 January",
+  "subtitle": "Selection of Para Legal Volunteers (PLV) in Banka, not a government job",
+  "shortTitle": "DLSA Banka PLV 2026 (100 Posts)",
+  "org": "District Legal Services Authority (DLSA), Banka",
   "advtNo": "",
   "state": "bihar",
   "quals": [
@@ -17,7 +17,7 @@
   ],
   "exam": "dlsa-banka-plv-2026",
   "totalPosts": 100,
-  "summary": "यह सरकारी नौकरी नहीं है: Para Legal Volunteer (PLV) अपनी इच्छा से सेवा करते हैं और उन्हें वेतन नहीं, सिर्फ काम वाले दिन का ₹750 मानदेय मिलता है। बांका जिले में पंचायत के हिसाब से 100 PLV चुने जाएँगे और 10th पास होना चाहिए; वकील Form नहीं दे सकते। Form Online नहीं है: भरा हुआ कागज़ का Form 20 जनवरी 2027 को कार्यालय बंद होने तक DLSA बांका में पहुँच जाना चाहिए।",
+  "summary": "This is not a government job: a Para Legal Volunteer (PLV) serves by choice and gets no salary, only an honorarium of ₹750 for a day of work. In Banka district 100 PLVs will be chosen panchayat-wise. You must have passed Class 10, and lawyers cannot apply. There is no online form: the filled paper form must reach DLSA Banka by the time the office closes on 20 January 2027.",
   "dates": {
     "applyStart": "2026-12-21",
     "applyEnd": "2027-01-20",
@@ -30,175 +30,156 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form पहुँचने का समय",
-      "text": "20 जनवरी 2027 को कार्यालय के समय तक। यह पहुँचने का दिन है, डाक में डालने का नहीं। घड़ी का समय Notice में नहीं दिया गया"
+      "label": "Time for the form to arrive",
+      "text": "20 January 2027, within office hours. This is the day to arrive, not the day to post it. The notice gives no clock time"
     },
     {
-      "label": "Form शुरू होने की तारीख",
-      "text": "Notice में नहीं दी गई। 21 दिसंबर 2026 बांका जिला न्यायालय की Website की सूची में लिखी है"
+      "label": "Start date of the form",
+      "text": "Not given in the notice. 21 December 2026 is written in the list on the website of the Banka district court"
     },
     {
-      "label": "Notice की तारीख",
-      "text": "21 दिसंबर 2026 (सचिव के Signature के साथ)"
+      "label": "Date of the notice",
+      "text": "21 December 2026 (with the signature of the Secretary)"
     },
     {
       "label": "Interview",
-      "text": "Notice में तारीख नहीं दी गई। Form के Interview पत्र में तारीख, समय और जगह कार्यालय भरेगा"
+      "text": "The notice gives no date. The office will fill in the date, time and place in the interview letter of the form"
     }
   ],
   "fees": [],
-  "feeNote": "Notice में किसी Fee की बात नहीं है। Form के साथ अपना पता लिखा और Registered डाक का टिकट लगा लिफाफा देना है। टिकट कितने रुपये का हो, यह Notice में नहीं दिया गया।",
+  "feeNote": "The notice mentions no fee. With the form you must give an envelope with your own address and a stamp for registered post on it. The notice does not say how much the stamp must be worth.",
   "age": {
     "asOn": "",
     "maxOn": "",
     "min": null,
     "max": null,
-    "note": "Notice में उम्र की कोई सीमा नहीं दी गई, न कम से कम, न ज़्यादा से ज़्यादा। वरिष्ठ नागरिक और सेवानिवृत्त कर्मचारी भी Form दे सकते हैं, यह Notice में लिखा है। छात्र भी दे सकते हैं, पर 18 साल से कम उम्र वालों के बारे में Notice में कुछ नहीं लिखा है। Form में जन्म तिथि और उम्र दोनों भरनी हैं।"
+    "note": "The notice gives no age limit, no minimum and no maximum. The notice says that senior citizens and retired employees can also apply. Students can apply too, but the notice says nothing about those below 18 years. The form asks for both date of birth and age."
   },
   "tables": [
     {
-      "title": "PDF के किस Page पर क्या है",
+      "title": "What is on which page of the PDF",
       "head": [
         "Page",
-        "क्या है",
-        "आपको क्या करना है"
+        "What it is",
+        "What you have to do"
       ],
       "rows": [
         [
-          "1 और 2",
+          "1 and 2",
           "Notice",
-          "पढ़ें, यह भेजना नहीं है"
+          "Read them; do not send them"
         ],
         [
           "3",
-          "Form (प्रपत्र)",
-          "नाम, पता, पढ़ाई, जन्म तिथि और वर्ग भरें, Photo लगाएँ, Signature करें"
+          "Form (Prapatra)",
+          "Fill in name, address, education, date of birth and category, paste a photo, sign"
         ],
         [
           "4",
-          "Interview पत्र (साक्षात्कार पत्र)",
-          "ऊपर का हिस्सा भरें और Photo लगाएँ। क्रमांक और नीचे का \"केवल कार्यालय उपयोग के लिए\" वाला हिस्सा खाली छोड़ें"
+          "Interview letter",
+          "Fill in the upper part and paste a photo. Leave the serial number and the part at the bottom marked \"for office use only\" empty"
         ],
         [
           "5",
-          "व्यक्तिगत विवरणी",
-          "पंचायत, ब्लॉक और मोबाइल नंबर समेत सभी 12 बातें भरें, अपने बारे में चार लाइन लिखें, Photo लगाएँ, दो जगह Signature करें"
+          "Personal details",
+          "Fill in all 12 items, including panchayat, block and mobile number, write four lines about yourself, paste a photo, sign in two places"
         ]
       ]
     }
   ],
   "selection": [
-    "चयन जिले के सभी इलाकों से, पंचायत के हिसाब से होगा, क्योंकि PLV से गाँव या गाँवों के समूह में काम लेना है।",
-    "Notice में चयन के चरण अलग से नहीं लिखे हैं। Form के साथ Interview पत्र लगा है, इसलिए Interview के लिए बुलाया जा सकता है।",
-    "लिखित Exam की बात Notice में नहीं है। Merit List कैसे बनेगी, यह भी नहीं दिया गया।",
-    "पदों में आरक्षण नहीं है। Notice के अनुसार सभी वर्गों और महिलाओं को पर्याप्त जगह दी जाएगी।"
+    "Selection will be from all areas of the district, panchayat-wise, because PLVs will work in a village or a group of villages.",
+    "The notice does not list the stages of selection. An interview letter is attached to the form, so you may be called for an interview.",
+    "The notice mentions no written exam. It also does not say how the merit list will be made.",
+    "The posts are not reserved. According to the notice, all categories and women will be given adequate place."
   ],
   "howTo": [
-    "नीचे के Link से Notice की PDF Download करें। Form इसी PDF के Page 3, 4 और 5 पर है। तीनों Page का Print लें।",
-    "Page 3 का Form भरें: नाम, पिता या पति का नाम, स्थायी और वर्तमान पता, पढ़ाई, दूसरी Qualification, जन्म तिथि और वर्ग।",
-    "Page 4 के Interview पत्र में ऊपर का हिस्सा भरें। क्रमांक और सबसे नीचे Interview की तारीख, समय और स्थान वाली जगह कार्यालय के लिए है, उसे खाली छोड़ें।",
-    "Page 5 पर पंचायत, ब्लॉक और मोबाइल नंबर लिखें और सभी सवालों के जवाब दें। यहाँ पूछा गया है कि आप पर कोई आपराधिक मामला है या नहीं और कोई रिश्तेदार न्यायालय में कर्मचारी है या नहीं। अपने बारे में चार लाइन खुद लिखें।",
-    "तीनों Page पर Photo लगाएँ। Page 3 और 4 की Passport Size Photo पर अपना Signature भी करना है (स्वअभिप्रमाणित)। फिर तीनों Page पर बताई जगह Signature करें। Page 3 और 4 पर तारीख और स्थान भी लिखें।",
-    "पढ़ाई और दूसरी Qualification के Certificate की Photocopy साथ लगाएँ। अपना पता लिखा और Registered डाक का टिकट लगा एक लिफाफा भी रखें।",
-    "Form Registered डाक से इस पते पर भेजें: सचिव, जिला विधिक सेवा प्राधिकार, बांका। Notice में PIN Code नहीं है; बांका जिला न्यायालय की Website के Contact Page पर बांका का PIN 813102 लिखा है।",
-    "चाहें तो Form खुद जाकर DLSA बांका के कार्यालय में, कार्यालय के समय में जमा करें। दोनों तरीकों में Form 20 जनवरी 2027 तक पहुँच जाना चाहिए।",
-    "Form एक ही जगह (स्थान) के लिए दें। एक से ज़्यादा जगह के लिए देने पर Form रद्द हो सकता है।"
+    "Download the PDF of the notice from the link below. The form is on pages 3, 4 and 5 of this same PDF. Print all three pages.",
+    "Fill in the form on page 3: name, name of father or husband, permanent and present address, education, other qualification, date of birth and category.",
+    "In the interview letter on page 4, fill in the upper part. The serial number, and the place at the very bottom for the date, time and place of the interview, are for the office. Leave them empty.",
+    "On page 5 write your panchayat, block and mobile number and answer all the questions. It asks whether there is any criminal case against you and whether any relative is an employee of a court. Write four lines about yourself in your own words.",
+    "Paste a photo on all three pages. You must also put your own signature on the passport-size photos on pages 3 and 4 (self-attested). Then sign all three pages at the places shown. Write the date and place on pages 3 and 4 too.",
+    "Attach photocopies of the certificates of your education and other qualification. Also put in one envelope with your own address and a stamp for registered post on it.",
+    "Send the form by registered post to this address: Secretary, District Legal Services Authority, Banka. The notice has no PIN code; the contact page of the Banka district court website gives the PIN 813102 for Banka.",
+    "If you like, hand in the form yourself at the DLSA Banka office during office hours. Either way, the form must arrive by 20 January 2027.",
+    "Give the form for only one place. If you give it for more than one place, the form may be cancelled."
   ],
   "documents": [
-    "भरा हुआ Form: PDF के Page 3, 4 और 5",
-    "10th और उससे आगे की पढ़ाई के Certificate की Photocopy",
-    "दूसरी Qualification का Certificate, अगर Form में लिखी है (Photocopy)",
-    "3 Photo: Page 3 और 4 के लिए Passport Size, अपने Signature के साथ; Page 5 के लिए एक और",
-    "अपना पता लिखा लिफाफा, Registered डाक का टिकट लगा हुआ"
+    "Filled form: pages 3, 4 and 5 of the PDF",
+    "Photocopies of the certificates of Class 10 and higher education",
+    "Certificate of the other qualification, if you wrote one in the form (photocopy)",
+    "3 photos: passport size for pages 3 and 4, with your signature on them; one more for page 5",
+    "Envelope with your own address and a stamp for registered post on it"
   ],
-  "body": "## पहले यह समझ लें\n- Notice में दो बातें साफ लिखी हैं: यह किसी सरकारी पद पर नियुक्ति नहीं है, और यह अपनी इच्छा से की जाने वाली सेवा है।\n- हर महीने का तय वेतन नहीं है। महीने में कितने दिन काम मिलेगा, यह Notice में नहीं दिया गया।\n- आगे चलकर नौकरी पक्की होगी, ऐसी कोई बात Notice में नहीं है।\n\n## कौन Form दे सकता है\n- महिला और पुरुष दोनों, जो बिना आर्थिक लाभ के कमज़ोर और वंचित लोगों के लिए काम करना चाहते हैं।\n- शिक्षक (सेवानिवृत्त भी), सेवानिवृत्त सरकारी कर्मचारी, वरिष्ठ नागरिक, आँगनवाड़ी कार्यकर्ता, डॉक्टर और छात्र।\n- गैर सरकारी संगठन और क्लब के सदस्य, स्वयं सेवा समूह, मैत्री समूह और जीविका के सदस्य।\n- सेवा में रुचि रखने वाले दूसरे लोग भी, जिन्हें प्राधिकार ठीक समझे।\n- जो पहले PLV रह चुके हैं, वे भी दोबारा Form दे सकते हैं।\n- पढ़ाई: मैट्रिक (10th)। कितने अंक चाहिए, यह Notice में नहीं दिया गया।\n- भारत का नागरिक हो, स्वस्थ हो, चरित्र अच्छा हो और समाज सेवा में रुचि हो।\n\n## कौन नहीं दे सकता\n- वकील (अधिवक्ता)। Notice में उन्हें अलग से बाहर रखा गया है।\n\n## PLV का काम\n- अपने इलाके में लोगों को कानून की जानकारी देना।\n- जिसे कानूनी मदद चाहिए, उसे जिला विधिक सेवा प्राधिकार से जोड़ना।\n- प्राधिकार के कार्यालय और कानूनी सहायता केंद्र में काम करना, या प्राधिकार का दिया कोई और काम।\n\n## ₹750 किस दिन मिलेगा\nमानदेय ₹750 रोज़ का है, पर सिर्फ इन दिनों का:\n- जिस दिन प्राधिकार आपको कोई खास काम सौंपे।\n- जिस दिन आप गाँव से किसी को कानूनी मदद के लिए प्राधिकार या ADR केंद्र लेकर आएँ।\n- जिस दिन आप अपने इलाके के कानूनी जागरूकता शिविर में सक्रिय रूप से हिस्सा लें।\n\n## Notice में क्या नहीं दिया गया\n- किस पंचायत या ब्लॉक से कितने PLV चुने जाएँगे।\n- कितने समय के लिए चुने जाएँगे, Training होगी या नहीं, और आने-जाने का खर्च मिलेगा या नहीं।\n- बांका जिले से बाहर के लोग Form दे सकते हैं या नहीं। चयन पंचायत के हिसाब से है और Form में पंचायत और ब्लॉक पूछे गए हैं।",
-  "en": {
-    "title": "DLSA Banka Para Legal Volunteer (PLV) 2026: 100 posts, last date 20 January 2027",
-    "org": "District Legal Services Authority (DLSA), Banka",
-    "lead": "This is not a government job: a Para Legal Volunteer (PLV) serves by choice and gets no salary, only an honorarium of ₹750 for a day of work. In Banka district 100 PLVs will be chosen panchayat-wise. You must have passed Class 10, and lawyers cannot apply. There is no online form: the filled paper form must reach DLSA Banka by the time the office closes on 20 January 2027.",
-    "points": [
-      "Work of a PLV: tell people in your area about the law, connect those who need legal help with the District Legal Services Authority, and work in its office and legal aid centre or do other work it gives. The notice clearly says that this is not an appointment to any government post. It does not say that the work will become a permanent job.",
-      "The ₹750 is paid only for these days: a day on which the Authority gives you a particular task, a day on which you bring someone from the village to the Authority or the ADR centre for legal help, and a day on which you take an active part in a legal awareness camp in your area. The notice does not say how many days of work you get in a month.",
-      "Women and men who want to work for weak and deprived people without financial gain can apply. The notice names teachers (also retired), retired government employees, senior citizens, Anganwadi workers, doctors, students, and members of NGOs, clubs, self-help groups, friendship groups and Jeevika. Others with an interest in service can also apply if the Authority finds them suitable. Former PLVs may apply again.",
-      "Qualification: matric (Class 10). The notice does not say how many marks are needed. You must be a citizen of India, healthy, of good character and interested in social service.",
-      "Age: the notice gives no minimum and no maximum age. Senior citizens and students can apply, but the notice says nothing about those below 18 years. The form asks for both date of birth and age.",
-      "The notice mentions no fee. With the form you must give an envelope with your own address and a stamp for registered post on it. The notice does not say how much the stamp must be worth.",
-      "Selection is from all areas of the district, panchayat-wise. The notice does not list the stages. An interview letter is attached to the form, so you may be called for an interview. The notice mentions no written exam and does not say how the merit list will be made. Posts are not reserved, but the notice says all categories and women will be given adequate place.",
-      "The form is on pages 3, 4 and 5 of the notice PDF; print all three. On page 4 (interview letter) fill only the upper part and leave the serial number and the office part at the bottom empty. On page 5 answer all 12 items, including whether there is a criminal case against you and whether a relative is a court employee, and write four lines about yourself.",
-      "Put a photo on each of the three pages. The passport size photos on pages 3 and 4 also need your own signature on them. Sign all three pages at the places shown; page 5 has two places. Write date and place on pages 3 and 4. Add photocopies of your Class 10 and higher certificates, and of any other qualification you write in the form.",
-      "Send the form by registered post to: Secretary, District Legal Services Authority, Banka. Or hand it in yourself at the DLSA Banka office during office hours. Either way it must reach by 20 January 2027 within office hours (the notice gives no clock time); the day of posting does not count. The notice has no PIN code; the contact page of the Banka district court website gives 813102 for Banka.",
-      "Lawyers (advocates) are kept out by the notice. Give the form for only one place: if you apply for more than one place, the form may be rejected.",
-      "Not in the notice: how many PLVs come from each panchayat or block, for how long they are chosen, whether there is training, whether travel cost is paid, the interview date, and whether people from outside Banka district can apply. The form does ask for your panchayat and block. A start date for the form is not in the notice either: 21 December 2026 comes from the list on the Banka district court website."
-    ]
-  },
+  "body": "## Understand this first\n- The notice clearly says two things: this is not an appointment to any government post, and it is a service done by your own choice.\n- There is no fixed monthly salary. The notice does not say how many days of work you get in a month.\n- The notice does not say that the work will become a permanent job later.\n\n## Who can apply\n- Both women and men who want to work for weak and deprived people without financial gain.\n- Teachers (also retired), retired government employees, senior citizens, Anganwadi workers, doctors and students.\n- Members of NGOs and clubs, and members of self-help groups, friendship groups and Jeevika.\n- Other people with an interest in service too, if the Authority finds them suitable.\n- People who have been a PLV before can also apply again.\n- Education: Matric (10th). The notice does not say how many marks are needed.\n- You must be a citizen of India, healthy, of good character and interested in social service.\n\n## Who cannot apply\n- Lawyers (advocates). The notice keeps them out by name.\n\n## Work of a PLV\n- To tell people in your area about the law.\n- To connect those who need legal help with the District Legal Services Authority.\n- To work in the office of the Authority and the legal aid centre, or any other work that the Authority gives.\n\n## On which days you get ₹750\nThe honorarium is ₹750 a day, but only for these days:\n- A day on which the Authority gives you a particular task.\n- A day on which you bring someone from the village to the Authority or the ADR centre for legal help.\n- A day on which you take an active part in a legal awareness camp in your area.\n\n## What the notice does not say\n- How many PLVs will be chosen from each panchayat or block.\n- For how long they are chosen, whether there will be training, and whether travel cost is paid.\n- Whether people from outside Banka district can apply. Selection is panchayat-wise and the form asks for the panchayat and block.",
   "links": [
     {
       "kind": "notification",
-      "label": "पूरा Notice (PDF, 5 Page, Form इसी में है)",
+      "label": "Full notice (PDF, 5 pages, the form is in it)",
       "url": "https://cdnbbsr.s3waas.gov.in/s3ec059627c45df543c816a3ddf2d8ea68/uploads/2026/12/2026122214.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "सिर्फ Form: उसी PDF का Page 3 से 5",
+      "label": "Only the form: pages 3 to 5 of the same PDF",
       "url": "https://cdnbbsr.s3waas.gov.in/s3ec059627c45df543c816a3ddf2d8ea68/uploads/2026/12/2026122214.pdf#page=3",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "बांका जिला न्यायालय का Recruitments Page",
+      "label": "Recruitments page of the Banka district court",
       "url": "https://banka.dcourts.gov.in/notice-category/recruitments/",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "बांका जिला न्यायालय का Contact Page",
+      "label": "Contact page of the Banka district court",
       "url": "https://banka.dcourts.gov.in/contact-us/",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "बांका जिला न्यायालय की Website",
+      "label": "Website of the Banka district court",
       "url": "https://banka.dcourts.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या यह सरकारी नौकरी है?",
-      "a": "नहीं। Notice में लिखा है कि यह किसी सरकारी पद पर नियुक्ति नहीं है। यह सेवा का काम है और सिर्फ काम वाले दिन का ₹750 मानदेय मिलता है।"
+      "q": "Is this a government job?",
+      "a": "No. The notice says that this is not an appointment to any government post. It is service work, and you only get an honorarium of ₹750 for a day of work."
     },
     {
-      "q": "क्या वकील Form दे सकते हैं?",
-      "a": "नहीं। Notice में वकीलों को छोड़कर बाकी लोगों से Form माँगे गए हैं।"
+      "q": "Can lawyers apply?",
+      "a": "No. The notice asks for forms from people other than lawyers."
     },
     {
-      "q": "क्या छात्र और सेवानिवृत्त लोग Form दे सकते हैं?",
-      "a": "हाँ, दोनों का नाम Notice में है। 10th पास होना चाहिए। Form के Page 5 पर पूछा भी गया है कि आप छात्र हैं या सेवानिवृत्त सरकारी कर्मचारी।"
+      "q": "Can students and retired people apply?",
+      "a": "Yes, both are named in the notice. You must have passed Class 10. Page 5 of the form also asks whether you are a student or a retired government employee."
     },
     {
-      "q": "Form Online भर सकते हैं?",
-      "a": "नहीं। Notice में दो ही तरीके हैं: Registered डाक से भेजें या DLSA बांका के कार्यालय में खुद जमा करें। 20 जनवरी 2027 तक पहुँचना चाहिए।"
+      "q": "Can I fill the form online?",
+      "a": "No. The notice gives only two ways: send it by registered post, or hand it in yourself at the DLSA Banka office. It must arrive by 20 January 2027."
     },
     {
-      "q": "क्या SC, ST, OBC या महिलाओं के लिए पद आरक्षित हैं?",
-      "a": "नहीं, पदों में आरक्षण नहीं है। Notice में लिखा है कि सभी वर्गों और महिलाओं को पर्याप्त जगह दी जाएगी। Form में अपना वर्ग भरना है।"
+      "q": "Are posts reserved for SC, ST, OBC or women?",
+      "a": "No, the posts are not reserved. The notice says that all categories and women will be given adequate place. You have to fill in your category in the form."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "DLSA बांका का Notice, Form के साथ",
+      "name": "DLSA Banka notice, with the form",
       "url": "https://cdnbbsr.s3waas.gov.in/s3ec059627c45df543c816a3ddf2d8ea68/uploads/2026/12/2026122214.pdf",
       "date": "2026-12-21"
     },
     {
-      "name": "बांका जिला न्यायालय का Recruitments Page (शुरू और Last Date)",
+      "name": "Recruitments page of the Banka district court (start date and last date)",
       "url": "https://banka.dcourts.gov.in/notice-category/recruitments/",
       "date": ""
     },
     {
-      "name": "बांका जिला न्यायालय का Contact Page (PIN Code)",
+      "name": "Contact page of the Banka district court (PIN code)",
       "url": "https://banka.dcourts.gov.in/contact-us/",
       "date": ""
     }

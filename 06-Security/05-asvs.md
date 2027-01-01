@@ -1,129 +1,129 @@
-# सुरक्षा की सूची: OWASP ASVS से मिलान
+# Security List: Checked Against OWASP ASVS
 
-**ASVS क्या है:** दुनिया भर के सुरक्षा जानकारों की संस्था OWASP की सूची, जिसमें लिखा है कि किसी वेब प्रोग्राम में कौन सी सुरक्षा होनी चाहिए। यह मिलान [रूप 5.0.0](https://asvs.owasp.org/) (30 मई 2025) के **स्तर 1** से है, जो सबके लिए सबसे पहला स्तर है। सूची 27 दिसंबर 2026 को [OWASP की अपनी फाइल](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0) से ली गई।
+**What Is ASVS:** A List From OWASP, An Organisation Of Security Experts From All Over The World, Which Says What Security A Web Program Should Have. This Check Is Against **Level 1** Of [Version 5.0.0](https://asvs.owasp.org/) (30 May 2025), Which Is The Very First Level For Everyone. The List Was Taken From [OWASP's Own File](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0) On 27 December 2026.
 
-**किसकी जाँच है:** आपके कंप्यूटर वाले **एडमिन पैनल** की। वेबसाइट पर लॉगिन है ही नहीं, इसलिए ज़्यादातर बातें वहाँ लागू नहीं होतीं।
+**What Is Checked:** The **Admin Panel** On Your Computer. The Website Has No Login At All, So Most Points Do Not Apply There.
 
-**किसने की:** AI ने, कोड और टेस्ट पढ़कर। यह बाहर वाले की जाँच नहीं है, और "हाँ" का मतलब यह नहीं कि तोड़ना नामुमकिन है। इसका मतलब है कि वह बात कोड में है और नीचे लिखी जगह पर देखी जा सकती है।
+**Who Did It:** AI, By Reading The Code And Tests. This Is Not A Check By An Outsider, And "Yes" Does Not Mean It Is Impossible To Break. It Means The Point Is In The Code And Can Be Seen At The Place Written Below.
 
-| निशान | मतलब |
+| Mark | Meaning |
 |---|---|
-| हाँ | है, और सबूत लिखा है |
-| अधूरा | कुछ है, कुछ बाकी है। बाकी क्या है, वहीं लिखा है |
-| नहीं | नहीं है |
-| लागू नहीं | हमारे यहाँ वह चीज़ है ही नहीं |
+| Yes | It Is There, And The Proof Is Written |
+| Partial | Something Is There, Something Remains. What Remains Is Written There |
+| No | It Is Not There |
+| Not Applicable | We Do Not Have That Thing At All |
 
-**नतीजा, स्तर 1 के 43 बिंदु:** 35 हाँ, 4 अधूरे, 0 नहीं, 4 लागू नहीं।
+**Result, 43 Points Of Level 1:** 35 Yes, 4 Partial, 0 No, 4 Not Applicable.
 
-"टेस्ट" वाले नाम `02-Website/tests` की फाइलों के हैं। `3-sab-test-chalayen.bat` इन सबको चलाता है।
+The "Test" Names Are Of The Files In `02-Website/tests`. `3-sab-test-chalayen.bat` Runs All Of Them.
 
-## 1. लॉगिन (V6)
+## 1. Login (V6)
 
-| नंबर | क्या चाहिए | हाल | कहाँ है |
+| Number | What Is Needed | Status | Where It Is |
 |---|---|---|---|
-| 6.1.1 | लिखा हो कि बार-बार पासवर्ड बूझने वाले को कैसे रोका जाता है | हाँ | यहीं लिखा है: 5 गलत कोशिश पर 1 मिनट का ताला, फिर हर गलती पर दुगना, ज़्यादा से ज़्यादा 60 मिनट। पासवर्ड बदलते समय की गलत कोशिशें भी इसी में गिनी जाती हैं। आप खुद बाहर रह जाएँ तो `6-password-bhool-gaye.bat` |
-| 6.2.1 | पासवर्ड कम से कम 8 अक्षर (15 की सलाह) | हाँ | कम से कम 12, `admin/auth.mjs` में `passwordProblem`। **आप 15 से ज़्यादा रखें** |
-| 6.2.2 | पासवर्ड बदला जा सके | हाँ | पैनल का "सुरक्षा और बैकअप" |
-| 6.2.3 | बदलने पर पुराना और नया दोनों पूछे | हाँ | `changePassword`: पुराना और नया पासवर्ड, साथ में फोन वाला कोड भी; फॉर्म में नया दो बार। नया पासवर्ड पुराने जैसा ही हो तो नहीं चलता। टेस्ट `auth`: "a new password needs the one-time code too...", "the old password is no new one...", टेस्ट `admin`: "password route..." |
-| 6.2.4 | 3,000 सबसे आम पासवर्ड की सूची से मिलाए | अधूरा | 70 आम शब्द, हिंदी और अंग्रेज़ी अक्षरों में करीब 950 नाम, जगह, देवी-देवता, नारे और परीक्षा वाले शब्द, बटनों की कतारें (दो कतारें बारी-बारी से भी, जैसे `1a2s3d4f`), गिनती (हिंदी अंकों में भी), दोहराए टुकड़े, एक ही अक्षर के गुच्छे और `P@ssw0rd` जैसी बदली हुई लिखावट पकड़ी जाती है; टेस्ट `auth`: "weak passwords are refused by kind...", "names, gods, slogans...", "a well-known phrase is no password..."। 27 दिसंबर 2026 से करीब 390 मशहूर वाक्य भी रुकते हैं, जैसे `correcthorsebatterystaple`। ये सूचियाँ हमारी अपनी हैं; 3,000 वाली बाहरी सूची नहीं लगाई |
-| 6.2.5 | किसी तरह के अक्षर की शर्त न हो | अधूरा | बड़े अक्षर या निशान की शर्त नहीं है। पर कमज़ोर हिस्से हटाने के बाद 10 अक्षर (letters) या कुल 14 निशान बचने चाहिए, इसलिए छोटा और सिर्फ अंकों वाला नहीं चलता। यह जानबूझकर है |
-| 6.2.6 | लिखते समय पासवर्ड छिपा रहे | हाँ | `admin/ui/admin.js`, `type: 'password'` |
-| 6.2.7 | चिपकाना और password manager चले | हाँ | वही फाइल: चिपकाने पर रोक नहीं, खानों पर `autocomplete` लगा है |
-| 6.2.8 | पासवर्ड जैसा लिखा, वैसा ही मिलाए | अधूरा | काटता या छोटा-बड़ा नहीं करता। पर एक जैसे दिखने वाले यूनिकोड अक्षरों को एक रूप में लाता है (NFKC), ताकि दूसरे कीबोर्ड पर भी वही पासवर्ड चले। यह जानबूझकर है |
-| 6.3.1 | बूझने वाले को रोकने का इंतज़ाम सच में हो | हाँ | टेस्ट `auth`: "repeated guesses lock the login, also after a restart and when sent together" |
-| 6.3.2 | "admin/admin" जैसा पहले से बना खाता न हो | हाँ | पहला लॉगिन आप बनाते हैं; टेस्ट `auth`: "setup cannot be claimed without the code from the window..." |
-| 6.4.1 | पहली बार वाला कोड बेतरतीब हो और जल्दी खत्म हो | हाँ | सेटअप कोड हर बार नया, काली खिड़की बंद होते ही बेकार; फोन जोड़ने को 30 मिनट; टेस्ट `harden`: "setup: only five guesses at the phone code..." |
-| 6.4.2 | "आपके स्कूल का नाम" जैसे सवाल न हों | हाँ | ऐसा कुछ है ही नहीं |
+| 6.1.1 | It Is Written How Someone Who Keeps Guessing The Password Is Stopped | Yes | Written Right Here: A 1 Minute Lock On 5 Wrong Tries, Then Double On Every Mistake, At Most 60 Minutes. Wrong Tries While Changing The Password Are Counted In This Too. If You Yourself Are Locked Out, `6-password-bhool-gaye.bat` |
+| 6.2.1 | Password At Least 8 Characters (15 Advised) | Yes | At Least 12, `passwordProblem` In `admin/auth.mjs`. **You Keep More Than 15** |
+| 6.2.2 | The Password Can Be Changed | Yes | "Security And Backup" Of The Panel |
+| 6.2.3 | On Changing, Ask Both Old And New | Yes | `changePassword`: Old And New Password, With The Phone Code Too; The New One Twice In The Form. A New Password The Same As The Old Does Not Work. Test `auth`: "A New Password Needs The One-Time Code Too...", "The Old Password Is No New One...", Test `admin`: "Password Route..." |
+| 6.2.4 | Match With A List Of The 3,000 Most Common Passwords | Partial | 70 Common Words, About 950 Names, Places, Gods And Goddesses, Slogans And Exam Words In Hindi And English Letters, Rows Of Keys (Two Rows Alternately Too, Like `1a2s3d4f`), Counting (In Hindi Digits Too), Repeated Pieces, Clusters Of One Letter And Changed Writing Like `P@ssw0rd` Are Caught; Test `auth`: "Weak Passwords Are Refused By Kind...", "Names, Gods, Slogans...", "A Well-Known Phrase Is No Password...". From 27 December 2026 About 390 Famous Sentences Are Also Stopped, Like `correcthorsebatterystaple`. These Lists Are Our Own; No Outside List Of 3,000 Was Used |
+| 6.2.5 | No Condition Of Some Kind Of Character | Partial | No Condition Of Capital Letters Or Signs. But After Removing The Weak Parts 10 Letters Or 14 Signs In Total Must Remain, So A Short One Or One Of Digits Only Does Not Work. This Is On Purpose |
+| 6.2.6 | Password Stays Hidden While Writing | Yes | `admin/ui/admin.js`, `type: 'password'` |
+| 6.2.7 | Pasting And Password Manager Work | Yes | Same File: No Block On Pasting, `autocomplete` Is Set On The Fields |
+| 6.2.8 | Match The Password Just As Written | Partial | Does Not Cut Or Change Capitals. But Brings Look-Alike Unicode Characters Into One Form (NFKC), So That The Same Password Works On Another Keyboard Too. This Is On Purpose |
+| 6.3.1 | A Real Arrangement To Stop Guessing | Yes | Test `auth`: "Repeated Guesses Lock The Login, Also After A Restart And When Sent Together" |
+| 6.3.2 | No Ready-Made Account Like "admin/admin" | Yes | You Make The First Login; Test `auth`: "Setup Cannot Be Claimed Without The Code From The Window..." |
+| 6.4.1 | The First-Time Code Is Random And Ends Quickly | Yes | Setup Code New Every Time, Useless As Soon As The Black Window Closes; 30 Minutes To Connect The Phone; Test `harden`: "Setup: Only Five Guesses At The Phone Code..." |
+| 6.4.2 | No Questions Like "Name Of Your School" | Yes | There Is Nothing Like This |
 
-स्तर 1 से आगे की दो चीज़ें भी हैं: फोन का 6 अंकों वाला कोड हर लॉगिन पर ज़रूरी है, और पासवर्ड **Argon2id** से बदलकर रखा जाता है (टेस्ट `auth`: "a new login uses Argon2id...")।
+There Are Also Two Things Beyond Level 1: The 6 Digit Phone Code Is Required At Every Login, And The Password Is Stored Changed With **Argon2id** (Test `auth`: "A New Login Uses Argon2id...").
 
-## 2. लॉगिन के बाद का समय (V7)
+## 2. Time After Login (V7)
 
-| नंबर | क्या चाहिए | हाल | कहाँ है |
+| Number | What Is Needed | Status | Where It Is |
 |---|---|---|---|
-| 7.2.1 | लॉगिन है या नहीं, यह प्रोग्राम जाँचे, ब्राउज़र नहीं | हाँ | `admin/server.mjs`, हर अनुरोध पर `auth.session` |
-| 7.2.2 | हर लॉगिन की चाबी उसी समय बने | हाँ | `auth.mjs` में `start` |
-| 7.2.3 | चाबी इतनी लंबी कि बूझी न जा सके (128 bit) | हाँ | 256 bit, वहीं |
-| 7.2.4 | नए लॉगिन पर नई चाबी, और पुरानी खत्म | हाँ | `admin/auth.mjs`: सही लॉगिन होते ही पहले के सारे लॉगिन खत्म। टेस्ट: `auth.test.mjs`, "a new login ends the older one" |
-| 7.4.1 | लॉगआउट या समय पूरा होने पर चाबी बेकार | हाँ | 15 मिनट खाली या कुल 8 घंटे; टेस्ट `auth`: "sessions end by themselves" |
-| 7.4.2 | खाता हटने पर सब लॉगिन खत्म | हाँ | खाता एक ही है। नया लॉगिन पैनल बंद करके ही बनता है, और पैनल बंद होते ही सब खत्म; पासवर्ड बदलने पर भी |
+| 7.2.1 | The Program Checks Whether There Is A Login, Not The Browser | Yes | `admin/server.mjs`, `auth.session` On Every Request |
+| 7.2.2 | The Key Of Every Login Is Made At That Time | Yes | `start` In `auth.mjs` |
+| 7.2.3 | Key So Long That It Cannot Be Guessed (128 Bit) | Yes | 256 Bit, Same Place |
+| 7.2.4 | A New Key On A New Login, And The Old One Ends | Yes | `admin/auth.mjs`: As Soon As A Correct Login Happens All Earlier Logins End. Test: `auth.test.mjs`, "A New Login Ends The Older One" |
+| 7.4.1 | Key Useless On Logout Or When Time Is Over | Yes | 15 Minutes Idle Or 8 Hours In Total; Test `auth`: "Sessions End By Themselves" |
+| 7.4.2 | All Logins End When The Account Is Removed | Yes | There Is Only One Account. A New Login Is Made Only By Closing The Panel, And Everything Ends As Soon As The Panel Closes; Also On Changing The Password |
 
-## 3. किसे क्या करने की इजाज़त (V8)
+## 3. Who Is Allowed To Do What (V8)
 
-| नंबर | क्या चाहिए | हाल | कहाँ है |
+| Number | What Is Needed | Status | Where It Is |
 |---|---|---|---|
-| 8.1.1 | लिखा हो कि कौन क्या कर सकता है | हाँ | [ढाँचे वाला पन्ना](../00-Yojana/04-dhaancha.md): भूमिका एक ही है, मालिक |
-| 8.2.1 | हर काम सिर्फ इजाज़त वाले के लिए | हाँ | टेस्ट `vacancies-admin`: "nothing works without a login, the CSRF mark and our own page"; टेस्ट `admin`: "requests from other websites..." |
-| 8.2.2 | एक आदमी दूसरे का डेटा न खोल सके | लागू नहीं | आदमी एक ही है |
-| 8.3.1 | रोक प्रोग्राम में हो, सिर्फ बटन छिपाने में नहीं | हाँ | `server.mjs`: लॉगिन और निशान की जाँच हर काम से पहले |
+| 8.1.1 | It Is Written Who Can Do What | Yes | [Structure Page](../00-Yojana/04-dhaancha.md): There Is Only One Role, Owner |
+| 8.2.1 | Every Job Only For The Permitted One | Yes | Test `vacancies-admin`: "Nothing Works Without A Login, The CSRF Mark And Our Own Page"; Test `admin`: "Requests From Other Websites..." |
+| 8.2.2 | One Person Cannot Open Another's Data | Not Applicable | There Is Only One Person |
+| 8.3.1 | The Block Is In The Program, Not Only Hiding The Button | Yes | `server.mjs`: Login And Mark Checked Before Every Job |
 
-## 4. ब्राउज़र की तरफ से हमला (V3)
+## 4. Attack From The Browser Side (V3)
 
-| नंबर | क्या चाहिए | हाल | कहाँ है |
+| Number | What Is Needed | Status | Where It Is |
 |---|---|---|---|
-| 3.2.1 | जवाब को ब्राउज़र गलत रूप में न चलाए | हाँ | `server.mjs`: `nosniff`, सख्त CSP और `Sec-Fetch-Site` की जाँच |
-| 3.2.2 | लिखा हुआ सिर्फ लिखा दिखे, कोड न बने | हाँ | पैनल में `innerHTML` कहीं नहीं है; टेस्ट `pages`: "hostile text in every field is shown as text only" |
-| 3.3.1 | कुकी पर `Secure` और सही नाम | हाँ | `__Host-sid`, `Secure`, `HttpOnly`, `SameSite=Strict`; टेस्ट `admin`: "requests from other websites..." |
-| 3.4.1 | "सिर्फ https" कम से कम एक साल के लिए | अधूरा | पैनल पर लागू नहीं (वह इसी कंप्यूटर पर है)। **वेबसाइट अभी कदम 1 पर है, यानी 5 मिनट।** कदम 4 पर 2 साल होगा ([कब बढ़ाएँ](../03-Hosting/03-live-hone-ke-baad.md)) |
-| 3.4.2 | दूसरी साइटें हमारा जवाब न पढ़ सकें | हाँ | पैनल ऐसी इजाज़त कभी नहीं भेजता। वेबसाइट के लिए `src/lib/headers.mjs` |
-| 3.5.1 | दूसरी साइट आपके नाम से बटन न दबा सके | हाँ | गुप्त निशान (X-CSRF) और `Origin` दोनों; वही टेस्ट |
-| 3.5.2 | सादा फॉर्म भेजकर भी न हो सके | हाँ | सिर्फ JSON और सिर्फ हमारे पते से; वही टेस्ट |
-| 3.5.3 | बदलाव सिर्फ POST से हो | हाँ | GET वाले छह काम कोई सामग्री या सेटिंग नहीं बदलते (दो इतना लिख लेते हैं कि पेन ड्राइव पर आखिरी कॉपी किस दिन की दिखी); टेस्ट `vacancies-admin`: "nothing works without a login..." |
+| 3.2.1 | The Browser Does Not Run A Reply In The Wrong Form | Yes | `server.mjs`: `nosniff`, Strict CSP And `Sec-Fetch-Site` Check |
+| 3.2.2 | Written Text Shows Only As Text, Does Not Become Code | Yes | There Is No `innerHTML` Anywhere In The Panel; Test `pages`: "Hostile Text In Every Field Is Shown As Text Only" |
+| 3.3.1 | `Secure` And Correct Name On The Cookie | Yes | `__Host-sid`, `Secure`, `HttpOnly`, `SameSite=Strict`; Test `admin`: "Requests From Other Websites..." |
+| 3.4.1 | "Https Only" For At Least One Year | Partial | Does Not Apply To The Panel (It Is On This Computer). **The Website Is Still On Step 1, That Is 5 Minutes.** At Step 4 It Will Be 2 Years ([When To Raise](../03-Hosting/03-live-hone-ke-baad.md)) |
+| 3.4.2 | Other Sites Cannot Read Our Reply | Yes | The Panel Never Sends Such Permission. For The Website `src/lib/headers.mjs` |
+| 3.5.1 | Another Site Cannot Press A Button In Your Name | Yes | Both Secret Mark (X-CSRF) And `Origin`; Same Test |
+| 3.5.2 | Cannot Be Done Even By Sending A Plain Form | Yes | Only JSON And Only From Our Address; Same Test |
+| 3.5.3 | Changes Only Through POST | Yes | The Six GET Jobs Change No Material Or Setting (Two Only Note On Which Day The Last Copy Was Seen On The Pen Drive); Test `vacancies-admin`: "Nothing Works Without A Login..." |
 
-## 5. जो लिखा जाता है उसकी जाँच (V1 और V2)
+## 5. Checking What Is Written (V1 And V2)
 
-| नंबर | क्या चाहिए | हाल | कहाँ है |
+| Number | What Is Needed | Status | Where It Is |
 |---|---|---|---|
-| 1.2.1 | पेज में जाते समय हर निशान सुरक्षित किया जाए | हाँ | `src/lib/util.mjs`; टेस्ट `core`: "text from a post can never become HTML" |
-| 1.2.2 | लिंक सिर्फ http और https के हों | हाँ | `safeUrl`; टेस्ट `core`: "only plain http(s) links are accepted" |
-| 1.2.3 | कोड के अंदर जाने वाला डेटा भी सुरक्षित हो | हाँ | `jsonForScript`, `util.mjs`; टेस्ट `pages`: "hostile text..." |
-| 1.2.4 | डेटाबेस में छेड़छाड़ से बचाव | लागू नहीं | डेटाबेस नहीं है |
-| 1.2.5 | लिखा हुआ कंप्यूटर का आदेश न बन सके | हाँ | `server.mjs` में `run`: तय प्रोग्राम, `shell: false`; टेस्ट `admin`: "going live asks the owner... passes only fixed options on" |
-| 1.3.1 | सजावट वाले HTML को साफ किया जाए | लागू नहीं | पैनल HTML लेता ही नहीं, सिर्फ सादा लिखा; टेस्ट `core`: "small text format stays safe" |
-| 1.3.2 | `eval` जैसी चीज़ न हो | हाँ | `admin`, `src` और `tools` में खोजा, एक भी नहीं |
-| 1.5.1 | XML पढ़ते समय बचाव | लागू नहीं | पैनल XML नहीं पढ़ता |
-| 2.1.1 | लिखा हो कि किस खाने में क्या चलेगा | हाँ | [ढाँचे वाला पन्ना](../00-Yojana/04-dhaancha.md) |
-| 2.2.1 | हर खाना तय नियम से जाँचा जाए | हाँ | `checkPost` और `checkVacancy`; टेस्ट `core`: "mistakes seen on real portals are caught", टेस्ट `vacancies`: "mistakes keep a row off the site" |
-| 2.2.2 | जाँच प्रोग्राम में हो, सिर्फ ब्राउज़र में नहीं | हाँ | `server.mjs` सेव करते समय दोबारा जाँचता है; टेस्ट `harden`: "posts: a list instead of text cannot skip the official-site check..." |
-| 2.3.1 | बीच का कदम छोड़ा न जा सके | हाँ | लाइव भेजने से पहले स्कैन और पुष्टि कोड; कई भर्तियाँ बदलने से पहले गिनती। टेस्ट `publish`: "planted file or code stops it...", टेस्ट `vacancies-admin`: "many rows at once..." |
+| 1.2.1 | Every Sign Made Safe While Going Into The Page | Yes | `src/lib/util.mjs`; Test `core`: "Text From A Post Can Never Become HTML" |
+| 1.2.2 | Links Only Http And Https | Yes | `safeUrl`; Test `core`: "Only Plain Http(S) Links Are Accepted" |
+| 1.2.3 | Data Going Inside Code Is Also Safe | Yes | `jsonForScript`, `util.mjs`; Test `pages`: "Hostile Text..." |
+| 1.2.4 | Protection From Tampering In The Database | Not Applicable | There Is No Database |
+| 1.2.5 | Written Text Cannot Become A Computer Command | Yes | `run` In `server.mjs`: Fixed Program, `shell: false`; Test `admin`: "Going Live Asks The Owner... Passes Only Fixed Options On" |
+| 1.3.1 | Decorated HTML Is Cleaned | Not Applicable | The Panel Does Not Take HTML At All, Only Plain Text; Test `core`: "Small Text Format Stays Safe" |
+| 1.3.2 | Nothing Like `eval` | Yes | Searched In `admin`, `src` And `tools`, Not One |
+| 1.5.1 | Protection While Reading XML | Not Applicable | The Panel Does Not Read XML |
+| 2.1.1 | It Is Written What Works In Which Field | Yes | [Structure Page](../00-Yojana/04-dhaancha.md) |
+| 2.2.1 | Every Field Checked By A Fixed Rule | Yes | `checkPost` And `checkVacancy`; Test `core`: "Mistakes Seen On Real Portals Are Caught", Test `vacancies`: "Mistakes Keep A Row Off The Site" |
+| 2.2.2 | The Check Is In The Program, Not Only In The Browser | Yes | `server.mjs` Checks Again While Saving; Test `harden`: "Posts: A List Instead Of Text Cannot Skip The Official-Site Check..." |
+| 2.3.1 | A Middle Step Cannot Be Skipped | Yes | Scan And Confirmation Code Before Sending Live; A Count Before Changing Many Recruitments. Test `publish`: "Planted File Or Code Stops It...", Test `vacancies-admin`: "Many Rows At Once..." |
 
-## 6. काम का रिकॉर्ड (V16)
+## 6. Record Of Work (V16)
 
-**इस हिस्से में स्तर 1 का एक भी बिंदु नहीं है।** नीचे स्तर 2 के वे बिंदु हैं जो एक आदमी के पैनल के लिए भी काम के हैं। ऊपर की गिनती में ये नहीं जुड़े।
+**This Part Has Not A Single Point Of Level 1.** Below Are Those Points Of Level 2 That Are Useful For A One-Person Panel Too. They Are Not Added To The Count Above.
 
-| नंबर | क्या चाहिए | हाल | कहाँ है |
+| Number | What Is Needed | Status | Where It Is |
 |---|---|---|---|
-| 16.1.1 | लिखा हो कि क्या, कहाँ और कितने दिन दर्ज होता है | हाँ | [नियमित जाँच](02-niyamit-jaanch.md) की आखिरी तालिका |
-| 16.2.1 | हर लाइन में कब और क्या | हाँ | `admin/store.mjs` में `log` |
-| 16.2.2 | समय एक ही घड़ी से | हाँ | UTC में। कंप्यूटर की घड़ी "ऑटोमैटिक" रखें |
-| 16.2.5 | पासवर्ड या token रिकॉर्ड में न जाए | हाँ | टेस्ट `admin`: "Telegram: sends only published posts and never shows the token" |
-| 16.3.1 | सही और गलत दोनों लॉगिन दर्ज हों | हाँ | `server.mjs`: "लॉगिन", "लॉगिन नाकाम", "रिकवरी कोड से"; ताले के दौरान की कोशिशें और पहली बार के सेटअप के गलत कोड भी। रिकॉर्ड की फाइल में लिखा न जा सके तो लॉगिन नहीं रुकता, स्क्रीन पर अलग से बताया जाता है। टेस्ट `admin`: "tries during a lock and wrong codes of the first set-up...", "login and a new password succeed with a log that is locked..." |
-| 16.3.2 | बिना इजाज़त की कोशिशें दर्ज हों | हाँ | दूसरी साइट से आई और गलत निशान वाली कोशिश "अनुरोध रोका" नाम से लिखी जाती है, घंटे में ज़्यादा से ज़्यादा 20। गलत नाम (`Host`) से आया अनुरोध रोका जाता है, पर लिखा नहीं जाता। टेस्ट `admin`: "refused requests are written down..." |
-| 16.3.4 | अंदर की गड़बड़ी दर्ज हो | हाँ | नंबर के साथ; टेस्ट `admin`: "...a failure inside gets a number that also stands in the log..." |
-| 16.4.2 | रिकॉर्ड चुपचाप बदला न जा सके | हाँ | हर लाइन पिछली से जुड़ी है; टेस्ट `harden`: "a cut, replaced or deleted activity log is reported at the next login" |
-| 16.4.3 | रिकॉर्ड की कॉपी किसी और जगह भी हो | अधूरा | USB पर, हफ्ते में एक बार, आपके हाथ से |
-| 16.5.1 | गड़बड़ी पर अंदर की बात न दिखे | हाँ | सिर्फ नंबर दिखता है, कंप्यूटर का अपना अंग्रेज़ी संदेश और फोल्डर का पता नहीं; टेस्ट `admin`: "what the computer itself reports never reaches the screen..." |
+| 16.1.1 | It Is Written What, Where And How Many Days Is Recorded | Yes | Last Table Of [Regular Check](02-niyamit-jaanch.md) |
+| 16.2.1 | When And What In Every Line | Yes | `log` In `admin/store.mjs` |
+| 16.2.2 | Time From One Clock | Yes | In UTC. Keep The Computer Clock "Automatic" |
+| 16.2.5 | Password Or Token Does Not Go Into The Record | Yes | Test `admin`: "Telegram: Sends Only Published Posts And Never Shows The Token" |
+| 16.3.1 | Both Correct And Wrong Logins Are Recorded | Yes | `server.mjs`: "Login", "Login Failed", "With A Recovery Code"; Tries During The Lock And Wrong Codes Of The First Setup Too. If It Cannot Be Written Into The Record File, Login Does Not Stop; It Is Told Separately On The Screen. Test `admin`: "Tries During A Lock And Wrong Codes Of The First Set-Up...", "Login And A New Password Succeed With A Log That Is Locked..." |
+| 16.3.2 | Tries Without Permission Are Recorded | Yes | A Try From Another Site And With A Wrong Mark Is Written As "Request Refused", At Most 20 In An Hour. A Request With A Wrong Name (`Host`) Is Stopped, But Not Written. Test `admin`: "Refused Requests Are Written Down..." |
+| 16.3.4 | An Inner Fault Is Recorded | Yes | With A Number; Test `admin`: "...A Failure Inside Gets A Number That Also Stands In The Log..." |
+| 16.4.2 | The Record Cannot Be Changed Silently | Yes | Every Line Is Linked To The Previous One; Test `harden`: "A Cut, Replaced Or Deleted Activity Log Is Reported At The Next Login" |
+| 16.4.3 | A Copy Of The Record Is In Another Place Too | Partial | On USB, Once A Week, By Your Hand |
+| 16.5.1 | No Inner Details Show On A Fault | Yes | Only A Number Shows, Not The Computer's Own English Message And Folder Address; Test `admin`: "What The Computer Itself Reports Never Reaches The Screen..." |
 
-## जो हिस्से नहीं लिए, और क्यों
+## Parts Not Taken, And Why
 
-| हिस्सा | वजह |
+| Part | Reason |
 |---|---|
-| V4 API, V5 फाइलें, V11 ताले का गणित, V13 सेटिंग, V14 डेटा, V15 कोड की बनावट | यह सूची सिर्फ पैनल के लॉगिन, इजाज़त, लिखे हुए की जाँच और रिकॉर्ड के लिए है। इन हिस्सों की 15 बातें अभी नहीं मिलाई गईं |
-| V9 और V10 (दूसरी साइट से लॉगिन, OAuth) | लागू नहीं: "Google से लॉगिन" जैसा कुछ नहीं है |
-| V12 (इंटरनेट पर ताला) | पैनल इंटरनेट पर नहीं जाता। वेबसाइट का सर्टिफिकेट Cloudflare देता है, उसे [SSL Labs](../03-Hosting/03-live-hone-ke-baad.md) से देखें |
-| V17 (वीडियो कॉल) | लागू नहीं |
+| V4 API, V5 Files, V11 The Mathematics Of The Lock, V13 Settings, V14 Data, V15 Structure Of Code | This List Is Only For The Panel's Login, Permission, Checking Of Written Text And Record. The 15 Points Of These Parts Have Not Been Checked Yet |
+| V9 And V10 (Login From Another Site, OAuth) | Not Applicable: There Is Nothing Like "Login With Google" |
+| V12 (Lock On The Internet) | The Panel Does Not Go On The Internet. The Website's Certificate Is Given By Cloudflare; See It With [SSL Labs](../03-Hosting/03-live-hone-ke-baad.md) |
+| V17 (Video Call) | Not Applicable |
 
-## बाकी काम
+## Remaining Work
 
-1. [ ] 3,000 आम पासवर्ड की असली सूची से मिलाना (6.2.4); अपने नियम और सूचियाँ 27 दिसंबर 2026 को बढ़ाईं
-2. [x] नए लॉगिन पर पुरानी चाबी उसी समय खत्म करना (7.2.4), 27 दिसंबर 2026 को हुआ
-3. [x] रोकी गई कोशिशें रिकॉर्ड में लिखना (16.3.2), 27 दिसंबर 2026 को हुआ
-4. [ ] साइट खुलने के बाद "सिर्फ https" के कदम बढ़ाना (3.4.1), यह आपका काम है
+1. [ ] Matching With A Real List Of 3,000 Common Passwords (6.2.4); Own Rules And Lists Were Increased On 27 December 2026
+2. [X] Ending The Old Key At Once On A New Login (7.2.4), Done On 27 December 2026
+3. [X] Writing Stopped Tries Into The Record (16.3.2), Done On 27 December 2026
+4. [ ] Raising The "Https Only" Steps After The Site Opens (3.4.1), This Is Your Job
 
-पैनल सिर्फ आपके कंप्यूटर पर चलता है, इसलिए इनसे साइट खुलना नहीं रुकता।
+The Panel Runs Only On Your Computer, So These Do Not Stop The Site From Opening.
 
-**दोबारा कब मिलाएँ:** साल में एक बार, और जब भी लॉगिन या पैनल का कोड बदले। पाठकों का लॉगिन या भुगतान जोड़ना हो तो यह सूची काफी नहीं है: तब बाहर वाले से पूरी जाँच।
+**When To Check Again:** Once A Year, And Whenever The Code Of Login Or Panel Changes. If Reader Login Or Payment Is To Be Added, This List Is Not Enough: Then A Full Check By An Outsider.
 
 ---
 
-ASVS: © The OWASP Foundation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)। यहाँ बिंदु अपने शब्दों में, छोटे करके लिखे हैं; यह पन्ना भी उसी लाइसेंस पर है। असली शब्द OWASP की फाइल में देखें।
+ASVS: © The OWASP Foundation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Points Here Are Written In Own Words, Shortened; This Page Too Is Under The Same Licence. See The Real Words In OWASP's File.

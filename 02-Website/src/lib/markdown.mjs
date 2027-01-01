@@ -1,6 +1,6 @@
 // A deliberately tiny text format. The text is escaped FIRST, so no HTML typed into a post can ever run.
 // Supported: ## heading, ### heading, - list, 1. list, | table |, **bold**, [label](https://link) and [label](/page/).
-import { esc, publicUrl, raw, langOf, BODY_LINK } from './util.mjs';
+import { esc, publicUrl, raw, BODY_LINK } from './util.mjs';
 
 function inline(t) {
   let s = esc(t);
@@ -24,7 +24,7 @@ export function md(text, { base = 2 } = {}) {
     table = null;
   const flush = () => {
     if (para.length) {
-      out.push(`<p${langOf(para.join(' '))}>${para.map(inline).join('<br>')}</p>`);
+      out.push(`<p>${para.map(inline).join('<br>')}</p>`);
       para = [];
     }
     if (list) {
@@ -35,7 +35,7 @@ export function md(text, { base = 2 } = {}) {
       const [head, ...rows] = table;
       const w = head.length;
       out.push(
-        `<div class="tw" role="region" tabindex="0" aria-label="तालिका"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${Array.from({ length: w }, (_, i) => `<td>${inline(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+        `<div class="tw" role="region" tabindex="0" aria-label="Table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${Array.from({ length: w }, (_, i) => `<td>${inline(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
       );
     }
     table = null;

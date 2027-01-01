@@ -12,11 +12,11 @@ for k in (1,2,3,4,5,6,7):
         if r.get("note"): P[i]={**P.get(i,{}),"note":r["note"][:200]}
         if h and g:
             gh=re.sub(r"^https?://|/.*$","",g[0]); bad=row["badHost"]
-            if (h.endswith(bad) or bad.endswith(h)) and h not in M: M[h]={"domain":h,"note":f"{row['orgHi']}; {gh} पर इसका पता मिला","proof":g[0].rstrip(".,;"),"kind":"body"}
+            if (h.endswith(bad) or bad.endswith(h)) and h not in M: M[h]={"domain":h,"note":f"{row['org']}; its address was found on {gh}","proof":g[0].rstrip(".,;"),"kind":"body"}
         if not (r.get("notice") or h): print("open:",i,r["proof"][:110])
-M["nitp.ac.in"]={"domain":"nitp.ac.in","note":"NIT पटना; indiascienceandtechnology.gov.in पर इसका पता मिला","proof":"https://www.indiascienceandtechnology.gov.in/nits/national-institute-technology-nit-patna-bihar","kind":"body"}
+M["nitp.ac.in"]={"domain":"nitp.ac.in","note":"NIT Patna; its address was found on indiascienceandtechnology.gov.in","proof":"https://www.indiascienceandtechnology.gov.in/nits/national-institute-technology-nit-patna-bihar","kind":"body"}
 # opened by hand: these government pages print exactly this host
-M["jkicds.com"]={"domain":"jkicds.com","note":"जम्मू-कश्मीर का ICDS (आँगनवाड़ी) विभाग; doda.nic.in पर इसका पता मिला","proof":"https://doda.nic.in/service/icds/","kind":"body"}
-M["hau.ac.in"]={"domain":"hau.ac.in","note":"चौधरी चरण सिंह हरियाणा कृषि विश्वविद्यालय, हिसार; hisar.gov.in पर इसका पता मिला","proof":"https://hisar.gov.in/ccshau/","kind":"body"}
+M["jkicds.com"]={"domain":"jkicds.com","note":"The ICDS (Anganwadi) department of Jammu and Kashmir; its address was found on doda.nic.in","proof":"https://doda.nic.in/service/icds/","kind":"body"}
+M["hau.ac.in"]={"domain":"hau.ac.in","note":"Chaudhary Charan Singh Haryana Agricultural University, Hisar; its address was found on hisar.gov.in","proof":"https://hisar.gov.in/ccshau/","kind":"body"}
 json.dump(P,open("patch.json","w",encoding="utf-8"),ensure_ascii=False,indent=1); json.dump(list(M.values()),open("hosts/mine.json","w",encoding="utf-8"),ensure_ascii=False,indent=1)
 for x in M.values(): print(x["domain"],"|",x["note"],"|",x["proof"][:110])

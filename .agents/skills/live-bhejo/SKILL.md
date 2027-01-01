@@ -1,6 +1,6 @@
 ---
 name: live-bhejo
-description: जाँची हुई साइट ऑनलाइन भेजना। सिर्फ मालिक के स्पष्ट आदेश पर ही चलाएँ।
+description: Send the checked site online. Run it only on a clear order of the owner.
 ---
 
 Work inside `d:\Research Website\Research Website`. Only run this when the owner explicitly approves sending the prepared release. It does not approve anything new that comes up on the way, and nothing about domain, DNS, money or messages.
@@ -15,7 +15,7 @@ Work inside `d:\Research Website\Research Website`. Only run this when the owner
 2. Tell the owner in two sentences what goes out (pages, what changed) and get the last yes.
 3. `node tools/publish.mjs --send`. Send directly: preparing first asks the same questions a second time.
    - Exit code 2: nothing was written. Put each question to the owner in plain Hindi and wait. After their yes: `node tools/publish.mjs --send --accept <code>`, with the code printed under exactly these questions.
-   - Exit code 1: a problem stopped it. Report the exact words and do not work around it. If it says that the tests did not run on this program, run `node tools/run-tests.mjs` and start this step again. Nothing new is online then, with one exception: if it says "GitHub पर पहुँची फाइलें हमारी जाँची हुई फाइलों से अलग हैं", something did go out and may be tampered with; follow `06-Security/03-hack-ho-jaye-to.md` at once.
+   - Exit code 1: a problem stopped it. Report the exact words and do not work around it. If it says that the tests did not run on this program, run `node tools/run-tests.mjs` and start this step again. Nothing new is online then, with one exception: if it says that the files that reached GitHub are different from the files we checked, something did go out and may be tampered with; follow `06-Security/03-hack-ho-jaye-to.md` at once.
    - Exit code 0: sent.
 4. After about two minutes `node tools/check-live.mjs`. If it complains, wait five more minutes and run it once more; the host may be slow. Then open home, one post and the list of vacancies at the real address, at phone width too.
 5. Still wrong after the second check: say it at once and propose the way back from the release entry. Going back is also a release and needs the owner's yes.

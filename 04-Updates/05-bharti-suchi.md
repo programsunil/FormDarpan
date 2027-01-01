@@ -1,79 +1,75 @@
-# सभी भर्तियों की सूची: पंचायत से केंद्र तक
+# List Of All Recruitments: From Panchayat To Centre
 
-साइट पर **"Jobs"** वाला पेज देश की सभी खुली सरकारी भर्तियाँ एक जगह दिखाता है। हर भर्ती एक छोटी लाइन है: कितने दिन बाकी, पद, विभाग, जगह, पढ़ाई, सरकारी नोटिस और फॉर्म का लिंक। सबसे पहले बंद होने वाली सबसे ऊपर रहती है।
+The **"Jobs"** Page Of The Site Shows All Open Government Recruitments Of The Country In One Place. Every Recruitment Is A Short Line: How Many Days Left, Posts, Department, Place, Education, Government Notice And Link Of The Form. The One Closing First Stays At The Top.
 
-## जो अपने आप होता है
+## What Happens By Itself
 
-- **आखिरी तारीख निकलते ही** भर्ती साइट से खुद हट जाती है। "कितने दिन बाकी" पाठक के फोन पर हर बार नया गिना जाता है।
-- जिस भर्ती पर आपकी **पूरी पोस्ट** छपी है, सूची में उसी का लिंक खुलता है। दो बार नहीं दिखती।
-- गलत लाइन (बिना नोटिस, गलत तारीख, अनजान साइट का लिंक) साइट पर **जाती ही नहीं**। पैनल में उसकी गलती हिंदी में लिखी मिलती है।
+- **As Soon As The Last Date Passes** The Recruitment Is Removed From The Site By Itself. "How Many Days Left" Is Counted Fresh On The Reader's Phone Every Time.
+- For A Recruitment Whose **Full Post** You Have Published, The Link Of That Post Opens In The List. It Does Not Show Twice.
+- A Wrong Line (Without A Notice, Wrong Date, Link Of An Unknown Site) **Does Not Go** On The Site At All. In The Panel You Find Its Mistake Written.
 
-## पैनल में सूची
+## The List In The Panel
 
-`1-admin-kholen.bat` चलाएँ, लॉगिन करें और **"भर्ती सूची"** खोलें।
+Run `1-admin-kholen.bat`, Log In And Open **"Job List"**.
 
-| काम | कैसे |
+| Job | How |
 |---|---|
-| भर्ती ढूँढना | ऊपर विभाग, पद या राज्य लिखें। बगल की सूची से चुनें: "आज जोड़ी हुई", "मैंने खुद नहीं देखीं", "14 दिन से नहीं मिलाई", "गलती वाली" |
-| नई जोड़ना | "नई भर्ती" दबाएँ। नाम, विभाग, राज्य, योग्यता, आखिरी तारीख और नोटिस का पता भरें। कई भरनी हों तो **जोड़ें और अगली भरें** |
-| तारीख बढ़ गई | "बदलें", नई आखिरी तारीख डालें, फिर "आज मिलाया" और सेव |
-| कुछ दिन न दिखाना | "छिपाएँ" |
-| कई एक साथ बदलना | लाइनों के आगे निशान लगाएँ, नीचे से चुनें क्या बदलना है (जैसे आखिरी तारीख)। पैनल पहले पुराना और नया दोनों दिखाता है। हटाते समय गिनती लिखकर पक्का करना होता है |
-| गलती से बदल गया | उसी समय नीचे आए **पहले जैसा करें** को दबाएँ। हटाई हुई भर्ती **हटाई हुई** टैब में मिलती है |
-| पुरानी हटाना | ऊपर वाले डिब्बे में "सभी ... हटाएँ"। पहले अपने आप बैकअप बनता है |
+| Finding A Recruitment | Write The Department, Post Or State At The Top. Choose From The List Beside It: "Added Today", "Not Looked At By Me", "Not Checked For 14 Days", "With Mistakes" |
+| Adding A New One | Press "Add Job". Fill Name, Department, State, Qualification, Last Date And Address Of The Notice. If There Are Many To Fill, **Add And Fill In The Next** |
+| The Date Was Extended | "Change", Put The New Last Date, Then "Checked Today" And Save |
+| Not Showing For Some Days | "Hide" |
+| Changing Many Together | Tick The Marks Before The Lines, Choose Below What To Change (Like The Last Date). The Panel First Shows Both Old And New. While Removing You Have To Confirm By Writing The Count |
+| Changed By Mistake | At That Moment Press **Make As Before** That Came Below. A Removed Recruitment Is Found In The **Deleted** Tab |
+| Removing Old Ones | "Remove All …" In The Box At The Top. A Backup Is Made By Itself First |
 
-**"किस स्तर की"** में चुनें कि नौकरी कहाँ से निकली: पंचायत-वार्ड-आँगनवाड़ी, नगर निगम, जिला, राज्य या केंद्र। **"जगह"** में जिला, शहर या ब्लॉक का नाम लिखें।
+In **"Of Which Level"** Choose Where The Job Came From: Panchayat-Ward-Anganwadi, Municipal Corporation, District, State Or Central. In **"Place"** Write The Name Of The District, City Or Block.
 
-### Excel से जोड़ना और बदलना
+### Adding And Changing Through Excel
 
-1. **Excel के लिए निकालें** दबाएँ। फाइल में खानों के नाम पहले से लिखे मिलेंगे।
-2. Excel में नई लाइनें भरें या पुरानी बदलें। **पहली लाइन और "पहचान" वाला खाना न छेड़ें।**
-3. सेव करते समय प्रकार **CSV UTF-8** चुनें, या Excel में सब चुनकर कॉपी करें।
-4. पैनल में फाइल चुनें या चिपकाएँ और **जाँचें** दबाएँ। हर लाइन के आगे लिखा आएगा: नई, बदलाव, पहले से है, या गलती (कौन सी)। नई लाइन के नीचे नोटिस और आवेदन की साइट का नाम भी दिखेगा; लाल लिखी साइट न सरकारी है, न जाँची हुई।
-5. ठीक लगे तो जोड़ें। गलती वाली लाइन अपने आप छूट जाती है; उससे पहले बैकअप बनता है।
+1. Press **Export For Excel**. The Names Of The Fields Will Be Found Already Written In The File.
+2. In Excel Fill New Lines Or Change Old Ones. **Do Not Touch The First Line And The "ID (Id)" Column.**
+3. While Saving Choose The Type **CSV UTF-8**, Or Select All In Excel And Copy.
+4. Choose The File In The Panel Or Paste It And Press **Check**. Next To Every Line Will Be Written: New, Change, Already There, Or Mistake (Which One). Under A New Line The Names Of The Notice And Application Sites Will Also Show; A Site Written In Red Is Neither Government Nor Checked.
+5. If It Looks Right, Add. A Line With A Mistake Is Left Out By Itself; A Backup Is Made Before That.
 
-### "ध्यान दें" अब दो खाने में है
+### "Note"
 
-एक हिंदी का, एक English का। English वाला पाठक को भर्ती खोलने पर हिंदी के नीचे दिखता है।
+It Is One Field, Written In English. The Reader Sees It On Opening The Recruitment.
 
-- हिंदी वाली लाइन बदलें और English वाली न बदलें, तो पुरानी English अपने-आप हट जाती है, ताकि दो अलग बातें न दिखें।
-- English में ऐसी तारीख या नंबर हो जो हिंदी में नहीं है, तो वह English साइट पर नहीं जाती। भर्ती फिर भी दिखती है।
-- English खाली छोड़ सकते हैं। मुझसे कहें, मैं लिख दूँगा।
+### What "By Computer" Means
 
-### "कंप्यूटर से" का मतलब
+Most Recruitments In The List Were Filled By Me (AI) After Reading The Notice. On The Site, **"By Computer"** Is Written With The Checking Date Of Such A Recruitment, So That The Reader Knows The Truth. When You See The Notice Yourself And Press **Checked Today**, This Word Is Removed. Start With The Big Recruitments: Choose "Not Looked At By Me" In The List.
 
-सूची की ज़्यादातर भर्तियाँ मैंने (AI) नोटिस पढ़कर भरी हैं। साइट पर ऐसी भर्ती की मिलान तारीख के साथ **"कंप्यूटर से"** लिखा रहता है, ताकि पाठक को सच पता हो। आप नोटिस खुद देखकर **आज मिलाया** दबाएँ तो यह शब्द हट जाता है। बड़ी भर्तियों से शुरू करें: सूची में "मैंने खुद नहीं देखीं" चुनें।
+## Three Firm Rules
 
-## तीन पक्के नियम
+1. **The Date Only From The Original Notice.** The "End Date" Written On A District Site Is The Day The Notice Is Removed, Not The Last Date Of The Form. Always Open The PDF And Look.
+2. **The Link Only Of A Government Site.** Do Not Put A Google Form, A Shortened Link Or A Private Portal Address. If The Form Is At Such A Place, Leave The Address Empty And Write In "Note": The Form Address Is In The Notice.
+3. **If In Doubt, Do Not Add.** One Wrong Recruitment Breaks The Trust Of Ten Right Ones.
 
-1. **तारीख सिर्फ असली नोटिस से।** जिले की साइट पर लिखी "End Date" नोटिस हटने का दिन होता है, फॉर्म की आखिरी तारीख नहीं। हमेशा PDF खोलकर देखें।
-2. **लिंक सिर्फ सरकारी साइट का।** Google Form, छोटा किया लिंक या निजी पोर्टल का पता न डालें। फॉर्म ऐसी जगह हो तो पता खाली छोड़ें और "ध्यान दें" में लिखें: फॉर्म का पता नोटिस में है।
-3. **शक हो तो न डालें।** एक गलत भर्ती दस सही भर्तियों का भरोसा तोड़ देती है।
+## New District Notices, By Themselves
 
-## जिलों के नए नोटिस, अपने आप
+There Is A **"New Notices"** Tab In The Panel. The First Time The Panel Is Opened In A Day, The Computer Reads The Notice List Of About 780 District And Zilla Parishad Sites And Shows What Was Not There Last Time. This Takes About 15 Minutes. Do Other Work Until Then, Just Keep The Black Window Open. If It Closes In Between, What Was Read Stays; Pressing "Search Now" Reads The Remaining Sites.
 
-पैनल में **"नए नोटिस"** टैब है। दिन में पहली बार पैनल खुलते ही कंप्यूटर करीब 780 जिला और जिला परिषद साइटों की सूचना वाली सूची पढ़ता है, और जो पिछली बार नहीं था वह दिखाता है। इसमें करीब 15 मिनट लगते हैं। तब तक आप दूसरा काम करें, बस काली विंडो खुली रखें। बीच में बंद हो जाए तो जो पढ़ा गया वह रहता है; "अभी ढूँढें" दबाने पर बाकी साइटें पढ़ी जाती हैं।
+1. **Open The Notice** And Read It Fully.
+2. If Useful, **Add Job**. State, District And Address Of The Notice Will Be Found Filled. **Read The Last Date, Posts And Qualification From The Notice And Fill Them Yourself.** The Day "Goes Off The Site" Written There Is Not The Last Date Of Application.
+3. If Not Useful, **Of No Use**. If Pressed By Mistake, Bring It Back From "Removed By You".
 
-1. **नोटिस खोलें** और पूरा पढ़ें।
-2. काम का हो तो **भर्ती बनाएँ**। राज्य, जिला और नोटिस का पता भरा मिलेगा। **आखिरी तारीख, पद और योग्यता नोटिस से पढ़कर खुद भरें।** वहाँ लिखा "साइट से हटेगा" वाला दिन आवेदन की आखिरी तारीख नहीं है।
-3. काम का न हो तो **काम का नहीं**। गलती से दब जाए तो "जो आपने हटाए" में से वापस लाएँ।
+- **Nothing Is Published By Itself.** This List Only Tells You.
+- Notices Of Result, Merit List And Exams Are In A Separate Box. Sometimes A New Recruitment Also Goes There, So Look At That Too Once A Week.
+- Open **"Which Sites Could Not Be Read"** And See. Those Districts May Have A New Notice That Will Not Show Here.
+- For Sites Like Assam's Whose List Has No Date, Only The First Page Is Read; A New Notice Comes At The Top There.
+- A Site That Refuses The Program Or Has A Bad Security Certificate Is Not Read By The Computer. This Is On Purpose.
+- If You Do Not Want Daily Automatic Searching, Remove The Tick On That Same Page.
 
-- **अपने आप कुछ नहीं छपता।** यह सूची सिर्फ आपको बताती है।
-- रिजल्ट, मेरिट सूची और परीक्षा वाले नोटिस अलग खाने में हैं। कभी कोई नई भर्ती भी वहाँ चली जाती है, इसलिए हफ्ते में एक बार उसे भी देख लें।
-- **"कौन सी साइटें नहीं पढ़ी जा सकीं"** खोलकर देखें। उन जिलों में नया नोटिस हो सकता है जो यहाँ नहीं दिखेगा।
-- असम जैसी जिन साइटों की सूची में तारीख नहीं होती, उनका सिर्फ पहला पन्ना पढ़ा जाता है; नया नोटिस वहीं सबसे ऊपर आता है।
-- जो साइट प्रोग्राम को मना करती है या जिसका सुरक्षा प्रमाणपत्र खराब है, उसे कंप्यूटर नहीं पढ़ता। यह जानबूझकर है।
-- रोज़ अपने आप न ढूँढना हो तो उसी पन्ने पर निशान हटा दें।
+## Where Else New Recruitments Will Be Found
 
-## नई भर्तियाँ और कहाँ मिलेंगी
+- **Districts, If You Want To Look Yourself:** `district-name.nic.in/notice_category/recruitment/` (Like patna.nic.in). Recruitments Of NHM, Anganwadi, Panchayat And Collector's Office Come Here.
+- **District Court:** `district-name.dcourts.gov.in/notice-category/recruitments/`
+- **State And Central:** The 243 Sites In [official-sources.csv](official-sources.csv).
+- **Government List Of Government Sites:** igod.gov.in. See Here Whether A Site Is Real Or Not.
 
-- **जिले, खुद देखने हों तो:** `जिले-का-नाम.nic.in/notice_category/recruitment/` (जैसे patna.nic.in)। NHM, आँगनवाड़ी, पंचायत और कलेक्टर दफ्तर की भर्तियाँ यहीं आती हैं।
-- **जिला अदालत:** `जिले-का-नाम.dcourts.gov.in/notice-category/recruitments/`
-- **राज्य और केंद्र:** [official-sources.csv](official-sources.csv) की 243 साइटें।
-- **सरकारी साइटों की सरकारी सूची:** igod.gov.in। कोई साइट असली है या नहीं, यहाँ देखें।
+## How Often
 
-## कितनी बार
-
-- **रोज़ 10 मिनट:** पैनल में "7 दिन में बंद" वाली भर्तियाँ देखें। बड़ी भर्तियों की तारीख अक्सर बढ़ती है।
-- **हफ्ते में एक बार:** `7-link-janchen.bat`। यह सूची के सारे लिंक भी खोलकर देखता है।
-- **14 दिन से नहीं मिलाई गई** भर्तियाँ पैनल अलग दिखाता है। नोटिस खोलें, सब वही हो तो "आज मिलाया" दबाएँ।
+- **10 Minutes Daily:** See The "Closing In 7 Days" Recruitments In The Panel. The Date Of Big Recruitments Is Often Extended.
+- **Once A Week:** `7-link-janchen.bat`. It Also Opens And Checks All The Links Of The List.
+- The Panel Shows Separately The Recruitments **"Not Checked For 14 Days"**. Open The Notice; If All Is The Same, Press "Checked Today".

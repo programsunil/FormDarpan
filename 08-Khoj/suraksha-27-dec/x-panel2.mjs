@@ -23,7 +23,7 @@ test('sessions, codes and a new password', async (t) => {
   clock.t += 15 * 60e3 + 1; console.log('after 15 idle minutes', await state(three)); const log = readFileSync(join(root, 'data/audit.jsonl'), 'utf8'); console.log('password or code in the log:', [pw, fresh, c1].some((x) => log.includes(x)));
 });
 test('half-written work in the browser', () => {
-  const src = readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8'), out = src.match(/'लॉगआउट'/g).length; console.log('clearDesk at: ', [...src.matchAll(/^.*clearDesk\(\).*$/gm)].map((m) => src.slice(0, m.index).split('\n').length).join(', '), '| in the 401 branch:', /r\.status === 401[^\n]*clearDesk/.test(src), '| in go():', /function go\([^\n]*clearDesk/.test(src));
+  const src = readFileSync(join(ROOT, 'admin/ui/admin.js'), 'utf8'), out = src.match(/'Logout'/g).length; console.log('clearDesk at: ', [...src.matchAll(/^.*clearDesk\(\).*$/gm)].map((m) => src.slice(0, m.index).split('\n').length).join(', '), '| in the 401 branch:', /r\.status === 401[^\n]*clearDesk/.test(src), '| in go():', /function go\([^\n]*clearDesk/.test(src));
 });
 test('speed server and a broken address', async () => {
   const dir = join(ROOT, 'src'), s = packedServer(dir); await new Promise((r) => { s.listen(0, '127.0.0.1', r); }); const p = s.address().port, get = (path, Host = 'x') => new Promise((ok) => { http.get({ host: '127.0.0.1', port: p, path, headers: { Host } }, (r) => { r.resume(); ok(r.statusCode); }).on('error', (e) => ok(e.code)); });

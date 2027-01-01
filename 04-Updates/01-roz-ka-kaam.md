@@ -1,122 +1,122 @@
-# रोज़ का काम: नई सूचना कैसे डालें
+# Daily Work: How To Add A New Notice
 
-पैनल पहली बार खोल रहे हैं? पहले यह करें: [पहली पोस्ट छापें](00-pehli-post-chhapen.md)।
+Opening The Panel For The First Time? Do This First: [Publish The First Post](00-pehli-post-chhapen.md).
 
-रोज़ 45 से 60 मिनट काफी हैं। **एक सही पोस्ट दस जल्दबाज़ी वाली पोस्टों से बेहतर है।**
+45 To 60 Minutes A Day Are Enough. **One Correct Post Is Better Than Ten Hurried Posts.**
 
-## सबसे पहले: पैनल का "आज" पन्ना (2 मिनट)
+## First Of All: The Panel's "Today" Page (2 Minutes)
 
-लॉगिन करते ही यही खुलता है। ऊपर से नीचे पढ़ें:
+This Opens As Soon As You Log In. Read From Top To Bottom:
 
-| डिब्बा | क्या करें |
+| Box | What To Do |
 |---|---|
-| **एक अधूरा काम रखा है** | बिजली गई थी या पेज बंद हो गया था। "वापस लाएँ" दबाएँ |
-| **पाठकों को क्या नहीं दिख रहा** | जितने बदलाव भेजने बाकी हैं। **लाल लिखा हो तो तुरंत "लाइव भेजें"**: हटाई हुई पोस्ट इंटरनेट पर अभी भी दिख रही है। यहीं लिखा है कि साइट आखिरी बार कब भेजी और लाइव जाँच में क्या निकला; "जाँच बाकी है" लिखा हो तो **लाइव साइट जाँचें** |
-| **जिलों के नए नोटिस** | "नोटिस देखें" दबाएँ। हर नोटिस खोलकर पढ़ें; काम का हो तो "भर्ती बनाएँ", वरना "काम का नहीं" ([पूरा तरीका](05-bharti-suchi.md)) |
-| **बैकअप में गड़बड़ी** | वहीं लिखा कदम करें और "अभी बैकअप बनाएँ" दबाएँ। नई कॉपी बनने तक यह चेतावनी रहती है |
-| **पेन ड्राइव पर नई कॉपी का समय** | गड़बड़ी नहीं, याद दिलाना है: 8 दिन से ज़्यादा हो गए। [पूरी कॉपी](../06-Security/04-backup-aur-wapsi.md) बनाएँ |
-| **आज, कल, 7 दिन में बंद** | नोटिस दोबारा देखें, तारीख अक्सर आखिरी दिन बढ़ती है |
-| **14 दिन से नहीं मिलाई** | नोटिस खोलें, सब वही हो तो "आज मिलाया" |
-| **ड्राफ्ट** | जो आधे में रुके हैं |
-| **टूटे हुए लिंक** | लिंक ठीक करें। जो ठीक नहीं हुआ, वह सूची में बना रहता है |
+| **An Unfinished Work Is Saved** | The Power Went Or The Page Closed. Press "Bring Back" |
+| **What Readers Do Not See Yet** | The Number Of Changes Pending To Be Sent. **If Written In Red, "Send Live" At Once**: A Removed Post Is Still Showing On The Internet. Here It Is Written When The Site Was Last Sent And What Came Out In The Live Check; If "Still To Be Done" Is Written, **Check Live Site** |
+| **New Notices Of The Districts** | Press "See Notices". Open And Read Every Notice; If Useful "Add Job", Otherwise "Of No Use" ([Full Method](05-bharti-suchi.md)) |
+| **Trouble With The Backup** | Do The Step Written There And Press "Make A Backup Now". This Warning Stays Until A New Copy Is Made |
+| **Time For A New Copy On The USB Stick** | Not A Fault, A Reminder: More Than 8 Days Have Passed. Make The [Full Copy](../06-Security/04-backup-aur-wapsi.md) |
+| **Closing Today, Tomorrow, In 7 Days** | Look At The Notice Again; The Date Is Often Extended On The Last Day |
+| **Not Checked For 14 Days** | Open The Notice; If All Is The Same, "Checked Today" |
+| **Drafts** | Those Stopped Half Way |
+| **Broken Links** | Fix The Links. The One Not Fixed Stays In The List |
 
-## सुबह: क्या नया आया (10 मिनट)
+## Morning: What New Has Come (10 Minutes)
 
-इन आधिकारिक साइटों का सूचना वाला पेज इसी क्रम में खोलें:
+Open The Notice Page Of These Official Sites In This Order:
 
-1. **बिहार:** bpsc.bihar.gov.in, bssc.bihar.gov.in, csbc.bihar.gov.in, bpssc.bihar.gov.in, btsc.bihar.gov.in
-2. **बिहार बोर्ड:** biharboardonline.com
+1. **Bihar:** bpsc.bihar.gov.in, bssc.bihar.gov.in, csbc.bihar.gov.in, bpssc.bihar.gov.in, btsc.bihar.gov.in
+2. **Bihar Board:** biharboardonline.com
 3. **SSC:** ssc.gov.in
-4. **रेलवे:** rrb.indianrailways.gov.in/patna (पुराने rrbpatna.gov.in और rrbcdg.gov.in जल्द बंद होंगे)
+4. **Railway:** rrb.indianrailways.gov.in/patna (The Old rrbpatna.gov.in And rrbcdg.gov.in Will Close Soon)
 5. **NTA:** nta.gov.in/notices/
-6. **UPSC:** upsc.gov.in, और बैंक के लिए ibps.in
+6. **UPSC:** upsc.gov.in, And ibps.in For Banks
 
-सभी 243 जाँचे हुए पते [official-sources.csv](official-sources.csv) में हैं; Excel में खुलेगी।
+All 243 Checked Addresses Are In [official-sources.csv](official-sources.csv); It Will Open In Excel.
 
-**अभी सावधानी रखें:** 26 दिसंबर 2026 को BPSSC, बिहार उद्यमी योजना, BOCW और PMS छात्रवृत्ति की साइटों का सुरक्षा प्रमाणपत्र खत्म मिला। इनकी पोस्ट में साफ लिखें कि साइट पर अभी पासवर्ड या पैसा न डालें। किसी को चेतावनी पार करने को न कहें।
+**Be Careful Now:** On 26 December 2026 The Security Certificate Of The Sites Of BPSSC, Bihar Udyami Yojana, BOCW And PMS Scholarship Was Found Expired. Write Clearly In Their Post That No Password Or Money Should Be Put On The Site Now. Do Not Tell Anyone To Pass The Warning.
 
-दूसरी सूचना वाली साइटों से सिर्फ यह पता करें कि **कुछ आया है**। जानकारी हमेशा असली नोटिस से लें।
+From Other News Sites Only Find Out That **Something Has Come**. Always Take The Information From The Original Notice.
 
-## पोस्ट बनाना (एक पोस्ट में 10-15 मिनट)
+## Making A Post (10-15 Minutes For One Post)
 
-1. `1-admin-kholen.bat` चलाकर लॉगिन करें।
-2. **पोस्ट → नई पोस्ट**। प्रकार चुनें: भर्ती, एडमिट कार्ड, रिजल्ट, आंसर की वगैरह।
-3. असली नोटिस सामने खोलकर खाने भरें। [नोटिस कैसे पढ़ें](02-notice-kaise-padhen.md)
-4. **स्रोत** में आधिकारिक नोटिस का लिंक डालें। कम से कम एक स्रोत सरकारी या जाँची हुई साइट का हो, वरना पोस्ट नहीं छपेगी। "नोटिस पर छपी तारीख" तभी भरें जब वह नोटिस में लिखी हो; अंदाज़े से या अपलोड के दिन से नहीं।
-5. नीचे **अपने-आप जाँच** देखें। लाल हो तो ठीक करना ज़रूरी है, पीली हो तो एक बार पढ़ लें।
-6. नोटिस में तारीख के साथ "संभावित" या "tentative" लिखा हो तो उस तारीख के आगे निशान लगाएँ। पेज पर "(संभावित)" अपने-आप लिखा आएगा।
-7. हर लिंक के नीचे **यह लिंक खोलकर देखें** दबाकर उसे देखें, तब "आधिकारिक नोटिस से कब मिलाया" में आज की तारीख डालें।
-8. **देखें, कैसी दिखेगी** दबाएँ। पेज नई खिड़की में वैसा ही खुलेगा जैसा पाठक देखेंगे, पर वह सिर्फ आपको दिखता है।
-9. **छापें** दबाएँ। छपी हुई पोस्ट में तारीख, "संभावित" का निशान, फीस, उम्र, पद, योग्यता, टेबल या लिंक बदलें तो पैनल "क्या बदला" माँगेगा; एक लाइन लिखें।
+1. Run `1-admin-kholen.bat` And Log In.
+2. **Post → New Post**. Choose The Type: Recruitment, Admit Card, Result, Answer Key And So On.
+3. Fill The Fields With The Original Notice Open In Front. [How To Read A Notice](02-notice-kaise-padhen.md)
+4. Put The Link Of The Official Notice In **Source**. At Least One Source Must Be Of A Government Or Checked Site, Otherwise The Post Will Not Be Published. Fill "Date Printed On The Notice" Only When It Is Written In The Notice; Not By Guess Or From The Day Of Upload.
+5. Look At **Automatic Check** Below. If Red, It Must Be Fixed; If Yellow, Read It Once.
+6. If "Tentative" Is Written With The Date In The Notice, Tick The Mark Next To That Date. "(Tentative)" Will Be Written On The Page By Itself.
+7. Press **Open This Link And Look** Under Every Link And Look At It, Then Put Today's Date In "When Checked With The Official Notice".
+8. Press **See How It Will Look**. The Page Will Open In A New Window Just As Readers Will See It, But Only You Can See It.
+9. Press **Publish**. In A Published Post, If You Change The Date, The "Tentative" Mark, Fee, Age, Posts, Qualification, Table Or Link, The Panel Will Ask "What Changed"; Write One Line.
 
-लिंक के सामने **यही स्रोत में भी डालें** दबाने से वही पता दोबारा नहीं लिखना पड़ता।
+Pressing **Also Add This To The Sources** Next To A Link Saves Writing The Same Address Again.
 
-## दिन में 20 सूचनाएँ आएँ तो
+## If 20 Notices Come In A Day
 
-सबकी पूरी पोस्ट न बनाएँ:
+Do Not Make A Full Post Of All:
 
-- **3 से 5 बड़ी भर्तियाँ:** पूरी पोस्ट।
-- **बाकी 15:** सिर्फ छोटी लाइन, [भर्ती सूची](05-bharti-suchi.md) में। एक-एक जोड़ते समय **जोड़ें और अगली भरें** दबाएँ (विभाग और राज्य वैसे ही रहते हैं), या सब Excel से एक बार में।
+- **3 To 5 Big Recruitments:** Full Post.
+- **The Other 15:** Only A Short Line, In The [Recruitment List](05-bharti-suchi.md). While Adding One By One Press **Add And Fill In The Next** (Department And State Stay The Same), Or All At Once From Excel.
 
-## लाइव भेजना (3 मिनट)
+## Sending Live (3 Minutes)
 
-1. **साइट बनाएँ और भेजें** में जाकर **साइट बनाएँ**, फिर **बनी हुई साइट देखें**।
-2. **लाइव भेजें**। नई साइट का नाम, बदली हुई सेटिंग या बदला हुआ प्रोग्राम दिखाकर कुछ पूछे तो पढ़ें। बदलाव आपका अपना हो, तभी आगे बढ़ें।
-3. दो मिनट बाद **लाइव साइट जाँचें**।
-4. पोस्ट खोलें, **और काम → शेयर का संदेश और पोस्टर** दबाएँ, संदेश कॉपी करें और Telegram या WhatsApp चैनल पर डालें। पोस्टर भी वहीं से डाउनलोड होगा।
+1. Go To **Build And Send The Site**, **Build Site**, Then **Open Built Site**.
+2. **Send Live**. If It Asks Something By Showing The Name Of A New Site, A Changed Setting Or A Changed Program, Read It. Go Ahead Only If The Change Is Your Own.
+3. Two Minutes Later **Check Live Site**.
+4. Open The Post, Press **More Work → Share Message And Poster**, Copy The Message And Put It On The Telegram Or WhatsApp Channel. The Poster Will Also Download From There.
 
-## गलत पोस्ट छप गई हो
+## If A Wrong Post Got Published
 
-1. पोस्ट खोलें, **साइट से हटाकर ड्राफ्ट करें** दबाएँ।
-2. उसी समय **भेजने वाला पन्ना** खोलकर **लाइव भेजें** दबाएँ। जब तक यह नहीं करते, इंटरनेट पर गलत पोस्ट दिखती रहती है।
-3. ठीक करके दोबारा छापें। पूरी हटा दी हो तो **हटाई हुई** नाम के टैब से वापस आ जाती है।
+1. Open The Post, Press **Take Off The Site, Make It A Draft**.
+2. At The Same Time Open The **Sending Page** And Press **Send Live**. Until You Do This, The Wrong Post Stays Showing On The Internet.
+3. Correct It And Publish Again. If Fully Removed, It Comes Back From The Tab Named **Deleted**.
 
-## रिजल्ट या एडमिट कार्ड वाला भीड़ का दिन
+## Crowd Day Of Result Or Admit Card
 
-1. पेज **पहले से** तैयार और लाइव रखें: "रिजल्ट आना बाकी"।
-2. रिजल्ट आए तो **उसी पेज** में लिंक डालें। नया पेज या नया पता न बनाएँ।
-3. सरकारी साइट धीमी हो तो दूसरा सरकारी लिंक भी डालें (जैसे DigiLocker या बोर्ड की दूसरी साइट)।
-4. उस दिन साइट का रूप या सेटिंग न बदलें।
-5. भेजना फेल हो जाए तो घबराएँ नहीं: पुरानी साइट चलती रहती है। दोबारा भेजें।
+1. Keep The Page Ready And Live **In Advance**: "Result Still To Come".
+2. When The Result Comes, Put The Link In **That Same Page**. Do Not Make A New Page Or A New Address.
+3. If The Government Site Is Slow, Put A Second Government Link Too (Like DigiLocker Or The Board's Other Site).
+4. Do Not Change The Look Or Settings Of The Site That Day.
+5. If Sending Fails, Do Not Worry: The Old Site Keeps Running. Send Again.
 
-## नई पोस्ट कब, पुरानी में बदलाव कब
+## When A New Post, When A Change In The Old One
 
-| हाल | क्या करें |
+| Situation | What To Do |
 |---|---|
-| आखिरी तारीख बढ़ी, पद बदले, जानकारी सुधरी | **पुरानी पोस्ट** बदलें और "क्या बदला" में लिखें। तभी "अपडेट" की तारीख बदलेगी |
-| सिर्फ वर्तनी सुधारी | पुरानी पोस्ट बदलें, "क्या बदला" **खाली** छोड़ें। तारीख नहीं बदलेगी; बिना असली बदलाव के तारीख नई करना Google को बुरा लगता है |
-| एडमिट कार्ड या रिजल्ट आया | पुरानी पोस्ट खोलें, दाईं तरफ **और काम** पर दबाएँ और **इसी का एडमिट कार्ड / रिजल्ट बनाएँ** चुनें। दोनों अपने-आप जुड़ जाएँगे (पुरानी पोस्ट में "भर्ती का कोड" भरा होना चाहिए; खाली हो तो पैनल बताएगा)। एक ही परीक्षा की दो सूचनाएँ होते ही उसका पक्का पेज (जैसे `/pariksha/ssc-gd/`) भी बन जाता है |
-| बिल्कुल नई भर्ती | नई पोस्ट |
-| Late Fee के साथ फॉर्म बाद में भी भरा जा सकता है | **"Late Fee के साथ Form की Last Date"** भरें। आम Last Date के बाद भी पोस्ट, बटन और सूची की लाइन उस दिन तक रहेगी और "Late Fee के साथ" लिखा आएगा |
-| लिखित परीक्षा नहीं है (Apprentice, इंटरव्यू वाली भर्ती) | **"इस भर्ती में लिखित परीक्षा नहीं है"** पर निशान लगाएँ, वरना पाठक Admit Card का इंतज़ार करेंगे |
-| कोई वाक्य आगे चलकर पुराना हो जाएगा ("Form 1 जनवरी से खुलेगा") | सबसे नीचे **"लेख दोबारा देखने का दिन"** भरें। उस दिन पोस्ट "आज" वाले पन्ने पर दिखेगी |
-| भर्ती रद्द हुई | पुरानी पोस्ट में **"यह भर्ती रद्द हो गई"** पर निशान लगाएँ, रद्द होने का नोटिस "स्रोत" में जोड़ें, "क्या बदला" में लिखें और छापें। पेज न हटाएँ। वह चालू सूचियों से अपने-आप हटेगी और आवेदन बटन भी |
+| Last Date Extended, Posts Changed, Information Corrected | Change The **Old Post** And Write In "What Changed". Only Then The "Update" Date Will Change |
+| Only A Spelling Corrected | Change The Old Post, Leave "What Changed" **Empty**. The Date Will Not Change; Making The Date New Without A Real Change Looks Bad To Google |
+| Admit Card Or Result Has Come | Open The Old Post, Press **More Actions** On The Right And Choose **Make Its Admit Card / Result**. Both Will Be Linked By Themselves (The Old Post Should Have "Exam Code" Filled; If Empty The Panel Will Tell). As Soon As There Are Two Notices Of One Exam, Its Fixed Page (Like `/pariksha/ssc-gd/`) Is Also Made |
+| An Entirely New Recruitment | New Post |
+| The Form Can Be Filled Later Too With Late Fee | Fill **"Last Date Of The Form With Late Fee"**. Even After The Ordinary Last Date The Post, Button And List Line Stay Until That Day And "With Late Fee" Is Written |
+| There Is No Written Exam (Apprentice, Interview Recruitment) | Tick **"This Recruitment Has No Written Exam"**, Otherwise Readers Will Wait For The Admit Card |
+| Some Sentence Will Become Old Later ("The Form Will Open From 1 January") | Fill **"The Day To Read The Article Again"** At The Very Bottom. On That Day The Post Will Show On The "Today" Page |
+| Recruitment Cancelled | Tick **"This Recruitment Has Been Cancelled"** In The Old Post, Add The Cancellation Notice To "Sources", Write In "What Changed" And Publish. Do Not Remove The Page. It Will Leave The Running Lists By Itself, And The Apply Button Too |
 
-## शाम: बदलाव पकड़ना (10 मिनट)
+## Evening: Catching Changes (10 Minutes)
 
-- जिन भर्तियों की आखिरी तारीख अगले तीन दिन में है, उनका नोटिस पेज दोबारा खोलें। तारीख अक्सर आखिरी दिन बढ़ती है।
-- पाठकों की बताई गलतियाँ उसी दिन निपटाएँ।
+- Open Again The Notice Page Of The Recruitments Whose Last Date Is In The Next Three Days. The Date Is Often Extended On The Last Day.
+- Deal With Mistakes Reported By Readers The Same Day.
 
-## हफ्ते के दिन बाँट लें
+## Split The Days Of The Week
 
-| दिन | और क्या देखें |
+| Day | What Else To Look At |
 |---|---|
-| सोमवार | बैंक और बीमा |
-| मंगलवार | सेना, CRPF, BSF, CISF |
-| बुधवार | उत्तर प्रदेश और झारखंड |
-| गुरुवार | मध्य प्रदेश, राजस्थान, दिल्ली |
-| शुक्रवार | सरकारी कंपनियाँ, ISRO, AIIMS |
-| शनिवार | बिहार की योजनाएँ और विश्वविद्यालय |
-| रविवार | एडमिन में **सारे लिंक जाँचें** |
+| Monday | Bank And Insurance |
+| Tuesday | Army, CRPF, BSF, CISF |
+| Wednesday | Uttar Pradesh And Jharkhand |
+| Thursday | Madhya Pradesh, Rajasthan, Delhi |
+| Friday | Government Companies, ISRO, AIIMS |
+| Saturday | Bihar's Schemes And Universities |
+| Sunday | **Check All Links** In The Admin |
 
-## हफ्ते में एक बार (20 मिनट)
+## Once A Week (20 Minutes)
 
-- [ ] "फॉर्म छूटने वाले हैं" वाली हर भर्ती का नोटिस दोबारा देखें कि तारीख बढ़ी तो नहीं
-- [ ] Search Console में देखें कि लोग क्या खोजकर आ रहे हैं। उसी पर अगली पोस्ट या सवाल-जवाब लिखें
-- [ ] [सुरक्षा की हफ्ते वाली जाँच](../06-Security/02-niyamit-jaanch.md)
+- [ ] Look Again At The Notice Of Every Recruitment In "Forms About To Be Missed" To See Whether The Date Has Been Extended
+- [ ] See In Search Console What People Search For When They Come. Write The Next Post Or Questions And Answers On That
+- [ ] [Weekly Security Check](../06-Security/02-niyamit-jaanch.md)
 
-## इसमें मेरी मदद लेनी हो
+## If You Want My Help In This
 
-नोटिस की PDF या उसका लिंक मुझे दें और कहें **"इसकी पोस्ट बना दो"**। मैं असली नोटिस पढ़कर ड्राफ्ट बना दूँगा। छापने से पहले आप एक बार मिला लें।
+Give Me The PDF Of The Notice Or Its Link And Say **"Make A Post Of This"**. I Will Read The Original Notice And Make A Draft. You Check It Once Before Publishing.
 
-26 दिसंबर 2026 को बने 21 ड्राफ्ट की सूची और छापने का क्रम: [तैयार ड्राफ्ट](03-taiyar-draft.md)।
+The List Of The 21 Drafts Made On 26 December 2026 And The Order Of Publishing: [Ready Drafts](03-taiyar-draft.md).

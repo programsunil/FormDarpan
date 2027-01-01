@@ -6,10 +6,10 @@
   "featured": false,
   "cancelled": false,
   "noExam": true,
-  "title": "Navy 10+2 B.Tech Cadet Entry 2027: 60 पद, Last Date 11 जनवरी",
-  "titleHi": "भारतीय नौसेना 10+2 (B.Tech) Cadet Entry, जुलाई 2027 का Course",
-  "shortTitle": "Navy 10+2 B.Tech Cadet 2027 (60 पद)",
-  "org": "भारतीय नौसेना (Indian Navy)",
+  "title": "Navy 10+2 B.Tech Cadet Entry 2027: 60 Posts, Last Date 11 January",
+  "subtitle": "Indian Navy 10+2 (B.Tech) Cadet Entry, July 2027 course",
+  "shortTitle": "Navy 10+2 B.Tech Cadet 2027 (60 Posts)",
+  "org": "Indian Navy",
   "advtNo": "",
   "state": "all-india",
   "quals": [
@@ -17,7 +17,7 @@
   ],
   "exam": "navy-btech-cadet-jul-2027",
   "totalPosts": 60,
-  "summary": "सिर्फ वही भर सकते हैं जिन्होंने JEE Main 2026 दिया है और अविवाहित हैं। 12th में Physics, Chemistry और Maths मिलाकर 70% अंक चाहिए। भारतीय नौसेना 60 लड़के-लड़कियों को Cadet बनाकर 4 साल का B.Tech अपने खर्च पर कराएगी, जिसके बाद Technical Branch में Permanent Commission वाला Officer बनना है। Online Form की Last Date 11 जनवरी 2027 है।",
+  "summary": "Only unmarried people who have taken JEE Main 2026 can fill the form. They need 70% marks in Physics, Chemistry and Maths together in 12th. The Indian Navy will take 60 young men and women as cadets and give them a 4-year B.Tech at its own cost, after which they are to become officers with a Permanent Commission in the Technical Branch. The last date of the online form is 11 January 2027.",
   "dates": {
     "applyStart": "2026-12-18",
     "applyEnd": "2027-01-11",
@@ -30,34 +30,34 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form बंद होने का समय",
-      "text": "Notice में सिर्फ तारीख 11 जनवरी 2027 है, समय नहीं दिया गया"
+      "label": "Closing time of the form",
+      "text": "The notice has only the date 11 January 2027, no time is given"
     },
     {
       "label": "SSB Interview",
-      "text": "मार्च 2027 से। हर उम्मीदवार की तारीख बुलावे में आएगी"
+      "text": "From March 2027. Each candidate's date comes in the call"
     },
     {
-      "label": "Course शुरू",
-      "text": "जुलाई 2027। दिन Notice में नहीं दिया गया"
+      "label": "Course starts",
+      "text": "July 2027. The notice gives no day"
     }
   ],
   "fees": [],
-  "feeNote": "Notice में Fee के बारे में कुछ नहीं दिया गया: न रकम, न Payment का तरीका। Navy की Form भरने वाली PDF के Steps में भी Payment का कोई Step नहीं है। Form भरते समय Page पर देख लें। कोई अलग से पैसा माँगे तो पहले Navy की Helpline 011 2405 1240 पर पूछें।",
+  "feeNote": "The notice says nothing about a fee: no amount and no way to pay. The steps in the Navy's PDF on filling the form also have no payment step. Check the page while you fill the form. If anyone asks for money separately, first ask the Navy helpline 011 2405 1240.",
   "age": {
     "asOn": "2027-07-01",
     "maxOn": "",
     "min": 17,
     "max": 19,
-    "note": "जन्म 2 जनवरी 2008 से 1 जुलाई 2010 के बीच हो (दोनों दिन शामिल)। यही असली शर्त है: Notice में उम्र साल में नहीं दी गई। ऊपर के साल हमने 1 जुलाई 2027 के हिसाब से निकाले हैं, क्योंकि Course जुलाई 2027 में शुरू होगा। उस दिन उम्र 17 साल से करीब साढ़े 19 साल के बीच बैठती है। 2 जनवरी 2008 से पहले या 1 जुलाई 2010 के बाद जन्मे लोग नहीं भर सकते। लड़के और लड़कियों के लिए तारीखें एक ही हैं। SC, ST, OBC या किसी और वर्ग के लिए उम्र की छूट Notice में नहीं दी गई।"
+    "note": "You must be born between 2 January 2008 and 1 July 2010 (both days included). This is the real condition: the notice does not give the age in years. We worked out the years above for 1 July 2027, because the course starts in July 2027. On that day the age comes to between 17 years and about 19 and a half years. People born before 2 January 2008 or after 1 July 2010 cannot apply. The dates are the same for boys and girls. The notice gives no age relaxation for SC, ST, OBC or any other category."
   },
   "tables": [
     {
-      "title": "Branch के हिसाब से पद",
+      "title": "Posts by branch",
       "head": [
         "Branch",
-        "पद",
-        "इनमें लड़कियाँ ज़्यादा से ज़्यादा"
+        "Posts",
+        "Of these, girls at most"
       ],
       "rows": [
         [
@@ -71,210 +71,190 @@
           "4"
         ],
         [
-          "कुल",
+          "Total",
           "60",
           "8"
         ]
       ]
     },
     {
-      "title": "कौन भर सकता है",
+      "title": "Who can apply",
       "head": [
-        "शर्त",
-        "कितना चाहिए"
+        "Condition",
+        "How much is needed"
       ],
       "rows": [
         [
-          "पढ़ाई",
-          "12th (10+2) या उसके बराबर का Exam पास, किसी भी मान्य Board से"
+          "Education",
+          "12th (10+2) or an equivalent exam passed, from any recognised board"
         ],
         [
-          "Physics, Chemistry और Maths",
-          "तीनों मिलाकर कम से कम 70% अंक"
+          "Physics, Chemistry and Maths",
+          "At least 70% marks in the three together"
         ],
         [
           "English",
-          "10th या 12th में से किसी एक में कम से कम 50% अंक"
+          "At least 50% marks in either 10th or 12th"
         ],
         [
           "JEE",
-          "JEE Main 2026 (B.E./B.Tech) दिया हो और Common Rank List (CRL) की Rank हो"
+          "You must have taken JEE Main 2026 (B.E./B.Tech) and have a rank in its Common Rank List (CRL)"
         ],
         [
-          "शादी",
-          "अविवाहित"
+          "Marriage",
+          "Unmarried"
         ],
         [
-          "जन्म",
-          "2 जनवरी 2008 से 1 जुलाई 2010, दोनों दिन शामिल"
+          "Birth",
+          "2 January 2008 to 1 July 2010, both days included"
         ]
       ]
     }
   ],
   "selection": [
-    "Shortlisting: JEE Main 2026 की Common Rank List (CRL) और आपकी चुनी Branch से। ME और ECE का Cut Off अलग-अलग हो सकता है। Cut Off की Rank Notice में नहीं दी गई।",
-    "चुने गए लोगों को SSB Interview का बुलावा ईमेल और SMS से आएगा। Call Up Letter Website से Download करना है।",
-    "SSB Interview मार्च 2027 से Bengaluru, Bhopal, Kolkata या Visakhapatnam में होगा। Center किसी हाल में नहीं बदलेगा।",
-    "SSB दो हिस्सों में होता है। पहला: Intelligence Test, Picture Perception और Discussion। दूसरा: Psychological Test, Group Test और Interview।",
-    "SSB में पास होने पर Medical होगा। इसमें किसी वजह से छूट नहीं है और Hospital भी नहीं बदलेगा।",
-    "Merit List SSB के अंकों और Medical से बनेगी। JEE की Rank से सिर्फ SSB का बुलावा तय होता है।",
-    "आखिर में Police Verification और Character Verification। Branch और नियुक्ति Navy का मुख्यालय तय करेगा। Merit List में नाम आना चयन की गारंटी नहीं है।"
+    "Shortlisting: by the Common Rank List (CRL) of JEE Main 2026 and the branch you chose. The cut off can be different for ME and ECE. The notice does not give the cut off rank.",
+    "Selected people get the call for the SSB interview by email and SMS. The Call Up Letter has to be downloaded from the website.",
+    "The SSB interview is from March 2027 in Bengaluru, Bhopal, Kolkata or Visakhapatnam. The centre is not changed in any case.",
+    "The SSB has two parts. First: Intelligence Test, Picture Perception and Discussion. Second: Psychological Test, Group Test and Interview.",
+    "If you pass the SSB there is a medical. It has no relaxation for any reason, and the hospital is not changed either.",
+    "The merit list is made from SSB marks and the medical. The JEE rank only decides the SSB call.",
+    "At the end there is police verification and character verification. The Navy headquarters decides the branch and appointment. A name in the merit list does not guarantee selection."
   ],
   "howTo": [
-    "joinindiannavy.gov.in पर पहली बार आए हैं तो Registration में \"Officer\" चुनें। Photo ID (Voter ID, Driving License, PAN Card, 10th/12th Passing Certificate या Passport) चुनकर उसका नंबर और स्क्रीन वाला कोड भरें, फिर \"Save\" दबाएँ। Certificate चुनें तो Board भी चुनना होगा।",
-    "Login में \"Officer\" चुनें। अपना राज्य (वही जो Profile में है) चुनें, स्क्रीन वाला कोड भरकर \"Next\" दबाएँ, फिर ईमेल और Password से \"Login\" करें। कोड न दिखे तो उसे Refresh करें।",
-    "\"Opportunities Closing Soon\" में 10+2 (B.Tech) Cadet Entry दिखेगी। न दिखे तो पहले Education और Communication की जानकारी भरें और मोबाइल नंबर की पुष्टि करें।",
-    "\"Personal Particulars\" में नाम, पिता और माता का नाम ठीक वैसा ही भरें जैसा 10th के Certificate में है।",
-    "\"Education Particulars\" में \"Fetch from DigiLocker\" दबाएँ, JEE Main 2026 का Application Number बिना Space के भरें, सहमति पर निशान लगाएँ और \"Fetch\" दबाएँ।",
-    "DigiLocker में Username, Aadhaar या मोबाइल नंबर से Login करें, JEE Main Score Card चुनें और \"Allow\" दबाएँ। आप Navy की Website पर लौट आएँगे और साल, CRL Rank और Application Number अपने आप भर जाएँगे।",
-    "बाकी हिस्से भरें: \"Military Record\", \"Communication Particulars\", \"Miscellaneous\" और \"Documents\"। कागज़ और Photo Original से Scan करके JPG या TIFF में Upload करें। Photo और Signature का KB या Pixel Size Notice में नहीं दिया गया, Form के Page पर देखें।",
-    "\"Indicate Priority\" में ME या ECE में से एक Branch चुनें। दोनों नहीं चुन सकते।",
-    "\"Application Preview\" में सब मिला लें, Medical की शर्तें पढ़कर निशान लगाएँ और \"Submit Application\" दबाएँ। इसके बाद कुछ नहीं बदलेगा।",
-    "\"Download\" से Form निकालकर Print रखें, इसे SSB Interview में ले जाना है। एक ही Form भरें, एक से ज़्यादा भरे तो उम्मीदवारी रद्द हो जाएगी।"
+    "If you are on joinindiannavy.gov.in for the first time, choose \"Officer\" in Registration. Choose a photo ID (Voter ID, Driving License, PAN Card, 10th/12th Passing Certificate or Passport), fill in its number and the code on the screen, then press \"Save\". If you choose the certificate, you also have to choose the board.",
+    "In Login choose \"Officer\". Choose your state (the same as in the profile), fill in the code on the screen and press \"Next\", then press \"Login\" with your email and password. If you cannot see the code, refresh it.",
+    "\"Opportunities Closing Soon\" shows the 10+2 (B.Tech) Cadet Entry. If it does not, first fill in the Education and Communication details and verify the mobile number.",
+    "In \"Personal Particulars\" write your name and the names of your father and mother exactly as in the 10th certificate.",
+    "In \"Education Particulars\" press \"Fetch from DigiLocker\", fill in the JEE Main 2026 Application Number without spaces, tick the consent and press \"Fetch\".",
+    "Log in to DigiLocker with your username, Aadhaar or mobile number, choose the JEE Main Score Card and press \"Allow\". You come back to the Navy website, and the year, CRL rank and Application Number are filled in by themselves.",
+    "Fill in the other parts: \"Military Record\", \"Communication Particulars\", \"Miscellaneous\" and \"Documents\". Scan the papers and photo from the originals and upload them in JPG or TIFF. The notice does not give the KB or pixel size of the photo and signature; see it on the form page.",
+    "In \"Indicate Priority\" choose one branch, ME or ECE. You cannot choose both.",
+    "Check everything in \"Application Preview\", read the medical conditions and tick them, and press \"Submit Application\". Nothing can be changed after this.",
+    "Take out the form from \"Download\" and keep a print; you have to take it to the SSB interview. Fill only one form; if you fill more than one, your candidature is cancelled."
   ],
   "documents": [
-    "जन्मतिथि का प्रमाण: 10th या 12th का Certificate",
-    "10th की Marksheet और 12th की Marksheet",
-    "JEE Main 2026 का Score Card, DigiLocker में",
-    "हाल की Passport Size रंगीन Photo",
-    "Navy की Form वाली PDF के अनुसार Upload में ये भी दिखते हैं: 10th Passing Certificate, State Residence Proof (Domicile), JEE Main का Result और Signature",
-    "हर Scan साफ पढ़ा जाए, नहीं तो Form रद्द होगा",
-    "SSB के दिन: Form का Print और सभी Original कागज़",
-    "SSB के दिन: Bank Passbook के पहले Page की फोटोकॉपी या Cheque, जिस पर नाम, Account Number और IFSC हो (किराया इसी में आएगा)",
-    "Navy के SSB Page के अनुसार SSB में 10 Passport Size Photo, Call Letter का Print और माता-पिता या अभिभावक के Signature वाला Risk Certificate भी चाहिए"
+    "Proof of date of birth: 10th or 12th certificate",
+    "10th marksheet and 12th marksheet",
+    "JEE Main 2026 score card, in DigiLocker",
+    "Recent passport-size colour photo",
+    "According to the Navy's PDF on the form, the upload also shows these: 10th Passing Certificate, State Residence Proof (Domicile), JEE Main result and signature",
+    "Every scan must be easy to read, otherwise the form is rejected",
+    "On the SSB day: a print of the form and all original papers",
+    "On the SSB day: a photocopy of the first page of the bank passbook or a cheque with the name, account number and IFSC (the fare comes into this account)",
+    "According to the SSB page of the Navy, the SSB also needs 10 passport-size photos, a print of the call letter and a Risk Certificate signed by a parent or guardian"
   ],
-  "body": "## Form भरने से पहले ये शर्तें देख लें\n- JEE Main 2026 की ही Rank चलेगी। Navy की Form वाली PDF में भी JEE का साल 2026 तय है।\n- Form में Common Rank List (CRL) वाली Rank चाहिए। Category Rank अलग होती है, उसे न देखें।\n- 12th पास होना चाहिए। Notice में 12th का Exam आगे देने वालों के लिए कोई छूट नहीं दी गई।\n- सिर्फ अविवाहित भर सकते हैं। Training के दौरान शादी की तो निकाल दिया जाएगा, और Training का पूरा खर्च, मिला हुआ वेतन और भत्ते लौटाने होंगे।\n## चुने जाने पर क्या होगा\n- Cadet बनकर Indian Naval Academy, Ezhimala (Kerala) में 4 साल का B.Tech करना है: Mechanical या Electronics & Communication में।\n- B.Tech की Degree Jawaharlal Nehru University (JNU) देगी।\n- पढ़ाई, किताबों और पढ़ने की चीज़ों का पूरा खर्च Navy उठाएगी। तय कपड़े और खाना भी मिलेगा।\n- यह Technical Branch में Permanent Commission की Entry है, कुछ साल वाले Short Service Commission की नहीं।\n- Training बीच में अपनी मर्ज़ी से छोड़ने पर कितना पैसा लौटाना होगा, यह Notice में नहीं दिया गया।\n## वेतन\n- Notice में वेतन की रकम नहीं दी गई, उसमें Navy की Website देखने को कहा गया है।\n- Website के Pay Page पर Officer का सबसे पहला Rank Sub Lieutenant है: Level 10, ₹56,100 से ₹1,77,500, और ₹15,500 Military Service Pay।\n- 4 साल की Training में Cadet को हर महीने पैसा मिलेगा या नहीं, यह न Notice में है, न उस Page पर।\n## Medical\n- आँखें: बिना चश्मे के दोनों 6/12, चश्मे के साथ दोनों 6/6, Myopia -1.0 D तक। रंग पहचानने की जाँच भी होती है।\n- 20 साल की उम्र से पहले आँखों का Laser Operation (LASIK, PRK, SMILE) कराया हो तो Navy के नियम से Fit नहीं माने जाएँगे।\n- Height और Weight Chart में कम से कम लंबाई पुरुष के लिए 157 cm और महिला के लिए 152 cm है। छूट कुछ इलाकों के लोगों को और पुरुषों में खास खिलाड़ियों को है। Bihar और UP उन इलाकों में नहीं हैं।\n- NDA/INA June 2027 Course में Medical Fit हो चुके लोगों का Medical दोबारा नहीं होगा।\n- नशे की चीज़ों पर रोक है। SSB, Medical, Training और नौकरी में कभी भी जाँच हो सकती है।\n## और बातें\n- पदों की संख्या Tentative है, Navy की ज़रूरत के हिसाब से बदल सकती है।\n- SC, ST, OBC या EWS के लिए अलग पद Notice में नहीं दिए गए।\n- इस तरह के Commission के लिए पहली बार SSB जा रहे हैं तो AC 3 Tier का रेल किराया मिलेगा। Navy के SSB Page के अनुसार इसके लिए टिकट दिखाना होगा।\n- SSB के Test में चोट लगने पर कोई मुआवज़ा नहीं मिलता।\n- चयन पूरा होने तक Form वाला ईमेल और मोबाइल नंबर न बदलें।\n- भर्ती का सवाल हो तो Navy की Helpline: 011 2405 1240। Website न चले तो ddit.dmpr@navy.gov.in पर लिखें।",
-  "en": {
-    "title": "Navy 10+2 B.Tech Cadet Entry 2027: 60 posts, last date 11 January 2027",
-    "org": "Indian Navy",
-    "lead": "Only unmarried people who have taken JEE Main 2026 can fill the form. They need 70% marks in Physics, Chemistry and Maths together in 12th. The Indian Navy will take 60 young men and women as cadets and give them a 4-year B.Tech at its own cost, after which they are to become officers with a Permanent Commission in the Technical Branch. The last date of the online form is 11 January 2027.",
-    "points": [
-      "There are 30 posts in Mechanical Engineering (ME) and 30 in Electronics & Communication Engineering (ECE). Women can get at most 4 posts in each branch, 8 in all. The number is tentative and can change with the needs of the Navy. The notice gives no separate posts for SC, ST, OBC or EWS.",
-      "You must have passed 12th (10+2) or an equivalent exam from any recognised board, with at least 70% in Physics, Chemistry and Maths together, and at least 50% in English in either 10th or 12th. The notice gives no marks relaxation for any category, and no exception for those who will take the 12th exam later.",
-      "You must have taken JEE Main 2026 (B.E./B.Tech) and have a rank in its Common Rank List (CRL). JEE Main 2025 or 2027 is not accepted. The category rank is a different thing, so do not go by it.",
-      "You must be born between 2 January 2008 and 1 July 2010, both days included; the dates are the same for men and women. This is the real condition: the notice does not give the age in years. We worked out the years on this page for 1 July 2027; on that day these dates mean an age from 17 to about 19 and a half. The notice gives no age relaxation for SC, ST, OBC or any other category.",
-      "The notice says nothing about a fee, neither an amount nor a way to pay, and the Navy's PDF on filling the form has no payment step. Check the page while filling the form. If anyone asks you for money separately, first ask the Navy helpline 011 2405 1240.",
-      "Candidates are shortlisted by their JEE Main 2026 CRL rank and chosen branch. The cut-off can be different for ME and ECE, and the notice does not give the cut-off rank. The call for the SSB interview comes by email and SMS; the call up letter has to be downloaded from the website. SSB is from March 2027 in Bengaluru, Bhopal, Kolkata or Visakhapatnam, and the centre will not be changed in any case.",
-      "SSB has two parts: first an intelligence test, picture perception and discussion; then psychological tests, group tests and an interview. Those who pass have a medical. The merit list is made from SSB marks and the medical; the JEE rank only decides the SSB call. Then come police and character verification. The Navy's headquarters decides the branch and appointment. A name in the merit list is not a guarantee of selection.",
-      "Medical: both eyes 6/12 without glasses and 6/6 with glasses, myopia up to -1.0 D; colour vision is also checked. After a laser eye operation (LASIK, PRK, SMILE) before the age of 20 you are not taken as fit under the Navy's rule. The Navy's height chart gives at least 157 cm for men and 152 cm for women; relaxation is for people of some areas (Bihar and UP are not among them) and, among men, for outstanding sportsmen.",
-      "On joinindiannavy.gov.in register and log in as \"Officer\" and open the entry under \"Opportunities Closing Soon\". Write names exactly as in the 10th certificate. Bring the JEE Main 2026 score card through \"Fetch from DigiLocker\", fill in the other parts, choose one branch, ME or ECE, check the preview and press \"Submit Application\". After that nothing can be changed. If you fill more than one form, your candidature is cancelled.",
-      "Upload clear scans of the originals in JPG or TIFF: 10th and 12th marksheets, 10th or 12th certificate as proof of birth date, and a recent colour passport size photo. The Navy's PDF also shows the 10th passing certificate, state residence proof (domicile), JEE Main result and signature. The notice gives no KB or pixel size for photo and signature; see the form page. If a scan cannot be read, the form is rejected.",
-      "For SSB take the print of the form and all original papers, a photocopy of the first page of the bank passbook or a cheque with name, account number and IFSC, and, as the Navy's SSB page says, 10 passport size photos, a print of the call letter and a risk certificate signed by parents or guardian. If you go to SSB for the first time for this type of commission, you get AC 3 Tier rail fare on showing the ticket.",
-      "The 4-year B.Tech is at the Indian Naval Academy, Ezhimala (Kerala), and the degree is given by Jawaharlal Nehru University (JNU). The Navy pays the full cost of study and books and also gives the fixed clothing and food. If you marry during training, you are removed and must pay back the full cost of training and the pay and allowances received.",
-      "The notice does not give the pay. The Navy's website shows the first officer rank, Sub Lieutenant, in Level 10, ₹56,100 to ₹1,77,500, with Military Service Pay of ₹15,500. Neither the notice nor that page says if a cadet gets money every month during training. The notice also does not say how much you must pay back if you leave the training by your own choice, or at what time the form closes on the last date."
-    ]
-  },
+  "body": "## Check these conditions before you fill the form\n- Only the rank of JEE Main 2026 is accepted. The Navy's PDF on the form also fixes the JEE year as 2026.\n- The form needs the rank of the Common Rank List (CRL). The category rank is different; do not go by it.\n- You must have passed 12th. The notice gives no exception for those who will take the 12th exam later.\n- Only unmarried people can apply. If you marry during training, you are removed and have to pay back the full cost of training and the pay and allowances received.\n## What happens if you are selected\n- As a cadet you do a 4-year B.Tech at the Indian Naval Academy, Ezhimala (Kerala): in Mechanical or Electronics & Communication.\n- Jawaharlal Nehru University (JNU) gives the B.Tech degree.\n- The Navy pays the full cost of study, books and study material. You also get the fixed clothing and food.\n- This is an entry for a Permanent Commission in the Technical Branch, not for a Short Service Commission of a few years.\n- The notice does not say how much money you have to return if you leave the training midway by your own choice.\n## Pay\n- The notice does not give the amount of the pay; it tells you to see the Navy website.\n- On the pay page of the website the first officer rank is Sub Lieutenant: Level 10, ₹56,100 to ₹1,77,500, and ₹15,500 Military Service Pay.\n- Neither the notice nor that page says whether a cadet gets money every month in the 4 years of training.\n## Medical\n- Eyes: both 6/12 without glasses, both 6/6 with glasses, myopia up to -1.0 D. Colour vision is also checked.\n- If you had a laser operation of the eyes (LASIK, PRK, SMILE) before the age of 20 years, you are not taken as fit by the Navy's rule.\n- In the height and weight chart the minimum height is 157 cm for men and 152 cm for women. People of some areas, and among men special sportsmen, get relaxation. Bihar and UP are not among those areas.\n- People already found medically fit for the NDA/INA June 2027 course do not have a second medical.\n- Drugs are banned. A test can be done at any time in the SSB, medical, training and job.\n## More points\n- The number of posts is tentative and can change with the needs of the Navy.\n- The notice gives no separate posts for SC, ST, OBC or EWS.\n- If you go to an SSB for this kind of commission for the first time, you get the AC 3 Tier rail fare. According to the SSB page of the Navy, you have to show the ticket for this.\n- No compensation is given for an injury in the SSB tests.\n- Do not change the email and mobile number of the form until the selection is over.\n- For questions about the recruitment, the Navy helpline is 011 2405 1240. If the website does not work, write to ddit.dmpr@navy.gov.in.",
   "links": [
     {
       "kind": "apply",
-      "label": "Officer Login: Online Form यहीं भरेगा",
+      "label": "Officer Login: the online form is filled here",
       "url": "https://www.joinindiannavy.gov.in/account/login",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice English में (PDF)",
+      "label": "Full notice in English (PDF)",
       "url": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "पहली बार वालों का Registration Page",
+      "label": "Registration page for first-time users",
       "url": "https://www.joinindiannavy.gov.in/account/register",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Form भरने का तरीका, तस्वीरों के साथ (PDF)",
+      "label": "How to fill the form, with pictures (PDF)",
       "url": "https://www.joinindiannavy.gov.in/files/Procedure_10+2_B.Tech_cadet_entry_application.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Navy का Medical Page: आँखें, लंबाई, वज़न",
+      "label": "Medical page of the Navy: eyes, height, weight",
       "url": "https://www.joinindiannavy.gov.in/en/page/medical-physical-standards.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Height और Weight Chart (PDF)",
+      "label": "Height and weight chart (PDF)",
       "url": "https://www.joinindiannavy.gov.in/files/Height_Weight_Chart_Navy.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "SSB के लिए निर्देश",
+      "label": "Instructions for the SSB",
       "url": "https://www.joinindiannavy.gov.in/en/page/instructions-for-ssb.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Navy की भर्ती Website",
+      "label": "Navy recruitment website",
       "url": "https://www.joinindiannavy.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "JEE Main 2025 दिया है या 2027 में दूँगा, क्या भर सकता हूँ?",
-      "a": "नहीं। Notice में सिर्फ JEE Main 2026 (B.E./B.Tech) देने वालों को मौका है। Rank भी JEE Main 2026 की Common Rank List वाली ही चलेगी।"
+      "q": "I took JEE Main 2025 or will take it in 2027. Can I apply?",
+      "a": "No. The notice gives a chance only to those who took JEE Main 2026 (B.E./B.Tech). The rank too must be from the Common Rank List of JEE Main 2026."
     },
     {
-      "q": "JEE Main में कितनी Rank चाहिए?",
-      "a": "Notice में कोई Rank नहीं दी गई। Navy Form आने के बाद Cut Off तय करेगी और ME और ECE का Cut Off अलग हो सकता है। इसलिए Rank देखकर पहले से पक्का नहीं कहा जा सकता कि SSB का बुलावा आएगा या नहीं।"
+      "q": "What rank is needed in JEE Main?",
+      "a": "The notice gives no rank. The Navy fixes the cut off after the forms come, and it can be different for ME and ECE. So you cannot say for certain from the rank in advance whether the SSB call will come."
     },
     {
-      "q": "क्या लड़कियाँ भर सकती हैं?",
-      "a": "हाँ, अविवाहित लड़कियाँ भर सकती हैं। 60 में से ज़्यादा से ज़्यादा 8 पद उनके लिए हैं: ME में 4 और ECE में 4। पढ़ाई, अंक और जन्मतिथि की शर्तें लड़कों जैसी ही हैं।"
+      "q": "Can girls apply?",
+      "a": "Yes, unmarried girls can apply. Of the 60 posts at most 8 are for them: 4 in ME and 4 in ECE. The conditions for study, marks and date of birth are the same as for boys."
     },
     {
-      "q": "SC, ST या OBC को 70% अंकों में छूट है?",
-      "a": "Notice में किसी वर्ग के लिए अंकों की छूट, उम्र की छूट या अलग पद नहीं दिए गए। इसलिए PCM में 70% और English में 50% सबके लिए मानकर चलें।"
+      "q": "Do SC, ST or OBC get relaxation in the 70% marks?",
+      "a": "The notice gives no marks relaxation, age relaxation or separate posts for any category. So take 70% in PCM and 50% in English as needed for everyone."
     },
     {
-      "q": "क्या B.Tech का पैसा घर से देना होगा?",
-      "a": "नहीं। Notice के अनुसार किताबों समेत Training का पूरा खर्च Navy उठाएगी, और तय कपड़े और खाना भी मिलेगा। पर Training के दौरान शादी करने पर यह खर्च लौटाना होगा।"
+      "q": "Do I have to pay for the B.Tech from home?",
+      "a": "No. According to the notice the Navy pays the full cost of the training including books, and you also get the fixed clothing and food. But if you marry during training, you have to pay this cost back."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "Indian Navy का Notice: 10+2 (B.Tech) Cadet Entry, July 2027",
+      "name": "Indian Navy notice: 10+2 (B.Tech) Cadet Entry, July 2027",
       "url": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
       "date": ""
     },
     {
-      "name": "Indian Navy: इस Form को भरने का तरीका",
+      "name": "Indian Navy: how to fill this form",
       "url": "https://www.joinindiannavy.gov.in/files/Procedure_10+2_B.Tech_cadet_entry_application.pdf",
       "date": ""
     },
     {
-      "name": "Navy की Website: Medical और Physical Standards",
+      "name": "Navy website: Medical and Physical Standards",
       "url": "https://www.joinindiannavy.gov.in/en/page/medical-physical-standards.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: Height और Weight Chart",
+      "name": "Navy website: Height and Weight Chart",
       "url": "https://www.joinindiannavy.gov.in/files/Height_Weight_Chart_Navy.pdf",
       "date": ""
     },
     {
-      "name": "Navy की Website: Officer Selection Procedure (SSB)",
+      "name": "Navy website: Officer Selection Procedure (SSB)",
       "url": "https://www.joinindiannavy.gov.in/en/page/selection-procedure-officer.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: Pay Scale of Officers",
+      "name": "Navy website: Pay Scale of Officers",
       "url": "https://www.joinindiannavy.gov.in/en/page/pay-scale-of-officers.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: Instructions for SSB",
+      "name": "Navy website: Instructions for SSB",
       "url": "https://www.joinindiannavy.gov.in/en/page/instructions-for-ssb.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: FAQ (Form भरने का तरीका)",
+      "name": "Navy website: FAQ (how to fill the form)",
       "url": "https://www.joinindiannavy.gov.in/en/faq",
       "date": ""
     }

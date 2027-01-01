@@ -1,7 +1,7 @@
 ---
 name: kaam-shuru
-description: FormDarpan पर नया काम या नई खेप शुरू करना - हाल पढ़ना, अगली खेप चुनना, काम एजेंटों में बाँटना। Use when the owner says "काम शुरू करो", "अगला काम करो", "अगली खेप", "start the next batch", or asks for a new feature that needs several workers.
-argument-hint: "[क्या बनाना है]"
+description: Start new work or a new batch on FormDarpan - read the current state, choose the next batch, split the work among agents. Use when the owner says "start the work", "do the next work", "next batch", "start the next batch", or asks for a new feature that needs several workers.
+argument-hint: "[what to build]"
 ---
 
 You are the lead. What the owner wants (may be empty): $ARGUMENTS

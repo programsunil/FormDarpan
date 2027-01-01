@@ -5,10 +5,10 @@
   "noExam": true,
   "sample": false,
   "featured": false,
-  "title": "RRC WR Apprentice 2026-27: 6,473 पद, Last Date 23 जनवरी",
-  "titleHi": "पश्चिम रेलवे में Act Apprentice की Training, साल 2026-27",
-  "shortTitle": "Western Railway Apprentice 2026-27 (6,473 पद)",
-  "org": "RRC Western Railway (पश्चिम रेलवे), मुंबई",
+  "title": "RRC WR Apprentice 2026-27: 6,473 Posts, Last Date 23 January",
+  "subtitle": "Act Apprentice training in Western Railway, year 2026-27",
+  "shortTitle": "Western Railway Apprentice 2026-27 (6,473 Posts)",
+  "org": "Railway Recruitment Cell (RRC), Western Railway, Mumbai",
   "advtNo": "RRC/WR/02/2026 Apprentice",
   "state": "all-india",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "rrc-wr-apprentice-2026",
   "totalPosts": 6473,
-  "summary": "पश्चिम रेलवे के 6 Division, 7 Workshop और मुंबई के Head Quarter Office में Act Apprentice की 6,473 Training Seat हैं। 10वीं में 50% अंक और उसी Trade का ITI, दोनों चाहिए, और दोनों 23 दिसंबर 2026 तक पास होने चाहिए। Online Form 23 जनवरी 2027 को शाम 5 बजे तक भरा जाएगा। यह 1 साल की Training है, पक्की नौकरी नहीं।",
+  "summary": "Western Railway has 6,473 training seats for Act Apprentices in its 6 divisions, 7 workshops and the Head Quarter Office in Mumbai. You need 50% marks in Class 10 and also an ITI in the same trade, and both must be passed by 23 December 2026. The online form is open until 5 pm on 23 January 2027. This is training for 1 year, not a permanent job.",
   "dates": {
     "applyStart": "2026-12-24",
     "applyEnd": "2027-01-23",
@@ -29,86 +29,86 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "24 दिसंबर 2026, सुबह 11:00 बजे"
+      "label": "Opening time of the form",
+      "text": "24 December 2026, 11:00 am"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "23 जनवरी 2027, शाम 5:00 बजे"
+      "label": "Closing time of the form",
+      "text": "23 January 2027, 5:00 pm"
     },
     {
-      "label": "10वीं और ITI इस तारीख तक पास हों (Notice की तारीख)",
-      "text": "23 दिसंबर 2026"
+      "label": "10th and ITI must be passed by this date (date of the notice)",
+      "text": "23 December 2026"
     },
     {
-      "label": "Merit List और Document Verification",
-      "text": "Notice में तारीख नहीं दी गई"
+      "label": "Merit list and document verification",
+      "text": "The notice gives no date"
     }
   ],
   "fees": [
     {
-      "label": "General, OBC, EWS (महिला और PwBD को छोड़कर)",
+      "label": "General, OBC, EWS (except women and PwBD)",
       "amount": "₹100"
     },
     {
-      "label": "SC, ST, PwBD और सभी महिलाएँ",
-      "amount": "₹0 (Fee नहीं)"
+      "label": "SC, ST, PwBD and all women",
+      "amount": "₹0 (no fee)"
     }
   ],
-  "feeNote": "Fee वापस नहीं होती। Payment सिर्फ Online है: Debit Card, Credit Card, UPI या Internet Banking। Bank का Transaction Charge लगे तो वह आपको देना है। Fee की अलग Last Date Notice में नहीं दी गई, इसलिए Form और Fee दोनों 23 जनवरी 2027 को शाम 5 बजे से पहले पूरे करें।",
+  "feeNote": "The fee is not returned. Payment is only online: by debit card, credit card, UPI or internet banking. If there is a bank transaction charge, you have to pay it. The notice gives no separate last date for the fee, so complete both form and fee before 5 pm on 23 January 2027.",
   "age": {
     "asOn": "2027-01-23",
     "maxOn": "",
     "min": 15,
     "max": 24,
-    "note": "23 जनवरी 2027 को 15 साल पूरे हों और 24 साल पूरे न हुए हों। Upper Age में छूट: SC/ST को 5 साल, OBC को 3 साल, PwBD को 10 साल। भूतपूर्व सैनिक को सेना में सेवा के साल (ज़्यादा से ज़्यादा 10) और ऊपर से 3 साल, अगर कम से कम 6 महीने लगातार सेवा की हो। जो भूतपूर्व सैनिक इसी कोटे से सरकारी Civil नौकरी पा चुके हैं, उन्हें यह छूट नहीं है। किस तारीख के बीच जन्म होना चाहिए, यह नीचे की Table में है।"
+    "note": "On 23 January 2027 you must have completed 15 years and must not have completed 24 years. Upper age relaxation: SC/ST 5 years, OBC 3 years, PwBD 10 years. Ex-servicemen get their years of army service (at most 10) plus 3 years, if they served for at least 6 months without a break. Ex-servicemen who already got a civil government job through this same quota do not get this relaxation. The table below shows between which dates you must be born."
   },
   "tables": [
     {
-      "title": "जन्मतिथि इन तारीखों के बीच हो (दोनों तारीखें शामिल)",
+      "title": "You must be born between these dates (both dates included)",
       "head": [
-        "वर्ग",
-        "इस तारीख से",
-        "इस तारीख तक"
+        "Category",
+        "From this date",
+        "To this date"
       ],
       "rows": [
         [
-          "General (UR) और EWS",
-          "24 जनवरी 2003",
-          "23 जनवरी 2012"
+          "General (UR) and EWS",
+          "24 January 2003",
+          "23 January 2012"
         ],
         [
           "OBC",
-          "24 जनवरी 2000",
-          "23 जनवरी 2012"
+          "24 January 2000",
+          "23 January 2012"
         ],
         [
-          "SC और ST",
-          "24 जनवरी 1998",
-          "23 जनवरी 2012"
+          "SC and ST",
+          "24 January 1998",
+          "23 January 2012"
         ],
         [
-          "PwBD: General और EWS",
-          "24 जनवरी 1993",
-          "23 जनवरी 2012"
+          "PwBD: General and EWS",
+          "24 January 1993",
+          "23 January 2012"
         ],
         [
           "PwBD: OBC",
-          "24 जनवरी 1990",
-          "23 जनवरी 2012"
+          "24 January 1990",
+          "23 January 2012"
         ],
         [
-          "PwBD: SC और ST",
-          "24 जनवरी 1988",
-          "23 जनवरी 2012"
+          "PwBD: SC and ST",
+          "24 January 1988",
+          "23 January 2012"
         ]
       ]
     },
     {
-      "title": "किस Division या Workshop में कितने पद (Training Seat)",
+      "title": "How many posts (training seats) in which division or workshop",
       "head": [
         "Division / Workshop",
-        "कुल पद",
+        "Total posts",
         "General (UR)",
         "SC",
         "ST",
@@ -243,7 +243,7 @@
           "3"
         ],
         [
-          "कुल",
+          "Total",
           "6,473",
           "2,631",
           "984",
@@ -254,12 +254,12 @@
       ]
     },
     {
-      "title": "किस Trade में कितने पद, कौन सा ITI चाहिए और Seat कहाँ हैं (W/S मतलब Workshop, बाकी नाम Division के हैं)",
+      "title": "How many posts in which trade, which ITI you need and where the seats are (W/S means workshop; the other names are divisions)",
       "head": [
         "Trade",
-        "कुल पद",
-        "ITI इस Trade में हो",
-        "कहाँ कितनी Seat"
+        "Total posts",
+        "ITI must be in this trade",
+        "How many seats where"
       ],
       "rows": [
         [
@@ -313,13 +313,13 @@
         [
           "Wireman",
           "234",
-          "Wireman या Electrician",
+          "Wireman or Electrician",
           "Mumbai 68, Ahmedabad 50, Vadodara 45, Ratlam 41, Rajkot 15, Bhavnagar 15"
         ],
         [
           "Pipe Fitter",
           "204",
-          "Plumber या Pipe Fitter",
+          "Plumber or Pipe Fitter",
           "Ahmedabad 40, Ratlam 39, Mumbai 35, Vadodara 35, Rajkot 16, Bhavnagar 15, Lower Parel W/S 24"
         ],
         [
@@ -337,7 +337,7 @@
         [
           "COPA",
           "105",
-          "Trade की सूची में COPA अलग से नहीं है, नीचे \"Table के बारे में\" पढ़ें",
+          "COPA is not a separate trade in the trade list; read \"About the tables\" below",
           "Ahmedabad 24, Ratlam 22, Mumbai 17, Vadodara 16, Bhavnagar 16, Rajkot 10"
         ],
         [
@@ -373,7 +373,7 @@
         [
           "Machinist (Grinder)",
           "25",
-          "Turner, Machinist या Machinist (Grinder)",
+          "Turner, Machinist or Machinist (Grinder)",
           "Sabarmati Engg W/S 25"
         ],
         [
@@ -389,7 +389,7 @@
           "Mumbai 6"
         ],
         [
-          "कुल",
+          "Total",
           "6,473",
           "",
           ""
@@ -398,135 +398,114 @@
     }
   ],
   "selection": [
-    "कोई लिखित Exam या Interview नहीं है। चयन सिर्फ Merit List से होगा।",
-    "Merit ऐसे बनेगी: 10वीं का प्रतिशत और ITI का प्रतिशत जोड़कर आधा किया जाएगा। दोनों का वज़न बराबर है। समझने के लिए हमारा उदाहरण: 10वीं में 60% और ITI में 80% हो तो Merit 70% बनेगी।",
-    "10वीं का प्रतिशत Marksheet के सभी विषयों के अंक जोड़कर निकालना है, Optional और Additional विषय भी। \"Best of Five\" नहीं चलेगा। CGPA मिला है तो उसे अंकों में बदलकर प्रतिशत भरें।",
-    "ITI का प्रतिशत उसी Trade के सभी Semester की Consolidated Marksheet या Provisional National Trade Certificate से लिया जाएगा।",
-    "दो लोगों के अंक बराबर हों तो ज़्यादा उम्र वाले को पहले रखेंगे। जन्मतिथि भी एक हो तो जिसने 10वीं पहले पास की, उसे।",
-    "आपने जो Division या Workshop चुना, वही अपनी Trade और वर्ग के हिसाब से Merit List बनाकर बुलाएगा। किसी जगह लोग कम पड़े तो Western Railway उम्मीदवारों को दूसरे Division या Workshop में भेज सकता है।",
-    "ज़रूरी सूचनाएँ RRC की Website पर आएँगी। Email और SMS सिर्फ चुने गए उम्मीदवारों को जाएगा, इसलिए Website भी देखते रहें।",
-    "Document Verification: असली कागज़ और Medical Certificate के साथ उसी Division या Workshop में जाना होगा। Standby List वालों को तभी बुलाया जाएगा जब ऊपर के लोग न आएँ, Medical में Unfit हों या उनका Form रद्द हो।",
-    "चुने जाने पर Training से पहले Apprenticeship Contract पर दस्तखत होंगे। उम्र 18 साल से कम है तो Contract Guardian करेंगे।"
+    "There is no written exam or interview. Selection is only by merit list.",
+    "How the merit is made: the 10th percentage and the ITI percentage are added and divided by two. Both have equal weight. Our own example to explain it: with 60% in 10th and 80% in ITI, the merit is 70%.",
+    "Work out the 10th percentage by adding the marks of all subjects in the marksheet, also optional and additional subjects. \"Best of Five\" is not accepted. If you have a CGPA, change it into marks and fill in the percentage.",
+    "The ITI percentage is taken from the consolidated marksheet of all semesters of the same trade, or from the Provisional National Trade Certificate.",
+    "If two people have equal marks, the older one is placed first. If the date of birth is also the same, the one who passed 10th earlier.",
+    "The division or workshop that you chose makes the merit list by its trade and category and calls you. If a place gets too few people, Western Railway can send candidates to another division or workshop.",
+    "Important information comes on the RRC website. Email and SMS go only to selected candidates, so keep watching the website too.",
+    "Document verification: you have to go to that same division or workshop with the original papers and the medical certificate. People on the standby list are called only if people above them do not come, are Unfit in the medical, or their form is cancelled.",
+    "If you are selected, an apprenticeship contract is signed before the training. If you are below 18 years, your guardian signs the contract."
   ],
   "howTo": [
-    "rrc-wr.com खोलें। \"Notification for Engagement of Apprentices for the year 2026-27\" के नीचे \"Click here to Apply Online\" दबाएँ।",
-    "नए हैं तो \"Are you a New Applicant?\" के सामने \"Click here to Register\" दबाएँ। State, पहचान पत्र, नाम, पिता का नाम, वर्ग, Email, Mobile Number और जन्मतिथि भरें। नाम, पिता का नाम और जन्मतिथि ठीक वैसे ही लिखें जैसे 10वीं के Certificate में हैं।",
-    "Aadhaar Number (12 अंक) तैयार रखें। Aadhaar Card नहीं आया है तो Enrolment Slip वाली 28 अंकों की ID चलेगी।",
-    "उसी Page पर \"Application for Designated Trade\" और \"ITI Pass Trade\" चुनें, सारी जानकारी दोबारा पढ़ें, फिर \"Next\" दबाएँ। COPA का ITI है तो List में \"Programming & System Administration Assistant (PASSA)\" चुनें, COPA नाम की अलग Trade वहाँ नहीं है। आपका ITI Trade List में नहीं है तो आप इस भर्ती के योग्य नहीं हैं।",
-    "Email पर आए Registration ID और Password से Login करें। Email न मिले तो Spam Folder देखें, फिर Login Page पर \"Click here to get Registration Email\" दबाएँ।",
-    "Division या Workshop चुनें। सिर्फ एक चुन सकते हैं और बाद में बदल नहीं सकते, इसलिए पहले ऊपर की Table में देख लें कि आपके Trade और वर्ग की Seat वहाँ है। इसके बाद 10वीं और ITI के अंक Marksheet देखकर भरें।",
-    "Photo Upload करें: रंगीन, 3 महीने से पुरानी नहीं, 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB से 70 KB। सामने से चेहरा साफ हो, टोपी और धूप का चश्मा नहीं। Signature: 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB से 30 KB।",
-    "नीचे Documents वाली सूची के कागज़ Scan करके Upload करें। Scan से पहले हर कागज़ की Copy पर खुद दस्तखत करें (Self-attested)। ज़रूरी कागज़ Upload नहीं हुए तो Form रद्द होगा, और Document Verification के दिन नया कागज़ नहीं लिया जाएगा।",
-    "Fee भरने से पहले पूरा Form दोबारा पढ़ें। Notice के अनुसार इसके बाद बदलाव नहीं होगा। पैसा कट जाए पर Form Download न हो तो \"Verify Payment\" दबाएँ। Payment पूरा नहीं हुआ तो फिर Login करके Fee भरें।",
-    "Form की PDF Download करके Print रख लें। RRC को डाक से कुछ नहीं भेजना है। Form में दिक्कत आए तो Page के ऊपर \"Log Issue\" बटन है। Website पर Helpline Number 02267643649 लिखा है।"
+    "Open rrc-wr.com. Press \"Click here to Apply Online\" below \"Notification for Engagement of Apprentices for the year 2026-27\".",
+    "If you are new, press \"Click here to Register\" in front of \"Are you a New Applicant?\". Fill in state, identity card, name, father's name, category, email, mobile number and date of birth. Write your name, father's name and date of birth exactly as in the 10th certificate.",
+    "Keep your Aadhaar number (12 digits) ready. If the Aadhaar card has not come, the 28-digit ID on the enrolment slip is accepted.",
+    "On the same page choose \"Application for Designated Trade\" and \"ITI Pass Trade\", read all details again, then press \"Next\". If your ITI is in COPA, choose \"Programming & System Administration Assistant (PASSA)\" in the list; there is no separate trade named COPA there. If your ITI is not in the trade list, you are not eligible for this recruitment.",
+    "Log in with the Registration ID and password that come by email. If the email does not come, look in the Spam folder, then press \"Click here to get Registration Email\" on the login page.",
+    "Choose the division or workshop. You can choose only one and cannot change it later, so first see in the table above that it has a seat in your trade and category. After this fill in the marks of 10th and ITI from your marksheets.",
+    "Upload the photo: colour, not older than 3 months, 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB to 70 KB. The face must be clear from the front, no cap or sunglasses. Signature: 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB to 30 KB.",
+    "Scan and upload the papers in the Documents list below. Sign the copy of every paper yourself before you scan it (self-attested). If necessary papers are not uploaded, the form is cancelled, and no new paper is accepted on the day of document verification.",
+    "Read the whole form again before you pay the fee. According to the notice, no change is possible after this. If the money is deducted but the form does not download, press \"Verify Payment\". If the payment was not completed, log in again and pay the fee.",
+    "Download the PDF of the form and keep a print. Nothing has to be sent to RRC by post. If you have trouble with the form, there is a \"Log Issue\" button at the top of the page. The website gives the helpline number 02267643649."
   ],
   "documents": [
-    "10वीं की Marksheet",
-    "जन्मतिथि के लिए 10वीं का Certificate, या वह Marksheet जिसमें जन्मतिथि लिखी हो",
-    "ITI की सभी Semester वाली Consolidated Marksheet, या Provisional National Trade Certificate जिसमें अंक हों",
-    "NCVT या SCVT का National Trade Certificate, या Provisional National Trade Certificate। Provisional के लिए English Notice में सिर्फ NCVT लिखा है और हिंदी Notice में NCVT/SCVT दोनों। आपके पास SCVT का Provisional है तो पहले RRC से पूछ लें",
-    "SC/ST: Caste Certificate, केंद्र सरकार वाले Format में (Annexure B)",
-    "OBC: Caste Certificate और Non-Creamy Layer Certificate, केंद्र सरकार वाले Format में (Annexure C)। यह 1 अप्रैल 2026 या उसके बाद का बना हो और साल 2026-27 के लिए मान्य हो। साथ में Self-Declaration (Annexure D) भी भरकर Upload करना है",
-    "EWS: Income and Asset Certificate (Annexure H), जो 23 जनवरी 2027 तक आपके पास हो और Form में Upload हो। परिवार की सालाना आमदनी ₹8 लाख से कम होनी चाहिए",
-    "PwBD: Medical Board का Disability Certificate (Annexure E और F)",
-    "भूतपूर्व सैनिक का Discharge Certificate। सैनिक के बच्चों के लिए माता या पिता का Discharge या Serving Certificate",
-    "रंगीन Photo और Signature, ऊपर लिखे Size में। वही Photo 2 और बनवाकर रखें, Document Verification में लगेंगी",
-    "Document Verification के दिन: सभी असली कागज़, हर एक की 2 Self-attested Photocopy, असली Aadhaar Card और Medical Certificate (Annexure G)",
-    "कोई Certificate हिंदी या English में नहीं है तो उसका Attested अनुवाद भी लगाएँ"
+    "10th marksheet",
+    "For the date of birth, the 10th certificate, or a marksheet that shows the date of birth",
+    "Consolidated ITI marksheet of all semesters, or a Provisional National Trade Certificate with marks",
+    "National Trade Certificate of NCVT or SCVT, or Provisional National Trade Certificate. For the provisional one, the English notice names only NCVT and the Hindi notice names both NCVT/SCVT. If your provisional certificate is from SCVT, ask RRC first",
+    "SC/ST: caste certificate, in the central government format (Annexure B)",
+    "OBC: caste certificate and Non-Creamy Layer certificate, in the central government format (Annexure C). It must be made on or after 1 April 2026 and be valid for the year 2026-27. You also have to fill in and upload the self-declaration (Annexure D)",
+    "EWS: Income and Asset Certificate (Annexure H), which must be with you by 23 January 2027 and be uploaded in the form. The yearly family income must be below ₹8 lakh",
+    "PwBD: disability certificate of a Medical Board (Annexure E and F)",
+    "Discharge certificate of an ex-serviceman. For the children of a soldier, the discharge or serving certificate of the mother or father",
+    "Colour photo and signature, in the size given above. Get 2 more copies of the same photo and keep them; they are needed at document verification",
+    "On the day of document verification: all original papers, 2 self-attested photocopies of each, the original Aadhaar card and the medical certificate (Annexure G)",
+    "If a certificate is not in Hindi or English, attach its attested translation too"
   ],
-  "body": "## पहले यह समझ लें\n- यह Apprentices Act, 1961 के तहत 1 साल की Training है। Notice के Para 10.4 में लिखा है कि रेलवे में Training लेने वाले का इस Training के आधार पर नौकरी का कोई दावा नहीं होगा। Notice के शब्द: \"shall have no claim for employment in Railways based on such training\"।\n- एक फायदा Notice में लिखा है: रेलवे की Level-1 की सीधी भर्ती में 20% तक पद उन्हें पहले दिए जाते हैं जिन्होंने रेलवे में Apprentice Training पूरी की हो और जिनके पास National Apprenticeship Certificate (NAC) हो। उस भर्ती की बाकी शर्तें फिर भी पूरी करनी होंगी।\n- Seat की संख्या अभी अंतिम नहीं है। Notice के अनुसार चयन के समय यह घट या बढ़ सकती है।\n- कुल 6,473 Seat के अंदर ही PwBD के लिए 256 और भूतपूर्व सैनिक कोटे के लिए 183 Seat हैं। ये अलग से नहीं जुड़तीं। भूतपूर्व सैनिक कोटे में सैनिकों के बच्चे भी आते हैं।\n\n## Qualification\n- 10वीं पास (10+2 System), कुल अंक कम से कम 50%, मान्यता वाले Board से।\n- साथ में उसी Trade का ITI Certificate, NCVT या SCVT से। किस Trade के लिए कौन सा ITI चलेगा, यह ऊपर की Table में है।\n- दोनों 23 दिसंबर 2026 तक पास हों।\n\n## कौन Form नहीं भर सकता\n- जिनका 10वीं या ITI का Result 23 दिसंबर 2026 तक नहीं आया था। ITI के आखिरी Semester वाले भी इसी में आते हैं।\n- जिनके 10वीं में कुल 50% से कम अंक हैं। इस शर्त में किसी वर्ग के लिए छूट Notice में नहीं लिखी है।\n- जो ITI में Fail हैं।\n- Diploma और Engineering Degree वाले। उनके लिए Apprentice की अलग योजना है।\n\n## Stipend और Training\n- Training 1 साल की है। Stipend Railway Board के नियम से मिलेगा, पर कितने रुपये, यह Notice में नहीं दिया गया।\n- Hostel नहीं मिलेगा, रहने का इंतज़ाम खुद करना है। Document Verification में आने-जाने का खर्च भी नहीं मिलता।\n- Training के दौरान और उसी की वजह से हुई दुर्घटना में चोट लगे तो इलाज मुफ्त है।\n- आपने Contract की शर्तें नहीं मानीं और Training बीच में खत्म हो गई, तो Training के खर्च के बदले रकम देनी होगी। यह रकम आखिरी बार मिले Stipend के हिसाब से 3 महीने के Stipend के बराबर होगी। जान-बूझकर Training से गायब रहे तो Training का पूरा खर्च और मिला हुआ Stipend लौटाना पड़ सकता है।\n- चुने जाने के बाद Trade, Division या Workshop नहीं बदलेगा।\n- आखिर में Trade की जाँच परीक्षा पास करने पर National Council का Certificate मिलता है।\n\n## Medical में क्या देखेंगे\n- लंबाई कम से कम 137 cm, वज़न कम से कम 25.4 kg और सीने का फुलाव कम से कम 3.8 cm। इनमें कमी हो तब भी सरकारी डॉक्टर उस Trade के लिए लिखकर Fit बता दे तो लिया जा सकता है।\n- Medical Certificate Annexure G के Format में सरकारी अस्पताल के Gazetted डॉक्टर से बनेगा, जो Assistant Surgeon से नीचे के पद का न हो।\n- PwBD उम्मीदवार Notice का Page 5 और 6 देखें। वहाँ लिखा है कि किस Trade में कौन सी दिव्यांगता मान्य है। उससे अलग दिव्यांगता पर PwBD का लाभ नहीं मिलेगा।\n\n## वर्ग और Certificate\n- SC, ST, OBC या EWS का सही Certificate नहीं लगाया तो उस वर्ग का लाभ नहीं मिलेगा। General की सभी शर्तें पूरी हों तो Form General में गिना जाएगा।\n- SC की Seat खाली रहे तो ST से और ST की खाली रहे तो SC से भरेंगे। उसके बाद भी बची Seat, और OBC व EWS की खाली Seat, General में जाएँगी।\n\n## Table के बारे में\n- Division और Trade के जोड़ हमने Notice के Annexure A से खुद मिलाए। कुल 6,473 ठीक बैठता है। Rajkot Division की 4 पंक्तियों में (Carpenter, Pipe Fitter, Wireman, Forger) Notice की अपनी दो संख्याओं में 1 का फर्क है। हमने \"Slots Allotted\" वाली संख्या ली है।\n- COPA की 105 Seat Annexure A में P. Way विभाग के नीचे छपी हैं। पर Notice की Trade सूची में और Form की List में COPA नाम की अलग Trade नहीं है। COPA का ITI वहाँ \"Programming & System Administration Assistant\" के लिए माँगा गया है। Annexure A और Form में इसे PASSA लिखा है। 105 Seat किस Trade में गिनी जाएँगी, यह Notice में साफ नहीं है।\n- Notice में Division और Workshop के छोटे नाम (BCT, PL, DHD) छपे हैं। पूरे नाम Western Railway की Website से लिए हैं।",
-  "en": {
-    "title": "RRC Western Railway Apprentice 2026-27: 6,473 training seats, last date 23 January 2027",
-    "org": "Railway Recruitment Cell (RRC), Western Railway, Mumbai",
-    "lead": "Western Railway has 6,473 training seats for Act Apprentices in its 6 divisions, 7 workshops and the Head Quarter Office in Mumbai. You need at least 50% marks in Class 10 and also an ITI in the same trade, and both must be passed by 23 December 2026. The online form is open until 5 pm on 23 January 2027. This is training for 1 year, not a permanent job.",
-    "points": [
-      "The trades with the most seats are Fitter (1,858), Electrician (1,377) and Welder (554). Mumbai Central Division has 1,514 seats and Ahmedabad Division 1,272. The total already includes 256 seats for PwBD and 183 for the quota of ex-servicemen and their children. The number is not final: it may go down or up at the time of selection. If a place gets too few people, Western Railway can send candidates to another division or workshop.",
-      "The training is under the Apprentices Act, 1961 and gives no claim to a railway job. The notice mentions one benefit: in direct recruitment to Level-1 railway posts, up to 20% of the posts are first given to people who completed apprentice training in the railways and hold the National Apprenticeship Certificate (NAC). They must still meet the other conditions of that recruitment. If the training ends early because you broke the contract, you must pay three months of your last drawn stipend.",
-      "Qualification: Class 10 passed (10+2 system) from a recognised board with at least 50% marks in total. The notice mentions no relaxation in this for any category. You also need an ITI certificate from NCVT or SCVT in the same trade. Some trades accept more than one ITI, for example Wireman accepts Wireman or Electrician. The trade table on this page shows the ITI for each trade.",
-      "Age: on 23 January 2027 you must have completed 15 years and must not have completed 24 years. Upper age relaxation: SC and ST 5 years, OBC 3 years, PwBD 10 years (for PwBD of SC, ST or OBC both are added). Ex-servicemen get their years of service (at most 10) plus 3 years, if they served for at least 6 months without a break. Those who already got a civil government job through this quota do not get this relaxation.",
-      "Fee: ₹100 for General, OBC and EWS candidates. SC, ST and PwBD candidates and all women pay nothing. Payment is only online by debit card, credit card, UPI or internet banking. A bank transaction charge, if any, is yours, and the fee is not refunded. The notice gives no separate last date for the fee, so complete both form and fee before 5 pm on 23 January 2027.",
-      "Selection is only by merit list, with no written exam or interview. Merit is the average of your Class 10 and ITI percentages, both with equal weight. Count the marks of all Class 10 subjects, also optional and additional ones: \"Best of Five\" is not accepted. If you have a CGPA, change it into marks first. If marks are equal, the older candidate comes first; if the date of birth is also the same, the one who passed Class 10 earlier.",
-      "How to apply: register on rrc-wr.com, choose the trade you want and your ITI trade, and log in with the Registration ID and password sent by email. Then choose one division or workshop, enter your marks, upload photo, signature and papers, pay the fee and keep a print. If your ITI is in COPA, choose \"Programming & System Administration Assistant (PASSA)\" in the list. Nothing is to be sent to RRC by post.",
-      "Photo: colour, not older than 3 months, 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB to 70 KB, face clear from the front, no cap or sunglasses. Signature: 3.5 x 3.5 cm, 100 DPI, JPG/JPEG, 20 KB to 30 KB. Sign the copy of every paper yourself (self-attested) before you scan it. If necessary papers are not uploaded, the form is rejected, and no new paper is accepted on the day of document verification.",
-      "Papers: Class 10 marksheet, Class 10 certificate (or a marksheet that shows the date of birth), ITI marksheet of all semesters together or a Provisional National Trade Certificate with marks, and the National Trade Certificate (NCVT or SCVT) or the provisional one. If your provisional certificate is from SCVT, ask RRC first: the English notice names only NCVT for it, the Hindi notice names both.",
-      "SC, ST and OBC certificates must be in the central government format. The OBC certificate with non-creamy layer must be made on or after 1 April 2026 and be valid for 2026-27, with the self-declaration in Annexure D. The EWS certificate must be with you by 23 January 2027 and be uploaded; family income must be below ₹8 lakh a year. Without the right certificate you do not get the benefit of that category.",
-      "Who cannot apply: anyone whose Class 10 or ITI result had not come by 23 December 2026 (this includes students in the last ITI semester), anyone with less than 50% total marks in Class 10, and anyone who failed the ITI. Diploma and engineering degree holders cannot apply either, as there is a separate apprentice scheme for them. If your ITI trade is not in the trade list, you are not eligible.",
-      "Fill only one form for one trade, with only one division or workshop, which cannot be changed later. With an ITI in two trades you may fill a separate form for each. For Stenographer and PASSA (Programming & System Administration Assistant) in Mumbai Division and Head Quarter Office, one form is enough. If you fill two forms in the same trade with changed details, all are rejected. No change is possible after the fee is paid, says the notice, so read the form again first.",
-      "Medical: height at least 137 cm, weight at least 25.4 kg and chest expansion at least 3.8 cm. If you fall short, you can still be taken if a government doctor certifies in writing that you are fit for that trade. For document verification bring all original papers, 2 self-attested photocopies of each, the original Aadhaar card and the medical certificate (Annexure G) from a Gazetted doctor of a government hospital, not below Assistant Surgeon.",
-      "Not in the notice: the stipend in rupees (it follows Railway Board rules) and the dates of the merit list and document verification. It is also not clear in which trade the 105 COPA seats will be counted. The notice does not ask you to be a resident of any state, but the training is at places of Western Railway such as Mumbai, Ahmedabad, Vadodara and Ratlam. There is no hostel, and travel cost for document verification is not paid."
-    ]
-  },
+  "body": "## Understand this first\n- This is training for 1 year under the Apprentices Act, 1961. Para 10.4 of the notice says that a person who trains in the railways will have no claim to a job on the basis of this training. The words of the notice: \"shall have no claim for employment in Railways based on such training\".\n- The notice mentions one benefit: in direct recruitment to Level-1 railway posts, up to 20% of the posts are first given to people who completed apprentice training in the railways and hold the National Apprenticeship Certificate (NAC). They must still meet the other conditions of that recruitment.\n- The number of seats is not final yet. According to the notice it may go down or up at the time of selection.\n- The total of 6,473 seats already includes 256 seats for PwBD and 183 for the ex-servicemen quota. They are not added on top. The ex-servicemen quota also includes the children of soldiers.\n\n## Qualification\n- 10th pass (10+2 system), at least 50% marks in total, from a recognised board.\n- Along with it an ITI certificate in the same trade, from NCVT or SCVT. The table above shows which ITI is accepted for which trade.\n- Both must be passed by 23 December 2026.\n\n## Who cannot apply\n- People whose 10th or ITI result had not come by 23 December 2026. This includes people in the last ITI semester.\n- People with less than 50% total marks in 10th. The notice writes no relaxation in this condition for any category.\n- People who failed the ITI.\n- Diploma and engineering degree holders. There is a separate apprentice scheme for them.\n\n## Stipend and training\n- The training is for 1 year. The stipend follows the rules of the Railway Board, but the notice does not say how many rupees.\n- There is no hostel; you have to arrange your own stay. Travel cost for document verification is not paid either.\n- If you are hurt in an accident during the training and because of it, the treatment is free.\n- If you did not follow the terms of the contract and the training ended early, you have to pay an amount in place of the training cost. This amount is equal to 3 months of stipend, at the rate of the last stipend you got. If you stay away from the training on purpose, you may have to return the whole cost of the training and the stipend you got.\n- After selection the trade, division or workshop cannot be changed.\n- At the end you get the certificate of the National Council if you pass the trade test.\n\n## What the medical looks at\n- Height at least 137 cm, weight at least 25.4 kg and chest expansion at least 3.8 cm. Even if you fall short, you can be taken if a government doctor gives in writing that you are fit for that trade.\n- The medical certificate is made in the format of Annexure G by a Gazetted doctor of a government hospital, not below the post of Assistant Surgeon.\n- PwBD candidates, see pages 5 and 6 of the notice. They say which disability is accepted in which trade. With a different disability you do not get the PwBD benefit.\n\n## Category and certificate\n- If you do not attach the right SC, ST, OBC or EWS certificate, you do not get the benefit of that category. If you meet all the General conditions, the form is counted as General.\n- If an SC seat stays empty it is filled from ST, and an empty ST seat from SC. Seats still left after that, and empty seats of OBC and EWS, go to General.\n\n## About the tables\n- We added up the division and trade totals ourselves from Annexure A of the notice. The total of 6,473 matches. In 4 rows of Rajkot Division (Carpenter, Pipe Fitter, Wireman, Forger) two numbers of the notice itself differ by 1. We have taken the \"Slots Allotted\" number.\n- The 105 COPA seats are printed under the P. Way department in Annexure A. But there is no separate trade named COPA in the trade list of the notice or in the list of the form. There, an ITI in COPA is asked for \"Programming & System Administration Assistant\". Annexure A and the form write this as PASSA. The notice is not clear on which trade the 105 seats are counted in.\n- The notice prints short names of divisions and workshops (BCT, PL, DHD). We took the full names from the Western Railway website.",
   "links": [
     {
       "kind": "apply",
-      "label": "Apply Online: Registration और Login",
+      "label": "Apply Online: registration and login",
       "url": "https://www.rrc-wr.com/tradeapp/Login/index",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 27 Page, Seat की Table इसी में है)",
+      "label": "Full notice, English (PDF, 27 pages, the seat table is in it)",
       "url": "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "Notice हिंदी (Hindi) में (PDF, 15 Page, Seat की Table इसमें नहीं है)",
+      "label": "Notice in Hindi (PDF, 15 pages, the seat table is not in it)",
       "url": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "RRC Western Railway की Website",
+      "label": "RRC Western Railway website",
       "url": "https://www.rrc-wr.com/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या Apprentice बनने पर रेलवे में पक्की नौकरी मिल जाती है?",
-      "a": "नहीं। यह 1 साल की Training है और Notice साफ कहता है कि इससे रेलवे में नौकरी का दावा नहीं बनता। Training पूरी करके NAC पाने वालों को Level-1 की सीधी भर्ती में 20% तक पदों पर पहले मौका मिलता है, पर उस भर्ती की शर्तें पूरी करनी होती हैं।"
+      "q": "Do I get a permanent railway job if I become an apprentice?",
+      "a": "No. This is training for 1 year, and the notice clearly says that it gives no claim to a railway job. People who complete the training and get the NAC get the first chance on up to 20% of the posts in direct recruitment to Level-1, but they have to meet the conditions of that recruitment."
     },
     {
-      "q": "मेरा ITI का Result अभी नहीं आया है, क्या Form भर सकता हूँ?",
-      "a": "नहीं। 10वीं और ITI दोनों 23 दिसंबर 2026 तक पास होने चाहिए। जिनका Result उस दिन तक नहीं आया था, वे योग्य नहीं हैं।"
+      "q": "My ITI result has not come yet. Can I fill the form?",
+      "a": "No. Both 10th and ITI must be passed by 23 December 2026. People whose result had not come by that day are not eligible."
     },
     {
-      "q": "क्या बिहार और UP के लोग भर सकते हैं?",
-      "a": "Notice में किसी राज्य का निवासी होने की शर्त नहीं है। Registration Form में State की List में बिहार और उत्तर प्रदेश दोनों हैं। ध्यान रखें कि Training पश्चिम रेलवे की जगहों पर होगी, जैसे मुंबई, अहमदाबाद, वडोदरा, रतलाम, और Hostel नहीं मिलेगा।"
+      "q": "Can people from Bihar and UP apply?",
+      "a": "The notice has no condition that you must be a resident of any state. The state list in the registration form has both Bihar and Uttar Pradesh. Keep in mind that the training is at places of Western Railway, such as Mumbai, Ahmedabad, Vadodara and Ratlam, and there is no hostel."
     },
     {
-      "q": "क्या एक से ज़्यादा Form भर सकते हैं?",
-      "a": "एक Trade के लिए एक ही Form और उसमें एक ही Division या Workshop। दो Trade में ITI है तो हर Trade का अलग Form भर सकते हैं। एक ही Trade में जानकारी बदलकर दो Form भरे तो सभी रद्द होंगे। Mumbai Division और Head Quarter Office के Stenographer और PASSA के लिए एक ही Form काफी है।"
+      "q": "Can I fill more than one form?",
+      "a": "Only one form for one trade, and in it only one division or workshop. If you have an ITI in two trades, you can fill a separate form for each trade. If you fill two forms in the same trade with changed details, all are cancelled. For Stenographer and PASSA of Mumbai Division and Head Quarter Office, one form is enough."
     },
     {
-      "q": "Form जमा करने के बाद गलती सुधार सकते हैं?",
-      "a": "Notice में लिखा है कि Fee भरने के बाद बदलाव नहीं होगा। Website के Login Page पर \"Edit your Submitted Application\" का Link भी है। पिछले साल (2025-26) की FAQ में RRC ने लिखा था कि Form जमा करने के बाद इसी Link से जानकारी सुधार सकते हैं, पर इस साल के Notice में ऐसा नहीं लिखा है। इसलिए Fee भरने से पहले ही सब जाँच लें।"
+      "q": "Can I correct a mistake after I submit the form?",
+      "a": "The notice says that no change is possible after the fee is paid. The login page of the website also has a link \"Edit your Submitted Application\". In last year's FAQ (2025-26) RRC wrote that you can correct details through this link after you submit the form, but this year's notice does not say so. So check everything before you pay the fee."
     }
   ],
   "sources": [
     {
-      "name": "RRC Western Railway का Notice RRC/WR/02/2026 (English)",
+      "name": "RRC Western Railway notice RRC/WR/02/2026 (English)",
       "url": "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
       "date": "2026-12-23"
     },
     {
-      "name": "वही Notice हिंदी में",
+      "name": "The same notice in Hindi",
       "url": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
       "date": "2026-12-23"
     },
     {
-      "name": "Online Form का Login और Registration Page",
+      "name": "Login and registration page of the online form",
       "url": "https://www.rrc-wr.com/tradeapp/Login/index",
       "date": ""
     },
     {
-      "name": "Western Railway की Website: Division और Workshop के पूरे नाम",
+      "name": "Western Railway website: full names of divisions and workshops",
       "url": "https://oldwr.indianrailways.gov.in/view_section.jsp?lang=0&id=0,1,569",
       "date": ""
     },
     {
-      "name": "RRC Western Railway की FAQ, साल 2025-26 (Registration Email और सुधार वाले Link के लिए)",
+      "name": "RRC Western Railway FAQ, year 2025-26 (for the registration email and the correction link)",
       "url": "https://www.rrc-wr.com/rrwc/Files/2698.pdf",
       "date": ""
     }
@@ -538,7 +517,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "Contract की शर्तें न मानने पर जो रकम देनी होगी, उसकी बात और PASSA Trade का नाम ठीक किया।"
+      "text": "Corrected the part about the amount to pay if you do not follow the terms of the contract, and the name of the PASSA trade."
     }
   ],
   "publishedOn": "2026-12-28"

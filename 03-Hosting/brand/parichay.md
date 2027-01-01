@@ -1,81 +1,81 @@
-# हर चैनल का परिचय, कीवर्ड और लिंक
+# Introduction, Keywords And Links Of Every Channel
 
-एक ही नाम, एक ही लोगो, एक ही वादा। **सरकारी होने का आभास कहीं नहीं देना है।** साइट का पता तभी जोड़ें जब `formdarpan.com` खुलने लगे।
+One Name, One Logo, One Promise. **Nowhere Should It Look Like Government.** Add The Site Address Only When `formdarpan.com` Starts Opening.
 
-| कहाँ | नाम | पता |
+| Where | Name | Address |
 |---|---|---|
-| Telegram | फॉर्म दर्पण | t.me/formdarpan |
-| WhatsApp | फॉर्म दर्पण | whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V |
-| YouTube | फॉर्म दर्पण | youtube.com/@formdarpan |
-| Facebook पेज | फॉर्म दर्पण | facebook.com/formdarpan |
-| Instagram | फॉर्म दर्पण \| सरकारी भर्ती | instagram.com/formdarpan |
-| X | फॉर्म दर्पण | x.com/formdarpan |
-| LinkedIn पेज | फॉर्म दर्पण (FormDarpan) | linkedin.com/company/formdarpan |
+| Telegram | FormDarpan | t.me/formdarpan |
+| WhatsApp | FormDarpan | whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V |
+| YouTube | FormDarpan | youtube.com/@formdarpan |
+| Facebook Page | FormDarpan | facebook.com/formdarpan |
+| Instagram | FormDarpan \| Government Jobs | instagram.com/formdarpan |
+| X | FormDarpan | x.com/formdarpan |
+| LinkedIn Page | FormDarpan | linkedin.com/company/formdarpan |
 
-## YouTube परिचय
+## YouTube Introduction
 
 ```text
-फॉर्म दर्पण पर सरकारी भर्ती, एडमिट कार्ड, आंसर की और रिजल्ट की सूचना सरल हिंदी में मिलती है।
+On FormDarpan you get information about government recruitment, Admit Card, Answer Key and Result in simple English.
 
-यहाँ क्या मिलेगा:
-• नई सरकारी भर्ती: पद, योग्यता, उम्र, फीस और आखिरी तारीख
-• ऑनलाइन फॉर्म भरने का तरीका, एक-एक कदम
-• एडमिट कार्ड, आंसर की, रिजल्ट और कट ऑफ
-• BPSC, SSC, रेलवे, बैंक, पुलिस, शिक्षक और राज्यों की भर्तियाँ
+What you will find here:
+• New government recruitment: Posts, Qualification, age, Fee and Last Date
+• How to fill the online Form, step by step
+• Admit Card, Answer Key, Result and cut off
+• Recruitments of BPSC, SSC, Railway, Bank, Police, Teacher and the States
 
-हर सूचना आधिकारिक नोटिस से मिलाई जाती है। फॉर्म हमेशा सरकारी वेबसाइट पर ही भरें।
+Every notice is checked against the official Notice. Always fill the Form only on the government website.
 
-ध्यान दें: यह निजी चैनल है। किसी सरकार, आयोग या बोर्ड से जुड़ा नहीं है। हम नौकरी दिलाने का दावा नहीं करते और किसी से पैसे या OTP नहीं माँगते।
+Please note: this is a private channel. It is not linked to any government, commission or board. We do not claim to get you a Job and do not ask anyone for money or OTP.
 
 Telegram: https://t.me/formdarpan
 WhatsApp: https://whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V
 ```
 
-**कीवर्ड (Settings → Channel → Basic info):** फॉर्म दर्पण, Form Darpan, FormDarpan, सरकारी भर्ती, सरकारी नौकरी, sarkari bharti, government jobs Hindi, admit card, एडमिट कार्ड, रिजल्ट, answer key, BPSC, SSC, रेलवे भर्ती, Bihar jobs, UP jobs, online form kaise bhare
+**Keywords (Settings → Channel → Basic Info):** Form Darpan, FormDarpan, Government Recruitment, Government Jobs, Admit Card, Result, Answer Key, BPSC, SSC, Railway Recruitment, Bihar Jobs, UP Jobs, How To Fill Online Form
 
-## Facebook पेज परिचय (101 अक्षर तक)
+## Facebook Page Introduction (Up To 101 Characters)
 
 ```text
-सरकारी भर्ती, एडमिट कार्ड और रिजल्ट सरल हिंदी में। निजी पेज, सरकारी नहीं।
+Government jobs, Admit Card and Result in simple English. Private page, not government.
 ```
 
-श्रेणी: **Media/news company** न लें; **Education website** या **Website** लें।
+Category: Do Not Take **Media/news Company**; Take **Education Website** Or **Website**.
 
-## Instagram परिचय (150 अक्षर तक)
+## Instagram Introduction (Up To 150 Characters)
 
 ```text
-सरकारी भर्ती · एडमिट कार्ड · रिजल्ट
-असली नोटिस से मिलाकर, सरल हिंदी में
-निजी पेज, सरकारी नहीं
-👇 Telegram और WhatsApp
+Government Jobs · Admit Card · Result
+Checked with the original Notice, simple English
+Private page, not government
+👇 Telegram and WhatsApp
 ```
 
-नाम वाला खाना खोज में गिना जाता है, इसलिए: `फॉर्म दर्पण | सरकारी भर्ती`
+The Name Field Is Counted In Search, So: `FormDarpan | Government Jobs`
 
-## X परिचय (160 अक्षर तक)
+## X Introduction (Up To 160 Characters)
 
 ```text
-सरकारी भर्ती, एडमिट कार्ड और रिजल्ट की सूचना, असली नोटिस से मिलाकर, सरल हिंदी में। निजी खाता, सरकारी नहीं। Telegram: t.me/formdarpan
+Government jobs, Admit Card and Result, checked against the original Notice, in simple English. Private account, not government. Telegram: t.me/formdarpan
 ```
 
-## LinkedIn पेज परिचय
+## LinkedIn Page Introduction
 
-टैगलाइन (120 अक्षर तक): `सरकारी भर्ती, एडमिट कार्ड और रिजल्ट, असली नोटिस से मिलाकर, सरल हिंदी में`
+Tagline (Up To 120 Characters): `Government jobs, Admit Card and Result, checked against the original Notice, in simple English`
 
 ```text
-फॉर्म दर्पण एक निजी हिंदी सेवा है, जो सरकारी भर्ती, एडमिट कार्ड, आंसर की और रिजल्ट की सूचना सरल भाषा में देती है। हर सूचना आधिकारिक नोटिस से मिलाई जाती है और फॉर्म हमेशा सरकारी वेबसाइट पर ही भरा जाता है।
+FormDarpan is a private English service that gives information about government recruitment, Admit Card, Answer Key and Result in simple language. Every notice is checked against the official Notice and the Form is always filled only on the government website.
 
-हम किसी सरकार, आयोग या बोर्ड से जुड़े नहीं हैं, नौकरी दिलाने का दावा नहीं करते और किसी से पैसे या OTP नहीं माँगते।
+We are not linked to any government, commission or board, we do not claim to get you a Job and do not ask anyone for money or OTP.
 
 Telegram: https://t.me/formdarpan
 YouTube: https://www.youtube.com/@formdarpan
 ```
 
-उद्योग: Online Audio and Video Media न लें; **E-Learning Providers** या **Internet Publishing** लें। आकार: 0-1 या 2-10। प्रकार: Self-employed। संगठन का कोई सरकारी रंग-रूप न दें।
+Industry: Do Not Take Online Audio And Video Media; Take **E-Learning Providers** Or **Internet Publishing**. Size: 0-1 Or 2-10. Type: Self-Employed. Do Not Give It Any Government Look.
 
-## हर वीडियो या पोस्ट में
+## In Every Video Or Post
 
-- शीर्षक: भर्ती का नाम + साल + सबसे ज़रूरी बात। जैसे "BPSC AEDO भर्ती 2026: 935 पद, आखिरी तारीख 31 दिसंबर"।
-- परिचय की पहली दो लाइनों में आखिरी तारीख और आधिकारिक नोटिस का लिंक।
-- 3 से 5 हैशटैग, उसी भर्ती के: `#BPSC #AEDO #सरकारीभर्ती`। बेमेल हैशटैग से पहुँच घटती है।
-- "पक्की नौकरी", "लीक", "100% चयन" जैसे शब्द कभी नहीं।
+- Title: Name Of The Recruitment + Year + The Most Necessary Point. For Example "BPSC AEDO Recruitment 2026: 935 Posts, Last Date 31 December".
+- In The First Two Lines Of The Introduction, The Last Date And The Link Of The Official Notice.
+- 3 To 5 Hashtags, Of That Same Recruitment: `#BPSC #AEDO #GovernmentJobs`. Unrelated Hashtags Reduce Reach.
+- Never Words Like "Confirmed Job", "Leak", "100% Selection".

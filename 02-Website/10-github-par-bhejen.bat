@@ -9,5 +9,5 @@ if errorlevel 1 (
   exit /b 1
 )
 title GitHub
-node --import ./src/lib/black-window.mjs tools/github-daily.mjs
+node tools/github-daily.mjs
 pause

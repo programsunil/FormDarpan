@@ -1,6 +1,6 @@
 ---
 name: live-taiyari
-description: FormDarpan को ऑनलाइन भेजने की पूरी तैयारी, भेजने से ठीक पहले तक। Use when the owner says "लाइव की तैयारी करो", "साइट ऑनलाइन करनी है", "साइट भेज दो", "prepare the release". It never sends.
+description: Full preparation to put FormDarpan online, up to just before sending. Use when the owner says "prepare to go live", "the site has to go online", "send the site", "prepare the release". It never sends.
 ---
 
 Work inside `d:\Research Website\Research Website`. This skill ends before anything leaves the computer.
@@ -11,5 +11,5 @@ Work inside `d:\Research Website\Research Website`. This skill ends before anyth
 4. Make a throwaway copy with `git archive <commit>`, unpacked in the scratch folder. Never copy `data/`: it holds the login and the keys. In its `02-Website`:
    - Backup and restore: `node -e "import('./admin/store.mjs').then((m) => console.log(m.createStore('.').backup()))"`, then `node tools/restore.mjs <printed file>`. Compare the number of posts and vacancies.
    - Publishing scan: `node tools/publish.mjs`. While `CHANGE-ME` values are open it stops with exit code 1; put test values into the copy to see the rest. Exit code 2 is right here: the scan passed and the program asks its questions for a new computer.
-5. Ask the owner to press "अभी बैकअप बनाएँ" in the panel for the real backup.
+5. Ask the owner to press "Create Backup Now" in the panel for the real backup.
 6. Write a release entry into `docs/PROJECT_STATUS.md`: checked commit, number of pages, what changed for readers, how to go back, what is looked at in the first hour, the answer. Commit it; a later commit that only touches `docs/` or `00-Yojana/` does not make the release a different one.

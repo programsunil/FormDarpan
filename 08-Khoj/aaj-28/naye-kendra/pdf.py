@@ -1,7 +1,8 @@
 import sys,re,pymupdf as fitz
 sys.stdout.reconfigure(encoding="utf-8")
 # python -I pdf.py file [regex|-] [ctx] : page count, text length, matching lines (default: date words)
-f=sys.argv[1]; rx=sys.argv[2] if len(sys.argv)>2 else r"last date|closing date|on or before|walk.?in|interview|अंतिम|2027|no\. of (post|vacanc)|advt|advertisement no"
+# Escaped Hindi word "antim" (last, as in last date)
+f=sys.argv[1]; rx=sys.argv[2] if len(sys.argv)>2 else r"last date|closing date|on or before|walk.?in|interview|\u0905\u0902\u0924\u093f\u092e|2027|no\. of (post|vacanc)|advt|advertisement no"
 c=int(sys.argv[3]) if len(sys.argv)>3 else 0
 d=fitz.open(f); print("==",f,"pages",len(d),"letters",[len(p.get_text()) for p in d][:12])
 for i,p in enumerate(d):

@@ -5,16 +5,16 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "RRB Isolated Categories 2026: परीक्षा 11-12 जनवरी (संभावित), 191 पद",
-  "titleHi": "रेलवे आइसोलेटेड कैटेगरी (CEN 09/2026), जूनियर ट्रांसलेटर और दूसरे पद",
+  "title": "RRB Isolated Categories 2026: Exam 11-12 January (expected), 191 Posts",
+  "subtitle": "Railway Isolated Categories (CEN 09/2026), Junior Translator and other posts",
   "shortTitle": "RRB Isolated Categories Exam Date",
-  "org": "रेलवे भर्ती बोर्ड (RRB)",
+  "org": "Railway Recruitment Board (RRB)",
   "advtNo": "CEN 09/2026",
   "state": "all-india",
   "quals": [],
   "exam": "rrb-isolated-2026",
   "totalPosts": 191,
-  "summary": "RRB आइसोलेटेड कैटेगरी (CEN 09/2026) की कंप्यूटर परीक्षा की संभावित तारीखें 11 और 12 जनवरी 2027 हैं। परीक्षा का शहर लगभग 10 दिन पहले और ई-कॉल लेटर लगभग 4 दिन पहले मिलेगा। सात तरह के 191 पद हैं।",
+  "summary": "The tentative dates of the computer exam for RRB Isolated Categories (CEN 09/2026) are 11 and 12 January 2027. The exam city will be known about 10 days before the exam, and the e-call letter will come about 4 days before it. There are 191 posts of seven kinds.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -29,16 +29,16 @@
   ],
   "otherDates": [
     {
-      "label": "परीक्षा के दिन (संभावित)",
-      "text": "11 और 12 जनवरी 2027"
+      "label": "Exam days (tentative)",
+      "text": "11 and 12 January 2027"
     },
     {
-      "label": "शहर और तारीख का Link",
-      "text": "परीक्षा से लगभग 10 दिन पहले"
+      "label": "Link for city and date",
+      "text": "About 10 days before the exam"
     },
     {
-      "label": "ई-कॉल लेटर",
-      "text": "परीक्षा से लगभग 4 दिन पहले"
+      "label": "E-call letter",
+      "text": "About 4 days before the exam"
     }
   ],
   "fees": [],
@@ -52,58 +52,58 @@
   },
   "tables": [
     {
-      "title": "पद और वेतन (पूरे देश में)",
+      "title": "Posts and pay (whole country)",
       "head": [
-        "पद",
-        "लेवल",
-        "शुरुआती वेतन",
-        "पद संख्या"
+        "Post",
+        "Level",
+        "Starting pay",
+        "Number of posts"
       ],
       "rows": [
         [
-          "चीफ लॉ असिस्टेंट",
+          "Chief Law Assistant",
           "7",
           "₹44,900",
           "17"
         ],
         [
-          "पब्लिक प्रॉसिक्यूटर",
+          "Public Prosecutor",
           "7",
           "₹44,900",
           "21"
         ],
         [
-          "सीनियर पब्लिसिटी इंस्पेक्टर",
+          "Senior Publicity Inspector",
           "6",
           "₹35,400",
           "8"
         ],
         [
-          "जूनियर ट्रांसलेटर (हिंदी)",
+          "Junior Translator (Hindi)",
           "6",
           "₹35,400",
           "79"
         ],
         [
-          "स्टाफ एंड वेलफेयर इंस्पेक्टर",
+          "Staff and Welfare Inspector",
           "6",
           "₹35,400",
           "27"
         ],
         [
-          "साइंटिफिक असिस्टेंट (ट्रेनिंग)",
+          "Scientific Assistant (Training)",
           "6",
           "₹35,400",
           "3"
         ],
         [
-          "लैब असिस्टेंट ग्रेड III (केमिस्ट एंड मेटलर्जिस्ट)",
+          "Lab Assistant Grade III (Chemist and Metallurgist)",
           "2",
           "₹19,900",
           "36"
         ],
         [
-          "कुल",
+          "Total",
           "",
           "",
           "191"
@@ -111,50 +111,50 @@
       ]
     },
     {
-      "title": "परीक्षा का तरीका (जूनियर ट्रांसलेटर को छोड़कर)",
+      "title": "Exam pattern (except for Junior Translator)",
       "head": [
-        "विषय",
-        "सवाल",
-        "अंक"
+        "Subject",
+        "Questions",
+        "Marks"
       ],
       "rows": [
         [
-          "अपने पद का विषय (प्रोफेशनल एबिलिटी)",
+          "Subject of your post (professional ability)",
           "50",
           "50"
         ],
         [
-          "सामान्य ज्ञान",
+          "General knowledge",
           "15",
           "15"
         ],
         [
-          "रीज़निंग",
+          "Reasoning",
           "15",
           "15"
         ],
         [
-          "गणित",
+          "Maths",
           "10",
           "10"
         ],
         [
-          "सामान्य विज्ञान",
+          "General science",
           "10",
           "10"
         ],
         [
-          "कुल (90 मिनट)",
+          "Total (90 minutes)",
           "100",
           "100"
         ]
       ]
     },
     {
-      "title": "कम से कम इतने प्रतिशत ज़रूरी (आगे का चुनाव Merit से होगा)",
+      "title": "Minimum percentage required (further selection is by merit)",
       "head": [
-        "वर्ग",
-        "प्रतिशत"
+        "Category",
+        "Percentage"
       ],
       "rows": [
         [
@@ -181,58 +181,39 @@
     }
   ],
   "selection": [
-    "एक ही CBT: 100 सवाल, 90 मिनट। हर गलत जवाब पर 1/3 अंक कटेगा।",
-    "जूनियर ट्रांसलेटर के लिए अलग से अनुवाद की परीक्षा: पदों के 10 गुना लोग बुलाए जाएँगे और 60% अंक ज़रूरी हैं। Merit सिर्फ CBT के अंकों से बनेगी।",
-    "Document सत्यापन और मेडिकल"
+    "Only one CBT: 100 questions, 90 minutes. 1/3 mark is cut for each wrong answer.",
+    "A separate translation test for Junior Translator: 10 times as many people as posts are called and 60% marks are required. The merit is made only from the CBT marks.",
+    "Document verification and medical"
   ],
   "howTo": [],
   "documents": [
-    "ई-कॉल लेटर का Print",
-    "असली आधार कार्ड, या ई-वेरिफाइड आधार का Print"
+    "Print of the e-call letter",
+    "Original Aadhaar card, or a print of the e-verified Aadhaar"
   ],
-  "body": "## जूनियर ट्रांसलेटर वालों के लिए\nइस पद के Paper में कम से कम आधे सवाल भाषा के होंगे: 20% अंग्रेज़ी और 30% हिंदी। बाकी सवाल सामान्य ज्ञान, रीज़निंग, आसान गणित और कंप्यूटर की शुरुआती जानकारी के होंगे। ऊपर की तालिका बाकी पदों की है। अंक कटने और न्यूनतम प्रतिशत की बात विज्ञापन में बाकी पदों वाले हिस्से में लिखी है; ट्रांसलेटर के लिए अलग से कुछ नहीं लिखा।\n\n## मोबाइल अंदर न ले जाएँ\nपरीक्षा केंद्र के अंदर मोबाइल, ब्लूटूथ, कैलकुलेटर या कोई भी इलेक्ट्रॉनिक चीज़ ले जाना मना है। मोबाइल या ब्लूटूथ बंद हालत में भी मिला तो उम्मीदवारी रद्द होगी और आगे की RRB परीक्षाओं से भी रोक दिया जाएगा।\n\n## आधार पहले ठीक कर लें\n- हॉल में घुसने से पहले केंद्र पर आधार से बायोमेट्रिक पहचान की जाँच होगी।\n- आधार की बायोमेट्रिक लॉक है तो परीक्षा से पहले **स्थायी (permanent)** अनलॉक कर लें। कुछ देर वाला अनलॉक सिर्फ 10 मिनट चलता है और केंद्र पहुँचने तक फिर बंद हो जाएगा। परीक्षा के बाद चाहें तो दोबारा लॉक कर दें।\n- आधार में नाम और जन्मतिथि 10वीं के प्रमाणपत्र जैसी होनी चाहिए। Photo, पता और पिता का नाम भी सही रखें।\n- 15 साल की उम्र के बाद आधार में बायोमेट्रिक अपडेट नहीं कराया है तो करा लें।\n- Form भरते समय आधार की जाँच नहीं की थी, तो RRB के आवेदन पोर्टल पर Login करके अभी कर लें।\n\n## दलालों से बचें\nबोर्ड ने साफ लिखा है कि चुनाव सिर्फ कंप्यूटर परीक्षा और Merit से होता है। पैसे लेकर नौकरी दिलाने की बात करने वाले से दूर रहें।",
-  "en": {
-    "title": "RRB Isolated Categories 2026: exam on 11 and 12 January 2027 (tentative), 191 posts",
-    "org": "Railway Recruitment Board (RRB)",
-    "lead": "The tentative dates of the computer exam for RRB Isolated Categories (CEN 09/2026) are 11 and 12 January 2027. The exam city will be known about 10 days before the exam, and the e-call letter will come about 4 days before it. There are 191 posts of seven kinds.",
-    "points": [
-      "The form is closed: applications ended on 4 December 2026, so you cannot apply now. The links to all notices are on the RRB Patna page.",
-      "The 191 posts across the country are Junior Translator (Hindi) 79, Lab Assistant Grade III (Chemist and Metallurgist) 36, Staff and Welfare Inspector 27, Public Prosecutor 21, Chief Law Assistant 17, Senior Publicity Inspector 8 and Scientific Assistant (Training) 3.",
-      "Starting pay is ₹44,900 (level 7) for Chief Law Assistant and Public Prosecutor, and ₹19,900 (level 2) for Lab Assistant Grade III. For the other four posts it is ₹35,400 (level 6).",
-      "There is only one CBT: 100 questions in 90 minutes, and 1/3 mark is cut for each wrong answer. For all posts except Junior Translator it has 50 questions on the subject of the post (professional ability), 15 general knowledge, 15 reasoning, 10 maths and 10 general science. Document verification and the medical are also part of selection.",
-      "In the paper for Junior Translator, at least half of the questions are on language: 20% English and 30% Hindi. The rest are on general knowledge, reasoning, easy maths and basic computer knowledge.",
-      "Junior Translator also has a separate translation test. For it, 10 times as many candidates as posts are called, and 60% marks are needed. The merit list is made only from the CBT marks.",
-      "Minimum percentage: UR and EWS 40%, OBC (NCL) and SC 30%, ST 25%. This is only the minimum; further selection is by merit. The advertisement gives the rule on cutting marks and these percentages in its part for the other posts; it says nothing separate about them for Junior Translator.",
-      "On the exam day take a print of the e-call letter and your original Aadhaar card, or a print of the Aadhaar after e-verification.",
-      "Your identity is checked by Aadhaar biometrics at the centre before you enter the hall. If your Aadhaar biometrics are locked, unlock them permanently before the exam. The temporary unlock works for only 10 minutes, so they will be locked again by the time you reach the centre. After the exam you can lock them again if you want.",
-      "Name and date of birth in Aadhaar must match your 10th certificate. Keep the photo, address and father's name correct too. If you have not updated your Aadhaar biometrics after the age of 15, get it done. If you did not verify Aadhaar while filling the form, log in to the RRB application portal and do it now.",
-      "Mobile phones, bluetooth devices, calculators and all other electronic items are banned inside the centre. If a mobile or bluetooth device is found, even switched off, your candidature is cancelled and you are also stopped from future RRB exams.",
-      "The board says selection is only by computer exam and merit, so stay away from anyone who offers a job for money."
-    ]
-  },
+  "body": "## For Junior Translator candidates\nIn the paper for this post at least half of the questions are on language: 20% English and 30% Hindi. The other questions are on general knowledge, reasoning, easy maths and basic computer knowledge. The table above is for the other posts. The advertisement gives the rule on cutting marks and the minimum percentage in its part for the other posts; it says nothing separate for the translator.\n\n## Do not take a mobile inside\nIt is forbidden to take a mobile, Bluetooth device, calculator or any electronic thing into the exam centre. If a mobile or Bluetooth device is found, even switched off, your candidature is cancelled and you are also stopped from future RRB exams.\n\n## Put your Aadhaar right first\n- Your identity is checked by Aadhaar biometrics at the centre before you enter the hall.\n- If your Aadhaar biometrics are locked, unlock them **permanently** before the exam. The temporary unlock works for only 10 minutes and they will be locked again by the time you reach the centre. After the exam you can lock them again if you want.\n- Name and birth date in Aadhaar must be the same as in the 10th certificate. Keep the photo, address and father's name correct too.\n- If you have not updated your Aadhaar biometrics after the age of 15, get it done.\n- If you did not verify Aadhaar when you filled in the form, log in to the RRB application portal and do it now.\n\n## Stay away from job agents\nThe board says clearly that selection is only by computer exam and merit. Stay away from anyone who offers a job for money.",
   "links": [
     {
       "kind": "official",
-      "label": "RRB पटना का Page (सभी Notice और Link)",
+      "label": "RRB Patna page (all notices and links)",
       "url": "https://rrb.indianrailways.gov.in/patna",
       "from": ""
     },
     {
       "kind": "login",
-      "label": "RRB आवेदन पोर्टल (Login, आधार की जाँच)",
+      "label": "RRB application portal (login, Aadhaar check)",
       "url": "https://www.rrbapply.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या अब Form भर सकते हैं?",
-      "a": "नहीं। आवेदन 4 दिसंबर 2026 को बंद हो चुके हैं।"
+      "q": "Can I still fill in the form?",
+      "a": "No. Applications closed on 4 December 2026."
     }
   ],
   "sources": [
     {
-      "name": "RRB के नोटिस: परीक्षा की तारीख (16-12-2026), विज्ञापन CEN 09/2026 और शुद्धि पत्र 1 (09-11-2026)",
+      "name": "RRB notices: exam date (16-12-2026), advertisement CEN 09/2026 and corrigendum 1 (09-11-2026)",
       "url": "https://rrb.indianrailways.gov.in/patna"
     }
   ],

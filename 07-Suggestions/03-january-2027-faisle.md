@@ -1,41 +1,41 @@
-# आगे क्या बनाएँ: रिसर्च और फैसले (1 जनवरी 2027)
+# What To Build Next: Research And Decisions (1 January 2027)
 
-देखा गया: भारत की नौकरी सूचना वाली साइटों और ऐप का अपना विवरण, USAJOBS की मदद, फोन पर सूचना (web push) के नियम, और हमारी अपनी साइट का कोड, लिंक और सुगमता की जाँच। ज़्यादातर स्रोत कंपनियों के अपने पन्ने हैं, इसलिए उनके दावे पक्के आँकड़े नहीं हैं।
+Looked At: The Own Descriptions Of India's Job Information Sites And Apps, The Help Of USAJOBS, The Rules Of Phone Notifications (Web Push), And Our Own Site's Code, Links And Accessibility Check. Most Sources Are The Companies' Own Pages, So Their Claims Are Not Firm Figures.
 
-## आज बना
+## Made Today
 
-| क्या | क्यों |
+| What | Why |
 |---|---|
-| ऊपर **Menu** (ड्रॉपडाउन) | Answer Key, Syllabus, Exam Calendar, Age Calculator जैसे पेज सिर्फ फुटर में थे। बिना JavaScript के भी खुलता है |
-| **पिछली बार का Filter** | राज्य और पढ़ाई सिर्फ फोन में रहती है; अपने आप नहीं लगती, बटन दिखता है |
-| **नई Jobs का निशान** | पिछली बार आने के बाद जुड़ी भर्तियाँ; दो हफ्ते तक |
-| **राज्य की शर्त** | 113 खुली भर्तियों पर; Filter से छिपाई जा सकती हैं |
+| **Menu** At The Top (Dropdown) | Pages Like Answer Key, Syllabus, Exam Calendar, Age Calculator Were Only In The Footer. It Opens Without JavaScript Too |
+| **Last Time's Filter** | State And Education Stay Only On The Phone; Not Applied By Itself, A Button Shows |
+| **Mark Of New Jobs** | Recruitments Added Since The Last Visit; For Two Weeks |
+| **Condition Of State** | On 113 Open Recruitments; Can Be Hidden With Filter |
 
-## जो औरों के पास है और हमारे पास पहले से है
+## What Others Have And We Already Have
 
-पढ़ाई और राज्य से छाँटना, Job Finder, मेरी List, Last Date फोन के कैलेंडर में, शेयर, बिना इंटरनेट पढ़ना, प्रिंट, गहरा रंग, Age Calculator, Photo Resize।
+Filtering By Education And State, Job Finder, My List, Last Date In The Phone Calendar, Share, Reading Without Internet, Print, Dark Colour, Age Calculator, Photo Resize.
 
-## आगे के फैसले, इसी क्रम में
+## Further Decisions, In This Order
 
-| क्रम | क्या | कहाँ | फैसला और वजह |
+| Order | What | Where | Decision And Reason |
 |---|---|---|---|
-| 1 | छँटाई याद रखना (राज्य और पढ़ाई, सिर्फ फोन में) | UI | **बन गया।** USAJOBS भी खोज सहेजने देता है। हमारे यहाँ बिना लॉगिन, `localStorage` से होगा। privacy policy में एक लाइन जुड़ेगी |
-| 2 | "पिछली बार के बाद नई Jobs" का निशान | UI | **बन गया।** रोज़ आने वाले को तुरंत दिखे कि नया क्या है। `addedOn` पहले से है |
-| 3 | शर्त वाला खाना ("राज्य की शर्त") | डेटा, पैनल | **बन गया।** पहले यह सिर्फ टिप्पणी में था, इसलिए छाँटा नहीं जा सकता था |
-| 4 | टूटे लिंक पैनल के "आज" पन्ने पर | बैकएंड | **बना हुआ है।** खराब लिंक "आज" पन्ने पर दिखते हैं। 1 जनवरी से रोज़ रात के काम में अपने आप जाँचे भी जाते हैं |
-| 5 | राज्य के हिसाब से RSS | बैकएंड | साइट खुलने के बाद |
-| 6 | फोन पर सूचना (web push) | बैकएंड | **अभी नहीं।** iPhone पर तभी चलता है जब साइट Home Screen पर जोड़ी हो, और इसके लिए सर्वर चाहिए। पहले पढ़ने वाले आएँ |
-| 7 | Android ऐप | - | **अभी नहीं।** साइट फोन पर ऐप की तरह जुड़ जाती है |
+| 1 | Remembering The Filtering (State And Education, Only On The Phone) | UI | **Made.** USAJOBS Also Lets You Save A Search. With Us It Will Be Without Login, Through `localStorage`. One Line Will Be Added To The Privacy Policy |
+| 2 | Mark Of "New Jobs Since Last Time" | UI | **Made.** One Who Comes Daily Should See At Once What Is New. `addedOn` Is Already There |
+| 3 | A Field For The Condition ("State Condition") | Data, Panel | **Made.** Earlier It Was Only In A Remark, So It Could Not Be Filtered |
+| 4 | Broken Links On The Panel's "Today" Page | Back End | **Already Built.** Bad Links Show On The "Today" Page. From 1 January They Are Also Checked By Themselves In The Nightly Job |
+| 5 | RSS By State | Back End | After The Site Opens |
+| 6 | Notification On The Phone (Web Push) | Back End | **Not Now.** On iPhone It Works Only When The Site Has Been Added To The Home Screen, And It Needs A Server. First Let Readers Come |
+| 7 | Android App | - | **Not Now.** The Site Joins The Phone Like An App |
 
-लॉगिन, डेटाबेस, popup और नकली "Download" बटन **नहीं** जोड़ेंगे।
+We Will **Not** Add Login, Database, Popup And Fake "Download" Buttons.
 
-## आज क्या चल रहा है, क्या नहीं
+## What Is Working Today, What Is Not
 
-1,132 सरकारी लिंक खोले (1,161 अगली बार के लिए बचे)। 4 खराब मिले, 13 एक बार देखने वाले:
+1,132 Government Links Were Opened (1,161 Left For Next Time). 4 Bad Ones Were Found, 13 To Be Looked At Once:
 
-- कोटा विश्वविद्यालय, कुलपति: नोटिस हटा दिया गया (404)। भर्ती सूची से **छिपा दी**
-- IIT इंदौर, सहायक स्टाफ (उज्जैन): नोटिस नहीं है (404)। आखिरी तारीख 31 दिसंबर 2026 निकल चुकी
-- गांधी मेडिकल कॉलेज भोपाल: साइट का सुरक्षा प्रमाणपत्र खराब है
-- विजयनगरम न्यायिक मजिस्ट्रेट: नोटिस दूसरी बार भी समय पर नहीं खुला
+- Kota University, Vice Chancellor: The Notice Has Been Removed (404). **Hidden** From The Recruitment List
+- IIT Indore, Support Staff (Ujjain): There Is No Notice (404). The Last Date 31 December 2026 Has Passed
+- Gandhi Medical College Bhopal: The Site's Security Certificate Is Bad
+- Vizianagaram Judicial Magistrate: The Notice Did Not Open In Time The Second Time Either
 
-13 में से ज़्यादातर सरकारी साइटें उस समय बंद थीं (RRC Western Railway, IGNCA, CGBSE, Sikkim PSC)। कुछ घंटे बाद फिर जाँचें।
+Most Of The 13 Government Sites Were Down At That Time (RRC Western Railway, IGNCA, CGBSE, Sikkim PSC). Check Again After Some Hours.

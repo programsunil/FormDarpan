@@ -37,7 +37,7 @@ const look = async () => {
     const x = b.x + b.width / 2,
       y = b.y + b.height / 2;
     if (y < 0 || y > innerHeight || x < 0 || x > innerWidth) {
-      bad.push(`दिखता नहीं: ${name(e)}`);
+      bad.push(`not seen: ${name(e)}`);
       continue;
     }
     n++;
@@ -46,19 +46,19 @@ const look = async () => {
     if (
       !(hit && (hit === e || e.contains(hit) || hit.closest('a,button,summary,select') === e || (label && hit.closest('label') === label)))
     )
-      bad.push(`इसके ऊपर कुछ और है: ${name(e)} (ऊपर: ${hit ? name(hit.closest('a,button') || hit) : 'कुछ नहीं'})`);
+      bad.push(`something else is on top of it: ${name(e)} (on top: ${hit ? name(hit.closest('a,button') || hit) : 'nothing'})`);
     else if (
       innerWidth < 500 &&
       !e.closest('p,li,article,details,.foot') &&
       Math.max(b.height, label?.getBoundingClientRect().height || 0) < 40
     )
-      bad.push(`छोटा बटन (${Math.round(b.height)}): ${name(e)}`);
+      bad.push(`small button (${Math.round(b.height)}): ${name(e)}`);
   }
   scrollTo(0, 0);
   // a part drawn only near the screen hides what sticks out of it; for the measuring it is plain again
   const parts = document.querySelectorAll('.post>section');
   for (const x of parts) x.style.contentVisibility = 'visible';
-  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('पेज दाएँ-बाएँ हिलता है');
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('the page moves sideways');
   for (const x of parts) x.style.contentVisibility = '';
   return { n, bad, at: location.href };
 };
@@ -93,7 +93,7 @@ export async function checkScreen({
   ],
   browser = EDGE,
 } = {}) {
-  if (!browser) throw new Error('Edge या Chrome नहीं मिला');
+  if (!browser) throw new Error('Edge or Chrome was not found');
   const all =
       pages ??
       walk(resolve(dir))
@@ -119,7 +119,7 @@ export async function checkScreen({
   try {
     const ws = await new Promise((ok, no) => {
       let t = '';
-      const late = setTimeout(() => no(new Error('ब्राउज़र नहीं खुला')), 20000);
+      const late = setTimeout(() => no(new Error('the browser did not open')), 20000);
       edge.stderr.on('data', (d) => {
         t += d;
         const m = /ws:\/\/[^\s]+/.exec(t);
@@ -187,8 +187,8 @@ export async function checkScreen({
           ]),
           v = r.result?.result?.value;
         n += v?.n || 0;
-        if (v && !v.at.startsWith(`http://127.0.0.1:${port}/`)) v.bad.push('पेज नहीं खुला');
-        const bad = [...(v?.bad ?? ['जाँच नहीं चली: ' + JSON.stringify(r).slice(0, 200)]), ...said.map((x) => 'गलती-संदेश: ' + x)];
+        if (v && !v.at.startsWith(`http://127.0.0.1:${port}/`)) v.bad.push('the page did not open');
+        const bad = [...(v?.bad ?? ['the check did not run: ' + JSON.stringify(r).slice(0, 200)]), ...said.map((x) => 'error message: ' + x)];
         if (bad.length) out.push({ page: p, width: w, bad });
       }
     }
@@ -211,8 +211,8 @@ export async function checkScreen({
           opened = await land(),
           tapped = p !== long[0][0] ? 0 : await land(`history.replaceState(null, '', location.pathname); scrollTo({ top: 0, behavior: 'instant' }); await new Promise((r) => { setTimeout(r, 100); }); document.querySelector('.toc a[href="#${id}"]')?.click();`);
         n++;
-        if (!right(opened)) out.push({ page: p, width: 390, bad: [`#${id} वाला पता गलत जगह खुलता है (${opened}px)`] });
-        if (h.includes(`href="#${id}"`) && !right(tapped)) out.push({ page: p, width: 390, bad: [`मेनू का #${id} गलत जगह पहुँचाता है (${tapped}px)`] });
+        if (!right(opened)) out.push({ page: p, width: 390, bad: [`the address with #${id} opens at the wrong place (${opened}px)`] });
+        if (h.includes(`href="#${id}"`) && !right(tapped)) out.push({ page: p, width: 390, bad: [`#${id} in the menu leads to the wrong place (${tapped}px)`] });
       }
     c.close();
     return { pages: all.length, touched: n, out };
@@ -225,7 +225,7 @@ export async function checkScreen({
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [dir, ...pages] = process.argv.slice(2),
     r = await checkScreen({ ...(dir ? { dir } : {}), pages: pages.length ? pages.map((p) => '/' + p.replace(/^\/+/, '')) : null });
-  console.log(`${r.pages} पेज, ${r.touched} लिंक और बटन देखे (मोबाइल, टैबलेट और कंप्यूटर)।`);
+  console.log(`${r.pages} pages, ${r.touched} links and buttons looked at (mobile, tablet and computer).`);
   for (const x of r.out)
     console.log(
       `\n${x.page} (${x.width}):\n${[...new Set(x.bad)]
@@ -233,6 +233,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         .map((b) => '  - ' + b)
         .join('\n')}`,
     );
-  if (!r.out.length) console.log('सब ठीक है।');
+  if (!r.out.length) console.log('Everything is fine.');
   setTimeout(() => process.exit(r.out.length ? 1 : 0), 1700);
 }

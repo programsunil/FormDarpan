@@ -11,8 +11,10 @@ for r in V:
         h=base(urlparse(r.get(k) or '').hostname)
         d='.'.join(h.split('.')[-3:]) if h.endswith(('.ac.in','.gov.in','.nic.in','.res.in','.org.in','.edu.in','.co.in')) else '.'.join(h.split('.')[-2:])
         by[d].add(r['applyEnd'])
-mon={'jan':1,'feb':2,'जनवरी':1,'फरवरी':2}
-P1=re.compile(r'(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[-/._ ,]*(0?[12]|jan(?:uary)?|feb(?:ruary)?|जनवरी|फरवरी)[-/._ ,]*(?:20)?27(?!\d)',re.I)
+# Devanagari letters below are escaped: Hindi month names
+mon={'jan':1,'feb':2,'\u091c\u0928\u0935\u0930\u0940':1,'\u092b\u0930\u0935\u0930\u0940':2}
+# Devanagari letters below are escaped: Hindi month names
+P1=re.compile(r'(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[-/._ ,]*(0?[12]|jan(?:uary)?|feb(?:ruary)?|\u091c\u0928\u0935\u0930\u0940|\u092b\u0930\u0935\u0930\u0940)[-/._ ,]*(?:20)?27(?!\d)',re.I)
 P2=re.compile(r'(jan|feb)[a-z]*\.? ?(\d{1,2})(?:st|nd|rd|th)?,? ?2027',re.I); P3=re.compile(r'2027-(0[12])-(\d\d)')
 def dates(l):
     o=set()
@@ -22,8 +24,10 @@ def dates(l):
     for m,d in P2.findall(l): o.add(f'2027-{mon[m.lower()]:02d}-{int(d):02d}')
     for m,d in P3.findall(l): o.add(f'2027-{m}-{d}')
     return o
-JOB=re.compile(r'recruit|vacan|career|walk.?in|interview|advert|engagement of|bharti|jobs?\b|posts? of|assistant|professor|fellow|associate|officer|engineer|teacher|faculty|nurse|staff|भर्ती|भरती|नियुक्ति|रिक्त|साक्षात्कार|विज्ञापन|पद|ભરતી|ನೇಮಕಾತಿ|நியமன|வேலை|నియామక|নিয়োগ|ନିଯୁକ୍ତି|നിയമന',re.I)
-BAD=re.compile(r'tender|निविदा|quotation|admission|holiday|semester|exam(?:ination)? schedule|date sheet|result|hall ticket|admit card|bid |auction|conference|workshop|seminar|symposium|training programme|convocation|scholarship|ph\.? ?d\.? (?:admission|entrance)|webinar|roster|causelist|cause list|budget|vacation|e-auction',re.I)
+# Escaped letters: words for recruitment, appointment, vacancy, interview, advertisement, post and contract in Hindi and other Indian languages
+JOB=re.compile(r'recruit|vacan|career|walk.?in|interview|advert|engagement of|bharti|jobs?\b|posts? of|assistant|professor|fellow|associate|officer|engineer|teacher|faculty|nurse|staff|\u092d\u0930\u094d\u0924\u0940|\u092d\u0930\u0924\u0940|\u0928\u093f\u092f\u0941\u0915\u094d\u0924\u093f|\u0930\u093f\u0915\u094d\u0924|\u0938\u093e\u0915\u094d\u0937\u093e\u0924\u094d\u0915\u093e\u0930|\u0935\u093f\u091c\u094d\u091e\u093e\u092a\u0928|\u092a\u0926|\u0aad\u0ab0\u0aa4\u0ac0|\u0ca8\u0cc7\u0cae\u0c95\u0cbe\u0ca4\u0cbf|\u0ba8\u0bbf\u0baf\u0bae\u0ba9|\u0bb5\u0bc7\u0bb2\u0bc8|\u0c28\u0c3f\u0c2f\u0c3e\u0c2e\u0c15|\u09a8\u09bf\u09af\u09bc\u09cb\u0997|\u0b28\u0b3f\u0b2f\u0b41\u0b15\u0b4d\u0b24\u0b3f|\u0d28\u0d3f\u0d2f\u0d2e\u0d28',re.I)
+# Escaped Hindi word "nivida" (tender)
+BAD=re.compile(r'tender|\u0928\u093f\u0935\u093f\u0926\u093e|quotation|admission|holiday|semester|exam(?:ination)? schedule|date sheet|result|hall ticket|admit card|bid |auction|conference|workshop|seminar|symposium|training programme|convocation|scholarship|ph\.? ?d\.? (?:admission|entrance)|webinar|roster|causelist|cause list|budget|vacation|e-auction',re.I)
 seen=set(); n=0
 for e in x['out']:
     h=base(e['h']); d='.'.join(h.split('.')[-3:]) if h.endswith(('.ac.in','.gov.in','.nic.in','.res.in','.org.in','.edu.in','.co.in')) else '.'.join(h.split('.')[-2:])

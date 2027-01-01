@@ -1,77 +1,34 @@
-# RRB से लिंक की अनुमति: तैयार ईमेल
+# Permission From RRB To Link: Ready Email
 
-RRB की [वेबसाइट नीति](https://rrb.indianrailways.gov.in/patna/footer/websitepolicies) कहती है कि उनकी साइट का लिंक लगाने से पहले लिखित अनुमति लें। वे दो चीज़ें माँगते हैं: **आपके पेजों का पता** और **उनके जिन पेजों का लिंक लगेगा उनका पता**। अनुमति देना या मना करना रेलवे की मर्ज़ी है। (26 दिसंबर 2026 को पढ़ा)
+RRB's [Website Policy](https://rrb.indianrailways.gov.in/patna/footer/websitepolicies) Says To Take Written Permission Before Linking To Their Site. They Ask For Two Things: **The Addresses Of Your Pages** And **The Addresses Of Their Pages That Will Be Linked**. Giving Or Refusing Permission Is Up To The Railway. (Read On 26 December 2026)
 
-## कब भेजें
+## When To Send
 
-**`formdarpan.com` खरीदने के बाद।** ईमेल में यही पता लिखा है। कोई और नाम खरीदें तो पहले इसे बदलवा लें। बेहतर है कि पहले बाकी पोस्टों के साथ साइट खोल लें, ताकि RRB उसे देख सके। रेलवे की 6 पोस्ट तब तक ड्राफ्ट रहें।
+**After Buying `formdarpan.com`.** This Address Is Written In The Email. If You Buy Some Other Name, First Get It Changed. It Is Better To First Open The Site With The Other Posts, So That RRB Can See It. The 6 Railway Posts Should Stay Drafts Until Then.
 
-## भेजने से पहले 2 चीज़ें भरें
+## Fill 2 Things Before Sending
 
-| ईमेल में यह लिखा है | इसकी जगह लिखें |
+| This Is Written In The Email | Write In Its Place |
 |---|---|
-| `[आपका पूरा नाम]` और `[Your full name]` | आपका असली नाम |
-| `[शहर]` और `[City]` | आपका शहर |
+| `[Your full name]` | Your Real Name |
+| `[City]` | Your City |
 
-- चिट्ठी वाले अलग ईमेल से भेजें ([कौन सा](../03-Hosting/02-site-live-karne-ke-kadam.md)), निजी या गुप्त ईमेल से नहीं। `contact@formdarpan.com` सिर्फ चिट्ठी पाता है, उससे भेजा नहीं जा सकता।
-- आधार, फोटो या कोई पहचान पत्र साथ न लगाएँ। नीति में ये नहीं माँगे गए।
+- Send From The Separate Letters Email ([Which One](../03-Hosting/02-site-live-karne-ke-kadam.md)), Not From The Private Or Secret Email. `contact@formdarpan.com` Only Receives Letters, Nothing Can Be Sent From It.
+- Do Not Attach Aadhaar, A Photo Or Any Identity Card. The Policy Does Not Ask For Them.
 
-## ईमेल
+## Email
 
 **To:** office.rrbpnbe@railnet.gov.in
 
 **Subject:**
 
 ```
-लिंक लगाने की अनुमति हेतु अनुरोध / Request for permission to link to the RRB portal
+Request for permission to link to the RRB portal
 ```
 
-**संदेश (पूरा कॉपी करें, ऊपर हिंदी और नीचे अंग्रेज़ी):**
+**Message (Copy It All):**
 
 ```
-सेवा में,
-वेबसाइट प्रशासक / अध्यक्ष महोदय,
-रेलवे भर्ती बोर्ड, महेंद्रू घाट, पटना - 800004
-
-विषय: RRB पोर्टल का लिंक लगाने की अनुमति हेतु अनुरोध
-
-महोदय/महोदया,
-
-फॉर्म दर्पण (formdarpan.com) एक निजी वेबसाइट है, जिसका संचालन मेरे द्वारा किया जाता है। इस पर सरकारी भर्ती की आधिकारिक सूचनाएँ सरल हिंदी में समझाई जाती हैं। यह सरकारी वेबसाइट नहीं है और यह बात उसके हर पेज पर लिखी है।
-
-आपके पोर्टल की वेबसाइट नीति के अनुसार, नीचे दिए पेजों से आपके पोर्टल का लिंक लगाने की लिखित अनुमति देने का अनुरोध है।
-
-1. हमारे पेज, जिन पर लिंक लगेगा:
-https://formdarpan.com/rrb-ntpc-graduate-2026-cbt-1-admit-card/
-https://formdarpan.com/rrb-ntpc-undergraduate-2026-cbt-1-exam-date/
-https://formdarpan.com/rrb-je-2026-cbt-1-result-cut-off/
-https://formdarpan.com/rrb-section-controller-2026-result-cbat/
-https://formdarpan.com/rrb-station-master-2026-exam-pattern-date/
-https://formdarpan.com/rrb-isolated-categories-2026-exam-date/
-ये पेज अभी बंद हैं और आपकी अनुमति मिलने के बाद ही खोले जाएँगे।
-
-2. आपके पेज, जिनका लिंक लगेगा:
-https://rrb.indianrailways.gov.in/patna
-https://www.rrbapply.gov.in/
-
-हमारी ओर से:
-- लिंक सीधे आपके पोर्टल पर जाएगा और नई विंडो में खुलेगा। आपका पेज हमारी साइट के अंदर (frame में) नहीं दिखेगा।
-- आपकी PDF, रिजल्ट सूची, लोगो या राजचिह्न हमारी साइट पर नहीं रखे जाएँगे।
-- उम्मीदवारों से रोल नंबर, पासवर्ड, OTP या फीस नहीं ली जाती।
-- साइट का खर्च विज्ञापन से चलाने की योजना है। आपके लिंक के साथ सटाकर विज्ञापन नहीं लगेगा।
-- आप कहेंगे तो लिंक तुरंत हटा या बदल दिया जाएगा।
-
-कृपया यह भी बताएँ कि आगे की RRB सूचनाओं के लिए इसी वेबसाइट के नए पेजों पर यही अनुमति चलेगी या हर बार अलग से लेनी होगी। आपकी कोई शर्त हो तो अवश्य लिखें।
-
-यदि यह अनुरोध किसी और कार्यालय को भेजना हो तो कृपया सही पता बताएँ।
-
-भवदीय,
-[आपका पूरा नाम]
-संचालक, formdarpan.com
-[शहर]
-
-------------------------------------------------------------
-
 To
 The Website Administrator / Chairperson
 Railway Recruitment Board, Mahendrughat, Patna - 800004
@@ -80,7 +37,7 @@ Subject: Request for permission to link to the RRB portal
 
 Sir/Madam,
 
-I run FormDarpan (formdarpan.com), a private website that explains official government recruitment notices in simple Hindi. It is not a government website, and every page says so.
+I run FormDarpan (formdarpan.com), a private website that explains official government recruitment notices in simple English. It is not a government website, and every page says so.
 
 As your Website Policies require, I request your written permission to place links to your portal.
 
@@ -114,23 +71,23 @@ Owner, formdarpan.com
 [City]
 ```
 
-## भेजने के बाद
+## After Sending
 
-- [ ] भेजने की तारीख [official-sources.csv](../04-Updates/official-sources.csv) में "RRB पटना" वाली लाइन के "notes" में लिखें।
-- [ ] 15 दिन में जवाब न आए तो नीचे वाला संदेश उसी ईमेल के जवाब में भेजें। RRB पटना का फोन (0612)-2677011 है, सुबह 10 से शाम 5 बजे।
-- [ ] जवाब की PDF या स्क्रीनशॉट संभालकर रखें।
-- **चुप्पी का मतलब अनुमति नहीं है।** जवाब न आए तो आगे क्या करें, यह वकील से पूछें।
-- हाँ आए तो पहले उनकी शर्तें पढ़ें, फिर [तैयार ड्राफ्ट](../04-Updates/03-taiyar-draft.md) की तारीखें दोबारा मिलाकर छापें।
-- मना करें तो लिंक वाली रेलवे पोस्ट न छापें।
+- [ ] Write The Date Of Sending In The "Notes" Of The "RRB Patna" Line In [official-sources.csv](../04-Updates/official-sources.csv).
+- [ ] If No Reply Comes In 15 Days, Send The Message Below As A Reply To The Same Email. RRB Patna's Phone Is (0612)-2677011, 10 In The Morning To 5 In The Evening.
+- [ ] Keep A PDF Or Screenshot Of The Reply Safely.
+- **Silence Does Not Mean Permission.** If No Reply Comes, Ask A Lawyer What To Do Next.
+- If Yes Comes, First Read Their Conditions, Then Check The Dates Of The [Ready Drafts](../04-Updates/03-taiyar-draft.md) Again And Publish.
+- If They Refuse, Do Not Publish The Railway Posts With Links.
 
-**याद दिलाने वाला संदेश:**
+**Reminder Message:**
 
 ```
-महोदय/महोदया,
+Sir/Madam,
 
-[तारीख] को RRB पोर्टल का लिंक लगाने की अनुमति के लिए नीचे वाला ईमेल भेजा गया था। कृपया उस पर अपना निर्णय बताएँ। अनुमति मिलने तक हमने कोई लिंक नहीं लगाया है।
+On [date] the email below was sent asking for permission to link to the RRB portal. Please tell us your decision on it. We have not placed any link while permission is not received.
 
-भवदीय,
-[आपका पूरा नाम]
+Yours faithfully,
+[Your full name]
 formdarpan.com
 ```

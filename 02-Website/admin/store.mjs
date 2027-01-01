@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { raise, SHAPE } from '../src/lib/shape.mjs';
 import { cleanPost, loadPosts, wholePost } from '../src/lib/content.mjs';
 import { cleanVacancy, loadVacancies, MAX_ROWS } from '../src/lib/vacancies.mjs';
-import { isSlug, isDate, todayIST, dateHi, isShut } from '../src/lib/util.mjs';
+import { isSlug, isDate, todayIST, dateEn, isShut } from '../src/lib/util.mjs';
 import { EMPTY, movesKnown } from '../tools/mark.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
@@ -26,13 +26,22 @@ const stamp = (d = new Date()) => d.toISOString().replace(/[:.]/g, '-');
 const COPY_DAYS = 8;
 /** An address in the network. It is never opened, not even to look: Windows would send the login of this computer there. */
 const NET = /^\s*[\\/]{2}/;
-/** The Hindi remark of a vacancy was changed and the English one was not: then the English one says something old. Better none than a wrong one. */
-const noteOf = (old, row) => (row.noteEn && (old?.note ?? '') !== row.note && old?.noteEn === row.noteEn ? { ...row, noteEn: '' } : row);
+/** Our own sentence, which may be shown: a plain Error made in a file of ours. What the computer or Node.js reports is made elsewhere (the first place in its stack), or has a system call or a code in letters, and may name folders. */
+export const ownWords = (e) =>
+  e?.constructor === Error &&
+  typeof e.code !== 'string' &&
+  !e.syscall &&
+  !/\bE[A-Z]{3,}: /.test(e.message) &&
+  /\/(?:(?:admin|src\/lib|tools)\/[\w-]+|build)\.mjs:\d/.test(
+    String(e.stack)
+      .split('\n')
+      .find((l) => /^\s+at /.test(l)) ?? '',
+  );
 /** Why this folder cannot be the second place for backups, or ''. A copy inside the project is lost together with it, and a half address ("backup", "E:backup") means another folder each time. */
 export function badPlace(dir, root) {
-  if (NET.test(dir)) return 'नेटवर्क वाला फोल्डर (\\\\ से शुरू) नहीं चलता; पेन ड्राइव या इसी कंप्यूटर का फोल्डर दें'; // asked first: nothing below may touch the network
+  if (NET.test(dir)) return 'A network folder (starting with \\\\) is not allowed; give a folder on a USB stick or on this computer'; // asked first: nothing below may touch the network
   if (process.platform === 'win32' ? !/^[a-z]:[\\/]/i.test(dir) : !isAbsolute(dir))
-    return 'दूसरी बैकअप जगह का पूरा पता लिखें, ड्राइव के अक्षर से शुरू करके, जैसे E:\\backup';
+    return 'Write the full address of the second backup place, starting with the drive letter, such as E:\\backup';
   const up = resolve(root, '..'),
     home = existsSync(join(up, '.git')) || basename(resolve(root)) === '02-Website' ? up : resolve(root),
     real = (p) => {
@@ -47,7 +56,7 @@ export function badPlace(dir, root) {
     return !r || !(r === '..' || r.startsWith('..' + sep) || isAbsolute(r));
   };
   return inside(home, resolve(dir)) || inside(real(home), real(dir))
-    ? 'दूसरी बैकअप जगह इसी प्रोजेक्ट के फोल्डर के अंदर है; फोल्डर मिटा तो बैकअप भी मिट जाएगा। पेन ड्राइव या बाहर का कोई फोल्डर दें'
+    ? 'The second backup place is inside the folder of this project; if the folder is lost, the backup is lost too. Give a USB stick or a folder outside'
     : '';
 }
 const VERSION_RE = /^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$/,
@@ -91,7 +100,7 @@ export function createStore(root) {
     ledFile = join(data, 'moves-led.json');
   for (const d of [posts, hist, trash, backups]) mkdirSync(d, { recursive: true });
   const fileOf = (slug) => {
-    if (!isSlug(slug)) throw new Error('गलत slug');
+    if (!isSlug(slug)) throw new Error('wrong slug');
     return join(posts, slug + '.json');
   };
   const keep = (slug) => {
@@ -170,13 +179,13 @@ export function createStore(root) {
   };
   const whyNot = (e) =>
     (({
-      ENOSPC: 'डिस्क में जगह नहीं बची',
-      EACCES: 'लिखने की इजाज़त नहीं मिली',
-      EPERM: 'लिखने की इजाज़त नहीं मिली',
-      EROFS: 'वहाँ लिखने पर ताला लगा है',
-      EBUSY: 'फाइल किसी और प्रोग्राम में खुली है',
-      ENOENT: 'फाइल या फोल्डर नहीं मिला',
-    })[e.code] ?? (/[\u0900-\u097f]/.test(e.message) && !e.syscall ? e.message : `कंप्यूटर ने मना किया (${e.code ?? e.name})`)) +
+      ENOSPC: 'No space left on the disk',
+      EACCES: 'No permission to write',
+      EPERM: 'No permission to write',
+      EROFS: 'Writing is locked there',
+      EBUSY: 'The file is open in another program',
+      ENOENT: 'The file or folder was not found',
+    })[e.code] ?? (ownWords(e) ? e.message : `The computer refused (${e.code ?? e.name})`)) +
     (e.syscall && e.path ? `: ${basename(e.path)}` : ''); // never the whole path
   let lastHash = 'start',
     count = 0;
@@ -206,7 +215,7 @@ export function createStore(root) {
     /** `was` is the slug the editor opened ('' for a new post); it stops one post from silently replacing another. */
     save(p, was) {
       const f = fileOf(p.slug);
-      if (p.slug !== was && existsSync(f)) throw new Error('इस पते (slug) की पोस्ट पहले से है');
+      if (p.slug !== was && existsSync(f)) throw new Error('A post with this address (slug) is already here');
       if (was && was !== p.slug) {
         keep(was);
         keepMove(was);
@@ -217,7 +226,7 @@ export function createStore(root) {
     },
     trash(slug) {
       const f = fileOf(slug);
-      if (!existsSync(f)) throw new Error('पोस्ट नहीं मिली');
+      if (!existsSync(f)) throw new Error('The post was not found');
       return keepMove(slug);
     },
     /** What was removed, the newest first. Nothing in the trash is ever deleted by the program. */
@@ -243,30 +252,30 @@ export function createStore(root) {
           return {
             file,
             at: at(file),
-            title: p ? p.shortTitle || p.title : 'फाइल पढ़ी नहीं गई',
+            title: p ? p.shortTitle || p.title : 'the file could not be read',
             slug: p?.slug ?? '',
             there: !p || existsSync(join(posts, p.slug + '.json')),
           };
         }),
         vacancies: files(join(trash, '_vacancies')).map((file) => {
           const l = read(join(trash, '_vacancies'), file)?.items ?? [];
-          return { file, at: at(file), n: l.length, titles: l.slice(0, 5).map((x) => x?.titleHi || x?.title || x?.id || '?') };
+          return { file, at: at(file), n: l.length, titles: l.slice(0, 5).map((x) => x?.title || x?.id || '?') };
         }),
       };
     },
     /** Puts one removed thing back. A post comes back as it was; after more than a day it comes back as a draft, because its dates may be old. */
     untrash(kind, file) {
-      if (!TRASH_RE.test(file)) throw new Error('गलत नाम');
+      if (!TRASH_RE.test(file)) throw new Error('wrong name');
       const f = join(kind === 'vacancies' ? join(trash, '_vacancies') : trash, file);
-      if (!existsSync(f)) throw moved('यह कचरे में अब नहीं है। पन्ना दोबारा खोलें');
+      if (!existsSync(f)) throw moved('This is no longer in the trash. Open the page again');
       const was = readFileSync(f, 'utf8'),
         j = JSON.parse(was);
       if (kind === 'vacancies') {
         const list = vacRead(),
           ids = new Set(list.items.map((x) => x.id)),
           back = j.items.filter((x) => !ids.has(x.id));
-        if (!back.length) throw moved(j.items.length === 1 ? 'यह भर्ती सूची में पहले से है' : 'ये सभी भर्तियाँ सूची में पहले से हैं');
-        if (list.items.length + back.length > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
+        if (!back.length) throw moved(j.items.length === 1 ? 'This job is already in the list' : 'All these jobs are already in the list');
+        if (list.items.length + back.length > MAX_ROWS) throw new Error(`The list cannot hold more than ${MAX_ROWS} jobs`);
         vacWrite({ ...list, items: [...list.items, ...back], updatedOn: todayIST() });
         const stay = j.items.filter((x) => ids.has(x.id));
         if (stay.length) writeSafe(f, JSON.stringify({ ...j, items: stay }));
@@ -275,7 +284,7 @@ export function createStore(root) {
       }
       const p = cleanPost(j),
         to = fileOf(p.slug);
-      if (existsSync(to)) throw moved(`इसी पते (${p.slug}) की पोस्ट पहले से है। पहले उसे देखें`);
+      if (existsSync(to)) throw moved(`A post with the same address (${p.slug}) is already here. Look at that one first`);
       const old = Date.now() - Date.parse(file.slice(-29, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-/, 'T$1:$2:$3.')) > 864e5,
         draft = p.status === 'published' && old;
       // The file comes back as it was, not in the short form of cleanPost(): nothing that is too long may get lost on the way.
@@ -293,7 +302,7 @@ export function createStore(root) {
         // Going on with an empty list would write over the loss, and publishing could no longer see it.
         if ((movesKnown(root).latest ?? EMPTY) !== EMPTY)
           throw new Error(
-            'पुराने पतों वाली फाइल (redirects.json) गायब है, जबकि पहले थी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
+            'The file with the old addresses (redirects.json) is missing, but it was there before. Bring the old version back with "5-backup-wapas-layen.bat"',
           );
         return new Map();
       }
@@ -306,7 +315,7 @@ export function createStore(root) {
       }
       if (!j || typeof j !== 'object' || Array.isArray(j))
         throw new Error(
-          'पुराने पतों वाली फाइल (redirects.json) टूटी है, इसलिए साइट नहीं बनेगी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
+          'The file with the old addresses (redirects.json) is damaged, so the site cannot be built. Bring the old version back with "5-backup-wapas-layen.bat"',
         );
       return new Map(Object.entries(j));
     },
@@ -356,7 +365,7 @@ export function createStore(root) {
         : [];
     },
     version(slug, name) {
-      if (!VERSION_RE.test(name)) throw new Error('गलत नाम');
+      if (!VERSION_RE.test(name)) throw new Error('wrong name');
       fileOf(slug);
       return wholePost(JSON.parse(readFileSync(join(hist, slug, name), 'utf8'))); // uncut: saving names what is too long
     },
@@ -376,8 +385,8 @@ export function createStore(root) {
       if (id || rev) {
         const i = vacAt(j, id, rev);
         vacAside(join(hist, '_vacancies'), row.id, [j.items[i]]);
-        j.items[i] = row = noteOf(j.items[i], row);
-      } else if (j.items.length >= MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} भर्तियाँ हो चुकी हैं। पहले पुरानी हटाएँ`);
+        j.items[i] = row;
+      } else if (j.items.length >= MAX_ROWS) throw new Error(`The list already has ${MAX_ROWS} jobs. First remove old ones`);
       else j.items.push((row = { ...row, addedOn: todayIST() }));
       vacWrite({ ...j, updatedOn: todayIST() });
       return { row, rev: revOf(row) };
@@ -393,13 +402,13 @@ export function createStore(root) {
         at = new Map(vacRows(j).map((x, i) => [x.row.id + ' ' + x.rev, i])),
         where = (x) => {
           const i = at.get(x.id + ' ' + x.rev);
-          if (i === undefined) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं बदला। दोबारा देखकर करें');
+          if (i === undefined) throw moved('The list has changed in the meantime, so nothing was changed. Look again and then do it');
           return i;
         };
       add = add.map((x) => ({ ...x, addedOn: todayIST() }));
-      const r = replace.map((x) => [where(x), noteOf(j.items[where(x)], x.row)]),
+      const r = replace.map((x) => [where(x), x.row]),
         d = new Set(drop.map(where));
-      if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`सूची में ${MAX_ROWS} से ज़्यादा भर्तियाँ नहीं आतीं`);
+      if (j.items.length + add.length - d.size > MAX_ROWS) throw new Error(`The list cannot hold more than ${MAX_ROWS} jobs`);
       let was = '',
         file = '';
       if (r.length)
@@ -421,11 +430,11 @@ export function createStore(root) {
     },
     /** Takes one step for many rows back. A row that was changed again since stays as it is. */
     undoMany(file) {
-      if (!TRASH_RE.test(file)) throw new Error('गलत नाम');
+      if (!TRASH_RE.test(file)) throw new Error('wrong name');
       const f = join(hist, '_vacancies', file);
-      if (!existsSync(f)) throw moved('यह बदलाव अब नहीं मिला');
+      if (!existsSync(f)) throw moved('This change is no longer found');
       const { items, after } = JSON.parse(readFileSync(f, 'utf8'));
-      if (!Array.isArray(after)) throw new Error('यह एक साथ किया बदलाव नहीं है');
+      if (!Array.isArray(after)) throw new Error('This is not a change of many at once');
       const j = vacRead(),
         rows = vacRows(j);
       let n = 0;
@@ -436,7 +445,7 @@ export function createStore(root) {
           n++;
         }
       });
-      if (!n) throw moved('ये भर्तियाँ इस बीच फिर बदल चुकी हैं, इसलिए कुछ नहीं लौटाया');
+      if (!n) throw moved('These jobs have changed again in the meantime, so nothing was put back');
       vacWrite({ ...j, updatedOn: todayIST() });
       return { n, left: items.length - n };
     },
@@ -448,7 +457,7 @@ export function createStore(root) {
     dropOver(today, rev) {
       const j = vacRead(),
         o = vacOver(vacRows(j), today);
-      if (!o.rev || o.rev !== rev) throw moved('सूची इस बीच बदल गई है, इसलिए कुछ नहीं हटाया। दोबारा देखकर हटाएँ');
+      if (!o.rev || o.rev !== rev) throw moved('The list has changed in the meantime, so nothing was removed. Look again and then remove');
       vacDrop(j, 'over', o.at);
       return o.at.length;
     },
@@ -509,8 +518,8 @@ export function createStore(root) {
         return makeBackup(extra);
       } catch (e) {
         const why = whyNot(e);
-        copyNote({ own: 'बैकअप नहीं बना: ' + why });
-        throw new Error('बैकअप नहीं बना: ' + why, { cause: e });
+        copyNote({ own: 'The backup was not made: ' + why });
+        throw new Error('The backup was not made: ' + why, { cause: e });
       }
     },
     /** What the owner has to know about the last backup. The second folder counts only while it is the one in the settings. `late` is no fault: no new copy was seen there for some days. */
@@ -525,8 +534,8 @@ export function createStore(root) {
         ? {
             ...out,
             late: reached
-              ? `दूसरी जगह की आखिरी कॉपी ${dateHi(reached)} की दिखी थी, यानी ${days} दिन पुरानी।`
-              : `दूसरी जगह पर ${days} दिन में एक भी कॉपी नहीं दिखी।`,
+              ? `The last copy in the second place was seen on ${dateEn(reached)}, so it is ${days} days old.`
+              : `Not one copy was seen in the second place in ${days} days.`,
           }
         : out;
     },
@@ -557,9 +566,9 @@ export function createStore(root) {
     try {
       checkFiles(files);
     } catch (e) {
-      second = `ध्यान दें, यह बैकअप वापस नहीं लग पाएगा: ${e.message}`;
+      second = `Please note, this backup cannot be restored: ${e.message}`;
     }
-    if (skipped.length && !second) second = `अनजान फाइलें बैकअप में नहीं रखीं: ${skipped.slice(0, 4).join(', ')}`;
+    if (skipped.length && !second) second = `Unknown files were not put in the backup: ${skipped.slice(0, 4).join(', ')}`;
     let log = null;
     try {
       log = readFileSync(auditFile);
@@ -568,32 +577,32 @@ export function createStore(root) {
       if (e.code !== 'ENOENT')
         second = [
           second,
-          'बैकअप बन गया, पर "किसने कब क्या किया" वाला रिकॉर्ड उसके साथ नहीं रखा जा सका: ' +
+          'The backup is made, but the record "Who did what and when" could not be kept with it: ' +
             whyNot({ code: e.code, name: e.name, message: '' }),
         ]
           .filter(Boolean)
-          .join('। ');
+          .join('. ');
     }
     const say = second;
     second = '';
     let miss = '',
       away = false;
     const wrong = extra && badPlace(extra, root);
-    if (wrong) second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + wrong;
+    if (wrong) second = miss = 'Not saved in the second place: ' + wrong;
     else if (extra) {
       if (!existsSync(extra)) {
         away = true;
-        second = 'दूसरी जगह अभी नहीं मिली, इसलिए कॉपी सिर्फ इसी कंप्यूटर में बनी। पेन ड्राइव पर भी चाहिए तो उसे लगाकर दोबारा दबाएँ';
+        second = 'The second place was not found now, so the copy was made only on this computer. If you want it on the USB stick too, plug it in and press again';
       } else
         try {
           writeSafe(join(extra, name), body);
           if (log) writeSafe(join(extra, logOf(name)), log);
-          second = 'दूसरी जगह भी सेव';
+          second = 'Also saved in the second place';
         } catch (e) {
-          second = miss = 'दूसरी जगह सेव नहीं हुआ: ' + whyNot(e);
+          second = miss = 'Not saved in the second place: ' + whyNot(e);
         }
     }
-    second = [say, second].filter(Boolean).join('। ');
+    second = [say, second].filter(Boolean).join('. ');
     const mine = readdirSync(backups)
       .filter((x) => /^backup-[\dTZ-]+\.json$/.test(x))
       .sort();
@@ -610,7 +619,7 @@ export function createStore(root) {
       secondNow(extra);
       if (!away) copyNote({ second: miss, failedOn: miss ? todayIST() : '' });
     } // a folder that is away says nothing about an earlier failure
-    return { name, files: Object.keys(files).length, second, away, problem: [say, miss].filter(Boolean).join('। ') };
+    return { name, files: Object.keys(files).length, second, away, problem: [say, miss].filter(Boolean).join('. ') };
   }
   function keepMove(slug) {
     const file = `${slug}.${stamp()}.json`;
@@ -637,8 +646,8 @@ export function createStore(root) {
     if (i < 0)
       throw moved(
         rows.some((x) => x.row.id === id)
-          ? 'यह भर्ती इस बीच कहीं और से बदल गई है, इसलिए कुछ नहीं किया। "भर्ती सूची" दोबारा खोलकर नया रूप देखें, फिर बदलें'
-          : 'यह भर्ती अब सूची में नहीं है। "भर्ती सूची" दोबारा खोलें',
+          ? 'This job was changed from somewhere else in the meantime, so nothing was done. Open "Job list" again, look at the new version, then change it'
+          : 'This job is no longer in the list. Open "Job list" again',
       );
     return i;
   }
@@ -676,7 +685,7 @@ export function readBackup(text) {
   const b = JSON.parse(text);
   if (b && typeof b === 'object') raise('backup', b);
   if (!b?.files || typeof b.made !== 'string' || sha(JSON.stringify(b.files)) !== b.sha256)
-    throw new Error('बैकअप फाइल खराब है (fingerprint नहीं मिला)');
+    throw new Error('The backup file is damaged (fingerprint not found)');
   return b;
 }
 /** What lies beside content/ and belongs into every backup: settings, checked sites, sites that want to be asked before a link. */
@@ -687,24 +696,24 @@ const NAME =
 function checkFiles(files) {
   const box = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   for (const [name, body] of Object.entries(files)) {
-    if (!NAME.test(name)) throw new Error('बैकअप में गलत फाइल नाम: ' + name);
-    if (typeof body !== 'string') throw new Error('बैकअप में गलत फाइल: ' + name);
+    if (!NAME.test(name)) throw new Error('Wrong file name in the backup: ' + name);
+    if (typeof body !== 'string') throw new Error('Wrong file in the backup: ' + name);
     if (!name.endsWith('.json')) continue;
     let j;
     try {
       j = JSON.parse(body);
     } catch {
-      throw new Error('बैकअप में टूटी फाइल: ' + name);
+      throw new Error('Damaged file in the backup: ' + name);
     }
     if (name.startsWith('content/posts/') && (!isSlug(j?.slug) || `content/posts/${j.slug}.json` !== name))
-      throw new Error('बैकअप में गलत पोस्ट: ' + name);
+      throw new Error('Wrong post in the backup: ' + name);
     if (
       (/^content\/(vacancies|exams)\.json$/.test(name) && !Array.isArray(j?.items)) ||
       (name === 'official-domains.json' && !(Array.isArray(j?.domains) && j.domains.every((d) => typeof d?.domain === 'string'))) ||
       (name === 'ask-first.json' && !(Array.isArray(j?.hosts) && j.hosts.every((d) => typeof d?.host === 'string'))) ||
       (name === 'site.config.json' && !(box(j?.ads) && box(j.ads.slots) && box(j.social)))
     )
-      throw new Error('बैकअप में अधूरी फाइल: ' + name);
+      throw new Error('Incomplete file in the backup: ' + name);
   }
 }
 /** Puts a backup into `target`. Refuses names that point outside it. */
@@ -715,7 +724,7 @@ export function restoreBackup(text, target) {
   checkFiles(b.files);
   for (const [name, body] of Object.entries(b.files)) {
     const f = resolve(base, name);
-    if (!f.startsWith(base + sep)) throw new Error('गलत पता');
+    if (!f.startsWith(base + sep)) throw new Error('wrong address');
     mkdirSync(join(f, '..'), { recursive: true });
     writeSafe(f, body);
     n++;

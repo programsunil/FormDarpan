@@ -1,6 +1,6 @@
 ---
 name: phir-shuru
-description: FormDarpan का रुका हुआ काम वहीं से आगे बढ़ाना। Use at the start of a session that continues earlier work, or when the owner says "फिर शुरू करो", "जहाँ छोड़ा था वहीं से", "काम रुक गया था", "resume".
+description: Continue stopped work on FormDarpan from where it was left. Use at the start of a session that continues earlier work, or when the owner says "start again", "from where we left", "the work had stopped", "resume".
 ---
 
 Work inside `d:\Research Website\Research Website`.

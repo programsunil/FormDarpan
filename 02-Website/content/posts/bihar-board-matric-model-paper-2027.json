@@ -5,16 +5,16 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "Bihar Board 10th Model Paper 2027 PDF: सभी विषय और अंक का तरीका",
-  "titleHi": "मैट्रिक वार्षिक परीक्षा 2027 के आधिकारिक मॉडल प्रश्न पत्र",
+  "title": "Bihar Board 10th Model Paper 2027 PDF: all subjects and marks pattern",
+  "subtitle": "Official model question papers for the Matric annual exam 2027",
   "shortTitle": "Bihar Board Matric Model Paper 2027",
-  "org": "बिहार विद्यालय परीक्षा समिति (BSEB)",
+  "org": "Bihar School Examination Board (BSEB)",
   "advtNo": "",
   "state": "bihar",
   "quals": [],
   "exam": "bseb-matric-2027",
   "totalPosts": null,
-  "summary": "बिहार बोर्ड ने मैट्रिक (10वीं) परीक्षा 2027 के Model Paper अपनी साइट पर डाल दिए हैं। गणित, विज्ञान, सामाजिक विज्ञान, हिंदी, संस्कृत और अंग्रेज़ी की सीधी PDF और हर विषय में कितने सवाल करने हैं, यहाँ देखें।",
+  "summary": "Bihar Board has put the model papers for the Matric (10th) exam 2027 on its site. Here you find the direct PDFs of Maths, Science, Social Science, Hindi, Sanskrit and English, and how many questions you have to answer in each subject.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -37,74 +37,74 @@
   },
   "tables": [
     {
-      "title": "किस विषय में कितने सवाल और कितना समय",
+      "title": "How many questions and how much time in each subject",
       "head": [
-        "विषय",
-        "वस्तुनिष्ठ",
-        "पूर्णांक",
-        "समय"
+        "Subject",
+        "Objective",
+        "Full marks",
+        "Time"
       ],
       "rows": [
         [
-          "गणित (110)",
-          "100 में से 50",
+          "Maths (110)",
+          "50 of 100",
           "100",
-          "3 घंटे 15 मिनट"
+          "3 hours 15 minutes"
         ],
         [
-          "विज्ञान (112)",
-          "80 में से 40",
+          "Science (112)",
+          "40 of 80",
           "80",
-          "2 घंटे 45 मिनट"
+          "2 hours 45 minutes"
         ],
         [
-          "सामाजिक विज्ञान (111)",
-          "80 में से 40",
+          "Social Science (111)",
+          "40 of 80",
           "80",
-          "2 घंटे 45 मिनट"
+          "2 hours 45 minutes"
         ],
         [
-          "मातृभाषा हिंदी (101)",
-          "100 में से 50",
+          "Hindi, mother tongue (101)",
+          "50 of 100",
           "100",
-          "3 घंटे 15 मिनट"
+          "3 hours 15 minutes"
         ],
         [
-          "संस्कृत (105)",
-          "100 में से 50",
+          "Sanskrit (105)",
+          "50 of 100",
           "100",
-          "3 घंटे 15 मिनट"
+          "3 hours 15 minutes"
         ],
         [
-          "अंग्रेज़ी (113)",
-          "100 में से 50",
+          "English (113)",
+          "50 of 100",
           "100",
-          "3 घंटे 15 मिनट"
+          "3 hours 15 minutes"
         ]
       ]
     },
     {
-      "title": "खंड ब (लिखने वाले सवाल)",
+      "title": "Section B (written questions)",
       "head": [
-        "विषय",
-        "छोटे सवाल",
-        "बड़े सवाल"
+        "Subject",
+        "Short questions",
+        "Long questions"
       ],
       "rows": [
         [
-          "गणित",
-          "30 में से 15, हर एक 2 अंक",
-          "8 में से 4, हर एक 5 अंक"
+          "Maths",
+          "15 of 30, 2 marks each",
+          "4 of 8, 5 marks each"
         ],
         [
-          "विज्ञान",
-          "24 में से 12 (भौतिकी, रसायन, जीव विज्ञान से 4-4), हर एक 2 अंक",
-          "6 में से 3 (हर विषय से 1): भौतिकी 6 अंक, रसायन 5, जीव विज्ञान 5"
+          "Science",
+          "12 of 24 (4 each from Physics, Chemistry and Biology), 2 marks each",
+          "3 of 6 (1 from each subject): Physics 6 marks, Chemistry 5, Biology 5"
         ],
         [
-          "सामाजिक विज्ञान",
-          "इतिहास 3, राजनीति 2, अर्थशास्त्र 2, भूगोल 3, आपदा प्रबंधन 2; हर एक 2 अंक",
-          "इतिहास, राजनीति, अर्थशास्त्र, भूगोल से 1-1, हर एक 4 अंक"
+          "Social Science",
+          "History 3, Political Science 2, Economics 2, Geography 3, Disaster Management 2; 2 marks each",
+          "1 each from History, Political Science, Economics and Geography, 4 marks each"
         ]
       ]
     }
@@ -112,53 +112,35 @@
   "selection": [],
   "howTo": [],
   "documents": [],
-  "body": "## Model Paper का सही इस्तेमाल\n- घड़ी लगाकर पूरा Paper एक बार में करें। शुरू के 15 मिनट सिर्फ सवाल पढ़ने के लिए मिलते हैं।\n- पहले OMR वाला हिस्सा, फिर लिखने वाला हिस्सा करके देखें कि समय कहाँ ज़्यादा लग रहा है।\n- भाषा के Paper में खंड ब अलग होता है: मातृभाषा हिंदी में 6 और संस्कृत में 5 लिखने वाले सवाल हैं। अंग्रेज़ी में 11 सवाल छपे हैं, पर करने 8 हैं: सवाल 1 से 5 और फिर 6 से 11 में से कोई 3। कुछ सवालों के अंदर भी चुनने का विकल्प है, PDF देख लें।\n- Model Paper से परीक्षा का तरीका समझ आता है। असली परीक्षा में यही सवाल आएँगे, ऐसा बोर्ड ने नहीं कहा है।\n\n## OMR में ये गलती न करें\n- वस्तुनिष्ठ सवाल ज़रूरत से दोगुने दिए जाते हैं, पर जाँच सिर्फ शुरू के तय जवाबों की होती है। जैसे 100 में से 50 करने हैं तो पहले 50 जवाब ही गिने जाएँगे।\n- गोला नीले या काले बॉल पेन से भरें। OMR पर व्हाइटनर, कोई तरल पदार्थ, ब्लेड या नाखून लगाना मना है। लगाया तो परिणाम अमान्य होगा।\n- OMR पर प्रश्न पुस्तिका का 10 डिजिट वाला नंबर (Question Booklet Serial No.) ज़रूर लिखें।\n- किसी भी इलेक्ट्रॉनिक चीज़ (जैसे कैलकुलेटर, मोबाइल) का इस्तेमाल पूरी तरह मना है, इसलिए साथ न ले जाएँ।\n\nऔर भाषाओं और ऐच्छिक विषयों को मिलाकर कुल 24 Model Paper [बोर्ड के मैट्रिक Model Paper वाले Page](https://biharboardonline.com/modelpapermatric.html) पर हैं।",
-  "en": {
-    "title": "Bihar Board 10th Model Paper 2027 PDF: all subjects and marks pattern",
-    "org": "Bihar School Examination Board (BSEB)",
-    "lead": "Bihar Board has put the model papers for the Matric (10th) exam 2027 on its site. Here you find the direct PDFs of Maths, Science, Social Science, Hindi, Sanskrit and English, and how many questions you have to answer in each subject.",
-    "points": [
-      "This page has direct links for Maths (110), Science (112), Social Science (111), Hindi as mother tongue (101), Sanskrit (105) and English (113). With the other languages and optional subjects there are 24 model papers in all, on the Matric model paper page of the Board. The PDFs open free of cost; if someone asks for money, do not pay.",
-      "Maths, Hindi, Sanskrit and English: 100 marks each in 3 hours 15 minutes, with 50 of 100 objective questions to answer. Science and Social Science: 80 marks each in 2 hours 45 minutes, with 40 of 80 objective questions to answer.",
-      "Maths, written part (Section B): 15 of 30 short questions with 2 marks each, and 4 of 8 long questions with 5 marks each.",
-      "Science, written part: 12 of 24 short questions with 2 marks each, 4 each from Physics, Chemistry and Biology. Then 3 of 6 long questions, 1 from each of the three: Physics 6 marks, Chemistry 5 and Biology 5.",
-      "Social Science, written part: short questions with 2 marks each, namely History 3, Political Science 2, Economics 2, Geography 3 and Disaster Management 2. Then one long question each from History, Political Science, Economics and Geography, with 4 marks each.",
-      "Section B is different in the language papers. Hindi has 6 written questions and Sanskrit has 5. English has 11 printed questions, but you answer 8: questions 1 to 5, and any 3 of questions 6 to 11. Some questions also have a choice inside them, so look at the PDF.",
-      "Objective questions are given in double the number needed, but only the first fixed number of answers is checked. If you have to do 50 of 100 and you mark 60, only your first 50 answers count. So mark only the ones you are sure of.",
-      "Fill the OMR circles with a blue or black ball pen. Do not use whitener, any liquid, a blade or your fingernail on the OMR; if you do, your result becomes invalid. Write the 10-digit Question Booklet Serial No. on the OMR without fail.",
-      "Electronic items, such as a calculator or mobile, are completely banned, so do not take them along.",
-      "Use a model paper well: set a clock and do the whole paper in one sitting. The first 15 minutes are only for reading the questions. Do the OMR part first and then the written part, and see where you need more time.",
-      "A model paper helps you to understand the pattern of the exam. The Board has not said that the same questions will come in the real exam."
-    ]
-  },
+  "body": "## The right way to use a model paper\n- Set a clock and do the whole paper in one sitting. The first 15 minutes are only for reading the questions.\n- Do the OMR part first and then the written part, and see where you need more time.\n- Section B is different in the language papers: Hindi (mother tongue) has 6 written questions and Sanskrit has 5. English has 11 printed questions, but you have to answer 8: questions 1 to 5, and then any 3 of questions 6 to 11. Some questions also have a choice inside them, so look at the PDF.\n- A model paper helps you to understand the pattern of the exam. The Board has not said that the same questions will come in the real exam.\n\n## Do not make these mistakes on the OMR\n- The paper gives twice as many objective questions as you have to answer, but only the first answers up to the fixed number are checked. For example, if you have to do 50 of 100, only your first 50 answers count.\n- Fill the circles with a blue or black ball pen. Using whitener, any liquid, a blade or your fingernail on the OMR is not allowed. If you do so, your result becomes invalid.\n- Write the 10-digit number of the question booklet (Question Booklet Serial No.) on the OMR without fail.\n- The use of any electronic item (such as a calculator or mobile) is completely banned, so do not take it along.\n\nWith the other languages and optional subjects there are 24 model papers in all, on the [Matric model paper page of the Board](https://biharboardonline.com/modelpapermatric.html).",
   "links": [
     {
       "kind": "syllabus",
-      "label": "गणित Model Paper 2027 (PDF)",
+      "label": "Mathematics Model Paper 2027 (PDF)",
       "url": "https://biharboardonline.com/files/MatricModelPaper/2027/110_Mathematics.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "विज्ञान Model Paper 2027 (PDF)",
+      "label": "Science Model Paper 2027 (PDF)",
       "url": "https://biharboardonline.com/files/MatricModelPaper/2027/112_Science.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "सामाजिक विज्ञान Model Paper 2027 (PDF)",
+      "label": "Social Science Model Paper 2027 (PDF)",
       "url": "https://biharboardonline.com/files/MatricModelPaper/2027/111_Social%20Science.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "मातृभाषा हिंदी Model Paper 2027 (PDF)",
+      "label": "Hindi (mother tongue) Model Paper 2027 (PDF)",
       "url": "https://biharboardonline.com/files/MatricModelPaper/2027/101_HINDI%28MT%29.pdf",
       "from": ""
     },
     {
       "kind": "syllabus",
-      "label": "संस्कृत (द्वितीय भारतीय भाषा) Model Paper 2027 (PDF)",
+      "label": "Sanskrit (second Indian language) Model Paper 2027 (PDF)",
       "url": "https://biharboardonline.com/files/MatricModelPaper/2027/105_Sanskrit%28SIL%29.pdf",
       "from": ""
     },
@@ -170,30 +152,30 @@
     },
     {
       "kind": "syllabus",
-      "label": "सभी 24 Model Paper (बोर्ड का Page)",
+      "label": "All 24 model papers (page of the Board)",
       "url": "https://biharboardonline.com/modelpapermatric.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "बिहार बोर्ड की Website",
+      "label": "Bihar Board website",
       "url": "https://biharboardonline.com/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या Model Paper Download करने की Fee है?",
-      "a": "नहीं। बोर्ड की साइट पर PDF मुफ्त खुलती है। कोई पैसे माँगे तो न दें।"
+      "q": "Is there a fee to download the model papers?",
+      "a": "No. The PDFs open free of cost on the site of the Board. If someone asks for money, do not pay."
     },
     {
-      "q": "100 में से 60 वस्तुनिष्ठ सवाल कर दिए तो?",
-      "a": "सिर्फ पहले 50 जवाब जाँचे जाएँगे। इसलिए जो पक्के आते हैं वही भरें।"
+      "q": "What if I answer 60 of the 100 objective questions?",
+      "a": "Only the first 50 answers will be checked. So mark only the ones you are sure of."
     }
   ],
   "sources": [
     {
-      "name": "बिहार बोर्ड: मैट्रिक मॉडल पेपर 2027",
+      "name": "Bihar Board: Matric model papers 2027",
       "url": "https://biharboardonline.com/modelpapermatric.html"
     }
   ],

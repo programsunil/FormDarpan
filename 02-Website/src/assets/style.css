@@ -3,8 +3,8 @@
 --jam:#47102f;--jam2:#64193f;--jam3:#8a1f5c;--onjam:#fff;--onjam2:#edd6e2;
 --ink:#21101a;--mute:#66535e;--line:#e4dae0;--paper:#fff;--ground:#f6f1f4;--press:#f3e9ef;
 --yel:#ffd21f;--yel2:#fff0ad;--yink:#241a00;--btn:#47102f;--onbtn:#fff;--yline:#e2b500;
---num:"SF Pro Text","SF Pro Display","Inter","Nirmala UI","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif;
---font:"Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;
+--num:"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif;
+--font:var(--num);
 --r:10px;--r2:12px;--lift:0 -6px 18px rgb(50 10 32/.07);--drop:0 5px 14px rgb(50 10 32/.07);
 --no:#b3261e;--yes:#0b6338;--bar:64px;--safe:env(safe-area-inset-bottom,0px);
 --s1:4px;--s2:8px;--s3:10px;--s4:12px;--s5:16px;--s6:28px;--z-row:1;--z-toc:4;--z-strip:5;--z-bar:9;--z-skip:20;--t:.26s}
@@ -20,11 +20,12 @@ h3{font-size:1.0625rem;line-height:1.4;font-weight:700}
 a{color:var(--jam3);text-underline-offset:4px;text-decoration-thickness:1px}
 b,strong{font-weight:700}
 i,em{font-style:normal}
-/* two languages in one heading: English first, the Hindi half smaller; where the line is full it goes below as one piece */
+/* every word begins with a capital letter, by order of the owner; addresses of websites keep their small letters (.lc, keepAddresses() in util.mjs) */
+body,::placeholder{text-transform:capitalize}button,select,optgroup,option{text-transform:inherit}input,textarea,.lc{text-transform:none}
+/* a heading and a few smaller words that explain it; where the line is full they go below as one piece */
 :is(h1,h2,h3,legend,label,.states,.steps5) small{display:inline-block;font-size:.72em;font-weight:600;line-height:1.4;color:var(--mute)}:is(.ph,.hero) small{color:var(--onjam2)}:is(.states a,.steps5 a,label) small{font-size:.9375rem;font-weight:500}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-[lang=en],.en{font-family:var(--num);letter-spacing:-.006em}
 button:active,.more:active,.dock a:active{transform:translateY(1px)}
 [hidden]{display:none!important}
 :focus-visible,input[type=date]:focus-within{outline:3px solid var(--jam3);outline-offset:2px}
@@ -74,8 +75,8 @@ button:active,.more:active,.dock a:active{transform:translateY(1px)}
 /* home: first screen */
 .hero{background:var(--jam);color:var(--onjam);padding:6px 0 22px}
 .hero h1{font-size:1.75rem;line-height:1.3;font-weight:800}.hero h1 small{display:block;font-size:1rem}
-.now{margin-top:6px;font-size:1.0625rem}.now b{font:800 1.5rem/1.2 var(--num)}.now small{display:none}
-.hero .edu{margin-top:14px}.hero .edu h2{font-size:1.25rem}.hero .edu h2 b{display:none}.hero .edu h2 small{font-size:1em;color:var(--onjam);font-weight:700}.hero .sub{color:var(--onjam2)}.hero .sub i[lang=en]{display:inline;font-style:normal}
+.now{margin-top:6px;font-size:1.0625rem}.now b{font:800 1.5rem/1.2 var(--num)}
+.hero .edu{margin-top:14px}.hero .edu h2{font-size:1.25rem}.hero .sub{color:var(--onjam2)}
 .hero .ask{margin-top:16px}
 .when{color:var(--onjam);background:var(--jam);border-radius:var(--r2);margin-top:var(--s6);padding:18px 16px 4px!important}
 .when h2,.when h2 small{color:var(--onjam)}
@@ -102,7 +103,7 @@ button:active,.more:active,.dock a:active{transform:translateY(1px)}
 .how ol{counter-reset:how;margin-top:12px;display:grid;gap:14px}
 .how li{counter-increment:how;position:relative;padding-left:52px;min-height:40px}
 .how li::before{content:counter(how);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--onbtn);font:800 1.125rem/38px var(--num);text-align:center}
-.how li b{font-size:1.125rem}.how i[lang=en]{display:block;font-style:normal;color:var(--mute)}
+.how li b{font-size:1.125rem}
 .how details{margin-top:14px}.how summary{color:var(--jam3);font-weight:700}
 .how dt{font-weight:700;margin-top:10px}.how dd{margin:0}
 .more{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:var(--s5);border-radius:var(--r);background:var(--btn);color:var(--onbtn);font-weight:700;text-decoration:none}
@@ -151,9 +152,9 @@ button:active,.more:active,.dock a:active{transform:translateY(1px)}
 .t h3 a{color:var(--ink);text-decoration:none}
 .t h3 a::after{content:"";position:absolute;inset:0}
 .rows>li:active{background:var(--press)}
-.o,.n,.hi{color:var(--mute);font-size:.9375rem;line-height:1.4}
-.hi{color:var(--ink)}.t h3:has([lang=en]){line-height:1.35}
-.o,.rows .hi{white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}
+.o,.n{color:var(--mute);font-size:.9375rem;line-height:1.4}
+.t h3{line-height:1.35}
+.o{white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}
 .o b{color:var(--ink);font-weight:500}
 .n{color:var(--ink)}
 .rows .r{display:none}
@@ -168,7 +169,7 @@ button:active,.more:active,.dock a:active{transform:translateY(1px)}
 .l span{color:var(--mute);font-weight:600}
 .l a:active{background:var(--press)}
 /* leads to somebody else's site, in a new window; the words after the slash are for screen readers */
-.l a[target]::after,.cal a[target]::after,.go b::after,.prose a[target]::after,.trust a[target]::after,.sf a[target]::after,.acts a[target]::after{content:"↗";content:"↗" / " (दूसरी साइट, नई खिड़की)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
+.l a[target]::after,.cal a[target]::after,.go b::after,.prose a[target]::after,.trust a[target]::after,.sf a[target]::after,.acts a[target]::after{content:"↗";content:"↗" / " (another site, new window)";font:600 .75em/1 var(--num);margin-inline-start:3px;display:inline-block;text-decoration:none}
 
 /* the list page */
 .lh p b{color:var(--onjam);font-family:var(--num)}
@@ -250,7 +251,6 @@ select{width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border
 #one dl div{display:flex;justify-content:space-between;gap:var(--s5);padding:9px 0;border-bottom:1px solid var(--line)}
 #one dt{color:var(--mute);flex:none}
 #one dd{min-width:0;overflow-wrap:anywhere;text-align:right;font-weight:600}
-#one .hi{padding-bottom:8px;font-size:1rem}
 #one .n{padding-top:10px;font-size:1rem}
 
 .pair{display:flex;gap:10px;padding-top:12px}.pair .mini{flex:1}
@@ -287,15 +287,15 @@ select{width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border
 .nums div{padding:12px var(--s5);border-bottom:1px solid var(--line);margin-bottom:-1px}
 .nums div:nth-child(odd){border-right:1px solid var(--line)}
 .nums dt{color:var(--mute);line-height:1.5}
-.nums dd{font:700 1.375rem/1.45 var(--num),var(--font)}
+.nums dd{font:700 1.375rem/1.45 var(--num)}
 .nums i{font:600 1rem/1.4 var(--font)}
-.lead{padding-top:var(--s5);font-size:1.125rem;line-height:1.65}.lead.en{padding-top:var(--s3);font-size:1.0625rem}
+.lead{padding-top:var(--s5);font-size:1.125rem;line-height:1.65}
 .toc{position:sticky;top:0;z-index:var(--z-toc);margin:var(--s5) -16px 0;background:var(--paper);border-block:1px solid var(--line)}
 .toc ol{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:8px}
 .toc a{display:flex;align-items:center;min-height:50px;padding:0 11px;color:var(--mute);font-weight:600;text-decoration:none;white-space:nowrap}
 .toc a.on{color:var(--jam3);box-shadow:inset 0 -4px var(--jam3)}
 article section{padding-top:30px;max-width:46em}
-/* A post in two languages is long: a cheap phone draws only the parts near the screen. Such a part cuts off what sticks out of it, so it reaches to the edge, as the tables do. */
+/* A post is long: a cheap phone draws only the parts near the screen. Such a part cuts off what sticks out of it, so it reaches to the edge, as the tables do. */
 .post:not(:has(:target))>section{content-visibility:auto;contain-intrinsic-size:auto 600px}.post>section{margin-inline:-16px;padding:24px 16px 6px;max-width:calc(46em + 32px)}.post>.prose{padding-top:12px}article h2{scroll-margin-top:64px}
 /* An address with # names a place far down: the browser finds it only when the parts above have their real height, hence :not(:has(:target)). A browser that does not know :has() draws everything. */
 article section>p{margin-top:8px}
@@ -315,7 +315,7 @@ article section>ul:not([class])>li::before{content:"";position:absolute;left:2px
 table{border-collapse:collapse;width:100%}
 th,td{padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.5;font-weight:400}
 th:first-child,td:first-child{padding-left:var(--s5)}td:first-child{font-weight:600}
-.num{font-family:var(--num),var(--font);font-size:1.0625rem;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}td.wide{min-width:min(15em,50vw)}
+.num{font-family:var(--num);font-size:1.0625rem;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}td.wide{min-width:min(15em,50vw)}
 td:last-child,th:last-child{padding-right:var(--s5)}
 thead th{background:var(--ground);font-weight:600;font-size:.9375rem;vertical-align:bottom}
 .sum>*{font-weight:700}
@@ -349,7 +349,6 @@ details p{padding:0 0 14px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;padding-top:22px}
 .quiz{counter-reset:q;margin-top:8px}.quiz>li{counter-increment:q;padding:var(--s5) 0;border-top:1px solid var(--line)}.quiz>li>p{font-weight:600}.quiz>li>p::before{content:counter(q) ". "}.quiz ul{margin:8px 0}.quiz ul li{padding:4px 0}.quiz ul b{display:inline-block;width:24px;color:var(--mute)}.quiz summary{min-height:44px;display:flex;align-items:center;color:var(--jam3);font-weight:600;cursor:pointer}
 .after{padding-top:8px}.links2{padding-top:var(--s6)}.after section,.lvl{padding-top:var(--s6)}.lvl h2 i{color:var(--mute);font:600 1.0625rem/1 var(--num)}
-:is(.note,.empty,.none,.lead,.bad,.sub,.warn,.edge,label span)>i[lang=en]{display:block;font-style:normal}
 .note{margin-top:14px;color:var(--mute);font-size:.9375rem}.empty{padding:var(--s6) 0;color:var(--mute)}.all{padding-top:4px;font-weight:700}.all a{display:inline-flex;align-items:center;min-height:44px}
 .news .rows{margin-top:0}
 
@@ -362,12 +361,12 @@ details p{padding:0 0 14px}
 .cal p{color:var(--mute);font-size:.9375rem;line-height:1.5}.cal .n{color:var(--ink)}
 .cal li>a{grid-area:1/2;display:flex;align-items:center;min-height:44px;margin:-9px 0;font-size:.9375rem;font-weight:700}
 .by{columns:20em;column-gap:40px}.by dt{padding-top:14px;font-weight:700;break-after:avoid}.by dd{break-inside:avoid}.by b{white-space:nowrap}
-/* On the smallest phones, and with letters twice as big, a date with "(संभावित)" may take two lines. In the narrow right column of our posts always. */
+/* On the smallest phones, and with letters twice as big, a date with "(expected)" may take two lines. In the narrow right column of our posts always. */
 @media (max-width:22em){.chip,.by b{white-space:normal}.by b{flex:none;max-width:45%}.by i{min-width:0;overflow-wrap:anywhere}}
 
 /* text pages, forms and tools */
 article .prose ul{list-style:none;padding:0}article .prose ol{padding-left:22px}
-.prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}article .en .prose ul{list-style:disc;padding-left:20px}.en .prose li{margin-top:9px}article .en dd{flex:0 1 auto;min-width:0}
+.prose{padding-top:18px;max-width:46em}.prose h2{margin-top:26px}.prose h3{margin-top:18px}.prose p{margin-top:10px}.prose ul,.prose ol{margin-top:8px;padding-left:20px}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose li{margin-top:5px}
 .panel{display:grid;gap:18px;margin-top:18px;max-width:640px}.panel label,.panel legend{font-weight:700}.panel p>label{display:block;margin-bottom:6px}
 .panel input:not([type=checkbox]){width:100%;height:52px;padding:0 12px;border:1px solid var(--mute);border-radius:var(--r);background:var(--paper)}.panel input[type=file]{height:auto;padding:12px}
 .panel .inline{min-height:44px;display:flex;gap:10px;align-items:flex-start;font-weight:400}.inline input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--jam3)}
@@ -391,13 +390,13 @@ html{scroll-padding-bottom:calc(var(--bar) + 12px)}
 }
 /* where ads stand, no bar may lie over them */
 @media (max-width:59.99em){.has-ads .act,.has-ads .tabs{position:static;box-shadow:none}.has-ads .top>.w{flex-wrap:wrap}.has-ads .tabs{order:3;flex:1 0 100%;margin-inline:-16px}.has-ads{padding-bottom:0}}
-/* state, kind, place and office need two lines on a phone since the state stands there in both languages */
+/* state, kind, place and office need two lines on a phone where the names are long */
 @media (min-width:20em) and (max-width:59.99em){.rows .o{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow:clip}}
-@media (min-width:360px){.rows .two{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow:clip}}
+
 @media (max-width:374px){.hero h1{font-size:1.5rem}.notgov{font-size:.8125rem}.top>.w{gap:8px}.menu summary{padding:0 8px}.l a,.l span{padding:0 6px}.rows>li{grid-template-columns:62px 1fr auto}
 .d{grid-row:1/4}.f{grid-column:2/4;padding-bottom:0}.l{grid-column:2/4;margin-top:-4px;padding-left:7px}.rows>li::after{left:62px}}
 /* The reader has made the letters of the browser much bigger (em here is that size): things go below each other instead of over each other. */
-@media (max-width:19.99em){.by b{flex:0 1 auto;max-width:none}.top>.w,.big,.stamp,.pair{flex-wrap:wrap}.brand,.o,.rows .hi,.rows .n,.f span,.crumbs{white-space:normal}
+@media (max-width:19.99em){.by b{flex:0 1 auto;max-width:none}.top>.w,.big,.stamp,.pair{flex-wrap:wrap}.brand,.o,.rows .n,.f span,.crumbs{white-space:normal}
 .tabs a,.hm{font-size:min(.8125rem,3.5vw)}.sky li{width:3.2em}.sky b i{white-space:nowrap;inset-inline:-1em}.strip a{height:auto;min-height:64px}.ask input{height:auto;min-height:58px;min-width:0;padding-left:44px}.ask button{padding:0 10px;height:auto;min-height:46px}
 .d{grid-row:1/4;min-width:0}#one .d{flex-wrap:wrap}#one .d time{white-space:normal}.rows .d b{font-size:1.25rem}.rows .d.open b{font-size:min(1.125rem,26px)}.rows .d i,.rows .d time{font-size:max(.7rem,min(.875rem,17.5px));white-space:normal}.f,.l{grid-column:2/4;flex-wrap:wrap;margin-top:0}.rows>li{grid-template-columns:70px minmax(0,1fr) auto}.t h3{-webkit-line-clamp:none;display:block}
 .omr{grid-template-columns:minmax(0,1fr)}.omrs{grid-template-columns:repeat(3,minmax(0,1fr))}.states ul,.links2 ul,.foot ul,.nums,.line li,.big,.keys,.keys.two,.cal li{grid-template-columns:minmax(0,1fr)}.cal li>a{grid-area:auto;margin:0}.news li{grid-template-columns:minmax(0,1fr)}.news li>p{max-width:none;text-align:left}.big progress,.ends{grid-column:1}.act{position:static}.pay div{flex-wrap:wrap}.pay dd{flex:0 1 auto;text-align:left}.states a,.steps5 a,.links2 a{flex-wrap:wrap}}

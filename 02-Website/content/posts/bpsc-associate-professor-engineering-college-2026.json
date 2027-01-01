@@ -5,10 +5,10 @@
   "noExam": true,
   "sample": false,
   "featured": false,
-  "title": "BPSC Associate Professor भर्ती 2026: इंजीनियरिंग कॉलेज, 12 पद",
-  "titleHi": "सह-प्राध्यापक (भौतिकी, रसायन, गणित), राजकीय अभियंत्रण महाविद्यालय, बिहार",
-  "shortTitle": "BPSC सह-प्राध्यापक (12 पद)",
-  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "title": "BPSC Associate Professor Recruitment 2026: 12 Posts in Engineering Colleges, Last Date 22 January 2027",
+  "subtitle": "Associate Professor (Physics, Chemistry, Mathematics), Government Engineering Colleges, Bihar",
+  "shortTitle": "BPSC Associate Professor (12 Posts)",
+  "org": "Bihar Public Service Commission (BPSC)",
   "advtNo": "23/2026, 24/2026, 25/2026",
   "state": "bihar",
   "quals": [
@@ -16,7 +16,7 @@
   ],
   "exam": "bpsc-associate-professor-2026",
   "totalPosts": 12,
-  "summary": "बिहार के सरकारी इंजीनियरिंग कॉलेजों में भौतिकी, रसायन और गणित के सह-प्राध्यापक के 12 पद। Ph.D., कम से कम 6 शोध-पत्र और 8 साल का अनुभव चाहिए। Form 22 जनवरी 2027 तक।",
+  "summary": "The government engineering colleges of Bihar have 12 posts of Associate Professor in Physics, Chemistry and Mathematics. You need a Ph.D., at least 6 research papers and 8 years of experience. The form can be filled until 22 January 2027.",
   "dates": {
     "applyStart": "2026-12-22",
     "applyEnd": "2027-01-22",
@@ -29,39 +29,39 @@
   "otherDates": [],
   "fees": [
     {
-      "label": "हर वर्ग के उम्मीदवार",
-      "amount": "₹100 + बैंक चार्ज"
+      "label": "Candidates of every category",
+      "amount": "₹100 + bank charge"
     },
     {
-      "label": "आधार नंबर न देने पर अलग से (बायोमेट्रिक Fee)",
+      "label": "Extra if you do not give your Aadhaar number (biometric fee)",
       "amount": "₹200"
     }
   ],
-  "feeNote": "Fee 21 जनवरी तक ही जमा होगी।",
+  "feeNote": "The fee can be paid only until 21 January.",
   "age": {
     "asOn": "2026-08-01",
     "maxOn": "",
     "min": 30,
     "max": null,
-    "note": "अधिकतम उम्र की कोई सीमा नहीं है। सेवानिवृत्ति की उम्र 65 साल है।"
+    "note": "There is no maximum age limit. The retirement age is 65 years."
   },
   "tables": [
     {
-      "title": "विषय के हिसाब से पद",
+      "title": "Posts by subject",
       "head": [
-        "विज्ञापन",
-        "विषय",
-        "अनारक्षित",
+        "Advertisement",
+        "Subject",
+        "Unreserved",
         "SC",
         "EBC",
         "BC",
         "EWS",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
           "23/2026",
-          "भौतिकी",
+          "Physics",
           "2",
           "1",
           "1",
@@ -71,20 +71,20 @@
         ],
         [
           "24/2026",
-          "रसायन",
+          "Chemistry",
           "1",
-          "1 (बैकलॉग)",
-          "1 (बैकलॉग)",
-          "1 (बैकलॉग)",
+          "1 (backlog)",
+          "1 (backlog)",
+          "1 (backlog)",
           "0",
           "4"
         ],
         [
           "25/2026",
-          "गणित",
+          "Maths",
           "1",
-          "1 (बैकलॉग)",
-          "1 (बैकलॉग)",
+          "1 (backlog)",
+          "1 (backlog)",
           "0",
           "0",
           "3"
@@ -93,54 +93,34 @@
     }
   ],
   "selection": [
-    "पढ़ाई के 20 अंक: M.Sc 10, B.Sc (Hons) 5, Ph.D. 5",
-    "शोध के काम के 60 अंक: शोध-पत्र 20, सेमिनार 10, प्रायोजित शोध परियोजना 10, M.Phil/M.E./M.Tech का मार्गदर्शन 10, Ph.D. का मार्गदर्शन 10",
-    "साक्षात्कार के 20 अंक। पदों के पाँच गुना उम्मीदवार बुलाए जाएँगे।"
+    "Education, 20 marks: M.Sc 10, B.Sc (Hons) 5, Ph.D. 5",
+    "Research work, 60 marks: research papers 20, seminars 10, sponsored research project 10, guiding M.Phil/M.E./M.Tech 10, guiding Ph.D. 10",
+    "Interview, 20 marks. Five times as many candidates as posts are called."
   ],
   "howTo": [
-    "bpsconline.bihar.gov.in खोलें। पहली बार भर रहे हैं तो \"New user Registration\" से वन टाइम Registration (OTR) करें। चालू ईमेल और मोबाइल नंबर दोनों चाहिए।",
-    "पहले पुराने पोर्टल पर Registration किया था तब भी नए पोर्टल पर OTR फिर से करना है। एक से ज़्यादा OTR मत बनाएँ, Form रद्द हो सकता है।",
-    "Login करके प्रोफाइल के छह चरण पूरे करें: निजी जानकारी, पता, दूसरी जानकारी, पढ़ाई, अनुभव, और आखिर में Photo-Signature।",
-    "आखिरी चरण में Photo वेबकैम से उसी समय खिंचेगी। हिंदी और अंग्रेज़ी दोनों में Signature Upload करने हैं (हर फाइल 20 KB तक, चौड़ाई 150-220 और ऊँचाई 250-320 पिक्सल)। फिर Submit और Lock Profile दबाएँ, तभी विज्ञापनों की सूची दिखेगी।",
-    "नाम, माता-पिता का नाम, जन्मतिथि, आधार, मोबाइल और ईमेल ध्यान से भरें। Notice के अनुसार OTR में इन्हें बाद में बदलने का प्रावधान नहीं है।",
-    "Fee भरने से पहले प्रोफाइल पूरी जाँच लें। Form जमा होने के बाद सुधार नहीं होगा। गलती हुई तो उसे रद्द करके दोबारा भरना पड़ेगा और पुरानी Fee वापस नहीं मिलेगी।",
-    "अपना विज्ञापन चुनकर Fee जमा करें। Fee की Last Date Form की Last Date से एक दिन पहले, 21 जनवरी 2027 है।"
+    "Open bpsconline.bihar.gov.in. If you are applying for the first time, do the One Time Registration (OTR) through \"New user Registration\". You need both a working email and a working mobile number.",
+    "Even if you registered on the old portal before, you have to do the OTR again on the new one. Do not make more than one OTR, because your form can be cancelled.",
+    "Log in and complete the six steps of the profile: personal details, address, other details, education, experience, and at the end photo and signature.",
+    "In the last step the photo is taken by webcam at that moment. You have to upload signatures in both Hindi and English (each file up to 20 KB, 150-220 pixels wide and 250-320 pixels high). Then press Submit and Lock Profile; only then does the list of advertisements appear.",
+    "Fill in your name, parents' names, date of birth, Aadhaar, mobile and email with care. By the notice, there is no provision to change these later in the OTR.",
+    "Check the whole profile before you pay the fee. A submitted form cannot be corrected. If there is a mistake, you have to cancel it and fill it in again, and the old fee is not returned.",
+    "Choose your advertisement and pay the fee. The last date for the fee is 21 January 2027, one day before the last date of the form."
   ],
   "documents": [
-    "10वीं का प्रमाणपत्र (जन्मतिथि के लिए)",
-    "पढ़ाई के प्रमाणपत्र और अंकपत्र",
-    "Ph.D. का प्रमाणपत्र और शोध-पत्र",
-    "अनुभव के कागज़: नियुक्ति पत्र, प्रभार ग्रहण, सैलरी स्लिप/ITR",
-    "अंक CGPA या ग्रेड में हैं तो प्रतिशत बदलने वाला फॉर्मूला",
-    "जाति, निवास और क्रीमीलेयर रहित प्रमाणपत्र (जिस पर लागू हो)। विवाहित महिला के लिए ये पिता के नाम और पते से बने हों",
-    "EWS प्रमाणपत्र, अगर EWS का दावा है",
-    "दिव्यांगता प्रमाणपत्र, अगर दावा है",
-    "सरकारी नौकरी में हैं तो विभाग का अनापत्ति प्रमाणपत्र (NOC)",
-    "Photo वाला वही पहचान पत्र जो Form में लिखा है",
-    "हाल की 4 पासपोर्ट साइज़ Photo",
-    "सभी प्रमाणपत्र 22 जनवरी 2027 तक के बने होने चाहिए। Form की तारीख बढ़े तब भी यह तारीख नहीं बढ़ेगी"
+    "10th certificate (for the date of birth)",
+    "Education certificates and marksheets",
+    "Ph.D. certificate and research papers",
+    "Experience papers: appointment letter, proof of taking charge, salary slip/ITR",
+    "If your marks are in CGPA or grade, the formula to change them into percentage",
+    "Caste, residence and non-creamy-layer certificates (if they apply to you). For a married woman, these must be made with her father's name and address",
+    "EWS certificate, if you claim EWS",
+    "Disability certificate, if you claim it",
+    "No Objection Certificate (NOC) of your department if you have a government job",
+    "The same photo identity card that you wrote in the form",
+    "4 recent passport-size photos",
+    "All certificates must be made by 22 January 2027. Even if the date of the form is extended, this date will not move"
   ],
-  "body": "## Qualification\n- अपने विषय में Ph.D. और Graduation या PG में प्रथम श्रेणी (या बराबर)।\n- कुल कम से कम 6 शोध-पत्र, जो SCI जर्नल में या UGC/AICTE की मंज़ूर सूची वाले जर्नल में छपे हों।\n- पढ़ाने, शोध या उद्योग का कम से कम 8 साल का अनुभव, जिसमें 2 साल Ph.D. के बाद का हो। Notice के नोट के अनुसार पढ़ाने, शोध या उद्योग में सहायक प्राध्यापक के वेतन स्तर 10 वाले पद का अनुभव मान्य होगा। पहले की नौकरी और अनुभव पर AICTE के 2019 के नियम (Regulations) की कंडिका 2.25 की शर्तें भी लागू होंगी।\n\n## वेतन\nस्तर 13A1, शुरुआती वेतन ₹1,31,400।\n\n## ध्यान दें\nआयोग के Notice की \"कुल\" वाली लाइन में अनारक्षित पद 3 लिखे हैं, जबकि विषयों को जोड़ने पर 4 आते हैं। ऊपर की तालिका में हमने विषय वाली लाइनें जैसी हैं वैसी दी हैं। Form भरने से पहले आयोग की साइट पर शुद्धि-पत्र देख लें।",
-  "en": {
-    "title": "BPSC Associate Professor Recruitment 2026: 12 posts in Engineering Colleges, last date 22 January 2027",
-    "org": "Bihar Public Service Commission (BPSC)",
-    "lead": "The government engineering colleges of Bihar have 12 posts of Associate Professor in Physics, Chemistry and Mathematics. You need a Ph.D., at least 6 research papers and 8 years of experience. The form can be filled until 22 January 2027.",
-    "points": [
-      "Physics (Advt. 23/2026) has 5 posts: 2 unreserved, 1 SC, 1 EBC and 1 EWS. Chemistry (Advt. 24/2026) has 4: 1 unreserved, 1 SC, 1 EBC and 1 BC. Mathematics (Advt. 25/2026) has 3: 1 unreserved, 1 SC and 1 EBC. The SC, EBC and BC posts in Chemistry and Mathematics are backlog posts.",
-      "You need a Ph.D. in your own subject and a first class (or equivalent) at graduation or PG level. You also need at least 6 research papers in total, in SCI journals or in journals on the UGC or AICTE approved list.",
-      "You need at least 8 years of experience in teaching, research or industry, and 2 of these years must be after the Ph.D. A note in the notice says that experience in teaching, research or industry on a post at the Assistant Professor pay level (Level 10) will be valid. The conditions of clause 2.25 of the AICTE Regulations, 2019 also apply to earlier service and experience.",
-      "You must be at least 30 years old on 1 August 2026. There is no maximum age limit. The retirement age is 65 years.",
-      "The fee is ₹100 plus bank charge for candidates of every category. If you do not give an Aadhaar number, there is a separate biometric fee of ₹200. The fee is accepted only until 21 January 2027, one day before the last date of the form.",
-      "Education has 20 marks: M.Sc 10, B.Sc (Hons) 5 and Ph.D. 5. Research work has 60 marks: research papers 20, and 10 each for seminars, a sponsored research project, guiding M.Phil/M.E./M.Tech and guiding Ph.D. The interview has 20 marks, and five times as many candidates as posts are called for it.",
-      "On bpsconline.bihar.gov.in do the One Time Registration (OTR) through \"New user Registration\"; you need a working email and mobile number. Log in, complete the six steps of the profile and press Submit and Lock Profile; only then the list of advertisements appears. Choose your advertisement and pay the fee.",
-      "In the last step of the profile the photo is taken live by webcam. You must upload your signature in both Hindi and English: each file up to 20 KB, 150 to 220 pixels wide and 250 to 320 pixels high.",
-      "You must do the OTR again on the new portal even if you had registered on the old one. Do not make more than one OTR, as the form can be rejected. The notice has no provision to change your name, parents' names, date of birth, Aadhaar, mobile or email in the OTR later, so fill them in with care.",
-      "After the form is submitted it cannot be corrected. If there is a mistake you have to cancel it and fill in the form again, and the old fee does not come back. So check the whole profile before you pay.",
-      "Keep ready: 10th certificate for date of birth, education certificates and marksheets, Ph.D. certificate and research papers, experience papers (appointment letter, proof of taking charge, salary slip/ITR), the formula to change CGPA or grade into percentage, the same photo identity card as in the form, and 4 recent passport size photos. Those in a government job need an NOC from their department.",
-      "All certificates must be made by 22 January 2027, and this day does not move even if the form date is extended. Caste, residence and non-creamy layer certificates are needed where they apply; for a married woman they must be made with her father's name and address. EWS and disability certificates are needed if you claim them.",
-      "In the \"total\" line of the notice the unreserved posts are 3, but the subject lines add up to 4. The table on this page follows the subject lines as they are. Look for a corrigendum on the website of the Commission before you fill in the form. The pay is Level 13A1, starting at ₹1,31,400."
-    ]
-  },
+  "body": "## Qualification\n- A Ph.D. in your own subject and a first class (or equivalent) at graduation or PG level.\n- At least 6 research papers in total, published in SCI journals or in journals on the UGC/AICTE approved list.\n- At least 8 years of experience in teaching, research or industry, of which 2 years must be after the Ph.D. By a note in the notice, experience in teaching, research or industry on a post at the Assistant Professor pay level (Level 10) will be valid. The conditions of clause 2.25 of the AICTE Regulations, 2019 also apply to earlier service and experience.\n\n## Pay\nLevel 13A1, starting pay ₹1,31,400.\n\n## Please note\nIn the \"total\" line of the commission's notice the unreserved posts are 3, but the subject lines add up to 4. In the table above we have given the subject lines as they are. Before you fill in the form, look for a corrigendum on the commission's site.",
   "links": [
     {
       "kind": "apply",
@@ -150,19 +130,19 @@
     },
     {
       "kind": "notification",
-      "label": "पूरा विज्ञापन (PDF)",
+      "label": "Full advertisement (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-8o94lb.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "छोटी सूचना, तारीखों वाली (PDF)",
+      "label": "Short notice with the dates (PDF)",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-km30y5.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "BPSC की Website",
+      "label": "BPSC website",
       "url": "https://bpsc.bihar.gov.in/",
       "from": ""
     }
@@ -170,12 +150,12 @@
   "faq": [],
   "sources": [
     {
-      "name": "BPSC का पूरा विज्ञापन",
+      "name": "Full advertisement of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-8o94lb.pdf",
       "date": "2026-11-27"
     },
     {
-      "name": "BPSC की आवश्यक सूचना",
+      "name": "Important notice of BPSC",
       "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-km30y5.pdf",
       "date": "2026-11-27"
     }
@@ -186,7 +166,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "शोध-पत्र और अनुभव की शर्त Notice के शब्दों के हिसाब से साफ की।"
+      "text": "Made the condition about research papers and experience clear in the words of the notice."
     }
   ]
 }

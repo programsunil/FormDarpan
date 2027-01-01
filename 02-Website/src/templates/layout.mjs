@@ -1,4 +1,4 @@
-import { html, raw, dateHi, jsonForScript, langOf } from '../lib/util.mjs';
+import { html, raw, dateEn, jsonForScript, eachWord, keepAddresses } from '../lib/util.mjs';
 import { TYPES } from '../lib/taxonomy.mjs';
 import { icon, comingExams } from './parts.mjs';
 
@@ -13,26 +13,26 @@ const TABS = [
   ['/sabhi-bharti/', 'list', 'Jobs'],
   ['/admit-card/', 'card', 'Admit Card'],
   ['/result/', 'done', 'Result'],
-  ['/tools/', 'save', 'मेरी List'],
+  ['/tools/', 'save', 'My List'],
 ];
 const MORE = [
-  ['/sabhi-bharti/', 'सभी Jobs'],
+  ['/sabhi-bharti/', 'All Jobs'],
   ['/admit-card/', 'Admit Card'],
   ['/result/', 'Result'],
-  ['/search/', 'Search करें'],
-  ['/tools/', 'My List, मेरी List और Tools'],
+  ['/search/', 'Search'],
+  ['/tools/', 'My List and Tools'],
   ...['answer-key', 'admission', 'syllabus', 'yojana', 'service'].map((t) => [`/${TYPES[t].path}/`, TYPES[t].name]),
-  ['/last-date/', 'Last Date की List'],
+  ['/last-date/', 'Last Date List'],
   ['/exam-calendar/', 'Exam Calendar'],
-  ['/mere-liye/', 'Job Finder, मेरे लिए Jobs'],
+  ['/mere-liye/', 'Job Finder'],
   ['/tools/umar-calculator/', 'Age Calculator'],
-  ['/tools/photo-resize/', 'Photo Resize करें'],
-  ['/asli-site/', 'Website Check, असली या नकली'],
+  ['/tools/photo-resize/', 'Photo Resize'],
+  ['/asli-site/', 'Website Check'],
 ];
 
 /** The way back: shown on every inner page. */
 export const trail = (crumbs) =>
-  html`<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="/">Home</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>`;
+  html`<nav class="crumbs" aria-label="You are here"><a href="/">Home</a>${crumbs.map(([p, n], i) => (i === crumbs.length - 1 ? html` <span aria-hidden="true">›</span> <span aria-current="page">${n}</span>` : html` <span aria-hidden="true">›</span> <a href="${p}">${n}</a>`))}</nav>`;
 
 /** Only places where there is something to read: a kind without a single post is not offered. */
 const kindsOf = new WeakMap(),
@@ -51,48 +51,48 @@ export const moreLinks = (ctx) =>
 const at = (type) => `/${TYPES[type].path}/`;
 const GROUPS = [
   [
-    ['Find Jobs', 'नौकरी ढूँढें'],
+    ['Find Jobs', 'for you'],
     [
-      ['/mere-liye/', 'Job Finder', 'उम्र और पढ़ाई से'],
-      ['/last-date/', 'Last Date', 'पहले बंद होने वाले'],
-      ['/band-bharti/', 'Closed Jobs', 'बंद हो चुके Form'],
-      ['/search/', 'Search', 'Post या जिला लिखें'],
-      [at('admission'), 'Admission', 'दाखिले के Form'],
+      ['/mere-liye/', 'Job Finder', 'by age and schooling'],
+      ['/last-date/', 'Last Date', 'closing first'],
+      ['/band-bharti/', 'Closed Jobs', 'closed forms'],
+      ['/search/', 'Search', 'type a post or district'],
+      [at('admission'), 'Admission', 'forms for admission'],
     ],
   ],
   [
-    ['Exam', 'परीक्षा की तैयारी'],
+    ['Exam', 'get ready'],
     [
-      ['/exam-calendar/', 'Exam Calendar', 'कौन-सी परीक्षा कब'],
-      [at('syllabus'), 'Syllabus', 'क्या-क्या पढ़ना है'],
-      [at('answer-key'), 'Answer Key', 'सही जवाब मिलाएँ'],
+      ['/exam-calendar/', 'Exam Calendar', 'which exam is when'],
+      [at('syllabus'), 'Syllabus', 'what to study'],
+      [at('answer-key'), 'Answer Key', 'check your answers'],
     ],
   ],
   [
-    ['Tools', 'Form भरते समय काम के'],
+    ['Tools', 'help while you fill in a form'],
     [
-      ['/tools/umar-calculator/', 'Age Calculator', 'अपनी सही उम्र निकालें'],
-      ['/tools/photo-resize/', 'Photo Resize', 'Photo और Sign छोटा करें'],
-      ['/asli-site/', 'Website Check', 'असली है या नकली'],
-      [at('service'), 'Certificate', 'जाति, आय, निवास'],
-      [at('yojana'), 'Yojana', 'सरकारी योजनाएँ'],
+      ['/tools/umar-calculator/', 'Age Calculator', 'your exact age'],
+      ['/tools/photo-resize/', 'Photo Resize', 'make photo and sign smaller'],
+      ['/asli-site/', 'Website Check', 'real or fake'],
+      [at('service'), 'Certificate', 'caste, income, residence'],
+      [at('yojana'), 'Yojana', 'government schemes'],
     ],
   ],
   [
-    ['Help', 'मदद और भरोसा'],
+    ['Help', 'and trust'],
     [
-      ['/about/', 'About Us', 'हम कौन हैं'],
-      ['/privacy-policy/', 'Privacy Policy', 'आपकी जानकारी का क्या होता है'],
-      ['/contact/', 'Contact', 'गलती या शिकायत बताएँ'],
+      ['/about/', 'About Us', 'who we are'],
+      ['/privacy-policy/', 'Privacy Policy', 'what happens to your data'],
+      ['/contact/', 'Contact', 'report a mistake'],
     ],
   ],
 ];
 const menu = (ctx) => {
   const listed = new Set(MORE.map(([h]) => h)),
     there = new Set(moreLinks(ctx).map(([h]) => h));
-  return html`<div class="menu"><details><summary>Menu</summary><nav aria-label="और Pages, ऊपर वाला Menu"><div class="w">${GROUPS.map(([[en, hi], links]) => {
+  return html`<div class="menu"><details><summary>Menu</summary><nav aria-label="More pages, menu at the top"><div class="w">${GROUPS.map(([[en, hi], links]) => {
     const on = links.filter(([h]) => there.has(h) || !listed.has(h));
-    return on.length ? html`<section><p><b lang="en">${en}</b> <small>${hi}</small></p><ul>${on.map(([h, t, what]) => html`<li><a href="${h}"><b>${t}</b> <small>${what}</small></a></li>`)}</ul></section>` : '';
+    return on.length ? html`<section><p><b>${en}</b> <small>${hi}</small></p><ul>${on.map(([h, t, what]) => html`<li><a href="${h}"><b>${t}</b> <small>${what}</small></a></li>`)}</ul></section>` : '';
   })}</div></nav></details></div>`;
 };
 
@@ -106,20 +106,20 @@ const SOCIAL = {
   linkedin: 'LinkedIn',
 };
 
-const AD_NAMES = { postTop: 'तारीख और फीस के बाद', postMid: 'टेबल के बाद', postEnd: 'सवाल-जवाब के बाद' };
+const AD_NAMES = { postTop: 'after dates and fee', postMid: 'after the table', postEnd: 'after the questions' };
 /** An ad position, on post pages only. Off: nothing. Preview: a labelled grey box. Live: the AdSense unit with its space reserved. */
 export function adSlot(ctx, id) {
   const { ads } = ctx.site;
   if (ads.mode === 'preview')
-    return html`<aside class="ad ad-demo" aria-label="विज्ञापन की जगह"><span>विज्ञापन की जगह: ${AD_NAMES[id]}</span></aside>`;
+    return html`<aside class="ad ad-demo" aria-label="Place for an ad"><span>Place for an ad: ${AD_NAMES[id]}</span></aside>`;
   if (ads.mode !== 'live' || !ads.client || !ads.slots?.[id]) return '';
   // Fixed sizes come from style.css. Age treatment 2 asks Google for ads that are fit for teenagers.
-  return html`<aside class="ad" aria-label="विज्ञापन"><small>विज्ञापन</small><ins class="adsbygoogle" data-ad-client="${ads.client}" data-ad-slot="${ads.slots[id]}" data-tag-for-age-treatment="2"></ins></aside>`;
+  return html`<aside class="ad" aria-label="Advertisement"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="${ads.client}" data-ad-slot="${ads.slots[id]}" data-tag-for-age-treatment="2"></ins></aside>`;
 }
 
-/** The dark band on top of an inner page: the way back, the name of the page, one line about it in Hindi and the same in English. */
-export const band = (h1, sub = '', crumbs = [], en = '') =>
-  html`<div class="ph"><div class="w">${crumbs.length ? trail(crumbs) : ''}<h1${langOf(String(h1))}>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}${en ? html`<p lang="en">${en}</p>` : ''}</div></div>`;
+/** The dark band on top of an inner page: the way back, the name of the page, one line about it. */
+export const band = (h1, sub = '', crumbs = []) =>
+  html`<div class="ph"><div class="w">${crumbs.length ? trail(crumbs) : ''}<h1>${h1}</h1>${sub ? html`<p>${sub}</p>` : ''}</div></div>`;
 
 export function layout(
   ctx,
@@ -150,12 +150,13 @@ export function layout(
       ]
     : [];
   const adsLive = ads && site.ads.mode === 'live' && site.ads.client && String(body).includes('class="adsbygoogle"'); // no ad on the page, no ad company on the page
+  title = eachWord(title);
   const fullTitle = path === '/' || [...title].length > 55 ? title : `${title} | ${site.name}`; // a long title needs its room for itself
   // A page that counts days says in its foot on which day it was made: app.js and lookup.js never count from an earlier one, whatever the clock of the phone says.
   const counts = path === '/' || / data-(?:end|to|left|big|ics|on|src)="/.test(String(body));
   return (
     '<!doctype html>\n' +
-    html`<html lang="hi">
+    html`<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -175,7 +176,7 @@ ${
 <meta property="og:image" content="${abs('/og.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="hi_IN">
+<meta property="og:locale" content="en_IN">
 ${modified ? html`<meta property="article:modified_time" content="${modified}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#47102f">
@@ -200,21 +201,20 @@ ${site.cloudflareAnalyticsToken ? html`<script defer src="https://static.cloudfl
 ${[...ld, ...crumbLd].map((o) => html`<script type="application/ld+json">${raw(jsonForScript(o))}</script>\n`)}
 </head>
 <body class="${cls}${ads && site.ads.mode !== 'off' ? ' has-ads' : ''}">
-<a class="skip" href="#main">सीधे जानकारी पर जाएँ</a>
+<a class="skip" href="#main">Skip to the information</a>
 <header class="top"><div class="w">
 <a class="brand" href="/">${mark}<span>${site.name}</span></a>
-<nav class="tabs" aria-label="मुख्य मेनू">${TABS.map(([h, i, t]) => html`<a href="${h}"${(h === '/' ? path === '/' : h === '/tools/' ? path === h : path.startsWith(h)) ? raw(' aria-current="page"') : ''}>${icon(i)}<span>${t}</span></a>`)}</nav>
-<p class="notgov">निजी वेबसाइट, <b>सरकारी नहीं</b> <i lang="en">Private, not government</i></p>
+<nav class="tabs" aria-label="Main menu">${TABS.map(([h, i, t]) => html`<a href="${h}"${(h === '/' ? path === '/' : h === '/tools/' ? path === h : path.startsWith(h)) ? raw(' aria-current="page"') : ''}>${icon(i)}<span>${t}</span></a>`)}</nav>
+<p class="notgov">Private website, <b>not government</b></p>
 ${menu(ctx)}
 </div></header>
 <main id="main">
-${body}
+${raw(keepAddresses(String(body)))}
 </main>
-<p class="vh" id="said" role="status"${ctx.remarks && String(body).includes('class="rows"') ? raw(` data-en="${ctx.remarks}"`) : ''}></p>
+<p class="vh" id="said" role="status"></p>
 <footer class="foot"><div class="w">
-<div><p><b>यह सरकारी वेबसाइट नहीं है।</b> ${site.name} एक निजी सूचना सेवा है। किसी सरकार, आयोग या बोर्ड से हमारा कोई संबंध नहीं है। हम सरकारी Notice पढ़कर Last Date, Posts और Qualification लिखते हैं और उसी Notice का Link देते हैं।</p>
-<p lang="en">${site.nameEn} is a private website, not a government website. Dates can change, so compare with the official notice before you apply. Fill in the form and pay the fee only on the official website.</p>
-<p>तारीख बदल सकती है। Form और Fee हमेशा सरकारी Website पर ही भरें, और भरने से पहले Notice एक बार ज़रूर मिला लें।</p>
+<div><p><b>This is not a government website.</b> ${site.name} is a private information service. It has no connection with any government, commission or board. We read official notices, write down the Last Date, posts and qualification, and link to the same notice.</p>
+<p>Dates can change, so compare with the official notice before you apply. Fill in the form and pay the fee only on the official website.</p>
 ${
   Object.entries(site.social).some(([, u]) => u)
     ? html`<p>${Object.entries(site.social)
@@ -222,10 +222,10 @@ ${
         .map(([k, u]) => html`<a href="${u}" rel="noopener me" target="_blank">${SOCIAL[k]}</a> `)}</p>`
     : ''
 }</div>
-<nav aria-label="और Pages"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
-<nav aria-label="हमारे बारे में और नियम"><ul>
-<li><a href="/about/">About Us</a></li><li><a href="/editorial-policy/">How We Check, जाँच का तरीका</a></li><li><a href="/correction-policy/">Corrections, गलती सुधार नीति</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact और शिकायत</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookie और विज्ञापन नीति</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">Terms और शर्तें</a></li><li><a href="/copyright/">Copyright, हटाने का अनुरोध</a></li><li><a href="/accessibility/">Accessibility, सबके लिए आसान</a></li><li><a href="/advertise/">Advertise, विज्ञापन दें</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
-<p class="end">© ${ctx.year} ${site.name} (${site.nameEn})${counts ? html`. यह Page <time datetime="${ctx.today}">${dateHi(ctx.today)}</time> को बना।` : ''}</p>
+<nav aria-label="More pages"><ul>${moreLinks(ctx).map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav>
+<nav aria-label="About us and rules"><ul>
+<li><a href="/about/">About Us</a></li><li><a href="/editorial-policy/">How We Check</a></li><li><a href="/correction-policy/">Corrections</a></li><li><a href="/contact/"${site.email.includes('CHANGE-ME') ? '' : html` data-mail="${site.email}"`}>Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookies-and-ads/">Cookies and Ads</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/terms/">Terms</a></li><li><a href="/copyright/">Copyright</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
+<p class="end">© ${ctx.year} ${site.name}${counts ? html`. This page was made on <time datetime="${ctx.today}">${dateEn(ctx.today)}</time>.` : ''}</p>
 </div></footer>
 </body>
 </html>`

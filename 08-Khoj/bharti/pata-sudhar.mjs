@@ -9,28 +9,28 @@ const S = (h) => `https://${h}.samarth.edu.in/`, SAMARTH = {
   'gauhati-univ-teaching-associate-pool-2027': 'gauhatirec', 'sit-wb-team-lead-expert-2026': 'isicalnt', 'iiit-sonepat-deputy-registrar-2027': 'iiitsonepatnt', 'central-university-of-punjab-ldc-udc-2026': 'cupnt', 'jammu-univ-uiet-kathua-2026': 'jammurec',
   'cluster-univ-jammu-registrar-2026': 'clujammurec', 'rpcau-kvk-sms-42-2027': 'rpcauagrirec', 'doon-univ-assistant-professor-2026': 'doonuniversityrec', 'doon-univ-associate-professor-2026': 'doonuniversityrec', 'doon-univ-professor-udm-2026': 'doonuniversityrec',
   'iiit-lucknow-faculty-2026': 'iiitlnt', 'iiit-lucknow-non-teaching-2026': 'iiitlnt', 'central-university-of-rajasthan-sports-coach-2026': 'curajnt' };
-const END = /\s*(?:ऑनलाइन )?फॉर्म का पता नोटिस में है।?\s*$/, cut = (n) => n.replace(END, '').trim(), log = [];
+const END = /\s*The (?:online )?[Ff]orm address is in the notice\.?\s*$/, cut = (n) => n.replace(END, '').trim(), log = [];
 const put = (id, x) => { const v = by.get(id); if (!v) throw new Error('no row ' + id); const old = { apply: v.apply, note: v.note, mode: v.mode }; Object.assign(v, x, { checkedOn: today }); if (v.note.length > 220) throw new Error(`${id}: note too long ${v.note.length}`); log.push([id, old, x]); };
 for (const [id, h] of Object.entries(SAMARTH)) { const v = by.get(id); if (!END.test(v.note)) throw new Error(id + ' ends differently: ' + v.note); put(id, { apply: S(h), note: cut(v.note) }); }
-const more = (id, t) => { const v = by.get(id); put(id, { note: `${cut(v.note).replace(/[।.;\s]*$/, '')}। ${t}` }); };
-more('central-university-of-rajasthan-sports-coach-2026', 'मूल विज्ञापन curaj.ac.in के Recruitment पेज पर है।');
-for (const k of ['professor', 'assistant-professor-grade-i']) more(`svnit-surat-${k}-2026`, 'मूल विज्ञापन svnit.ac.in के Career पेज पर है।');
-put('aiims-nagpur-technologist-technical-officer-2026', { apply: 'https://aiimsnagpur.edu.in/recruitment', note: cut(by.get('aiims-nagpur-technologist-technical-officer-2026').note).replace(/।$/, '') + '। गूगल फॉर्म का लिंक AIIMS के Recruitment पेज पर इसी विज्ञापन के सामने है।' });
-put('ttd-catering-officer-2026', { note: '30 दिसंबर शाम 6 बजे तक। सिर्फ हिंदू धर्म मानने वाले आवेदन कर सकते हैं। होटल मैनेजमेंट/कैटरिंग की पढ़ाई और कम से कम 3 साल का अनुभव चाहिए; काम 3 साल के ठेके पर। फॉर्म TTD की साइट www.tirumala.org से भरना है।' });
-put('itpo-assistant-steno-2026', { note: 'सिर्फ वे जो SSC की JE, CGL या स्टेनो (ग्रेड C) 2024 परीक्षा में बैठे पर चुने नहीं गए; आर्किटेक्चर पद के लिए GATE। उम्र 27-28 साल तक। ITPO की सूचनाओं में फॉर्म के पोर्टल का पता नहीं छपा; भरने से पहले ITPO से पूछ लें।' });
-put('gmdc-pwbd-special-drive-2027', { note: 'केवल 40% या उससे ज़्यादा दिव्यांगता वाले उम्मीदवार; 10वीं और 12वीं वाले पदों में ITI या वाहन लाइसेंस जैसी शर्तें भी हैं। फॉर्म www.gmdcltd.com के Career Opportunities पेज से।' });
-put('sha-kerala-assistant-medical-auditor-2027', { note: '17 में से 9 पद केरल में पंजीकृत बी.एससी. नर्सिंग वालों के लिए। हर पद पर अनुभव चाहिए। कागज गूगल फॉर्म से जमा होंगे, डाक से नहीं; नोटिस में फॉर्म का पता नहीं छपा, arogyakeralam.gov.in पर देखें।' });
-put('aniims-tarang-ai-project-staff-2026', { mode: 'offline', note: 'एक पद 10वीं के साथ कंप्यूटर डिप्लोमा या आईटीआई और 2 साल के अनुभव वालों के लिए है। नोटिस के साथ लगा फॉर्म ही मान्य है, पर भेजने का तरीका या पता नोटिस में नहीं लिखा; पहले ANIIMS के दफ्तर से पूछ लें।' });
-put('aiims-delhi-project-research-scientist-ii-2026', { note: 'ऑक्यूपेशनल थेरेपी (न्यूरोलॉजी) में पीजी के साथ 3 साल का शोध अनुभव या पीएचडी चाहिए। 31 दिसंबर सुबह 10 बजे तक दो काम ज़रूरी: नोटिस के QR कोड से फॉर्म भरना और सीवी ईमेल से भेजना।' });
-const dom = JSON.parse(readFileSync(D, 'utf8')), S2 = { domain: 'samarth.edu.in', note: 'समर्थ पोर्टल (शिक्षा मंत्रालय की NMEICT योजना), जिस पर विश्वविद्यालय और NIT अपने फॉर्म भरवाते हैं; svnit.ac.in, jammuuniversity.ac.in और clujammu.ac.in पर इसका लिंक मिला', addedOn: today };
+const more = (id, t) => { const v = by.get(id); put(id, { note: `${cut(v.note).replace(/[.;\s]*$/, '')}. ${t}` }); };
+more('central-university-of-rajasthan-sports-coach-2026', 'The original advertisement is on the Recruitment page of curaj.ac.in.');
+for (const k of ['professor', 'assistant-professor-grade-i']) more(`svnit-surat-${k}-2026`, 'The original advertisement is on the Career page of svnit.ac.in.');
+put('aiims-nagpur-technologist-technical-officer-2026', { apply: 'https://aiimsnagpur.edu.in/recruitment', note: cut(by.get('aiims-nagpur-technologist-technical-officer-2026').note).replace(/\.$/, '') + '. The link of the Google form is on the Recruitment page of AIIMS, against this advertisement.' });
+put('ttd-catering-officer-2026', { note: 'Until 30 December, 6 pm. Only people who follow the Hindu religion can apply. Studies in hotel management or catering and at least 3 years of experience are needed; the work is on a contract for 3 years. Fill the Form from the TTD site www.tirumala.org.' });
+put('itpo-assistant-steno-2026', { note: 'Only those who sat the SSC JE, CGL or Steno (Grade C) 2024 exam but were not selected; GATE for the architecture post. Age up to 27-28 years. The address of the Form portal is not printed in the ITPO notices; ask ITPO before you fill it.' });
+put('gmdc-pwbd-special-drive-2027', { note: 'Only candidates with 40% or more disability; the posts for 10th and 12th pass also have conditions such as ITI or a vehicle licence. Form from the Career Opportunities page of www.gmdcltd.com.' });
+put('sha-kerala-assistant-medical-auditor-2027', { note: '9 of the 17 posts are for B.Sc. Nursing holders registered in Kerala. Every post needs experience. Papers are to be given through Google Form, not by post; the Form address is not printed in the notice, see arogyakeralam.gov.in.' });
+put('aniims-tarang-ai-project-staff-2026', { mode: 'offline', note: 'One post is for those who have 10th with a computer diploma or ITI and 2 years of experience. Only the Form attached to the notice is valid, but the notice does not say how or where to send it; ask the ANIIMS office first.' });
+put('aiims-delhi-project-research-scientist-ii-2026', { note: 'A PG in occupational therapy (neurology) with 3 years of research experience, or a PhD, is needed. Two things are required by 31 December, 10 am: fill the Form from the QR code in the notice and send the CV by e-mail.' });
+const dom = JSON.parse(readFileSync(D, 'utf8')), S2 = { domain: 'samarth.edu.in', note: 'Samarth portal (the NMEICT scheme of the Ministry of Education), on which universities and NITs take their Forms; its link was found on svnit.ac.in, jammuuniversity.ac.in and clujammu.ac.in', addedOn: today };
 if (!dom.domains.some((d) => d.domain === S2.domain)) { dom.domains.push(S2); dom.domains.sort((a, b) => (a.domain < b.domain ? -1 : 1)); }
 const post = JSON.parse(readFileSync(P, 'utf8')); // BPSC: the notice, page 2 (5), page 3 (B note, note ii, C note i)
-const f = post.faq[0]; if (!f.a.includes('मुख्य परीक्षा लिखकर')) throw new Error('faq changed already');
-f.a = f.a.replace(/ मुख्य परीक्षा लिखकर जवाब देने वाली \(विषयनिष्ठ\) होगी।/, '');
-post.faq.push({ q: 'मुख्य परीक्षा में सवाल कैसे होंगे?', a: 'नोटिस में मुख्य परीक्षा को विषयनिष्ठ (लिखकर जवाब देने वाली) बताया गया है। पर कला वाले दोनों पेपरों में, यानी "कला का इतिहास और बिहार की कला परंपरा" और "कला प्रबंधन" में, चार तरह के सवाल होंगे: वस्तुनिष्ठ, छोटे जवाब वाले, लंबे जवाब वाले और एक निबंध।' });
-const i = post.selection.indexOf('मुख्य परीक्षा (ऊपर की तालिका)'); if (i < 0) throw new Error('selection changed already');
-post.selection[i] = 'मुख्य परीक्षा (ऊपर की तालिका)। इसमें भी वही कम से कम अंक ज़रूरी हैं जो प्रारंभिक परीक्षा में: सामान्य 40%, BC 36.5%, EBC 34%, SC/ST, महिला और दिव्यांग 32%।';
-post.selection[i + 1] = 'साक्षात्कार: 100 अंक। मुख्य परीक्षा के अंकों से, पदों के ढाई गुना उम्मीदवार बुलाए जाएँगे।'; post.updatedOn = today;
+const f = post.faq[0]; if (!f.a.includes('main exam will be descriptive')) throw new Error('faq changed already');
+f.a = f.a.replace(/ The main exam will be descriptive \(written answers\)\./, '');
+post.faq.push({ q: 'What kind of questions will the main exam have?', a: 'The notice says the main exam is descriptive (written answers). But in both art papers, that is “History of Art and the Art Tradition of Bihar” and “Art Management”, there will be four kinds of questions: objective, short answer, long answer and one essay.' });
+const i = post.selection.indexOf('Main exam (table above)'); if (i < 0) throw new Error('selection changed already');
+post.selection[i] = 'Main exam (table above). The same minimum marks as in the preliminary exam are required here too: General 40%, BC 36.5%, EBC 34%, SC/ST, women and persons with disabilities 32%.';
+post.selection[i + 1] = 'Interview: 100 marks. Candidates numbering two and a half times the posts will be called on the basis of main exam marks.'; post.updatedOn = today;
 list.updatedOn = today;
 for (const [id, o, x] of log) console.log(id, '\n   ', o.apply || '-', '|', o.note.slice(-70), '\n  =>', x.apply ?? '', '|', x.note.slice(-110));
 console.log(log.length, 'changes');

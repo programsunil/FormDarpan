@@ -1,28 +1,28 @@
-# Exam Calendar: तारीख जोड़ना, बदलना, हटाना
+# Exam Calendar: Adding, Changing, Removing A Date
 
-साइट का [Exam Calendar](../02-Website/src/templates/pages.mjs) वाला पेज `/exam-calendar/` दो जगह से बनता है:
+The [Exam Calendar](../02-Website/src/templates/pages.mjs) Page `/exam-calendar/` Of The Site Is Made From Two Places:
 
-1. आपकी छपी पोस्ट, जिनमें **Exam** की तारीख भरी है। ये अपने आप आती हैं।
-2. एक फाइल: `02-Website\content\exams.json`। इसमें बाकी परीक्षाएँ हैं, हर एक सरकारी नोटिस के लिंक के साथ।
+1. Your Published Posts In Which The **Exam** Date Is Filled. These Come By Themselves.
+2. One File: `02-Website\content\exams.json`. It Has The Other Exams, Each With The Link Of The Government Notice.
 
-बीती हुई परीक्षा अपने आप हट जाती है। कुछ करना नहीं पड़ता।
+A Past Exam Is Removed By Itself. Nothing Has To Be Done.
 
-## कोई तारीख बदल गई
+## Some Date Changed
 
-सबसे आसान: मुझे नोटिस का लिंक दें और लिखें "Exam Calendar में यह तारीख बदलो"। मैं नोटिस से मिलाकर बदलूँगा।
+Easiest: Give Me The Link Of The Notice And Write "Change This Date In The Exam Calendar". I Will Check It Against The Notice And Change It.
 
-खुद बदलनी हो तो:
+If You Want To Change It Yourself:
 
-1. [ ] `exams.json` पर दायाँ बटन दबाएँ, **Open with → Notepad**।
-2. [ ] **Ctrl+F** से परीक्षा का नाम खोजें।
-3. [ ] सिर्फ `"from"` (पहला दिन) और `"to"` (आखिरी दिन) की तारीख बदलें। लिखने का तरीका `2027-02-10`, यानी साल-महीना-दिन। सिर्फ महीना पता हो तो `2027-02`। परीक्षा कई दिन चलेगी पर आखिरी दिन अभी नहीं आया, तो `"from"` में पहला दिन और `"to"` में सिर्फ महीना लिखें: `"to": "2027-03"`। तब Calendar में "से शुरू" लिखा आता है और लाइन उस महीने के आखिर तक रहती है।
-4. [ ] `"notice"` में नए नोटिस का पता और `"checkedOn"` में आज की तारीख लिखें।
-5. [ ] सेव करें और पैनल में **साइट बनाएँ** दबाएँ।
+1. [ ] Right Click `exams.json`, **Open With → Notepad**.
+2. [ ] Search The Exam Name With **Ctrl+F**.
+3. [ ] Change Only The Date Of `"from"` (First Day) And `"to"` (Last Day). The Way To Write Is `2027-02-10`, That Is Year-Month-Day. If Only The Month Is Known, `2027-02`. If The Exam Will Run Many Days But The Last Day Has Not Come Yet, Write The First Day In `"from"` And Only The Month In `"to"`: `"to": "2027-03"`. Then "Starts" Is Written In The Calendar And The Line Stays Till The End Of That Month.
+4. [ ] Write The Address Of The New Notice In `"notice"` And Today's Date In `"checkedOn"`.
+5. [ ] Save And Press **Build Site** In The Panel.
 
-## "exams.json में गलत लाइनें" लिखा आया, साइट नहीं बन रही
+## "Wrong Lines In exams.json" Came, The Site Is Not Being Made
 
-गलत तारीख पाठक की परीक्षा छुड़वा सकती है, इसलिए एक भी गलत लाइन पर साइट रुक जाती है। संदेश में परीक्षा का नाम और गलती लिखी होती है।
+A Wrong Date Can Make A Reader Miss The Exam, So The Site Stops On Even One Wrong Line. The Message Has The Name Of The Exam And The Mistake.
 
-- **"सरकारी पता या जाँची हुई सूची में नहीं है":** आपने उस साइट को पैनल की "जाँची हुई साइट" सूची से हटाया है, या पुराना बैकअप लगाया है। साइट को सूची में वापस जोड़ें।
-- **कुछ और:** वह लाइन `{` से `},` तक पूरी मिटा दें, या `5-backup-wapas-layen.bat` से कल का बैकअप लगाएँ।
-- समझ न आए तो संदेश की तस्वीर मुझे भेजें।
+- **"Not A Government Address Or Not In The Checked List":** You Removed That Site From The Panel's "Checked Sites" List, Or Put Back An Old Backup. Add The Site Back To The List.
+- **Something Else:** Erase That Whole Line From `{` To `},`, Or Put Back Yesterday's Backup With `5-backup-wapas-layen.bat`.
+- If You Do Not Understand, Send Me A Picture Of The Message.

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay, lastKey } from './src/lib/util.mjs';
-import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, QUAL_EN, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
+import { TYPES, STATES, QUAL_NAME, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
 import { loadVacancies, openVacancies, closedVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
 import { loadExams, openExams, examLines } from './src/lib/exams.mjs';
@@ -15,7 +15,7 @@ import { homePage, lastDatePage } from './src/templates/home.mjs';
 import { postPage } from './src/templates/post.mjs';
 import { listPages } from './src/templates/list.mjs';
 import { vacancyPages, closedPage, SHUT, eligible, EDU } from './src/templates/vacancies.mjs';
-import { packed, duo, stateText, stateOf } from './src/templates/parts.mjs';
+import { packed, duo, stateText } from './src/templates/parts.mjs';
 import * as pages from './src/templates/pages.mjs';
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -50,25 +50,25 @@ export function build({
       .filter(([, v]) => hasPlaceholder(v))
       .map(([k]) => k)
       .join(', ');
-    if (production) throw new Error(`site.config.json में ये चीजें अभी भरी नहीं हैं: ${missing}`);
-    warnings.push(`लाइव करने से पहले site.config.json में भरें: ${missing}`);
+    if (production) throw new Error(`These are not filled in yet in site.config.json: ${missing}`);
+    warnings.push(`Fill in site.config.json before going live: ${missing}`);
   }
   if (production) {
-    const empty = ['name', 'nameEn', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail'].filter(
+    const empty = ['name', 'ownerName', 'city', 'email', 'grievanceEmail', 'securityEmail'].filter(
       (k) => !String(site[k] ?? '').trim(),
     );
-    if (empty.length) throw new Error(`site.config.json में ये खाली हैं: ${empty.join(', ')}। एडमिन की सेटिंग में भरें`);
+    if (empty.length) throw new Error(`These are empty in site.config.json: ${empty.join(', ')}. Fill them in under Settings in the panel`);
   }
   const adsOn = site.ads.mode === 'live';
   if ((adsPreview || adsOn) && !production) site.ads.mode = 'preview'; // on this computer only empty boxes: looking at one's own ads can cost the AdSense account
   if (production && site.ads.mode === 'preview')
-    throw new Error('ads.mode "preview" सिर्फ देखने के लिए है; लाइव साइट के लिए "off" या "live" रखें');
-  if (adsOn && !/^ca-pub-\d{16}$/.test(site.ads.client)) throw new Error('ads.client "ca-pub-" और 16 अंकों का होना चाहिए');
+    throw new Error('ads.mode "preview" is only for looking; for the live site keep "off" or "live" ');
+  if (adsOn && !/^ca-pub-\d{16}$/.test(site.ads.client)) throw new Error('ads.client "ca-pub-" with 16 digits');
   const base = hasPlaceholder(site.url) ? 'http://127.0.0.1:4701' : new URL(site.url).origin;
   if (production)
-    for (const v of [site.name, site.nameEn, new URL(base).hostname])
-      if (nameProblem(v)) throw new Error(`वेबसाइट का नाम बदलें: ${nameProblem(v)}`);
-  if (production && !base.startsWith('https://')) throw new Error('site.config.json में url https:// से शुरू होना चाहिए');
+    for (const v of [site.name, new URL(base).hostname])
+      if (nameProblem(v)) throw new Error(`Change the name of the website: ${nameProblem(v)}`);
+  if (production && !base.startsWith('https://')) throw new Error('url in site.config.json must begin with https://');
 
   if (production) {
     // The site is made only from our own code. Other people's packages are the usual way in for attackers.
@@ -77,7 +77,7 @@ export function build({
       ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].some((k) => Object.keys(pk[k] || {}).length) ||
       existsSync(join(root, 'node_modules'))
     )
-      throw new Error('बाहर का कोड (npm package या node_modules) मिला। लाइव साइट सिर्फ अपने कोड से बनती है; पहले उसे हटाएँ');
+      throw new Error('Code from outside (an npm package or node_modules) was found. The live site is made only from our own code; remove it first');
   }
 
   // Posts: published ones must pass every check, drafts are left out.
@@ -85,14 +85,14 @@ export function build({
   const all =
     source ??
     loadPosts(join(root, 'content', 'posts'), null, (slug, gone, draft) => {
-      if (draft) return warnings.push(`ड्राफ्ट ${slug}: छापने से पहले ठीक करें: ${gone.join('; ')}`);
-      throw new Error(`${slug}: यह पोस्ट में पूरा नहीं दिखेगा, इसलिए साइट नहीं बनी। पैनल में छोटा करें: ${gone.join('; ')}`);
+      if (draft) return warnings.push(`Draft ${slug}: correct before publishing: ${gone.join('; ')}`);
+      throw new Error(`${slug}: this would not be shown completely in the post, so the site was not built. Shorten it in the panel: ${gone.join('; ')}`);
     });
   const posts = [];
   for (const p of all) {
     if (p.status !== 'published') continue;
     if (p.sample && production) {
-      warnings.push(`${p.slug}: नमूना पोस्ट लाइव साइट में नहीं डाली गई`);
+      warnings.push(`${p.slug}: the sample post was left out of the live site`);
       continue;
     }
     const r = checkPost(p, { today, listed });
@@ -102,7 +102,7 @@ export function build({
   }
   posts.sort(byNewest);
   // The list of all open vacancies: the short rows and our own full posts together.
-  const known = vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json'), (id, gone) => warnings.push(`भर्ती सूची, ${id}: पूरा नहीं दिखेगा: ${gone.join('; ')}`));
+  const known = vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json'), (id, gone) => warnings.push(`Job list, ${id}: would not be shown completely: ${gone.join('; ')}`));
   const open = openVacancies(known, {
     today,
     listed,
@@ -114,11 +114,11 @@ export function build({
     closed = closedVacancies(known, { today, listed }).filter((r) => !(production && strict && ask(r.notice, r.apply)));
   if (waiting.length)
     warnings.push(
-      `${waiting.length} भर्तियाँ ऐसी सरकारी साइटों की हैं जो लिंक लगाने से पहले पूछने को कहती हैं। ${strict ? 'इजाज़त आने तक वे लाइव साइट पर नहीं जातीं' : 'सेटिंग के हिसाब से वे लाइव साइट पर भी दिखेंगी'} (05-Legal/05-link-ki-anumati.md)`,
+      `${waiting.length} jobs belong to government sites that ask to be asked before a link. ${strict ? 'They do not go on the live site until there is permission' : 'According to the settings they are shown on the live site too'} (05-Legal/05-link-ki-anumati.md)`,
     );
   for (const p of posts) {
     const h = ask(...[...p.links, ...p.sources].map((l) => l.url));
-    if (h) warnings.push(`${p.slug}: ${h} लिंक लगाने से पहले पूछने को कहती है`);
+    if (h) warnings.push(`${p.slug}: ${h} asks to be asked before a link`);
   }
   const rows = withPosts(
     production && strict ? open.filter((r) => !waiting.includes(r)) : open,
@@ -131,12 +131,12 @@ export function build({
     held = dates.filter((e) => ask(e.notice));
   if (held.length)
     warnings.push(
-      `Exam Calendar की ${held.length} लाइनों का नोटिस ऐसी सरकारी साइटों पर है जो लिंक लगाने से पहले पूछने को कहती हैं (${held
+      `The notices of ${held.length} lines of the Exam Calendar are on government sites that ask to be asked before a link (${held
         .map((e) => e.id)
         .slice(0, 5)
         .join(
           ', ',
-        )}${held.length > 5 ? ' ...' : ''})। ${strict ? 'इजाज़त आने तक वे लाइव साइट पर नहीं जातीं' : 'सेटिंग के हिसाब से वे लाइव साइट पर भी दिखेंगी'}`,
+        )}${held.length > 5 ? ' ...' : ''}). ${strict ? 'They do not go on the live site until there is permission' : 'According to the settings they are shown on the live site too'}`,
     );
   const calendar = examLines(production && strict ? dates.filter((e) => !held.includes(e)) : dates, posts, today, (m) => warnings.push(m));
 
@@ -146,8 +146,8 @@ export function build({
   let count = 0;
   const put = (path, body) => {
     const p = path.replace(/^\//, '');
-    if (!p || p.split('/').includes('..')) throw new Error('गलत पता: ' + path);
-    if (files.has(p)) throw new Error(`एक ही पते पर दो पेज: ${path}`);
+    if (!p || p.split('/').includes('..')) throw new Error('Wrong address: ' + path);
+    if (files.has(p)) throw new Error(`Two pages at one address: ${path}`);
     files.set(p, Buffer.isBuffer(body) ? body : Buffer.from(body, 'utf8'));
   };
   const page = (path, body, { sitemap = true, mod = '' } = {}) => {
@@ -159,7 +159,7 @@ export function build({
   // Scripts and styles get a fingerprint in their name, so browsers can keep them for a year.
   const names = {};
   for (const f of readdirSync(join(root, 'src', 'assets'))) {
-    if (!/^[a-z-]+\.(js|css)$/.test(f)) throw new Error(`src/assets/${f}: इस फोल्डर की हर फाइल सबको दिखती है। यहाँ सिर्फ .js और .css रखें`);
+    if (!/^[a-z-]+\.(js|css)$/.test(f)) throw new Error(`src/assets/${f}: everybody can see every file of this folder. Keep only .js and .css here`);
     // Remarks on lines of their own are for us, not for a reader's phone: 2 KB less. A remark with something behind it on its line stays.
     const raw = readFileSync(join(root, 'src', 'assets', f)),
       body = Buffer.from(raw.toString('utf8').replace(f.endsWith('.css') ? /^\/\*(?:(?!\*\/)[\s\S])*\*\/[ \t]*\r?\n/gm : /^[ \t]*(?:\/\/[^\r\n]*|\/\*\*(?:(?!\*\/)[^\r\n])*\*\/)[ \t]*\r?\n/gm, ''));
@@ -174,11 +174,6 @@ export function build({
   const pack = Buffer.from(JSON.stringify(toColumns(rows.map((r) => packed(r, today)))), 'utf8'),
     data = `/assets/bharti.${createHash('sha256').update(pack).digest('hex').slice(0, 10)}.json`;
   put(data.slice(1), pack);
-  // The remarks in English, by the id of the row: fetched only when somebody opens a vacancy, so the lists do not get heavier.
-  const said = Object.fromEntries(rows.filter((r) => r.note && r.noteEn && !r.page).map((r) => [r.id, r.noteEn])),
-    sentences = Buffer.from(JSON.stringify(said), 'utf8'),
-    remarks = Object.keys(said).length ? `/assets/shart.${createHash('sha256').update(sentences).digest('hex').slice(0, 10)}.json` : '';
-  if (remarks) put(remarks.slice(1), sentences);
   const groups = { state: {}, qual: {}, exam: {} };
   for (const p of posts) {
     (groups.state[p.state] ??= []).push(p);
@@ -203,7 +198,6 @@ export function build({
     closed,
     exams: calendar,
     data,
-    remarks,
     biggest,
     groups,
     today,
@@ -237,43 +231,38 @@ export function build({
     }
     page(`/${p.slug}/`, body, { mod: p.updatedOn || p.createdOn });
   }
-  // What each kind of post is called: [title for search engines after the year, the Hindi half of the heading, description].
+  // What each kind of post is called: [title for search engines after the year, the smaller words of the heading, description].
   const KIND_WORDS = {
     job: [
-      'नई सरकारी भर्ती और Online Form',
-      'नई सरकारी भर्ती',
-      'नई सरकारी भर्ती की List: Total Posts, Qualification और Last Date, सीधे सरकारी Notice के Link के साथ।',
+      'New Government Jobs and Online Forms',
+      'new government jobs',
+      'New government jobs: total posts, qualification and Last Date, each with a direct link to the official notice.',
     ],
     'admit-card': [
-      'एडमिट कार्ड Download और Exam Date',
-      'और परीक्षा की तारीख',
-      'नए Admit Card, Exam Date और Download का सरकारी Link, हर सूचना Notice से मिलाई हुई।',
+      'Admit Card Download and Exam Dates',
+      'and exam dates',
+      'New admit cards, exam dates and the official download links, each compared with the notice.',
     ],
     result: [
-      'सरकारी परीक्षा का रिजल्ट और Cut Off',
-      'रिजल्ट और कटऑफ',
-      'सरकारी परीक्षाओं के नए Result, Cut Off और आगे का तरीका, सरकारी Link के साथ।',
+      'Government Exam Results and Cut Off',
+      'results and cut off',
+      'New results of government exams, cut off and next steps, with official links.',
     ],
-    'answer-key': ['आंसर की और आपत्ति की Last Date', 'आंसर की और आपत्ति', 'नई Answer Key, आपत्ति की Last Date और Fee, सरकारी Link के साथ।'],
+    'answer-key': ['Answer Keys and Last Date for Objections', 'answer keys and objections', 'New answer keys, last date and fee for objections, with official links.'],
     syllabus: [
-      'सिलेबस, Exam Pattern और Model Paper',
-      'सिलेबस और परीक्षा का तरीका',
-      'सरकारी परीक्षाओं का Syllabus, Exam Pattern और Model Paper, सरकारी Notice से।',
+      'Syllabus, Exam Pattern and Model Papers',
+      'syllabus and exam pattern',
+      'Syllabus, exam pattern and model papers of government exams, from official notices.',
     ],
-    admission: ['एडमिशन Form और Last Date', 'एडमिशन के Form', 'चालू Admission Form, Fee और Last Date, सरकारी Notice के Link के साथ।'],
+    admission: ['Admission Forms and Last Date', 'forms for admission', 'Open admission forms, fee and Last Date, each with a link to the official notice.'],
     yojana: [
-      'Online Form और ज़रूरी कागज़',
-      'किसे मिलेगी, Form कैसे भरें',
-      'सरकारी योजना: किसे मिलेगी, कौन-से Documents लगेंगे और Form कहाँ भरें।',
+      'Online Forms and Documents Needed',
+      'who gets it, how to apply',
+      'Government schemes: who gets them, which documents are needed and where to apply.',
     ],
-    service: ['Online कैसे बनवाएँ', 'Online कैसे करें', 'Certificate, OTR और दूसरी सरकारी सेवाएँ Online कैसे करें, एक-एक Step में।'],
+    service: ['How to Get Them Online', 'how to do it online', 'Certificates, OTR and other government services online, step by step.'],
   };
-  /** "Bihar Sarkari Jobs 2027: बिहार सरकारी भर्ती"; where both names are long, the Hindi one stays in the heading only. */
-  const stateTitle = (s) => {
-    const t = `${STATES_EN[s]} Sarkari Jobs ${ctx.year}: `,
-      long = t + (s === 'all-india' ? 'पूरे भारत की भर्ती' : `${STATES[s]} सरकारी भर्ती`);
-    return [...long].length > 65 ? `${t}सरकारी भर्ती और Result` : long;
-  };
+  const stateTitle = (s) => `${STATES[s]} Government Jobs ${ctx.year}: Sarkari Jobs and Results`;
   const lists = [
     ...Object.entries(TYPES).map(([k, T]) => ({
       base: `/${T.path}/`,
@@ -283,12 +272,8 @@ export function build({
       desc: KIND_WORDS[k][2],
       intro:
         k === 'job'
-          ? 'Last Date के क्रम में। पंचायत से केंद्र तक सभी भर्तियाँ "Jobs" वाले Page पर हैं।'
-          : 'सबसे नई Update सबसे ऊपर है। हर Page पर सरकारी Source का Link और मिलान की तारीख लिखी है।',
-      introEn:
-        k === 'job'
-          ? 'In order of the last date. All vacancies, from panchayat to central government, are on the Jobs page.'
-          : 'The newest update comes first. Every page links to the official source and names the day it was compared with it.',
+          ? 'In order of the Last Date. All jobs from panchayat to central are on the page "Jobs".'
+          : 'The newest update comes first. Every page has the link to the official source and the day it was compared.',
       posts: ['result', 'answer-key'].includes(k)
         ? posts
             .filter((p) => p.type === k)
@@ -302,17 +287,12 @@ export function build({
     ...Object.keys(groups.state).map((s) => ({
       base: `/state/${s}/`,
       title: stateTitle(s),
-      h1: duo(`${STATES_EN[s]} Jobs`, `${stateOf(s)} की सरकारी भर्तियाँ`),
+      h1: duo(`${STATES[s]} Jobs`, 'government jobs'),
       crumb: stateText(s),
-      desc: `${STATES_EN[s]} Sarkari Jobs: ${stateOf(s)} की खुली सरकारी भर्तियाँ, पंचायत और जिले से लेकर राज्य तक, Last Date के साथ। Admit Card और Result भी।`,
+      desc: `${STATES[s]} government jobs: open jobs from panchayat and district to state level with their Last Date. Admit cards and results too.`,
       intro: near.state[s]
-        ? html`<span class="count">${inr(near.state[s].length)}</span> Jobs खुली हैं, पंचायत से ऊपर की ओर।`
-        : `${stateOf(s)} से जुड़ी सभी Updates, नई सबसे ऊपर।`,
-      introEn: near.state[s]
-        ? s === 'all-india'
-          ? 'Government jobs that do not belong to one state. A few still ask for residence in certain states, so read the notice.'
-          : `Government jobs in ${STATES_EN[s]}, from panchayat level upwards.`
-        : `All updates for ${STATES_EN[s]}, the newest first.`,
+        ? html`<span class="count">${inr(near.state[s].length)}</span> jobs are open, ${s === 'all-india' ? 'none of them tied to one state. A few still ask for residence in certain states, so read the notice.' : 'from panchayat level upwards.'}`
+        : `All updates for ${STATES[s]}, the newest first.`,
       posts: groups.state[s],
       rows: near.state[s] || [],
       grouped: true,
@@ -321,12 +301,11 @@ export function build({
     })),
     ...Object.keys(groups.qual).map((q) => ({
       base: `/yogyata/${q}/`,
-      title: `${qualFull(q)} Sarkari Jobs ${ctx.year}: ${QUALS[q].hi} के लिए भर्ती`,
-      h1: duo(`${QUAL_NAME[q]} Jobs`, `${QUALS[q].hi} के लिए सरकारी भर्ती`),
+      title: q === 'none' ? `Government Jobs without Schooling ${ctx.year}` : `${qualFull(q)} Government Jobs ${ctx.year}`,
+      h1: duo(q === 'none' ? 'Jobs without schooling' : `${QUAL_NAME[q]} Jobs`, 'government jobs'),
       crumb: qualFull(q),
-      desc: `${qualFull(q)} उम्मीदवारों के लिए Sarkari Jobs की List, Last Date के साथ।`,
-      intro: `जो Form ${qualFull(q)} वाले भर सकते हैं, Last Date के क्रम में।`,
-      introEn: q === 'none' ? 'Forms without a condition on schooling, in order of the last date.' : `Jobs that ask for this qualification (${QUAL_EN[q]}) or for less, in order of the last date.`,
+      desc: q === 'none' ? 'List of government jobs that ask for no schooling, with Last Date.' : `List of government jobs for ${qualFull(q)} with Last Date.`,
+      intro: q === 'none' ? 'Forms without a condition on schooling, in order of the Last Date.' : `Jobs that ask for ${qualFull(q)} or for less, in order of the Last Date.`,
       posts: groups.qual[q],
       rows: near.qual[q],
       query: `#edu=${q}`,
@@ -335,12 +314,11 @@ export function build({
     // One lasting address per exam, whatever the year: links and trust collect here instead of starting again each time.
     ...Object.keys(groups.exam).map((k) => ({
       base: `/pariksha/${k}/`,
-      title: `${examName(k)}: Vacancy, Admit Card, Result और Syllabus`,
-      h1: duo(examName(k), 'की सभी सूचनाएँ'),
+      title: `${examName(k)}: Vacancy, Admit Card, Result and Syllabus`,
+      h1: duo(examName(k), 'all updates'),
       crumb: examName(k),
-      desc: `${examName(k)} की सभी सूचनाएँ एक जगह: Apply Online, Exam Date, Admit Card, Answer Key और Result।`,
-      intro: `${examName(k)} से जुड़ी हर Update यहीं जुड़ती रहेगी, नई सबसे ऊपर। पुराने साल की Updates भी यहीं मिलेंगी।`,
-      introEn: `Every update about ${examName(k)} is collected here, the newest first, earlier years included.`,
+      desc: `All updates of ${examName(k)} in one place: apply online, exam date, admit card, answer key and result.`,
+      intro: `Every update about ${examName(k)} is collected here, the newest first, earlier years included.`,
       posts: groups.exam[k],
       thin: groups.exam[k].length < 3,
     })),
@@ -359,7 +337,7 @@ export function build({
   page('/404.html', pages.notFoundPage(ctx), { sitemap: false });
   page('/offline/', pages.offlinePage(ctx), { sitemap: false });
 
-  // Text pages: first line "# English name | Hindi name", second line "> description", {{name}} is filled from site.config.json.
+  // Text pages: first line "# Title", second line "> description", {{name}} is filled from site.config.json.
   const dir = join(root, 'content', 'pages');
   for (const f of existsSync(dir)
     ? readdirSync(dir)
@@ -375,16 +353,15 @@ export function build({
         return flags[k] === (how === '#') ? body : '';
       })
       .replace(/\{\{(\w+)\}\}/g, (m, k) => {
-        // the name and the town in English letters are optional; without them the English text takes the ones it has
-        const v = k === 'host' ? new URL(base).host : k === 'ownerNameEn' ? site[k] || site.ownerName : k === 'cityEn' ? site[k] || site.city : site[k];
-        if (typeof v !== 'string' && typeof v !== 'number') throw new Error(`${f}: ${m} site.config.json में नहीं है`);
-        return String(v).includes('CHANGE-ME') ? '(यहाँ आपकी जानकारी आएगी)' : v;
+        const v = k === 'host' ? new URL(base).host : site[k];
+        if (typeof v !== 'string' && typeof v !== 'number') throw new Error(`${f}: ${m} is not in site.config.json`);
+        return String(v).includes('CHANGE-ME') ? '(your details come here)' : v;
       });
-    const m = /^# (.+?)(?: \| (.+))?\n+> (.+)\n([\s\S]*)$/.exec(text.trim()); // one name only: a page out of a backup from before 28 December 2026
-    if (!m) throw new Error(`${f}: पहली लाइन "# English नाम | हिंदी नाम" और दूसरी "> विवरण" होनी चाहिए`);
+    const m = /^# (.+)\n+> (.+)\n([\s\S]*)$/.exec(text.trim());
+    if (!m) throw new Error(`${f}: the first line must be "# Title" and the second "> description"`);
     const slug = f.slice(0, -3);
-    if (!NO_AD_PATHS.includes(`/${slug}/`)) throw new Error(`${f}: नया नीति पेज पहले src/lib/headers.mjs की NO_AD_PATHS सूची में जोड़ें`);
-    page(`/${slug}/`, pages.textPage(ctx, { slug, name: m[1], hi: m[2], desc: m[3], text: m[4] }));
+    if (!NO_AD_PATHS.includes(`/${slug}/`)) throw new Error(`${f}: first add the new policy page to the list NO_AD_PATHS in src/lib/headers.mjs`);
+    page(`/${slug}/`, pages.textPage(ctx, { slug, name: m[1], desc: m[2], text: m[3] }));
   }
 
   put(
@@ -396,9 +373,8 @@ export function build({
         .map((p) => ({
           s: p.slug,
           t: p.title,
-          n: (/[\u0900-\u097f]/.test(p.title) && p.en.title) || undefined, // the English name, where the other one has Hindi in it
           o2: p.org,
-          k: [p.titleHi, p.shortTitle, p.org, p.advtNo, STATES[p.state], TYPES[p.type].hi, TYPES[p.type].en].filter(Boolean).join(' '),
+          k: [p.subtitle, p.shortTitle, p.org, p.advtNo, STATES[p.state], TYPES[p.type].name, TYPES[p.type].en].filter(Boolean).join(' '),
           c: p.type,
           r: p.state,
           q: p.quals,
@@ -420,12 +396,12 @@ export function build({
   );
   put(
     'feed.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description><language>hi</language><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>${posts
+    `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description><language>en</language><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>${posts
       .filter((p) => !p.sample)
       .slice(0, 40)
       .map(
         (p) =>
-          `<item><title>${esc(p.cancelled ? `भर्ती रद्द: ${p.title}` : p.title)}</title><link>${base}/${p.slug}/</link><guid isPermaLink="true">${base}/${p.slug}/</guid><pubDate>${new Date((p.updatedOn || p.createdOn) + 'T03:30:00Z').toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`,
+          `<item><title>${esc(p.cancelled ? `Cancelled: ${p.title}` : p.title)}</title><link>${base}/${p.slug}/</link><guid isPermaLink="true">${base}/${p.slug}/</guid><pubDate>${new Date((p.updatedOn || p.createdOn) + 'T03:30:00Z').toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`,
       )
       .join('')}</channel></rss>`,
   );
@@ -464,7 +440,7 @@ export function build({
   if (!hasPlaceholder(site.securityEmail))
     put(
       '.well-known/security.txt',
-      `Contact: mailto:${site.securityEmail}\nExpires: ${new Date(Date.parse(today) + 330 * 864e5).toISOString()}\nPreferred-Languages: hi, en\nCanonical: ${base}/.well-known/security.txt\n`,
+      `Contact: mailto:${site.securityEmail}\nExpires: ${new Date(Date.parse(today) + 330 * 864e5).toISOString()}\nPreferred-Languages: en, hi\nCanonical: ${base}/.well-known/security.txt\n`,
     );
   // Old addresses of posts that were renamed, merged or removed: content/pages/redirects.json, { "old-slug": "/new-page/" }.
   const moveFile = join(root, 'content', 'pages', 'redirects.json'),
@@ -478,14 +454,14 @@ export function build({
     }
     if (!j || typeof j !== 'object' || Array.isArray(j))
       throw new Error(
-        'पुराने पतों वाली फाइल (redirects.json) टूटी है, इसलिए साइट नहीं बनी। "5-backup-wapas-layen.bat" से पुराना रूप वापस लाएँ',
+        'The file of old addresses (redirects.json) is broken, so the site was not built. Bring back an earlier version with "5-backup-wapas-layen.bat" ',
       );
     moves.push(...Object.entries(j));
   }
   for (const [from, to] of moves)
     if (!isSlug(from) || files.has(`${from}/index.html`) || !/^\/(?:[a-z0-9-]+\/)*$/.test(to) || !files.has(`${to.slice(1)}index.html`))
       throw new Error(
-        `redirects.json: "${from}" से "${to}" नहीं भेज सकते। पुराना पता किसी चालू पेज का न हो, और नया पता हमारा ही चालू पेज हो`,
+        `redirects.json: "${from}" from "${to}" cannot be sent on. The old address must not belong to a page that exists, and the new one must be a page of ours that exists`,
       );
   if (moves.length) put('_redirects', redirectText(moves));
   put('speculation.json', JSON.stringify(SPECULATION));
@@ -499,7 +475,7 @@ export function build({
       start_url: '/',
       scope: '/',
       display: 'minimal-ui',
-      lang: 'hi',
+      lang: 'en',
       background_color: '#47102f',
       theme_color: '#47102f',
       icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })),
@@ -507,7 +483,7 @@ export function build({
   );
   for (const s of [192, 512]) put(`icon-${s}.png`, png(s, s, '#47102f', emblem(s * 0.2, s * 0.2, s * 0.6)));
   // The picture for shared links carries the name, so it belongs to that name only: after a new name the drawn mark is used until a new picture is made.
-  const shared = join(root, 'src', `og-${site.nameEn.replace(/[^\w-]/g, '')}.png`);
+  const shared = join(root, 'src', `og-${site.name.replace(/[^\w-]/g, '')}.png`);
   put(
     'og.png',
     existsSync(shared) ? readFileSync(shared) : png(1200, 630, '#47102f', [['#ffd21f', 0, 606, 1200, 24], ...emblem(430, 135, 340)]),
@@ -521,7 +497,7 @@ export function build({
     for (const u of bodyLinks(p.body)) {
       const f = /^\/([^?#]*)/.exec(u)?.[1];
       if (f !== undefined && !files.has(f) && !files.has(f.replace(/\/?$/, '/index.html').replace(/^\//, '')))
-        warnings.push(`${p.slug}: इसमें हमारे ऐसे पेज का लिंक है जो अब नहीं है: ${u}`);
+        warnings.push(`${p.slug}: it links to a page of ours that does not exist any more: ${u}`);
     }
 
   const changed = write ? writeChanged(out, files) : { files };
@@ -581,12 +557,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       adsPreview: a.includes('--ads-preview'),
       ...(o >= 0 ? { out: resolve(a[o + 1]) } : {}),
     });
-    r.warnings.forEach((w) => console.log('ध्यान दें: ' + w));
+    r.warnings.forEach((w) => console.log('Note: ' + w));
     console.log(
-      `साइट बन गई: ${r.pages} पेज, ${r.posts} पोस्ट, ${r.drafts} ड्राफ्ट, ${r.written} फाइलें बदलीं (${Math.round(performance.now() - t)} ms)\n${r.out}`,
+      `Site built: ${r.pages} pages, ${r.posts} posts, ${r.drafts} drafts, ${r.written} files changed (${Math.round(performance.now() - t)} ms)\n${r.out}`,
     );
   } catch (e) {
-    console.error('साइट नहीं बनी: ' + e.message);
+    console.error('The site was not built: ' + e.message);
     process.exitCode = 1;
   }
 }

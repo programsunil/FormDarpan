@@ -3,7 +3,8 @@ import json,os,re,sys,html
 import pymupdf
 sys.stdout.reconfigure(encoding="utf-8")
 EN="january february march april may june july august september october november december".split()
-HI=[("जनवरी",),("फरवरी","फ़रवरी"),("मार्च",),("अप्रैल",),("मई",),("जून",),("जुलाई",),("अगस्त",),("सितंबर","सितम्बर"),("अक्टूबर","अक्तूबर"),("नवंबर","नवम्बर"),("दिसंबर","दिसम्बर")]
+# Devanagari letters below are escaped: Hindi month names, January to December
+HI=[("\u091c\u0928\u0935\u0930\u0940",),("\u092b\u0930\u0935\u0930\u0940","\u092b\u093c\u0930\u0935\u0930\u0940"),("\u092e\u093e\u0930\u094d\u091a",),("\u0905\u092a\u094d\u0930\u0948\u0932",),("\u092e\u0908",),("\u091c\u0942\u0928",),("\u091c\u0941\u0932\u093e\u0908",),("\u0905\u0917\u0938\u094d\u0924",),("\u0938\u093f\u0924\u0902\u092c\u0930","\u0938\u093f\u0924\u092e\u094d\u092c\u0930"),("\u0905\u0915\u094d\u091f\u0942\u092c\u0930","\u0905\u0915\u094d\u0924\u0942\u092c\u0930"),("\u0928\u0935\u0902\u092c\u0930","\u0928\u0935\u092e\u094d\u092c\u0930"),("\u0926\u093f\u0938\u0902\u092c\u0930","\u0926\u093f\u0938\u092e\u094d\u092c\u0930")]
 def text(p):
     try:
         if p.endswith(".pdf"):

@@ -5,10 +5,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "NPCIL Kalpakkam Recruitment 2026: 68 पद, Last Date 18 जनवरी",
-  "titleHi": "NPCIL के Kalpakkam बिजलीघर में Trainee, Technician, Assistant और Nurse के 68 पद",
-  "shortTitle": "NPCIL Kalpakkam भर्ती 2026 (68 पद)",
-  "org": "न्यूक्लियर पावर कॉर्पोरेशन (NPCIL), Madras Atomic Power Station, Kalpakkam",
+  "title": "NPCIL Kalpakkam Recruitment 2026: 68 Posts, Last Date 18 January",
+  "subtitle": "68 posts of Trainee, Technician, Assistant and Nurse at the Kalpakkam power station of NPCIL",
+  "shortTitle": "NPCIL Kalpakkam Recruitment 2026 (68 Posts)",
+  "org": "Nuclear Power Corporation of India Limited (NPCIL), Madras Atomic Power Station, Kalpakkam",
   "advtNo": "NPCIL/MAPS/HRM/2026/01",
   "state": "tamil-nadu",
   "quals": [
@@ -19,7 +19,7 @@
   ],
   "exam": "npcil-maps-kalpakkam-68-posts-2026",
   "totalPosts": 68,
-  "summary": "Kalpakkam (Tamil Nadu) के परमाणु बिजलीघर में NPCIL के 68 पद हैं, जिन पर किसी भी राज्य के 12th Science, ITI, Diploma और B.Sc. वाले Form भर सकते हैं (1 पद SC के Graduate और 1 पुरुष Nurse का भी है)। Open School (NIOS), Private या Distance से की गई पढ़ाई नहीं मानी जाएगी। Form और Fee का समय: 29 दिसंबर 2026, सुबह 10 बजे से 18 जनवरी 2027, शाम 4 बजे तक।",
+  "summary": "NPCIL has 68 posts at the atomic power station in Kalpakkam (Tamil Nadu). People from any state with 12th Science, ITI, Diploma or B.Sc. can fill the form (there is also 1 post for an SC graduate and 1 for a male nurse). Study done in an open school (NIOS), privately or by distance will not be accepted. Form and fee: from 10 am on 29 December 2026 to 4 pm on 18 January 2027.",
   "dates": {
     "applyStart": "2026-12-29",
     "applyEnd": "2027-01-18",
@@ -33,63 +33,63 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form और Fee का समय",
-      "text": "29 दिसंबर 2026, सुबह 10 बजे से 18 जनवरी 2027, शाम 4 बजे तक"
+      "label": "Time for the form and fee",
+      "text": "29 December 2026, 10 am to 18 January 2027, 4 pm"
     },
     {
-      "label": "उम्र, Qualification और अनुभव किस दिन तक के गिने जाएँगे",
-      "text": "18 जनवरी 2027"
+      "label": "By which day age, qualification and experience are counted",
+      "text": "18 January 2027"
     },
     {
-      "label": "OBC और EWS का Certificate कब का बना हो",
-      "text": "1 अप्रैल 2026 या उसके बाद का"
+      "label": "When the OBC and EWS certificate must be made",
+      "text": "On or after 1 April 2026"
     },
     {
       "label": "Online Exam",
-      "text": "तारीख Notice में नहीं दी गई"
+      "text": "The notice gives no date"
     },
     {
       "label": "Admit Card",
-      "text": "तारीख Notice में नहीं दी गई। सूचना ईमेल और SMS से आएगी, Download NPCIL की भर्ती Website पर Login करके होगा"
+      "text": "The notice gives no date. Information will come by email and SMS, and you download it after you log in on the NPCIL recruitment website"
     },
     {
-      "label": "Website के \"Contact Us\" पर सवाल पूछने का समय",
-      "text": "29 दिसंबर 2026, सुबह 11 बजे से 18 जनवरी 2027, दोपहर 1 बजे तक"
+      "label": "Time to ask questions on \"Contact Us\" on the website",
+      "text": "29 December 2026, 11 am to 18 January 2027, 1 pm"
     }
   ],
   "fees": [
     {
-      "label": "Scientific Assistant Trainee और Nurse/A: General, OBC और EWS के पुरुष",
+      "label": "Scientific Assistant Trainee and Nurse/A: men of General, OBC and EWS",
       "amount": "₹150 + Bank Charge"
     },
     {
-      "label": "Plant Operator, Maintainer और Assistant Grade-1: General, OBC और EWS के पुरुष",
+      "label": "Plant Operator, Maintainer and Assistant Grade-1: men of General, OBC and EWS",
       "amount": "₹100 + Bank Charge"
     },
     {
-      "label": "महिला, SC, ST, PwBD, Ex-Servicemen, Action में मारे गए रक्षाकर्मियों के आश्रित और NPCIL के कर्मचारी",
+      "label": "Women, SC, ST, PwBD, Ex-Servicemen, dependants of defence personnel killed in action, and NPCIL employees",
       "amount": "₹0"
     }
   ],
-  "feeNote": "Fee सिर्फ Online भरी जाएगी: Debit Card, Credit Card, Net Banking या UPI से। हर पद का अलग Form और अलग Fee है। Fee किसी हाल में वापस नहीं होगी और किसी दूसरी भर्ती में नहीं जुड़ेगी। Qualification या उम्र की शर्त पूरी न हो तब भी पैसा नहीं लौटेगा, इसलिए पहले शर्तें मिला लें। कम Fee या किसी और तरीके से भरी Fee पर Form रद्द होगा।",
+  "feeNote": "The fee is paid only online: by debit card, credit card, net banking or UPI. Each post needs its own form and its own fee. The fee is not returned in any case and is not moved to any other recruitment. The money does not come back even if you do not meet the qualification or age condition, so match the conditions first. If the fee is less, or is paid in any other way, the form is cancelled.",
   "age": {
     "asOn": "2027-01-18",
     "maxOn": "",
     "min": 18,
     "max": 30,
-    "note": "कम से कम 18 साल, सिर्फ Assistant Grade-1 में 21 साल। ज़्यादा से ज़्यादा: Plant Operator और Maintainer 24 साल, Scientific Assistant Trainee 25 साल, Assistant Grade-1 28 साल, Nurse/A 30 साल। छूट: SC/ST 5 साल, OBC (Non-Creamy Layer) 3 साल, PwBD 10 साल (OBC के PwBD 13, SC/ST के PwBD 15)। 1984 के दंगों में मारे गए लोगों और Action में मारे गए रक्षाकर्मियों के आश्रित: 5 साल। Ex-Servicemen: Scientific Assistant Trainee और Nurse/A में 5 साल, बाकी पदों में सेना की नौकरी घटाकर 3 साल। विधवा, तलाकशुदा या कोर्ट से अलग हुई महिला, जिसने दोबारा शादी न की हो: Plant Operator, Maintainer और Assistant Grade-1 में 35 साल की उम्र तक (SC/ST 40)। NPCIL में Contract या Fixed Term पर काम का अनुभव: उसी हिसाब से, ज़्यादा से ज़्यादा 5 साल। छूट जुड़ सकती हैं, पर 56 साल की उम्र तक ही। NPCIL के कर्मचारियों पर उम्र की सीमा नहीं है। EWS के लिए उम्र की छूट Notice में नहीं है।"
+    "note": "Minimum 18 years, only for Assistant Grade-1 it is 21 years. Maximum: Plant Operator and Maintainer 24 years, Scientific Assistant Trainee 25 years, Assistant Grade-1 28 years, Nurse/A 30 years. Relaxation: SC/ST 5 years, OBC (Non-Creamy Layer) 3 years, PwBD 10 years (OBC PwBD 13, SC/ST PwBD 15). Dependants of people killed in the 1984 riots and of defence personnel killed in action: 5 years. Ex-Servicemen: 5 years for Scientific Assistant Trainee and Nurse/A; for other posts 3 years after deducting military service. Widows and divorced or court-separated women who have not married again: up to age 35 for Plant Operator, Maintainer and Assistant Grade-1 (SC/ST 40). Contract or fixed-term work in NPCIL: in proportion, at most 5 years. Relaxations can add up, but only to age 56. There is no age limit for NPCIL employees. The notice has no age relaxation for EWS."
   },
   "tables": [
     {
-      "title": "पद और वर्ग के हिसाब से 68 पद",
+      "title": "68 posts by post and category",
       "head": [
-        "पद",
+        "Posts",
         "SC",
         "ST",
         "OBC",
         "EWS",
         "UR",
-        "कुल"
+        "Total"
       ],
       "rows": [
         [
@@ -174,7 +174,7 @@
           "1"
         ],
         [
-          "Nurse/A (सिर्फ पुरुष)",
+          "Nurse/A (men only)",
           "0",
           "0",
           "0",
@@ -183,7 +183,7 @@
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "11",
           "3",
           "21",
@@ -194,50 +194,50 @@
       ]
     },
     {
-      "title": "किस पद के लिए क्या पढ़ाई और कितनी उम्र",
+      "title": "What study and what age for which post",
       "head": [
-        "पद",
-        "ज़रूरी पढ़ाई",
-        "उम्र (साल)"
+        "Posts",
+        "Required study",
+        "Age (years)"
       ],
       "rows": [
         [
           "Scientific Assistant Trainee (Diploma)",
-          "सही Branch में 3 साल का Engineering Diploma, कम से कम 60% अंक। या 12th के बाद सीधे दूसरे साल में दाखिला लेकर किया 2 साल का Diploma (AICTE से मान्य), 60% अंक। 10th या 12th में English एक विषय रहा हो",
-          "18 से 25"
+          "A 3-year Engineering Diploma in the right branch, at least 60% marks. Or a 2-year Diploma (AICTE-approved) done by direct entry in the second year after 12th, 60% marks. English must have been a subject in 10th or 12th",
+          "18 to 25"
         ],
         [
           "Scientific Assistant Trainee (B.Sc.)",
-          "B.Sc. में कम से कम 60% अंक, मुख्य विषय Physics या Chemistry, या Physics, Chemistry और Maths तीनों बराबर वज़न के। 12th में Maths ज़रूरी। 10th या 12th में English एक विषय रहा हो",
-          "18 से 25"
+          "At least 60% marks in B.Sc., main subject Physics or Chemistry, or Physics, Chemistry and Maths, all three with equal weight. Maths is required in 12th. English must have been a subject in 10th or 12th",
+          "18 to 25"
         ],
         [
           "Plant Operator",
-          "12th Science (Physics, Chemistry और Maths), सब विषय मिलाकर कम से कम 50% अंक। कम से कम 10th में English एक विषय रहा हो",
-          "18 से 24"
+          "12th Science (Physics, Chemistry and Maths), at least 50% marks in all subjects together. English must have been a subject at least in 10th",
+          "18 to 24"
         ],
         [
           "Maintainer (Fitter, Instrument Mechanic / Electronic Mechanic, Plumber)",
-          "10th में Science में 50% और Maths में 50% अंक, दोनों अलग-अलग। साथ में सही Trade का 2 साल का ITI (Trade 2 साल से कम का हो तो ITI के बाद 1 साल का अनुभव भी)। कम से कम 10th में English एक विषय रहा हो",
-          "18 से 24"
+          "50% marks in Science and 50% in Maths in 10th, both separately. Along with it a 2-year ITI in the right trade (if the trade is shorter than 2 years, also 1 year of experience after the ITI). English must have been a subject at least in 10th",
+          "18 to 24"
         ],
         [
           "Assistant Grade-1 (Finance & Accounts)",
-          "किसी भी विषय में Graduate, कम से कम 50% अंक",
-          "21 से 28"
+          "Graduate in any subject, at least 50% marks",
+          "21 to 28"
         ],
         [
-          "Nurse/A (पुरुष)",
-          "12th और Nursing & Midwifery का 3 साल का Diploma, या B.Sc. (Nursing), या Nursing \"A\" Certificate के साथ Hospital में 3 साल का अनुभव, या सेना से Nursing Assistant Class III या उससे ऊपर। Central या State Nursing Council में Nurse का चालू Registration भी चाहिए",
-          "18 से 30"
+          "Nurse/A (men)",
+          "12th and a 3-year Diploma in Nursing & Midwifery, or B.Sc. (Nursing), or a Nursing \"A\" Certificate with 3 years of hospital experience, or Nursing Assistant Class III or above from the armed forces. A current registration as a nurse with the Central or a State Nursing Council is also needed",
+          "18 to 30"
         ]
       ]
     },
     {
-      "title": "कौन सा Diploma या ITI किस पद में चलेगा",
+      "title": "Which Diploma or ITI counts for which post",
       "head": [
-        "पद",
-        "सिर्फ ये माने जाएँगे"
+        "Posts",
+        "Only these are accepted"
       ],
       "rows": [
         [
@@ -246,11 +246,11 @@
         ],
         [
           "Electrical",
-          "Diploma: Electrical Engineering, या Electrical & Electronics"
+          "Diploma: Electrical Engineering, or Electrical & Electronics"
         ],
         [
           "Electronics / Instrumentation",
-          "Diploma: Electronics, Instrumentation, या Electronics & Instrumentation"
+          "Diploma: Electronics, Instrumentation, or Electronics & Instrumentation"
         ],
         [
           "Fitter",
@@ -258,7 +258,7 @@
         ],
         [
           "Instrument Mechanic / Electronic Mechanic",
-          "ITI: Electronics, Industrial Electronics, Information Technology & Electronics System Maintenance, Power Electronics Systems, Instrumentation, या Instrument Mechanic in Power Plant"
+          "ITI: Electronics, Industrial Electronics, Information Technology & Electronics System Maintenance, Power Electronics Systems, Instrumentation, or Instrument Mechanic in Power Plant"
         ],
         [
           "Plumber",
@@ -267,22 +267,22 @@
       ]
     },
     {
-      "title": "Exam का तरीका",
+      "title": "Exam pattern",
       "head": [
-        "पद",
-        "चरण",
-        "सवाल",
-        "समय",
-        "कुल अंक",
-        "सही / गलत",
-        "पास होने के अंक"
+        "Posts",
+        "Step",
+        "Questions",
+        "Time",
+        "Total marks",
+        "Right / wrong",
+        "Pass marks"
       ],
       "rows": [
         [
           "Scientific Assistant Trainee",
-          "Online Exam: अपने विषय या Branch के सवाल",
+          "Online exam: questions of your own subject or branch",
           "50",
-          "90 मिनट",
+          "90 minutes",
           "100",
           "+2 / -0.5",
           "UR 40%, SC/ST/OBC/EWS/PwBD 30%"
@@ -291,34 +291,34 @@
           "Scientific Assistant Trainee",
           "Interview",
           "-",
-          "Notice में नहीं दिया गया",
+          "Not given in the notice",
           "100",
           "-",
           "UR 40%, SC/ST/OBC/EWS/PwBD 30%"
         ],
         [
-          "Plant Operator और Maintainer",
+          "Plant Operator and Maintainer",
           "Stage-1: Maths 20, Science 20, General Awareness 10",
           "50",
-          "60 मिनट",
+          "60 minutes",
           "150",
           "+3 / -1",
           "UR 40%, SC/ST/OBC/EWS/PwBD 30%"
         ],
         [
-          "Plant Operator और Maintainer",
-          "Stage-2: अपनी पढ़ाई या Trade के स्तर के सवाल",
+          "Plant Operator and Maintainer",
+          "Stage-2: questions at the level of your study or trade",
           "50",
-          "120 मिनट",
+          "120 minutes",
           "150",
           "+3 / -1",
           "UR 30%, SC/ST/OBC/EWS/PwBD 20%"
         ],
         [
           "Assistant Grade-1",
-          "Stage-1: General Knowledge और Current Affairs 25, Computer 15, English 10",
+          "Stage-1: General Knowledge and Current Affairs 25, Computer 15, English 10",
           "50",
-          "60 मिनट",
+          "60 minutes",
           "150",
           "+3 / -1",
           "SC 30%"
@@ -327,7 +327,7 @@
           "Assistant Grade-1",
           "Stage-2: Quantitative Aptitude 25, Critical Reasoning 25",
           "50",
-          "120 मिनट",
+          "120 minutes",
           "150",
           "+3 / -1",
           "SC 20%"
@@ -336,25 +336,25 @@
           "Nurse/A",
           "Stage-1: Maths 20, Science 20, General Awareness 10",
           "50",
-          "60 मिनट",
+          "60 minutes",
           "150",
           "+3 / -1",
           "UR 30%"
         ],
         [
           "Nurse/A",
-          "Stage-2: अपनी पढ़ाई के स्तर के सवाल",
+          "Stage-2: questions at the level of your study",
           "50",
-          "120 मिनट",
+          "120 minutes",
           "150",
           "+3 / -1",
           "UR 30%"
         ],
         [
           "Nurse/A",
-          "Stage-3: Skill Test, सिर्फ पास होना है",
+          "Stage-3: Skill Test, only has to be passed",
           "-",
-          "Notice में नहीं दिया गया",
+          "Not given in the notice",
           "-",
           "-",
           "UR 50%"
@@ -362,45 +362,45 @@
       ]
     },
     {
-      "title": "Training, Stipend, Bond और वेतन",
+      "title": "Training, stipend, bond and pay",
       "head": [
-        "पद",
+        "Posts",
         "Training",
-        "हर महीने Stipend",
+        "Stipend per month",
         "Bond",
-        "नियुक्ति होने पर पद और Basic Pay",
-        "DA जोड़कर हर महीने"
+        "Post and basic pay on appointment",
+        "Per month with DA"
       ],
       "rows": [
         [
           "Scientific Assistant Trainee",
-          "18 महीने",
-          "पहले 12 महीने ₹24,000, अगले 6 महीने ₹26,000",
-          "4 साल 6 महीने, ₹4,47,000",
+          "18 months",
+          "₹24,000 for the first 12 months, ₹26,000 for the next 6 months",
+          "4 years 6 months, ₹4,47,000",
           "Scientific Assistant/B, Level 6, ₹35,400",
           "₹57,702"
         ],
         [
-          "Plant Operator और Maintainer",
-          "24 महीने",
-          "पहले साल ₹20,000, दूसरे साल ₹22,000",
-          "5 साल, ₹5,07,000",
+          "Plant Operator and Maintainer",
+          "24 months",
+          "₹20,000 in the first year, ₹22,000 in the second year",
+          "5 years, ₹5,07,000",
           "Technician/B, Level 3, ₹21,700",
           "₹35,371"
         ],
         [
           "Assistant Grade-1",
-          "नहीं, सीधा पद",
+          "No, direct post",
           "-",
-          "Notice में नहीं दिया गया",
+          "Not given in the notice",
           "Level 4, ₹25,500",
           "₹41,565"
         ],
         [
           "Nurse/A",
-          "नहीं, सीधा पद",
+          "No, direct post",
           "-",
-          "Notice में नहीं दिया गया",
+          "Not given in the notice",
           "Level 7, ₹44,900",
           "₹73,187"
         ]
@@ -408,172 +408,151 @@
     }
   ],
   "selection": [
-    "हर चरण में पास होना ज़रूरी है। Exam कंप्यूटर पर होगा और हर सवाल के 4 विकल्प होंगे। Question Paper Hindi, English और Tamil में होगा। Exam की तारीख और शहर Notice में नहीं दिए गए। Centre NPCIL तय करेगा और उसे बदलने की माँग नहीं मानी जाएगी।",
-    "Scientific Assistant Trainee: 90 मिनट का Online Exam, फिर Interview। Interview में पदों के ज़्यादा से ज़्यादा 5 गुना लोग बुलाए जाएँगे (आखिरी अंक पर बराबरी हो तो ज़्यादा)। जवाब Hindi या English में दे सकते हैं। Merit List में Exam और Interview का हिस्सा आधा-आधा है।",
-    "Plant Operator और Maintainer: Stage-1 और Stage-2 एक ही दिन, बिना Break के लगातार होंगे, यानी कुल 3 घंटे। Stage-2 के जवाब तभी जाँचे जाएँगे जब Stage-1 में पास हों।",
-    "Plant Operator और Maintainer की Merit List सिर्फ Stage-2 के अंकों से बनेगी। Interview और Skill Test नहीं है। हर वर्ग में पदों के ज़्यादा से ज़्यादा 3 गुना लोग (आखिरी अंक पर बराबरी हो तो ज़्यादा) Document की जाँच और कद-वज़न की जाँच के लिए बुलाए जाएँगे।",
-    "Assistant Grade-1: Stage-1 और Stage-2 एक ही दिन लगातार, Merit List सिर्फ Stage-2 से, फिर Document की जाँच। इसके लिए पदों के ज़्यादा से ज़्यादा 3 गुना लोग बुलाए जाएँगे (बराबरी हो तो ज़्यादा)।",
-    "Nurse/A: Stage-1 और Stage-2 एक ही दिन लगातार, फिर Document की जाँच और Skill Test, जिसके लिए पदों के ज़्यादा से ज़्यादा 5 गुना लोग बुलाए जाएँगे (बराबरी हो तो ज़्यादा)। Skill Test में सिर्फ पास होना है, Merit List Stage-2 के अंकों से बनेगी।",
-    "Plant Operator और Maintainer में अंक बराबर हों तो पहले Stage-2 में कम Negative अंक वाला ऊपर रहेगा, फिर Stage-1 में ज़्यादा अंक वाला।",
-    "आखिर में NPCIL के डॉक्टर से Medical होगा और चरित्र व पिछले रिकॉर्ड की जाँच (Character & Antecedents) होगी। दोनों में सही निकलने पर ही नियुक्ति होगी।",
-    "Waiting List में उतने ही नाम होंगे जितने Select List में। कोई Join न करे या एक साल के अंदर छोड़ दे, तभी उससे बुलाया जाएगा। यह List ज़्यादा से ज़्यादा 1 साल या इसी पद की अगली भर्ती निकलने तक चलेगी, जो पहले हो।"
+    "You must pass every stage. The exam will be on computer and each question will have 4 options. The question paper will be in Hindi, English and Tamil. The notice does not give the exam date or the cities. NPCIL will fix the centre, and a request to change it will not be accepted.",
+    "Scientific Assistant Trainee: online exam of 90 minutes, then an interview. At most 5 times as many people as posts are called to the interview (more if marks are equal at the last place). You can answer in Hindi or English. The exam and the interview are each half of the merit list.",
+    "Plant Operator and Maintainer: Stage-1 and Stage-2 are on the same day, one after the other without a break, 3 hours in all. The Stage-2 answers are checked only if you pass Stage-1.",
+    "The merit list of Plant Operator and Maintainer is made only from Stage-2 marks. There is no interview or skill test. In each category at most 3 times as many people as posts (more if marks are equal at the last place) are called for document verification and the check of height and weight.",
+    "Assistant Grade-1: Stage-1 and Stage-2 on the same day one after the other, merit list only from Stage-2, then document verification. At most 3 times as many people as posts are called for it (more if marks are equal).",
+    "Nurse/A: Stage-1 and Stage-2 on the same day one after the other, then document verification and a skill test, for which at most 5 times as many people as posts are called (more if marks are equal). The skill test only has to be passed; the merit list is made from Stage-2 marks.",
+    "If marks are equal for Plant Operator and Maintainer, the one with fewer negative marks in Stage-2 is placed higher first, and then the one with more marks in Stage-1.",
+    "At the end there is a medical by an NPCIL doctor and a check of character and past record (Character & Antecedents). You are appointed only if both are fine.",
+    "The waiting list has as many names as the select list. People are called from it only if someone does not join or leaves within one year. This list lasts at most 1 year or until the next recruitment for the same post comes, whichever is earlier."
   ],
   "howTo": [
-    "पहले पद तय करें और ऊपर की Tables से Trade या Branch, अंक और उम्र मिला लें। एक से ज़्यादा पद के लिए भरना हो तो हर पद का अलग Form और अलग Fee लगेगी।",
-    "NPCIL की भर्ती Website www.npcilcareers.co.in पर Kalpakkam भर्ती का Page खोलें (नाम ठीक यही लिखें, Notice के Hindi हिस्से में एक जगह यह गलत छपा है) और \"Apply\" में \"Online Registration\" दबाएँ। Page Hindi में दिखे तो यही Menu \"आवेदन करें\" और \"ऑनलाइन पंजीकरण\" नाम से है। Registration का समय: 29 दिसंबर 2026, सुबह 10 बजे से 18 जनवरी 2027, शाम 4 बजे तक। NPCIL की सलाह है कि Form मोबाइल पर नहीं, Desktop या Laptop पर Chrome या Firefox में भरें।",
-    "पहले NPCIL Unit, विज्ञापन, पद, विषय और वर्ग चुनें और बताएँ कि आप PwBD हैं या नहीं। फिर नाम, जन्मतिथि, ईमेल और मोबाइल नंबर भरें। ईमेल, मोबाइल नंबर और वर्ग बाद में नहीं बदलेंगे, इसलिए अपना चालू ईमेल और नंबर दें और Certificate देखकर ही वर्ग चुनें। Username 5 से 20 अक्षर का और Password 8 से 20 अक्षर का बनाएँ; Password में कम से कम एक अक्षर, एक अंक और @ # $ % जैसा एक निशान हो, खाली जगह न हो।",
-    "ईमेल पर आए Activation Link को दबाकर Account चालू करें। ईमेल न दिखे तो Spam या Junk में देखें।",
-    "Login ID और Password से Login करें और \"Apply\" में \"Apply Online\" खोलें। पाँच चरण क्रम से भरने हैं: Educational Qualifications, Work Experience (हो तो), Personal Details, Upload Photo & Signature और Submit Application। हर चरण के बाद \"Save and Proceed to Next Step\" दबाएँ। अंकों का % ठीक वही लिखें जो बनता है, 59.99% को 60% लिखना मना है।",
-    "Photo: JPEG, 50 KB तक, कम से कम 125 x 165 Pixel (4.4 cm x 5.8 cm)। यही Photo Admit Card पर छपेगी। Signature: JPEG, 20 KB तक, कम से कम 125 x 80 Pixel (4.4 cm x 2.9 cm)।",
-    "Certificate की Scan कॉपी भी तैयार रखें। Notice में Upload के लिए सिर्फ Photo और Signature का Size दिया है, पर भर्ती के Page के FAQ में लिखा है कि Form भरते समय Document की Scan कॉपी भी Upload करनी है। उसका Size नहीं दिया गया।",
-    "आखिरी चरण में पूरा Form दिखेगा, गलती यहीं सुधारें। \"Submit Application\" दबाने के बाद कुछ नहीं बदलेगा।",
-    "जिन्हें Fee लगती है, उनके सामने Submit के बाद Payment का Page आएगा। Payment के बीच Back या Refresh न दबाएँ। फिर दोबारा Login करके देखें कि Fee पहुँची या नहीं; न पहुँची हो तो 18 जनवरी 2027, शाम 4 बजे तक फिर भरें। Fee पूरी होने पर ही Application Number बनता है। जिन्हें Fee नहीं लगती, उनका नंबर Submit करते ही बन जाता है।",
-    "Form का Print, Application Number, Login ID और Password संभालकर रखें। NPCIL को डाक से कुछ नहीं भेजना है।"
+    "First decide on the post, and match your trade or branch, marks and age with the tables above. If you want to apply for more than one post, each post needs its own form and its own fee.",
+    "On the NPCIL recruitment website www.npcilcareers.co.in open the page of the Kalpakkam recruitment (type exactly this name; the Hindi part of the notice prints it wrongly in one place) and press \"Online Registration\" under \"Apply\". If the page shows in Hindi, the same menu has the Hindi names for \"Apply\" and \"Online Registration\". Registration time: 29 December 2026, 10 am to 18 January 2027, 4 pm. NPCIL advises you to fill the form not on a mobile but on a desktop or laptop, in Chrome or Firefox.",
+    "First choose the NPCIL unit, advertisement, post, subject and category, and say whether you are PwBD or not. Then fill in name, date of birth, email and mobile number. Email, mobile number and category cannot be changed later, so give a working email and number of your own, and choose the category only after you look at your certificate. Make a username of 5 to 20 characters and a password of 8 to 20 characters; the password must have at least one letter, one number and one sign such as @ # $ %, with no blank space.",
+    "Press the activation link that comes by email to start your account. If you do not see the email, look in Spam or Junk.",
+    "Log in with your Login ID and password and open \"Apply Online\" under \"Apply\". Five steps have to be filled in order: Educational Qualifications, Work Experience (if any), Personal Details, Upload Photo & Signature, and Submit Application. Press \"Save and Proceed to Next Step\" after each step. Write the % of marks exactly as it comes; writing 59.99% as 60% is not allowed.",
+    "Photo: JPEG, up to 50 KB, at least 125 x 165 pixels (4.4 cm x 5.8 cm). This same photo is printed on the admit card. Signature: JPEG, up to 20 KB, at least 125 x 80 pixels (4.4 cm x 2.9 cm).",
+    "Keep scanned copies of your certificates ready too. The notice gives an upload size only for the photo and signature, but the FAQ of the recruitment page says that scanned copies of documents must also be uploaded when you fill the form. It does not give their size.",
+    "The last step shows the whole form; correct mistakes here. Nothing can be changed after you press \"Submit Application\".",
+    "For those who have to pay a fee, the payment page comes after Submit. Do not press Back or Refresh during the payment. Then log in again and see whether the fee has arrived; if it has not, pay again by 18 January 2027, 4 pm. The Application Number is made only when the fee is complete. For those who pay no fee, the number is made as soon as they press Submit.",
+    "Keep the print of the form, the Application Number, Login ID and password safe. Nothing has to be sent to NPCIL by post."
   ],
   "documents": [
-    "Online Exam के दिन: Admit Card का साफ Print और असली Photo ID (Aadhaar Card, PAN Card, Driving License, Voter ID, College ID या सरकार की दी हुई ID)",
-    "Document की जाँच, Interview या Skill Test के दिन: Admit Card और Call Letter का साफ Print, असली Photo ID, नीचे के सभी असली कागज़ और Self-Attested कॉपी का एक सेट। असली कागज़ न दिखाने पर आगे नहीं जाने दिया जाएगा",
-    "Online Form का Print, Signature करके, और 2 Passport Size Photo",
-    "10th का Certificate, जिसमें जन्मतिथि हो, या School Leaving Certificate",
-    "माँगी गई पढ़ाई के सभी Certificate और हर साल या Semester की Marksheet",
-    "CGPA या Grade मिला हो तो University या Institute का कागज़, जिसमें उसे % में बदला गया हो",
-    "SC या ST का Certificate, भारत सरकार के Format में",
-    "OBC (Non-Creamy Layer) का Certificate, 1 अप्रैल 2026 या उसके बाद का बना, भारत सरकार के Format में। साथ में Non-Creamy Layer में होने की लिखित घोषणा (OBC Declaration)",
-    "EWS का Certificate, 1 अप्रैल 2026 या उसके बाद का बना और 2026-27 के लिए मान्य",
-    "PwBD का Certificate, कम से कम 40% Disability का",
-    "अनुभव का Certificate, जहाँ अनुभव माँगा गया है, जिसमें काम और समय साफ लिखा हो",
-    "Nurse/A के लिए Nursing Council का चालू Registration",
-    "सरकारी विभाग, PSU (NPCIL भी), Autonomous या सरकार से सहायता पाने वाली संस्था में नौकरी करने वालों के लिए वहाँ का NOC",
-    "NPCIL में Fixed Term पर काम किया हो तो NPCIL का Certificate। Contract पर किया हो तो Contractor का Certificate, जो NPCIL के Engineer-In-Charge से होकर आया हो",
-    "Ex-Servicemen का Discharge Certificate",
-    "विधवा, तलाकशुदा या कोर्ट से अलग हुई महिला: उसका कानूनी कागज़ और दोबारा शादी न होने का Affidavit",
-    "नाम बदला हो तो Gazette Notification या Certificate",
-    "SC, ST, OBC, EWS या PwBD का Certificate Hindi या English में न हो तो उसका Hindi या English अनुवाद, अपने Signature के साथ"
+    "On the day of the online exam: a clear print of the admit card and an original photo ID (Aadhaar card, PAN card, driving licence, voter ID, college ID or an ID given by the government)",
+    "On the day of document verification, interview or skill test: clear prints of the admit card and call letter, an original photo ID, all the original papers listed below and one set of self-attested copies. If you do not show the original papers, you cannot go further",
+    "Print of the online form with your signature, and 2 passport-size photos",
+    "10th certificate with the date of birth, or School Leaving Certificate",
+    "All certificates of the required study, and the marksheet of every year or semester",
+    "If you have a CGPA or grade, a paper from the university or institute that changes it into %",
+    "SC or ST certificate, in the format of the Government of India",
+    "OBC (Non-Creamy Layer) certificate, made on or after 1 April 2026, in the format of the Government of India. Along with it a written declaration that you are in the Non-Creamy Layer (OBC Declaration)",
+    "EWS certificate, made on or after 1 April 2026 and valid for 2026-27",
+    "PwBD certificate, with at least 40% disability",
+    "Experience certificate, where experience is asked for, with the work and the period written clearly",
+    "For Nurse/A, a current registration with the Nursing Council",
+    "For people who work in a government department, PSU (NPCIL too), autonomous body or government-aided body, an NOC from there",
+    "If you worked in NPCIL on a fixed term, a certificate from NPCIL. If you worked on contract, a certificate from the contractor that has come through the Engineer-In-Charge of NPCIL",
+    "Discharge certificate of Ex-Servicemen",
+    "Widows and divorced or court-separated women: the legal paper for it, and an affidavit that they have not married again",
+    "If your name has changed, a Gazette Notification or certificate",
+    "If the SC, ST, OBC, EWS or PwBD certificate is not in Hindi or English, its Hindi or English translation, with your signature"
   ],
-  "body": "## पहले यह समझ लें\n- 68 में से 66 पद Trainee के हैं। पहले 18 या 24 महीने की Training होगी और उस दौरान Stipend मिलेगा। Training पूरी होने पर पद पर नियुक्ति के लिए विचार होगा। Notice के शब्द \"likely to be considered\" हैं, यानी नियुक्ति का पक्का वादा नहीं लिखा है।\n- Notice में इन पदों के नाम ST/SA (Category-I) और ST/TN (Category-II) हैं। यहाँ ST का मतलब Stipendiary Trainee है, अनुसूचित जनजाति नहीं। Form में इनके Code ST/SA (CAT-I) और ST/TN (CAT-II) हैं। इस Page पर इन्हें Scientific Assistant Trainee और Technician Trainee लिखा है। Technician Trainee में Plant Operator और Maintainer दोनों आते हैं।\n- सीधी नौकरी के सिर्फ 2 पद हैं: Assistant Grade-1 (1 पद, SC के लिए) और Nurse/A (1 पद, UR, सिर्फ पुरुष)।\n- 68 में 6 पद Backlog के हैं: OBC के 4 और SC के 2।\n- NPCIL बिना सूचना दिए और बिना कारण बताए भर्ती की प्रक्रिया रद्द कर सकता है, घटा, बढ़ा या बदल सकता है।\n\n## राज्य और भाषा\n- Form भरने के लिए भारत का नागरिक होना ज़रूरी है। Tamil Nadu या किसी और राज्य का निवासी होने की शर्त Notice में नहीं है।\n- Tamil जानने की शर्त भी Notice में नहीं है। Question Paper Hindi में भी होगा।\n- नौकरी Kalpakkam में होगी, पर बाद में भारत में NPCIL की किसी भी जगह या ASHVINI (NPCIL और NTPC की साझा कंपनी) में भेजा जा सकता है।\n\n## Qualification की बारीक शर्तें\n- पढ़ाई Full-time और Regular हो। Distance, Part-time, Private या Open School (NIOS आदि) से की गई पढ़ाई किसी हाल में नहीं मानी जाएगी।\n- % निकालने के लिए सभी साल या Semester के सभी विषयों के अंक जोड़े जाएँगे। दशमलव छोड़ दिया जाएगा: 59.99% को 59% माना जाएगा।\n- 10th में \"Science and Technology\" को Science माना जाएगा। Physical Science और Life Science अलग-अलग हों तो दोनों का औसत लिया जाएगा। Social Science नहीं गिना जाएगा।\n- 2021 में Covid की वजह से जिन्हें 10th में बिना अंक दिए पास किया गया, उन पर 10th के 50% वाली शर्त लागू नहीं है।\n- जिस Trade का ITI 2 साल से कम का है, उसमें ITI के बाद कम से कम 1 साल का काम का अनुभव भी चाहिए। ITI के बाद की 1 साल की Apprenticeship इसमें गिनी जाएगी, Internship नहीं।\n- 3 साल की Training वाला National Apprenticeship Certificate (NAC) 2 साल के ITI की जगह नहीं चलेगा।\n- B.Sc. में मुख्य विषय Physics हो तो सहायक विषय Chemistry, Maths, Statistics या Electronics & Computer Science हो। मुख्य विषय Chemistry हो तो सहायक विषय Physics, Maths, Statistics या Electronics & Computer Science हो।\n- Diploma या ITI ऊपर की Table वाले विषय के साथ कोई दूसरा विषय जोड़कर (Combination) किया हो तो उस पर विचार होगा। उसके बराबर बताई जाने वाली कोई दूसरी Branch नहीं मानी जाएगी।\n- Institute के साथ वह Degree भी UGC या AICTE से मान्य होनी चाहिए।\n- ज़्यादा पढ़ाई होने से Form नहीं रुकेगा, पर माँगी गई पढ़ाई न हो तो ऊँची Degree उसकी जगह नहीं लेगी।\n- Marksheet में CGPA हो और University का अपना तरीका न हो, तो 10 Point Scale पर 6.5 को 60% और 5.9 को 55% माना जाएगा।\n\n## कौन Form नहीं भर सकता\n- जिनका Result 18 जनवरी 2027, शाम 4 बजे तक नहीं आया। Exam दे चुके हों तब भी नहीं।\n- Scientific Assistant Trainee में वे, जिन्होंने 10th और ITI के बाद सीधे दूसरे साल में दाखिला लेकर Diploma किया है।\n- Scientific Assistant Trainee में वे, जिनका B.Sc. में मुख्य विषय Maths है।\n- Maintainer में वे, जिनका ITI ऊपर की Table के बाहर का है, जैसे Electrician या Welder। Diploma में Civil या Computer Science भी List में नहीं हैं।\n- Nurse/A में महिलाएँ। बाकी सभी पदों पर महिलाएँ Form भर सकती हैं।\n\n## Notice के Hindi हिस्से में दो फर्क\n- Hindi हिस्से के Page 23 पर Form भरने की Website का नाम गलत छपा है: npsilcareers, यानी c की जगह s। सही नाम www.npcilcareers.co.in है। English हिस्से में और Hindi हिस्से की बाकी सब जगहों पर यही छपा है। गलत नाम वाली Website न खोलें।\n- Hindi हिस्से के Page 9 पर एक जगह पढ़ाई पूरी होने की तारीख 30 सितंबर 2026 छपी है। English हिस्से में उसी जगह 18 जनवरी 2027 है, और दोनों हिस्सों में Form की Last Date भी 18 जनवरी 2027 है।\n- Notice की शर्त है कि फर्क होने पर English हिस्सा माना जाएगा। इसलिए यहाँ 18 जनवरी 2027 लिखा है।\n\n## कद और वज़न\n- Trainee के सभी पदों के लिए कद कम से कम 160 cm और वज़न कम से कम 45.5 kg चाहिए। महिलाओं के लिए अलग नाप Notice में नहीं है।\n- Notice के अनुसार, बाकी Medical ठीक हो तो इस नाप में छूट दी जा सकती है।\n- Assistant Grade-1 और Nurse/A के लिए कद और वज़न Notice में नहीं दिया गया।\n\n## Bond की शर्तें\n- Training शुरू होने से पहले Bond भरना होगा, साथ में Indemnity Bond या Bank Guarantee: Scientific Assistant Trainee के लिए ₹4,47,000 और Technician Trainee के लिए ₹5,07,000।\n- Bond तोड़ने पर Training में मिला Stipend और ₹3,000 का Book Allowance ब्याज के साथ लौटाना होगा।\n- Bond की रकम किसी दूसरे विभाग, NPCIL की दूसरी Unit या परमाणु ऊर्जा विभाग की किसी Unit में Transfer नहीं होगी।\n- Bond का समय Training की शुरुआत से गिना जाएगा या उसके पूरा होने से, यह Notice में साफ नहीं है।\n\n## वेतन और नौकरी\n- Table में दिया वेतन Basic Pay और DA का जोड़ है, DA 1 जुलाई 2026 की 63% दर से। मकान, Transport और दूसरे भत्ते इससे अलग हैं।\n- Training में Stipend के अलावा ₹3,000 का Book Allowance मिलेगा। Notice में नहीं लिखा कि यह कितनी बार मिलेगा, पर Bond की रकम में यह एक ही बार जुड़ा है।\n- नियुक्ति के बाद 1 साल का Probation होगा।\n- Training के दौरान रहने की जगह मिलेगी या नहीं, यह Notice में नहीं दिया गया।\n- B.Sc. (Nursing) वाले Nurse को 2 अतिरिक्त Increment देने पर विचार हो सकता है।\n- Assistant Grade-1 को नौकरी के पहले 6 महीने बाद Typing Test देना होगा: Hindi या English में 30 शब्द प्रति मिनट। फेल होने पर एक महीने बाद एक और मौका मिलेगा। दूसरी बार भी फेल हुए, या Computer का Test पास नहीं किया, तो नौकरी खत्म कर दी जाएगी।\n\n## आरक्षण\n- पास होने के कम अंक (जैसे 40% की जगह 30%) SC, ST, OBC, EWS या PwBD को तभी मिलेंगे जब उनके वर्ग के लिए पद हो। Scientific Assistant Trainee में ST वर्ग का कोई पद नहीं है, इसलिए वहाँ ST वर्ग के लिए यह छूट नहीं होगी।\n- UR के पद पर UR की शर्तों से Form भरने वाले SC, ST, OBC या EWS को किसी चरण में छूट नहीं मिलेगी।\n- OBC में Creamy Layer वालों को कोई छूट नहीं है। Form में भरा वर्ग बाद में नहीं बदलेगा। जिनके पास सही Certificate नहीं है, वे General में Form भर सकते हैं, पर तब वर्ग की कोई छूट नहीं मिलेगी।\n- 68 में से 8 पद PwBD के लिए हैं: Mechanical 1, Electronics / Instrumentation 1, Fitter 3, Plant Operator 2 और Instrument Mechanic / Electronic Mechanic 1।\n- PwBD को उम्र की छूट तब भी मिलेगी जब वह पद PwBD के लिए आरक्षित न हो, पर उस पद में उनकी Disability मानी गई होनी चाहिए।\n- कौन सी Disability किस पद में मानी गई है, इसकी Table Notice के Page 32 और 33 पर है (Hindi में Page 3 और 4)। एक से ज़्यादा Disability हो तो Certificate में लिखी हर Disability उस पद में मानी गई होनी चाहिए, नहीं तो भर्ती से बाहर कर दिया जाएगा। Diploma वाले Instrumentation और ITI वाले Electronic Mechanic में PwBD के लिए कोई Disability नहीं मानी गई है।\n- PwBD में सिर्फ 40% या उससे ज़्यादा की Permanent Disability गिनी जाएगी। Exam में Scribe ले सकते हैं, पर उसका इंतज़ाम खुद करना होगा और Exam की तारीख से पहले NPCIL को बताना होगा। अतिरिक्त समय भी मिलेगा।\n\n## Exam में आने का किराया\n- सिर्फ SC और ST को, और वह भी तब जब वे सरकारी विभाग, PSU, स्थानीय निकाय या पंचायत की नौकरी में न हों और 30 km से ज़्यादा दूर से आएँ।\n- Second Class रेल या साधारण बस का दोनों तरफ का किराया मिलेगा। असली टिकट, जाति Certificate की कॉपी और भरा हुआ TA Form साथ ले जाएँ। TA Form का Link नीचे है। किराया Bank Account में आएगा, इसलिए Form में Account की जानकारी भरनी होगी।\n\n## मदद\n- सवाल सिर्फ भर्ती Website के \"Contact Us\" से पूछे जा सकते हैं। फोन पर जानकारी नहीं दी जाएगी।\n- Notice में कोई बदलाव हुआ तो npcil.nic.in और npcilcareers.co.in पर आएगा।",
-  "en": {
-    "title": "NPCIL Kalpakkam Recruitment 2026: 68 posts, last date 18 January 2027",
-    "org": "Nuclear Power Corporation of India Limited (NPCIL), Madras Atomic Power Station, Kalpakkam",
-    "lead": "NPCIL has 68 posts at the atomic power station in Kalpakkam, Tamil Nadu. People from any state with 12th Science, ITI, Diploma or B.Sc. can fill the form (there is also 1 post for an SC graduate and 1 for a male nurse). Study done in an open school (NIOS), privately or by distance will not be accepted. Form and fee: from 10 am on 29 December 2026 to 4 pm on 18 January 2027.",
-    "points": [
-      "66 of the 68 posts are for trainees: Plant Operator 33, Instrument / Electronic Mechanic 11, Fitter 7, Plumber 1, and Scientific Assistant Trainee in Mechanical 9, Electrical 2, Electronics / Instrumentation 1 and Physics / Chemistry 2. Only 2 are direct jobs: Assistant Grade-1 (for SC) and Nurse/A (UR, men only). Women can apply for all the other posts.",
-      "Scientific Assistant Trainee: a 3-year engineering diploma in a listed branch with at least 60% marks, or a 2-year AICTE-approved diploma with 60% after joining directly in the second year after 12th. Or a B.Sc. with at least 60%: main subject Physics or Chemistry (the notice also fixes the subsidiary subjects), or Physics, Chemistry and Maths with equal weight, and in every case Maths in 12th. English must have been a subject in 10th or 12th.",
-      "Plant Operator: 12th with Physics, Chemistry and Maths and at least 50% in all subjects together. Maintainer: 50% in Science and 50% in Maths separately in 10th (not needed if you were passed without marks in 2021 because of Covid) and a 2-year ITI in a listed trade (not Electrician or Welder). If the trade is shorter than 2 years, 1 year of experience after the ITI is also needed. Both posts need English as a subject at least in 10th.",
-      "Only these courses count; a combination with another subject will be considered. Diploma: Mechanical; Electrical or Electrical & Electronics; Electronics, Instrumentation or Electronics & Instrumentation. ITI: Fitter; Plumber; and for Instrument / Electronic Mechanic: Electronics, Industrial Electronics, Information Technology & Electronics System Maintenance, Power Electronics Systems, Instrumentation, or Instrument Mechanic in Power Plant.",
-      "Assistant Grade-1: a degree in any subject with at least 50% marks. Nurse/A (men only): 12th and a 3-year diploma in Nursing & Midwifery, or B.Sc. (Nursing), or a Nursing \"A\" Certificate with 3 years of hospital experience, or Nursing Assistant Class III or above from the armed forces. A current registration as a nurse with the Central or a State Nursing Council is also needed.",
-      "Age is counted on 18 January 2027. Minimum 18 years, but 21 for Assistant Grade-1. Maximum: Plant Operator and Maintainer 24, Scientific Assistant Trainee 25, Assistant Grade-1 28, Nurse/A 30; no limit for NPCIL employees. Relaxation: SC/ST 5 years, OBC (Non-Creamy Layer) 3, PwBD 10 (OBC 13, SC/ST 15) if their disability is accepted for that post. Contract or fixed-term work in NPCIL: in proportion, at most 5 years. The notice has none for EWS.",
-      "Dependants of people killed in the 1984 riots or defence personnel killed in action get 5 years of age relaxation. Ex-servicemen get 5 years for Scientific Assistant Trainee and Nurse/A, and 3 years after deducting military service for other posts. Widows and divorced or court-separated women, if not married again, can apply up to age 35 (SC/ST 40) for Plant Operator, Maintainer and Assistant Grade-1. Relaxations add up, but only to age 56.",
-      "Men of the General, OBC and EWS groups pay ₹150 plus bank charge for Scientific Assistant Trainee and Nurse/A, and ₹100 plus bank charge for the other posts. Women, SC, ST, PwBD, ex-servicemen, dependants of defence personnel killed in action and NPCIL employees pay nothing. The fee is paid only online. Each post needs its own form and its own fee, and the fee is never returned.",
-      "Scientific Assistant Trainee: online exam of 50 questions in 90 minutes (+2 for a right, -0.5 for a wrong answer), then an interview. Each is half of the merit list and has to be passed: UR 40%, SC/ST/OBC/EWS/PwBD 30%. For all posts, lower pass marks apply only if your category has a post there. The paper is in Hindi, English and Tamil. The notice gives no date for the exam or admit card. A medical and a character check come last.",
-      "Plant Operator and Maintainer: Stage-1 (60 minutes) and Stage-2 (120 minutes) on the same day without a break, 50 questions each, +3 and -1. Pass marks: UR 40% and 30%, SC/ST/OBC/EWS/PwBD 30% and 20%. Stage-2 is checked only if you pass Stage-1, and only Stage-2 marks make the merit list. Assistant Grade-1 and Nurse/A also have both stages on one day and a merit list from Stage-2; Nurse/A must pass a skill test too.",
-      "Training: 18 months for Scientific Assistant Trainee (₹24,000 a month for 12 months, then ₹26,000), 24 months for Plant Operator and Maintainer (₹20,000 a month in the first year, then ₹22,000). Before it you sign a bond: 4 years 6 months, ₹4,47,000 for the first; 5 years, ₹5,07,000 for the others. If you break it, you return stipend and book allowance with interest. After training you are \"likely to be considered\" for a post, not promised one.",
-      "Open the Kalpakkam recruitment page on www.npcilcareers.co.in (the Hindi part of the notice prints this name wrongly in one place). Choose Online Registration under Apply and activate your account from the link sent by e-mail. Then log in, complete the five steps under Apply Online and pay the fee if it applies to you. NPCIL advises a desktop or laptop. E-mail, mobile number and category cannot be changed later, and nothing after Submit Application.",
-      "Photo: JPEG up to 50 KB, at least 125 x 165 pixels. Signature: JPEG up to 20 KB, at least 125 x 80 pixels. The FAQ of the recruitment page also asks for scanned documents, but gives no size. OBC and EWS certificates must be made on or after 1 April 2026, and the EWS one must be valid for 2026-27. If you work in a government department, PSU, autonomous or government-aided body, you need its NOC.",
-      "You cannot apply if your result is not out by 4 pm on 18 January 2027, or if your study was part-time, private, by distance or in an open school. For Scientific Assistant Trainee, a diploma by direct second-year entry after 10th and ITI or a B.Sc. with Maths as main subject is not accepted. 59.99% counts as 59%. Trainees need a height of at least 160 cm and a weight of at least 45.5 kg; this may be relaxed if the rest of the medical is fine."
-    ]
-  },
+  "body": "## Understand this first\n- Of the 68 posts, 66 are for trainees. First there is training of 18 or 24 months, and you get a stipend during it. After the training is complete, you will be considered for appointment to a post. The words of the notice are \"likely to be considered\", so it does not promise an appointment.\n- In the notice these posts are named ST/SA (Category-I) and ST/TN (Category-II). Here ST means Stipendiary Trainee, not Scheduled Tribe. In the form their codes are ST/SA (CAT-I) and ST/TN (CAT-II). On this page they are called Scientific Assistant Trainee and Technician Trainee. Technician Trainee includes both Plant Operator and Maintainer.\n- Only 2 posts are direct jobs: Assistant Grade-1 (1 post, for SC) and Nurse/A (1 post, UR, men only).\n- Of the 68 posts, 6 are backlog posts: 4 for OBC and 2 for SC.\n- NPCIL can cancel, reduce, increase or change the recruitment process without notice and without giving a reason.\n\n## State and language\n- You must be a citizen of India to fill the form. The notice has no condition that you must be a resident of Tamil Nadu or of any other state.\n- The notice also has no condition that you must know Tamil. The question paper will be in Hindi too.\n- The job will be in Kalpakkam, but later you can be sent to any NPCIL place in India or to ASHVINI (a joint company of NPCIL and NTPC).\n\n## Fine points of the qualification\n- The study must be full-time and regular. Study by distance, part-time, privately or in an open school (NIOS etc.) is not accepted in any case.\n- To work out the %, the marks of all subjects of all years or semesters are added. The decimal part is dropped: 59.99% counts as 59%.\n- \"Science and Technology\" in 10th counts as Science. If Physical Science and Life Science are separate, the average of both is taken. Social Science is not counted.\n- For those who were passed in 10th without marks in 2021 because of Covid, the condition of 50% in 10th does not apply.\n- If the ITI of a trade is shorter than 2 years, at least 1 year of work experience after the ITI is also needed. A 1-year apprenticeship after the ITI counts for this, an internship does not.\n- A National Apprenticeship Certificate (NAC) with 3 years of training does not count in place of a 2-year ITI.\n- If the main subject in B.Sc. is Physics, the subsidiary subject must be Chemistry, Maths, Statistics or Electronics & Computer Science. If the main subject is Chemistry, the subsidiary subject must be Physics, Maths, Statistics or Electronics & Computer Science.\n- If you did a Diploma or ITI in a subject of the table above combined with another subject (combination), it will be considered. No other branch that is said to be equal to it is accepted.\n- Along with the institute, the degree too must be recognised by UGC or AICTE.\n- Higher study does not stop you from applying, but if you do not have the required study, a higher degree does not take its place.\n- If the marksheet has a CGPA and the university has no method of its own, then on a 10-point scale 6.5 counts as 60% and 5.9 as 55%.\n\n## Who cannot apply\n- People whose result has not come by 4 pm on 18 January 2027. Not even if they have already taken the exam.\n- For Scientific Assistant Trainee, people who did their Diploma by direct entry in the second year after 10th and ITI.\n- For Scientific Assistant Trainee, people whose main subject in B.Sc. is Maths.\n- For Maintainer, people whose ITI is outside the table above, such as Electrician or Welder. In the Diploma, Civil or Computer Science are also not in the list.\n- Women for Nurse/A. Women can apply for all the other posts.\n\n## Two differences in the Hindi part of the notice\n- On page 23 of the Hindi part, the name of the website for the form is printed wrongly: npsilcareers, that is, s in place of c. The right name is www.npcilcareers.co.in. This name is printed in the English part and in all other places of the Hindi part. Do not open the website with the wrong name.\n- On page 9 of the Hindi part, one place prints 30 September 2026 as the date for completing the study. In the same place the English part has 18 January 2027, and the last date of the form in both parts is also 18 January 2027.\n- The notice says that if there is a difference, the English part counts. So 18 January 2027 is written here.\n\n## Height and weight\n- All trainee posts need a height of at least 160 cm and a weight of at least 45.5 kg. The notice has no separate measure for women.\n- According to the notice, this measure may be relaxed if the rest of the medical is fine.\n- The notice gives no height and weight for Assistant Grade-1 and Nurse/A.\n\n## Conditions of the bond\n- Before the training starts you have to sign a bond, along with an Indemnity Bond or Bank Guarantee: ₹4,47,000 for Scientific Assistant Trainee and ₹5,07,000 for Technician Trainee.\n- If you break the bond, you have to return the stipend you got in the training and the book allowance of ₹3,000, with interest.\n- The bond amount is not transferred to any other department, another unit of NPCIL or any unit of the Department of Atomic Energy.\n- The notice is not clear on whether the bond period is counted from the start of the training or from its end.\n\n## Pay and job\n- The pay in the table is basic pay plus DA, with DA at the 63% rate of 1 July 2026. House, transport and other allowances are separate.\n- In the training you get a book allowance of ₹3,000 besides the stipend. The notice does not say how many times you get it, but it is included only once in the bond amount.\n- After appointment there is a probation of 1 year.\n- The notice does not say whether you get a place to live during the training.\n- For a nurse with B.Sc. (Nursing), 2 extra increments may be considered.\n- Assistant Grade-1 has to take a typing test after the first 6 months of the job: 30 words a minute in Hindi or English. If you fail, you get one more chance after one month. If you fail the second time too, or do not pass the computer test, the job is ended.\n\n## Reservation\n- SC, ST, OBC, EWS or PwBD get the lower pass marks (such as 30% in place of 40%) only if there is a post for their category. Scientific Assistant Trainee has no post for the ST category, so this relaxation is not there for the ST category.\n- SC, ST, OBC or EWS people who apply for a UR post on UR conditions get no relaxation at any stage.\n- OBC people in the Creamy Layer get no relaxation. The category filled in the form cannot be changed later. People who do not have the right certificate can apply as General, but then they get no relaxation of the category.\n- Of the 68 posts, 8 are for PwBD: Mechanical 1, Electronics / Instrumentation 1, Fitter 3, Plant Operator 2 and Instrument Mechanic / Electronic Mechanic 1.\n- PwBD get the age relaxation even if the post is not reserved for PwBD, but their disability must be accepted for that post.\n- The table of which disability is accepted for which post is on pages 32 and 33 of the notice (pages 3 and 4 in Hindi). If you have more than one disability, every disability written in the certificate must be accepted for that post, otherwise you are out of the recruitment. For Instrumentation with Diploma and Electronic Mechanic with ITI, no disability is accepted for PwBD.\n- For PwBD, only a permanent disability of 40% or more is counted. You can take a scribe in the exam, but you have to arrange the scribe yourself and tell NPCIL before the exam date. You also get extra time.\n\n## Fare for coming to the exam\n- Only for SC and ST, and only if they do not have a job in a government department, PSU, local body or panchayat and come from more than 30 km away.\n- You get the fare both ways by second class rail or ordinary bus. Take with you the original tickets, a copy of the caste certificate and the filled TA form. The link to the TA form is below. The fare comes into your bank account, so you have to fill in the account details in the form.\n\n## Help\n- Questions can be asked only through \"Contact Us\" on the recruitment website. No information is given by phone.\n- Any change in the notice will come on npcil.nic.in and npcilcareers.co.in.",
   "links": [
     {
       "kind": "apply",
-      "label": "Apply Online: Kalpakkam भर्ती का Page (Registration और Login)",
+      "label": "Apply Online: page of the Kalpakkam recruitment (registration and login)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/candidate/Default.aspx",
       "from": "2026-12-29"
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, 56 Page, Hindi और English (PDF)",
+      "label": "Full notice, 56 pages, Hindi and English (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/advt.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "Form कैसे भरें (PDF, English)",
+      "label": "How to fill the form (PDF, English)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/information.aspx?info=HowToApply",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "OBC Certificate का Format (PDF)",
+      "label": "OBC certificate format (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/obc_certificate.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "EWS Certificate का Format (PDF)",
+      "label": "EWS certificate format (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/EWS_Certificate.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "SC और ST Certificate का Format (PDF)",
+      "label": "SC and ST certificate format (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/scst_certificate.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "OBC Declaration का Format (PDF)",
+      "label": "OBC Declaration format (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/OBC_declaration.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "PwBD Certificate का Format (PDF)",
+      "label": "PwBD certificate format (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/certificate_PWD.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "SC और ST के लिए TA Form (PDF)",
+      "label": "TA form for SC and ST (PDF)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/TA_Reimbursement_Form_ET26.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "NPCIL की भर्ती Website",
+      "label": "NPCIL recruitment website",
       "url": "https://www.npcilcareers.co.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "Bihar या UP के लोग भर सकते हैं? Tamil आनी चाहिए?",
-      "a": "हाँ, भर सकते हैं। Notice में भारत का नागरिक होना ज़रूरी है, किसी राज्य का निवासी होना नहीं। Tamil जानने की शर्त भी नहीं है। Question Paper Hindi, English और Tamil में होगा और Interview में Hindi या English में जवाब दे सकते हैं।"
+      "q": "Can people from Bihar or UP apply? Must I know Tamil?",
+      "a": "Yes, they can apply. By the notice you must be a citizen of India, not a resident of any state. There is also no condition that you must know Tamil. The question paper will be in Hindi, English and Tamil, and in the interview you can answer in Hindi or English."
     },
     {
-      "q": "मेरा Result नहीं आया है या मैं Final Year में हूँ। क्या Form भर सकता हूँ?",
-      "a": "नहीं, अगर Result 18 जनवरी 2027, शाम 4 बजे तक नहीं आता। उस समय तक पढ़ाई पास होना ज़रूरी है, सिर्फ Exam दे देना काफी नहीं है।"
+      "q": "My result has not come or I am in the final year. Can I fill the form?",
+      "a": "No, if the result does not come by 4 pm on 18 January 2027. You must have passed the study by that time; it is not enough to have only taken the exam."
     },
     {
-      "q": "मेरा ITI Electrician में है। क्या मेरे लिए कोई पद है?",
-      "a": "Maintainer के पदों में नहीं। वहाँ सिर्फ Fitter, Plumber और Table में दिए Electronics और Instrumentation वाले Trade माने गए हैं। अगर आपने 12th Science (Physics, Chemistry और Maths) 50% अंकों से Regular पास की है और उम्र 24 साल तक है (वर्ग की छूट अलग), तो Plant Operator का Form भर सकते हैं।"
+      "q": "My ITI is in Electrician. Is there a post for me?",
+      "a": "Not in the Maintainer posts. Only Fitter, Plumber and the Electronics and Instrumentation trades in the table are accepted there. If you have passed 12th Science (Physics, Chemistry and Maths) as a regular student with 50% marks and your age is up to 24 years (relaxation of your category is separate), you can fill the form for Plant Operator."
     },
     {
-      "q": "Training के बाद नौकरी पक्की है?",
-      "a": "Notice में पक्का वादा नहीं है। उसमें लिखा है कि Training सफल होने पर Scientific Assistant/B या Technician/B के पद के लिए विचार होने की संभावना है। दूसरी तरफ, आपको Training से पहले Bond भरना होगा और उसे तोड़ने पर Stipend ब्याज के साथ लौटाना होगा।"
+      "q": "Is a job certain after the training?",
+      "a": "The notice makes no firm promise. It says that after successful training you are likely to be considered for the post of Scientific Assistant/B or Technician/B. On the other side, you have to sign a bond before the training, and if you break it you have to return the stipend with interest."
     },
     {
-      "q": "एक से ज़्यादा पद के लिए Form भर सकते हैं?",
-      "a": "हाँ, अगर हर पद की शर्त पूरी करते हैं। हर पद का अलग Form और अलग Fee लगेगी। पर सभी पदों का Exam एक ही समय पर हुआ तो सिर्फ एक में बैठ सकेंगे, और बाकी की Fee वापस नहीं होगी। एक ही पद के लिए दो Form भरे तो सबसे बाद वाला गिना जाएगा।"
+      "q": "Can I fill the form for more than one post?",
+      "a": "Yes, if you meet the conditions of each post. Each post needs its own form and its own fee. But if the exams of all posts are at the same time, you can sit only one, and the fee of the others is not returned. If you fill two forms for the same post, the last one counts."
     }
   ],
   "sources": [
     {
-      "name": "NPCIL का Notice NPCIL/MAPS/HRM/2026/01",
+      "name": "NPCIL notice NPCIL/MAPS/HRM/2026/01",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/advt.pdf",
       "date": ""
     },
     {
-      "name": "Kalpakkam भर्ती का Page (तारीखें, Fee और Menu के नाम)",
+      "name": "Page of the Kalpakkam recruitment (dates, fee and menu names)",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/candidate/Default.aspx",
       "date": ""
     },
     {
-      "name": "NPCIL: Form भरने के निर्देश",
+      "name": "NPCIL: instructions for filling the form",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/documents/information.aspx?info=HowToApply",
       "date": ""
     },
     {
-      "name": "Kalpakkam भर्ती के Page का FAQ",
+      "name": "FAQ of the Kalpakkam recruitment page",
       "url": "https://www.npcilcareers.co.in/MAPSSTSA20261222/candidate/FAQs.aspx",
       "date": ""
     }
@@ -587,7 +566,7 @@
   "changes": [
     {
       "on": "2026-12-29",
-      "text": "Form खुल गया। Registration के Page से जोड़ा: मोबाइल नंबर भी बाद में नहीं बदलेगा, और Username और Password कैसा बनाना है।"
+      "text": "The form has opened. Added from the registration page: the mobile number also cannot be changed later, and how to make the username and password."
     }
   ]
 }

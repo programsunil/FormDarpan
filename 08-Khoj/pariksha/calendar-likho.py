@@ -14,7 +14,7 @@ FIELDS = ["id", "exam", "examHi", "org", "state", "from", "to", "tentative", "no
 POST = {"mppsc-state-service-exam-2027": lambda r: r["id"] in ("mppsc-state-service-2027-pre", "mppsc-state-service-2027-mains"), "ssc-chsl-2026-tier-1-admit-card": lambda r: "CHSL 2026 Tier 1" in r["exam"], "up-board-practical-exam-2027-date": lambda r: r["id"] == "up-board-practical-2027", "bpsc-72-cce-pt-exam-date": lambda r: r["id"].startswith("bpsc-72-cce"), "ssc-stenographer-2026-cbe-result": lambda r: "Stenographer" in r["exam"] and "2026" in r["exam"] and r["notice"].startswith("https://ssc.gov.in")}
 
 # names that would not fit into 120 letters
-SHORT = {"gpsc-engineer-2026-subject-prelim": "जीपीएससी इंजीनियर (गुजरात मैरीटाइम बोर्ड, खेल प्राधिकरण) 2026, प्रारंभिक परीक्षा, विषय का पेपर, विज्ञापन 60-66"}
+SHORT = {"gpsc-engineer-2026-subject-prelim": "GPSC Engineer (Gujarat Maritime Board, Sports Authority) 2026, preliminary exam, subject paper, advertisement 60-66"}
 # after the second review: the last day is not known (to = month until which the line stays), leftovers of the collecting work, names
 FIX = {
     "nta-cuet-pg-2027": {"to": "2027-03"}, "upsc-civil-services-2027-mains": {"to": "2027-08"}, "upsc-forest-service-2027-mains": {"to": "2027-11"},
@@ -54,7 +54,8 @@ for k, r in yes.items():
     r["examHi"] = SHORT.get(r["id"], r["examHi"])
     r.update(FIX.get(r["id"], {}))
     for k in ("org", "examHi", "note"):
-        r[k] = r[k].replace("मिज़ोरम", "मिजोरम").replace("मिज़ोरम", "मिजोरम")
+        # Escaped Hindi: two spellings of "Mizoram" made one
+        r[k] = r[k].replace("\u092e\u093f\u091c\u093c\u094b\u0930\u092e", "\u092e\u093f\u091c\u094b\u0930\u092e").replace("\u092e\u093f\u091c\u093c\u094b\u0930\u092e", "\u092e\u093f\u091c\u094b\u0930\u092e")
     ids.add(r["id"])
     rows.append({f: r[f] for f in FIELDS})
 old = json.load(open(W + "content/exams.json", encoding="utf-8"))

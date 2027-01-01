@@ -2,58 +2,17 @@
 
 // `hi` is the word of the panel and of the search, `name` is what readers see (docs/WORDS.md).
 export const TYPES = {
-  job: { path: 'latest-jobs', hi: 'नई भर्ती', en: 'Latest Jobs', one: 'भर्ती', name: 'Latest Jobs' },
-  'admit-card': { path: 'admit-card', hi: 'एडमिट कार्ड', en: 'Admit Card', one: 'एडमिट कार्ड', name: 'Admit Card' },
-  result: { path: 'result', hi: 'रिजल्ट', en: 'Result', one: 'रिजल्ट', name: 'Result' },
-  'answer-key': { path: 'answer-key', hi: 'आंसर की', en: 'Answer Key', one: 'आंसर की', name: 'Answer Key' },
-  syllabus: { path: 'syllabus', hi: 'सिलेबस', en: 'Syllabus', one: 'सिलेबस', name: 'Syllabus' },
-  admission: { path: 'admission', hi: 'एडमिशन', en: 'Admission', one: 'एडमिशन', name: 'Admission' },
-  yojana: { path: 'sarkari-yojana', hi: 'सरकारी योजना', en: 'Yojana', one: 'योजना', name: 'सरकारी योजना' },
-  service: { path: 'seva', hi: 'प्रमाणपत्र और सेवा', en: 'Certificates', one: 'सेवा', name: 'Certificate और सेवा' },
+  job: { path: 'latest-jobs', hi: 'New jobs', en: 'Latest Jobs', one: 'Job', name: 'Latest Jobs' },
+  'admit-card': { path: 'admit-card', hi: 'Admit Card', en: 'Admit Card', one: 'Admit Card', name: 'Admit Card' },
+  result: { path: 'result', hi: 'Result', en: 'Result', one: 'Result', name: 'Result' },
+  'answer-key': { path: 'answer-key', hi: 'Answer Key', en: 'Answer Key', one: 'Answer Key', name: 'Answer Key' },
+  syllabus: { path: 'syllabus', hi: 'Syllabus', en: 'Syllabus', one: 'Syllabus', name: 'Syllabus' },
+  admission: { path: 'admission', hi: 'Admission', en: 'Admission', one: 'Admission', name: 'Admission' },
+  yojana: { path: 'sarkari-yojana', hi: 'Government Scheme', en: 'Yojana', one: 'Scheme', name: 'Government Scheme' },
+  service: { path: 'seva', hi: 'Certificates and Services', en: 'Certificates', one: 'Service', name: 'Certificates and Services' },
 };
 
 export const STATES = {
-  'all-india': 'पूरा भारत',
-  bihar: 'बिहार',
-  'uttar-pradesh': 'उत्तर प्रदेश',
-  jharkhand: 'झारखंड',
-  'madhya-pradesh': 'मध्य प्रदेश',
-  rajasthan: 'राजस्थान',
-  delhi: 'दिल्ली',
-  haryana: 'हरियाणा',
-  uttarakhand: 'उत्तराखंड',
-  chhattisgarh: 'छत्तीसगढ़',
-  'west-bengal': 'पश्चिम बंगाल',
-  punjab: 'पंजाब',
-  'himachal-pradesh': 'हिमाचल प्रदेश',
-  gujarat: 'गुजरात',
-  maharashtra: 'महाराष्ट्र',
-  odisha: 'ओडिशा',
-  assam: 'असम',
-  'andhra-pradesh': 'आंध्र प्रदेश',
-  telangana: 'तेलंगाना',
-  karnataka: 'कर्नाटक',
-  kerala: 'केरल',
-  'tamil-nadu': 'तमिलनाडु',
-  goa: 'गोवा',
-  'jammu-kashmir': 'जम्मू-कश्मीर',
-  ladakh: 'लद्दाख',
-  chandigarh: 'चंडीगढ़',
-  puducherry: 'पुदुचेरी',
-  sikkim: 'सिक्किम',
-  tripura: 'त्रिपुरा',
-  manipur: 'मणिपुर',
-  meghalaya: 'मेघालय',
-  mizoram: 'मिजोरम',
-  nagaland: 'नागालैंड',
-  'arunachal-pradesh': 'अरुणाचल प्रदेश',
-  'andaman-nicobar': 'अंडमान-निकोबार',
-  'dadra-daman-diu': 'दादरा-नगर हवेली और दमन-दीव',
-  lakshadweep: 'लक्षद्वीप',
-};
-
-/** The same states in English letters, for the choice of a state and the pages of the states. */
-export const STATES_EN = {
   'all-india': 'All India',
   bihar: 'Bihar',
   'uttar-pradesh': 'Uttar Pradesh',
@@ -95,27 +54,27 @@ export const STATES_EN = {
 
 // `rank` lets the eligibility finder treat a graduate as also eligible for 10th/12th level posts.
 export const QUALS = {
-  any: { hi: 'कोई भी', rank: 0 },
-  none: { hi: 'पढ़ाई की शर्त नहीं', rank: 0 },
-  '4th': { hi: 'चौथी पास', rank: 0.5 },
-  '8th': { hi: '8वीं पास', rank: 1 },
-  '10th': { hi: '10वीं पास', rank: 2 },
+  any: { hi: 'Any', rank: 0 },
+  none: { hi: 'No schooling needed', rank: 0 },
+  '4th': { hi: '4th pass', rank: 0.5 },
+  '8th': { hi: '8th pass', rank: 1 },
+  '10th': { hi: '10th pass', rank: 2 },
   iti: { hi: 'ITI', rank: 0 },
-  '12th': { hi: '12वीं पास', rank: 3 },
-  diploma: { hi: 'डिप्लोमा', rank: 0 },
-  graduate: { hi: 'ग्रेजुएट', rank: 4 },
+  '12th': { hi: '12th pass', rank: 3 },
+  diploma: { hi: 'Diploma', rank: 0 },
+  graduate: { hi: 'Graduate', rank: 4 },
   btech: { hi: 'B.Tech / BE', rank: 0 },
   bed: { hi: 'B.Ed / D.El.Ed', rank: 0 },
-  medical: { hi: 'मेडिकल / नर्सिंग', rank: 0 },
-  law: { hi: 'कानून (LLB)', rank: 0 },
-  pg: { hi: 'पोस्ट ग्रेजुएट', rank: 5 },
+  medical: { hi: 'Medical / Nursing', rank: 0 },
+  law: { hi: 'Law (LLB)', rank: 0 },
+  pg: { hi: 'Post Graduate', rank: 5 },
   phd: { hi: 'Ph.D.', rank: 6 },
 };
 
-/** Schooling as readers see it: short in a row, and "10th Pass" where there is room. QUALS.hi and QUAL_SHORT below are the words of the panel and of its Excel table; they stay, so that a table saved earlier can still be read. */
+/** Schooling as readers see it: short in a row, and "10th Pass" where there is room. The panel and its Excel table use the same words. */
 export const QUAL_NAME = {
-  any: 'Qualification Notice में',
-  none: 'पढ़ाई की शर्त नहीं (No schooling needed)',
+  any: 'See the notice',
+  none: 'No schooling needed',
   '4th': '4th',
   '8th': '8th',
   '10th': '10th',
@@ -130,8 +89,6 @@ export const QUAL_NAME = {
   pg: 'PG',
   phd: 'Ph.D.',
 };
-/** For English sentences: two of the names above are Hindi words. */
-export const QUAL_EN = { ...QUAL_NAME, any: 'the qualification stated in the notice', none: 'no condition on schooling' };
 export const qualFull = (q) =>
   ({
     '4th': '4th Pass',
@@ -144,49 +101,32 @@ export const qualFull = (q) =>
     law: 'Law (LLB)',
     pg: 'Post Graduate (PG)',
   })[q] ?? QUAL_NAME[q];
-/** Short names for the panel, and the general schooling that a special course includes (an ITI pass has also passed class 10). */
-export const QUAL_SHORT = {
-  any: 'योग्यता नोटिस में',
-  none: 'पढ़ाई की शर्त नहीं',
-  '4th': 'चौथी',
-  '8th': '8वीं',
-  '10th': '10वीं',
-  '12th': '12वीं',
-  iti: 'ITI',
-  diploma: 'डिप्लोमा',
-  graduate: 'ग्रेजुएट',
-  btech: 'B.Tech',
-  bed: 'B.Ed',
-  medical: 'मेडिकल',
-  law: 'LLB',
-  pg: 'PG',
-  phd: 'Ph.D.',
-};
+/** The general schooling that a special course includes (an ITI pass has also passed class 10). */
 const INCLUDES = { iti: 2, diploma: 2, medical: 3, btech: 4, bed: 4, law: 4 };
 /** May somebody who has passed `mine` apply for a post that asks for one of `asked`? "any" means the notice has to be read, so it is no yes. */
 export const canApply = (mine, asked) =>
   asked.some((q) => q === 'none' || q === mine || (QUALS[q].rank > 0 && QUALS[q].rank <= (QUALS[mine].rank || INCLUDES[mine] || 0)));
 
 export const LINK_KINDS = {
-  apply: 'Apply Online करें',
-  login: 'Login / Form पूरा करें',
+  apply: 'Apply Online',
+  login: 'Login / complete the Form',
   admit: 'Admit Card Download',
-  result: 'Result देखें',
-  key: 'Answer Key देखें',
+  result: 'See the Result',
+  key: 'See the Answer Key',
   notification: 'Official Notice',
   syllabus: 'Syllabus',
   official: 'Official Website',
-  other: 'दूसरा Link',
+  other: 'Other link',
 };
 /** Links of these kinds must go to an official site; anything else is flagged in the admin panel. */
 export const MUST_BE_OFFICIAL = new Set(['apply', 'login', 'admit', 'result', 'key', 'notification', 'official']);
 
 export const DATE_FIELDS = {
-  applyStart: 'Form शुरू',
-  applyEnd: 'Form की Last Date',
-  lateEnd: 'Late Fee के साथ Form की Last Date',
-  feeEnd: 'Fee जमा की Last Date',
-  correctionEnd: 'Form सुधार की Last Date',
+  applyStart: 'Form starts',
+  applyEnd: 'Last Date of the form',
+  lateEnd: 'Last Date of the form with late fee',
+  feeEnd: 'Last Date to pay the fee',
+  correctionEnd: 'Last Date to correct the form',
   admitDate: 'Admit Card',
   examDate: 'Exam',
   resultDate: 'Result',
@@ -273,12 +213,12 @@ export function unsafe(host) {
   return !d
     ? ''
     : UNSAFE[d] === 'virus'
-      ? `${d} पर वायरस की चेतावनी आई थी। साइट साफ होने तक इसका लिंक न लगाएँ`
+      ? `${d} had a virus warning. Do not link to it until the site is clean`
       : UNSAFE[d] === 'spoilt'
-        ? `${d} के पन्नों में सट्टे के लिंक मिले हैं। साइट साफ होने तक इसका लिंक न लगाएँ`
-        : `${d} अब सरकारी संस्था के पास नहीं है। इसका लिंक न लगाएँ`;
+        ? `${d} has betting links in its pages. Do not link to it until the site is clean`
+        : `${d} does not belong to the government office any more. Do not link to it`;
 }
-// The last one is .सरकार.भारत, the Hindi government ending (DRDO uses it).
+// The last one is the government ending in Indian letters (DRDO uses it), written the way browsers send it.
 const RESERVED_ENDINGS = ['.gov.in', '.nic.in', '.mil.in', '.xn--11b7cb3a6a.xn--h2brj9c'];
 /**
  * 'gov'    -> address ending that only government bodies can register
@@ -337,12 +277,12 @@ export function movedTo(host) {
 
 // Names that others are fighting over in court, or that sound like the government. See 05-Legal and report 05.
 const TAKEN =
-  /sarkari[\s.-]*(?:result|exam|naukri)|rojgar[\s.-]*(?:result|bihar)|free[\s.-]*job[\s.-]*alert|nau?kri|naukar|bharti(?!ya)|सरकारी\s*(?:रिजल्ट|रिज़ल्ट|एग्जाम|नौकरी)|रोजगार\s*(?:रिजल्ट|बिहार)|नौकरी/i;
+  /sarkari[\s.-]*(?:result|exam|naukri)|rojgar[\s.-]*(?:result|bihar)|free[\s.-]*job[\s.-]*alert|nau?kri|naukar|bharti(?!ya)/i;
 const STATE_LIKE =
-  /(?:^|[\s.-])(?:gov|govt|nic|official|ayog|commission|sansad)(?=$|[\s.-])|(?:bharat|bihar|india)[\s.-]*(?:sarkar|gov)|(?:भारत|बिहार)\s*सरकार|आयोग/i;
+  /(?:^|[\s.-])(?:gov|govt|nic|official|ayog|commission|sansad)(?=$|[\s.-])|(?:bharat|bihar|india)[\s.-]*(?:sarkar|gov)/i;
 /** @returns {string} why a website name or address is not safe to use, or '' */
 export const nameProblem = (v) =>
-  TAKEN.test(v) ? `"${v}" नाम पर दूसरों का ट्रेडमार्क या मुकदमा है` : STATE_LIKE.test(v) ? `"${v}" सरकारी नाम जैसा लगता है` : '';
+  /[\u0900-\u0dff]/.test(v) ? 'The name must be in English letters' : TAKEN.test(v) ? `"${v}" is a name on which others have a trademark or a court case` : STATE_LIKE.test(v) ? `"${v}" sounds like a government name` : '';
 
 export const SHORTENERS = new Set([
   'bit.ly',

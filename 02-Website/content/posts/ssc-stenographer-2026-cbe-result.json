@@ -4,16 +4,16 @@
   "status": "published",
   "sample": false,
   "featured": false,
-  "title": "SSC Stenographer 2026 Result: Cut Off और स्किल टेस्ट",
-  "titleHi": "स्टेनोग्राफर ग्रेड C और D परीक्षा 2026",
+  "title": "SSC Stenographer 2026 Result: Cut Off and Skill Test",
+  "subtitle": "Stenographer Grade C and D exam 2026",
   "shortTitle": "SSC Stenographer 2026 Result",
-  "org": "कर्मचारी चयन आयोग (SSC)",
+  "org": "Staff Selection Commission (SSC)",
   "advtNo": "",
   "state": "all-india",
   "quals": [],
   "exam": "ssc-steno-2026",
   "totalPosts": null,
-  "summary": "SSC स्टेनोग्राफर 2026 की कंप्यूटर परीक्षा का Result 23 दिसंबर 2026 को आया। ग्रेड C के लिए 5,744 और ग्रेड D के लिए 18,666 उम्मीदवार स्किल टेस्ट में जाएँगे।",
+  "summary": "The result of the computer exam of SSC Stenographer 2026 came on 23 December 2026. 5,744 candidates for Grade C and 18,666 candidates for Grade D go to the skill test.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -25,12 +25,12 @@
   },
   "otherDates": [
     {
-      "label": "कंप्यूटर परीक्षा हुई थी",
-      "text": "9 से 12 सितंबर 2026"
+      "label": "Computer exam was held",
+      "text": "9 to 12 September 2026"
     },
     {
-      "label": "स्किल टेस्ट",
-      "text": "जनवरी 2027 के आखिरी हफ्ते में (संभावित)"
+      "label": "Skill test",
+      "text": "In the last week of January 2027 (tentative)"
     }
   ],
   "fees": [],
@@ -44,13 +44,13 @@
   },
   "tables": [
     {
-      "title": "Cut Off और स्किल टेस्ट के लिए पास उम्मीदवार",
+      "title": "Cut off and candidates who passed for the skill test",
       "head": [
-        "वर्ग",
-        "ग्रेड C Cut Off",
-        "ग्रेड C पास",
-        "ग्रेड D Cut Off",
-        "ग्रेड D पास"
+        "Category",
+        "Grade C Cut Off",
+        "Grade C passed",
+        "Grade D Cut Off",
+        "Grade D passed"
       ],
       "rows": [
         [
@@ -89,7 +89,7 @@
           "1,789"
         ],
         [
-          "भूतपूर्व सैनिक",
+          "Ex-servicemen",
           "-",
           "-",
           "40.00000",
@@ -117,14 +117,14 @@
           "204"
         ],
         [
-          "दूसरे दिव्यांग",
+          "Other disabilities",
           "-",
           "-",
           "40.00000",
           "128"
         ],
         [
-          "कुल",
+          "Total",
           "",
           "5,744",
           "",
@@ -136,40 +136,23 @@
   "selection": [],
   "howTo": [],
   "documents": [],
-  "body": "## ध्यान रखें\n- ये अंक पालियों को बराबर करने (normalisation) के बाद के हैं।\n- 5 उम्मीदवारों का Result रोका गया है।\n- अंतिम Answer Key और सबके नंबर SSC की साइट पर बाद में आएँगे। तारीख नहीं बताई गई है।",
-  "en": {
-    "title": "SSC Stenographer 2026 Result: cut off and skill test for Grade C and Grade D",
-    "org": "Staff Selection Commission (SSC)",
-    "lead": "The result of the computer based exam of SSC Stenographer 2026 came on 23 December 2026. For the skill test, 5,744 candidates go forward for Grade C and 18,666 candidates for Grade D.",
-    "points": [
-      "This is the result of the computer based exam held from 9 to 12 September 2026. The candidates who passed it go to the skill test next.",
-      "Grade C cut off: 153.35840 for UR, EWS and OBC, 144.48840 for SC and 140.86314 for ST. Candidates who passed for the skill test: UR 1,676, EWS 706, OBC 1,683, SC 1,088 and ST 186.",
-      "Grade D cut off: UR 141.94729, OBC 139.82898, EWS 133.67596, SC 126.18490 and ST 105.24694. Candidates who passed for the skill test: UR 3,760, OBC 5,593, EWS 2,895, SC 3,394 and ST 1,789.",
-      "Cut off for candidates with disability in Grade C: OH 131.01845, HH 64.29640 and VH 66.76772. In Grade D: OH 87.29215, HH 40.00000, VH 77.77443 and other disabilities 40.00000. For Ex-Servicemen the Grade D cut off is 40.00000, and 312 of them passed.",
-      "Candidates with disability who passed for the skill test: in Grade C, OH 53, HH 100 and VH 252; in Grade D, OH 415, HH 176, VH 204 and other disabilities 128.",
-      "These marks are after normalisation, which means the marks of the different shifts were brought to the same level.",
-      "The result of 5 candidates has been held back.",
-      "The tentative time of the skill test is the last week of January 2027.",
-      "The final answer key and the marks of all candidates will come later on the website of SSC. No date has been given for this.",
-      "The lists of candidates are on the result page of SSC. The result document with the cut off is a separate PDF; both links are on this page."
-    ]
-  },
+  "body": "## Keep in mind\n- These marks are after the shifts were brought to the same level (normalisation).\n- The result of 5 candidates has been held back.\n- The final answer key and the marks of all candidates will come later on the SSC site. No date has been given.",
   "links": [
     {
       "kind": "result",
-      "label": "परिणाम पत्र और Cut Off (PDF)",
+      "label": "Result document and cut off (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf",
       "from": ""
     },
     {
       "kind": "result",
-      "label": "SSC का Result Page (सूचियाँ यहीं मिलेंगी)",
+      "label": "Result page of SSC (the lists are here)",
       "url": "https://ssc.gov.in/home/candidate-result",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "SSC की Website",
+      "label": "Website of SSC",
       "url": "https://ssc.gov.in/",
       "from": ""
     }
@@ -177,7 +160,7 @@
   "faq": [],
   "sources": [
     {
-      "name": "SSC का परिणाम पत्र, 23 दिसंबर 2026",
+      "name": "SSC result document, 23 December 2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf",
       "date": "2026-12-23"
     }

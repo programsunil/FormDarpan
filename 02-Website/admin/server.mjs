@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createAuth } from './auth.mjs';
-import { createStore, writeSafe, badPlace } from './store.mjs';
+import { createStore, writeSafe, badPlace, ownWords } from './store.mjs';
 import { createNotices } from './notices.mjs';
 import { qrSvg } from './qr.mjs';
 import { otpauth } from './totp.mjs';
@@ -17,9 +17,9 @@ import { identity } from '../tools/publish.mjs';
 import { cleanPost, checkPost, oldDays, lost, sharedHost, RESERVED } from '../src/lib/content.mjs';
 import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/lib/vacancies.mjs';
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
-import { todayIST, isSlug, isDate, dateHi, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
+import { todayIST, isSlug, isDate, dateEn, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
 import { loadExams, isOver } from '../src/lib/exams.mjs';
-import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_SHORT } from '../src/lib/taxonomy.mjs';
+import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP =
@@ -36,18 +36,18 @@ const MAX_BODY = 600 * 1024,
 
 /** What readers act on. Changed on a published page only together with a line that says so. */
 const FACTS = {
-  dates: 'तारीखें',
-  fees: 'फीस',
-  feeNote: 'फीस की बात',
-  age: 'उम्र',
-  totalPosts: 'कुल पद',
-  quals: 'योग्यता',
-  links: 'लिंक',
-  cancelled: 'रद्द होना',
-  noExam: '"लिखित परीक्षा नहीं है" का निशान',
-  otherDates: 'दूसरी तारीखें',
-  tentative: '"संभावित" का निशान',
-  tables: 'टेबल',
+  dates: 'dates',
+  fees: 'fee',
+  feeNote: 'fee remark',
+  age: 'age',
+  totalPosts: 'total posts',
+  quals: 'qualification',
+  links: 'links',
+  cancelled: 'cancellation',
+  noExam: 'the mark "no written exam"',
+  otherDates: 'other dates',
+  tentative: 'the mark "tentative"',
+  tables: 'tables',
 };
 /** A value without its form: a missing key, null and an empty text are the same, and so is another order of ticks. Empty cells keep their place. */
 const bare = (v, k = '') => {
@@ -68,30 +68,31 @@ const bare = (v, k = '') => {
 };
 const filled = (v) => /[\p{L}\p{N}]/u.test(String(v ?? '')) && !/CHANGE-ME/.test(String(v));
 const VAC_TEXT = {
-  id: 'पहचान (id)',
-  org: 'विभाग (अंग्रेज़ी)',
-  orgHi: 'विभाग (हिंदी)',
-  title: 'भर्ती का नाम (अंग्रेज़ी)',
-  titleHi: 'भर्ती का नाम (हिंदी)',
-  advt: 'विज्ञापन संख्या',
-  applyStart: 'शुरू होने की तारीख',
-  applyEnd: 'आखिरी तारीख',
-  lateEnd: 'Late Fee के साथ आखिरी तारीख',
-  notice: 'नोटिस का पता',
-  apply: 'आवेदन का पता',
-  note: 'ध्यान दें',
-  noteEn: 'ध्यान दें (English)',
-  post: 'पूरी पोस्ट',
-  checkedOn: 'मिलान की तारीख',
-  proof: 'कहाँ लिखा है',
+  id: 'ID (id)',
+  org: 'Office',
+  title: 'Name of the job',
+  advt: 'Notice number',
+  applyStart: 'Form starts',
+  applyEnd: 'Last Date',
+  lateEnd: 'Last Date with late fee',
+  notice: 'Address of the notice',
+  apply: 'Address to apply',
+  note: 'Note',
+  post: 'Our post',
+  checkedOn: 'Checked on',
+  proof: 'Where the notice says it',
 };
 /** What may be set for many rows at once. The names and addresses belong to one vacancy each. */
 const BULK = { applyEnd: 1, applyStart: 1, state: 1, level: 1, place: 1, kind: 1, mode: 1, note: 1 };
 const VAC_MARK = {
-  hide: ['छिपाई', () => ({ hidden: true })],
-  show: ['दिखाई', () => ({ hidden: false })],
-  checked: ['आज मिलाई', () => ({ checkedOn: todayIST(), checkedBy: 'owner' })],
+  hide: ['hidden', () => ({ hidden: true })],
+  show: ['shown', () => ({ hidden: false })],
+  checked: ['checked today', () => ({ checkedOn: todayIST(), checkedBy: 'owner' })],
 };
+
+/** What the lines of data/releases.jsonl say; those written before 2 January 2027 have the Hindi word. */
+const SENT = new Set(['sent', '\u092d\u0947\u091c\u093e']),
+  CHECKED = new Set(['checked', '\u091c\u093e\u0901\u091a\u093e']);
 
 /** A moment as the day it was in India. */
 const istDay = (t) => (t ? new Date(Date.parse(t) + 5.5 * 36e5).toISOString().slice(0, 10) : '');
@@ -101,19 +102,19 @@ class Bad extends Error {
     this.code = code;
   }
 }
-/** Our own sentences may be shown. What the computer itself reports is English and names folders; it goes to the black window and gets a number. */
-const ours = (e) => e instanceof Bad || (/[\u0900-\u097f]/.test(e.message) && !e.syscall && !/\bE[A-Z]{3,}: /.test(e.message));
+/** Our own sentences may be shown. What the computer itself reports names folders; it goes to the black window and gets a number. */
+const ours = (e) => e instanceof Bad || ownWords(e);
 const NO_LINE =
-  'अलग से ध्यान दें: इस काम की लाइन "किसने कब क्या किया" वाले रिकॉर्ड में नहीं लिखी जा सकी। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है और data फोल्डर की audit.jsonl किसी दूसरे प्रोग्राम में खुली नहीं है।';
+  'Please note: the line for this work could not be written in the record "Who did what and when". The work itself is not affected, do not do it again. See that the disk has space and that audit.jsonl in the data folder is not open in another program.';
 const CUT =
-  'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड काटा या बदला गया है, और यह बात उसमें लिखी भी नहीं जा सकी। अगर यह आपने नहीं किया, तो 06-Security की "हैक हो जाए तो" गाइड देखें।';
-const BROKEN = 'चेतावनी: "किसने कब क्या किया" वाला रिकॉर्ड पैनल के बाहर से काटा या बदला गया है, या बिजली जाने से अधूरा रह गया।',
+  'Warning: the record "Who did what and when" was cut or changed, and this could not even be written down in it. If you did not do this, see the guide "If you are hacked" in 06-Security.';
+const BROKEN = 'Warning: the record "Who did what and when" was cut or changed from outside the panel, or stayed incomplete because of a power cut.',
   BROKEN_DO =
-    ' अगर बिजली नहीं गई थी और आपने यह फाइल नहीं छेड़ी, तो 06-Security की "हैक हो जाए तो" गाइड देखें। ब्योरा "सुरक्षा और बैकअप" में लिखा है।';
+    ' If there was no power cut and you did not touch this file, see the guide "If you are hacked" in 06-Security. Details are written in "Security and backup".';
 const NOT_READ =
-  'अलग से ध्यान दें: "किसने कब क्या किया" वाला रिकॉर्ड अभी खुला नहीं, इसलिए यह नहीं देखा जा सका कि उसमें किसी ने छेड़छाड़ की है या नहीं। पैनल अपने आप फिर देखेगा।';
+  'Please note: the record "Who did what and when" could not be opened now, so it was not possible to see whether somebody has tampered with it. The panel will look again by itself.';
 const NO_MARK =
-  'अलग से ध्यान दें: रिकॉर्ड का पहरा देने वाला निशान लॉगिन वाली फाइल में नहीं लिखा जा सका। काम पर इसका असर नहीं पड़ा, उसे दोबारा न करें। देखें कि डिस्क में जगह है; अगले काम के साथ निशान अपने-आप फिर लिखा जाएगा।';
+  'Please note: the mark that guards the record could not be written in the login file. The work itself is not affected, do not do it again. See that the disk has space; the mark will be written again by itself with the next work.';
 
 export function createAdmin({
   root = join(HERE, '..'),
@@ -162,7 +163,7 @@ export function createAdmin({
           ((p.advtNo && n(x.advtNo) === n(p.advtNo) && n(x.org) === n(p.org)) || (p.title && n(x.title) === n(p.title))),
       )
       .slice(0, 3)
-      .map((x) => `यही सूचना पहले से है: "${x.shortTitle || x.title}"। नई पोस्ट बनाने के बजाय उसी को खोलकर सुधारें।`);
+      .map((x) => `The same information is already here: "${x.shortTitle || x.title}". Instead of making a new post, open that one and correct it.`);
   };
 
   const hostKinds = (urls) =>
@@ -203,25 +204,25 @@ export function createAdmin({
       for (let n = 1; !isSlug(v.id) || used(v.id); n++) v.id = n === 1 ? base : `${base}-${n}`;
     }
     const r = checkVacancy(v, { today: snap.today, listed: snap.known });
-    if (used(v.id) > (rev && was === v.id ? 1 : 0)) r.errors.push(`पहचान (id) "${v.id}" वाली भर्ती सूची में पहले से है`);
+    if (used(v.id) > (rev && was === v.id ? 1 : 0)) r.errors.push(`A job with the ID "${v.id}" is already in the list`);
     for (const [k, n] of Object.entries(VAC_TEXT))
       if (bare(raw?.[k]) && bare(raw[k]) !== bare(v[k]))
-        r.errors.push(`${n}: बहुत लंबा है या इसमें न चलने वाले अक्षर हैं, सेव करने पर कुछ हिस्सा मिट जाता`);
-    if (bare(raw?.posts) && v.posts === null) r.errors.push('कुल पद: पूरा अंक लिखें, या खाली छोड़ें');
+        r.errors.push(`${n}: it is too long or has letters that are not allowed, a part would be lost when saving`);
+    if (bare(raw?.posts) && v.posts === null) r.errors.push('Total posts: write a whole number, or leave it empty');
     const twin =
       v.org && v.title && (snap.names.get(same(v.org) + '|' + same(v.title)) ?? []).find((x) => x.rev !== rev && x.row.id !== v.id);
-    if (twin) r.warnings.push(`इसी विभाग और नाम की भर्ती पहले से है (${twin.row.id})। वही हो तो दूसरी न बनाएँ, उसी को बदलें।`);
+    if (twin) r.warnings.push(`A job of the same office and name is already here (${twin.row.id}). If it is the same one, do not make a second one, change that one.`);
     // Pressed twice, or sent again after a lost answer: the same vacancy in every respect is not taken a second time.
     if (!rev && twin && v.notice && ['notice', 'state', 'place', 'applyEnd'].every((k) => twin.row[k] === v[k]))
-      r.errors.push(`यही भर्ती सूची में पहले से है (${twin.row.id})`);
+      r.errors.push(`The same job is already in the list (${twin.row.id})`);
     return { v, ...r, twin: twin ? twin.row.id : '' };
   };
   /** What differs, in the words of the screen. */
   const differs = (a, b) =>
     COLUMNS.filter(([k]) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(([k]) => [
       LABEL[k],
-      show(k, a[k]) || 'खाली',
-      show(k, b[k]) || 'खाली',
+      show(k, a[k]) || 'empty',
+      show(k, b[k]) || 'empty',
     ]);
   /** On which sites the addresses of a line lie: both for a new line, for an old one only what changes. The owner sees this before anything is added. */
   const sites = (v, old, known) =>
@@ -240,21 +241,21 @@ export function createAdmin({
       lines = new Map(),
       notices = new Map(snap.rows.map((x) => [x.row.notice, x.row.id]));
     if (t.rows.length > MANY)
-      throw new Bad(`एक बार में ${MANY} लाइनें तक चलती हैं; इसमें ${t.rows.length} हैं। तालिका को हिस्सों में बाँटें`);
+      throw new Bad(`At most ${MANY} lines at a time; this has ${t.rows.length}. Divide the table into parts`);
     const out = t.rows.map(({ line, row, errors, warnings }) => {
       const old = row.id ? byId.get(row.id) : undefined,
         r = vet(old ? { ...old.row, ...row } : { checkedOn: '', ...row }, old ? row.id : '', old?.rev ?? '', snap),
         all = [...errors, ...r.errors],
         id = r.v.id,
-        name = r.v.titleHi || r.v.title || `लाइन ${line}`;
-      if (id && taken.has(id)) all.push(`यही भर्ती (${id}) इसी तालिका में ऊपर भी है`);
+        name = r.v.title || `line ${line}`;
+      if (id && taken.has(id)) all.push(`The same job (${id}) is also further up in this table`);
       taken.add(id);
       if (!old) snap.ids.set(id, (snap.ids.get(id) ?? 0) + 1); // an id given to one new line is taken for the next
       const changes = old ? differs(old.row, moved(old.row, r.v)) : [],
         like = old ? '' : r.twin || (notices.get(r.v.notice) ?? '');
       const twinKey = [same(r.v.org), same(r.v.title), r.v.notice, r.v.state, same(r.v.place), r.v.applyEnd].join('|');
       if (!old && r.v.org && r.v.title) {
-        if (lines.has(twinKey)) all.push(`यही भर्ती इसी तालिका की लाइन ${lines.get(twinKey)} में भी है`);
+        if (lines.has(twinKey)) all.push(`The same job is also in line ${lines.get(twinKey)} of this table`);
         else lines.set(twinKey, line);
       }
       const v = old ? moved(old.row, r.v) : r.v;
@@ -262,7 +263,7 @@ export function createAdmin({
         line,
         id,
         name,
-        org: r.v.orgHi || r.v.org,
+        org: r.v.org,
         end: show('applyEnd', r.v.applyEnd),
         kind: all.length ? 'bad' : old ? (changes.length ? 'change' : 'same') : like ? 'twin' : 'new',
         like,
@@ -272,7 +273,7 @@ export function createAdmin({
         warnings: [
           ...warnings,
           ...(r.v.checkedBy === 'owner' && old?.row.checkedBy !== 'owner'
-            ? ['इस लाइन में लिखा है कि आपने खुद नोटिस से मिलाया। सच में मिलाया हो तभी जोड़ें; वरना वह खाना खाली कर दें']
+            ? ['This line says that you checked it with the notice yourself. Add it only if you really did; otherwise empty that cell']
             : []),
           ...r.warnings,
         ],
@@ -290,7 +291,7 @@ export function createAdmin({
       keys.length > MANY ||
       keys.some((k) => typeof k?.id !== 'string' || typeof k?.rev !== 'string')
     )
-      throw new Bad('पहले भर्तियाँ चुनें');
+      throw new Bad('First choose jobs');
     const what = set?.what,
       snap = snapshot(),
       at = new Map(snap.rows.map((x) => [x.row.id + ' ' + x.rev, x.row])),
@@ -303,17 +304,17 @@ export function createAdmin({
             ? {}
             : ['hide', 'show'].includes(what)
               ? VAC_MARK[what][1]()
-              : null; // "compared today" is not offered: every notice has to be opened for that
-    if (!part) throw new Bad('यह काम नहीं पता');
+              : null; // "checked today" is not offered: every notice has to be opened for that
+    if (!part) throw new Bad('This action is not known');
     return keys.map(({ id, rev }) => {
       const row = at.get(id + ' ' + rev);
-      if (!row) throw new Bad('सूची इस बीच बदल गई है। दोबारा चुनें', 409);
+      if (!row) throw new Bad('The list has changed in the meantime. Choose again', 409);
       const r = what === 'delete' ? { v: row, errors: [] } : vet({ ...row, ...part }, id, rev, snap);
       return {
         id,
         rev,
-        name: row.titleHi || row.title || id,
-        org: row.orgHi || row.org,
+        name: row.title || id,
+        org: row.org,
         row: moved(row, r.v),
         changes: differs(row, moved(row, r.v)),
         errors: what === 'hide' ? [] : r.errors,
@@ -322,11 +323,11 @@ export function createAdmin({
   };
   /** A fact that changed is said to the readers by itself, in front of the note, unless the owner wrote something else there. Our sentences of an earlier change go, also when the fact was taken out. The owner's words are never cut: if there is no room, ours stay away. A row that came into the list today is still being typed, nobody has seen it. */
   const FACTS_OF_ROW = ['applyEnd', 'lateEnd', 'posts', 'quals', 'apply', 'notice'],
-    SHORT = Object.values(QUAL_SHORT)
+    SHORT = Object.values(QUAL_NAME)
       .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
       .join('|');
   const TOLD = new RegExp(
-    `^(?:(?:Last Date|आखिरी तारीख) \\d+ \\S+ \\d{4} से बदलकर \\d+ \\S+ \\d{4} हुई।|Late Fee के साथ \\d+ \\S+ \\d{4} तक भी Form भरेगा।|पद [\\d,]+ से बदलकर [\\d,]+ हुए।|(?:Qualification|योग्यता) बदली है, पहले (?:${SHORT})(?:, (?:${SHORT}))* थी।|(?:Form|फॉर्म) का पता बदला है।|(?:Notice|नोटिस) का पता बदला है।) ?`,
+    `^(?:Last Date changed from \\d+ \\S+ \\d{4} to \\d+ \\S+ \\d{4}\\.|The Form is also accepted with late fee until \\d+ \\S+ \\d{4}\\.|Posts changed from [\\d,]+ to [\\d,]+\\.|Qualification has changed, before it was (?:${SHORT})(?:, (?:${SHORT}))*\\.|The Form address has changed\\.|The Notice address has changed\\.) ?`,
   );
   const moved = (old, v) => {
     if (old.note !== v.note || !FACTS_OF_ROW.some((k) => JSON.stringify(old[k]) !== JSON.stringify(v[k]))) return v;
@@ -339,43 +340,43 @@ export function createAdmin({
             isDate(old.applyEnd) &&
               isDate(v.applyEnd) &&
               old.applyEnd !== v.applyEnd &&
-              `Last Date ${dateHi(old.applyEnd)} से बदलकर ${dateHi(v.applyEnd)} हुई।`,
-            isDate(v.lateEnd) && old.lateEnd !== v.lateEnd && `Late Fee के साथ ${dateHi(v.lateEnd)} तक भी Form भरेगा।`,
-            old.posts && v.posts && old.posts !== v.posts && `पद ${inr(old.posts)} से बदलकर ${inr(v.posts)} हुए।`,
+              `Last Date changed from ${dateEn(old.applyEnd)} to ${dateEn(v.applyEnd)}.`,
+            isDate(v.lateEnd) && old.lateEnd !== v.lateEnd && `The Form is also accepted with late fee until ${dateEn(v.lateEnd)}.`,
+            old.posts && v.posts && old.posts !== v.posts && `Posts changed from ${inr(old.posts)} to ${inr(v.posts)}.`,
             old.quals.length &&
               !old.quals.includes('any') &&
               old.quals.join() !== v.quals.join() &&
-              `Qualification बदली है, पहले ${show('quals', old.quals)} थी।`,
-            old.apply && v.apply && old.apply !== v.apply && 'Form का पता बदला है।',
-            old.notice !== v.notice && 'Notice का पता बदला है।',
+              `Qualification has changed, before it was ${show('quals', old.quals)}.`,
+            old.apply && v.apply && old.apply !== v.apply && 'The Form address has changed.',
+            old.notice !== v.notice && 'The Notice address has changed.',
           ].filter(Boolean);
     while (now.length && [...now, own].join(' ').trim().length > LIM.note) now.pop();
-    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'Last Date अभी नहीं आई, Notice देखते रहें') };
+    return { ...v, note: [...now, own].join(' ').trim() || (v.applyEnd ? '' : 'Last Date not announced yet, keep looking at the notice') };
   };
-  /** The owner compared it himself when he set the day of comparing. */
+  /** The owner checked it himself when he set the day of checking. */
   const mine = (old, v) =>
     v.checkedOn && v.checkedOn !== old?.checkedOn ? { ...v, checkedBy: 'owner' } : { ...v, checkedBy: old?.checkedBy ?? '' };
   const refuse = (errors) => {
-    if (errors.length) throw new Bad('सेव नहीं हुआ। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n'));
+    if (errors.length) throw new Bad('Not saved. First correct these mistakes:\n' + errors.join('\n'));
   };
   /** Pages an old address may lead to: lists that are always there, and published posts. Anything else could be missing from the next build, and the build stops at an address that leads nowhere. */
   const GOALS = {
-    '/': 'पहला पेज',
-    '/sabhi-bharti/': 'सभी भर्तियाँ',
+    '/': 'First page',
+    '/sabhi-bharti/': 'All jobs',
     ...Object.fromEntries(Object.values(TYPES).map((T) => [`/${T.path}/`, T.hi])),
   };
   /** Where the address of a post that is taken away shall lead: a page, '' for nowhere, undefined when nothing was said and it stays as it is. Asked before anything is changed, so a refused answer changes nothing. */
   const wayFor = (to, slug, live, seen) => {
     if (to === undefined || to === '') return to;
-    const no = (m) => new Bad(m + '। कुछ नहीं बदला');
-    if (typeof to !== 'string') throw no('पुराना पता कहाँ जाए, यह सही नहीं लिखा');
-    if (live) throw no('जो पोस्ट छपी है उसका पता कहीं और नहीं जा सकता');
-    if (!seen) throw no('यह पोस्ट कभी छपी नहीं, इसलिए इसका कोई पुराना पता नहीं है');
+    const no = (m) => new Bad(m + '. Nothing was changed');
+    if (typeof to !== 'string') throw no('It is not written correctly where the old address should lead');
+    if (live) throw no('The address of a published post cannot lead somewhere else');
+    if (!seen) throw no('This post was never published, so it has no old address');
     if (
       !Object.hasOwn(GOALS, to) &&
       !store.list().some((p) => p.status === 'published' && !p.sample && p.slug !== slug && to === `/${p.slug}/`)
     )
-      throw no(`पुराना पता "${to.slice(0, 90)}" पर नहीं भेज सकते, ऐसा कोई पेज साइट पर नहीं है। पन्ना दोबारा खोलकर सूची से चुनें`);
+      throw no(`The old address cannot lead to "${to.slice(0, 90)}", there is no such page on the site. Open the page again and choose from the list`);
     store.moves();
     return to;
   };
@@ -440,21 +441,21 @@ export function createAdmin({
       const changed = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k));
       if (changed.length) {
         store.saveMoves(now);
-        log('पुराने पते बदले', changed.map((k) => (now.has(k) ? `${k} अब ${now.get(k)} पर` : `${k} अब कहीं और नहीं`)).join(', '));
+        log('Old addresses changed', changed.map((k) => (now.has(k) ? `${k} now leads to ${now.get(k)}` : `${k} now leads nowhere`)).join(', '));
         if (lost.length)
-          asides.getStore()?.add(`ये पुराने पते इसी पेज पर आते थे, अब इनसे भी "पेज नहीं मिला" दिखेगा: ${lost.join(', ')}`);
-        if (back.length) asides.getStore()?.add(`ये पुराने पते फिर से इसी पोस्ट पर आते हैं: ${back.join(', ')}`);
+          asides.getStore()?.add(`These old addresses led to this page, now they too will show "Page not found": ${lost.join(', ')}`);
+        if (back.length) asides.getStore()?.add(`These old addresses lead to this post again: ${back.join(', ')}`);
       }
       try {
         store.saveLed(led); // only now: had the list not been written, the memory would still be needed
       } catch (e) {
-        aside('पुराने पते ठीक हैं, पर यह याद नहीं रखा जा सका कि पहले कौन-सा पता किस पोस्ट पर आता था। देखें कि डिस्क में जगह है', e);
+        aside('The old addresses are fine, but it could not be remembered which address led to which post before. See that the disk has space', e);
       }
       return now.get(slug) ?? '';
     } catch (e) {
       aside(
-        'पोस्ट का काम हो गया, पर पुराने पतों की सूची नहीं बदली: ' +
-          (ours(e) ? e.message : 'फाइल लिखी नहीं जा सकी। देखें कि डिस्क में जगह है। साइट न बने तो पोस्ट को फिर से छापकर दोबारा हटाएँ'),
+        'The work on the post is done, but the list of old addresses was not changed: ' +
+          (ours(e) ? e.message : 'The file could not be written. See that the disk has space. If the site cannot be built, publish the post again and remove it once more'),
         e,
       );
     }
@@ -467,7 +468,7 @@ export function createAdmin({
   const lookOpen = async () => {
     const taken = () =>
       new Bad(
-        `पेज नहीं दिखाया: इस कंप्यूटर का दरवाज़ा (पोर्ट) ${lookPort}, जहाँ ड्राफ्ट खुलता है, किसी दूसरे प्रोग्राम के पास है। पैनल की दूसरी काली विंडो खुली हो तो उसे बंद करें; न हो तो कंप्यूटर दोबारा चालू करें। फिर यही बटन दबाएँ। पोस्ट में कुछ नहीं बदला।`,
+        `The page was not shown: the door (port) ${lookPort} of this computer, where a draft opens, is used by another program. If a second black window of the panel is open, close it; if not, restart the computer. Then press the same button. Nothing in the post was changed.`,
         409,
       );
     if (!look) {
@@ -557,25 +558,25 @@ export function createAdmin({
       if (bad) {
         store.follow(r);
         store.log(
-          'चेतावनी: पुराना रिकॉर्ड काटा या बदला गया',
+          'Warning: old record was cut or changed',
           [
-            !mark ? 'पहरे वाला निशान नहीं मिला' : cut && 'लाइनों की गिनती या आखिरी लाइन पहले जैसी नहीं',
+            !mark ? 'the guarding mark was not found' : cut && 'the number of lines or the last line is not as before',
             fresh.length &&
-              `नई टूट ${fresh.length} जगह, लाइन ${fresh
+              `new break in ${fresh.length} places, line ${fresh
                 .slice(0, 5)
                 .map((x) => x.line)
                 .join(', ')}`,
-            old && `पहले बताई हुई ${old} इससे अलग`,
+            old && `apart from ${old} told before`,
           ]
             .filter(Boolean)
             .join('; '),
         );
-        asides.getStore()?.add(BROKEN + (old ? ` यह नई टूट है, पहले बताई हुई ${old} से अलग।` : '') + BROKEN_DO);
+        asides.getStore()?.add(BROKEN + (old ? ` This is a new break, apart from ${old} told before.` : '') + BROKEN_DO);
       }
       unsettled = false;
       told = r.breaks.slice(0, 200).map((x) => x.name);
       /* a log with more breaks than that is no record any more: then every login warns */ return !bad && old
-        ? `रिकॉर्ड में पहले बताई हुई टूट (${old}) वैसी ही है, नई नहीं मिली`
+        ? `The break in the record told before (${old}) is the same, no new one was found`
         : '';
     } catch (e) {
       unsettled = true;
@@ -615,12 +616,12 @@ export function createAdmin({
         hour = h;
         n = 0;
       }
-      if (++n <= 20) log(action, `${detail}${n === 20 ? ' (इस घंटे के और नहीं लिखे जाएँगे)' : ''}`);
+      if (++n <= 20) log(action, `${detail}${n === 20 ? ' (no more will be written down for this hour)' : ''}`);
     };
   };
   /** Refused requests are written down too. */
   const refused = sparing(),
-    stopped = (why, path) => refused('अनुरोध रोका', `${why}: ${String(path).slice(0, 60)}`),
+    stopped = (why, path) => refused('Request refused', `${why}: ${String(path).slice(0, 60)}`),
     halted = sparing(),
     strayed = sparing();
   /** What readers do not see yet: posts and lists that changed since the last time something was sent. */
@@ -655,8 +656,8 @@ export function createAdmin({
         continue;
       }
       if (!e || typeof e.at !== 'string' || !Number.isFinite(Date.parse(e.at))) continue;
-      if (e.what === 'भेजा') sent ??= { at: e.at, pages: num(e.pages), posts: num(e.posts) };
-      else if (e.what === 'जाँचा' && typeof e.url === 'string') {
+      if (SENT.has(e.what)) sent ??= { at: e.at, pages: num(e.pages), posts: num(e.posts) };
+      else if (CHECKED.has(e.what) && typeof e.url === 'string') {
         const c = {
           at: e.at,
           ok: e.ok === true,
@@ -693,12 +694,12 @@ export function createAdmin({
       ...store
         .list()
         .filter((p) => p.status === 'published' && lean([...p.links, ...p.sources].map((x) => x.url).concat(bodyLinks(p.body))))
-        .map((p) => `पोस्ट "${p.shortTitle || p.title}"`),
+        .map((p) => `post "${p.shortTitle || p.title}"`),
       ...store
         .vacancies(today)
         .rows.map((x) => x.row)
         .filter((r) => !r.hidden && !isShut(r, today) && lean([r.notice, r.apply]))
-        .map((r) => `भर्ती "${r.titleHi || r.title || r.id}" (${r.orgHi || r.org})`),
+        .map((r) => `job "${r.title || r.id}" (${r.org})`),
       ...exams()
         .filter((e) => !isOver(e, today) && lean([e.notice]))
         .map((e) => `Exam Calendar "${e.exam}"`),
@@ -716,15 +717,15 @@ export function createAdmin({
   const held = { until: 0, n: 0, timer: null };
   const heldEnd = () => {
     clearTimeout(held.timer);
-    if (held.n > 1) log('ताले के दौरान कोशिशें', `कुल ${held.n}`);
+    if (held.n > 1) log('Tries during the lock', `${held.n} in total`);
     held.n = held.until = 0;
   };
   const failed = (e, what) => {
     if (!e.locked) {
       heldEnd();
       if (auth.ready) {
-        if (e.fault) halted(what + ' रुका', e.message);
-        else log(what + ' नाकाम');
+        if (e.fault) halted(what + ' stopped', e.message);
+        else log(what + ' failed');
       }
       return;
     }
@@ -734,8 +735,8 @@ export function createAdmin({
       held.timer = setTimeout(heldEnd, Math.min(Math.max(e.until - (now ?? Date.now)(), 0) + 1000, 2 ** 31 - 1));
       held.timer.unref();
     }
-    if (++held.n === 1) log('ताला लगा है, फिर भी कोशिश', what);
-    else if (/^10+$/.test(held.n)) log('ताले के दौरान कोशिशें', `अब तक ${held.n}`);
+    if (++held.n === 1) log('Locked, still a try', what);
+    else if (/^10+$/.test(held.n)) log('Tries during the lock', `${held.n} so far`);
   };
 
   /** For the screen; a damaged file must not shut the panel. */
@@ -769,7 +770,7 @@ export function createAdmin({
           .map((p) => ({
             slug: p.slug,
             title: p.shortTitle || p.title,
-            find: [p.org, p.titleHi, p.title, p.advtNo].join(' '),
+            find: [p.org, p.subtitle, p.title, p.advtNo].join(' '),
             type: p.type,
             state: p.state,
             exam: p.exam,
@@ -785,11 +786,11 @@ export function createAdmin({
     ),
     'POST get': ({ slug }) => {
       const p = store.getWhole(slug);
-      if (!p) throw new Bad('पोस्ट नहीं मिली', 404);
+      if (!p) throw new Bad('The post was not found', 404);
       return { post: p, versions: store.versions(slug), rev: store.rev(slug) };
     },
     'POST version': ({ slug, name }) => {
-      if (!store.versions(slug).includes(name)) throw new Bad('यह पुराना रूप नहीं मिला', 404);
+      if (!store.versions(slug).includes(name)) throw new Bad('This old version was not found', 404);
       return { post: store.version(slug, name) };
     },
     'POST check': ({ post, was = '' }) => {
@@ -802,44 +803,44 @@ export function createAdmin({
     /** The page as readers would get it, made in a folder of its own; nothing is published. */
     'POST preview': async ({ post, was = '' }) => {
       const odd = Array.isArray(post?.odd) ? post.odd : [];
-      if (odd.length) throw new Bad('अभी नहीं दिखा सकते, क्योंकि इस पोस्ट की फाइल में ऐसे नाम हैं जिन्हें पैनल नहीं जानता। सही चीज़ चुनकर ऊपर "देख लिया" पर निशान लगाएँ');
+      if (odd.length) throw new Bad('Cannot be shown yet, because the file of this post has names that the panel does not know. Choose the correct thing and tick "I have seen it" at the top');
       const p = { ...cleanPost(post), status: 'published' };
       p.createdOn ||= todayIST();
       if (Object.hasOwn(oldWays(), p.slug)) p.slug = p.slug.slice(0, 70).replace(/-+$/, '') + '-dekhen';
       /* its own address leads somewhere else until it is published, and the build allows only one of the two */ p.updatedOn = todayIST();
-      if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें');
+      if (!isSlug(p.slug)) throw new Bad('First write the page address (slug) correctly');
       const { errors } = checkPost(p, { today: todayIST(), listed: listed() });
-      if (errors.length) throw new Bad('अभी नहीं दिखा सकते। पहले ये गलतियाँ ठीक करें:\n' + errors.join('\n'));
+      if (errors.length) throw new Bad('Cannot be shown yet. First correct these mistakes:\n' + errors.join('\n'));
       await lookOpen();
       build({ root, out: join(root, 'data', 'preview'), source: [...store.list().filter((x) => x.slug !== was && x.slug !== p.slug), p] });
       return { url: `http://127.0.0.1:${lookPort}/${p.slug}/` };
     },
     /** `to`: where the old address leads, when a published post is taken off the site. */
     'POST save': ({ post, was = '', change = '', rev = '', to }) => {
-      if (String(change).trim().length > 300) throw new Bad('"क्या बदला" 300 अक्षर से छोटा लिखें');
+      if (String(change).trim().length > 300) throw new Bad('Write "What changed" in less than 300 letters');
       if (was && rev && rev !== store.rev(was))
         throw new Bad(
-          'यह पोस्ट इस बीच दूसरी खिड़की से बदल गई है, इसलिए सेव नहीं किया। अपना लिखा कॉपी करें, पोस्ट दोबारा खोलें और फिर बदलें',
+          'This post was changed from another window in the meantime, so it was not saved. Copy what you wrote, open the post again and then change it',
           409,
         );
       const gone = lost(post);
-      if (gone.length) throw new Bad('सेव नहीं किया, वरना आपका लिखा हुआ कुछ हिस्सा मिट जाता:\n' + gone.join('\n'));
+      if (gone.length) throw new Bad('Not saved, otherwise a part of what you wrote would be lost:\n' + gone.join('\n'));
       const p = cleanPost(post);
       const today = todayIST();
-      if (!isSlug(p.slug)) throw new Bad('पहले पेज का पता (slug) सही लिखें');
+      if (!isSlug(p.slug)) throw new Bad('First write the page address (slug) correctly');
       const old = was ? store.get(was) : null;
       if ((old?.status === 'published' || old?.publishedOn) && was !== p.slug)
-        throw new Bad('छपी हुई पोस्ट का पता नहीं बदलता, वरना Google और लोगों के पुराने लिंक टूट जाएँगे');
+        throw new Bad('The address of a published post does not change, otherwise the old links in Google and of other people would break');
       const r = checkPost(p, { today, listed: listed() });
       r.errors.push(...oldDays(old, p));
-      if (p.status === 'published' && r.errors.length) throw new Bad('पहले ये गलतियाँ ठीक करें:\n' + r.errors.join('\n'));
+      if (p.status === 'published' && r.errors.length) throw new Bad('First correct these mistakes:\n' + r.errors.join('\n'));
       const note = String(change).trim(),
         facts =
           old?.status === 'published' && p.status === 'published'
             ? Object.keys(FACTS).filter((k) => JSON.stringify(bare(old[k], k)) !== JSON.stringify(bare(p[k], k)))
             : [];
       if (facts.length && !note)
-        throw new Bad(`आपने यह बदला है: ${facts.map((k) => FACTS[k]).join(', ')}। "क्या बदला" में एक लाइन लिखें, पाठकों को यही दिखेगी`);
+        throw new Bad(`You have changed: ${facts.map((k) => FACTS[k]).join(', ')}. Write one line in "What changed", readers will see exactly that`);
       if (note) p.changes.push({ on: today, text: note });
       // The date readers and Google see moves only for a real change: a new post, or one whose change is written down.
       p.createdOn ||= today;
@@ -856,10 +857,10 @@ export function createAdmin({
         : [];
       log(
         p.status === 'published'
-          ? 'पोस्ट सेव (छपी)'
+          ? 'Post saved (published)'
           : old?.status === 'published'
-            ? 'पोस्ट साइट से हटाकर ड्राफ्ट की'
-            : 'पोस्ट सेव (ड्राफ्ट)',
+            ? 'Post taken off the site, now a draft'
+            : 'Post saved (draft)',
         p.slug + (what.length ? ': ' + what.join(', ') : ''),
       );
       const leads = p.status === 'published' || wasLive || old?.publishedOn ? reroute(p.slug, p.status === 'published', way) : '';
@@ -873,16 +874,16 @@ export function createAdmin({
       } catch {
         torn = true; /* a damaged file can go too */
       }
-      if (!p && !torn) throw new Bad('यह पोस्ट अब नहीं है, शायद दूसरी विंडो से हटाई जा चुकी है। पन्ना दोबारा खोलें', 404);
+      if (!p && !torn) throw new Bad('This post is no longer here, it may have been removed from another window. Open the page again', 404);
       const way = wayFor(to, slug, false, torn || !!(p.status === 'published' || p.publishedOn)),
         file = store.trash(slug);
-      log('पोस्ट कचरे में', slug);
+      log('Post put in the trash', slug);
       return { file, leads: reroute(slug, false, way) };
     },
     'GET trash': () => store.trashed(),
     'POST trash-restore': ({ kind, file }) => {
       const r = store.untrash(kind === 'vacancies' ? 'vacancies' : 'posts', String(file ?? ''));
-      log(kind === 'vacancies' ? 'भर्ती सूची: कचरे से वापस' : 'पोस्ट कचरे से वापस', r.slug ?? r.n);
+      log(kind === 'vacancies' ? 'Job list: back from the trash' : 'Post back from the trash', r.slug ?? r.n);
       if (r.slug && store.get(r.slug)?.status === 'published') reroute(r.slug, true);
       return r;
     },
@@ -944,12 +945,12 @@ export function createAdmin({
     'POST notices-find': () => finds.start(),
     'POST notices-mark': ({ ids, done }) => {
       const r = finds.mark(ids, done === true);
-      log(done === true ? 'नए नोटिस: देख लिए' : 'नए नोटिस: वापस लाए', r.n);
+      log(done === true ? 'New notices: marked as seen' : 'New notices: brought back', r.n);
       return r;
     },
     'POST notices-auto': ({ on }) => {
       const r = finds.auto(on);
-      log('नए नोटिस रोज़ अपने आप', r.auto ? 'चालू' : 'बंद');
+      log('New notices by itself every day', r.auto ? 'on' : 'off');
       return r;
     },
     'GET vacancies': () => {
@@ -963,7 +964,7 @@ export function createAdmin({
         ...list,
         rows: list.rows.map((x) => {
           const r = checkVacancy(x.row, { today, listed: known });
-          if (ids.get(x.row.id) > 1) r.errors.push('यही पहचान (id) दो बार है');
+          if (ids.get(x.row.id) > 1) r.errors.push('The same ID (id) is there twice');
           return { ...x, ...r };
         }),
       };
@@ -978,22 +979,22 @@ export function createAdmin({
         v = mine(old, old ? moved(old, typed) : typed);
       refuse(errors);
       const r = store.saveVacancy(v, id, rev);
-      log(rev ? 'भर्ती सूची: बदली' : 'भर्ती सूची: जोड़ी', v.id);
+      log(rev ? 'Job list: changed' : 'Job list: added', v.id);
       return { ...r, warnings };
     },
     // Hiding always works: a row with a mistake is the one that has to go.
     'POST vacancy-mark': ({ id, rev, what }) => {
-      if (typeof what !== 'string' || !Object.hasOwn(VAC_MARK, what)) throw new Bad('यह काम नहीं पता');
+      if (typeof what !== 'string' || !Object.hasOwn(VAC_MARK, what)) throw new Bad('This action is not known');
       const [word, part] = VAC_MARK[what],
         { v, errors, warnings } = vet({ ...store.vacancy(id, rev), ...part() }, id, rev);
       if (what !== 'hide') refuse(errors);
       const r = store.saveVacancy(v, id, rev);
-      log('भर्ती सूची: ' + word, v.id);
+      log('Job list: ' + word, v.id);
       return { ...r, warnings };
     },
     'POST vacancy-delete': ({ id, rev }) => {
       const file = store.dropVacancy(id, rev);
-      log('भर्ती सूची: हटाई', id);
+      log('Job list: removed', id);
       return { file };
     },
     'POST vacancy-export': ({ ids }) => {
@@ -1002,7 +1003,7 @@ export function createAdmin({
           .vacancies(todayIST())
           .rows.map((x) => x.row)
           .filter((r) => !want || want.has(r.id));
-      log('भर्ती सूची: Excel के लिए निकाली', l.length);
+      log('Job list: exported for Excel', l.length);
       return { n: l.length, csv: toCsv(l) };
     },
     'POST vacancy-import-check': ({ text }) => {
@@ -1012,16 +1013,16 @@ export function createAdmin({
     // Checked once more from the same text: what the browser says about a line does not count.
     'POST vacancy-import': ({ text, mark, change = false, twins = [] }) => {
       const { out, mark: now } = compare(text);
-      if (mark !== now) throw new Bad('सूची इस बीच बदल गई है, इसलिए कुछ नहीं जोड़ा। "जाँचें" दोबारा दबाएँ', 409);
+      if (mark !== now) throw new Bad('The list has changed in the meantime, so nothing was added. Press "Check" again', 409);
       const also = new Set(Array.isArray(twins) ? twins : []),
         add = out.filter((x) => x.kind === 'new' || (x.kind === 'twin' && also.has(x.line))),
         replace = change === true ? out.filter((x) => x.kind === 'change') : [];
-      if (!add.length && !replace.length) throw new Bad('जोड़ने या बदलने लायक कोई लाइन नहीं है');
+      if (!add.length && !replace.length) throw new Bad('There is no line that can be added or changed');
       const { name } = store.backup();
       store.manyVacancies({ add: add.map((x) => x.row), replace: replace.map(({ id, rev, row }) => ({ id, rev, row })) });
       log(
-        'भर्ती सूची: Excel से',
-        `जोड़ीं ${add.length}, बदलीं ${replace.length}: ${[...add, ...replace]
+        'Job list: from Excel',
+        `added ${add.length}, changed ${replace.length}: ${[...add, ...replace]
           .slice(0, 8)
           .map((x) => x.id)
           .join(', ')}`,
@@ -1036,13 +1037,13 @@ export function createAdmin({
       const l = together(b),
         del = b.set.what === 'delete',
         bad = l.filter((x) => x.errors.length);
-      if (b.sure !== l.length) throw new Bad(`पक्का करने के लिए गिनती ${l.length} लिखें`);
-      if (bad.length) throw new Bad(`कुछ नहीं बदला। ${bad.length} भर्तियों में गलती है, जैसे "${bad[0].name}": ${bad[0].errors[0]}`);
+      if (b.sure !== l.length) throw new Bad(`To confirm, write the number ${l.length}`);
+      if (bad.length) throw new Bad(`Nothing was changed. ${bad.length} jobs have a mistake, such as "${bad[0].name}": ${bad[0].errors[0]}`);
       const { name } = store.backup(),
         r = store.manyVacancies(del ? { drop: l } : { replace: l.filter((x) => x.changes.length) });
       log(
-        'भर्ती सूची: एक साथ',
-        `${del ? 'हटाईं' : 'बदलीं'} ${l.length}${b.set.field ? ' (' + LABEL[b.set.field] + ')' : ''}: ${l
+        'Job list: many at once',
+        `${del ? 'removed' : 'changed'} ${l.length}${b.set.field ? ' (' + LABEL[b.set.field] + ')' : ''}: ${l
           .slice(0, 8)
           .map((x) => x.id)
           .join(', ')}`,
@@ -1051,14 +1052,14 @@ export function createAdmin({
     },
     'POST vacancy-undo': ({ file }) => {
       const r = store.undoMany(String(file ?? ''));
-      log('भर्ती सूची: एक साथ किया बदलाव वापस', r.n);
+      log('Job list: change of many undone', r.n);
       return r;
     },
     'POST vacancy-clear': ({ rev }) => {
       const { over } = store.vacancies(todayIST());
       if (over && over === rev) store.backup();
       const n = store.dropOver(todayIST(), rev);
-      log('भर्ती सूची: बीती हुई हटाईं', n);
+      log('Job list: past ones removed', n);
       return { n };
     },
     // One after another: of two builds at once the older one could finish last and leave old pages behind.
@@ -1067,12 +1068,12 @@ export function createAdmin({
         .catch(() => {})
         .then(async () => {
           const r = await runBuild();
-          log('साइट बनाई', r.code === 0 ? 'ठीक' : 'गलती');
+          log('Site built', r.code === 0 ? 'OK' : 'mistake');
           return { ok: r.code === 0, out: r.out };
         })),
     'POST backup': () => {
       const r = store.backup(prefs().backupDir);
-      log(r.problem ? 'बैकअप में गड़बड़ी' : 'बैकअप', r.name + (r.problem ? ': ' + r.problem : ''));
+      log(r.problem ? 'Trouble with the backup' : 'Backup', r.name + (r.problem ? ': ' + r.problem : ''));
       return r;
     },
     'POST domain': ({ domain, note }) => {
@@ -1082,42 +1083,42 @@ export function createAdmin({
         .replace(/^https?:\/\//, '')
         .replace(/^www\./, '')
         .replace(/\/.*$/, '');
-      if (!HOST_RE.test(d)) throw new Bad('साइट का पता ऐसे लिखें: ibps.in');
+      if (!HOST_RE.test(d)) throw new Bad('Write the site address like this: ibps.in');
       if (sharedHost(d))
         throw new Bad(
-          `${d} किसी एक संस्था की साइट नहीं है, यहाँ कोई भी नाम ले सकता है या अपना पेज बना सकता है। संस्था की अपनी साइट का पूरा पता लिखें`,
+          `${d} is not the site of one organisation, anybody can take a name or make a page here. Write the full address of the organisation's own site`,
         );
       const n = String(note || '')
         .trim()
         .slice(0, 160);
-      if (n.length < 5) throw new Bad('लिखें कि यह साइट आधिकारिक है, यह कहाँ से पक्का किया');
+      if (n.length < 5) throw new Bad('Write where you made sure that this site is official');
       const list = domains();
       if (!list.some((x) => x.domain === d)) list.push({ domain: d, note: n, addedOn: todayIST() });
       writeSafe(domFile, JSON.stringify({ domains: list.sort((a, b) => a.domain.localeCompare(b.domain)) }, null, 2) + '\n');
-      log('जाँची हुई साइट जोड़ी', d);
+      log('Checked site added', d);
       return { domains: list };
     },
     'POST domain-remove': ({ domain }) => {
       const list = domains(),
         gone = typeof domain === 'string' ? list.find((x) => x.domain === domain) : null;
-      if (!gone) throw new Bad('यह साइट सूची में नहीं है। "सेटिंग" दोबारा खोलें', 404);
+      if (!gone) throw new Bad('This site is not in the list. Open "Settings" again', 404);
       const by = needs(domain),
         free = sharedHost(domain);
       if (by.length && !free)
         throw new Bad(
-          `${domain} अभी नहीं हटी, क्योंकि ${by.length} जगह इसी साइट का लिंक लगा है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}\nपहले उनका लिंक बदलें, या उन्हें छिपाएँ या हटाएँ।`,
+          `${domain} was not removed yet, because ${by.length} places have a link to this site:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nand ${by.length - 6} more` : ''}\nFirst change their link, or hide or remove them.`,
           409,
         );
       store.backup();
       const rest = list.filter((x) => x !== gone);
       writeSafe(domFile, JSON.stringify({ domains: rest }, null, 2) + '\n');
-      log('जाँची हुई साइट हटाई', domain);
+      log('Checked site removed', domain);
       // A host that never belonged on the list must be able to go, or the post could not be corrected either: its check fails as long as the host stands there.
       if (by.length)
         asides
           .getStore()
           ?.add(
-            `${domain} हट गई। इन जगहों पर उसका लिंक लगा है, साइट भेजने से पहले उसे बदलें या हटाएँ, वरना वह पाठकों तक जा सकता है:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nऔर ${by.length - 6}` : ''}`,
+            `${domain} was removed. These places have a link to it, change or remove the link before sending the site, otherwise it can reach readers:\n${by.slice(0, 6).join('\n')}${by.length > 6 ? `\nand ${by.length - 6} more` : ''}`,
           );
       return { domains: rest, gone };
     },
@@ -1131,16 +1132,13 @@ export function createAdmin({
           .slice(0, n);
       const second = pr ? text(pr.backupDir, 260) : '',
         wrong = second && badPlace(second, root);
-      if (wrong) throw new Bad(wrong + '। कुछ सेव नहीं हुआ');
+      if (wrong) throw new Bad(wrong + '. Nothing was saved');
       if (site) {
         for (const k of [
           'name',
-          'nameEn',
           'tagline',
           'ownerName',
-          'ownerNameEn',
           'city',
-          'cityEn',
           'email',
           'grievanceEmail',
           'securityEmail',
@@ -1153,86 +1151,85 @@ export function createAdmin({
           if (k in site) cur[k] = text(site[k], 160);
         // The build cannot do without these. A place that was never filled stays marked as such, so that the others can be saved before it.
         for (const [k, n] of [
-          ['name', 'नाम (हिंदी)'],
-          ['nameEn', 'नाम (English)'],
-          ['ownerName', 'संचालक का नाम'],
-          ['city', 'शहर, राज्य'],
+          ['name', 'Name'],
+          ['ownerName', 'Name of the owner'],
+          ['city', 'City, State'],
         ])
           if (k in site && !filled(cur[k])) {
             if (filled(old[k]))
-              throw new Bad(`"${n}" खाली नहीं छोड़ सकते, यह वेबसाइट पर दिखता है। कुछ सेव नहीं हुआ; इसे भरकर दोबारा सेव करें`);
+              throw new Bad(`"${n}" cannot be left empty, it is shown on the website. Nothing was saved; fill it in and save again`);
             cur[k] = old[k] ?? 'CHANGE-ME';
           }
-        for (const k of ['name', 'nameEn']) if (nameProblem(cur[k])) throw new Bad(nameProblem(cur[k]) + '। दूसरा नाम रखें');
+        if (nameProblem(cur.name)) throw new Bad(nameProblem(cur.name) + '. Choose another name');
         for (const k of ['email', 'grievanceEmail', 'securityEmail'])
-          if (cur[k] !== 'CHANGE-ME' && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(cur[k])) throw new Bad('ईमेल सही नहीं है: ' + cur[k]);
+          if (cur[k] !== 'CHANGE-ME' && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(cur[k])) throw new Bad('The email is not correct: ' + cur[k]);
         if ('url' in site) {
           const u = text(site.url, 120).replace(/\/+$/, '');
-          if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u)) throw new Bad('वेबसाइट का पता ऐसे लिखें: https://example.com');
-          if (nameProblem(new URL(u).hostname)) throw new Bad(nameProblem(new URL(u).hostname) + '। दूसरा पता लें');
+          if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u)) throw new Bad('Write the website address like this: https://example.com');
+          if (nameProblem(new URL(u).hostname)) throw new Bad(nameProblem(new URL(u).hostname) + '. Take another address');
           cur.url = u;
         }
         for (const k of Object.keys(cur.social))
           if (site.social && k in site.social) {
             const v = text(site.social[k], 300);
-            if (v && !safeUrl(v)?.startsWith('https://')) throw new Bad(`${k} का लिंक https:// से शुरू होना चाहिए`);
+            if (v && !safeUrl(v)?.startsWith('https://')) throw new Bad(`The ${k} link must start with https://`);
             if (/^https:\/\/(www\.)?wa\.me\//i.test(v))
-              throw new Bad('WhatsApp में नंबर वाला लिंक (wa.me) नहीं चलेगा; चैनल का लिंक डालें, जैसे https://whatsapp.com/channel/…');
+              throw new Bad('A WhatsApp link with a number (wa.me) is not allowed; enter the link of the channel, such as https://whatsapp.com/channel/…');
             cur.social[k] = v;
           }
         if ('hostPolicy' in site) {
           const v = text(site.hostPolicy, 300);
-          if (!safeUrl(v)?.startsWith('https://')) throw new Bad('होस्टिंग की प्राइवेसी पॉलिसी का लिंक https:// से शुरू होना चाहिए');
+          if (!safeUrl(v)?.startsWith('https://')) throw new Bad('The link to the privacy policy of the hosting must start with https://');
           cur.hostPolicy = v;
         }
         if ('httpsStep' in site) {
           const n = Number(site.httpsStep);
-          if (![1, 2, 3, 4].includes(n)) throw new Bad('https वाला कदम 1 से 4 तक होता है');
+          if (![1, 2, 3, 4].includes(n)) throw new Bad('The https step goes from 1 to 4');
           cur.httpsStep = n;
         }
         if (site.ads) {
           const mode = ['off', 'preview', 'live'].includes(site.ads.mode) ? site.ads.mode : 'off',
             client = text(site.ads.client, 40);
-          if (mode === 'live' && !/^ca-pub-\d{16}$/.test(client)) throw new Bad('AdSense का नंबर ca-pub- और 16 अंकों का होता है');
+          if (mode === 'live' && !/^ca-pub-\d{16}$/.test(client)) throw new Bad('The AdSense number is ca-pub- and 16 digits');
           cur.ads.mode = mode;
           cur.ads.client = client;
           for (const k of Object.keys(cur.ads.slots)) {
             const v = text(site.ads.slots?.[k], 20);
-            if (v && !/^\d{6,14}$/.test(v)) throw new Bad(`ऐड स्लॉट ${k} में सिर्फ अंक होने चाहिए`);
+            if (v && !/^\d{6,14}$/.test(v)) throw new Bad(`Ad slot ${k} must have digits only`);
             cur.ads.slots[k] = v;
           }
         }
         writeSafe(cfgFile, JSON.stringify(cur, null, 2) + '\n');
       }
       if (pr) writeSafe(prefFile, JSON.stringify({ backupDir: second, telegramChat: text(pr.telegramChat, 80) }, null, 2));
-      log('सेटिंग बदली');
+      log('Settings changed');
       return { away: !!second && !existsSync(second) };
     },
     'POST telegram-token': ({ token }, s) => {
       const t = String(token || '').trim();
-      if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('Telegram bot token सही नहीं लग रहा');
+      if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('The Telegram bot token does not look correct');
       auth.putSecret(s, 'telegram', t);
-      log(t ? 'Telegram token रखा' : 'Telegram token हटाया');
+      log(t ? 'Telegram token stored' : 'Telegram token removed');
       return {};
     },
     'POST telegram': async ({ slug, text, again = false }, s) => {
       const token = auth.getSecret(s, 'telegram'),
         chat = prefs().telegramChat;
-      if (!token || !chat) throw new Bad('पहले सेटिंग में Telegram token और चैनल का नाम डालें');
+      if (!token || !chat) throw new Bad('First enter the Telegram token and the name of the channel in Settings');
       const p = store.get(slug);
-      if (!p || p.status !== 'published' || p.sample) throw new Bad('सिर्फ छपी हुई असली पोस्ट भेजी जा सकती है');
-      if (store.getWhole(slug).odd) throw new Bad('इस पोस्ट की फाइल में ऐसे नाम हैं जिन्हें पैनल नहीं जानता। पहले पोस्ट खोलकर सही चीज़ चुनें और सेव करें');
+      if (!p || p.status !== 'published' || p.sample) throw new Bad('Only a published real post can be sent');
+      if (store.getWhole(slug).odd) throw new Bad('The file of this post has names that the panel does not know. First open the post, choose the correct thing and save');
       const body = String(text || '')
         .trim()
         .slice(0, 3500);
-      if (!body) throw new Bad('संदेश खाली है');
+      if (!body) throw new Bad('The message is empty');
       const sentFile = join(root, 'data', 'telegram-sent.json'),
         sent = json(sentFile, {}),
         print = createHash('sha256')
           .update(slug + '\n' + body)
           .digest('hex')
           .slice(0, 20);
-      if (sent[print] && again !== true) throw new Bad(`यही संदेश ${dateHi(sent[print])} को भेजा जा चुका है`, 409);
+      if (sent[print] && again !== true) throw new Bad(`The same message was already sent on ${dateEn(sent[print])}`, 409);
       let r;
       try {
         r = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -1245,15 +1242,15 @@ export function createAdmin({
       } catch (e) {
         throw new Bad(
           e.name === 'TimeoutError'
-            ? 'Telegram से समय पर जवाब नहीं आया। संदेश शायद चला गया हो: पहले चैनल खोलकर देखें, फिर दोबारा भेजें।'
-            : 'Telegram से जुड़ नहीं पाया। इंटरनेट जाँचें।',
+            ? 'Telegram did not answer in time. The message may have gone: first open the channel and look, then send again.'
+            : 'Could not connect to Telegram. Check the internet.',
           502,
         );
       }
       const j = await r.json().catch(() => ({}));
-      if (!j.ok) throw new Bad('Telegram ने मना किया: ' + String(j.description || r.status).slice(0, 200), 502);
+      if (!j.ok) throw new Bad('Telegram refused: ' + String(j.description || r.status).slice(0, 200), 502);
       writeSafe(sentFile, JSON.stringify(Object.fromEntries([...Object.entries(sent), [print, todayIST()]].slice(-500))));
-      log('Telegram पर भेजा', slug);
+      log('Sent to Telegram', slug);
       return {};
     },
     // Builds for live, scans the pages, and sends them when `send` is true. Exit code 2 means "ask the owner first".
@@ -1266,32 +1263,32 @@ export function createAdmin({
             ...(send === true ? ['--send'] : []),
             ...(/^[0-9a-f]{12}$/.test(accept) ? ['--accept', accept] : []),
           ]);
-          log(send === true ? 'ऑनलाइन भेजा' : 'लाइव फोल्डर बनाया', ['ठीक', 'रुका', 'पूछा गया'][r.code] ?? 'रुका');
+          log(send === true ? 'Sent online' : 'Live folder made', ['OK', 'stopped', 'asked'][r.code] ?? 'stopped');
           return {
             ok: r.code === 0,
             ask: r.code === 2,
-            key: /पुष्टि कोड: ([0-9a-f]{12})/.exec(r.out)?.[1] ?? '',
-            out: r.out.replace(/\n?पुष्टि कोड: .*/, ''),
+            key: /Confirmation code: ([0-9a-f]{12})/.exec(r.out)?.[1] ?? '',
+            out: r.out.replace(/\n?Confirmation code: .*/, ''),
           };
         })),
     'POST check-live': async () => {
       const r = await runTool('check-live');
-      log('लाइव साइट जाँची', r.code === 0 ? 'ठीक' : 'गड़बड़ी');
+      log('Live site checked', r.code === 0 ? 'OK' : 'trouble');
       return { ok: r.code === 0, out: r.out };
     },
     'POST check-links': async () => {
       const r = await runTool('check-links');
-      log('सरकारी लिंक जाँचे', r.code === 0 ? 'ठीक' : 'ध्यान दें');
+      log('Official links checked', r.code === 0 ? 'OK' : 'Note');
       return { ok: r.code === 0, out: r.out };
     },
     'POST password': async ({ old, fresh, code }, s) => ({
       session: await auth.changePassword(s, old, fresh, code).then(
         (n) => {
-          log('पासवर्ड बदला', n.used === 'recovery' ? 'रिकवरी कोड से' : '');
+          log('Password changed', n.used === 'recovery' ? 'with a recovery code' : '');
           return n;
         },
         (e) => {
-          if (ours(e)) failed(e, 'पासवर्ड बदलना');
+          if (ours(e)) failed(e, 'Password change');
           throw e;
         },
       ),
@@ -1324,8 +1321,8 @@ export function createAdmin({
         // Only this exact address is served. Stops "DNS rebinding", where a hostile website points its own name at this computer.
         if (req.headers.host !== host) {
           strayed(
-            'अनुरोध रोका',
-            `गलत नाम (Host) से: ${/^\/(?!\/)/.test(req.url) ? req.url.split('?')[0].slice(0, 60) : 'पूरा पता लिखा था'}`,
+            'Request refused',
+            `under a wrong name (Host): ${/^\/(?!\/)/.test(req.url) ? req.url.split('?')[0].slice(0, 60) : 'a full address was written'}`,
           );
           throw new Bad('wrong host', 421);
         }
@@ -1337,16 +1334,16 @@ export function createAdmin({
         if (!path.startsWith('/api/')) throw new Bad('not found', 404);
         const site = req.headers['sec-fetch-site'];
         if (site && site !== 'same-origin') {
-          stopped('दूसरी साइट से', path);
-          throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
+          stopped('from another site', path);
+          throw new Bad('A request from another site was refused', 403);
         }
         let body = {};
         if (req.method === 'POST') {
           if (req.headers.origin !== origin) {
-            stopped('दूसरे पते से', path);
-            throw new Bad('दूसरी साइट से आया अनुरोध रोका गया', 403);
+            stopped('from another address', path);
+            throw new Bad('A request from another site was refused', 403);
           }
-          if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Bad('JSON चाहिए', 415);
+          if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Bad('JSON is needed', 415);
           body = await readBody(
             req,
             path.startsWith('/api/vacancy-import') && auth.session(cookie(req, '__Host-sid')) ? MAX_TABLE : MAX_BODY,
@@ -1362,7 +1359,7 @@ export function createAdmin({
         const s = auth.session(sid);
         if (key === 'GET hello') return reply(200, { ready: auth.ready, in: !!s, csrf: s?.csrf });
         const guess = (e) => {
-          if (e.wrong) log('सेटअप का कोड गलत', e.wrong);
+          if (e.wrong) log('Wrong setup code', e.wrong);
           throw e;
         }; // at most ten from the window and five from the phone, so the log stays short
         if (key === 'POST setup-start') {
@@ -1376,7 +1373,7 @@ export function createAdmin({
           } catch (e) {
             guess(e);
           }
-          log('लॉगिन बनाया');
+          log('Login made');
           anchor(auth.session(r.id));
           return reply(200, { csrf: r.csrf, ...extra() }, undefined, setCookie(r.id));
         }
@@ -1386,13 +1383,13 @@ export function createAdmin({
             r = await auth.login(body.password, body.code);
           } catch (e) {
             if (!ours(e)) throw e;
-            failed(e, 'लॉगिन');
+            failed(e, 'Login');
             throw new Bad(e.message, e.locked ? 429 : e.fault ? 500 : 401);
           }
           // The owner is in from here on. Whatever fails now is said beside the answer and does not take the login back.
           heldEnd();
           const calm = settle(auth.session(r.id));
-          log('लॉगिन', [r.used === 'recovery' && 'रिकवरी कोड से', calm].filter(Boolean).join('; '));
+          log('Login', [r.used === 'recovery' && 'with a recovery code', calm].filter(Boolean).join('; '));
           try {
             daily();
           } catch (e) {
@@ -1401,14 +1398,14 @@ export function createAdmin({
           findDaily();
           return reply(200, { csrf: r.csrf, recoveryLeft: r.recoveryLeft, ...extra() }, undefined, setCookie(r.id));
         }
-        if (!s) throw new Bad('लॉगिन करें', 401);
+        if (!s) throw new Bad('Please log in', 401);
         if (req.method === 'POST' && !auth.csrfOk(s, req.headers['x-csrf'])) {
-          stopped('निशान (CSRF) गलत', path);
-          throw new Bad('पेज दोबारा खोलें', 403);
+          stopped('wrong mark (CSRF)', path);
+          throw new Bad('Open the page again', 403);
         }
         if (key === 'POST logout') {
           auth.logout(sid);
-          log('लॉगआउट');
+          log('Logout');
           return reply(200, extra(), undefined, setCookie(''));
         }
         if (!Object.hasOwn(api, key)) throw new Bad('not found', 404);
@@ -1426,7 +1423,7 @@ export function createAdmin({
         if (!known) {
           console.error(no, e);
           try {
-            store.log('अंदर की गड़बड़ी', `${no} ${req.method} ${String(req.url).split('?')[0].slice(0, 60)} ${e.name}`);
+            store.log('Trouble inside', `${no} ${req.method} ${String(req.url).split('?')[0].slice(0, 60)} ${e.name}`);
           } catch {
             there = false; /* the log itself may be what broke */
           }
@@ -1435,7 +1432,7 @@ export function createAdmin({
           reply(e.code >= 400 && e.code < 600 ? e.code : known ? 400 : 500, {
             error: known
               ? e.message
-              : `अंदर की गड़बड़ी (नंबर ${no})। यही नंबर ${there ? '"सुरक्षा और बैकअप" की सूची में भी' : 'काली विंडो में'} लिखा है।`,
+              : `Trouble inside (number ${no}). The same number is written ${there ? 'also in the list in "Security and backup"' : 'in the black window'}.`,
           });
       }
     };
@@ -1471,11 +1468,11 @@ export function createAdmin({
     if (!store.backups().some((b) => b.startsWith('backup-' + d))) {
       try {
         const { problem } = store.backup(prefs().backupDir);
-        if (problem) store.log('बैकअप में गड़बड़ी', problem);
+        if (problem) store.log('Trouble with the backup', problem);
       } catch (e) {
         console.error(e.message);
         try {
-          store.log('बैकअप में गड़बड़ी', e.message);
+          store.log('Trouble with the backup', e.message);
         } catch {
           /* the same full disk stops the log too */
         }
@@ -1521,7 +1518,7 @@ function readBody(req, most) {
       if (n > 40e6) req.destroy();
       else if (n > most) {
         parts = [];
-        no(new Bad('बहुत बड़ा डेटा', 413));
+        no(new Bad('Too much data', 413));
       } else parts.push(c);
     });
     req.on('end', () => {
@@ -1530,7 +1527,7 @@ function readBody(req, most) {
         if (!b || typeof b !== 'object' || Array.isArray(b)) throw 0;
         ok(b);
       } catch {
-        no(new Bad('JSON सही नहीं है'));
+        no(new Bad('The JSON is not correct'));
       }
     });
     req.on('error', no);
@@ -1547,13 +1544,13 @@ function run(cmd, args, cwd, limit = 180e3) {
     p.stdout.on('data', add);
     p.stderr.on('data', add);
     const t = setTimeout(() => {
-      add(`\n${limit === 180e3 ? 'तीन' : Math.round(limit / 6e4)} मिनट में पूरा नहीं हुआ, इसलिए रोक दिया गया।`);
+      add(`\nNot finished in ${limit === 180e3 ? 'three' : Math.round(limit / 6e4)} minutes, so it was stopped.`);
       p.kill();
     }, limit);
     p.on('error', (e) => {
       clearTimeout(t);
       console.error(e);
-      ok({ code: 1, out: `प्रोग्राम नहीं चला (${e.code ?? e.name})। पैनल बंद करके दोबारा खोलें।` });
+      ok({ code: 1, out: `The program did not run (${e.code ?? e.name}). Close the panel and open it again.` });
     });
     p.on('close', (code) => {
       clearTimeout(t);
@@ -1572,9 +1569,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const url = await a.start();
     a.findDaily();
     a.daily(); // also on days without a login: posts are changed outside the panel too
-    previewServer().on('error', () => console.log('प्रीव्यू पहले से चल रहा है।'));
+    previewServer().on('error', () => console.log('The preview is already running.'));
     console.log(
-      `\n  PANEL: ${url}\n  SITE (सिर्फ देखने के लिए): http://127.0.0.1:4701\n\n  इस विंडो को खुला रखें। काम खत्म हो तब इसे बंद करें।\n`,
+      `\n  PANEL: ${url}\n  SITE (only to look at): http://127.0.0.1:4701\n\n  Keep this window open. Close it when your work is finished.\n`,
     );
     if (process.argv.includes('--open') && process.platform === 'win32')
       spawn('explorer.exe', [openAt(url, a.auth)], { detached: true, stdio: 'ignore' })
@@ -1582,13 +1579,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         .unref();
     if (!a.auth.ready)
       console.log(
-        `  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  ब्राउज़र में यह अपने आप भर जाता है। न भरे तभी लिखें। इसे किसी को न बताएँ।\n`,
+        `  SETUP CODE:  ${a.auth.setupCode.replace(/(.{4})(?=.)/g, '$1-')}\n  The browser fills it in by itself. Type it only if it is not filled in. Tell it to nobody.\n`,
       );
   } catch (e) {
     console.error(
       e.code === 'EADDRINUSE'
-        ? 'पैनल नहीं खुला: 4700 पर कोई प्रोग्राम पहले से है। अगर पैनल की दूसरी काली विंडो खुली है तो उसी का पता इस्तेमाल करें। नहीं खुली है तो ब्राउज़र में पासवर्ड न डालें; कंप्यूटर दोबारा चालू करें।'
-        : /[\u0900-\u097f]/.test(e.message)
+        ? 'The panel did not open: another program is already on 4700. If a second black window of the panel is open, use its address. If not, do not enter the password in the browser; restart the computer.'
+        : ownWords(e)
           ? e.message
           : e,
     );

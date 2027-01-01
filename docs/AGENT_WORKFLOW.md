@@ -1,56 +1,56 @@
-# Working with several agents
+# Working With Several Agents
 
-How a lead session splits work on this project. It turns the owner's Multi-Agent Setup Guide (audited revision 2026.12.1, 27 December 2026) into rules that fit this code. The owner's version in Hindi is [05-kai-agent-se-kaam.md](../00-Yojana/05-kai-agent-se-kaam.md). General project rules are in [CLAUDE.md](../CLAUDE.md) and are not repeated here.
+How A Lead Session Splits Work On This Project. It Turns The Owner's Multi-Agent Setup Guide (Audited Revision 2026.12.1, 27 December 2026) Into Rules That Fit This Code. The Owner's Version Is [05-kai-agent-se-kaam.md](../00-Yojana/05-kai-agent-se-kaam.md). General Project Rules Are In [CLAUDE.md](../CLAUDE.md) And Are Not Repeated Here.
 
-## Three ways to split work
+## Three Ways To Split Work
 
-| Way | Use it when | Remember |
+| Way | Use It When | Remember |
 |---|---|---|
-| Subagents (`.claude/agents/`) | The normal way: a bounded piece of work or a review | They see only their brief and the files they read. Their report is not proof |
-| Agent team | Workers must talk to each other while they work | Experimental, terminal only. Switched on in `.claude/settings.json`; there every worker with a name becomes a team member, so name one only if a team is wanted |
-| Worktree sessions | Two people or sessions write code for hours at the same time | Each has its own branch. Nobody sees the other's work before a merge |
+| Subagents (`.claude/agents/`) | The Normal Way: A Bounded Piece Of Work Or A Review | They See Only Their Brief And The Files They Read. Their Report Is Not Proof |
+| Agent Team | Workers Must Talk To Each Other While They Work | Experimental, Terminal Only. Switched On In `.claude/settings.json`; There Every Worker With A Name Becomes A Team Member, So Name One Only If A Team Is Wanted |
+| Worktree Sessions | Two People Or Sessions Write Code For Hours At The Same Time | Each Has Its Own Branch. Nobody Sees The Other's Work Before A Merge |
 
-Read in the official Claude Code pages on 27 December 2026:
+Read In The Official Claude Code Pages On 27 December 2026:
 
-- Teammates run inside one terminal unless `teammateMode` is changed, so the setting from the guide is not written into `.claude/settings.json`. Split windows on Windows need WSL.
-- A teammate has its own context but not its own files. The table of writers below is what keeps them apart.
-- `isolation: worktree` in a role file starts from the default branch of the remote. Without a remote, as here today, it starts from the lead's current commit; the setting `worktree.baseRef: "head"` forces that. No role has it: we make worktrees by hand, so the starting commit is named and does not change on the day a remote is added.
-- The rules in `.claude/settings.json` that ask also ask in automatic mode. They are read only from the folder a session starts in, so start in the project root or the root of a worktree, never in `02-Website`. They catch mistakes; they are no wall. A program can still read a file whose direct reading is refused.
+- Teammates Run Inside One Terminal Unless `teammateMode` Is Changed, So The Setting From The Guide Is Not Written Into `.claude/settings.json`. Split Windows On Windows Need WSL.
+- A Teammate Has Its Own Context But Not Its Own Files. The Table Of Writers Below Is What Keeps Them Apart.
+- `isolation: worktree` In A Role File Starts From The Default Branch Of The Remote. Without A Remote, As Here Today, It Starts From The Lead's Current Commit; The Setting `worktree.baseRef: "head"` Forces That. No Role Has It: We Make Worktrees By Hand, So The Starting Commit Is Named And Does Not Change On The Day A Remote Is Added.
+- The Rules In `.claude/settings.json` That Ask Also Ask In Automatic Mode. They Are Read Only From The Folder A Session Starts In, So Start In The Project Root Or The Root Of A Worktree, Never In `02-Website`. They Catch Mistakes; They Are No Wall. A Program Can Still Read A File Whose Direct Reading Is Refused.
 
-One lead, at most three or four workers at once. If one session can do it in a few steps, do not split it.
+One Lead, At Most Three Or Four Workers At Once. If One Session Can Do It In A Few Steps, Do Not Split It.
 
-## Who writes what
+## Who Writes What
 
-Paths are under `02-Website/` unless they start with a folder of the project root. A worker writes only in its own row. Anything else goes to the lead as a request in the report.
+Paths Are Under `02-Website/` Unless They Start With A Folder Of The Project Root. A Worker Writes Only In Its Own Row. Anything Else Goes To The Lead As A Request In The Report.
 
-| Role | Writes | Section of the [master prompt](MASTER_PROMPT.md) |
+| Role | Writes | Section Of The [Master Prompt](MASTER_PROMPT.md) |
 |---|---|---|
 | `product-research` | `01-Research/`, `docs/PRODUCT.md` | 02, 03 |
 | `ui-accessibility` | `src/templates/`, `src/assets/`, `src/lib/png.mjs`, `docs/DESIGN_SYSTEM.md` | 04, 05, 07 |
 | `panel-engineer` | `admin/`, `tests/admin.test.mjs`, `tests/auth.test.mjs`, `tests/vacancies-admin.test.mjs` | 08, 09 |
-| `data-engineer` | `src/lib/content.mjs`, `src/lib/vacancies.mjs`, `src/lib/table.mjs`, new checks of records in `src/lib/`, `tests/vacancies.test.mjs`, `tests/core.test.mjs`, `tests/editor.test.mjs`, `docs/DATA_AND_API.md` | 08 |
-| `security-reviewer` | nothing; it reports | 11, 12 |
-| `seo-content` | `src/lib/seo.mjs`, `content/pages/`, drafts in `content/posts/`, `docs/SEO.md` | 09, 15, 16 |
-| `qa-tester` | the other files in `tests/`, `tools/check-*.mjs` | 19 |
-| `release-engineer` | `build.mjs`, `preview.mjs`, the `.bat` files, `tools/` except `tools/check-*.mjs`, `03-Hosting/`, `06-Security/04-backup-aur-wapsi.md`, `docs/DEPLOYMENT.md` | 10, 13, 14, 20, 21 |
+| `data-engineer` | `src/lib/content.mjs`, `src/lib/vacancies.mjs`, `src/lib/table.mjs`, New Checks Of Records In `src/lib/`, `tests/vacancies.test.mjs`, `tests/core.test.mjs`, `tests/editor.test.mjs`, `docs/DATA_AND_API.md` | 08 |
+| `security-reviewer` | Nothing; It Reports | 11, 12 |
+| `seo-content` | `src/lib/seo.mjs`, `content/pages/`, Drafts In `content/posts/`, `docs/SEO.md` | 09, 15, 16 |
+| `qa-tester` | The Other Files In `tests/`, `tools/check-*.mjs` | 19 |
+| `release-engineer` | `build.mjs`, `preview.mjs`, The `.bat` Files, `tools/` Except `tools/check-*.mjs`, `03-Hosting/`, `06-Security/04-backup-aur-wapsi.md`, `docs/DEPLOYMENT.md` | 10, 13, 14, 20, 21 |
 | `growth-money` | `07-Suggestions/`, `docs/GROWTH_AND_MONEY.md` | 16, 17, 18 |
-| `independent-reviewer` | nothing; it reports | 23 |
+| `independent-reviewer` | Nothing; It Reports | 23 |
 
-**Only the lead writes these**, because a change there reaches every part: `src/lib/strict.mjs`, `src/lib/scan.mjs`, `src/lib/headers.mjs`, `src/lib/util.mjs`, `src/lib/taxonomy.mjs`, `site.config.json`, `official-domains.json`, `content/vacancies.json`, `CLAUDE.md`, `.claude/`, `00-Yojana/`, `docs/PROJECT_STATUS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/SECURITY.md`, `CHANGELOG.md`, and every file not named here. If a worker needs a new test in a file of another role, the lead names it in the brief.
+**Only The Lead Writes These**, Because A Change There Reaches Every Part: `src/lib/strict.mjs`, `src/lib/scan.mjs`, `src/lib/headers.mjs`, `src/lib/util.mjs`, `src/lib/taxonomy.mjs`, `site.config.json`, `official-domains.json`, `content/vacancies.json`, `CLAUDE.md`, `.claude/`, `00-Yojana/`, `docs/PROJECT_STATUS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/SECURITY.md`, `CHANGELOG.md`, And Every File Not Named Here. If A Worker Needs A New Test In A File Of Another Role, The Lead Names It In The Brief.
 
-**Only the owner decides these**: publishing a post, `publish:send`, any push, domain and DNS, money, accounts, messages to anyone, deleting data.
+**Only The Owner Decides These**: Publishing A Post, `publish:send`, Any Push, Domain And DNS, Money, Accounts, Messages To Anyone, Deleting Data.
 
-## The brief for a worker
+## The Brief For A Worker
 
-A brief without one of these comes back wrong:
+A Brief Without One Of These Comes Back Wrong:
 
-1. Task ID and one sentence with the goal.
-2. Files it may change, by path. Files it must read.
-3. What must stay as it is: page addresses, field names, panel routes.
-4. How it is accepted: the exact commands and what they must show.
-5. What is already known or ruled out.
+1. Task ID And One Sentence With The Goal.
+2. Files It May Change, By Path. Files It Must Read.
+3. What Must Stay As It Is: Page Addresses, Field Names, Panel Routes.
+4. How It Is Accepted: The Exact Commands And What They Must Show.
+5. What Is Already Known Or Ruled Out.
 
-## The report of a worker
+## The Report Of A Worker
 
 ```
 TASK      <id> done | partly | blocked
@@ -62,50 +62,50 @@ REQUESTS  <changes needed in files of others>
 COMMIT    <id, or none>
 ```
 
-The lead reads the diff and runs the affected tests again before writing PASS anywhere.
+The Lead Reads The Diff And Runs The Affected Tests Again Before Writing PASS Anywhere.
 
-## Checking on this computer
+## Checking On This Computer
 
-The guide lists the usual npm commands. Here they are:
+The Guide Lists The Usual Npm Commands. Here They Are:
 
-| Guide | Here, in `02-Website` |
+| Guide | Here, In `02-Website` |
 |---|---|
-| `npm ci` | Nothing to install. There are no packages, so there is no lockfile and `npm audit` has nothing to read |
-| `npm run dev` | `node build.mjs`, then `node preview.mjs`, port 4701. It shows `dist/` |
+| `npm ci` | Nothing To Install. There Are No Packages, So There Is No Lockfile And `npm audit` Has Nothing To Read |
+| `npm run dev` | `node build.mjs`, Then `node preview.mjs`, Port 4701. It Shows `dist/` |
 | `npm run build` | `node build.mjs --out <scratch folder>` |
-| `npm run lint`, `npm run typecheck` | Not set up. Do not report them as passed |
-| `npm test` | The same. Single files: `node --test tests/<name>.test.mjs` |
+| `npm run lint`, `npm run typecheck` | Not Set Up. Do Not Report Them As Passed |
+| `npm test` | The Same. Single Files: `node --test tests/<name>.test.mjs` |
 
-A page that answers proves only that it answers. Status and headers are one part of the live check (`node tools/check-live.mjs`); opening the pages is the other.
+A Page That Answers Proves Only That It Answers. Status And Headers Are One Part Of The Live Check (`node tools/check-live.mjs`); Opening The Pages Is The Other.
 
 ## Batches
 
-| Batch | Content | Goes on when |
+| Batch | Content | Goes On When |
 |---|---|---|
-| A Discovery | read plan, status, open requirements; research side by side | the piece is written in the plan |
-| B Foundation | fields, page addresses, panel routes, tokens are fixed first | the lead has written them down |
-| C Building | independent parts side by side, one writer per file | each worker's own tests pass |
-| D Joining | the lead joins in order of dependence | the full test run passes on the joined state |
-| E Hardening | security, accessibility, search, speed and tests, all reading the same commit | no open finding that blocks a launch |
-| F Release | one release owner; the owner says yes | live check passed |
-| G Running | posts, links, backups, numbers | - |
+| A Discovery | Read Plan, Status, Open Requirements; Research Side By Side | The Piece Is Written In The Plan |
+| B Foundation | Fields, Page Addresses, Panel Routes, Tokens Are Fixed First | The Lead Has Written Them Down |
+| C Building | Independent Parts Side By Side, One Writer Per File | Each Worker's Own Tests Pass |
+| D Joining | The Lead Joins In Order Of Dependence | The Full Test Run Passes On The Joined State |
+| E Hardening | Security, Accessibility, Search, Speed And Tests, All Reading The Same Commit | No Open Finding That Blocks A Launch |
+| F Release | One Release Owner; The Owner Says Yes | Live Check Passed |
+| G Running | Posts, Links, Backups, Numbers | - |
 
-State on 27 December 2026: A to D have been done for the site itself. A new feature goes through all of them again, small.
+State On 27 December 2026: A To D Have Been Done For The Site Itself. A New Feature Goes Through All Of Them Again, Small.
 
-## Starting points
+## Starting Points
 
-The owner types these in the chat. The files are in `.claude/skills/`.
+The Owner Types These In The Chat. The Files Are In `.claude/skills/`.
 
 | Command | Does |
 |---|---|
-| `/kaam-shuru` | reads the state, proposes the next batch, starts it |
-| `/batch-jaanch` | checks a finished batch, joins it, updates the status |
-| `/aaj-ka-update` | the whole daily round: new vacancies against their notices, build, check, GitHub |
-| `/site-sudhar` | looks at other sites, improves our pages, proves it |
-| `/phir-shuru` | picks up after a break from the last proven point |
-| `/antim-jaanch` | independent final audit against sections 00 to 24 |
-| `/live-taiyari` | prepares a release up to the last step and stops |
-| `/live-bhejo` | sends an approved release; only the owner can start it |
+| `/kaam-shuru` | Reads The State, Proposes The Next Batch, Starts It |
+| `/batch-jaanch` | Checks A Finished Batch, Joins It, Updates The Status |
+| `/aaj-ka-update` | The Whole Daily Round: New Vacancies Against Their Notices, Build, Check, GitHub |
+| `/site-sudhar` | Looks At Other Sites, Improves Our Pages, Proves It |
+| `/phir-shuru` | Picks Up After A Break From The Last Proven Point |
+| `/antim-jaanch` | Independent Final Audit Against Sections 00 To 24 |
+| `/live-taiyari` | Prepares A Release Up To The Last Step And Stops |
+| `/live-bhejo` | Sends An Approved Release; Only The Owner Can Start It |
 
 ## Worktrees
 
@@ -114,14 +114,14 @@ git worktree list
 git worktree add -b <branch> .claude/worktrees/<name> <commit>
 ```
 
-- `02-Website/data/`, `live/` and the raw data of `08-Khoj/` are not in git and do not exist in a new worktree (the programs of `08-Khoj/` are in git since 1 January 2027; a new one needs `git add -f`). Do not copy `data/` there: it holds the login and the keys. Tests make their own throwaway copies.
-- The panel uses port 4700 and the preview 4701. Two worktrees cannot run them at the same time; build with `node build.mjs --out <scratch folder>` instead. `check-screen.mjs` runs once at a time on this PC, and whole test runs do not go side by side.
-- A new worktree starts without uncommitted work. Commit the foundation first, or the workers build on an old state.
-- Remove a worktree only after `git branch --contains <its last commit>` names the branch it was joined to, and `git status` in it is empty. Look with `git status --short --ignored` too: ignored files, such as research in `08-Khoj/`, are deleted without a question, so copy out what is needed. Then `git worktree remove <path>`, without `--force`.
+- `02-Website/data/`, `live/` And The Raw Data Of `08-Khoj/` Are Not In Git And Do Not Exist In A New Worktree (The Programs Of `08-Khoj/` Are In Git Since 1 January 2027; A New One Needs `git add -f`). Do Not Copy `data/` There: It Holds The Login And The Keys. Tests Make Their Own Throwaway Copies.
+- The Panel Uses Port 4700 And The Preview 4701. Two Worktrees Cannot Run Them At The Same Time; Build With `node build.mjs --out <scratch folder>` Instead. `check-screen.mjs` Runs Once At A Time On This PC, And Whole Test Runs Do Not Go Side By Side.
+- A New Worktree Starts Without Uncommitted Work. Commit The Foundation First, Or The Workers Build On An Old State.
+- Remove A Worktree Only After `git branch --contains <its last commit>` Names The Branch It Was Joined To, And `git status` In It Is Empty. Look With `git status --short --ignored` Too: Ignored Files, Such As Research In `08-Khoj/`, Are Deleted Without A Question, So Copy Out What Is Needed. Then `git worktree remove <path>`, Without `--force`.
 
-### Joining a branch
+### Joining A Branch
 
-Only the lead does this. Take the real names from `git worktree list` and `git branch --list`; never guess them.
+Only The Lead Does This. Take The Real Names From `git worktree list` And `git branch --list`; Never Guess Them.
 
 ```
 git status
@@ -132,21 +132,21 @@ node tools/run-tests.mjs          (in 02-Website)
 git commit
 ```
 
-On `main` git itself stops an automatic merge until the tests have passed for the joined program (`tools/git-hooks/pre-merge-commit`). It asks nobody at a fast-forward, a cherry-pick, a revert, a rebase or `git am`: run the tests after them.
+On `main` Git Itself Stops An Automatic Merge Until The Tests Have Passed For The Joined Program (`tools/git-hooks/pre-merge-commit`). It Asks Nobody At A Fast-Forward, A Cherry-Pick, A Revert, A Rebase Or `git am`: Run The Tests After Them.
 
-1. `git status` must be empty in the checkout of the target branch. If it is not, the changes may belong to a running session: ask, do not tidy up.
-2. Read the whole diff before merging. Look for files outside the worker's row and for anything private.
-3. A conflict is solved by reading both sides. If it gets unclear, `git merge --abort` brings back the state before the merge.
-4. Run the full tests on the joined state. Two branches that pass alone can fail together.
+1. `git status` Must Be Empty In The Checkout Of The Target Branch. If It Is Not, The Changes May Belong To A Running Session: Ask, Do Not Tidy Up.
+2. Read The Whole Diff Before Merging. Look For Files Outside The Worker's Row And For Anything Private.
+3. A Conflict Is Solved By Reading Both Sides. If It Gets Unclear, `git merge --abort` Brings Back The State Before The Merge.
+4. Run The Full Tests On The Joined State. Two Branches That Pass Alone Can Fail Together.
 
-No `reset --hard`, no `--force`, no `git add .` as a routine.
+No `reset --hard`, No `--force`, No `git add .` As A Routine.
 
-## When something is stuck
+## When Something Is Stuck
 
-| What you see | What to do |
+| What You See | What To Do |
 |---|---|
-| A worker stopped halfway | Read its actual changes, not its last message. Keep what is proven and give a new worker the rest with a complete brief |
-| A task still says "in progress" but looks done | Check the files and tests, then correct the status |
-| No agent team, or it is not available | Use subagents. The rules on this page are the same. Never report workers that did not run |
-| The usage limit is near | Commit what passes, write the next step in `docs/PROJECT_STATUS.md`, stop. Later: `/phir-shuru` |
-| No access to an account | Prepare the exact steps for the owner and mark the task BLOCKED. Never write an address that nobody opened |
+| A Worker Stopped Halfway | Read Its Actual Changes, Not Its Last Message. Keep What Is Proven And Give A New Worker The Rest With A Complete Brief |
+| A Task Still Says "In Progress" But Looks Done | Check The Files And Tests, Then Correct The Status |
+| No Agent Team, Or It Is Not Available | Use Subagents. The Rules On This Page Are The Same. Never Report Workers That Did Not Run |
+| The Usage Limit Is Near | Commit What Passes, Write The Next Step In `docs/PROJECT_STATUS.md`, Stop. Later: `/phir-shuru` |
+| No Access To An Account | Prepare The Exact Steps For The Owner And Mark The Task BLOCKED. Never Write An Address That Nobody Opened |

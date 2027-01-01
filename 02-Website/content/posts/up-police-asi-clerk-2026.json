@@ -5,18 +5,18 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "UP Police ASI Clerk 2026: लिपिक, लेखा और गोपनीय के 151 पद, 17 जनवरी तक",
-  "titleHi": "पुलिस उप निरीक्षक (गोपनीय), सहायक उप निरीक्षक (लिपिक) और (लेखा), सीधी भर्ती 2026",
-  "shortTitle": "UP Police ASI / SI गोपनीय 2026",
-  "org": "उत्तर प्रदेश पुलिस भर्ती एवं प्रोन्नति बोर्ड (UPPRPB)",
-  "advtNo": "पीआरपीबी-बी (लि0सं0)-01/2026",
+  "title": "UP Police ASI Clerk 2026: 151 Posts, Last Date 17 January",
+  "subtitle": "Police Sub Inspector (Confidential), Assistant Sub Inspector (Clerk) and (Accounts), direct recruitment 2026",
+  "shortTitle": "UP Police ASI / SI Confidential 2026",
+  "org": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+  "advtNo": "PRPB-B (Li. Sam.)-01/2026",
   "state": "uttar-pradesh",
   "quals": [
     "graduate"
   ],
   "exam": "up-police-asi-2026",
   "totalPosts": 151,
-  "summary": "UP पुलिस में ASI लिपिक, ASI लेखा और SI गोपनीय के 151 पदों का Form 18 दिसंबर 2026 से 17 जनवरी 2027 तक भरा जाएगा। पुरुष और महिला दोनों भर सकते हैं। Graduate होने के साथ टाइपिंग और कंप्यूटर का \"ओ\" लेवल ज़रूरी है। Notice में दौड़ नहीं लिखी है।",
+  "summary": "The form for 151 posts of ASI Clerk, ASI Accounts and SI Confidential in UP Police can be filled in from 18 December 2026 to 17 January 2027. Both men and women can apply. Along with being a graduate, typing and the computer \"O\" level are required. The notice does not mention a running test.",
   "dates": {
     "applyStart": "2026-12-18",
     "applyEnd": "2027-01-17",
@@ -29,44 +29,44 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "जमा की हुई Fee का समायोजन",
-      "text": "20 जनवरी 2027 तक। इसका मतलब Notice में नहीं समझाया है। नई Fee 17 जनवरी 2027 तक ही जमा करें, उसके बाद जमा की तो Form नहीं माना जाएगा"
+      "label": "Adjustment of a fee already paid",
+      "text": "Until 20 January 2027. The notice does not explain this. Pay a new fee only until 17 January 2027; if paid later, the form is not accepted"
     },
     {
-      "label": "लिखित परीक्षा और Admit Card",
-      "text": "तारीख अभी नहीं आई; बोर्ड की Website पर आएगी"
+      "label": "Written exam and Admit Card",
+      "text": "No date yet; it will come on the website of the Board"
     }
   ],
   "fees": [
     {
-      "label": "सामान्य, EWS और OBC",
+      "label": "General, EWS and OBC",
       "amount": "₹500"
     },
     {
-      "label": "SC और ST",
+      "label": "SC and ST",
       "amount": "₹400"
     }
   ],
-  "feeNote": "Fee डेबिट कार्ड, क्रेडिट कार्ड, इंटरनेट बैंकिंग या UPI से जमा होती है। जमा Fee किसी भी हालत में वापस नहीं होती।",
+  "feeNote": "The fee is paid by debit card, credit card, internet banking or UPI. A paid fee is not returned in any case.",
   "age": {
     "asOn": "2026-07-01",
     "maxOn": "",
     "min": 21,
     "max": 28,
-    "note": "सामान्य और EWS का जन्म 1 जुलाई 1998 से 1 जुलाई 2005 के बीच का हो। UP के मूल निवासी SC, ST, OBC और UP के राज्य कर्मचारियों को 5 साल की छूट है, यानी जन्म 1 जुलाई 1993 से 1 जुलाई 2005 के बीच। UP के भूतपूर्व सैनिकों को सेना की सेवा घटाने के बाद 3 साल की छूट मिलती है।"
+    "note": "General and EWS must be born between 1 July 1998 and 1 July 2005. SC, ST, OBC who are original residents of UP, and state employees of UP, get 5 years of relaxation, that is, born between 1 July 1993 and 1 July 2005. Ex-servicemen of UP get 3 years of relaxation after their army service is deducted."
   },
   "tables": [
     {
-      "title": "किस वर्ग के कितने पद",
+      "title": "Posts for each category",
       "head": [
-        "वर्ग",
-        "SI (गोपनीय)",
-        "ASI (लिपिक)",
-        "ASI (लेखा)"
+        "Category",
+        "SI (Confidential)",
+        "ASI (Clerk)",
+        "ASI (Accounts)"
       ],
       "rows": [
         [
-          "अनारक्षित",
+          "Unreserved",
           "14",
           "43",
           "10"
@@ -96,7 +96,7 @@
           "0"
         ],
         [
-          "कुल",
+          "Total",
           "29",
           "104",
           "18"
@@ -104,185 +104,164 @@
       ]
     },
     {
-      "title": "किस पद के लिए क्या चाहिए",
+      "title": "What is needed for each post",
       "head": [
-        "पद",
-        "पढ़ाई",
-        "टाइपिंग और शॉर्टहैंड",
-        "वेतन"
+        "Post",
+        "Education",
+        "Typing and shorthand",
+        "Pay"
       ],
       "rows": [
         [
-          "SI (गोपनीय)",
-          "Graduate और कंप्यूटर \"ओ\" लेवल",
-          "हिंदी 25 और अंग्रेज़ी 30 शब्द प्रति मिनट, हिंदी शॉर्टहैंड 80 शब्द प्रति मिनट",
-          "लेवल 6: ₹35,400 से ₹1,12,400"
+          "SI (Confidential)",
+          "Graduate and computer \"O\" level",
+          "Hindi 25 and English 30 words per minute, Hindi shorthand 80 words per minute",
+          "Level 6: ₹35,400 to ₹1,12,400"
         ],
         [
-          "ASI (लिपिक)",
-          "Graduate और कंप्यूटर \"ओ\" लेवल",
-          "हिंदी 25 और अंग्रेज़ी 30 शब्द प्रति मिनट",
-          "लेवल 5: ₹29,200 से ₹92,300"
+          "ASI (Clerk)",
+          "Graduate and computer \"O\" level",
+          "Hindi 25 and English 30 words per minute",
+          "Level 5: ₹29,200 to ₹92,300"
         ],
         [
-          "ASI (लेखा)",
-          "कॉमर्स में Graduate या लेखा शास्त्र में पीजी Diploma, और कंप्यूटर \"ओ\" लेवल",
-          "हिंदी 15 शब्द प्रति मिनट",
-          "लेवल 5: ₹29,200 से ₹92,300"
+          "ASI (Accounts)",
+          "Graduate in Commerce or PG Diploma in Accountancy, and computer \"O\" level",
+          "Hindi 15 words per minute",
+          "Level 5: ₹29,200 to ₹92,300"
         ]
       ]
     },
     {
-      "title": "लिखित परीक्षा: 200 सवाल, 400 अंक, 2 घंटे 30 मिनट (OMR पर)",
+      "title": "Written exam: 200 questions, 400 marks, 2 hours 30 minutes (on OMR)",
       "head": [
-        "विषय",
-        "सवाल",
-        "अंक"
+        "Subject",
+        "Questions",
+        "Marks"
       ],
       "rows": [
         [
-          "सामान्य हिंदी और कंप्यूटर ज्ञान",
+          "General Hindi and computer knowledge",
           "50",
           "100"
         ],
         [
-          "सामान्य जानकारी और सामयिक विषय",
+          "General knowledge and current affairs",
           "50",
           "100"
         ],
         [
-          "संख्यात्मक और मानसिक योग्यता",
+          "Numerical and mental ability",
           "50",
           "100"
         ],
         [
-          "मानसिक अभिरुचि, बुद्धिलब्धि और तार्किक परीक्षा",
+          "Mental aptitude, IQ and reasoning",
           "50",
           "100"
         ]
       ]
     },
     {
-      "title": "शारीरिक नाप",
+      "title": "Physical measurement",
       "head": [
-        "नाप",
-        "सामान्य, OBC, SC",
+        "Measurement",
+        "General, OBC, SC",
         "ST"
       ],
       "rows": [
         [
-          "पुरुष की ऊँचाई",
-          "163 सेमी",
-          "156 सेमी"
+          "Height of men",
+          "163 cm",
+          "156 cm"
         ],
         [
-          "पुरुष का सीना",
-          "77 सेमी, फुलाकर 82 सेमी",
-          "75 सेमी, फुलाकर 80 सेमी"
+          "Chest of men",
+          "77 cm, 82 cm when expanded",
+          "75 cm, 80 cm when expanded"
         ],
         [
-          "महिला की ऊँचाई",
-          "150 सेमी",
-          "145 सेमी"
+          "Height of women",
+          "150 cm",
+          "145 cm"
         ],
         [
-          "महिला का वजन",
-          "कम से कम 40 किलो",
-          "कम से कम 40 किलो"
+          "Weight of women",
+          "At least 40 kg",
+          "At least 40 kg"
         ]
       ]
     }
   ],
   "selection": [
-    "लिखित परीक्षा: हर विषय में कम से कम 35% और कुल मिलाकर कम से कम 40% अंक ज़रूरी हैं। Notice में गलत जवाब पर अंक कटने की कोई बात नहीं लिखी है। परीक्षा की पूरी प्रक्रिया बोर्ड बाद में Website पर डालेगा।",
-    "कागज़ों की जाँच और शारीरिक नाप: यह सिर्फ पास करना होता है।",
-    "कंप्यूटर पर टाइपिंग की परीक्षा। SI (गोपनीय) वालों की शॉर्टहैंड परीक्षा भी होगी। दोनों में 85% शुद्धता ज़रूरी है।",
-    "अंतिम सूची लिखित परीक्षा के अंक और Form में दी गई पद की पसंद से बनती है। इसके बाद मेडिकल और चरित्र की जाँच होती है। प्रतीक्षा सूची नहीं बनती।"
+    "Written exam: at least 35% marks in each subject and at least 40% in total are required. The notice says nothing about cutting marks for a wrong answer. The Board will put the full exam process on its website later.",
+    "Check of papers and physical measurement: you only have to pass this.",
+    "Typing test on computer. SI (Confidential) also has a shorthand test. Both need 85% accuracy.",
+    "The final list is made from the written exam marks and the choice of posts given in the form. After that come the medical and the character check. There is no waiting list."
   ],
   "howTo": [
-    "बोर्ड की Website uppbpb.gov.in से OTR का Page खोलें और एक बार पंजीकरण (OTR) करें। मोबाइल नंबर और ईमेल अपना ही दें, ये बाद में नहीं बदलते।",
-    "पहचान की जाँच डिजिलॉकर से होगी। आधार में सही मोबाइल नंबर पहले से जुड़वा लें।",
-    "OTR की आईडी और पासवर्ड, आधार या डिजिलॉकर से Login करके भर्ती का Form भरें।",
-    "जिन पदों की Qualification आपके पास है, उनकी पसंद का क्रम चुनें। यह बाद में नहीं बदलता।",
-    "Photo Form भरते समय कैमरे से उसी वक्त ली जाती है। टोपी, मास्क या वर्दी पहनकर Photo न लें। चश्मा हो तो उस पर रोशनी न चमके।",
-    "जो प्रमाणपत्र डिजिलॉकर पर हैं, उन्हें डिजिलॉकर से ही Upload करना है। बाकी को स्कैन करके Upload करें। Last Date के बाद कोई कागज़ नहीं लिया जाएगा।",
-    "सफेद कागज़ पर 50 x 20 मिमी के डिब्बे के अंदर काले पेन से चलती लिखावट में Signature करें और Upload करें। अलग-अलग बड़े अक्षरों में नहीं।",
-    "Fee भरने से पहले पूरा Form जाँच लें। Fee जमा होने के बाद कुछ नहीं बदल सकते।",
-    "जमा करने के बाद Print निकालकर रखें।"
+    "Open the OTR page from the website of the Board, uppbpb.gov.in, and register once (OTR). Give only your own mobile number and email; these cannot be changed later.",
+    "Identity is checked through DigiLocker. Get the right mobile number linked to your Aadhaar beforehand.",
+    "Log in with the OTR ID and password, Aadhaar or DigiLocker and fill in the recruitment form.",
+    "Choose the order of the posts for which you have the qualification. It cannot be changed later.",
+    "The photo is taken live by camera while you fill in the form. Do not take the photo with a cap, mask or uniform on. If you wear glasses, no light must shine on them.",
+    "Certificates that are on DigiLocker must be uploaded from DigiLocker itself. Scan and upload the others. No paper is taken after the Last Date.",
+    "Sign with a black pen in running handwriting inside a box of 50 x 20 mm on white paper and upload it. Not in separate capital letters.",
+    "Check the whole form before you pay the fee. Nothing can be changed after the fee is paid.",
+    "After submitting, keep a print."
   ],
   "documents": [
-    "Graduation की मार्कशीट या डिग्री (लेखा के लिए कॉमर्स में Graduation या लेखा शास्त्र में पीजी Diploma)",
-    "NIELIT/DOEACC का \"ओ\" लेवल या सरकार से मान्य उसके बराबर का प्रमाणपत्र",
-    "10वीं का प्रमाणपत्र",
-    "जाति प्रमाणपत्र, UP सरकार के तय प्रारूप में (SC, ST, OBC)",
-    "OBC और EWS का प्रमाणपत्र 1 अप्रैल 2026 से Form की Last Date के बीच बना हो",
-    "आरक्षण लेने वालों के लिए UP का मूल निवास प्रमाणपत्र",
-    "सरकारी नौकरी में हों तो विभाग का प्रमाणपत्र",
-    "Signature: JPG, 140 x 60 पिक्सेल, 30 से 50 KB"
+    "Graduation marksheet or degree (for Accounts, graduation in Commerce or PG Diploma in Accountancy)",
+    "\"O\" level of NIELIT/DOEACC or an equal certificate recognised by the government",
+    "10th certificate",
+    "Caste certificate, in the format fixed by the UP government (SC, ST, OBC)",
+    "The OBC and EWS certificate must be made between 1 April 2026 and the Last Date of the form",
+    "UP domicile certificate for those who claim reservation",
+    "Certificate of the department if you are in a government job",
+    "Signature: JPG, 140 x 60 pixels, 30 to 50 KB"
   ],
-  "body": "## Form भरने से पहले ये बातें देख लें\n- Graduation और \"ओ\" लेवल दोनों आवेदन के समय पूरे होने चाहिए। Result का इंतज़ार कर रहे उम्मीदवार नहीं भर सकते।\n- \"ओ\" लेवल के बराबर के कोर्स Notice के परिशिष्ट-1 में हैं, जैसे कम से कम 1 साल का DCA, ADCA या PGDCA, ITI का 52 हफ्ते का COPA, BCA। CCC इस सूची में नहीं है।\n- हिंदी टाइपिंग इन्स्क्रिप्ट की-बोर्ड पर यूनीकोड में होगी (गोपनीय और लिपिक पद)।\n- आरक्षण और उम्र की छूट सिर्फ UP के मूल निवासी को मिलती है। महिलाओं के 20% आरक्षण में किसी भी राज्य की महिला पर विचार होता है।\n- महिला उम्मीदवार का जाति प्रमाणपत्र पिता के पक्ष का ही माना जाता है।\n- एक उम्मीदवार एक ही Form भरे। एक से ज़्यादा भरे तो सिर्फ आखिरी वाला गिना जाएगा।\n- SC, ST, OBC और EWS का केंद्र सरकार वाले प्रारूप का प्रमाणपत्र यहाँ नहीं चलता। क्रीमी लेयर वाले OBC को आरक्षण नहीं मिलता।\n- बराबर अंक होने पर इन्हें पहले रखा जाता है: NIELIT का ऊँचा प्रमाणपत्र या कंप्यूटर में Graduate, कानून में Graduate, प्रादेशिक सेना में 2 साल, NCC \"बी\"।\n- लिखित परीक्षा समेत किसी भी चरण में वर्दी पहनकर न जाएँ, वरना शामिल नहीं होने देंगे।\n- परीक्षा से पहले पदों की संख्या बदल सकती है।\n- सरकारी नौकरी से बर्खास्त, नैतिक अपराध में सज़ा पाए, या जीवित पति या पत्नी के रहते दूसरी शादी करने वाले उम्मीदवार योग्य नहीं हैं।\n\n## मदद\nबोर्ड का हेल्पलाइन नंबर 18009110005 है। यह Form की Last Date तक सुबह 10 से शाम 7 बजे तक चलता है।",
-  "en": {
-    "title": "UP Police ASI Clerk 2026: 151 posts of Clerk, Accounts and Confidential, last date 17 January 2027",
-    "org": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
-    "lead": "The form for 151 posts of ASI Clerk, ASI Accounts and SI Confidential in UP Police can be filled from 18 December 2026 to 17 January 2027. Both men and women can apply. Along with a degree, typing and the computer \"O\" level are compulsory. The notice does not mention a running test.",
-    "points": [
-      "The posts are SI (Confidential) 29, ASI (Clerk) 104 and ASI (Accounts) 18. ST has only 2 posts, both in ASI (Clerk). The number of posts can change before the exam. Pay: Level 6, ₹35,400 to ₹1,12,400, for SI (Confidential) and Level 5, ₹29,200 to ₹92,300, for the two ASI posts.",
-      "SI (Confidential) and ASI (Clerk): a degree and the computer \"O\" level, with typing at 25 words per minute in Hindi and 30 in English. SI (Confidential) also needs Hindi shorthand at 80 words per minute. ASI (Accounts): a degree in Commerce or a PG diploma in Accountancy, the \"O\" level, and Hindi typing at 15 words per minute.",
-      "The \"O\" level must be from NIELIT/DOEACC, or an equal certificate recognised by the government. Equal courses are listed in Annexure-1 of the notice, such as a DCA, ADCA or PGDCA of at least 1 year, the 52-week COPA of ITI, and BCA. CCC is not in this list. The degree and the \"O\" level must both be complete when you apply, so people who are waiting for a result cannot apply.",
-      "Age is 21 to 28 years on 1 July 2026: General and EWS candidates must be born between 1 July 1998 and 1 July 2005. SC, ST and OBC who are original residents of UP, and state employees of UP, get 5 years more, so they must be born between 1 July 1993 and 1 July 2005. Ex-servicemen of UP get 3 years of relaxation after their army service is deducted.",
-      "The notice does not say that you must be a resident of UP to apply. But reservation and age relaxation are only for original residents of UP, who need the UP domicile certificate. Only in the 20% reservation for women are women of any state considered. OBC of the creamy layer get no reservation. A woman's caste certificate must be from her father's side.",
-      "Fee: ₹500 for General, EWS and OBC, and ₹400 for SC and ST. It is paid by debit card, credit card, internet banking or UPI. A paid fee is not returned in any case. The form and the fee both close on 17 January 2027; 20 January 2027 is given for the adjustment of a fee already paid, but the notice does not explain what this means. If you pay after 17 January, the form is not accepted.",
-      "The written exam is on OMR: 200 questions, 400 marks, 2 hours 30 minutes. It has four parts of 50 questions and 100 marks each: General Hindi and computer knowledge; general knowledge and current affairs; numerical and mental ability; mental aptitude, IQ and reasoning. You need at least 35% in each subject and at least 40% in total. The notice does not mention any cutting of marks for wrong answers.",
-      "Then come document check and physical measurement, which you only have to pass, and a typing test on computer. SI (Confidential) also has a shorthand test. Both need 85% accuracy. For the Confidential and Clerk posts, Hindi typing is in Unicode on the Inscript keyboard. The final list is made from written marks and your order of posts, followed by medical and character check. There is no waiting list.",
-      "Height for General, OBC and SC: men 163 cm, women 150 cm. For ST: men 156 cm, women 145 cm. Chest of men: 77 cm, and 82 cm when expanded; for ST 75 cm, and 80 cm when expanded. Women must weigh at least 40 kg.",
-      "Register once (OTR) from the board website uppbpb.gov.in with your own mobile number and e-mail; they cannot be changed later. Identity is checked through DigiLocker, so link the right mobile number to your Aadhaar first. Then log in, fill the form and choose the order of the posts you are qualified for, which also cannot be changed. Check all before you pay: nothing can be changed after the fee is paid. Keep a print.",
-      "The photo is taken by camera while you fill the form: no cap, mask or uniform, and no light shining on your glasses. Sign with a black pen on white paper inside a box of 50 x 20 mm, in running handwriting and not in separate capital letters. Signature file: JPG, 140 x 60 pixels, 30 to 50 KB.",
-      "Papers: 10th certificate, degree or its marksheet, and \"O\" level certificate. Certificates on DigiLocker must be uploaded from there; scan the others. No paper is taken after the last date. Caste certificates must be in the UP government format; for SC, ST, OBC and EWS the central format does not work. OBC and EWS certificates must be made between 1 April 2026 and the last date of the form. Government employees need a department certificate.",
-      "Fill only one form; if you fill more, only the last one counts. Do not come in uniform at any stage, or you will not be allowed to take part. You are not eligible if you were dismissed from a government job, were punished for a moral offence, or married again while your husband or wife is living.",
-      "If marks are equal, these are placed first: a higher NIELIT certificate or a degree in computers, a law degree, 2 years in the Territorial Army, NCC \"B\". The dates of the written exam and admit card are not out yet. They will come on the board website, where the full exam process will also be put later. Help number: 18009110005, 10 am to 7 pm, until the last date of the form."
-    ]
-  },
+  "body": "## Check these things before you fill in the form\n- Graduation and the \"O\" level must both be complete when you apply. Candidates waiting for a result cannot apply.\n- Courses equal to the \"O\" level are in Annexure-1 of the notice, such as a DCA, ADCA or PGDCA of at least 1 year, the 52-week COPA of ITI, BCA. CCC is not in this list.\n- Hindi typing is in Unicode on the Inscript keyboard (Confidential and Clerk posts).\n- Reservation and age relaxation are only for original residents of UP. In the 20% reservation for women, women of any state are considered.\n- For a woman, only a caste certificate from her father's side is accepted.\n- One candidate must fill in only one form. If you fill in more than one, only the last one counts.\n- SC, ST, OBC and EWS certificates in the Central Government format are not accepted here. OBC of the creamy layer get no reservation.\n- If marks are equal, these are placed first: a higher NIELIT certificate or a graduate in computers, a graduate in law, 2 years in the Territorial Army, NCC \"B\".\n- Do not come in uniform at any stage, including the written exam, or you will not be allowed to take part.\n- The number of posts can change before the exam.\n- Candidates who were dismissed from a government job, were punished for a moral offence, or married again while their husband or wife is living are not eligible.\n\n## Help\nThe helpline number of the Board is 18009110005. It works from 10 am to 7 pm until the Last Date of the form.",
   "links": [
     {
       "kind": "apply",
-      "label": "OTR और Online Form",
+      "label": "OTR and online form",
       "url": "https://www.upprpb.in/#/auth/landing",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, 36 पन्ने (PDF)",
+      "label": "Full notice, 36 pages (PDF)",
       "url": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "UP पुलिस भर्ती बोर्ड के Notice",
+      "label": "Notices of the UP Police recruitment board",
       "url": "https://uppbpb.gov.in/Home/Notice",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या इसमें दौड़ होती है?",
-      "a": "Notice में दौड़ नहीं लिखी है। लिखित परीक्षा, नाप, टाइपिंग और मेडिकल होते हैं।"
+      "q": "Is there a running test?",
+      "a": "The notice does not mention a running test. There is a written exam, measurement, typing and a medical."
     },
     {
-      "q": "क्या \"ओ\" लेवल के बिना भर सकते हैं?",
-      "a": "नहीं। तीनों पदों के लिए \"ओ\" लेवल या उसके बराबर का मान्य प्रमाणपत्र ज़रूरी है।"
+      "q": "Can I apply without the \"O\" level?",
+      "a": "No. All three posts require the \"O\" level or a recognised certificate equal to it."
     },
     {
-      "q": "क्या दूसरे राज्य के लोग Form भर सकते हैं?",
-      "a": "Notice में आवेदन के लिए UP का निवासी होना ज़रूरी नहीं लिखा है। आरक्षण और उम्र की छूट UP के मूल निवासी को ही मिलती है। सिर्फ महिलाओं के 20% आरक्षण में दूसरे राज्यों की महिलाओं पर भी विचार होता है।"
+      "q": "Can people from other states apply?",
+      "a": "The notice does not say that you must be a resident of UP to apply. Reservation and age relaxation are only for original residents of UP. Only in the 20% reservation for women are women of other states considered too."
     }
   ],
   "sources": [
     {
-      "name": "UP पुलिस भर्ती बोर्ड की विज्ञप्ति, 17-12-2026",
+      "name": "Press notice of the UP Police recruitment board, 17-12-2026",
       "url": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf"
     },
     {
-      "name": "UP पुलिस भर्ती बोर्ड की वेबसाइट",
+      "name": "Website of the UP Police recruitment board",
       "url": "https://uppbpb.gov.in/"
     }
   ],

@@ -9,9 +9,9 @@ const banner = (w, h, k, dx = 0) => `<style>${css}</style><body style="width:${w
 <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,${JAM} 38%,transparent 78%)"></div>
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:${44 * k}px;padding-left:${dx}px">
 <div style="background:#fff;border-radius:${46 * k}px;padding:${10 * k}px;line-height:0">${mark(230 * k)}</div>
-<div><div style="font-weight:700;font-size:${128 * k}px;line-height:1.12;letter-spacing:-1px">फॉर्म दर्पण</div>
-<div style="font-weight:700;font-size:${50 * k}px;line-height:1.35;color:${YEL}">सरकारी भर्ती · एडमिट कार्ड · रिजल्ट</div>
-<div style="font-size:${34 * k}px;line-height:1.5;color:#edd6e2">असली नोटिस से मिलाकर, सरल हिंदी में</div><div style="font-size:${24 * k}px;line-height:1.6;color:#d3b3c4">निजी वेबसाइट, किसी सरकार या आयोग से जुड़ी नहीं</div></div></div></body>`;
+<div><div style="font-weight:700;font-size:${128 * k}px;line-height:1.12;letter-spacing:-1px">FormDarpan</div>
+<div style="font-weight:700;font-size:${50 * k}px;line-height:1.35;color:${YEL}">Government Jobs · Admit Card · Result</div>
+<div style="font-size:${34 * k}px;line-height:1.5;color:#edd6e2">Checked against the original Notice, in simple English</div><div style="font-size:${24 * k}px;line-height:1.6;color:#d3b3c4">Private website, not linked to any government or commission</div></div></div></body>`;
 const JOBS = { 'logo-1024.png': [1024, 1024, `<style>${css}</style><body style="width:1024px;height:1024px;display:flex;align-items:center;justify-content:center">${mark(790, 0)}</body>`],
   'youtube-banner-2560x1440.png': [2560, 1440, banner(2560, 1440, 1.12)], 'facebook-cover-1640x624.png': [1640, 624, banner(1640, 624, 1)], 'x-header-1500x500.png': [1500, 500, banner(1500, 500, 0.84, 120)], 'linkedin-cover-2256x382.png': [2256, 382, banner(2256, 382, 1, 300)] };
 for (const [name, [w, h, html]] of Object.entries(JOBS)) { const f = join(T, name + '.html'); writeFileSync(f, '<!doctype html><meta charset="utf-8">' + html); const r = spawnSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${w},${h}`, `--user-data-dir=${join(T, 'p')}`, `--screenshot=${join(OUT, name)}`, pathToFileURL(f).href], { encoding: 'utf8', timeout: 60000 }); console.log(name, r.status, existsSync(join(OUT, name))); }

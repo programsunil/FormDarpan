@@ -6,10 +6,10 @@
   "featured": false,
   "cancelled": false,
   "noExam": true,
-  "title": "Navy SSC Officer Jan 2028: 270 पद, Last Date 4 फरवरी 2027",
-  "titleHi": "भारतीय नौसेना में SSC Officer के 270 पद, जनवरी 2028 का Course",
-  "shortTitle": "Navy SSC Officer Jan 2028 (270 पद)",
-  "org": "भारतीय नौसेना (Indian Navy)",
+  "title": "Navy SSC Officer Jan 2028: 270 Posts, Last Date 4 February 2027",
+  "subtitle": "270 posts of SSC Officer in the Indian Navy, January 2028 course",
+  "shortTitle": "Navy SSC Officer Jan 2028 (270 Posts)",
+  "org": "Indian Navy",
   "advtNo": "",
   "state": "all-india",
   "quals": [
@@ -19,7 +19,7 @@
   ],
   "exam": "navy-ssc-officer-jan-2028",
   "totalPosts": 270,
-  "summary": "यह भर्ती सिर्फ अविवाहित उम्मीदवारों के लिए है और ज़्यादातर पदों पर 60% अंकों के साथ BE/B.Tech चाहिए। भारतीय नौसेना Short Service Commission (SSC) में 270 Officer लेगी, Course जनवरी 2028 से चलेगा। Logistics में MBA, MCA जैसी Degree और Law में LLB वाले भी भर सकते हैं। Online Form 1 जनवरी 2027 से 4 फरवरी 2027 तक भरा जाएगा।",
+  "summary": "Only unmarried candidates can apply, and most posts need a BE/B.Tech with 60% marks. The Indian Navy will take 270 officers in the Short Service Commission (SSC); the course starts in January 2028. People with degrees such as MBA or MCA can also apply for Logistics, and those with an LLB for Law. The online form can be filled from 1 January 2027 to 4 February 2027.",
   "dates": {
     "applyStart": "2027-01-01",
     "applyEnd": "2027-02-04",
@@ -32,119 +32,119 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू और बंद होने का समय",
-      "text": "Notice में सिर्फ तारीख है, समय नहीं दिया गया"
+      "label": "Opening and closing time of the form",
+      "text": "The notice has only the date, no time is given"
     },
     {
       "label": "SSB Interview",
-      "text": "Notice में तारीख नहीं दी गई। बुलावा ईमेल या SMS से आएगा"
+      "text": "The notice gives no date. The call comes by email or SMS"
     },
     {
-      "label": "Degree का Final Result Navy को ईमेल करना",
-      "text": "20 दिसंबर 2027 से पहले (SSB में चुने गए लोगों को)"
+      "label": "Emailing the final result of the degree to the Navy",
+      "text": "Before 20 December 2027 (people selected in the SSB)"
     },
     {
-      "label": "Indian Naval Academy, Ezhimala (Kerala) पहुँचना",
-      "text": "दिसंबर 2027 तक। पक्की तारीख Notice में नहीं दी गई"
+      "label": "Reaching the Indian Naval Academy, Ezhimala (Kerala)",
+      "text": "By December 2027. The notice gives no exact date"
     },
     {
-      "label": "Course शुरू",
-      "text": "जनवरी 2028 से"
+      "label": "Course starts",
+      "text": "From January 2028"
     }
   ],
   "fees": [],
-  "feeNote": "Notice में Fee के बारे में कुछ नहीं दिया गया: न रकम, न Payment का तरीका, न किसी वर्ग की छूट। Form खुलने की तारीख 1 जनवरी 2027 है, Fee की बात उसी दिन से Form के Page पर देख लें। कोई अलग से पैसा माँगे तो पहले Navy की Helpline 011 2405 1240 पर पूछें।",
+  "feeNote": "The notice says nothing about a fee: no amount, no way to pay, no concession for any category. The form opens on 1 January 2027, so check the fee on the form page from that day. If anyone asks for money separately, first ask the Navy helpline, 011 2405 1240.",
   "age": {
     "asOn": "2028-01-01",
     "maxOn": "",
     "min": 19,
     "max": 26,
-    "note": "Notice में उम्र साल में नहीं, जन्मतिथि में है (दोनों दिन शामिल)। ऊपर के साल हमने 1 जनवरी 2028 के हिसाब से निकाले हैं, क्योंकि Course जनवरी 2028 से है। Pilot और NAOO: 2 जनवरी 2004 से 1 जनवरी 2009। Executive, Logistics, Engineering, Electrical, Submarine Tech और Naval Constructor: 2 जनवरी 2003 से 1 जुलाई 2008। ATC: 2 जनवरी 2003 से 1 जनवरी 2007। Education: B.Tech और Computer Science के M.Tech में 2 जनवरी 2003 से 1 जनवरी 2007, बाकी ME/M.Tech में 2 जनवरी 2001 से 1 जनवरी 2007। Law: 2 जनवरी 2001 से 1 जनवरी 2006। छूट: Merchant Navy के तय Certificate वालों का जन्म Executive (General Service) और Engineering में 2 जनवरी 1998 से 1 जुलाई 2008 के बीच, और Pilot में CPL वालों का 2 जनवरी 2003 से 1 जनवरी 2009 के बीच हो सकता है। SC, ST, OBC के लिए उम्र की छूट Notice में नहीं दी गई।"
+    "note": "The notice gives dates of birth, not age in years (both days included). We worked out the years above for 1 January 2028, because the course starts in January 2028. Pilot and NAOO: 2 January 2004 to 1 January 2009. Executive, Logistics, Engineering, Electrical, Submarine Tech and Naval Constructor: 2 January 2003 to 1 July 2008. ATC: 2 January 2003 to 1 January 2007. Education: 2 January 2003 to 1 January 2007 for B.Tech and for M.Tech in Computer Science, 2 January 2001 to 1 January 2007 for other ME/M.Tech. Law: 2 January 2001 to 1 January 2006. Relaxation: people with a fixed Merchant Navy certificate can be born between 2 January 1998 and 1 July 2008 for Executive (General Service) and Engineering, and people with a CPL between 2 January 2003 and 1 January 2009 for Pilot. The notice gives no age relaxation for SC, ST, OBC."
   },
   "tables": [
     {
-      "title": "Branch के हिसाब से पद और जन्मतिथि",
+      "title": "Posts and dates of birth by branch",
       "head": [
         "Branch",
-        "पद",
-        "इनमें महिलाएँ ज़्यादा से ज़्यादा",
-        "जन्म (दोनों दिन शामिल)"
+        "Posts",
+        "Of these, women at most",
+        "Born (both days included)"
       ],
       "rows": [
         [
-          "Executive: GS(X) और Hydro",
-          "80 (इनमें Hydro के 8)",
-          "12 (GS(X) में 11, Hydro में 1)",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "Executive: GS(X) and Hydro",
+          "80 (8 of these for Hydro)",
+          "12 (11 in GS(X), 1 in Hydro)",
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Pilot",
           "24",
           "4",
-          "2 जनवरी 2004 से 1 जनवरी 2009"
+          "2 January 2004 to 1 January 2009"
         ],
         [
           "Naval Air Operations Officer (NAOO)",
           "18",
           "3",
-          "2 जनवरी 2004 से 1 जनवरी 2009"
+          "2 January 2004 to 1 January 2009"
         ],
         [
           "Air Traffic Controller (ATC)",
           "7",
           "1",
-          "2 जनवरी 2003 से 1 जनवरी 2007"
+          "2 January 2003 to 1 January 2007"
         ],
         [
           "Logistics",
           "10",
           "1",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Education",
           "12",
           "2",
-          "B.Tech और Computer Science के M.Tech: 2 जनवरी 2003 से 1 जनवरी 2007; बाकी ME/M.Tech: 2 जनवरी 2001 से 1 जनवरी 2007"
+          "B.Tech, and M.Tech in Computer Science: 2 January 2003 to 1 January 2007; other ME/M.Tech: 2 January 2001 to 1 January 2007"
         ],
         [
           "Engineering (General Service)",
           "28",
           "4",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Submarine Tech Engineering",
           "8",
-          "सिर्फ पुरुष",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "Men only",
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Electrical (General Service)",
           "55",
           "8",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Submarine Tech Electrical",
           "8",
-          "सिर्फ पुरुष",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "Men only",
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Naval Constructor",
           "18",
           "4",
-          "2 जनवरी 2003 से 1 जुलाई 2008"
+          "2 January 2003 to 1 July 2008"
         ],
         [
           "Law",
           "2",
-          "सिर्फ पुरुष",
-          "2 जनवरी 2001 से 1 जनवरी 2006"
+          "Men only",
+          "2 January 2001 to 1 January 2006"
         ],
         [
-          "कुल",
+          "Total",
           "270",
           "39",
           "-"
@@ -152,261 +152,240 @@
       ]
     },
     {
-      "title": "किस Branch में कौन सी पढ़ाई चाहिए",
+      "title": "Which study is needed for which branch",
       "head": [
         "Branch",
-        "पढ़ाई और अंक"
+        "Study and marks"
       ],
       "rows": [
         [
-          "Executive: GS(X) और Hydro",
-          "किसी भी विषय में BE/B.Tech, 60% अंक"
+          "Executive: GS(X) and Hydro",
+          "BE/B.Tech in any subject, 60% marks"
         ],
         [
           "Pilot, NAOO, ATC",
-          "किसी भी विषय में BE/B.Tech, 60% अंक। साथ में 10th और 12th में 60% अंक, और English में 10th या 12th में 60% अंक"
+          "BE/B.Tech in any subject, 60% marks. Along with it 60% marks in 10th and 12th, and 60% marks in English in 10th or 12th"
         ],
         [
           "Logistics",
-          "इनमें से कोई एक: किसी भी विषय में BE/B.Tech First Class; MBA First Class; B.Sc, B.Com या B.Sc (IT) First Class और साथ में Finance, Logistics, Supply Chain Management या Material Management में PG Diploma; MCA या M.Sc (IT) First Class"
+          "Any one of these: BE/B.Tech in any subject with First Class; MBA with First Class; B.Sc, B.Com or B.Sc (IT) with First Class along with a PG Diploma in Finance, Logistics, Supply Chain Management or Material Management; MCA or M.Sc (IT) with First Class"
         ],
         [
-          "Education: B.Tech वाले",
-          "60% अंक: Mechanical, Production, Electrical, Electronics and Communication, Electronics and Instrumentation, Computer Science (इसमें M.Tech भी)"
+          "Education: people with B.Tech",
+          "60% marks: Mechanical, Production, Electrical, Electronics and Communication, Electronics and Instrumentation, Computer Science (in this M.Tech too)"
         ],
         [
-          "Education: ME/M.Tech वाले",
-          "60% अंक: Electronics & Communication, Controls, Radar and Microwave, Optical Fibre Communication, Digital Signal Processing, Wireless Communication, Laser and Electro Optics, VLSI, Power Systems, Communications Systems, Electronics & Instrumentation"
+          "Education: people with ME/M.Tech",
+          "60% marks: Electronics & Communication, Controls, Radar and Microwave, Optical Fibre Communication, Digital Signal Processing, Wireless Communication, Laser and Electro Optics, VLSI, Power Systems, Communications Systems, Electronics & Instrumentation"
         ],
         [
-          "Education: ME/M.Tech वाले (दूसरा समूह)",
-          "60% अंक: Thermal, Production, Machine Design, System and Controls, Manufacturing, Mechatronics, Meteorology, Oceanography, Atmospheric Sciences। Notice में साथ में लिखा है कि Graduation में Physics और Maths हों"
+          "Education: people with ME/M.Tech (second group)",
+          "60% marks: Thermal, Production, Machine Design, System and Controls, Manufacturing, Mechatronics, Meteorology, Oceanography, Atmospheric Sciences. The notice also says that graduation must have Physics and Maths"
         ],
         [
-          "Education: सबके लिए",
-          "10th और 12th में 60% अंक, और English में 10th या 12th में 60% अंक"
+          "Education: for everyone",
+          "60% marks in 10th and 12th, and 60% marks in English in 10th or 12th"
         ],
         [
           "Engineering, Submarine Tech Engineering",
-          "BE/B.Tech 60% अंक: Marine, Aero Space, Metallurgy, Instrumentation, Automobiles, Mechatronics, Production, Control, Aeronautical, Industrial Engineering & Management, Instrumentation & Control, Mechanical, Mechanical with Automation"
+          "BE/B.Tech 60% marks: Marine, Aero Space, Metallurgy, Instrumentation, Automobiles, Mechatronics, Production, Control, Aeronautical, Industrial Engineering & Management, Instrumentation & Control, Mechanical, Mechanical with Automation"
         ],
         [
           "Electrical, Submarine Tech Electrical",
-          "BE/B.Tech 60% अंक: Electrical, Electronics, Electrical & Electronics, Electronics & Communication, Electronics & Tele Communication, Tele Communication, Power Engineering, Power Electronics, Instrumentation, Instrumentation & Control, Electronics & Instrumentation, Applied Electronics & Instrumentation, Applied Electronics and Communication"
+          "BE/B.Tech 60% marks: Electrical, Electronics, Electrical & Electronics, Electronics & Communication, Electronics & Tele Communication, Tele Communication, Power Engineering, Power Electronics, Instrumentation, Instrumentation & Control, Electronics & Instrumentation, Applied Electronics & Instrumentation, Applied Electronics and Communication"
         ],
         [
           "Naval Constructor",
-          "BE/B.Tech 60% अंक: Mechanical, Mechanical with Automation, Civil, Metallurgy, Marine, Aeronautical, Aero Space, Ship Building, Ship Technology, Ship Design, Naval Architecture, Ocean Engineering"
+          "BE/B.Tech 60% marks: Mechanical, Mechanical with Automation, Civil, Metallurgy, Marine, Aeronautical, Aero Space, Ship Building, Ship Technology, Ship Design, Naval Architecture, Ocean Engineering"
         ],
         [
           "Law",
-          "Law की Degree 55% अंक, जिससे Advocates Act 1961 में वकील का नाम लिखाया जा सके। College या University को Bar Council of India की मान्यता हो"
+          "Law degree with 55% marks that allows enrolment as an advocate under the Advocates Act 1961. The college or university must be recognised by the Bar Council of India"
         ]
       ]
     },
     {
-      "title": "आँखों की रोशनी (Navy की Website के Medical Page से)",
+      "title": "Eyesight (from the medical page of the Navy website)",
       "head": [
         "Branch",
-        "बिना चश्मे के (दोनों आँखें)",
-        "चश्मे के साथ",
-        "Myopia की सीमा"
+        "Without glasses (both eyes)",
+        "With glasses",
+        "Limit of myopia"
       ],
       "rows": [
         [
           "Pilot, NAOO",
-          "6/6 और 6/9",
-          "6/6 और 6/6",
-          "नहीं होना चाहिए"
+          "6/6 and 6/9",
+          "6/6 and 6/6",
+          "Not allowed"
         ],
         [
-          "Executive: GS(X) और Hydro",
-          "6/12 और 6/12",
-          "6/6 और 6/6",
+          "Executive: GS(X) and Hydro",
+          "6/12 and 6/12",
+          "6/6 and 6/6",
           "-1.0 D"
         ],
         [
           "Technical (General Service)",
-          "6/24 और 6/24",
-          "6/6 और 6/6",
+          "6/24 and 6/24",
+          "6/6 and 6/6",
           "-2.0 D"
         ],
         [
           "Logistics, Education, Law, Naval Constructor, ATC",
-          "6/60 और 6/60",
-          "6/6 और 6/6",
+          "6/60 and 6/60",
+          "6/6 and 6/6",
           "-3.5 D"
         ]
       ]
     }
   ],
   "selection": [
-    "Shortlisting: Degree के अंकों से SSB के लिए लोग चुने जाएँगे। अलग-अलग Course के अंक Navy के Formula से एक बराबर पैमाने पर लाए जाते हैं (Normalisation)। लिखित Exam का ज़िक्र इस Notice में नहीं है।",
-    "BE/B.Tech में 5वें Semester तक के अंक गिने जाएँगे, चाहे Degree पूरी हो या Final Year चल रहा हो। M.Sc, MCA, MBA और M.Tech में सिर्फ वही लोग लिए जाएँगे जो Course पूरा कर चुके हैं।",
-    "SSB Interview का बुलावा ईमेल या SMS से आएगा। Call Up Letter Website से Download करना है। SSB का Center किसी हाल में नहीं बदलेगा।",
-    "SSB दो हिस्सों में होता है। पहला: Intelligence Test, Picture Perception और Discussion। दूसरा: Psychological Test, Group Test और Interview।",
-    "SSB में पास होने पर Medical होगा। Medical का Hospital भी नहीं बदलेगा।",
-    "Merit List SSB के अंकों से बनेगी। Medical में Fit लोगों को पद खाली होने के हिसाब से लिया जाएगा। Merit List में नाम आना नौकरी की गारंटी नहीं है।",
-    "Indian Naval Academy पहुँचने पर एक Medical और होगा। उसमें पास होने पर ही Sub Lieutenant बनाया जाएगा।"
+    "Shortlisting: people are chosen for the SSB by degree marks. The marks of different courses are brought to one equal scale with a formula of the Navy (normalisation). This notice does not mention a written exam.",
+    "For BE/B.Tech, marks up to the 5th Semester are counted, whether the degree is complete or the final year is going on. For M.Sc, MCA, MBA and M.Tech only people who have completed the course are taken.",
+    "The call for the SSB interview comes by email or SMS. The Call Up Letter has to be downloaded from the website. The SSB centre is not changed in any case.",
+    "The SSB has two parts. First: Intelligence Test, Picture Perception and Discussion. Second: Psychological Test, Group Test and Interview.",
+    "If you pass the SSB there is a medical. The hospital for the medical is not changed either.",
+    "The merit list is made from SSB marks. People fit in the medical are taken according to the vacant posts. A name in the merit list does not guarantee a job.",
+    "When you reach the Indian Naval Academy there is one more medical. You are made Sub Lieutenant only if you pass it."
   ],
   "howTo": [
-    "नया Registration और अपनी जानकारी पहले से भरकर रख सकते हैं। Notice के अनुसार समय बचाने के लिए जानकारी और कागज़ Form खुलने से पहले भी डाल सकते हैं। भर्ती का Form 1 जनवरी से 4 फरवरी 2027 तक है।",
-    "joinindiannavy.gov.in पर Registration में \"Officer\" चुनें। Photo ID (Voter ID, Driving License, PAN Card, 10th/12th Passing Certificate या Passport) चुनकर उसका नंबर और स्क्रीन वाला कोड भरें, फिर \"Save\" दबाएँ। Certificate चुनें तो Board भी चुनना होगा।",
-    "Login में \"Officer\" चुनें, अपना राज्य (वही जो Profile में है) चुनें, स्क्रीन वाला कोड भरकर \"Next\" दबाएँ, फिर ईमेल और Password से Login करें।",
-    "Education और Communication की जानकारी पूरी भरें और मोबाइल नंबर की पुष्टि करें। Website के FAQ के अनुसार यह अधूरा हो तो Login के बाद भर्ती नहीं दिखती।",
-    "नाम, जन्मतिथि और बाकी जानकारी वैसी ही भरें जैसी 10th के Certificate में है। CGPA हो तो अपनी University के Formula से प्रतिशत निकालकर भरें।",
-    "भर्ती खुलने पर \"Current Opportunities\" में SSC वाली Entry खोलें। जिन Branch में जाना चाहते हैं, सब पसंद में डालें। जो Branch नहीं चुनी, उसमें आपका नाम नहीं देखा जाएगा।",
-    "GS(X) वाले पुरुष Submarine भी चाहते हों, या कोई GS(X) वाला Remotely Piloted Aircraft (RPA) चाहता हो, तो यह Form में ही अलग से बताना है।",
-    "कागज़ और हाल की Passport Size रंगीन Photo Original से Scan करके JPG या TIFF में Upload करें। Photo और Signature का KB या Pixel Size Notice में नहीं दिया गया, Form के Page पर देखें। Scan साफ न पढ़ा गया तो Form रद्द होगा।",
-    "Form जमा करने से पहले सब मिला लें, बाद में कुछ नहीं बदलेगा। Form का Print रखें, इसे SSB Interview में ले जाना है।",
-    "एक ही Form भरें। इस Course के लिए एक से ज़्यादा Form भरे तो उम्मीदवारी रद्द हो जाएगी।"
+    "You can do the new registration and fill in your details in advance. According to the notice, to save time you can put in your details and papers even before the form opens. The form of the recruitment is open from 1 January to 4 February 2027.",
+    "On joinindiannavy.gov.in choose \"Officer\" in Registration. Choose a photo ID (Voter ID, Driving License, PAN Card, 10th/12th Passing Certificate or Passport), fill in its number and the code on the screen, then press \"Save\". If you choose the certificate, you also have to choose the board.",
+    "In Login choose \"Officer\", choose your state (the same as in the profile), fill in the code on the screen and press \"Next\", then log in with your email and password.",
+    "Fill in the Education and Communication details completely and verify the mobile number. According to the website's FAQ, if this is incomplete, the recruitment does not show after login.",
+    "Fill in your name, date of birth and other details exactly as in the 10th certificate. If you have a CGPA, work out the percentage by the formula of your university and fill it in.",
+    "When the recruitment opens, open the SSC entry in \"Current Opportunities\". Put every branch you want to go to in your choices. You are not considered for a branch that you did not choose.",
+    "If GS(X) men also want Submarine, or if anyone in GS(X) wants Remotely Piloted Aircraft (RPA), this has to be said separately in the form itself.",
+    "Scan your papers and a recent passport-size colour photo from the originals and upload them in JPG or TIFF. The notice does not give the KB or pixel size of the photo and signature; see it on the form page. If the scan cannot be read clearly, the form is rejected.",
+    "Check everything before you submit the form; nothing can be changed later. Keep a print of the form; you have to take it to the SSB interview.",
+    "Fill only one form. If you fill more than one form for this course, your candidature is cancelled."
   ],
   "documents": [
-    "जन्मतिथि का प्रमाण: 10th और 12th का Certificate",
-    "Marksheet: साधारण BE/B.Tech में 5वें Semester तक की, Integrated BE/B.Tech में 7वें Semester तक की",
-    "दूसरी Degree वालों के लिए सभी Semester की Marksheet",
-    "BE/B.Tech में CGPA हो तो University का CGPA से अंक निकालने वाला Formula",
-    "हाल की Passport Size रंगीन Photo",
-    "NCC 'C' Certificate, अगर उसका फायदा लेना है",
-    "Merchant Navy वालों के लिए भारत सरकार के Ministry of Shipping & Transport का Certificate",
-    "विदेश की Degree हो तो UGC का Equivalence Certificate",
-    "SSB के दिन: Form का Print, और Bank Passbook के पहले Page की फोटोकॉपी या Cheque, जिस पर नाम, Account Number और IFSC हो (किराया इसी में आएगा)",
-    "Navy के SSB Page के अनुसार SSB में ये भी चाहिए: 10th और BE/B.Tech के Original Certificate या Marksheet, 10 Passport Size Photo, Call Letter का Print और माता-पिता या अभिभावक के Signature वाला Risk Certificate"
+    "Proof of date of birth: 10th and 12th certificates",
+    "Marksheets: up to the 5th Semester for ordinary BE/B.Tech, up to the 7th Semester for Integrated BE/B.Tech",
+    "For people with other degrees, marksheets of all semesters",
+    "If BE/B.Tech has a CGPA, the formula of the university to change CGPA into marks",
+    "Recent passport-size colour photo",
+    "NCC 'C' Certificate, if you want its benefit",
+    "For Merchant Navy people, the certificate of the Ministry of Shipping & Transport, Government of India",
+    "If the degree is from a foreign country, an Equivalence Certificate from UGC",
+    "On the SSB day: a print of the form, and a photocopy of the first page of the bank passbook or a cheque with the name, account number and IFSC (the fare comes into this account)",
+    "According to the SSB page of the Navy, these are also needed at the SSB: original certificates or marksheets of 10th and BE/B.Tech, 10 passport-size photos, a print of the call letter, and a Risk Certificate signed by a parent or guardian"
   ],
-  "body": "## Form भरने से पहले ये शर्तें देख लें\n- सिर्फ अविवाहित पुरुष और महिलाएँ भर सकते हैं। Training के दौरान शादी की तो नौकरी से हटाया जाएगा, और मिला हुआ वेतन, भत्ते और सरकार का खर्च लौटाना होगा।\n- Final Year वाले सिर्फ Graduate Degree में भर सकते हैं। M.Tech, MBA, MCA या M.Sc के Final Year वाले नहीं।\n- SSB में कागज़ों की जाँच के दिन किसी विषय में Backlog बाकी रहा तो SSB में नहीं बैठने देंगे।\n- Degree तय अंकों के साथ Academy पहुँचने से पहले पूरी होनी चाहिए। SSB में चुने गए लोगों को Final Result 20 दिसंबर 2027 से पहले officer@navy.gov.in पर भेजना है।\n- Degree भारत की मान्य University या कानून से बने संस्थान (जैसे IIT, NIT, IIIT) की हो। विदेश की Degree पर UGC का Equivalence Certificate लगेगा।\n- Engineering, Electrical और Submarine Tech में कुछ और मिलते-जुलते विषय भी चलते हैं। Notice के अनुसार उनकी List Navy की Website और Form के Page पर मिलेगी।\n- Law वाले ध्यान दें: Table में Law के लिए 55% अंक लिखे हैं, पर Notice के हिस्से 6.4 में Merit List में आए सभी लोगों से 60% अंकों का प्रमाण माँगा गया है। Form भरने से पहले Helpline 011 2405 1240 पर पूछ लें।\n## NCC, Merchant Navy और CPL वाले\n- NCC 'C' Certificate वालों को SSB की Shortlisting के Cut Off में 5% की छूट है। इसके लिए कम से कम 'B' Grade, Senior Division में पढ़ाई के कम से कम 2 साल, और 1 जनवरी 2025 या उसके बाद का Certificate चाहिए।\n- Merchant Navy में Second Mate, Mate या Master का Certificate of Competency (Foreign Going) हो तो Executive (General Service) में, और 1st Class Engineer का हो तो Engineering में उम्र की छूट है।\n- Pilot में DGCA का चालू Commercial Pilot License (CPL) हो तो 1 साल बड़ी उम्र तक मौका है। CPL सबके लिए ज़रूरी नहीं है।\n## Medical\n- Navy की Website की Height और Weight Chart में कम से कम लंबाई पुरुष के लिए 157 cm और महिला के लिए 152 cm है। छूट कुछ इलाकों के लोगों को और पुरुषों में खास खिलाड़ियों को है। Bihar और UP उन इलाकों में नहीं हैं।\n- LASIK, PRK या SMILE से आँखों का Operation कराया हो तो वह 20 साल की उम्र के बाद और Medical से कम से कम 12 महीने पहले का होना चाहिए। Submarine में ऐसा Operation मान्य नहीं है। बाकी शर्तें Medical Page पर हैं।\n- आँखों वाली Table में Submarine Tech का नाम अलग से नहीं दिया गया। रंग पहचानने की जाँच सभी Branch में होती है।\n- Pilot चुनने वालों में से तय संख्या में ही लोग SSB, CPSS और Aviation Medical के लिए देखे जाएँगे। बाकी लोगों को उनकी चुनी हुई दूसरी Branch में देखा जाएगा, इसलिए दूसरी पसंद भी भरें।\n- Pilot के लिए लंबाई और पैर की नाप की शर्त है। Navy की सलाह है कि यह Branch चुनने से पहले Medical की शर्तें देख लें।\n- CDSE January 2028 Course में Medical Fit हो चुके लोग SSC की सभी Branch में Fit माने जाएँगे, Pilot और NAOO को छोड़कर।\n- नशे की चीज़ों पर रोक है। SSB, Medical, Training और नौकरी में कभी भी जाँच हो सकती है।\n## नौकरी कितने साल की और वेतन कितना\n- Short Service Commission पहले 10 साल का है। यह 2 साल और फिर 2 साल बढ़ सकता है, अगर Navy को ज़रूरत हो, काम और Medical ठीक हो और आप चाहें।\n- Permanent Commission के बारे में इस Notice में कुछ नहीं दिया गया।\n- शुरुआत Sub Lieutenant से होगी। कुल वेतन करीब ₹1,20,000 महीना, और ऊपर से लागू भत्ते।\n- Pilot, NAOO और Submarine वालों को Training पूरी होने के बाद ₹31,250 महीना का भत्ता अलग से मिलेगा।\n- Naval Group Insurance Scheme (NGIS) में शामिल होना सबके लिए ज़रूरी है, इसका पैसा आपको भी देना होता है। रकम Notice में नहीं दी गई।\n- Probation Sub Lieutenant बनने के दिन से 2 साल, या शुरुआती Training पूरी होने तक, जो बाद में हो।\n- शुरुआती Training अपनी मर्ज़ी से छोड़ी या Probation में इस्तीफा दिया तो Training का खर्च (पूरा या सरकार जितना तय करे), मिला हुआ वेतन और भत्ते, और उस पर ब्याज लौटाना होगा।\n## और बातें\n- पदों की संख्या Tentative है, Training की जगह के हिसाब से बदल सकती है।\n- SC, ST, OBC या EWS के लिए अलग पद Notice में नहीं दिए गए।\n- इस तरह के Commission के लिए पहली बार SSB जा रहे हैं तो AC 3 Tier का रेल किराया मिलेगा। Navy के SSB Page के अनुसार इसके लिए टिकट दिखाना होगा।\n- चयन पूरा होने तक Form वाला ईमेल और मोबाइल नंबर न बदलें। ईमेल का Spam Folder भी देखते रहें।\n- SSB के Test में चोट लगने पर कोई मुआवज़ा नहीं मिलता।\n- सवाल हो तो Navy की Helpline: 011 2405 1240।",
-  "en": {
-    "title": "Indian Navy SSC Officer January 2028: 270 posts, last date 4 February 2027",
-    "org": "Indian Navy",
-    "lead": "Only unmarried candidates can apply, and most posts need a BE or B.Tech with 60% marks. The Indian Navy will take 270 officers in the Short Service Commission (SSC); the course starts in January 2028. People with degrees such as MBA or MCA can also apply for Logistics, and those with an LLB for Law. The online form can be filled from 1 January 2027 to 4 February 2027.",
-    "points": [
-      "Posts: Executive (GS(X) and Hydro) 80, Electrical 55, Engineering 28, Pilot 24, Naval Air Operations Officer (NAOO) 18, Naval Constructor 18, Education 12, Logistics 10, Submarine Tech Engineering 8, Submarine Tech Electrical 8, Air Traffic Controller (ATC) 7 and Law 2. The number is tentative and can change with the training places available. The notice gives no separate posts for SC, ST, OBC or EWS.",
-      "Only unmarried men and women can apply. Anyone who marries during training will be removed and must pay back the pay and allowances received and the government's expenses. Women can apply for every branch except Law and the two Submarine Tech branches. They can get at most 39 of the 270 posts; the largest shares are in Executive (up to 12) and Electrical (up to 8).",
-      "Executive: BE/B.Tech in any subject with 60% marks. Pilot, NAOO and ATC: the same, plus 60% in 10th and 12th, and 60% in English in 10th or 12th. Engineering, Electrical, Submarine Tech and Naval Constructor: BE/B.Tech with 60% in the branches listed in the notice. Engineering, Electrical and Submarine Tech also accept some similar subjects; the notice says their list is on the Navy website and the form page.",
-      "Logistics needs First Class in any one: BE/B.Tech in any subject; MBA; MCA or M.Sc (IT); or B.Sc, B.Com or B.Sc (IT) with a PG Diploma in Finance, Logistics, Supply Chain Management or Material Management. Law needs a law degree with 55% that allows enrolment as an advocate, from a college or university recognised by the Bar Council of India. But part 6.4 of the notice asks all in the merit list for proof of 60%, so ask the helpline first.",
-      "Education: 60% in B.Tech in Mechanical, Production, Electrical, Electronics and Communication, Electronics and Instrumentation or Computer Science (M.Tech in it also counts), or 60% in ME/M.Tech in a subject listed in the notice. For one group of ME/M.Tech subjects, such as Thermal, Machine Design and Meteorology, the notice also asks for Physics and Maths in graduation. All need 60% in 10th and 12th, and 60% in English in 10th or 12th.",
-      "Birth dates, both days included. Pilot, NAOO: 2 January 2004 to 1 January 2009. ATC: 2 January 2003 to 1 January 2007. Law: 2 January 2001 to 1 January 2006. Education: 2 January 2003 to 1 January 2007 for B.Tech, and for M.Tech in Computer Science; 2 January 2001 to 1 January 2007 for other ME/M.Tech. All other branches: 2 January 2003 to 1 July 2008. The age in years on this page is our own count for 1 January 2028.",
-      "Age relaxation: with a Merchant Navy Certificate of Competency you can be born from 2 January 1998 to 1 July 2008. It must be Second Mate, Mate or Master (Foreign Going) for Executive (General Service), or 1st Class Engineer for Engineering. For Pilot, a valid DGCA Commercial Pilot License (CPL) allows birth from 2 January 2003 to 1 January 2009; a CPL is not compulsory for everyone. The notice gives no age relaxation for SC, ST or OBC.",
-      "The notice says nothing about a fee: no amount, no way to pay, no concession for any category. See the form page from 1 January 2027. If anyone asks for money separately, first ask the Navy helpline, 011 2405 1240. NCC 'C' Certificate holders get 5% relaxation in the SSB shortlisting cut off, with at least 'B' Grade, at least 2 academic years in the Senior Division and a certificate of 1 January 2025 or later.",
-      "The notice does not mention a written exam. People are shortlisted for the SSB by degree marks, brought to one scale with a Navy formula. For BE/B.Tech, marks up to the 5th Semester are counted. After the SSB comes a medical, and the merit list is made from SSB marks. A name in it does not guarantee a job. You become Sub Lieutenant only after one more medical at the Indian Naval Academy. The notice gives no cut off and no SSB dates.",
-      "Final Year students can apply only in a graduate degree, not in M.Tech, MBA, MCA or M.Sc. If any backlog is left on the day papers are checked at the SSB, you cannot sit in it. The degree must be complete with the fixed marks before you reach the academy, and those selected in the SSB must email the final result to officer@navy.gov.in before 20 December 2027. A foreign degree needs an Equivalence Certificate from UGC.",
-      "Medical: minimum height is 157 cm for men and 152 cm for women. People of some areas (not Bihar and UP) and, among men, special sportsmen get relaxation. Pilot and NAOO need eyesight of 6/6 and 6/9 without glasses and no myopia; other branches have easier limits. LASIK, PRK or SMILE must be done after the age of 20 and at least 12 months before the medical, and is not accepted for Submarine. More conditions are on the Navy medical page.",
-      "Register on joinindiannavy.gov.in as \"Officer\"; you can do this and fill in your details before the form opens. Complete the Education and Communication parts. Then open the SSC entry in \"Current Opportunities\" and choose every branch you want; you are not considered for one you did not choose. With Pilot, add a second choice, as only a fixed number are seen for it. Nothing changes after submission. More than one form cancels your candidature.",
-      "Upload scans of the original papers and a recent passport-size colour photo in JPG or TIFF; an unreadable scan means rejection. The notice gives no KB or pixel size for photo and signature. You need the 10th and 12th certificates, marksheets up to the 5th Semester (7th for Integrated BE/B.Tech, all semesters for other degrees) and the university formula if marks are in CGPA. Take the form print to the SSB.",
-      "The commission is for 10 years at first. It can be extended by 2 years and then 2 more if the Navy needs it, your work and medical are fine and you agree. Pay as Sub Lieutenant is about ₹1,20,000 a month in all, plus allowances that apply. If you leave the initial training by choice or resign in probation, you must return the training cost (all, or as much as the government decides), pay and allowances, with interest."
-    ]
-  },
+  "body": "## Check these conditions before you fill the form\n- Only unmarried men and women can apply. If you marry during training, you are removed from the job and have to pay back the pay and allowances received and the government's expenses.\n- Final-year students can apply only in a graduate degree. Final-year students of M.Tech, MBA, MCA or M.Sc cannot.\n- If any backlog is left in a subject on the day papers are checked at the SSB, you are not allowed to sit in the SSB.\n- The degree must be complete with the fixed marks before you reach the academy. People selected in the SSB have to send the final result to officer@navy.gov.in before 20 December 2027.\n- The degree must be from a recognised university of India or an institute made by law (such as IIT, NIT, IIIT). A foreign degree needs an Equivalence Certificate from UGC.\n- Engineering, Electrical and Submarine Tech also accept some similar subjects. According to the notice, their list is on the Navy website and the form page.\n- Note for Law people: the table gives 55% marks for Law, but part 6.4 of the notice asks everyone in the merit list for proof of 60% marks. Ask the helpline 011 2405 1240 before you fill the form.\n## People with NCC, Merchant Navy and CPL\n- NCC 'C' Certificate holders get 5% relaxation in the cut off of the SSB shortlisting. For this you need at least 'B' Grade, at least 2 academic years in the Senior Division, and a certificate of 1 January 2025 or later.\n- If you have a Merchant Navy Certificate of Competency as Second Mate, Mate or Master (Foreign Going), you get age relaxation in Executive (General Service), and with one as 1st Class Engineer, in Engineering.\n- For Pilot, with a valid Commercial Pilot License (CPL) of DGCA you have a chance up to an age 1 year higher. A CPL is not compulsory for everyone.\n## Medical\n- In the height and weight chart of the Navy website the minimum height is 157 cm for men and 152 cm for women. People of some areas, and among men special sportsmen, get relaxation. Bihar and UP are not among those areas.\n- If you had an eye operation by LASIK, PRK or SMILE, it must have been done after the age of 20 years and at least 12 months before the medical. Such an operation is not accepted for Submarine. The other conditions are on the medical page.\n- Submarine Tech is not named separately in the eyesight table. The colour vision test is done for all branches.\n- Of the people who choose Pilot, only a fixed number are seen for the SSB, CPSS and Aviation Medical. The others are considered for the other branch they chose, so fill in a second choice too.\n- Pilot has a condition on height and leg measure. The Navy advises you to check the medical conditions before you choose this branch.\n- People already found medically fit for the CDSE January 2028 course are taken as fit for all SSC branches, except Pilot and NAOO.\n- Drugs are banned. A test can be done at any time in the SSB, medical, training and job.\n## How many years the job is and how much the pay is\n- The Short Service Commission is for 10 years at first. It can be extended by 2 years and then 2 more years, if the Navy needs it, your work and medical are fine and you want it.\n- This notice says nothing about a Permanent Commission.\n- You start as Sub Lieutenant. The total pay is about ₹1,20,000 a month, plus allowances that apply.\n- Pilot, NAOO and Submarine people get a separate allowance of ₹31,250 a month after the training is complete.\n- Joining the Naval Group Insurance Scheme (NGIS) is compulsory for everyone, and you also have to pay money for it. The notice does not give the amount.\n- Probation is 2 years from the day you become Sub Lieutenant, or until the initial training is complete, whichever is later.\n- If you leave the initial training by your own choice or resign in probation, you have to return the training cost (all, or as much as the government decides), the pay and allowances received, and interest on them.\n## More points\n- The number of posts is tentative and can change with the training places.\n- The notice gives no separate posts for SC, ST, OBC or EWS.\n- If you go to an SSB for this kind of commission for the first time, you get the AC 3 Tier rail fare. According to the SSB page of the Navy, you have to show the ticket for this.\n- Do not change the email and mobile number of the form until the selection is over. Look in the Spam folder of your email too.\n- No compensation is given for an injury in the SSB tests.\n- If you have a question, the Navy helpline is 011 2405 1240.",
   "links": [
     {
       "kind": "apply",
-      "label": "Officer Login: Online Form यहीं भरेगा",
+      "label": "Officer Login: the online form is filled here",
       "url": "https://www.joinindiannavy.gov.in/account/login",
       "from": "2027-01-01"
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice English में (PDF)",
+      "label": "Full notice in English (PDF)",
       "url": "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "पहली बार वालों का Registration Page",
+      "label": "Registration page for first-time users",
       "url": "https://www.joinindiannavy.gov.in/account/register",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Navy का Medical Page: आँखें, लंबाई, वज़न",
+      "label": "Medical page of the Navy: eyes, height, weight",
       "url": "https://www.joinindiannavy.gov.in/en/page/medical-physical-standards.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Height और Weight Chart (PDF)",
+      "label": "Height and weight chart (PDF)",
       "url": "https://www.joinindiannavy.gov.in/files/Height_Weight_Chart_Navy.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Normalisation का Formula (PDF)",
+      "label": "Normalisation formula (PDF)",
       "url": "https://www.joinindiannavy.gov.in/files/normalisation.pdf",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "SSB के लिए निर्देश",
+      "label": "Instructions for the SSB",
       "url": "https://www.joinindiannavy.gov.in/en/page/instructions-for-ssb.html",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "Navy की भर्ती Website",
+      "label": "Navy recruitment website",
       "url": "https://www.joinindiannavy.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "क्या B.Tech के Final Year वाले भर सकते हैं?",
-      "a": "हाँ। Shortlisting में 5वें Semester तक के अंक देखे जाएँगे। पर SSB के समय किसी विषय में Backlog नहीं होना चाहिए, और Degree तय अंकों के साथ Academy पहुँचने से पहले पूरी होनी चाहिए। Final Result 20 दिसंबर 2027 से पहले Navy को ईमेल करना है।"
+      "q": "Can final-year B.Tech students apply?",
+      "a": "Yes. Marks up to the 5th Semester are seen in the shortlisting. But there must be no backlog in any subject at the time of the SSB, and the degree must be complete with the fixed marks before you reach the academy. You have to email the final result to the Navy before 20 December 2027."
     },
     {
-      "q": "क्या इसमें लिखित Exam होगा?",
-      "a": "इस Notice में लिखित Exam का ज़िक्र नहीं है। Degree के अंकों से लोग चुनकर SSB Interview के लिए बुलाए जाएँगे, फिर Medical और Merit List। Cut Off कितना रहेगा, यह Notice में नहीं दिया गया।"
+      "q": "Is there a written exam?",
+      "a": "This notice does not mention a written exam. People are chosen by degree marks and called to the SSB interview, then come the medical and the merit list. The notice does not give the cut off."
     },
     {
-      "q": "लड़कियाँ किन Branch में भर सकती हैं?",
-      "a": "Law, Submarine Tech Engineering और Submarine Tech Electrical छोड़कर बाकी सभी में। इनमें महिलाओं के लिए कुल मिलाकर ज़्यादा से ज़्यादा 39 पद हैं, सबसे ज़्यादा Executive (12) और Electrical (8) में। ये 270 पदों के अंदर ही हैं।"
+      "q": "Which branches can girls apply for?",
+      "a": "All except Law, Submarine Tech Engineering and Submarine Tech Electrical. In these there are at most 39 posts for women in all, the most in Executive (12) and Electrical (8). They are inside the 270 posts."
     },
     {
-      "q": "मेरे पास B.Tech नहीं है, तो क्या भर सकता हूँ?",
-      "a": "Logistics में MBA, MCA या M.Sc (IT) First Class चलता है। B.Sc, B.Com या B.Sc (IT) First Class के साथ Finance, Logistics, Supply Chain या Material Management का PG Diploma भी चलता है। Law में 55% अंकों वाली Law की Degree चाहिए, पर वहाँ 2 ही पद हैं और सिर्फ पुरुषों के लिए। सिर्फ Diploma, या PG Diploma के बिना B.Sc या B.Com वालों के लिए इसमें कोई Branch नहीं है।"
+      "q": "I do not have a B.Tech. Can I apply?",
+      "a": "For Logistics an MBA, MCA or M.Sc (IT) with First Class is accepted. A PG Diploma in Finance, Logistics, Supply Chain or Material Management along with a First Class B.Sc, B.Com or B.Sc (IT) is accepted too. Law needs a law degree with 55% marks, but there are only 2 posts there and only for men. There is no branch in this for people with only a Diploma, or with a B.Sc or B.Com without a PG Diploma."
     },
     {
-      "q": "क्या हर Branch के लिए अलग Form भरना है?",
-      "a": "नहीं। एक ही Form में अपनी पसंद की Branch बतानी हैं। एक से ज़्यादा Form भरने पर उम्मीदवारी रद्द हो जाएगी।"
+      "q": "Do I have to fill a separate form for each branch?",
+      "a": "No. You have to name the branches of your choice in the same form. If you fill more than one form, your candidature is cancelled."
     }
   ],
   "practice": [],
   "sources": [
     {
-      "name": "Indian Navy का Notice: SSC Officer, Jan 2028 (ST 28) Course",
+      "name": "Indian Navy notice: SSC Officer, Jan 2028 (ST 28) Course",
       "url": "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf",
       "date": ""
     },
     {
-      "name": "Navy की Website: Medical और Physical Standards",
+      "name": "Navy website: Medical and Physical Standards",
       "url": "https://www.joinindiannavy.gov.in/en/page/medical-physical-standards.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: Height और Weight Chart",
+      "name": "Navy website: Height and Weight Chart",
       "url": "https://www.joinindiannavy.gov.in/files/Height_Weight_Chart_Navy.pdf",
       "date": ""
     },
     {
-      "name": "Navy की Website: Officer Selection Procedure (SSB)",
+      "name": "Navy website: Officer Selection Procedure (SSB)",
       "url": "https://www.joinindiannavy.gov.in/en/page/selection-procedure-officer.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: Major Allowances of Officers",
+      "name": "Navy website: Major Allowances of Officers",
       "url": "https://www.joinindiannavy.gov.in/en/page/major-allowances-of-officers.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: Instructions for SSB",
+      "name": "Navy website: Instructions for SSB",
       "url": "https://www.joinindiannavy.gov.in/en/page/instructions-for-ssb.html",
       "date": ""
     },
     {
-      "name": "Navy की Website: FAQ (Form भरने का तरीका)",
+      "name": "Navy website: FAQ (how to fill the form)",
       "url": "https://www.joinindiannavy.gov.in/en/faq",
       "date": ""
     }
   ],
   "checkedOn": "2026-12-28",
-  "reviseOn": "2027-01-01",
+  "reviseOn": "",
   "checkedBy": "",
   "createdOn": "2026-12-28",
   "publishedOn": "2026-12-28",

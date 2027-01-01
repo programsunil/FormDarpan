@@ -64,28 +64,28 @@ export function scanFiles(files, { site, base, listed = [] }) {
       for (const m of s.matchAll(/<([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g)) {
         const tag = m[1].toLowerCase(),
           all = m[0];
-        if (BAD_TAGS.test(tag)) bad(f, `<${tag}> मिला, हमारी साइट में यह कभी नहीं होता`);
+        if (BAD_TAGS.test(tag)) bad(f, `<${tag}> found, our site never has this`);
         if (/[\s/"](on[a-z]+|srcdoc|formaction)\s*=/i.test(all.replace(/"[^"]*"|'[^']*'/g, '""')))
-          bad(f, `चालू कोड वाला attribute: ${all.slice(0, 90)}`);
-        if (tag === 'meta' && attr(all, 'http-equiv') !== null) bad(f, 'meta http-equiv (अपने-आप दूसरी साइट पर भेजना)');
+          bad(f, `attribute that runs code: ${all.slice(0, 90)}`);
+        if (tag === 'meta' && attr(all, 'http-equiv') !== null) bad(f, 'meta http-equiv (sends to another site by itself)');
         if (tag === 'script') {
           const src = attr(all, 'src'),
             type = attr(all, 'type');
           if (src === null) {
-            if (!html || type !== 'application/ld+json') bad(f, 'पेज के अंदर लिखी स्क्रिप्ट');
+            if (!html || type !== 'application/ld+json') bad(f, 'script written inside the page');
             else {
               try {
                 JSON.parse(s.slice(m.index + all.length, s.indexOf('</script>', m.index)));
               } catch {
-                bad(f, 'खोज वाला डेटा (JSON) टूटा है');
+                bad(f, 'the search data (JSON) is broken');
               }
             }
           } else if (/^\/assets\/[\w.-]+\.js$/.test(src)) {
-            if (!files.has(src.slice(1))) bad(f, `स्क्रिप्ट की फाइल नहीं है: ${src}`);
-          } else if (!(live && src === ADS + site.ads.client) && !(cf && src === CF)) bad(f, `अनजान स्क्रिप्ट: ${src.slice(0, 120)}`);
+            if (!files.has(src.slice(1))) bad(f, `script file is missing: ${src}`);
+          } else if (!(live && src === ADS + site.ads.client) && !(cf && src === CF)) bad(f, `unknown script: ${src.slice(0, 120)}`);
         }
         if (tag === 'form' && !['/search/', null].includes(attr(all, 'action')))
-          bad(f, `फॉर्म बाहर भेजा जा रहा है: ${attr(all, 'action')}`);
+          bad(f, `a form is sent outside: ${attr(all, 'action')}`);
         for (const k of ['href', 'src', 'action', 'data', 'poster', 'srcset', 'ping']) {
           const v = attr(all, k);
           if (!v || (v.startsWith('/') && !v.startsWith('//')) || v.startsWith('#')) continue;
@@ -94,16 +94,16 @@ export function scanFiles(files, { site, base, listed = [] }) {
           try {
             u = new URL(v, base);
           } catch {
-            bad(f, `टूटा लिंक: ${v.slice(0, 80)}`);
+            bad(f, `broken link: ${v.slice(0, 80)}`);
             continue;
           }
           if (u.protocol !== 'https:' && u.origin !== new URL(base).origin && !(u.protocol === 'http:' && tag === 'a')) {
-            bad(f, `गलत किस्म का लिंक: ${v.slice(0, 80)}`);
+            bad(f, `wrong kind of link: ${v.slice(0, 80)}`);
             continue;
           }
           if (u.host === own) continue;
           if (tag !== 'a' && f !== 'feed.xml') {
-            bad(f, `<${tag}> बाहर की साइट से चीज़ ला रहा है: ${u.host}`);
+            bad(f, `<${tag}> loads something from another site: ${u.host}`);
             continue;
           }
           if (/^https:\/\/wa\.me\/\?text=/.test(v)) continue; // our own share button; a wa.me link to a phone number is reported
@@ -115,15 +115,15 @@ export function scanFiles(files, { site, base, listed = [] }) {
       try {
         for (const v of fromColumns(JSON.parse(body.toString('utf8')))) for (const u of [v.u, v.a]) if (u) hosts.add(new URL(u).hostname);
       } catch {
-        bad(f, 'भर्तियों की सूची टूटी है');
+        bad(f, 'the list of jobs is broken');
       }
     } else if (/\.js$/.test(f)) {
       const s = body.toString('utf8');
-      for (const re of BAD_JS) if (re.test(s)) bad(f, `शक वाला कोड: ${re.source}`);
+      for (const re of BAD_JS) if (re.test(s)) bad(f, `suspicious code: ${re.source}`);
       for (const [u] of s.matchAll(/https?:\/\/[\w.-]+/g))
-        if (!KNOWN_HOSTS.includes(u.replace(/^https?:\/\//, ''))) bad(f, `कोड में बाहर का पता: ${u}`);
+        if (!KNOWN_HOSTS.includes(u.replace(/^https?:\/\//, ''))) bad(f, `outside address in the code: ${u}`);
     } else if (/\.(php\d?|phtml|phar|cgi|asp|aspx|jsp|exe|bat|cmd|ps1|sh|zip|apk|msi|vbs)$/i.test(f))
-      bad(f, 'इस किस्म की फाइल साइट में नहीं होनी चाहिए');
+      bad(f, 'this kind of file must not be in the site');
   }
   strictFiles(files, { site, base, listed }).forEach((m) => {
     if (problems.length < 60) problems.push(m);

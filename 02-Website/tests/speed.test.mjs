@@ -19,6 +19,6 @@ test('rush: 1,500 readers at once get every page whole and unchanged, and nothin
 });
 
 test('the words prepared in small steps are the same as the words made at once', async () => {
-  const rows = Array.from({ length: 150 }, (_, i) => ({ i: 'r' + i, t: 'सिपाही ' + i, o: 'बिहार पुलिस', s: 'bihar', q: ['12th'], k: 'regular', l: 'state', x: 'Constable ' + i })), box = { document: {}, navigator: {}, setTimeout, AbortSignal: { timeout: () => null }, fetch: async () => ({ ok: true, json: async () => toColumns(rows) }) }; vm.createContext(box); vm.runInContext(readFileSync(new URL('../src/assets/lookup.js', import.meta.url), 'utf8') + ';this.L = Lookup;', box);
+  const rows = Array.from({ length: 150 }, (_, i) => ({ i: 'r' + i, t: 'Constable ' + i, o: 'Bihar Police', s: 'bihar', q: ['12th'], k: 'regular', l: 'state' })), box = { document: {}, navigator: {}, setTimeout, AbortSignal: { timeout: () => null }, fetch: async () => ({ ok: true, json: async () => toColumns(rows) }) }; vm.createContext(box); vm.runInContext(readFileSync(new URL('../src/assets/lookup.js', import.meta.url), 'utf8') + ';this.L = Lookup;', box);
   const l = await box.L.vacancies('/x'); assert.equal(typeof Object.getOwnPropertyDescriptor(l[0], 'text').get, 'function'); await box.L.warm(l); assert.ok(l.every((v) => typeof Object.getOwnPropertyDescriptor(v, 'text').value === 'string')); assert.equal(l.filter((v) => box.L.hits(v.text, box.L.words('police 77'))).length, 1);
 });

@@ -9,11 +9,11 @@ if errorlevel 1 (
   exit /b 1
 )
 title Site Preview
-node --import ./src/lib/black-window.mjs build.mjs
+node build.mjs
 if errorlevel 1 (
   pause
   exit /b 1
 )
 start "" http://127.0.0.1:4701
-node --import ./src/lib/black-window.mjs preview.mjs
+node preview.mjs
 pause

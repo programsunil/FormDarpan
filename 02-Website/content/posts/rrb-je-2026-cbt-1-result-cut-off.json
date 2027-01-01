@@ -5,16 +5,16 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "RRB JE 2026: CBT-1 Result और पटना का Cut Off, CBT-2 19 जनवरी (संभावित)",
-  "titleHi": "रेलवे जूनियर इंजीनियर, DMS और CMA (CEN 04/2026)",
-  "shortTitle": "RRB JE CBT-1 Result, CBT-2 की तारीख",
-  "org": "रेलवे भर्ती बोर्ड (RRB)",
+  "title": "RRB JE 2026: CBT-1 Result, Patna Cut Off, CBT-2 on 19 January (expected)",
+  "subtitle": "Railway Junior Engineer, DMS and CMA (CEN 04/2026)",
+  "shortTitle": "RRB JE CBT-1 Result, date of CBT-2",
+  "org": "Railway Recruitment Board (RRB)",
   "advtNo": "CEN 04/2026",
   "state": "all-india",
   "quals": [],
   "exam": "rrb-je-2026",
   "totalPosts": 4487,
-  "summary": "RRB JE, DMS और CMA (CEN 04/2026) की CBT-1 का Result 21 दिसंबर 2026 को आया। CBT-2 की संभावित तारीख 19 जनवरी 2027 है। पटना बोर्ड का Cut Off और स्कोर कार्ड की Last Date यहाँ देखें।",
+  "summary": "The CBT-1 result of RRB JE, DMS and CMA (CEN 04/2026) came on 21 December 2026. The tentative date of CBT-2 is 19 January 2027. See the cut off of the Patna board and the last date of the score card here.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -27,24 +27,24 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "CBT-1 कब हुई",
-      "text": "27, 28 अक्टूबर और 2 नवंबर 2026"
+      "label": "When CBT-1 was held",
+      "text": "27, 28 October and 2 November 2026"
     },
     {
-      "label": "स्कोर कार्ड",
-      "text": "21 दिसंबर 2026 से 5 जनवरी 2027, रात 11:55 तक"
+      "label": "Score card",
+      "text": "From 21 December 2026 to 5 January 2027, 11:55 pm"
     },
     {
-      "label": "CBT-2 (संभावित)",
-      "text": "19 जनवरी 2027"
+      "label": "CBT-2 (tentative)",
+      "text": "19 January 2027"
     },
     {
-      "label": "CBT-2 का शहर",
-      "text": "परीक्षा से लगभग 10 दिन पहले"
+      "label": "City of CBT-2",
+      "text": "About 10 days before the exam"
     },
     {
-      "label": "CBT-2 का ई-कॉल लेटर",
-      "text": "परीक्षा से लगभग 4 दिन पहले"
+      "label": "E-call letter of CBT-2",
+      "text": "About 4 days before the exam"
     }
   ],
   "fees": [],
@@ -58,9 +58,9 @@
   },
   "tables": [
     {
-      "title": "RRB पटना: CBT-2 के लिए Cut Off (100 में से, दो दशमलव तक)",
+      "title": "RRB Patna: cut off for CBT-2 (out of 100, up to two decimals)",
       "head": [
-        "कैटेगरी नंबर",
+        "Category number",
         "UR",
         "SC",
         "ST",
@@ -145,68 +145,48 @@
     }
   ],
   "selection": [
-    "CBT-1: हो चुकी है।",
-    "CBT-2: 19 जनवरी 2027 (संभावित)",
-    "Document सत्यापन और मेडिकल"
+    "CBT-1: already held.",
+    "CBT-2: 19 January 2027 (tentative)",
+    "Document verification and medical"
   ],
   "howTo": [
-    "RRB पटना का Page खोलें (नीचे Link है)।",
-    "CEN 04/2026 के आगे Result वाली PDF खोलकर अपना रोल नंबर खोजें (Ctrl + F)।",
-    "अपने अंक देखने के लिए स्कोर कार्ड वाला Link खोलें। यह 5 जनवरी 2027 तक है।",
-    "दूसरे बोर्ड से Form भरा है तो उसी बोर्ड के Page पर Result देखें।"
+    "Open the RRB Patna page (the link is below).",
+    "Open the result PDF next to CEN 04/2026 and search for your roll number (Ctrl + F).",
+    "To see your marks, open the score card link. It works until 5 January 2027.",
+    "If you filled in the form for another board, see the result on the page of that board."
   ],
   "documents": [
-    "CBT-2 के दिन: ई-कॉल लेटर का Print",
-    "असली आधार कार्ड, या ई-वेरिफाइड आधार का Print"
+    "On the day of CBT-2: print of the e-call letter",
+    "Original Aadhaar card, or a print of the e-verified Aadhaar"
   ],
-  "body": "## Cut Off कैसे पढ़ें\n- UR अनारक्षित, OBC पिछड़ा वर्ग (नॉन क्रीमीलेयर) और ESM भूतपूर्व सैनिक है।\n- DMS डिपो मटीरियल सुपरिंटेंडेंट और CMA केमिकल एंड मेटलर्जिकल असिस्टेंट का पद है।\n- ऊपर के अंक सिर्फ **पटना बोर्ड** के हैं। हर बोर्ड का Cut Off अलग होता है।\n- \"-\" का मतलब है कि Cut Off की सूची में उस वर्ग का खाना खाली है।\n- सुनने में दिव्यांग (HI) उम्मीदवारों का Cut Off कैटेगरी 37 में 31.97 और कैटेगरी 38 में 42.25 है।\n- कैटेगरी नंबर किस पद का है, यह विज्ञापन CEN 04/2026 की पद-सूची में लिखा है।\n- अंक यहाँ दो दशमलव तक लिखे हैं। पूरे अंक बोर्ड की PDF में हैं।\n\n## पद बढ़े हैं\n4 नवंबर 2026 के शुद्धि पत्र से कुल पद 4,029 से बढ़कर **4,487** हुए। बढ़ोतरी JE (P.Way) और JE (Signal) में हुई है। JE (P.Way) में अब पटना बोर्ड के 75 और मुजफ्फरपुर बोर्ड के 38 पद हैं।\n\n## मोबाइल अंदर न ले जाएँ\nCBT-2 के दिन मोबाइल, ब्लूटूथ, कैलकुलेटर या कोई इलेक्ट्रॉनिक चीज़ केंद्र के अंदर न ले जाएँ। इसी साल की RRB की दूसरी भर्तियों (CEN 06, 07 और 09) में साफ नियम है कि बंद मोबाइल मिलने पर भी उम्मीदवारी रद्द होगी।\n\n\n\n## आधार पहले ठीक कर लें\n- हॉल में घुसने से पहले केंद्र पर आधार से बायोमेट्रिक पहचान की जाँच होगी।\n- आधार की बायोमेट्रिक लॉक है तो परीक्षा से पहले **स्थायी (permanent)** अनलॉक कर लें। कुछ देर वाला अनलॉक सिर्फ 10 मिनट चलता है और केंद्र पहुँचने तक फिर बंद हो जाएगा। परीक्षा के बाद चाहें तो दोबारा लॉक कर दें।\n- आधार में नाम और जन्मतिथि 10वीं के प्रमाणपत्र जैसी होनी चाहिए। Photo, पता और पिता का नाम भी सही रखें।\n- 15 साल की उम्र के बाद आधार में बायोमेट्रिक अपडेट नहीं कराया है तो करा लें।\n- Form भरते समय आधार की जाँच नहीं की थी, तो RRB के आवेदन पोर्टल पर Login करके अभी कर लें।\n\n## दलालों से बचें\nबोर्ड ने साफ लिखा है कि चुनाव सिर्फ कंप्यूटर परीक्षा और Merit से होता है। पैसे लेकर नौकरी दिलाने की बात करने वाले से दूर रहें।",
-  "en": {
-    "title": "RRB JE 2026: CBT-1 result and Patna cut off, CBT-2 on 19 January 2027 (tentative)",
-    "org": "Railway Recruitment Boards (RRB)",
-    "lead": "The CBT-1 result of RRB JE, DMS and CMA (CEN 04/2026) came on 21 December 2026. The tentative date of CBT-2 is 19 January 2027. See the cut off of the Patna board and the last date of the score card here.",
-    "points": [
-      "CBT-1 was held on 27 and 28 October and 2 November 2026. JE is Junior Engineer, DMS is Depot Material Superintendent, and CMA is Chemical and Metallurgical Assistant.",
-      "To see the result, open the RRB Patna page, open the result PDF in front of CEN 04/2026 and search for your roll number with Ctrl + F. If you filled the form for another board, see the result on the page of that board.",
-      "The score card can be seen from 21 December 2026 till 11:55 pm on 5 January 2027. Save its PDF or print before that.",
-      "Patna cut off for CBT-2, out of 100: in Category 36, UR 72.40, OBC 67.98, EWS 54.72, SC 54.08 and ST 38.10. In Category 37, UR 73.34, OBC 69.06, EWS 56.77, SC 53.49 and ST 46.28. In Category 38, UR 81.16, OBC 79.65 and SC 65.78. UR means unreserved, and OBC means the non-creamy layer.",
-      "In Category 17, JE (P.Way), the Patna cut off is UR 42.58, EWS 40.48, SC 30.58, OBC 30.12 and ST 25.01. In Category 35, JE (Signal), only the ST cut off is given, 42.80. In Category 13, UR 75.00 and ST 52.04. In Category 18, UR 69.06, OBC 67.35 and SC 56.06. In Category 21, UR 69.07 and OBC 67.99.",
-      "For ex-servicemen (ESM) the Patna cut off is 44.63 in Category 17, 49.82 in Category 36, 52.61 in Category 37 and 45.86 in Category 38. For candidates with hearing disability (HI), it is 31.97 in Category 37 and 42.25 in Category 38.",
-      "These marks are only of the Patna board; every board has a different cut off. They are written up to two decimals here, and the full marks are in the PDF of the board. If no marks are given here for UR, SC, ST, OBC, EWS or ESM in a category number, that box is empty in the cut off list. The post list of the notice CEN 04/2026 tells which post a category number is for.",
-      "The notice calls 19 January 2027 tentative. The exam city will come about 10 days before the exam and the e-call letter about 4 days before. Plan your travel only after you see the city link and the call letter. After CBT-2 there is document verification and a medical check.",
-      "The correction notice of 4 November 2026 raised the total posts from 4,029 to 4,487. The increase is in JE (P.Way) and JE (Signal). JE (P.Way) now has 75 posts in the Patna board and 38 in the Muzaffarpur board.",
-      "On the day of CBT-2 carry a print of the e-call letter and your original Aadhaar card, or a print of your Aadhaar after e-verification. Your identity will be checked by Aadhaar biometric at the centre before you enter the hall.",
-      "If your Aadhaar biometric is locked, unlock it permanently before the exam. The temporary unlock works for only 10 minutes, and the Aadhaar will be locked again by the time you reach the centre. You can lock it again after the exam if you want.",
-      "The name and date of birth in Aadhaar should be the same as in the 10th certificate; keep the photo, address and father's name correct too. If you have not updated the biometrics after the age of 15, get it done. If you did not verify Aadhaar while filling the form, log in on the RRB application portal and do it now.",
-      "Do not take a mobile, Bluetooth device, calculator or any electronic item inside the centre. Other RRB recruitments of this year (CEN 06, 07 and 09) have a clear rule that candidature is cancelled even if a switched-off mobile is found. The board has clearly written that selection is only by computer exam and merit, so stay away from anyone who offers a job for money."
-    ]
-  },
+  "body": "## How to read the cut off\n- UR is unreserved, OBC is the backward class (non-creamy layer) and ESM is ex-servicemen.\n- DMS is the post of Depot Material Superintendent and CMA is Chemical and Metallurgical Assistant.\n- The marks above are only of the **Patna board**. Every board has a different cut off.\n- \"-\" means that the box of that category is empty in the cut off list.\n- The cut off for candidates with hearing disability (HI) is 31.97 in category 37 and 42.25 in category 38.\n- The post list of the advertisement CEN 04/2026 tells which post a category number is for.\n- The marks are written here up to two decimals. The full marks are in the PDF of the board.\n\n## More posts now\nThe corrigendum of 4 November 2026 raised the total posts from 4,029 to **4,487**. The increase is in JE (P.Way) and JE (Signal). JE (P.Way) now has 75 posts in the Patna board and 38 in the Muzaffarpur board.\n\n## Do not take a mobile inside\nOn the day of CBT-2 do not take a mobile, Bluetooth device, calculator or any electronic thing into the centre. Other RRB recruitments of this year (CEN 06, 07 and 09) have a clear rule that candidature is cancelled even if a switched-off mobile is found.\n\n\n\n## Put your Aadhaar right first\n- Your identity is checked by Aadhaar biometrics at the centre before you enter the hall.\n- If your Aadhaar biometrics are locked, unlock them **permanently** before the exam. The temporary unlock works for only 10 minutes and they will be locked again by the time you reach the centre. After the exam you can lock them again if you want.\n- Name and birth date in Aadhaar must be the same as in the 10th certificate. Keep the photo, address and father's name correct too.\n- If you have not updated your Aadhaar biometrics after the age of 15, get it done.\n- If you did not verify Aadhaar when you filled in the form, log in to the RRB application portal and do it now.\n\n## Stay away from job agents\nThe board says clearly that selection is only by computer exam and merit. Stay away from anyone who offers a job for money.",
   "links": [
     {
       "kind": "official",
-      "label": "RRB पटना का Page (सभी Notice और Link)",
+      "label": "RRB Patna page (all notices and links)",
       "url": "https://rrb.indianrailways.gov.in/patna",
       "from": ""
     },
     {
       "kind": "login",
-      "label": "RRB आवेदन पोर्टल (Login, आधार की जाँच)",
+      "label": "RRB application portal (login, Aadhaar check)",
       "url": "https://www.rrbapply.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "स्कोर कार्ड कब तक देख सकते हैं?",
-      "a": "5 जनवरी 2027 तक। उससे पहले PDF या Print निकालकर रख लें।"
+      "q": "Until when can I see the score card?",
+      "a": "Until 5 January 2027. Save the PDF or a print before that."
     },
     {
-      "q": "क्या 19 जनवरी पक्की तारीख है?",
-      "a": "Notice में इसे संभावित लिखा है। शहर वाला Link और कॉल लेटर देखकर ही यात्रा की तैयारी करें।"
+      "q": "Is 19 January a fixed date?",
+      "a": "The notice calls it tentative. Plan your travel only after you see the city link and the call letter."
     }
   ],
   "sources": [
     {
-      "name": "RRB पटना: CBT-1 का रिजल्ट और कट ऑफ (21-12-2026), CBT-2 की तारीख का नोटिस, शुद्धि पत्र 2 (04-11-2026)",
+      "name": "RRB Patna: CBT-1 result and cut off (21-12-2026), notice of the CBT-2 date, corrigendum 2 (04-11-2026)",
       "url": "https://rrb.indianrailways.gov.in/patna"
     }
   ],

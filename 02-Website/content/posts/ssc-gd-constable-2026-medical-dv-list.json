@@ -4,16 +4,16 @@
   "status": "published",
   "sample": false,
   "featured": true,
-  "title": "SSC GD Constable 2026: मेडिकल/DV की सूची और बिहार Cut Off",
-  "titleHi": "CAPF, SSF और असम राइफल्स कांस्टेबल (GD) परीक्षा 2026",
-  "shortTitle": "SSC GD 2026 मेडिकल/DV सूची",
-  "org": "कर्मचारी चयन आयोग (SSC)",
+  "title": "SSC GD Constable 2026: Medical/DV List and Bihar Cut Off",
+  "subtitle": "Constable (GD) exam 2026 in CAPF, SSF and Assam Rifles",
+  "shortTitle": "SSC GD 2026 Medical/DV List",
+  "org": "Staff Selection Commission (SSC)",
   "advtNo": "",
   "state": "all-india",
   "quals": [],
   "exam": "ssc-gd-2026",
   "totalPosts": null,
-  "summary": "SSC ने 24 दिसंबर 2026 को GD कांस्टेबल 2026 की मेडिकल और Document जाँच की सूची निकाली। 3,638 महिला और 43,657 पुरुष सूची में हैं। बिहार, यूपी और झारखंड का Cut Off यहाँ देखें।",
+  "summary": "On 24 December 2026 SSC brought out the list for the medical and document check of GD Constable 2026. There are 3,638 women and 43,657 men in the list. See the cut off of Bihar, UP and Jharkhand here.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -25,8 +25,8 @@
   },
   "otherDates": [
     {
-      "label": "मेडिकल और Document जाँच",
-      "text": "तारीख CRPF बताएगा"
+      "label": "Medical and document check",
+      "text": "CRPF will announce the date"
     }
   ],
   "fees": [],
@@ -40,9 +40,9 @@
   },
   "tables": [
     {
-      "title": "पुरुष: सामान्य जिलों का Cut Off (नंबर)",
+      "title": "Men: cut off of the general districts (marks)",
       "head": [
-        "राज्य",
+        "State",
         "UR",
         "EWS",
         "OBC",
@@ -51,7 +51,7 @@
       ],
       "rows": [
         [
-          "बिहार",
+          "Bihar",
           "122.98642",
           "120.11131",
           "122.72104",
@@ -59,7 +59,7 @@
           "123.81152"
         ],
         [
-          "उत्तर प्रदेश",
+          "Uttar Pradesh",
           "126.13865",
           "124.67454",
           "126.13014",
@@ -67,7 +67,7 @@
           "117.17179"
         ],
         [
-          "झारखंड",
+          "Jharkhand",
           "122.83533",
           "119.57710",
           "125.20255",
@@ -77,9 +77,9 @@
       ]
     },
     {
-      "title": "महिला: सामान्य जिलों का Cut Off (नंबर)",
+      "title": "Women: cut off of the general districts (marks)",
       "head": [
-        "राज्य",
+        "State",
         "UR",
         "EWS",
         "OBC",
@@ -88,7 +88,7 @@
       ],
       "rows": [
         [
-          "बिहार",
+          "Bihar",
           "116.02500",
           "114.81318",
           "115.97715",
@@ -96,7 +96,7 @@
           "117.25327"
         ],
         [
-          "उत्तर प्रदेश",
+          "Uttar Pradesh",
           "125.99306",
           "124.61751",
           "125.95963",
@@ -104,7 +104,7 @@
           "116.73388"
         ],
         [
-          "झारखंड",
+          "Jharkhand",
           "122.22708",
           "118.73791",
           "124.74040",
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "title": "बिहार के सीमावर्ती जिले",
+      "title": "Border districts of Bihar",
       "head": [
         "",
         "UR",
@@ -125,7 +125,7 @@
       ],
       "rows": [
         [
-          "पुरुष",
+          "Men",
           "105.98321",
           "95.92574",
           "105.25248",
@@ -133,7 +133,7 @@
           "121.35182"
         ],
         [
-          "महिला",
+          "Women",
           "101.61551",
           "95.60049",
           "95.58931",
@@ -143,28 +143,28 @@
       ]
     },
     {
-      "title": "शारीरिक जाँच (PET/PST) का नतीजा",
+      "title": "Result of the physical test (PET/PST)",
       "head": [
         "",
-        "बुलाए गए",
-        "आए",
-        "पास"
+        "Called",
+        "Came",
+        "Passed"
       ],
       "rows": [
         [
-          "महिला",
+          "Women",
           "15,782",
           "10,395",
           "5,542"
         ],
         [
-          "पुरुष",
+          "Men",
           "1,81,630",
           "1,12,070",
           "61,357"
         ],
         [
-          "कुल",
+          "Total",
           "1,97,412",
           "1,22,465",
           "66,899"
@@ -175,58 +175,42 @@
   "selection": [],
   "howTo": [],
   "documents": [],
-  "body": "## आगे क्या होगा\n- मेडिकल (DME) और Document जाँच की जगह और तारीख CRPF बताएगा। बुलावा पत्र CRPF की साइट पर आएगा, SSC की साइट पर नहीं।\n- यह सूची अस्थायी है। सभी शर्तें पूरी होने पर ही चयन होगा।\n- 52 महिला और 1,254 पुरुष उम्मीदवारों का परिणाम रोका गया है। उनकी अलग सूची है।\n\nबाकी राज्यों, उत्तर प्रदेश के सीमा वाले जिलों और नक्सल प्रभावित जिलों का Cut Off अलग है। नीचे दी गई PDF में महिला का Cut Off Page 6 से और पुरुष का Page 13 से है।",
-  "en": {
-    "title": "SSC GD Constable 2026: medical and document verification list, Bihar cut off",
-    "org": "Staff Selection Commission (SSC)",
-    "lead": "On 24 December 2026 SSC released the list for the medical and document verification of GD Constable 2026. There are 3,638 women and 43,657 men in the list. You can see the cut off of Bihar, UP and Jharkhand here.",
-    "points": [
-      "The list is for the Constable (GD) exam 2026 in CAPF, SSF and Assam Rifles. It is provisional: selection happens only when all conditions are met.",
-      "CRPF will announce the place and date of the medical (DME) and document verification. The call letter will come on the CRPF site, not on the SSC site. The SSC notice gives the address crpf.gov.in, which now opens at crpf.mha.gov.in.",
-      "The results of 52 women and 1,254 men are withheld. There is a separate list for them.",
-      "Cut off marks in Bihar, general districts, men: UR 122.98642, EWS 120.11131, OBC 122.72104, SC 108.68129, ST 123.81152. Women: UR 116.02500, EWS 114.81318, OBC 115.97715, SC 92.92466, ST 117.25327.",
-      "Cut off marks in Bihar, border districts, men: UR 105.98321, EWS 95.92574, OBC 105.25248, SC 82.34748, ST 121.35182. Women: UR 101.61551, EWS 95.60049, OBC 95.58931, SC 73.83513, ST 119.64467.",
-      "Cut off marks in Uttar Pradesh, general districts, men: UR 126.13865, EWS 124.67454, OBC 126.13014, SC 120.61968, ST 117.17179. Women: UR 125.99306, EWS 124.61751, OBC 125.95963, SC 119.29867, ST 116.73388.",
-      "Cut off marks in Jharkhand, general districts, men: UR 122.83533, EWS 119.57710, OBC 125.20255, SC 107.32545, ST 112.53037. Women: UR 122.22708, EWS 118.73791, OBC 124.74040, SC 112.29509, ST 118.37358.",
-      "The cut off is different for the other states, the border districts of Uttar Pradesh and the Naxal-affected districts. In the PDF linked on this page, the cut off for women starts on page 6 and for men on page 13.",
-      "Physical test (PET/PST): of 15,782 women called, 10,395 came and 5,542 passed. Of 1,81,630 men called, 1,12,070 came and 61,357 passed. In all, 1,97,412 were called, 1,22,465 came and 66,899 passed."
-    ]
-  },
+  "body": "## What happens next\n- CRPF will announce the place and date of the medical (DME) and document check. The call letter will come on the CRPF site, not on the SSC site.\n- This list is provisional. Selection happens only when all conditions are met.\n- The results of 52 women and 1,254 men are withheld. There is a separate list for them.\n\nThe cut off is different for the other states, the border districts of Uttar Pradesh and the Naxal-affected districts. In the PDF below, the cut off for women starts on page 6 and for men on page 13.",
   "links": [
     {
       "kind": "result",
-      "label": "परिणाम पत्र और पूरा Cut Off (PDF)",
+      "label": "Result document and full cut off (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_ctgd2026_24122026.pdf",
       "from": ""
     },
     {
       "kind": "result",
-      "label": "SSC का Result Page (सूचियाँ यहीं मिलेंगी)",
+      "label": "Result page of SSC (the lists are here)",
       "url": "https://ssc.gov.in/home/candidate-result",
       "from": ""
     },
     {
       "kind": "admit",
-      "label": "CRPF की साइट (बुलावा पत्र यहीं आएगा)",
+      "label": "Site of CRPF (the call letter will come here)",
       "url": "https://crpf.mha.gov.in/",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "SSC की Website",
+      "label": "Website of SSC",
       "url": "https://ssc.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "बुलावा पत्र कहाँ मिलेगा?",
-      "a": "CRPF की आधिकारिक साइट पर। SSC के Notice में crpf.gov.in लिखा है, जो अब crpf.mha.gov.in पर खुलती है।"
+      "q": "Where do I get the call letter?",
+      "a": "On the official site of CRPF. The SSC notice gives crpf.gov.in, which now opens at crpf.mha.gov.in."
     }
   ],
   "sources": [
     {
-      "name": "SSC का परिणाम पत्र, 24 दिसंबर 2026",
+      "name": "SSC result document, 24 December 2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_ctgd2026_24122026.pdf",
       "date": "2026-12-24"
     }

@@ -1,483 +1,483 @@
-# टेक्नोलॉजी, domain और hosting: क्या चुनें, कितना खर्च, कैसे चालू करें
+# Technology, Domain And Hosting: What To Choose, How Much It Costs, How To Switch It On
 
-तारीख: 26 दिसंबर 2026। सारे दाम और limits इसी दिन खोलकर देखे गए हैं। दाम बदलते रहते हैं, इसलिए पैसे देने से पहले वही पेज दोबारा खोलकर देख लें।
+Date: 26 December 2026. All Prices And Limits Were Opened And Seen On This Day. Prices Keep Changing, So Before Paying, Open The Same Page Again And Check.
 
-पढ़ने का तरीका: [1], [2] जैसे नंबर सबसे नीचे `## स्रोत` की लिस्ट से जुड़े हैं। जहाँ "हमारा हिसाब" या "हमारी राय" लिखा है, वह हमने 26 दिसंबर 2026 को निकाला है; वह किसी कंपनी का दावा नहीं है।
+How To Read: Numbers Like [1], [2] Link To The `## Sources` List At The Bottom. Where It Says "Our Calculation" Or "Our Opinion", We Worked It Out On 26 December 2026; It Is Not The Claim Of Any Company.
 
-रुपये में बदलने के लिए 1 डॉलर = ₹92.95 लिया है (25 दिसंबर 2026 का रेट [94])। भारतीय दुकानों के दाम में GST 18% मानकर जोड़ा है। **Cloudflare भी अक्टूबर 2023 से भारत में GST के लिए registered है और कहता है कि GST ID न देने पर extra charge लग सकता है [95]।** इसलिए उसके दाम जहाँ ज़रूरी हैं वहाँ GST के साथ भी लिखे हैं। आपका असली bill थोड़ा अलग आ सकता है।
+To Change Into Rupees, 1 Dollar = ₹92.95 Has Been Taken (Rate Of 25 December 2026 [94]). In The Prices Of Indian Shops, GST Has Been Added Taking It As 18%. **Cloudflare Too Has Been Registered For GST In India Since October 2023 And Says That An Extra Charge May Apply If No GST ID Is Given [95].** So Its Prices Are Also Written With GST Where Needed. Your Real Bill May Come A Little Different.
 
-> **आखिरी फैसला (रिपोर्टों के बाद):** हमने **Cloudflare Pages + निजी GitHub repository** चुना है, और मुख्य पता **`.com`** (साथ में `.in` उसी पर भेजा हुआ)। वजह: इसमें कंप्यूटर पर Cloudflare की कोई चाबी (token) नहीं रखनी पड़ती, GitHub पर हर बदलाव का इतिहास रहता है, और `.in` को registry रोक भी सकती है। Cloudflare नई साइट के लिए Workers की सलाह देता है; वही `live` फोल्डर आगे वहाँ भी चलेगा। कदम: [03-Hosting](../03-Hosting/02-site-live-karne-ke-kadam.md)
+> **Final Decision (After The Reports):** We Have Chosen **Cloudflare Pages + A Private GitHub Repository**, And The Main Address **`.com`** (With `.in` Also Sent To It). Reason: In This No Cloudflare Key (Token) Has To Be Kept On The Computer, The History Of Every Change Stays On GitHub, And The Registry Can Also Block `.in`. Cloudflare Advises Workers For A New Site; The Same `live` Folder Will Run There Too Later. Steps: [03-Hosting](../03-Hosting/02-site-live-karne-ke-kadam.md)
 
-## सीधी बात
+## The Plain Answer
 
-- **सबसे अच्छा रास्ता:** अपना छोटा Node.js program, जो पहले से बने HTML पेज निकाले (इसे static site कहते हैं), और उन्हें **Cloudflare Workers Static Assets** पर रखना। Cloudflare खुद नई static साइट के लिए अब Pages की जगह Workers से शुरू करने को कहता है [1][2]।
-- **Hosting ₹0 से शुरू हो सकती है।** Static फाइलों की requests मुफ्त और बिना गिनती की सीमा के हैं [5], और bandwidth (कितना data गया) का अलग पैसा नहीं है [6]। Result वाले दिन की भीड़ में यही सबसे बड़ा फायदा है।
-- **GitHub Pages और Vercel का मुफ्त plan मत लो।** Vercel का Hobby plan सिर्फ गैर-कमाई के लिए है [42]। GitHub Pages online business चलाने से मना करता है [39][40]; सिर्फ ऐड वाली जानकारी-साइट पर नियम साफ नहीं है, इसलिए जोखिम मत लो। Netlify और Firebase के मुफ्त plan भीड़ वाले दिन जल्दी भर जाएँगे (हिसाब नीचे है)।
-- **मुफ्त plan में 20,000 फाइलों की सीमा है** [4]। 5,000 पोस्ट आराम से आएँगी। 20,000 पोस्ट पर $5 महीने वाला plan लगेगा, जिसमें 1,00,000 फाइलें हैं [4][6]।
-- **पहले साल का कम-से-कम खर्च लगभग ₹650** (सिर्फ एक `.in` नाम)। हमारा सुझाव लगभग ₹3,200 से ₹3,350 का है (`.in` तीन साल के लिए और साथ में `.com`; ऊपर वाला अंक Cloudflare के GST के साथ है)।
-- **`.in` के नियम सख्त हैं।** असली नाम-पता और KYC चाहिए, मालिक का नाम छिपाने वाली सेवा मना है [68][69][70]। नाम में India, Bharat, Bihar, Sansad, Gov, National जैसे शब्द मत रखो।
-- **इस PC पर Windows 10 है, जबकि Cloudflare का पुराना command tool Wrangler Windows पर सिर्फ Windows 11 को support करता है** [13]। इसलिए admin panel में अपना "Publish" बटन बेहतर है, जो सीधे Cloudflare की API से बात करे।
-- **शुरुआत में update सिर्फ अपने PC से करो।** फोन से update और web push (browser वाली सूचना) दूसरे चरण में जोड़ो। Telegram channel पहले दिन से मुफ्त में चल सकता है।
+- **The Best Way:** Our Own Small Node.js Program That Produces Ready-Made HTML Pages (This Is Called A Static Site), And Putting Them On **Cloudflare Workers Static Assets**. Cloudflare Itself Now Says To Start A New Static Site With Workers Instead Of Pages [1][2].
+- **Hosting Can Start From ₹0.** Requests For Static Files Are Free With No Counted Limit [5], And There Is No Separate Money For Bandwidth (How Much Data Went) [6]. In The Crowd Of A Result Day This Is The Biggest Benefit.
+- **Do Not Take The Free Plan Of GitHub Pages Or Vercel.** Vercel's Hobby Plan Is Only For Non-Commercial Use [42]. GitHub Pages Forbids Running An Online Business [39][40]; For An Information Site With Only Ads The Rule Is Not Clear, So Do Not Take The Risk. The Free Plans Of Netlify And Firebase Will Fill Up Quickly On A Crowded Day (Calculation Below).
+- **The Free Plan Has A Limit Of 20,000 Files** [4]. 5,000 Posts Will Fit Comfortably. At 20,000 Posts The $5 A Month Plan Will Be Needed, Which Has 1,00,000 Files [4][6].
+- **The Lowest Cost Of The First Year Is About ₹650** (Just One `.in` Name). Our Suggestion Is About ₹3,200 To ₹3,350 (`.in` For Three Years And `.com` With It; The Higher Figure Is With Cloudflare's GST).
+- **The Rules Of `.in` Are Strict.** A Real Name And Address And KYC Are Needed, And A Service That Hides The Owner's Name Is Forbidden [68][69][70]. Do Not Put Words Such As India, Bharat, Bihar, Sansad, Gov, National In The Name.
+- **This PC Has Windows 10, While Cloudflare's Old Command Tool Wrangler Supports Only Windows 11 On Windows** [13]. So It Is Better To Have Our Own "Publish" Button In The Admin Panel, Which Talks Directly To Cloudflare's API.
+- **In The Beginning, Update Only From Your Own PC.** Add Updating From The Phone And Web Push (Browser Notification) In The Second Stage. A Telegram Channel Can Run Free From The First Day.
 
-## 1. कौन-सी टेक्नोलॉजी
+## 1. Which Technology
 
-### 1.1 असली मोबाइल पर कौन कितना तेज़ है (भारत, नवंबर 2026)
+### 1.1 Which Is How Fast On Real Mobiles (India, November 2026)
 
-HTTP Archive हर महीने असली Chrome users का data जोड़ता है। नीचे वह हिस्सा है जिसमें किसी टेक्नोलॉजी की साइटें Google की तीनों speed जाँच (Core Web Vitals) में "अच्छी" निकलीं [49]। ये तीन जाँचें हैं: मुख्य सामग्री 2.5 सेकंड में दिखे, छूने पर 200 मिलीसेकंड में जवाब मिले, और पेज कूदे नहीं (0.1 या कम) [59]।
+HTTP Archive Adds Up Data Of Real Chrome Users Every Month. Below Is The Share Of Sites Of Each Technology That Came Out "Good" In All Three Of Google's Speed Checks (Core Web Vitals) [49]. The Three Checks Are: The Main Content Shows In 2.5 Seconds, A Response Comes Within 200 Milliseconds Of A Touch, And The Page Does Not Jump (0.1 Or Less) [59].
 
-| टेक्नोलॉजी | भारत, मोबाइल: "अच्छी" साइटें | कितनी साइटें जाँची गईं |
+| Technology | India, Mobile: "Good" Sites | How Many Sites Were Checked |
 |---|---|---|
-| Hugo (static) | 66% | 745 |
-| Astro (static) | 55% | 6,994 |
-| PHP वाली सब साइटें | 37% | 2,60,076 |
+| Hugo (Static) | 66% | 745 |
+| Astro (Static) | 55% | 6,994 |
+| All Sites With PHP | 37% | 2,60,076 |
 | Django | 36% | 2,418 |
 | WordPress | 34% | 1,66,959 |
 | Next.js | 28% | 67,727 |
 | Blogger | 7% | 16,196 |
 
-ध्यान रहे: यह सिर्फ मेल दिखाता है, कारण साबित नहीं करता। अच्छी साइट बनाने वाले लोग अक्सर static चुनते हैं, यह भी एक वजह हो सकती है। Eleventy की भारत में सिर्फ 13 साइटें थीं, इसलिए उसका प्रतिशत यहाँ नहीं दिया। हमारी असली speed ऐड पर सबसे ज़्यादा निर्भर करेगी।
+Keep In Mind: This Only Shows A Match, It Does Not Prove A Cause. That People Who Make Good Sites Often Choose Static May Also Be One Reason. Eleventy Had Only 13 Sites In India, So Its Percentage Is Not Given Here. Our Real Speed Will Depend Most On The Ads.
 
-हमारे पढ़ने वाले किस फोन पर हैं: भारत के मोबाइल में 94.75% Android है [51]। Android के अंदर version 16 का हिस्सा 38.03%, 15 का 19.14% और 11 का 6.12% है [50]। मोबाइल browser में 90.71% Chrome है [52]। यानी पुराने फोन भी हैं, इसलिए पेज पर कम JavaScript (browser में चलने वाला कोड) रखना ज़रूरी है।
+Which Phones Our Readers Are On: 94.75% Of Mobiles In India Are Android [51]. Within Android, The Share Of Version 16 Is 38.03%, Of 15 Is 19.14% And Of 11 Is 6.12% [50]. Among Mobile Browsers 90.71% Is Chrome [52]. This Means There Are Old Phones Too, So It Is Necessary To Keep Little JavaScript (Code That Runs In The Browser) On The Page.
 
-### 1.2 तुलना
+### 1.2 Comparison
 
-नीचे की राय हमारी है; जहाँ नंबर लगा है वह तथ्य है।
+The Opinion Below Is Ours; Where There Is A Number, It Is A Fact.
 
-| विकल्प | सुरक्षा | सस्ते फोन पर speed | 5,000 से 20,000 पोस्ट | ऐड |
+| Option | Safety | Speed On A Cheap Phone | 5,000 To 20,000 Posts | Ads |
 |---|---|---|---|---|
-| **अपना Node.js generator (बिना package)** | सबसे मज़बूत: इंटरनेट पर न login, न database, न दूसरों का कोड | सबसे हल्का पेज मुमकिन | ठीक; फाइलों की सीमा देखनी होगी | पूरी छूट |
-| Hugo | मज़बूत; एक ही program | बहुत अच्छा | Hugo बड़ी साइट सेकंडों में बनाने का दावा करता है [57] | पूरी छूट |
-| Eleventy | अच्छा, पर npm packages (दूसरों के कोड के टुकड़े) आते हैं; Node.js चाहिए [58] | बहुत अच्छा | ठीक | पूरी छूट |
-| Astro | अच्छा, पर npm packages आते हैं | अच्छा | ठीक | पूरी छूट |
-| Next.js | दिसंबर 2025 में React Server Components में ऐसी खराबी मिली जिससे बिना login server पर कोड चल सकता था (गंभीरता 10 में 10); Next.js भी प्रभावित था [54] | भारी JavaScript | ठीक | पूरी छूट |
-| WordPress | 2025 में 11,334 नई कमज़ोरियाँ, 91% plugins में [53] | theme और plugin पर निर्भर | आराम से | आसान plugins |
-| PHP + MySQL (अपना) | server, database और login खुद बचाना पड़ेगा | अच्छा हो सकता है | आराम से | पूरी छूट |
-| Python/Django | server खुद सँभालना पड़ेगा | अच्छा हो सकता है | आराम से | पूरी छूट |
-| Blogger | Google सँभालता है | भारत में सबसे कमज़ोर नतीजा (ऊपर देखें) | पोस्ट की आधिकारिक सीमा नहीं मिली | अपना ads.txt डाल सकते हैं [56] |
+| **Our Own Node.js Generator (Without Packages)** | Strongest: No Login, No Database And No One Else's Code On The Internet | The Lightest Page Possible | Fine; The File Limit Has To Be Watched | Full Freedom |
+| Hugo | Strong; A Single Program | Very Good | Hugo Claims To Build Big Sites In Seconds [57] | Full Freedom |
+| Eleventy | Good, But Npm Packages (Pieces Of Others' Code) Come In; Node.js Needed [58] | Very Good | Fine | Full Freedom |
+| Astro | Good, But Npm Packages Come In | Good | Fine | Full Freedom |
+| Next.js | In December 2025 A Fault Was Found In React Server Components That Let Code Run On The Server Without Login (Severity 10 Out Of 10); Next.js Was Also Affected [54] | Heavy JavaScript | Fine | Full Freedom |
+| WordPress | 11,334 New Weaknesses In 2025, 91% In Plugins [53] | Depends On Theme And Plugins | Comfortably | Easy Plugins |
+| PHP + MySQL (Our Own) | You Have To Protect The Server, Database And Login Yourself | Can Be Good | Comfortably | Full Freedom |
+| Python/Django | You Have To Manage The Server Yourself | Can Be Good | Comfortably | Full Freedom |
+| Blogger | Google Manages It | Weakest Result In India (See Above) | No Official Limit Of Posts Found | You Can Add Your Own ads.txt [56] |
 
-| विकल्प | खर्च | गैर-programmer के लिए | फोन से update |
+| Option | Cost | For A Non-Programmer | Update From Phone |
 |---|---|---|---|
-| **अपना Node.js generator** | hosting ₹0 से | admin panel बन जाए तो आसान; पर कोड में खराबी आए तो ठीक करवाना पड़ेगा | पहले चरण में नहीं |
-| Hugo, Eleventy, Astro | hosting ₹0 से | फाइलें और command सीखनी पड़ेंगी | Git के रास्ते |
-| Next.js | static निकालें तो ₹0 | कठिन | Git के रास्ते |
-| WordPress | hosting हर साल; PHP 8.3+ और MySQL 8.4+/MariaDB 10.11+ चाहिए [55] | लिखना सबसे आसान, सुरक्षित रखना सबसे कठिन | सबसे आसान |
-| PHP या Django | server का खर्च | कठिन | खुद बनाना पड़ेगा |
-| Blogger | ₹0 | सबसे आसान | आसान |
+| **Our Own Node.js Generator** | Hosting From ₹0 | Easy Once The Admin Panel Is Made; But If A Fault Comes In The Code, You Will Have To Get It Fixed | Not In The First Stage |
+| Hugo, Eleventy, Astro | Hosting From ₹0 | You Will Have To Learn Files And Commands | By Way Of Git |
+| Next.js | ₹0 If Output Is Static | Hard | By Way Of Git |
+| WordPress | Hosting Every Year; PHP 8.3+ And MySQL 8.4+/MariaDB 10.11+ Needed [55] | Easiest To Write, Hardest To Keep Safe | Easiest |
+| PHP Or Django | Cost Of The Server | Hard | You Have To Build It Yourself |
+| Blogger | ₹0 | Easiest | Easy |
 
-**Blogger क्यों नहीं:** नाम `www` या किसी subdomain पर ही चलता है, खाली `aapkanaam.in` पर सीधे नहीं; वहाँ से सिर्फ redirect होता है [56]। डिज़ाइन और header पर पूरा काबू नहीं। साइट Google के खाते से बँधी रहती है। आपने "सिर्फ coding से" कहा है, वह भी इससे पूरा नहीं होता।
+**Why Not Blogger:** The Name Runs Only On `www` Or Some Subdomain, Not Directly On The Bare `yourname.in`; From There It Only Redirects [56]. There Is No Full Control Over The Design And Headers. The Site Stays Tied To A Google Account. You Said "Only With Coding", And That Too Is Not Met By This.
 
-**Hugo या Astro क्यों नहीं:** दोनों अच्छे हैं। Hugo हमारा दूसरा विकल्प है। पर हमें form वाला admin, तारीख जाँच और SEO data चाहिए, जो वैसे भी खुद लिखना पड़ेगा। npm packages का खतरा असली है: सितंबर 2025 में एक अपने-आप फैलने वाले कीड़े ने 500 से ज़्यादा npm packages में घुसकर cloud और GitHub की चाबियाँ खोजीं [60]। Package शून्य हों तो यह रास्ता बंद रहता है।
+**Why Not Hugo Or Astro:** Both Are Good. Hugo Is Our Second Option. But We Need An Admin With Forms, Date Checking And SEO Data, Which Would Have To Be Written Ourselves Anyway. The Danger Of Npm Packages Is Real: In September 2025 A Self-Spreading Worm Got Into More Than 500 Npm Packages And Searched For Cloud And GitHub Keys [60]. With Zero Packages This Road Stays Closed.
 
-**ईमानदार कमी:** अपने generator के पीछे कोई community नहीं है। इसलिए कोड छोटा, साफ और automatic tests वाला होना चाहिए, और पोस्ट सादी JSON फाइलों (data रखने का सरल format) में रहें, ताकि कभी Hugo या WordPress में ले जा सकें।
+**The Honest Shortcoming:** There Is No Community Behind Our Own Generator. So The Code Must Be Small, Clean And With Automatic Tests, And Posts Should Stay In Plain JSON Files (A Simple Format For Keeping Data), So That They Can Be Taken To Hugo Or WordPress At Some Time.
 
-## 2. Hosting की तुलना
+## 2. Comparison Of Hosting
 
-### 2.1 Cloudflare: Pages या Workers
+### 2.1 Cloudflare: Pages Or Workers
 
-| बात | Workers Static Assets (सुझाव) | Pages |
+| Point | Workers Static Assets (Suggestion) | Pages |
 |---|---|---|
-| Cloudflare अभी क्या कहता है | नई साइट यहीं से शुरू करो [1][2] | चालू है, documentation भी है [1] |
-| फाइलें, मुफ्त plan | 20,000 हर version में [4] | 20,000 [3] |
-| फाइलें, paid plan | 1,00,000 [4] | 1,00,000 [3] |
-| एक फाइल का अधिकतम size | 25 MiB [4] | 25 MiB [3] |
-| Static requests | मुफ्त, बिना सीमा [5] | अलग से नहीं जाँचा |
-| Bandwidth | अलग charge नहीं [6] | अलग से नहीं जाँचा |
-| Git से build | महीने के 3,000 build मिनट, एक बार में 1 [12] | महीने के 500 builds, एक बार में 1 [3] |
-| Dashboard में फाइलें खींचकर छोड़ना | इसका documentation नहीं मिला | हाँ, पर अधिकतम 1,000 फाइलें [2] |
-| `_headers` (सुरक्षा header की फाइल) | 100 नियम, हर लाइन 2,000 अक्षर [7] | वही [3] |
-| `_redirects` (पुराने link को नए पर भेजना) | 2,000 सीधे + 100 pattern वाले [8] | वही [3] |
-| अपना domain | domain का DNS Cloudflare पर होना ज़रूरी [9] | मुख्य domain के लिए ज़रूरी [3] |
-| पुराने version पर लौटना | पिछले 100 versions में से [10] | पुराने deployments से |
+| What Cloudflare Says Now | Start A New Site From Here [1][2] | Working, Documentation Also Exists [1] |
+| Files, Free Plan | 20,000 In Every Version [4] | 20,000 [3] |
+| Files, Paid Plan | 1,00,000 [4] | 1,00,000 [3] |
+| Largest Size Of One File | 25 MiB [4] | 25 MiB [3] |
+| Static Requests | Free, Without Limit [5] | Not Checked Separately |
+| Bandwidth | No Separate Charge [6] | Not Checked Separately |
+| Build From Git | 3,000 Build Minutes A Month, 1 At A Time [12] | 500 Builds A Month, 1 At A Time [3] |
+| Dragging And Dropping Files In The Dashboard | No Documentation Found For This | Yes, But At Most 1,000 Files [2] |
+| `_headers` (File Of Security Headers) | 100 Rules, Each Line 2,000 Characters [7] | Same [3] |
+| `_redirects` (Sending An Old Link To A New One) | 2,000 Direct + 100 With Patterns [8] | Same [3] |
+| Your Own Domain | The Domain's DNS Must Be On Cloudflare [9] | Needed For The Main Domain [3] |
+| Going Back To An Old Version | From Among The Last 100 Versions [10] | From Old Deployments |
 
-**दो settings जो कभी चालू मत करना:**
+**Two Settings Never To Switch On:**
 
-1. `run_worker_first`: इससे हर पेज खुलने पर कोड चलेगा और मुफ्त plan की 1,00,000 requests रोज़ वाली सीमा लागू हो जाएगी। सीमा पार होते ही पाठक को error दिखेगा [4][5]।
-2. "Workers Caching": इसके चालू होने पर static requests का भी पैसा गिना जाता है [6]।
+1. `run_worker_first`: With This, Code Runs Every Time A Page Is Opened And The Free Plan's Limit Of 1,00,000 Requests A Day Applies. As Soon As The Limit Is Crossed, The Reader Will See An Error [4][5].
+2. "Workers Caching": When It Is On, Static Requests Are Also Counted For Money [6].
 
-### 2.2 क्या Cloudflare के मुफ्त plan पर ऐड लगा सकते हैं?
+### 2.2 Can Ads Be Put On Cloudflare's Free Plan?
 
-- उनकी शर्तों में ऐड या कमाई वाली साइट पर रोक नहीं मिली। रोक card की जानकारी लेने, limit को चकमा देने और बहुत ज़्यादा बोझ डालने जैसी चीज़ों पर है [21]।
-- 15 जनवरी 2027 से नई शर्तें लागू होंगी। हमने उन्हें भी मिलाकर देखा; उनमें भी ऐड पर रोक नहीं है [22]।
-- **पर दो चेतावनियाँ हैं।** Plans वाला पेज Free को निजी और शौकिया project के लिए बताता है [23]। और Cloudflare मुफ्त सेवा अपनी मर्ज़ी से बंद कर सकता है [21]। Free और Pro पर uptime की गारंटी भी नहीं है [23]।
-- Video या बहुत बड़ी फाइलें उनके CDN (दुनिया भर में फैले server) से बाँटना मना है, जब तक उसका paid product न लो [24]। इसलिए PDF और video हमेशा सरकारी साइट पर ही link करो।
+- We Found No Ban In Their Terms On Ads Or An Earning Site. The Bans Are On Things Like Taking Card Information, Dodging The Limit And Putting A Very Heavy Load [21].
+- New Terms Will Apply From 15 January 2027. We Checked Those Too; They Also Have No Ban On Ads [22].
+- **But There Are Two Warnings.** The Plans Page Says Free Is For Personal And Hobby Projects [23]. And Cloudflare Can Stop A Free Service At Its Own Will [21]. There Is Also No Uptime Guarantee On Free And Pro [23].
+- Serving Video Or Very Large Files Through Their CDN (Servers Spread Around The World) Is Forbidden Unless You Take Their Paid Product For It [24]. So Always Link PDFs And Videos On The Government Site Only.
 
-**हमारी राय:** शुरुआत Free से ठीक है। कमाई शुरू होते ही $5 महीने वाला Workers Paid ले लो। वह सस्ता है और फाइलों की सीमा भी बढ़ाता है।
+**Our Opinion:** Starting With Free Is Fine. As Soon As Earnings Begin, Take Workers Paid At $5 A Month. It Is Cheap And Also Raises The File Limit.
 
-### 2.3 बाकी hosts
+### 2.3 Other Hosts
 
-| Host | मुफ्त plan में क्या | कमाई वाली साइट | हमारा फैसला |
+| Host | What Is In The Free Plan | Earning Site | Our Decision |
 |---|---|---|---|
-| GitHub Pages | साइट 1 GB तक, लगभग 100 GB महीना (नरम सीमा) [39] | online business चलाने के लिए मुफ्त hosting की तरह इस्तेमाल मना [39][40] | नहीं |
-| Netlify Free | 300 credits महीना। हर publish 15 credits, हर GB 20 credits, हर 10,000 requests 2 credits [41] | साफ नियम नहीं मिला | नहीं |
-| Vercel Hobby | 100 GB महीना [43] | सिर्फ निजी, गैर-कमाई [42] | नहीं |
-| Firebase Hosting (Spark) | 10 GB जगह, रोज़ 360 MB transfer [44] | रोक नहीं दिखी | नहीं; सीमा पार होने पर साइट अगले महीने तक बंद हो सकती है [45] |
-| AWS CloudFront Free plan | 10 लाख requests और 100 GB महीना, extra bill नहीं [46][47] | रोक नहीं दिखी | backup के लिए सोच सकते हैं; setup कठिन |
-| AWS CloudFront Pro | $15 महीना: 1 करोड़ requests, 50 TB [46] | हाँ | बहुत बड़े होने पर |
-| Hostinger Premium (भारत) | मुफ्त नहीं। ₹149 महीना, पर 48 महीने का ₹7,152 एक साथ; फिर ₹449 महीना; GST अलग [48] | हाँ | WordPress चाहिए तभी |
-| Hostinger Unlimited (भारत) | ₹249 महीना, 48 महीने का ₹11,952 एक साथ; फिर ₹649 महीना; GST अलग [48] | हाँ | वही |
+| GitHub Pages | Site Up To 1 GB, About 100 GB A Month (Soft Limit) [39] | Use As Free Hosting To Run An Online Business Is Forbidden [39][40] | No |
+| Netlify Free | 300 Credits A Month. Every Publish 15 Credits, Every GB 20 Credits, Every 10,000 Requests 2 Credits [41] | No Clear Rule Found | No |
+| Vercel Hobby | 100 GB A Month [43] | Only Personal, Non-Commercial [42] | No |
+| Firebase Hosting (Spark) | 10 GB Space, 360 MB Transfer A Day [44] | No Ban Seen | No; On Crossing The Limit The Site Can Be Closed Until The Next Month [45] |
+| AWS CloudFront Free Plan | 10 Lakh Requests And 100 GB A Month, No Extra Bill [46][47] | No Ban Seen | Can Be Considered For Backup; Setup Is Hard |
+| AWS CloudFront Pro | $15 A Month: 1 Crore Requests, 50 TB [46] | Yes | When It Grows Very Big |
+| Hostinger Premium (India) | Not Free. ₹149 A Month, But ₹7,152 For 48 Months At Once; Then ₹449 A Month; GST Separate [48] | Yes | Only If WordPress Is Needed |
+| Hostinger Unlimited (India) | ₹249 A Month, ₹11,952 For 48 Months At Once; Then ₹649 A Month; GST Separate [48] | Yes | Same |
 
-Hostinger का सस्ता दाम 4 साल का पैसा पहले देने पर है। Renewal (दोबारा लेने) का दाम ढाई से तीन गुना है, इसलिए विज्ञापन वाला दाम देखकर फैसला मत करो।
+Hostinger's Cheap Price Is For Paying 4 Years' Money In Advance. The Renewal (Taking Again) Price Is Two And A Half To Three Times, So Do Not Decide By Looking At The Advertised Price.
 
-### 2.4 Result वाले दिन क्या होगा
+### 2.4 What Will Happen On Result Day
 
-मान लो हमारा एक पेज 100 KB का है और पहली बार खुलने पर 5 फाइलें माँगता है। यह हमारा मान लिया हुआ आँकड़ा है; साइट बनने पर असली नापेंगे। ऐड की फाइलें Google के server से आती हैं, हमारे से नहीं।
+Suppose One Page Of Ours Is 100 KB And Asks For 5 Files When Opened For The First Time. This Is A Figure We Have Assumed; We Will Measure The Real One When The Site Is Made. Ad Files Come From Google's Server, Not From Ours.
 
-| Host | उस हिसाब से कितने पेज खुलेंगे | सीमा पार होने पर |
+| Host | How Many Pages Will Open On That Basis | On Crossing The Limit |
 |---|---|---|
-| Firebase मुफ्त | लगभग 3,600 रोज़ | साइट बंद हो सकती है [45] |
-| Netlify मुफ्त | लगभग 1,00,000 महीना (data और requests दोनों के credits गिनकर), वह भी एक भी publish न करें तब | मुफ्त सीमा पक्की है, आगे नहीं बढ़ती [41] |
-| Netlify मुफ्त, सिर्फ publish गिनें | महीने में 20 publish में ही credits खत्म | वही |
-| AWS CloudFront मुफ्त | लगभग 2,00,000 महीना (requests की सीमा पहले आएगी) | extra bill नहीं। पहली बार सीमा के 3 गुना तक की भीड़ पर कोई असर नहीं; बार-बार या बहुत ज़्यादा पार करने पर speed घट सकती है [47] |
-| **Cloudflare Workers static** | requests की कोई घोषित सीमा नहीं [5] | - |
+| Firebase Free | About 3,600 A Day | The Site Can Close [45] |
+| Netlify Free | About 1,00,000 A Month (Counting The Credits Of Both Data And Requests), And That Too If You Do Not Publish Even Once | The Free Limit Is Fixed, It Does Not Go Further [41] |
+| Netlify Free, Counting Only Publishing | The Credits Are Over In Just 20 Publishes In A Month | Same |
+| AWS CloudFront Free | About 2,00,000 A Month (The Request Limit Comes First) | No Extra Bill. The First Time, A Crowd Up To 3 Times The Limit Has No Effect; On Crossing It Again And Again Or By Very Much, Speed Can Drop [47] |
+| **Cloudflare Workers Static** | No Announced Limit On Requests [5] | - |
 
-Cloudflare हर plan पर, Free पर भी, नकली traffic की बाढ़ (DDoS) से बिना मीटर वाला बचाव देता है [26]।
+Cloudflare Gives Unmetered Protection From Floods Of Fake Traffic (DDoS) On Every Plan, On Free Too [26].
 
-**भीड़ वाले दिन के लिए तैयारी:**
+**Preparation For A Crowded Day:**
 
-1. Result आने से पहले ही उसका पेज बनाकर रखो, "अभी नहीं आया" लिखकर। Result आते ही सिर्फ link और स्थिति बदलो। पेज का पता वही रहे।
-2. उस दिन design या कोड का कोई बदलाव publish मत करो।
-3. CSS और JS फाइल के नाम में उसकी पहचान जुड़ी हो, और पिछले version की फाइलें भी साथ रहें। Publish के कुछ सेकंड में नया HTML और पुरानी CSS टकरा सकती है [11]।
-4. सरकारी साइट ही ठप हो सकती है। हमारे पेज पर दूसरा सरकारी link, SMS या DigiLocker जैसा रास्ता भी लिखो, अगर सरकार ने दिया हो।
-5. Publish फेल हो तो घबराओ मत। Cloudflare के अपने status पेज पर 24 दिसंबर 2026 को static assets वाले Workers बनाने में और 9 दिसंबर 2026 को upload में छोटी दिक्कत दर्ज है [25]। Admin थोड़ी देर बाद खुद दोबारा कोशिश करे। पुरानी साइट तब भी चलती रहनी चाहिए।
+1. Make The Result's Page Before The Result Comes, Writing "Not Yet Out". As Soon As The Result Comes, Change Only The Link And The Status. The Address Of The Page Stays The Same.
+2. Do Not Publish Any Change Of Design Or Code That Day.
+3. The Names Of The CSS And JS Files Should Carry Their Identity, And The Files Of The Previous Version Should Stay Too. For A Few Seconds Of A Publish, New HTML And Old CSS Can Clash [11].
+4. The Government Site Itself May Go Down. Also Write On Our Page A Second Government Link, Or A Way Such As SMS Or DigiLocker, If The Government Has Given One.
+5. Do Not Panic If A Publish Fails. Cloudflare's Own Status Page Records A Small Problem In Making Workers With Static Assets On 24 December 2026 And In Uploads On 9 December 2026 [25]. The Admin Should Try Again By Itself After A While. The Old Site Should Still Keep Running Then.
 
-**भारत से दूरी:** इस PC से 26 दिसंबर 2026 को जाँचा तो Cloudflare की साइटों का जवाब भारत के ही शहरों (मुंबई, दिल्ली, हैदराबाद, नागपुर, पटना) से आया। यह एक इंटरनेट connection का एक बार का नतीजा है। हमारी साइट live होने पर `https://aapkanaam.in/cdn-cgi/trace` खोलकर `colo=` वाली लाइन Jio और Airtel दोनों से देखना।
+**Distance From India:** When Checked From This PC On 26 December 2026, The Replies Of Cloudflare Sites Came From Cities In India Itself (Mumbai, Delhi, Hyderabad, Nagpur, Patna). This Is A One-Time Result Of One Internet Connection. When Our Site Is Live, Open `https://yourname.in/cdn-cgi/trace` And Look At The `colo=` Line From Both Jio And Airtel.
 
-## 3. साइट चालू करने के कदम (Windows)
+## 3. Steps To Switch The Site On (Windows)
 
-"aapkanaam" की जगह आपका चुना हुआ नाम आएगा। खाता बनाना, password डालना, शर्तें मानना और पैसे देना हमेशा आप खुद करेंगे।
+Your Chosen Name Will Come In Place Of "Yourname". You Yourself Will Always Create Accounts, Enter Passwords, Accept Terms And Pay.
 
-### 3.1 पहले एक बार: खाता और ताला
+### 3.1 Once First: Account And Lock
 
-1. साइट के काम के लिए एक अलग email बनाओ। यह email आपके domain पर निर्भर न हो, वरना domain रुका तो email भी जाएगा।
-2. Cloudflare का मुफ्त खाता बनाओ और तुरंत 2FA (दूसरा ताला) चालू करो। कम-से-कम दो तरीके और backup codes रखो। Windows Hello और फोन का fingerprint भी चलता है [20]।
-3. इस Cloudflare खाते में सिर्फ यही साइट रखो। चाबी चोरी हो तो नुकसान यहीं तक रहे।
+1. Make A Separate Email For The Site's Work. This Email Must Not Depend On Your Domain, Otherwise If The Domain Is Blocked The Email Will Go Too.
+2. Make A Free Cloudflare Account And Switch On 2FA (A Second Lock) At Once. Keep At Least Two Methods And Backup Codes. Windows Hello And The Phone's Fingerprint Also Work [20].
+3. Keep Only This Site In This Cloudflare Account. If A Key Is Stolen, The Damage Stays Limited To This.
 
-### 3.2 रास्ता क: बिना कोड, dashboard से (Pages)
+### 3.2 Way A: Without Code, From The Dashboard (Pages)
 
-यह सबसे आसान है, पर इसमें **अधिकतम 1,000 फाइलें** जाती हैं [2]। पहली जाँच या emergency के लिए ठीक है।
+This Is The Easiest, But **At Most 1,000 Files** Go In This [2]. It Is Fine For A First Test Or An Emergency.
 
-1. हमारे program से `dist` folder बनवाओ (तैयार साइट इसी में होती है)।
-2. Cloudflare dashboard में **Workers & Pages** खोलो, फिर **Create application**, फिर Pages वाला **Get started**।
-3. **Drag and drop your files** चुनो, project का नाम लिखो, `dist` folder या उसकी zip खींचकर छोड़ो।
-4. **Deploy site** दबाओ। एक `pages.dev` वाला पता मिलेगा।
-5. अगली बार उसी project में **Create a new deployment** और **production** चुनो।
+1. Have Our Program Make The `dist` Folder (The Ready Site Is In This).
+2. Open **Workers & Pages** In The Cloudflare Dashboard, Then **Create Application**, Then The **Get Started** Of Pages.
+3. Choose **Drag And Drop Your Files**, Write The Project Name, And Drag And Drop The `dist` Folder Or Its Zip.
+4. Press **Deploy Site**. You Will Get A `pages.dev` Address.
+5. Next Time Choose **Create A New Deployment** And **Production** In The Same Project.
 
-सावधानी: ऐसे बना project बाद में Git वाले रास्ते पर नहीं बदला जा सकता; नया project बनाना पड़ेगा [2]।
+Caution: A Project Made This Way Cannot Later Be Changed To The Git Way; A New Project Will Have To Be Made [2].
 
-### 3.3 रास्ता ख: admin panel का "Publish" बटन (हमारा सुझाव)
+### 3.3 Way B: The "Publish" Button Of The Admin Panel (Our Suggestion)
 
-Cloudflare की एक direct upload API है (program से सीधे फाइल भेजने का रास्ता)। इसमें तीन कदम हैं: फाइलों की सूची भेजो, सिर्फ बदली हुई फाइलें भेजो, फिर नया version चालू करो [17]। यह Node.js के अपने पुर्ज़ों (`fetch` और `crypto`) से हो जाता है, कोई npm package नहीं चाहिए। Cloudflare इसे advanced रास्ता कहता है और ज़्यादातर लोगों को Wrangler की सलाह देता है [17], इसलिए इसे अच्छी तरह test करना होगा।
+Cloudflare Has A Direct Upload API (A Way To Send Files Straight From A Program). It Has Three Steps: Send The List Of Files, Send Only The Changed Files, Then Switch On The New Version [17]. This Can Be Done With Node.js's Own Parts (`fetch` And `crypto`), No Npm Package Is Needed. Cloudflare Calls This An Advanced Way And Advises Wrangler To Most People [17], So It Will Have To Be Tested Well.
 
-**API token (program की सीमित चाबी) बनाना** [20]:
+**Making An API Token (A Limited Key For The Program)** [20]:
 
-1. Dashboard में profile icon, फिर **Settings**, फिर **Account settings**, फिर **Access management**, फिर **Account API tokens**, फिर **Create token**।
-2. **Start from scratch** चुनो और account policy लो।
-3. सिर्फ Workers का अधिकार दो, और कुछ नहीं। DNS, email, domain या billing का अधिकार कभी मत देना।
-4. **Token expiration** में **90 days** चुनो। वरना token कभी खत्म नहीं होता।
-5. Token एक ही बार दिखता है। उसे admin panel में डालो, जो उसे encrypt करके (ताला लगाकर) website folder के बाहर रखे। WhatsApp, email या notepad में कभी मत रखो।
+1. In The Dashboard, Profile Icon, Then **Settings**, Then **Account Settings**, Then **Access Management**, Then **Account API Tokens**, Then **Create Token**.
+2. Choose **Start From Scratch** And Take The Account Policy.
+3. Give Only The Workers Permission, Nothing Else. Never Give DNS, Email, Domain Or Billing Permission.
+4. Choose **90 Days** In **Token Expiration**. Otherwise The Token Never Expires.
+5. The Token Is Shown Only Once. Put It In The Admin Panel, Which Keeps It Encrypted (Locked) Outside The Website Folder. Never Keep It In WhatsApp, Email Or Notepad.
 
-अधिकार का नाम: Cloudflare ने अब नई भूमिकाएँ बनाई हैं। **Workers Editor** भूमिका एक ही Worker तक सीमित की जा सकती है और बनी हुई साइट को update कर सकती है। नया Worker बनाने के लिए **Workers Admin** चाहिए [19]। पर upload वाली API का पेज अभी सिर्फ **Workers Admin** या पुराना **Workers Scripts Write** लिखता है [18]। इसलिए पहले "Editor, सिर्फ इसी Worker पर" आज़माओ। न चले तो "Workers Scripts Write", सिर्फ इसी खाते पर।
+Name Of The Permission: Cloudflare Has Now Made New Roles. The **Workers Editor** Role Can Be Limited To A Single Worker And Can Update A Site Already Made. **Workers Admin** Is Needed To Make A New Worker [19]. But The Page Of The Upload API At Present Writes Only **Workers Admin** Or The Old **Workers Scripts Write** [18]. So First Try "Editor, Only On This Worker". If It Does Not Work, "Workers Scripts Write", Only On This Account.
 
-### 3.4 रास्ता ग: command से
+### 3.4 Way C: By Command
 
-| काम | नया tool `cf` | पुराना tool Wrangler |
+| Task | New Tool `cf` | Old Tool Wrangler |
 |---|---|---|
-| लगाना | `npm install --global cf` | `npm i -D wrangler@latest` |
+| Install | `npm install --global cf` | `npm i -D wrangler@latest` |
 | Login | `cf auth login` | `npx wrangler login` |
-| भेजना | `cf deploy` | `npx wrangler deploy` |
-| बिना भेजे जाँच | `cf deploy --dry-run` | - |
-| पुराने पर लौटना | dashboard से | `npx wrangler rollback` |
+| Send | `cf deploy` | `npx wrangler deploy` |
+| Test Without Sending | `cf deploy --dry-run` | - |
+| Go Back To The Old One | From The Dashboard | `npx wrangler rollback` |
 
-- Cloudflare नए और पुराने दोनों projects के लिए अब `cf` की सलाह देता है [14]। यह 28 सितंबर 2026 को beta में आया था [15]।
-- पर सादे static folder के लिए `cf` अभी भी अंदर से Wrangler वाली setting पर टिका है [16]।
-- Wrangler आधिकारिक रूप से macOS 13.5+, Windows 11 और नए Linux पर support होता है [13]। **इस PC पर Windows 10 है।** चल सकता है, पर हमने test नहीं किया और support नहीं मिलेगा।
-- दोनों npm packages हैं, यानी शून्य-package नीति टूटती है। इसलिए इसे सिर्फ emergency के लिए रखो।
+- Cloudflare Now Advises `cf` For Both New And Old Projects [14]. It Came In Beta On 28 September 2026 [15].
+- But For A Plain Static Folder `cf` Still Rests Internally On The Wrangler Setting [16].
+- Wrangler Is Officially Supported On macOS 13.5+, Windows 11 And New Linux [13]. **This PC Has Windows 10.** It May Run, But We Have Not Tested It And There Will Be No Support.
+- Both Are Npm Packages, Which Means The Zero-Package Policy Breaks. So Keep This Only For Emergencies.
 
-Wrangler के लिए सबसे छोटी setting फाइल `wrangler.jsonc`:
+The Smallest Setting File `wrangler.jsonc` For Wrangler:
 
 ```json
 {
-  "name": "meri-site",
+  "name": "my-site",
   "compatibility_date": "2026-12-25",
   "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }
 ```
 
-अपना domain जुड़ जाने के बाद इसमें `"workers_dev": false` भी जोड़ो। पहले जोड़ोगे तो साइट खोलने का कोई पता ही नहीं रहेगा।
+After Your Domain Is Connected, Also Add `"workers_dev": false` In It. If You Add It Earlier, There Will Be No Address At All To Open The Site.
 
-### 3.5 रास्ता घ: Git से अपने-आप
+### 3.5 Way D: Automatically From Git
 
-Git यानी हर बदलाव का इतिहास रखने वाला tool। GitHub की private repository (बंद folder) को Cloudflare से जोड़ दो तो हर बदलाव पर साइट खुद publish होती है। Dashboard में: **Workers & Pages**, **Create application**, **GitHub**, repository चुनो, **Save and Deploy** [12]। ध्यान रहे: default में Cloudflare अपने कंप्यूटर पर Wrangler चलाकर publish करता है [12]; आपके PC पर कुछ install नहीं होता।
+Git Is A Tool That Keeps The History Of Every Change. If You Connect A Private GitHub Repository (A Closed Folder) To Cloudflare, The Site Publishes Itself On Every Change. In The Dashboard: **Workers & Pages**, **Create Application**, **GitHub**, Choose The Repository, **Save And Deploy** [12]. Keep In Mind: By Default Cloudflare Runs Wrangler On Its Own Computer To Publish [12]; Nothing Is Installed On Your PC.
 
-सुरक्षा वाली रिपोर्ट (`06-security-research.md`) इसी रास्ते को पसंद करती है, क्योंकि इतिहास और backup साथ मिलते हैं। रास्ता ख में एक खाता कम सँभालना पड़ता है और GitHub ठप हो तो भी publish चलता है। **हमारी राय:** रोज़ का publish रास्ता ख से, और हर दिन की copy private GitHub में backup की तरह। बाद में फोन वाला काम चाहिए तो रास्ता घ तैयार मिलेगा।
+The Security Report (`06-security-research.md`) Prefers This Way, Because History And Backup Come Together. In Way B You Have One Account Fewer To Manage, And Publishing Works Even If GitHub Is Down. **Our Opinion:** Daily Publishing By Way B, And A Copy Of Every Day In A Private GitHub As Backup. If You Want The Phone Work Later, Way D Will Be Ready.
 
-### 3.6 अपना domain जोड़ना
+### 3.6 Connecting Your Own Domain
 
-1. Cloudflare dashboard में **Domains**, फिर **Onboard a domain**, अपना नाम लिखो, **Free** plan चुनो [27]।
-2. Cloudflare दो nameserver (domain की दिशा बताने वाले server) देगा। Registrar (जहाँ से domain खरीदा) की वेबसाइट में पुराने हटाकर ये दो डालो [27]।
-3. Domain "Active" होने का इंतज़ार करो।
-4. **Workers & Pages**, अपना Worker, **Settings**, **Domains & Routes**, **Add**, **Custom Domain**। `aapkanaam.in` लिखो। DNS record और HTTPS का certificate Cloudflare खुद बनाता है [9]।
-5. `www` को मुख्य नाम पर भेजने का redirect rule बनाओ: `http*://www.*` से `https://${2}`, code 301 [28]।
-6. **SSL/TLS**, **Edge Certificates**, **Always Use HTTPS** चालू करो [29]।
-7. `workers.dev` वाला पता बंद करो, ताकि Google को साइट दो जगह न दिखे।
+1. In The Cloudflare Dashboard, **Domains**, Then **Onboard A Domain**, Write Your Name, Choose The **Free** Plan [27].
+2. Cloudflare Will Give Two Nameservers (Servers That Tell The Domain's Direction). On The Website Of The Registrar (Where You Bought The Domain), Remove The Old Ones And Put In These Two [27].
+3. Wait For The Domain To Become "Active".
+4. **Workers & Pages**, Your Worker, **Settings**, **Domains & Routes**, **Add**, **Custom Domain**. Write `yourname.in`. Cloudflare Itself Makes The DNS Record And The HTTPS Certificate [9].
+5. Make A Redirect Rule To Send `www` To The Main Name: From `http*://www.*` To `https://${2}`, Code 301 [28].
+6. Switch On **SSL/TLS**, **Edge Certificates**, **Always Use HTTPS** [29].
+7. Close The `workers.dev` Address, So That Google Does Not See The Site In Two Places.
 
-### 3.7 contact@aapkanaam.in (मुफ्त email forwarding)
+### 3.7 contact@yourname.in (Free Email Forwarding)
 
-1. **Compute**, **Email Service**, **Email Routing**, **Onboard Domain**, **Done** [30]।
-2. **Destination Addresses** में अपना email जोड़ो और verify करो।
-3. **Routing Rules**, **Create routing rule**, `contact`, "Send to an email", **Save**।
-4. किसी दूसरे email से test भेजो।
+1. **Compute**, **Email Service**, **Email Routing**, **Onboard Domain**, **Done** [30].
+2. Add Your Email In **Destination Addresses** And Verify It.
+3. **Routing Rules**, **Create Routing Rule**, `contact`, "Send To An Email", **Save**.
+4. Send A Test From Some Other Email.
 
-मुफ्त plan में आने वाली mail की सीमा नहीं है [31]। **ध्यान रहे:** यह सिर्फ mail आने का रास्ता है। जवाब दोगे तो आपका असली Gmail पता दिखेगा। इसलिए 3.1 वाला अलग email ही इस्तेमाल करो। बाहर किसी को भी mail भेजना हो तो Workers Paid चाहिए [31]।
+The Free Plan Has No Limit On Incoming Mail [31]. **Keep In Mind:** This Is Only A Way For Mail To Come In. If You Reply, Your Real Gmail Address Will Show. So Use Only The Separate Email Of 3.1. To Send Mail To Anyone Outside, Workers Paid Is Needed [31].
 
-### 3.8 बिना cookie के analytics
+### 3.8 Analytics Without Cookies
 
-Cloudflare Web Analytics मुफ्त है और Cloudflare कहता है कि वह visitors की निजी जानकारी नहीं जुटाता [32]। चालू करना: **Web Analytics**, **Add a site**, अपना domain, **Done** [33]। पेज पर `Cache-Control: no-transform` हो तो यह अपने-आप नहीं जुड़ता [33]। Ad-blocker इसे रोकते हैं [33], इसलिए असली पाठक दिखाई गई संख्या से ज़्यादा होंगे।
+Cloudflare Web Analytics Is Free And Cloudflare Says That It Does Not Collect Visitors' Private Information [32]. To Switch On: **Web Analytics**, **Add A Site**, Your Domain, **Done** [33]. If The Page Has `Cache-Control: no-transform`, It Is Not Added Automatically [33]. Ad-Blockers Stop It [33], So Real Readers Will Be More Than The Number Shown.
 
-ऐड आने पर AdSense की cookies अलग बात है; उसकी सहमति और privacy policy दूसरी रिपोर्ट में है।
+The AdSense Cookies That Come With Ads Are A Separate Matter; Their Consent And The Privacy Policy Are In Another Report.
 
-### 3.9 Google और Bing में साइट जोड़ना
+### 3.9 Adding The Site To Google And Bing
 
-1. **Google Search Console:** "Domain" वाली property चुनो। यह http, https और सारे subdomain एक साथ दिखाती है, और सिर्फ DNS record से verify होती है [88]। Google जो TXT record दे, उसे Cloudflare के DNS में डाल दो।
-2. **Sitemap:** Sitemaps report में `https://aapkanaam.in/sitemap.xml` डालकर **Submit** दबाओ [89]।
-3. **Bing Webmaster Tools:** **My Sites**, **Import**, और Search Console से साइट ले आओ। अलग verify नहीं करना पड़ता [90]।
-4. **IndexNow** (नया पेज बनते ही Bing जैसे search engines को बताने का तरीका): साइट की जड़ में एक key फाइल रखो और publish के बाद बदले हुए पते भेज दो। एक बार में 10,000 पते तक [91]।
-5. **Google Indexing API** सिर्फ उन पेजों के लिए है जिनमें JobPosting (नौकरी का खास data) या live video हो [92]। Result, admit card और answer key के लिए इसका इस्तेमाल मत करो।
+1. **Google Search Console:** Choose The "Domain" Property. This Shows Http, Https And All Subdomains Together, And Is Verified Only By A DNS Record [88]. Put The TXT Record Google Gives Into Cloudflare's DNS.
+2. **Sitemap:** In The Sitemaps Report, Put `https://yourname.in/sitemap.xml` And Press **Submit** [89].
+3. **Bing Webmaster Tools:** **My Sites**, **Import**, And Bring The Site From Search Console. No Separate Verification Is Needed [90].
+4. **IndexNow** (A Way To Tell Search Engines Such As Bing As Soon As A New Page Is Made): Keep A Key File At The Root Of The Site And Send The Changed Addresses After Publishing. Up To 10,000 Addresses At A Time [91].
+5. **Google Indexing API** Is Only For Pages That Have JobPosting (The Special Data For Jobs) Or Live Video [92]. Do Not Use It For Results, Admit Cards And Answer Keys.
 
-## 4. Domain: `.in` या `.com`
+## 4. Domain: `.in` Or `.com`
 
-### 4.1 दाम (26 दिसंबर 2026)
+### 4.1 Prices (26 December 2026)
 
-| Registrar | `.in` पहली बार | `.in` renewal | `.com` पहली बार | `.com` renewal |
+| Registrar | `.in` First Time | `.in` Renewal | `.com` First Time | `.com` Renewal |
 |---|---|---|---|---|
-| BigRock [63][66] | 1 साल ₹549; या 3 साल ₹1,799 | ₹899 | 1 साल ₹749 | ₹1,479 |
-| Hostinger [61][65] | 3 साल ₹1,799 (पहला साल ₹1) | ₹899 | 3 साल ₹2,999 (पहला साल ₹1) | ₹1,499 |
-| GoDaddy [62][64] | पहला साल ₹1, पर 3 साल लेने पर | ₹899 हर अतिरिक्त साल | पहला साल ₹1, पर 3 साल लेने पर | ₹1,699 हर अतिरिक्त साल |
-| Namecheap [67] | $9.98 (करीब ₹928) | $11.98 (करीब ₹1,114) | - | - |
-| Cloudflare [71][72] | नहीं बेचता | - | $11.17 (करीब ₹1,038) | वही दाम |
+| BigRock [63][66] | 1 Year ₹549; Or 3 Years ₹1,799 | ₹899 | 1 Year ₹749 | ₹1,479 |
+| Hostinger [61][65] | 3 Years ₹1,799 (First Year ₹1) | ₹899 | 3 Years ₹2,999 (First Year ₹1) | ₹1,499 |
+| GoDaddy [62][64] | First Year ₹1, But On Taking 3 Years | ₹899 Every Additional Year | First Year ₹1, But On Taking 3 Years | ₹1,699 Every Additional Year |
+| Namecheap [67] | $9.98 (About ₹928) | $11.98 (About ₹1,114) | - | - |
+| Cloudflare [71][72] | Does Not Sell | - | $11.17 (About ₹1,038) | Same Price |
 
-- **"₹1 में domain" का सच:** यह सिर्फ 3 साल एक साथ लेने पर है। असली bill ₹1,799 है।
-- Hostinger के दाम में GST अलग से जुड़ता है [61]।
-- Cloudflare का `.com` दाम एक दूसरी वेबसाइट के tracker से है [72]; Cloudflare सिर्फ इतना कहता है कि वह लागत के दाम पर बेचता है। खरीदते समय जाँच लेना।
-- Registrar का चुनाव दाम से ज़्यादा इन बातों पर करो: 2FA मिले, transfer lock हो, auto-renew हो, और nameserver बदलने दे।
+- **The Truth About "Domain For ₹1":** This Is Only On Taking 3 Years At Once. The Real Bill Is ₹1,799.
+- GST Is Added Separately To Hostinger's Price [61].
+- Cloudflare's `.com` Price Is From The Tracker Of Another Website [72]; Cloudflare Only Says That It Sells At Cost Price. Check It While Buying.
+- Choose The Registrar On These Points More Than On Price: 2FA Available, Transfer Lock Present, Auto-Renew Present, And It Lets You Change The Nameserver.
 
-### 4.2 `.in` के नियम
+### 4.2 Rules Of `.in`
 
-| नियम | मतलब |
+| Rule | Meaning |
 |---|---|
-| सही नाम, पता, फोन और email ज़रूरी [68] | गलत जानकारी पर domain तुरंत रुक या रद्द हो सकता है |
-| नाम छिपाने वाली proxy/privacy सेवा मना [68][70] | छिपाया तो आपको मालिक नहीं माना जाएगा |
-| KYC (पहचान की जाँच) ज़रूरी [69] | नाम ID card से बिल्कुल मिलना चाहिए [75] |
-| Registry अपनी समझ से domain रोक या रद्द कर सकती है [68] | लंबी सूचना की गारंटी नहीं |
-| महँगा बेचने के लिए domain जमा करना मना [70] | सिर्फ अपने इस्तेमाल का नाम लो |
+| Correct Name, Address, Phone And Email Are Required [68] | On Wrong Information The Domain Can Be Blocked Or Cancelled At Once |
+| A proxy/privacy Service That Hides The Name Is Forbidden [68][70] | If You Hide It, You Will Not Be Treated As The Owner |
+| KYC (Identity Check) Required [69] | The Name Must Match The ID Card Exactly [75] |
+| The Registry Can Block Or Cancel A Domain At Its Own Judgement [68] | No Guarantee Of A Long Notice |
+| Hoarding Domains To Sell Them At A High Price Is Forbidden [70] | Take Only A Name For Your Own Use |
 
-- एक law firm के अनुसार 2026 से registration या renewal के 7 दिन के अंदर KYC पूरा करना है [76]। Hostinger फोन और email verify करवाता है; 7 दिन में email verify न हो तो domain रुक सकता है [74]।
-- **क्या मेरा पता सबको दिखेगा?** हमने `google.in` का सार्वजनिक record देखा: नाम, email, फोन, गली और शहर छिपे थे; संस्था का नाम, राज्य और देश दिख रहे थे [79]। यानी आम आदमी को सब नहीं दिखता, पर registry और कानून के पास पूरी जानकारी रहती है। "Organisation" वाले खाने में सोच-समझकर लिखना, वह दिख सकता है।
+- According To A Law Firm, From 2026 KYC Must Be Completed Within 7 Days Of Registration Or Renewal [76]. Hostinger Gets Phone And Email Verified; If The Email Is Not Verified In 7 Days The Domain Can Be Blocked [74].
+- **Will Everyone See My Address?** We Looked At The Public Record Of `google.in`: Name, Email, Phone, Street And City Were Hidden; The Organisation's Name, State And Country Were Showing [79]. This Means An Ordinary Person Does Not See Everything, But The Registry And The Law Have The Full Information. Think Before Writing In The "Organisation" Box; It Can Be Seen.
 
-### 4.3 नाम चुनने में सबसे बड़ा जोखिम
+### 4.3 The Biggest Risk In Choosing A Name
 
-- Hostinger बताता है कि Fin, Tax, Digital, India, National जैसे शब्दों वाले `.in` नाम registry हाथ से जाँचती है और यह सूची बढ़ सकती है [74]।
-- **असली उदाहरण:** जुलाई 2026 में `chalosansad.in` बनने के 3 दिन बाद रोक दिया गया। पहले WHOIS (मालिक की जानकारी) की गलती बताई गई, फिर "critical keyword", और सितंबर में राष्ट्रीय चिह्न और नाम वाले कानून का हवाला दिया गया [77][96]। यह बात मालिक की मदद कर रही संस्था की तरफ से है; दूसरा पक्ष इसे नियम का पालन मानता है और बताता है कि `.com` वाला पता चलता रहा [78]।
-- सरकार ने इसी नियम से `mygov.in`, `newindia.in` और `govts.in` जैसे नाम वापस लिए हैं [73]।
-- Registry की पुरानी आरक्षित सूची (2004-05) में gov, india और bihar जैसे नाम हैं। उसमें sarkari, rojgar, naukri और result नहीं मिले [80]। पर यह गारंटी नहीं है, क्योंकि "critical keyword" की कोई सार्वजनिक सूची नहीं मिली।
+- Hostinger Says That The Registry Checks By Hand `.in` Names With Words Such As Fin, Tax, Digital, India, National, And This List Can Grow [74].
+- **A Real Example:** In July 2026 `chalosansad.in` Was Blocked 3 Days After It Was Made. First A Fault In WHOIS (Owner Information) Was Given, Then "Critical Keyword", And In September The Law On The National Emblem And Names Was Cited [77][96]. This Is From The Organisation That Is Helping The Owner; The Other Side Sees It As Following The Rule And Says That The `.com` Address Kept Running [78].
+- The Government Has Taken Back Names Such As `mygov.in`, `newindia.in` And `govts.in` Under This Same Rule [73].
+- The Registry's Old Reserved List (2004-05) Has Names Such As Gov, India And Bihar. Sarkari, Rojgar, Naukri And Result Were Not Found In It [80]. But This Is No Guarantee, Because No Public List Of "Critical Keywords" Was Found.
 
-**सुझाव:** एक नया, अपना गढ़ा हुआ brand नाम लो। उसमें India, Bharat, Bihar, Gov, Sansad, Ministry, National, Board या किसी आयोग का नाम न हो। "Sarkari Result" या "Rojgar Bihar" से मिलता-जुलता नाम भी मत लो। `.in` मुख्य रखो और वही नाम `.com` में भी खरीदो। `.in` रुक जाए तो `.com` पर साइट कुछ मिनट में चालू हो सकती है।
+**Suggestion:** Take A New Brand Name That You Have Made Up Yourself. It Should Not Have India, Bharat, Bihar, Gov, Sansad, Ministry, National, Board Or The Name Of Any Commission. Do Not Take A Name Similar To "Sarkari Result" Or "Rojgar Bihar" Either. Keep `.in` As The Main One And Buy The Same Name In `.com` Too. If `.in` Is Blocked, The Site Can Be Started On `.com` In A Few Minutes.
 
-### 4.4 नाम खाली है या नहीं, खुद जाँचो
+### 4.4 Check Yourself Whether The Name Is Free Or Not
 
-RDAP registry का आधिकारिक record खोजने का तरीका है। Browser में ये पते खोलो:
+RDAP Is The Way To Search The Registry's Official Record. Open These Addresses In The Browser:
 
-- `.in` के लिए: `https://rdap.nixiregistry.in/rdap/domain/aapkanaam.in` [79]
-- `.com` के लिए: `https://rdap.verisign.com/com/v1/domain/aapkanaam.com` [81]
+- For `.in`: `https://rdap.nixiregistry.in/rdap/domain/yourname.in` [79]
+- For `.com`: `https://rdap.verisign.com/com/v1/domain/yourname.com` [81]
 
-Record खुले तो नाम बिक चुका है। "404" या "not found" आए तो शायद खाली है। हमने आज दोनों तरह के नाम से जाँचा और यह सही चला। आरक्षित नाम यहाँ खाली दिख सकता है, इसलिए आखिरी पुष्टि registrar पर होगी। किसी अनजान "domain checker" साइट पर अपना पसंदीदा नाम मत खोजो।
+If A Record Opens, The Name Is Sold. If "404" Or "Not Found" Comes, It Is Probably Free. We Tested Today With Both Kinds Of Names And It Worked Correctly. A Reserved Name Can Show As Free Here, So The Final Confirmation Will Be At The Registrar. Do Not Search Your Favourite Name On Some Unfamiliar "Domain Checker" Site.
 
-## 5. पहले साल का खर्च
+## 5. Cost Of The First Year
 
-| चीज़ | कम-से-कम | सुझाव | बढ़ने पर |
+| Item | Lowest | Suggestion | On Growing |
 |---|---|---|---|
-| `.in` domain | 1 साल ₹549 + GST = करीब ₹648 | 3 साल ₹1,799 + GST = करीब ₹2,123 | वही |
-| `.com` domain | - | करीब ₹1,038 (Cloudflare, $11.17) | वही |
-| Hosting | ₹0 | ₹0 | Workers Paid $60 साल = करीब ₹5,577 |
-| HTTPS, DDoS बचाव | ₹0 | ₹0 | ₹0 |
-| contact@ email forwarding | ₹0 | ₹0 | ₹0 |
+| `.in` Domain | 1 Year ₹549 + GST = About ₹648 | 3 Years ₹1,799 + GST = About ₹2,123 | Same |
+| `.com` Domain | - | About ₹1,038 (Cloudflare, $11.17) | Same |
+| Hosting | ₹0 | ₹0 | Workers Paid $60 A Year = About ₹5,577 |
+| HTTPS, DDoS Protection | ₹0 | ₹0 | ₹0 |
+| contact@ Email Forwarding | ₹0 | ₹0 | ₹0 |
 | Analytics | ₹0 | ₹0 | ₹0 |
-| Telegram channel और bot | ₹0 | ₹0 | ₹0 |
-| **कुल (हमारा हिसाब), Cloudflare पर GST न लगे तो** | **करीब ₹650** | **करीब ₹3,200** | **करीब ₹8,700** |
-| **कुल, Cloudflare पर भी 18% GST लगे तो [95]** | **करीब ₹650** | **करीब ₹3,350** | **करीब ₹9,950** |
+| Telegram Channel And Bot | ₹0 | ₹0 | ₹0 |
+| **Total (Our Calculation), If GST Is Not Charged On Cloudflare** | **About ₹650** | **About ₹3,200** | **About ₹8,700** |
+| **Total, If 18% GST Is Charged On Cloudflare Too [95]** | **About ₹650** | **About ₹3,350** | **About ₹9,950** |
 
-Cloudflare के पेज पर GST की दर नहीं लिखी; 18% हमारा अनुमान है। पैसे देने से पहले bill में "Tax" वाली लाइन देख लेना।
+The GST Rate Is Not Written On Cloudflare's Page; 18% Is Our Estimate. Before Paying, Look At The "Tax" Line In The Bill.
 
-**ज़रूरत पड़ने पर अलग से:**
+**Separately, If Needed:**
 
-- Cloudflare Pro (ज़्यादा firewall नियम): सालाना लेने पर $20 महीना, यानी करीब ₹22,300 साल (18% GST लगे तो करीब ₹26,300) [23][95]। महीने-महीने लेने पर $25। शुरू में ज़रूरी नहीं।
-- Web push सेवा: नीचे भाग 7 देखें।
-- दूसरे साल सिर्फ domain renewal: `.in` ₹899 + GST = करीब ₹1,061, अगर 1 साल वाला लिया था।
+- Cloudflare Pro (More Firewall Rules): $20 A Month If Taken Yearly, Which Is About ₹22,300 A Year (About ₹26,300 If 18% GST Applies) [23][95]. $25 If Taken Month By Month. Not Needed At The Start.
+- Web Push Service: See Section 7 Below.
+- In The Second Year Only The Domain Renewal: `.in` ₹899 + GST = About ₹1,061, If The 1-year One Had Been Taken.
 
-तुलना के लिए: WordPress वाला Hostinger Premium 48 महीने का ₹7,152 + GST = करीब ₹8,439 एक साथ माँगता है [48]।
+For Comparison: Hostinger Premium With WordPress Asks ₹7,152 + GST = About ₹8,439 At Once For 48 Months [48].
 
-डॉलर में भुगतान पर बैंक अपनी फीस या tax जोड़ सकता है; वह हमने नहीं जोड़ा।
+On Payment In Dollars The Bank May Add Its Own Fee Or Tax; We Have Not Added That.
 
-## 6. बाद में फोन से update कैसे करें
+## 6. How To Update From The Phone Later
 
-| तरीका | कैसे चलता है | फायदा | नुकसान |
+| Method | How It Works | Benefit | Drawback |
 |---|---|---|---|
-| **1. सिर्फ PC** (शुरुआत) | Admin सिर्फ अपने कंप्यूटर के अंदर खुलता है | सबसे सुरक्षित; इंटरनेट पर कोई login पेज नहीं | बाहर रहो तो update नहीं |
-| **2. GitHub से** | फोन के browser से private repository की फाइल बदलो, Cloudflare खुद publish करे | PC बंद हो तब भी चलेगा; पूरा इतिहास | फाइल का format बिगड़ सकता है; form नहीं मिलता; GitHub खाता नई चाबी बन जाता है |
-| **3. Cloudflare Tunnel + Access** | फोन से admin का पता खोलो, पहले Cloudflare पहचान जाँचे, फिर PC वाला admin खुले | वही पूरा form; router में कोई port (दरवाज़ा) नहीं खुलता [35] | PC और इंटरनेट चालू रहना चाहिए; admin का रास्ता इंटरनेट से जुड़ जाता है |
-| **4. Cloud में admin** | Admin खुद Cloudflare पर चले, Access के पीछे | PC की ज़रूरत नहीं | सबसे ज़्यादा नया कोड और सबसे बड़ा खतरा |
+| **1. Only PC** (Start) | Admin Opens Only Inside Your Own Computer | Safest; No Login Page On The Internet | No Update If You Are Outside |
+| **2. From GitHub** | Change A File Of The Private Repository From The Phone's Browser, Cloudflare Publishes By Itself | Works Even When The PC Is Off; Full History | The File Format Can Get Spoiled; No Form; The GitHub Account Becomes A New Key |
+| **3. Cloudflare Tunnel + Access** | Open The Admin Address From The Phone, Cloudflare Checks Identity First, Then The PC's Admin Opens | The Same Full Form; No Port (Door) Opens In The Router [35] | The PC And Internet Must Stay On; The Way To The Admin Gets Connected To The Internet |
+| **4. Admin In The Cloud** | Admin Itself Runs On Cloudflare, Behind Access | No Need For The PC | The Most New Code And The Biggest Danger |
 
-- **Access** Cloudflare का चौकीदार है। यह default में सबको रोकता है; सिर्फ आपकी सूची वाला email अंदर जाता है [34]। ऊपर से फोन के fingerprint या authenticator app की जाँच भी लगा सकते हैं [36]।
-- यह 50 लोगों तक मुफ्त है [23]। पर मुफ्त plan चुनने पर भी setup में payment की जानकारी माँगी जाती है [37]। वह आप खुद भरोगे।
+- **Access** Is Cloudflare's Watchman. By Default It Stops Everyone; Only An Email On Your List Gets In [34]. On Top, You Can Also Add A Check Of The Phone's Fingerprint Or An Authenticator App [36].
+- It Is Free For Up To 50 People [23]. But Even On Choosing The Free Plan, Payment Information Is Asked During Setup [37]. You Will Fill It In Yourself.
 
-**सुझाव:** पहले 2-3 महीने तरीका 1। फिर ज़रूरत लगे तो तरीका 3, इन शर्तों के साथ:
+**Suggestion:** Method 1 For The First 2-3 Months. Then, If Needed, Method 3, With These Conditions:
 
-1. Access में सिर्फ आपका एक email, और passkey/fingerprint ज़रूरी।
-2. हमारे admin का अपना password और TOTP (6 अंक का कोड) भी बना रहे। दो अलग ताले।
-3. Session 30 मिनट से 1 घंटे का।
-4. फोन वाले रास्ते से सिर्फ पोस्ट लिखना और publish करना हो। Token देखना, setting बदलना और backup उतारना सिर्फ PC पर।
+1. Only Your One Email In Access, And passkey/fingerprint Required.
+2. Our Admin's Own Password And TOTP (A 6-digit Code) Should Also Remain. Two Separate Locks.
+3. Session Of 30 Minutes To 1 Hour.
+4. From The Phone Route Only Writing And Publishing Posts. Seeing The Token, Changing Settings And Downloading Backup Only On The PC.
 
-## 7. पाठकों तक सूचना: Web Push और Telegram
+## 7. Notices To Readers: Web Push And Telegram
 
 ### 7.1 Web Push
 
-Web push यानी साइट बंद हो तब भी browser में आने वाली सूचना।
+Web Push Means A Notification That Comes In The Browser Even When The Site Is Closed.
 
-| विकल्प | दाम | मेहनत | निजता |
+| Option | Price | Effort | Privacy |
 |---|---|---|---|
-| **अपना (VAPID)** | Cloudflare की मुफ्त सीमा में शुरू हो सकता है | सबसे ज़्यादा: encryption, database और कतार खुद बनानी होगी | सबसे अच्छी; data अपने पास |
-| **Firebase Cloud Messaging** | भेजने का पैसा नहीं; default सीमा 6,00,000 संदेश प्रति मिनट [85] | मध्यम | Google की script जुड़ती है |
-| **OneSignal** | मुफ्त में एक बार में 10,000 लोगों तक; Growth $19 महीना + हर web push subscriber $0.004 [82] | कम | data बाहरी कंपनी के पास |
-| **Webpushr** | 10,000 तक मुफ्त; 50,000 तक $29 महीना; 1,00,000 तक $49 महीना [84] | कम | data बाहरी कंपनी के पास |
-| **LaraPush** (sarkariresult.com पर यही है) | एक बार $499 या $799, tax अलग [83] | मध्यम | कंपनी unlimited subscribers का दावा करती है |
+| **Our Own (VAPID)** | Can Start Within Cloudflare's Free Limit | The Most: Encryption, Database And Queue Will Have To Be Built Ourselves | The Best; Data Stays With Us |
+| **Firebase Cloud Messaging** | No Money For Sending; Default Limit 6,00,000 Messages Per Minute [85] | Medium | Google's Script Gets Added |
+| **OneSignal** | Free Up To 10,000 People At A Time; Growth $19 A Month + $0.004 Per Web Push Subscriber [82] | Little | Data Is With An Outside Company |
+| **Webpushr** | Free Up To 10,000; $29 A Month Up To 50,000; $49 A Month Up To 1,00,000 [84] | Little | Data Is With An Outside Company |
+| **LaraPush** (This Is What Is On sarkariresult.com) | $499 Or $799 Once, Tax Separate [83] | Medium | The Company Claims Unlimited Subscribers |
 
-- VAPID वह मानक है जिससे push server पहचानता है कि सूचना असली साइट ने भेजी है। हर सूचना को encrypt करना पड़ता है और दस्तखत 24 घंटे से ज़्यादा नहीं चल सकता [86]।
-- अपना push बनाने की मुफ्त सीमाएँ: D1 database में रोज़ 1,00,000 rows लिखना [38], और एक बार में एक Worker से सीमित बाहरी requests [4]। इसलिए हज़ारों लोगों को टुकड़ों में भेजना पड़ेगा।
-- iPhone पर web push तभी चलता है जब पाठक साइट को Home Screen पर जोड़े [87]। भारत के मोबाइल में iPhone सिर्फ 5.2% हैं [51], इसलिए यह बड़ी दिक्कत नहीं।
+- VAPID Is The Standard By Which The Push Server Recognises That The Notification Was Sent By The Real Site. Every Notification Has To Be Encrypted And The Signature Cannot Last More Than 24 Hours [86].
+- Free Limits For Building Our Own Push: Writing 1,00,000 Rows A Day In The D1 Database [38], And Limited Outside Requests From A Worker At A Time [4]. So Thousands Of People Will Have To Be Sent To In Pieces.
+- Web Push Works On iPhone Only When The Reader Adds The Site To The Home Screen [87]. iPhones Are Only 5.2% Of Mobiles In India [51], So This Is Not A Big Problem.
 
-**सुझाव:** पहले दिन push मत लगाओ। यह साइट का पहला online database होगा, यानी सुरक्षा का नया बोझ। जब रोज़ के पाठक पक्के हो जाएँ तब अपना VAPID वाला बनाओ। पेज खुलते ही अनुमति मत माँगो; "इस भर्ती की सूचना चाहिए" बटन दबाने पर ही माँगो।
+**Suggestion:** Do Not Add Push On The First Day. It Would Be The Site's First Online Database, Which Means A New Safety Burden. Build Your Own VAPID One When Daily Readers Are Firm. Do Not Ask For Permission As Soon As The Page Opens; Ask Only When The "Want Notices Of This Recruitment" Button Is Pressed.
 
 ### 7.2 Telegram
 
-Telegram channel मुफ्त है और bot (अपने-आप post करने वाला खाता) से जुड़ सकता है। Bot की आधिकारिक सीमाएँ [93]:
+A Telegram Channel Is Free And Can Be Connected To A Bot (An Account That Posts Automatically). The Official Limits Of A Bot [93]:
 
-- एक chat में 1 सेकंड में 1 से ज़्यादा संदेश मत भेजो।
-- Group में 1 मिनट में 20 से ज़्यादा नहीं।
-- अलग-अलग लोगों को कुल मिलाकर लगभग 30 प्रति सेकंड (पैसे देकर यह सीमा बढ़ती है; हमें ज़रूरत नहीं)।
-- सीमा पार हो तो error 429 आता है और रुकने का समय बताया जाता है।
+- Do Not Send More Than 1 Message In 1 Second In One Chat.
+- Not More Than 20 In 1 Minute In A Group.
+- In All, About 30 Per Second To Different People (This Limit Rises On Paying; We Do Not Need It).
+- On Crossing The Limit, Error 429 Comes And The Waiting Time Is Told.
 
-Channel में एक post सारे सदस्यों तक जाती है, इसलिए ये सीमाएँ हमारे लिए बहुत हैं। Bot का token भी चाबी है; उसे Cloudflare token जैसा ही सुरक्षित रखो, और bot को channel में सिर्फ post करने का अधिकार दो।
+In A Channel One Post Goes To All Members, So These Limits Are Plenty For Us. The Bot's Token Is Also A Key; Keep It As Safe As The Cloudflare Token, And Give The Bot Only The Right To Post In The Channel.
 
-## हमारी वेबसाइट के लिए सुझाव
+## Suggestions For Our Website
 
-**अभी (साइट live होने से पहले):**
+**Now (Before The Site Is Live):**
 
-1. अपना Node.js generator, शून्य npm package। Output सिर्फ `dist` folder में।
-2. Hosting: Cloudflare Workers Static Assets, मुफ्त plan।
-3. Admin में एक "Publish" बटन: पहले जाँच, फिर backup, फिर upload, फिर live साइट खोलकर मिलान।
-4. फाइलों का मीटर admin में दिखे: 18,000 पर चेतावनी, 20,000 पर रोक। 10 नई पोस्ट रोज़ हों तो साल में करीब 3,650 पेज बनेंगे (हमारा अनुमान), यानी सीमा आने में 4-5 साल लग सकते हैं।
-5. हर भर्ती का एक ही पेज रखो और उसी पर admit card, result और answer key जोड़ते जाओ। इससे फाइलें कम रहेंगी और पाठक को एक ही पता याद रहेगा।
-6. अपने HTML, CSS और JS का वज़न 100 KB से नीचे रखो (ऐड छोड़कर)। दोनों बड़ी साइटों के जाँचे गए पेज करीब 1,053 KB और 1,809 KB के थे (`00-dono-website-ki-seedhi-jaanch.md`)।
-7. नाम चुनो, RDAP से जाँचो, फिर `.in` 3 साल + `.com` 1 साल लो। दोनों पर auto-renew और transfer lock।
-8. Email forwarding, Web Analytics, Search Console, Bing और Telegram channel चालू करो। सब मुफ्त।
+1. Our Own Node.js Generator, Zero Npm Packages. Output Only In The `dist` Folder.
+2. Hosting: Cloudflare Workers Static Assets, Free Plan.
+3. A "Publish" Button In Admin: First Check, Then Backup, Then Upload, Then Open The Live Site And Match.
+4. A Meter Of Files Shows In Admin: Warning At 18,000, Stop At 20,000. With 10 New Posts A Day About 3,650 Pages Will Be Made In A Year (Our Estimate), So It May Take 4-5 Years For The Limit To Come.
+5. Keep Only One Page For Every Recruitment And Keep Adding The Admit Card, Result And Answer Key To It. This Keeps The Files Fewer And The Reader Remembers Just One Address.
+6. Keep The Weight Of Your HTML, CSS And JS Below 100 KB (Without Ads). The Checked Pages Of The Two Big Sites Were About 1,053 KB And 1,809 KB (`00-dono-website-ki-seedhi-jaanch.md`).
+7. Choose A Name, Check It With RDAP, Then Take `.in` For 3 Years + `.com` For 1 Year. Auto-Renew And Transfer Lock On Both.
+8. Switch On Email Forwarding, Web Analytics, Search Console, Bing And The Telegram Channel. All Free.
 
-**कमाई शुरू होने पर:**
+**When Earnings Begin:**
 
-9. Workers Paid ($5 महीना) लो।
-10. एक दूसरे host पर साइट की तैयार copy डालने का अभ्यास करो, ताकि Cloudflare खाता बंद हो तो भी साइट लौट आए।
+9. Take Workers Paid ($5 A Month).
+10. Practise Putting The Ready Copy Of The Site On Another Host, So That The Site Comes Back Even If The Cloudflare Account Is Closed.
 
-**बाद में (3-6 महीने):**
+**Later (3-6 Months):**
 
-11. फोन से update: Tunnel + Access।
-12. अपना web push, सिर्फ बटन दबाने पर अनुमति माँगकर।
+11. Update From The Phone: Tunnel + Access.
+12. Our Own Web Push, Asking Permission Only When A Button Is Pressed.
 
-**मत करो:** WordPress plugin वाला रास्ता, GitHub Pages या Vercel Hobby पर ऐड वाली साइट, 48 महीने की hosting का एक साथ पैसा, सरकारी जैसा दिखने वाला domain, और token को chat में भेजना।
+**Do Not:** The WordPress Plugin Way, A Site With Ads On GitHub Pages Or Vercel Hobby, Paying For 48 Months Of Hosting At Once, A Domain That Looks Like A Government One, And Sending The Token In Chat.
 
-## जो पता नहीं चल सका
+## What Could Not Be Found Out
 
-- Wrangler या `cf` इस Windows 10 PC पर सच में चलता है या नहीं। हमने install नहीं किया।
-- एक ही Worker तक सीमित "Editor" token direct upload API पर पूरा चलता है या नहीं। Cloudflare के दो पेज अलग बात लिखते हैं [18][19]। असली खाते पर test करना होगा।
-- "Critical keyword" वाले `.in` शब्दों की पूरी सूची। कोई सार्वजनिक सूची नहीं मिली।
-- `.in` KYC किस तारीख से हर registrar पर लागू हुआ। स्रोतों में अलग तारीखें मिलीं।
-- Cloudflare ने कहीं साफ लिखकर नहीं कहा कि मुफ्त plan पर ऐड चलेंगे। हमने सिर्फ यह देखा कि मनाही नहीं है।
-- Netlify के मुफ्त plan का कमाई वाला नियम।
-- Cloudflare Registrar का `.com` दाम उसके अपने पेज से। दाम दूसरी साइट के tracker से लिया है [72]।
-- Cloudflare के मुफ्त plan का traffic Jio और Airtel पर हमेशा भारत से ही आता है या नहीं। Cloudflare community में अप्रैल 2026 की एक शिकायत search में दिखी कि मुफ्त plan का traffic यूरोप से आ रहा था, पर वह पेज खुला नहीं। Live होने पर जाँचना होगा।
-- 5,000 या 20,000 पेज बनाने और upload करने में हमारा program कितना समय लेगा। Program बनने पर नापेंगे।
-- Blogger की पोस्ट-संख्या की आधिकारिक सीमा।
+- Whether Wrangler Or `cf` Really Runs On This Windows 10 PC. We Have Not Installed It.
+- Whether An "Editor" Token Limited To A Single Worker Works Fully On The Direct Upload API. Two Pages Of Cloudflare Say Different Things [18][19]. It Will Have To Be Tested On A Real Account.
+- The Full List Of "Critical Keyword" `.in` Words. No Public List Was Found.
+- From Which Date `.in` KYC Applied To Every Registrar. Sources Gave Different Dates.
+- Cloudflare Has Not Clearly Written Anywhere That Ads Will Run On The Free Plan. We Only Saw That There Is No Ban.
+- The Rule On Earnings Of Netlify's Free Plan.
+- Cloudflare Registrar's `.com` Price From Its Own Page. The Price Is Taken From Another Site's Tracker [72].
+- Whether The Traffic Of Cloudflare's Free Plan Always Comes From India On Jio And Airtel. A Complaint Of April 2026 In The Cloudflare Community Showed In Search That Free Plan Traffic Was Coming From Europe, But That Page Did Not Open. It Will Have To Be Checked When Live.
+- How Much Time Our Program Will Take To Make And Upload 5,000 Or 20,000 Pages. We Will Measure When The Program Is Made.
+- The Official Limit Of The Number Of Posts In Blogger.
 
-## स्रोत
+## Sources
 
-सभी 26 दिसंबर 2026 को खोले गए।
+All Opened On 26 December 2026.
 
 ### Cloudflare
 
-1. https://developers.cloudflare.com/pages/ : नई साइट के लिए Workers की सलाह
-2. https://developers.cloudflare.com/pages/get-started/direct-upload/ : Pages में फाइल खींचकर डालना, 1,000 फाइल की सीमा
-3. https://developers.cloudflare.com/pages/platform/limits/ : Pages की सीमाएँ
-4. https://developers.cloudflare.com/workers/platform/limits/ : Workers की सीमाएँ
-5. https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ : static requests मुफ्त
-6. https://developers.cloudflare.com/workers/platform/pricing/ : $5 plan, bandwidth का charge नहीं, caching की टिप्पणी
+1. https://developers.cloudflare.com/pages/ : Advice Of Workers For A New Site
+2. https://developers.cloudflare.com/pages/get-started/direct-upload/ : Dragging And Dropping Files In Pages, Limit Of 1,000 Files
+3. https://developers.cloudflare.com/pages/platform/limits/ : Limits Of Pages
+4. https://developers.cloudflare.com/workers/platform/limits/ : Limits Of Workers
+5. https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ : Static Requests Free
+6. https://developers.cloudflare.com/workers/platform/pricing/ : $5 Plan, No Charge For Bandwidth, Note On Caching
 7. https://developers.cloudflare.com/workers/static-assets/headers/ : `_headers`
 8. https://developers.cloudflare.com/workers/static-assets/redirects/ : `_redirects`
-9. https://developers.cloudflare.com/workers/configuration/routing/custom-domains/ : अपना domain
-10. https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/ : पुराने version पर लौटना
-11. https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/ : publish के समय नई-पुरानी फाइलों का टकराव
-12. https://developers.cloudflare.com/workers/ci-cd/builds/ और https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/ : Git से publish और उसकी सीमा
-13. https://developers.cloudflare.com/workers/wrangler/install-and-update/ : Wrangler किन systems पर support है
-14. https://developers.cloudflare.com/cf/get-started/ : नया `cf` tool और commands
-15. https://blog.cloudflare.com/cloudflare-cf-cli-launch/ : `cf` की घोषणा
-16. https://developers.cloudflare.com/cf/projects/ : static folder और Wrangler setting
-17. https://developers.cloudflare.com/workers/static-assets/direct-upload/ : तीन कदम वाली upload API
-18. https://developers.cloudflare.com/api/workers/assets/upload/methods/create-session/ : upload API कौन-से अधिकार मानती है
-19. https://developers.cloudflare.com/workers/authorization/workers/ : Workers Editor और Admin भूमिकाएँ
-20. https://developers.cloudflare.com/fundamentals/api/get-started/create-token/ और https://developers.cloudflare.com/fundamentals/user-profiles/2fa/ : token बनाना और 2FA
-21. https://www.cloudflare.com/terms/ : मौजूदा शर्तें
-22. https://www.cloudflare.com/terms-update/ : 15 जनवरी 2027 से लागू शर्तें
-23. https://www.cloudflare.com/plans/ : Free, Pro और Zero Trust के दाम
-24. https://www.cloudflare.com/service-specific-terms-application-services/ : video और बड़ी फाइलों का नियम
-25. https://www.cloudflarestatus.com/api/v2/incidents.json : दिसंबर 2026 की दर्ज दिक्कतें
-26. https://developers.cloudflare.com/ddos-protection/ : हर plan पर DDoS बचाव
-27. https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/ : domain को Cloudflare पर लाना
-28. https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/ : www का redirect
-29. https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/ : हमेशा HTTPS
-30. https://developers.cloudflare.com/email-service/get-started/route-emails/ : email forwarding के कदम
-31. https://developers.cloudflare.com/email-service/platform/pricing/ : email के दाम
-32. https://developers.cloudflare.com/web-analytics/about/ : Web Analytics और निजता
-33. https://developers.cloudflare.com/web-analytics/get-started/ और https://developers.cloudflare.com/web-analytics/faq/ : चालू करना और कमियाँ
+9. https://developers.cloudflare.com/workers/configuration/routing/custom-domains/ : Your Own Domain
+10. https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/ : Going Back To An Old Version
+11. https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/ : Clash Of New And Old Files At Publish Time
+12. https://developers.cloudflare.com/workers/ci-cd/builds/ And https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/ : Publishing From Git And Its Limit
+13. https://developers.cloudflare.com/workers/wrangler/install-and-update/ : On Which Systems Wrangler Is Supported
+14. https://developers.cloudflare.com/cf/get-started/ : The New `cf` Tool And Commands
+15. https://blog.cloudflare.com/cloudflare-cf-cli-launch/ : Announcement Of `cf`
+16. https://developers.cloudflare.com/cf/projects/ : Static Folder And Wrangler Setting
+17. https://developers.cloudflare.com/workers/static-assets/direct-upload/ : The Three-Step Upload API
+18. https://developers.cloudflare.com/api/workers/assets/upload/methods/create-session/ : Which Permissions The Upload API Accepts
+19. https://developers.cloudflare.com/workers/authorization/workers/ : Workers Editor And Admin Roles
+20. https://developers.cloudflare.com/fundamentals/api/get-started/create-token/ And https://developers.cloudflare.com/fundamentals/user-profiles/2fa/ : Making A Token And 2FA
+21. https://www.cloudflare.com/terms/ : Current Terms
+22. https://www.cloudflare.com/terms-update/ : Terms In Force From 15 January 2027
+23. https://www.cloudflare.com/plans/ : Prices Of Free, Pro And Zero Trust
+24. https://www.cloudflare.com/service-specific-terms-application-services/ : Rule On Video And Large Files
+25. https://www.cloudflarestatus.com/api/v2/incidents.json : Recorded Problems Of December 2026
+26. https://developers.cloudflare.com/ddos-protection/ : DDoS Protection On Every Plan
+27. https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/ : Bringing A Domain To Cloudflare
+28. https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/ : Redirect Of Www
+29. https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/ : Always HTTPS
+30. https://developers.cloudflare.com/email-service/get-started/route-emails/ : Steps Of Email Forwarding
+31. https://developers.cloudflare.com/email-service/platform/pricing/ : Email Prices
+32. https://developers.cloudflare.com/web-analytics/about/ : Web Analytics And Privacy
+33. https://developers.cloudflare.com/web-analytics/get-started/ And https://developers.cloudflare.com/web-analytics/faq/ : Switching On And Shortcomings
 34. https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/ : Access
 35. https://developers.cloudflare.com/tunnel/ : Tunnel
-36. https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/ : Access में दूसरा ताला
-37. https://developers.cloudflare.com/cloudflare-one/setup/ : मुफ्त plan में भी payment की जानकारी
-38. https://developers.cloudflare.com/d1/platform/pricing/ : D1 की मुफ्त सीमा
+36. https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/ : Second Lock In Access
+37. https://developers.cloudflare.com/cloudflare-one/setup/ : Payment Information Even On The Free Plan
+38. https://developers.cloudflare.com/d1/platform/pricing/ : Free Limit Of D1
 
-### दूसरे hosts
+### Other Hosts
 
-39. https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits : GitHub Pages की सीमाएँ
-40. https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features : कमाई वाली साइट का नियम
-41. https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/ : Netlify credits
-42. https://vercel.com/legal/terms : Hobby सिर्फ गैर-कमाई के लिए
-43. https://vercel.com/docs/limits/fair-use-guidelines : Vercel की सीमा
-44. https://firebase.google.com/pricing : Firebase के दाम
-45. https://firebase.google.com/docs/hosting/usage-quotas-pricing : सीमा पार होने पर क्या होता है
-46. https://aws.amazon.com/cloudfront/pricing/ : CloudFront के plans
-47. https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html : सीमा पार होने पर क्या होता है
-48. https://www.hostinger.com/in/pricing : Hostinger भारत के दाम
+39. https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits : Limits Of GitHub Pages
+40. https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features : Rule On Earning Sites
+41. https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/ : Netlify Credits
+42. https://vercel.com/legal/terms : Hobby Only For Non-Commercial
+43. https://vercel.com/docs/limits/fair-use-guidelines : Vercel's Limit
+44. https://firebase.google.com/pricing : Firebase Prices
+45. https://firebase.google.com/docs/hosting/usage-quotas-pricing : What Happens On Crossing The Limit
+46. https://aws.amazon.com/cloudfront/pricing/ : CloudFront Plans
+47. https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html : What Happens On Crossing The Limit
+48. https://www.hostinger.com/in/pricing : Hostinger India Prices
 
-### टेक्नोलॉजी, speed और सुरक्षा
+### Technology, Speed And Safety
 
-49. https://cdn.httparchive.org/v1/cwv?technology=WordPress&geo=India&rank=ALL&start=latest : HTTP Archive का data, 1 नवंबर 2026; `technology=` बदलकर बाकी देखे
-50. https://gs.statcounter.com/android-version-market-share/mobile/india : Android versions, नवंबर 2026
-51. https://gs.statcounter.com/os-market-share/mobile/india : Android और iPhone का हिस्सा, नवंबर 2026
-52. https://gs.statcounter.com/browser-market-share/mobile/india : मोबाइल browser, नवंबर 2026
-53. https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/ : WordPress की कमज़ोरियाँ, साल 2025
-54. https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components : React/Next.js की खराबी
-55. https://wordpress.org/about/requirements/ : WordPress की ज़रूरतें
-56. https://support.google.com/blogger/answer/9691230?hl=en : Blogger का domain और ads.txt
+49. https://cdn.httparchive.org/v1/cwv?technology=WordPress&geo=India&rank=ALL&start=latest : HTTP Archive Data, 1 November 2026; The Others Were Seen By Changing `technology=`
+50. https://gs.statcounter.com/android-version-market-share/mobile/india : Android Versions, November 2026
+51. https://gs.statcounter.com/os-market-share/mobile/india : Share Of Android And iPhone, November 2026
+52. https://gs.statcounter.com/browser-market-share/mobile/india : Mobile Browser, November 2026
+53. https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/ : WordPress Weaknesses, Year 2025
+54. https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components : Fault Of React/Next.js
+55. https://wordpress.org/about/requirements/ : Requirements Of WordPress
+56. https://support.google.com/blogger/answer/9691230?hl=en : Blogger's Domain And ads.txt
 57. https://gohugo.io/about/introduction/ : Hugo
-58. https://www.11ty.dev/docs/ : Eleventy को Node.js चाहिए
-59. https://web.dev/articles/vitals : Core Web Vitals की सीमाएँ
-60. https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem : npm का कीड़ा
+58. https://www.11ty.dev/docs/ : Eleventy Needs Node.js
+59. https://web.dev/articles/vitals : Limits Of Core Web Vitals
+60. https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem : The Npm Worm
 
 ### Domain
 
@@ -488,74 +488,74 @@ Channel में एक post सारे सदस्यों तक जा�
 65. https://www.hostinger.com/in/tld/com-domain : Hostinger `.com`
 66. https://www.bigrock.in/tld/com-domain : BigRock `.com`
 67. https://www.namecheap.com/domains/registration/cctld/in/ : Namecheap `.in`
-68. https://www.registry.in/system/files/Terms_and_Conditions_for_Registrants.pdf : `.in` की शर्तें
-69. https://www.registry.in/kyc-mandatory : KYC ज़रूरी
-70. https://www.registry.in/advisories : privacy सेवा और नाम जमा करने पर रोक
-71. https://www.cloudflare.com/tld-policies/ : Cloudflare कौन-से नाम बेचता है (`.in` नहीं)
-72. https://cfdomainpricing.com/ : Cloudflare के `.com` दाम का बाहरी tracker, 25 दिसंबर 2026 का
-73. https://www.registry.in/system/files/acquisitions-of-domain-name-for-govt-04-08-2025.pdf : सरकार ने जो नाम लिए
-74. https://www.hostinger.com/support/requirements-to-register-in-domains-at-hostinger/ : `.in` की जाँच और रुकने वाले शब्द
-75. https://domainindia.com/support/kb/mandatory-kyc-for-in-domains : KYC कैसे होता है
-76. https://hlc.com/en/publications/nixi-nixes-domain-investing : 7 दिन वाला KYC नियम
-77. https://internetfreedom.in/nixi-drops-its-critical-keyword-reaches-for-the-emblems-act-instead/ : `chalosansad.in` का मामला, मालिक का पक्ष
-78. https://www.techpolicylaw.org/posts/chalosansad-in-suspension-by-nixi-censorship-story-or-compliance-story-registration-dispute : उसी मामले पर दूसरी राय
-79. https://rdap.nixiregistry.in/rdap/domain/google.in : `.in` का सार्वजनिक record
-80. https://www.registry.in/system/files/Reserved_Names_0.pdf : आरक्षित नामों की पुरानी सूची
-81. https://data.iana.org/rdap/dns.json : `.com` और `.in` के आधिकारिक RDAP server
+68. https://www.registry.in/system/files/Terms_and_Conditions_for_Registrants.pdf : Terms Of `.in`
+69. https://www.registry.in/kyc-mandatory : KYC Required
+70. https://www.registry.in/advisories : Ban On Privacy Service And Hoarding Names
+71. https://www.cloudflare.com/tld-policies/ : Which Names Cloudflare Sells (Not `.in`)
+72. https://cfdomainpricing.com/ : Outside Tracker Of Cloudflare's `.com` Price, Of 25 December 2026
+73. https://www.registry.in/system/files/acquisitions-of-domain-name-for-govt-04-08-2025.pdf : Names The Government Took
+74. https://www.hostinger.com/support/requirements-to-register-in-domains-at-hostinger/ : `.in` Checks And Words That Get Blocked
+75. https://domainindia.com/support/kb/mandatory-kyc-for-in-domains : How KYC Is Done
+76. https://hlc.com/en/publications/nixi-nixes-domain-investing : The 7-day KYC Rule
+77. https://internetfreedom.in/nixi-drops-its-critical-keyword-reaches-for-the-emblems-act-instead/ : The `chalosansad.in` Case, The Owner's Side
+78. https://www.techpolicylaw.org/posts/chalosansad-in-suspension-by-nixi-censorship-story-or-compliance-story-registration-dispute : Another Opinion On The Same Case
+79. https://rdap.nixiregistry.in/rdap/domain/google.in : Public Record Of `.in`
+80. https://www.registry.in/system/files/Reserved_Names_0.pdf : Old List Of Reserved Names
+81. https://data.iana.org/rdap/dns.json : Official RDAP Servers Of `.com` And `.in`
 
-### सूचना भेजना
+### Sending Notices
 
 82. https://onesignal.com/pricing : OneSignal
 83. https://larapush.com/pricing/ : LaraPush
 84. https://www.webpushr.com/pricing : Webpushr
-85. https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas : FCM की सीमा
-86. https://web.dev/articles/push-notifications-web-push-protocol : VAPID और encryption
-87. https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ : iPhone पर web push
+85. https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas : Limit Of FCM
+86. https://web.dev/articles/push-notifications-web-push-protocol : VAPID And Encryption
+87. https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ : Web Push On iPhone
 
-### Search engines, Telegram और रेट
+### Search Engines, Telegram And Rates
 
-88. https://support.google.com/webmasters/answer/9008080 : Search Console में मालिकाना साबित करना
-89. https://support.google.com/webmasters/answer/7451001 : sitemap जमा करना
-90. https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/ : Bing में import, जून 2025 में update
+88. https://support.google.com/webmasters/answer/9008080 : Proving Ownership In Search Console
+89. https://support.google.com/webmasters/answer/7451001 : Submitting A Sitemap
+90. https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/ : Import In Bing, Updated In June 2025
 91. https://www.indexnow.org/documentation : IndexNow
-92. https://developers.google.com/search/apis/indexing-api/v3/using-api : Indexing API किन पेजों के लिए है
-93. https://core.telegram.org/bots/faq : Telegram bot की सीमाएँ
-94. https://open.er-api.com/v6/latest/USD : डॉलर का रेट, 25 दिसंबर 2026
+92. https://developers.google.com/search/apis/indexing-api/v3/using-api : Which Pages The Indexing API Is For
+93. https://core.telegram.org/bots/faq : Limits Of Telegram Bots
+94. https://open.er-api.com/v6/latest/USD : Dollar Rate, 25 December 2026
 
-### तथ्य-जाँच में जुड़े स्रोत
+### Sources Added In The Fact Check
 
-95. https://developers.cloudflare.com/billing/understand/sales-tax/ : Cloudflare और भारत का GST
-96. https://internetfreedom.in/first-invalid-whois-then-a-critical-keyword-iff-gives-legal-assistance-over-nixis-suspension-of-chalosansad-in/ : `chalosansad.in` का पहला लेख, तारीखों के साथ
+95. https://developers.cloudflare.com/billing/understand/sales-tax/ : Cloudflare And India's GST
+96. https://internetfreedom.in/first-invalid-whois-then-a-critical-keyword-iff-gives-legal-assistance-over-nixis-suspension-of-chalosansad-in/ : First Article On `chalosansad.in`, With Dates
 
-## तथ्य-जाँच (26 दिसंबर 2026)
+## Fact Check (26 December 2026)
 
-यह जाँच दूसरे व्यक्ति (independent fact-checker) ने हर स्रोत खुद दोबारा खोलकर की। दाम और सीमाएँ उसी दिन के हैं।
+This Check Was Done By Another Person (An Independent Fact-Checker) By Opening Every Source Again Himself. Prices And Limits Are Of That Same Day.
 
-| दावा | नतीजा | स्रोत |
+| Claim | Result | Source |
 |---|---|---|
-| Cloudflare नई static साइट के लिए Workers की सलाह देता है | सही | [1] |
-| मुफ्त 20,000 और paid 1,00,000 फाइलें; एक फाइल 25 MiB | सही | [3][4] |
-| Static requests मुफ्त, बिना सीमा; bandwidth का पैसा नहीं; paid plan $5 महीना | सही | [5][6] |
-| `run_worker_first` और Workers Caching से खर्च या सीमा लगना | सही | [5][6] |
-| Pages में खींचकर 1,000 फाइलें; बाद में Git पर नहीं बदलता | सही | [2] |
-| `_headers` 100 नियम / 2,000 अक्षर; `_redirects` 2,000 + 100; rollback 100 versions | सही | [7][8][10] |
-| Wrangler Windows पर सिर्फ Windows 11 को support करता है | सही | [13] |
-| Upload API तीन कदम में; दो पेज अधिकार अलग लिखते हैं | सही | [17][18][19] |
-| Cloudflare की शर्तें: ऐड पर रोक नहीं मिली; सेवा बिना सूचना बंद हो सकती है; नई शर्तें 15-01-2027 से | सही; "ऐड चलेंगे" ऐसा साफ लिखा भी नहीं मिला | [21][22][23] |
-| 9 और 24 दिसंबर 2026 की upload वाली दिक्कतें | सही | [25] |
-| GitHub Pages, Vercel Hobby, Firebase, CloudFront की सीमाएँ | सही; CloudFront पर "पहली भीड़ में असर नहीं" जोड़ा | [39]-[47] |
-| Netlify मुफ्त में 1,50,000 पेज महीना | गलत निकला: requests के credits नहीं गिने थे; सही करीब 1,00,000 | [41] |
-| Hostinger भारत के दाम (₹149 / ₹249; 48 महीने; GST अलग) | सही | [48] |
-| Speed वाली table (भारत, नवंबर 2026) | सही; सातों प्रतिशत दोबारा निकाले | [49] |
-| Android 94.75%, iPhone 5.2%, Chrome 90.71% | सही | [50][51][52] |
-| BigRock, Hostinger, GoDaddy, Namecheap के domain दाम | सही; पेज browser में खोलकर देखे | [61]-[67] |
-| Cloudflare पर `.com` $11.17 | पक्का नहीं हो सका: सिर्फ बाहरी tracker पर मिला, Cloudflare के अपने पेज पर नहीं | [72] |
-| Cloudflare के दाम में GST नहीं जोड़ा था | सुधारा गया: GST वाला दूसरा कुल जोड़ा | [95] |
-| `.in`: सही जानकारी, proxy मना, KYC ज़रूरी | सही | [68][69][70] |
-| KYC 7 दिन में | सही कि law firm यही लिखती है; registry के अपने पेज पर 7 दिन लिखा नहीं मिला | [69][76] |
-| `chalosansad.in` जुलाई 2026 में 3 दिन बाद रुका | सही; वजहों का क्रम पूरा किया | [77][96] |
-| RDAP से नाम जाँचना; न मिले तो 404 | सही; दोनों पर चलाकर देखा | [79][81] |
-| OneSignal, Webpushr, LaraPush, FCM के दाम और सीमाएँ | सही | [82]-[85] |
-| IndexNow 10,000 पते; Indexing API सिर्फ JobPosting और live video | सही | [91][92] |
-| Telegram bot की सीमाएँ | सही | [93] |
-| डॉलर ₹92.95 और रिपोर्ट का जोड़-घटाव | सही | [94] |
+| Cloudflare Advises Workers For A New Static Site | Correct | [1] |
+| Free 20,000 And Paid 1,00,000 Files; One File 25 MiB | Correct | [3][4] |
+| Static Requests Free, Without Limit; No Money For Bandwidth; Paid Plan $5 A Month | Correct | [5][6] |
+| Cost Or Limit Applying From `run_worker_first` And Workers Caching | Correct | [5][6] |
+| 1,000 Files By Dragging In Pages; Cannot Be Changed To Git Later | Correct | [2] |
+| `_headers` 100 Rules / 2,000 Characters; `_redirects` 2,000 + 100; Rollback 100 Versions | Correct | [7][8][10] |
+| Wrangler Supports Only Windows 11 On Windows | Correct | [13] |
+| Upload API In Three Steps; Two Pages Write The Permission Differently | Correct | [17][18][19] |
+| Cloudflare's Terms: No Ban On Ads Found; Service Can Be Stopped Without Notice; New Terms From 15-01-2027 | Correct; Also Did Not Find It Clearly Written That "Ads Will Run" | [21][22][23] |
+| Upload Problems Of 9 And 24 December 2026 | Correct | [25] |
+| Limits Of GitHub Pages, Vercel Hobby, Firebase, CloudFront | Correct; Added "No Effect In The First Crowd" For CloudFront | [39]-[47] |
+| 1,50,000 Pages A Month On Netlify Free | Turned Out Wrong: The Credits Of Requests Were Not Counted; The Correct Figure Is About 1,00,000 | [41] |
+| Hostinger India Prices (₹149 / ₹249; 48 Months; GST Separate) | Correct | [48] |
+| Speed Table (India, November 2026) | Correct; All Seven Percentages Worked Out Again | [49] |
+| Android 94.75%, iPhone 5.2%, Chrome 90.71% | Correct | [50][51][52] |
+| Domain Prices Of BigRock, Hostinger, GoDaddy, Namecheap | Correct; Pages Opened And Seen In A Browser | [61]-[67] |
+| `.com` On Cloudflare $11.17 | Could Not Be Confirmed: Found Only On The Outside Tracker, Not On Cloudflare's Own Page | [72] |
+| GST Had Not Been Added To Cloudflare's Price | Corrected: Added A Second Total With GST | [95] |
+| `.in`: Correct Information, Proxy Forbidden, KYC Required | Correct | [68][69][70] |
+| KYC Within 7 Days | Correct That The Law Firm Writes This; 7 Days Not Found Written On The Registry's Own Page | [69][76] |
+| `chalosansad.in` Was Blocked After 3 Days In July 2026 | Correct; Completed The Order Of The Reasons | [77][96] |
+| Checking A Name By RDAP; 404 If Not Found | Correct; Tried On Both | [79][81] |
+| Prices And Limits Of OneSignal, Webpushr, LaraPush, FCM | Correct | [82]-[85] |
+| IndexNow 10,000 Addresses; Indexing API Only For JobPosting And Live Video | Correct | [91][92] |
+| Limits Of Telegram Bots | Correct | [93] |
+| Dollar ₹92.95 And The Sums In The Report | Correct | [94] |

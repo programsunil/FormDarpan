@@ -46,7 +46,7 @@ async function viaFetch(url, fetchFn, ok) {
     if (to) {
       await r.body?.cancel();
       const next = safeUrl(new URL(to, u).href);
-      if (!next) throw new Error('गलत पते पर भेज रहा है');
+      if (!next) throw new Error('it leads to a wrong address');
       if (!ok(hostOf(next))) return { strange: hostOf(next) };
       u = next;
       continue;
@@ -62,7 +62,7 @@ async function viaFetch(url, fetchFn, ok) {
     } else await r.body?.cancel();
     return { code: r.status, final: u, title: titleOf(body), html };
   }
-  throw new Error('बार-बार इधर-उधर भेज रहा है');
+  throw new Error('it leads from one place to another again and again');
 }
 const curlOnce = (url, cookies, left) =>
   new Promise((done) =>
@@ -116,7 +116,7 @@ export async function runCurl(url, ok = () => true) {
     for (const [k, v] of r.cookies) jar.get(h).set(k, v);
     if (!r.next) return { exit: 0, code: r.code, final: u };
     const next = safeUrl(r.next);
-    if (!next || !ok(hostOf(next))) return { exit: 0, code: 0, final: u, strange: hostOf(r.next) || 'किसी अनजान पते' };
+    if (!next || !ok(hostOf(next))) return { exit: 0, code: 0, final: u, strange: hostOf(r.next) || 'an unknown address' };
     u = next;
   }
   return { exit: 28, code: 0, final: u };
@@ -144,18 +144,18 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
       if (u) where.set(u, [...(where.get(u) ?? []), `${p.shortTitle || p.title} › ${name}`]);
     };
     p.links.forEach((l) => add(l.url, l.label || LINK_KINDS[l.kind]));
-    p.sources.forEach((s) => add(s.url, `स्रोत: ${s.name || hostOf(s.url)}`));
-    for (const u of bodyLinks(p.body)) add(u, 'पोस्ट के अंदर');
+    p.sources.forEach((s) => add(s.url, `source: ${s.name || hostOf(s.url)}`));
+    for (const u of bodyLinks(p.body)) add(u, 'inside the post');
   }
   const first = new Set(where.keys()); // a post is read by most, so its links are looked at in every run
   for (const v of loadVacancies(join(root, 'content', 'vacancies.json'))) {
     // the open rows of the vacancy list; those that are over are not shown any more
     if (v.hidden || isShut(v, today.slice(0, 10)) || checkVacancy(v, { listed }).errors.length) continue; // a row with a mistake is not on the site, and its address may be anybody's
     for (const [u, n] of [
-      [v.notice, 'नोटिस'],
-      [v.apply, 'आवेदन'],
+      [v.notice, 'Notice'],
+      [v.apply, 'Apply'],
     ])
-      if (safeUrl(u)) where.set(safeUrl(u), [...(where.get(safeUrl(u)) ?? []), `भर्ती सूची: ${v.titleHi} › ${n}`]);
+      if (safeUrl(u)) where.set(safeUrl(u), [...(where.get(safeUrl(u)) ?? []), `Job list: ${v.title} › ${n}`]);
   }
   for (const e of loadExams(join(root, 'content', 'exams.json'))) {
     // the exams that are still to come
@@ -182,7 +182,7 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
     try {
       r = await viaFetch(url, fetchFn, ok);
     } catch (e) {
-      err = e.name === 'TimeoutError' ? 'समय पर जवाब नहीं' : plain(e.cause?.code || e.message);
+      err = e.name === 'TimeoutError' ? 'no answer in time' : plain(e.cause?.code || e.message);
     }
     if (!r?.strange && (!r || r.code >= 400)) {
       const c = await curl(url, ok);
@@ -200,28 +200,28 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
       state[url] = { ...was, on: today };
       return say(
         officialKind(from, listed) ? bad : note,
-        `यह लिंक अब ${plain(r.strange)} पर या उससे होकर जाता है, जो सरकारी या जाँची हुई साइट नहीं है। लिंक तुरंत हटाएँ और नया पता ढूँढें`,
+        `this link now leads to or through ${plain(r.strange)}, which is neither a government site nor a checked one. Remove the link at once and find the new address`,
       );
     }
     const down = !r || r.code >= 500,
       fails = down || err ? (was.fails || 0) + 1 : 0;
     state[url] = { title: r?.title || was.title || '', fails, on: today };
     if (err === 'certificate')
-      return say(bad, 'साइट का सुरक्षा प्रमाणपत्र खराब या खत्म है। लोगों को चेतावनी लिखें; कभी न कहें कि चेतावनी पार कर लो');
-    if (!r && err === 'ECONNRESET') return say(note, 'साइट प्रोग्राम को बीच में ही काट देती है। ब्राउज़र में खुद खोलकर देखें'); // a dead site does not answer at all; this one hangs up on programs
+      return say(bad, 'the security certificate of the site is bad or has expired. Write a warning for people; never tell them to go past the warning');
+    if (!r && err === 'ECONNRESET') return say(note, 'the site cuts the program off midway. Open it in the browser yourself and look'); // a dead site does not answer at all; this one hangs up on programs
     if (down)
       return fails > 1
-        ? say(bad, `पिछली बार भी नहीं खुला था (${r ? r.code : err})`)
-        : say(note, `अभी नहीं खुला (${r ? r.code : err})। कुछ घंटे बाद दोबारा जाँचें`);
-    if (r.code === 404 || r.code === 410) return say(bad, `यह पेज अब नहीं है (${r.code})। नया लिंक ढूँढें`);
-    if (r.code >= 400) return say(note, `साइट ने प्रोग्राम को रोका (${r.code})। ब्राउज़र में खुद खोलकर देखें`);
+        ? say(bad, `it did not open last time either (${r ? r.code : err})`)
+        : say(note, `it did not open now (${r ? r.code : err}). Check again after some hours`);
+    if (r.code === 404 || r.code === 410) return say(bad, `this page is no longer there (${r.code}). Find the new link`);
+    if (r.code >= 400) return say(note, `the site stopped the program (${r.code}). Open it in the browser yourself and look`);
     const m = movedTo(from);
-    if (m) say(note, `${from} पुराना पता है; नया ${m.to} है`);
-    else if (h !== from) say(note, `अब ${h} पर खुलता है। वहीं का सीधा लिंक डालें`);
+    if (m) say(note, `${from} is an old address; the new one is ${m.to}`);
+    else if (h !== from) say(note, `it now opens on ${h}. Enter the direct link from there`);
     else if (new URL(url).pathname.length > 1 && new URL(r.final).pathname === '/' && !new URL(r.final).search)
-      say(note, 'अंदर के पेज की जगह साइट का मुख्य पेज खुल रहा है');
-    else if (was.title && r.html && !r.title) say(note, `पहले इस पेज का नाम "${was.title}" था, अब कोई नाम नहीं है। खोलकर देखें`);
-    else if (was.title && r.title && was.title !== r.title) say(note, `पेज का नाम बदला है: "${was.title}" से "${r.title}"। खोलकर देखें`);
+      say(note, 'the main page of the site opens instead of the inner page');
+    else if (was.title && r.html && !r.title) say(note, `the name of this page was "${was.title}" before, now it has no name. Open it and look`);
+    else if (was.title && r.title && was.title !== r.title) say(note, `the name of the page has changed: from "${was.title}" to "${r.title}". Open it and look`);
   };
   // The posts come first, then the links looked at longest ago, so none is left out for ever. One site gets at most two questions at a time; different sites are asked together.
   const hosts = Map.groupBy(
@@ -256,19 +256,19 @@ export async function checkLinks({ root = ROOT, fetchFn = fetch, curl = runCurl,
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const r = await checkLinks(process.argv.includes('--sab') ? { limit: Infinity } : {}),
-      show = (l) => l.map((x) => `- ${x.at}${x.more ? ` (और ${x.more} जगह)` : ''}\n  ${x.m}\n  ${x.url}`).join('\n');
+      show = (l) => l.map((x) => `- ${x.at}${x.more ? ` (and ${x.more} more places)` : ''}\n  ${x.m}\n  ${x.url}`).join('\n');
     console.log(
-      `${r.total} लिंक खोले।${r.late ? ` एक बार में दो मिनट ही लगते हैं, इसलिए ${r.late} लिंक बचे। अगली बार पहले छपी पोस्ट के, फिर यही बचे हुए खुलेंगे। सारे एक साथ: node tools/check-links.mjs --sab` : ''}${r.slow.length ? ` इन साइटों ने समय पर जवाब नहीं दिया, कुछ घंटे बाद दोबारा जाँचें: ${r.slow.join(', ')}।` : ''}`,
+      `${r.total} links opened.${r.late ? ` One run takes only two minutes, so ${r.late} links are left. Next time those of the published posts are opened first, then these. All at once: node tools/check-links.mjs --sab` : ''}${r.slow.length ? ` These sites did not answer in time, check again after some hours: ${r.slow.join(', ')}.` : ''}`,
     );
-    if (r.bad.length) console.log(`\nठीक करें (${r.bad.length}):\n${show(r.bad)}`);
-    if (r.note.length) console.log(`\nएक बार देख लें (${r.note.length}):\n${show(r.note)}`);
-    if (!r.bad.length && !r.note.length && !r.skipped) console.log('सब ठीक खुले।');
+    if (r.bad.length) console.log(`\nCorrect these (${r.bad.length}):\n${show(r.bad)}`);
+    if (r.note.length) console.log(`\nLook at these once (${r.note.length}):\n${show(r.note)}`);
+    if (!r.bad.length && !r.note.length && !r.skipped) console.log('All opened well.');
     console.log(
-      '\nलिंक खुलने का मतलब यह नहीं कि उसके अंदर की तारीख नहीं बदली। जिन भर्तियों की आखिरी तारीख पास है, उनका नोटिस पेज खुद देखें।',
+      '\nThat a link opens does not mean that the date inside has not changed. For jobs whose Last Date is near, look at the notice page yourself.',
     );
     process.exitCode = r.ok ? 0 : 1;
   } catch (e) {
-    console.error('जाँच नहीं हुई: ' + e.message);
+    console.error('The check did not run: ' + e.message);
     process.exitCode = 1;
   }
 }

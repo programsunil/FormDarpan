@@ -1,47 +1,47 @@
-# वेबसाइट और एडमिन पैनल
+# Website And Admin Panel
 
-सब कुछ हमारा अपना कोड है (HTML, CSS, JavaScript और Node.js)। WordPress नहीं, डेटाबेस नहीं, किसी और का package नहीं। इसलिए हैक होने के रास्ते बहुत कम हैं और साइट बहुत हल्की है।
+Everything Is Our Own Code (HTML, CSS, JavaScript And Node.js). No WordPress, No Database, No Packages Made By Others. So There Are Very Few Ways To Hack It, And The Site Is Very Light.
 
-## बटन
+## Buttons
 
-| फाइल | काम |
+| File | What It Does |
 |---|---|
-| `1-admin-kholen.bat` | एडमिन पैनल खोलें (पोस्ट डालना, सेटिंग, लाइव भेजना) |
-| `2-site-dekhen.bat` | वेबसाइट को अपने कंप्यूटर पर देखें |
-| `3-sab-test-chalayen.bat` | सारे अपने-आप वाले टेस्ट |
-| `4-live-site-janchen.bat` | लाइव साइट में किसी ने छेड़छाड़ तो नहीं की |
-| `5-backup-wapas-layen.bat` | पुराना बैकअप वापस लाएँ |
-| `6-password-bhool-gaye.bat` | पासवर्ड भूल गए या फोन खो गया |
-| `7-link-janchen.bat` | पोस्ट के सारे सरकारी लिंक चालू हैं और सही साइट पर जाते हैं या नहीं |
-| `8-poori-copy-USB.bat` | पूरे प्रोजेक्ट की ताले वाली कॉपी USB पर |
-| `9-poori-jaanch.bat` | सारी जाँचें एक साथ, और उनकी लिखी रिपोर्ट |
-| `10-github-par-bhejen.bat` | दिन भर की नई सामग्री GitHub पर भेजें, और कुछ नहीं |
-| `11-aaj-ka-update.bat` | पूरा रोज़ का काम: नए नोटिस खोजना, साइट बनाना, जाँचना, सब ठीक हो तभी GitHub पर भेजना। रोज़ रात 9 बजे अपने आप भी चलता है |
+| `1-admin-kholen.bat` | Open The Admin Panel (Add Posts, Settings, Send Live) |
+| `2-site-dekhen.bat` | See The Website On Your Own Computer |
+| `3-sab-test-chalayen.bat` | All Automatic Tests |
+| `4-live-site-janchen.bat` | Check That Nobody Has Tampered With The Live Site |
+| `5-backup-wapas-layen.bat` | Bring Back An Old Backup |
+| `6-password-bhool-gaye.bat` | You Forgot The Password Or Lost The Phone |
+| `7-link-janchen.bat` | Check That All Official Links Of The Posts Work And Go To The Right Site |
+| `8-poori-copy-USB.bat` | A Locked Copy Of The Whole Project On USB |
+| `9-poori-jaanch.bat` | All Checks Together, With A Written Report |
+| `10-github-par-bhejen.bat` | Send The New Content Of The Day To GitHub, And Nothing Else |
+| `11-aaj-ka-update.bat` | The Full Daily Work: Find New Notices, Build The Site, Check It, Send To GitHub Only If All Is Well. It Also Runs By Itself Every Night At 9 |
 
-जो काली खिड़की खुले, उसे काम पूरा होने तक खुला रखें।
+Keep The Black Window That Opens Until The Work Is Finished.
 
-## यह कैसे चलता है
+## How It Works
 
-1. आप एडमिन पैनल में पोस्ट लिखते हैं। वह `content/posts` में एक फाइल बनती है।
-2. **साइट बनाएँ** दबाने पर उन फाइलों से पूरे पेज बनते हैं (`dist`)।
-3. **लाइव भेजें** दबाने पर पेजों की सुरक्षा जाँच होती है और तैयार पेज `live` फोल्डर से GitHub, और वहाँ से Cloudflare पर जाते हैं।
+1. You Write A Post In The Admin Panel. It Becomes A File In `content/posts`.
+2. When You Press **Build Site**, Full Pages Are Made From Those Files (`dist`).
+3. When You Press **Send Live**, The Pages Get A Safety Check And The Ready Pages Go From The `live` Folder To GitHub, And From There To Cloudflare.
 
-एडमिन पैनल सिर्फ इसी कंप्यूटर पर खुलता है। इंटरनेट पर उसका कोई पता नहीं है, इसलिए बाहर बैठा कोई आदमी उसे खोल नहीं सकता।
+The Admin Panel Opens Only On This Computer. It Has No Address On The Internet, So No Person Outside Can Open It.
 
-## फोल्डर
+## Folders
 
-| फोल्डर | क्या है | GitHub पर जाता है? |
+| Folder | What It Is | Goes To GitHub? |
 |---|---|---|
-| `content` | पोस्ट और नीति वाले पेज | नहीं |
-| `data` | लॉगिन, बैकअप, पुराने रूप, रिकॉर्ड | **कभी नहीं। किसी को न दें** |
-| `dist` | देखने के लिए बनी साइट | नहीं |
-| `live` | लाइव भेजने के लिए जाँची हुई साइट | हाँ, सिर्फ यही |
-| `src`, `admin`, `tools`, `tests`, `build.mjs` | कोड | नहीं |
-| `official-domains.json` | `.gov.in` के बाहर की जाँची हुई असली साइटें (IBPS, LIC, बिहार बोर्ड…) | नहीं |
-| `site.config.json` | नाम, पता, ईमेल। इसे एडमिन की **सेटिंग** से बदलें | नहीं |
+| `content` | Posts And Policy Pages | No |
+| `data` | Login, Backups, Old Versions, Records | **Never. Do Not Give It To Anyone** |
+| `dist` | The Site Built For Viewing | No |
+| `live` | The Checked Site That Is Sent Live | Yes, Only This |
+| `src`, `admin`, `tools`, `tests`, `build.mjs` | Code | No |
+| `official-domains.json` | Checked Official Sites Outside `.gov.in` (IBPS, LIC, Bihar Board…) | No |
+| `site.config.json` | Name, Address, E-Mail. Change It In **Settings** Of The Admin Panel | No |
 
-## ध्यान रखें
+## Keep In Mind
 
-- किसी के कहने पर `npm install …` न चलाएँ। इस साइट को किसी package की ज़रूरत नहीं है।
-- `dist` और `live` के अंदर हाथ से कुछ न बदलें, अगली बार बनाने पर मिट जाएगा।
-- Node.js का LTS रूप nodejs.org से लें और साल में दो-तीन बार अपडेट करें। बहुत पुराना हो तो पैनल और USB वाली कॉपी चलने से पहले यही बता देते हैं; पोस्ट सुरक्षित रहती हैं।
+- Do Not Run `npm install …` Because Someone Tells You To. This Site Needs No Packages.
+- Do Not Change Anything By Hand Inside `dist` And `live`. It Is Erased At The Next Build.
+- Take The LTS Version Of Node.js From nodejs.org And Update It Two Or Three Times A Year. If It Is Too Old, The Panel And The USB Copy Say So Before They Run. Your Posts Stay Safe.

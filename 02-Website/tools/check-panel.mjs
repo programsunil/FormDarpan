@@ -21,7 +21,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'),
     });
 /** How to get to a page: `tab` is the button in the head, `ready` what stands there when it can be measured. Some lie behind another one: `first` is waited for, then `then` runs in the page; `last` and `end` likewise afterwards. */
 const button = (word, from = '#app') => `[...document.querySelectorAll('${from} button')].find((b) => b.textContent.trim() === '${word}')`;
-const EDITOR = `const how = document.querySelector('main select[aria-label="कौन सी पोस्ट"]'); how.value = 'published'; how.onchange(); ${button('खोलें', 'main')}.click();`;
+const EDITOR = `const how = document.querySelector('main select[aria-label="Which posts"]'); how.value = 'published'; how.onchange(); ${button('Open', 'main')}.click();`;
 export const PAGES = {
   login: { ready: '.gate input[type=password]' },
   aaj: { tab: 'today', ready: 'main .counts' },
@@ -32,14 +32,14 @@ export const PAGES = {
     first: 'main tbody button',
     then: EDITOR,
     ready: 'main .side .fine,main .side .err',
-    last: `document.querySelector('main .side details').open = true; ${button('कचरे में डालें', 'main')}.click();`,
+    last: `document.querySelector('main .side details').open = true; ${button('Put in the trash', 'main')}.click();`,
     end: 'dialog[open]',
   },
   vacancies: { tab: 'vacancies', ready: 'main .vac tbody button' },
   bharti: {
     tab: 'vacancies',
     ready: 'main .vac tbody button',
-    last: `${button('बदलें', 'main')}.click();`,
+    last: `${button('Change', 'main')}.click();`,
     end: 'main .side .fine,main .side .err',
   },
   notices: { tab: 'notices', ready: 'main .box select' },
@@ -75,7 +75,7 @@ const fields = () =>
           ''
         ).trim(),
     )
-    .map((e) => `खाने का नाम नहीं: ${e.outerHTML.slice(0, 80)}`);
+    .map((e) => `box without a name: ${e.outerHTML.slice(0, 80)}`);
 /** What is squeezed makes no page wider: a button whose words do not fit, a field too narrow to read what is typed, a heading with more lines than words. */
 const tight = () => {
   const lines = (e) => {
@@ -96,7 +96,7 @@ const tight = () => {
   );
   return n.length
     ? [
-        `${n.length} नाम, खाने या बटन दबकर पढ़े नहीं जाते, जैसे "${(n[0].textContent || n[0].getAttribute('aria-label') || n[0].placeholder || n[0].outerHTML).trim().slice(0, 40)}"`,
+        `${n.length} names, boxes or buttons are squeezed and cannot be read, such as "${(n[0].textContent || n[0].getAttribute('aria-label') || n[0].placeholder || n[0].outerHTML).trim().slice(0, 40)}"`,
       ]
     : [];
 };
@@ -115,9 +115,9 @@ function fill(root) {
       createdOn: todayIST(),
       updatedOn: todayIST(),
       publishedOn: todayIST(),
-      tables: [{ title: 'पद', head: ['पद', 'संख्या'], rows: [['क्लर्क', '12']] }],
-      faq: [{ q: 'क्या?', a: 'यह।' }],
-      practice: [{ q: 'कौन?', options: ['क', 'ख'], answer: 0, why: 'क' }],
+      tables: [{ title: 'Post', head: ['Post', 'Number'], rows: [['Clerk', '12']] }],
+      faq: [{ q: 'What?', a: 'This.' }],
+      practice: [{ q: 'Who?', options: ['A', 'B'], answer: 0, why: 'A' }],
     });
   return [full, { ...full, slug: 'jaanch-draft', status: 'draft' }, { ...full, slug: 'jaanch-hati' }];
 }
@@ -131,9 +131,9 @@ export async function checkPanel({
   port = 44100 + (process.pid % 900),
   before = '',
 } = {}) {
-  if (!browser) throw Object.assign(new Error('Edge या Chrome नहीं मिला'), { code: 'NO_BROWSER' });
+  if (!browser) throw Object.assign(new Error('Edge or Chrome was not found'), { code: 'NO_BROWSER' });
   const odd = pages.filter((p) => !Object.hasOwn(PAGES, p));
-  if (odd.length) throw new Error(`यह पन्ना नहीं है: ${odd.join(', ')}। नाम ये हैं: ${Object.keys(PAGES).join(', ')}`);
+  if (odd.length) throw new Error(`There is no such page: ${odd.join(', ')}. The names are: ${Object.keys(PAGES).join(', ')}`);
   const undo = [],
     stop = () => {
       edge?.kill();
@@ -206,10 +206,10 @@ export async function checkPanel({
     });
     const ws = await new Promise((ok, no) => {
       let t = '';
-      const late = setTimeout(() => no(new Error('ब्राउज़र नहीं खुला')), 20000);
+      const late = setTimeout(() => no(new Error('the browser did not open')), 20000);
       over.then(() => {
         clearTimeout(late);
-        no(new Error('ब्राउज़र बंद हो गया'));
+        no(new Error('the browser was closed'));
       });
       edge.stderr.on('data', (d) => {
         t += d;
@@ -225,14 +225,14 @@ export async function checkPanel({
     );
     await new Promise((ok, no) => {
       c.onopen = ok;
-      c.onerror = () => no(new Error('ब्राउज़र से जुड़ाव नहीं हुआ'));
+      c.onerror = () => no(new Error('no connection to the browser'));
     });
     let id = 0,
       loaded = () => {},
       said = [];
     const wait = new Map();
     c.onclose = () => {
-      for (const [, no] of wait.values()) no(new Error('ब्राउज़र बंद हो गया'));
+      for (const [, no] of wait.values()) no(new Error('the browser was closed'));
       wait.clear();
     };
     c.onmessage = (m) => {
@@ -243,11 +243,11 @@ export async function checkPanel({
       } else if (j.method === 'Page.loadEventFired') loaded();
       else if (j.method === 'Page.javascriptDialogOpening') go('Page.handleJavaScriptDialog', { accept: true }).catch(() => {});
       else if (j.method === 'Runtime.exceptionThrown')
-        said.push('स्क्रिप्ट रुकी: ' + (j.params.exceptionDetails.exception?.description ?? j.params.exceptionDetails.text).split('\n')[0]);
+        said.push('script stopped: ' + (j.params.exceptionDetails.exception?.description ?? j.params.exceptionDetails.text).split('\n')[0]);
     };
     const go = (method, params = {}) =>
       new Promise((ok, no) => {
-        if (c.readyState !== 1) return no(new Error('ब्राउज़र बंद हो गया'));
+        if (c.readyState !== 1) return no(new Error('the browser was closed'));
         const k = ++id;
         wait.set(k, [ok, no]);
         c.send(JSON.stringify({ id: k, method, params }));
@@ -259,17 +259,20 @@ export async function checkPanel({
     const say = async (expression) => {
         const r = (await go('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result;
         if (r?.exceptionDetails)
-          throw new Error('पन्ने में गड़बड़ी: ' + (r.exceptionDetails.exception?.description ?? r.exceptionDetails.text).split('\n')[0]);
+          throw new Error('trouble in the page: ' + (r.exceptionDetails.exception?.description ?? r.exceptionDetails.text).split('\n')[0]);
         return r?.result?.value;
       },
       run = (f) => say(`(${f})()`);
     const till = async (css, what) => {
       for (let i = 0; i < 400; i++) {
-        if (await say(`!!document.querySelector(${JSON.stringify(css)})`)) return;
+        if (await say(`!!document.querySelector(${JSON.stringify(css)})`)) {
+          for (let j = 0; j < 20 && (await say('document.getAnimations().some((x) => x.playState === "running")')); j++) await pause(50); // a colour on its way is not the colour people read
+          return;
+        }
         await pause(50);
       }
       throw new Error(
-        `पन्ना तैयार नहीं हुआ: ${what}। वहाँ यह लिखा है: ${String(await say('document.body.innerText'))
+        `the page was not ready: ${what}. This is written there: ${String(await say('document.body.innerText'))
           .replace(/\s+/g, ' ')
           .slice(0, 300)}`,
       );
@@ -293,7 +296,7 @@ export async function checkPanel({
         ]);
         await go('Page.navigate', { url: origin + '/' });
         await ready;
-        await till('.gate,.tabs', 'पैनल');
+        await till('.gate,.tabs', 'panel');
       };
     const view = async (v) => {
       await go('Emulation.setDeviceMetricsOverride', { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.w < 900 });
@@ -318,7 +321,7 @@ export async function checkPanel({
       if (before) await say(before);
       await run(frame);
       const is = await run(opened);
-      if (!is.at.startsWith(origin + '/') || is.status !== 200) throw new Error('पैनल की जगह कुछ और खुला है: ' + is.at);
+      if (!is.at.startsWith(origin + '/') || is.status !== 200) throw new Error('something else is open instead of the panel: ' + is.at);
       const bad = [...(await run(wide)), ...(await run(tight)), ...(await run(fields))];
       if (v.deep) bad.push(...(await run(deep)));
       looked++;
@@ -336,11 +339,11 @@ export async function checkPanel({
             r = await run(reached);
           }
           if (r.end) {
-            if (!i) bad.push('कीबोर्ड कहीं नहीं पहुँचता');
+            if (!i) bad.push('the keyboard does not reach anything');
             break;
           }
-          if (r.hidden) bad.push(`कीबोर्ड यहाँ पहुँचा पर दिखा नहीं: ${r.id}`);
-          if (r.plain) bad.push(`कीबोर्ड का घेरा नहीं दिखता: ${r.id}`);
+          if (r.hidden) bad.push(`the keyboard reached this, but it is not seen: ${r.id}`);
+          if (r.plain) bad.push(`the ring of the keyboard is not seen: ${r.id}`);
         }
       bad.push(...said);
       said = [];
@@ -364,7 +367,7 @@ export async function checkPanel({
     await press('Tab', 9);
     await go('Input.insertText', { text: codes[0] });
     await press('Enter', 13);
-    await till('.tabs', 'लॉगिन के बाद का पन्ना');
+    await till('.tabs', 'the page after the login');
     for (const v of see) {
       await view(v);
       for (const page of pages.filter((p) => p !== 'login')) {
@@ -392,7 +395,7 @@ export async function checkPanel({
       try {
         await f();
       } catch (e) {
-        console.error('सफाई अधूरी रही: ' + e.message);
+        console.error('the cleaning up was not finished: ' + e.message);
       }
   }
 }
@@ -402,7 +405,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     shots = i >= 0 ? a.splice(i, 2)[1] : '';
   try {
     const r = await checkPanel({ shots, ...(a.length ? { pages: a } : {}) });
-    console.log(`${r.looked} बार पैनल के पन्ने देखे: फोन और कंप्यूटर की चौड़ाई, दुगने अक्षर, कीबोर्ड, रंग का अंतर, नाम और शीर्षक।`);
+    console.log(`Pages of the panel looked at ${r.looked} times: width of phone and computer, double letters, keyboard, colour contrast, names and headings.`);
     for (const x of r.out)
       console.log(
         `\n${x.page} (${x.view}):\n${x.bad
@@ -411,9 +414,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
           .join('\n')}`,
       );
     if (r.out.length) process.exitCode = 1;
-    else console.log('सब ठीक है।');
+    else console.log('Everything is fine.');
   } catch (e) {
-    console.error('जाँच पूरी नहीं हुई: ' + e.message);
+    console.error('the check was not finished: ' + e.message);
     process.exitCode = 1;
   }
 }

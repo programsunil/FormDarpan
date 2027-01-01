@@ -8,13 +8,13 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-title Poori Copy
+title Full Copy
 set "TO="
-set /p "TO=Pen drive ka folder yahan likhen, jaise E:\backup (khali = setting wala folder): "
+set /p "TO=Type the folder of the USB stick here, such as E:\backup (empty = the folder from the settings): "
 if defined TO set "TO=%TO:"=%"
 if defined TO (
-  node --import ./src/lib/black-window.mjs tools/full-copy.mjs "%TO%"
+  node tools/full-copy.mjs "%TO%"
 ) else (
-  node --import ./src/lib/black-window.mjs tools/full-copy.mjs
+  node tools/full-copy.mjs
 )
 pause

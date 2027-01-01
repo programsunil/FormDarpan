@@ -6,10 +6,10 @@
   "sample": false,
   "featured": false,
   "cancelled": false,
-  "title": "RRC SECR Sports Quota 2026-27: 46 पद, Last Date 18 जनवरी",
-  "titleHi": "दक्षिण पूर्व मध्य रेलवे, बिलासपुर में खिलाड़ियों के 46 पद (खेल कोटा)",
-  "shortTitle": "RRC SECR Sports Quota 2026-27 (46 पद)",
-  "org": "RRC South East Central Railway (दक्षिण पूर्व मध्य रेलवे), बिलासपुर",
+  "title": "RRC SECR Sports Quota 2026-27: 46 Posts, Last Date 18 January",
+  "subtitle": "46 posts for sportspersons in South East Central Railway, Bilaspur (sports quota)",
+  "shortTitle": "RRC SECR Sports Quota 2026-27 (46 Posts)",
+  "org": "Railway Recruitment Cell (RRC), South East Central Railway, Bilaspur",
   "advtNo": "RRC/SECR/02/2026",
   "state": "all-india",
   "quals": [
@@ -19,7 +19,7 @@
   ],
   "exam": "rrc-secr-sports-2026",
   "totalPosts": 46,
-  "summary": "यह भर्ती सिर्फ खिलाड़ियों के लिए है: 1 अप्रैल 2024 या उसके बाद की राष्ट्रीय या अंतरराष्ट्रीय स्तर की तय उपलब्धि का Certificate चाहिए। दक्षिण पूर्व मध्य रेलवे (बिलासपुर) में 14 खेलों के 46 पद हैं, 37 पुरुषों के और 9 महिलाओं के। उम्र 18 से 25 साल है, किसी वर्ग को छूट नहीं, और Online Form 18 जनवरी 2027 की रात 11:59 बजे तक भरा जाएगा।",
+  "summary": "This recruitment is only for sportspersons: you need a certificate of one of the fixed national or international level achievements, from 1 April 2024 or later. South East Central Railway (Bilaspur) has 46 posts in 14 sports, 37 for men and 9 for women. The age limit is 18 to 25 years with no relaxation for any category, and the online form can be filled until 11:59 pm on 18 January 2027.",
   "dates": {
     "applyStart": "2026-12-19",
     "applyEnd": "2027-01-18",
@@ -32,82 +32,82 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "Form शुरू होने का समय",
-      "text": "19 दिसंबर 2026, 00:00 बजे (यानी तारीख बदलते ही, आधी रात से)"
+      "label": "Opening time of the form",
+      "text": "19 December 2026, 00:00 (that is, from midnight, as soon as the date changes)"
     },
     {
-      "label": "Form बंद होने का समय",
-      "text": "18 जनवरी 2027, रात 11:59 बजे"
+      "label": "Closing time of the form",
+      "text": "18 January 2027, 11:59 pm"
     },
     {
-      "label": "Fee की Last Date",
-      "text": "Notice में अलग से नहीं दी गई। Fee इसी Online Form का हिस्सा है, इसलिए Form के साथ ही भरें"
+      "label": "Last Date of the fee",
+      "text": "Not given separately in the notice. The fee is a part of this same online form, so pay it along with the form"
     },
     {
-      "label": "उम्र किस दिन की गिनी जाएगी",
-      "text": "1 जनवरी 2027"
+      "label": "The day on which age is counted",
+      "text": "1 January 2027"
     },
     {
-      "label": "Qualification और खेल की उपलब्धि किस दिन तक पूरी हो",
-      "text": "जिस दिन आप Form जमा करें, उस दिन तक"
+      "label": "By which day the qualification and sports achievement must be complete",
+      "text": "By the day you submit the form"
     },
     {
-      "label": "खेल की उपलब्धि कब से गिनी जाएगी",
-      "text": "1 अप्रैल 2024 या उसके बाद हुई प्रतियोगिता"
+      "label": "From when a sports achievement is counted",
+      "text": "An event held on or after 1 April 2024"
     },
     {
-      "label": "Document Verification और Trial",
-      "text": "तारीख और जगह Notice में नहीं दी गई। Form बंद होने के बाद कम समय की सूचना पर बुलावा आ सकता है"
+      "label": "Document verification and trial",
+      "text": "The notice gives no date and place. After the form closes, you may be called at short notice"
     }
   ],
   "fees": [
     {
-      "label": "SC, ST, महिला, PwBD, Ex-Servicemen, Transgender, Minority और EBC",
-      "amount": "₹250 (Trial देने पर वापस, बैंक चार्ज काटकर)"
+      "label": "SC, ST, women, PwBD, Ex-Servicemen, Transgender, Minority and EBC",
+      "amount": "₹250 (returned if you attend the trial, less bank charge)"
     },
     {
-      "label": "बाकी सभी (OBC और EWS के पुरुष भी)",
-      "amount": "₹500 (Trial देने पर ₹400 वापस, बैंक चार्ज काटकर)"
+      "label": "All others (also OBC and EWS men)",
+      "amount": "₹500 (₹400 returned if you attend the trial, less bank charge)"
     }
   ],
-  "feeNote": "Fee सिर्फ Online: Debit Card, Credit Card या Internet Banking से। Transaction Charge आपका। वापसी सिर्फ Trial में आने वालों को मिलेगी। इसके लिए Call Letter के साथ मिले Form में बैंक की जानकारी भरकर Document Verification या Trial के समय दें; वह गलत या अधूरी हुई तो पैसा वापस नहीं होगा। EBC का मतलब यहाँ सालाना ₹50,000 से कम आमदनी वाला परिवार है। यह OBC, EWS या Bihar का अत्यंत पिछड़ा वर्ग नहीं है। रेलवे पद रद्द करे तो भी Fee वापस नहीं होगी।",
+  "feeNote": "The fee is paid only online: by debit card, credit card or internet banking. The transaction charge is yours. Only those who come to the trial get money back. For this, fill your bank details in the form that comes with the call letter and give it at document verification or the trial; if they are wrong or incomplete, the money is not returned. EBC here means a family with an income below ₹50,000 a year. It is not OBC, EWS or the Extremely Backward Class of Bihar. Even if the railway cancels the posts, the fee does not come back.",
   "age": {
     "asOn": "2027-01-01",
     "maxOn": "",
     "min": 18,
     "max": 25,
-    "note": "जन्म 2 जनवरी 2002 से 1 जनवरी 2009 के बीच हो (दोनों दिन शामिल)। Notice में साफ लिखा है कि किसी भी वर्ग को कम से कम या ज़्यादा से ज़्यादा उम्र में छूट नहीं है। Form में वही जन्मतिथि भरें जो 10th के Certificate में है। बाद में इसे बदलने की अर्ज़ी नहीं मानी जाएगी, और फर्क निकला तो उम्मीदवारी रद्द होगी।"
+    "note": "You must be born between 2 January 2002 and 1 January 2009 (both days included). The notice clearly says that no category gets any relaxation in the minimum or maximum age. Fill in the form the same date of birth as in your 10th certificate. A later request to change it is not accepted, and if a difference is found, the candidature is cancelled."
   },
   "tables": [
     {
-      "title": "Level के हिसाब से पद, Qualification और पास होने के अंक",
+      "title": "Posts, qualification and pass marks by level",
       "head": [
-        "Level (7वाँ वेतन आयोग)",
-        "पद",
-        "कम से कम Qualification",
-        "100 में कम से कम अंक"
+        "Level (7th Pay Commission)",
+        "Posts",
+        "Minimum qualification",
+        "Minimum marks out of 100"
       ],
       "rows": [
         [
           "Level 5/4 (Group C)",
           "5",
-          "किसी भी विषय में Graduate",
+          "Graduate in any subject",
           "70"
         ],
         [
           "Level 3/2 (Group C)",
           "16",
-          "12th पास; या 10th + Act Apprentice का पूरा Course; या 10th + ITI (NCVT/SCVT); या सिर्फ 10th (तब Technician-III पद और 3 साल की Training)",
+          "12th pass; or 10th + the full Act Apprentice course; or 10th + ITI (NCVT/SCVT); or only 10th (then the post is Technician-III with 3 years of training)",
           "65"
         ],
         [
           "Level 1 (Group D)",
           "25",
-          "10th पास, या ITI, या बराबर की पढ़ाई, या NCVT का National Apprenticeship Certificate (NAC)",
+          "10th pass, or ITI, or equivalent study, or the National Apprenticeship Certificate (NAC) of NCVT",
           "60"
         ],
         [
-          "कुल",
+          "Total",
           "46",
           "",
           ""
@@ -115,40 +115,40 @@
       ]
     },
     {
-      "title": "Level 5/4 के 5 पद",
+      "title": "5 posts of Level 5/4",
       "head": [
-        "खेल",
-        "पुरुष / महिला",
-        "Event या Position",
-        "पद"
+        "Sport",
+        "Men / women",
+        "Event or position",
+        "Posts"
       ],
       "rows": [
         [
           "Archery",
-          "पुरुष",
+          "Men",
           "Compound",
           "2"
         ],
         [
           "Athletics",
-          "महिला",
+          "Women",
           "20 KM Race Walk",
           "1"
         ],
         [
           "Boxing",
-          "पुरुष",
+          "Men",
           "47-50 kg",
           "1"
         ],
         [
           "Kabaddi",
-          "पुरुष",
+          "Men",
           "Left Corner",
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "",
           "",
           "5"
@@ -156,100 +156,100 @@
       ]
     },
     {
-      "title": "Level 3/2 के 16 पद",
+      "title": "16 posts of Level 3/2",
       "head": [
-        "खेल",
-        "पुरुष / महिला",
-        "Event या Position",
-        "पद"
+        "Sport",
+        "Men / women",
+        "Event or position",
+        "Posts"
       ],
       "rows": [
         [
           "Basketball",
-          "पुरुष",
+          "Men",
           "Post",
           "1"
         ],
         [
           "Basketball",
-          "पुरुष",
+          "Men",
           "Forward",
           "1"
         ],
         [
           "Boxing",
-          "पुरुष",
+          "Men",
           "60-65 kg",
           "1"
         ],
         [
           "Boxing",
-          "महिला",
+          "Women",
           "81+ kg",
           "1"
         ],
         [
           "Cricket",
-          "पुरुष",
+          "Men",
           "Wicket Keeper Batsman",
           "1"
         ],
         [
           "Cricket",
-          "पुरुष",
+          "Men",
           "Batting All Rounder",
           "1"
         ],
         [
           "Cross Country",
-          "पुरुष",
+          "Men",
           "-",
           "1"
         ],
         [
           "Cross Country",
-          "महिला",
+          "Women",
           "-",
           "1"
         ],
         [
           "Hockey",
-          "पुरुष",
+          "Men",
           "Goal Keeper",
           "1"
         ],
         [
           "Football",
-          "पुरुष",
+          "Men",
           "Striker",
           "2"
         ],
         [
           "Volleyball",
-          "पुरुष",
+          "Men",
           "Mid Blocker",
           "1"
         ],
         [
           "Volleyball",
-          "पुरुष",
+          "Men",
           "Outside Attacker",
           "2"
         ],
         [
           "Swimming",
-          "पुरुष",
-          "200-400 मीटर Free Style",
+          "Men",
+          "200-400 metre Free Style",
           "1"
         ],
         [
           "Swimming",
-          "पुरुष",
-          "200 मीटर Butterfly",
+          "Men",
+          "200 metre Butterfly",
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "",
           "",
           "16"
@@ -257,148 +257,148 @@
       ]
     },
     {
-      "title": "Level 1 के 25 पद",
+      "title": "25 posts of Level 1",
       "head": [
-        "खेल",
-        "पुरुष / महिला",
-        "Event या Position",
-        "पद"
+        "Sport",
+        "Men / women",
+        "Event or position",
+        "Posts"
       ],
       "rows": [
         [
           "Athletics",
-          "महिला",
-          "400 मीटर Hurdle",
+          "Women",
+          "400 metre Hurdle",
           "1"
         ],
         [
           "Badminton",
-          "महिला",
+          "Women",
           "-",
           "2"
         ],
         [
           "Basketball",
-          "पुरुष",
+          "Men",
           "All Rounder",
           "1"
         ],
         [
           "Cricket",
-          "पुरुष",
+          "Men",
           "Right Arm Off Spinner",
           "1"
         ],
         [
           "Hockey",
-          "पुरुष",
+          "Men",
           "Centre Half",
           "1"
         ],
         [
           "Hockey",
-          "पुरुष",
+          "Men",
           "Forward Left",
           "1"
         ],
         [
           "Hockey",
-          "पुरुष",
+          "Men",
           "Forward Center",
           "1"
         ],
         [
           "Hockey",
-          "पुरुष",
+          "Men",
           "Forward Right",
           "1"
         ],
         [
           "Kabaddi",
-          "पुरुष",
+          "Men",
           "Right Corner",
           "1"
         ],
         [
           "Kabaddi",
-          "पुरुष",
+          "Men",
           "Right Cover",
           "1"
         ],
         [
           "Football",
-          "पुरुष",
+          "Men",
           "Defender",
           "2"
         ],
         [
           "Football",
-          "पुरुष",
+          "Men",
           "Midfielder",
           "1"
         ],
         [
           "Volleyball",
-          "पुरुष",
+          "Men",
           "Setter",
           "1"
         ],
         [
           "Weightlifting",
-          "महिला",
+          "Women",
           "69 kg",
           "1"
         ],
         [
           "Weightlifting",
-          "महिला",
+          "Women",
           "77 kg",
           "1"
         ],
         [
           "Weightlifting",
-          "महिला",
+          "Women",
           "86+ kg",
           "1"
         ],
         [
           "Swimming",
-          "पुरुष",
-          "200-400 मीटर Individual Medley",
+          "Men",
+          "200-400 metre Individual Medley",
           "1"
         ],
         [
           "Handball",
-          "पुरुष",
+          "Men",
           "Goal Keeper",
           "1"
         ],
         [
           "Handball",
-          "पुरुष",
+          "Men",
           "All Rounder",
           "2"
         ],
         [
           "Handball",
-          "पुरुष",
+          "Men",
           "Right Wing",
           "1"
         ],
         [
           "Handball",
-          "पुरुष",
+          "Men",
           "Left Wing",
           "1"
         ],
         [
           "Handball",
-          "पुरुष",
+          "Men",
           "Centre Back / Pivot",
           "1"
         ],
         [
-          "कुल",
+          "Total",
           "",
           "",
           "25"
@@ -406,63 +406,63 @@
       ]
     },
     {
-      "title": "खेल में कम से कम कितनी उपलब्धि चाहिए (अपने Level की कोई एक)",
+      "title": "Minimum sports achievement you need (any one for your level)",
       "head": [
         "Level",
-        "इनमें से कोई एक"
+        "Any one of these"
       ],
       "rows": [
         [
           "Level 5/4",
-          "Olympic Games (Senior) में देश की ओर से खेले हों"
+          "Played for the country in the Olympic Games (Senior)"
         ],
         [
           "Level 5/4",
-          "Category B की किसी प्रतियोगिता में कम से कम तीसरा स्थान"
+          "At least third place in an event of Category B"
         ],
         [
           "Level 3/2",
-          "Category B की किसी प्रतियोगिता में देश की ओर से खेले हों"
+          "Played for the country in an event of Category B"
         ],
         [
           "Level 3/2",
-          "Category C की किसी प्रतियोगिता में कम से कम तीसरा स्थान"
+          "At least third place in an event of Category C"
         ],
         [
           "Level 3/2",
-          "Senior, Youth या Junior National Championship में कम से कम तीसरा स्थान"
+          "At least third place in a Senior, Youth or Junior National Championship"
         ],
         [
           "Level 3/2",
-          "Indian Olympic Association के National Games में कम से कम तीसरा स्थान"
+          "At least third place in the National Games of the Indian Olympic Association"
         ],
         [
           "Level 3/2",
-          "Association of Indian Universities की All India Inter University Championship में कम से कम तीसरा स्थान"
+          "At least third place in the All India Inter University Championship of the Association of Indian Universities"
         ],
         [
           "Level 3/2",
-          "Federation Cup Championship (Senior) में पहला स्थान"
+          "First place in the Federation Cup Championship (Senior)"
         ],
         [
           "Level 1",
-          "Category C की किसी प्रतियोगिता में देश की ओर से खेले हों"
+          "Played for the country in an event of Category C"
         ],
         [
           "Level 1",
-          "Federation Cup Championship (Senior) में कम से कम तीसरा स्थान"
+          "At least third place in the Federation Cup Championship (Senior)"
         ],
         [
           "Level 1",
-          "राज्य (या बराबर की Unit) की ओर से खेले हों और Senior National Championship में कम से कम 8वाँ स्थान हो। Marathon और Cross Country में यह नियम नहीं चलेगा"
+          "Played for a state (or equal unit) with at least 8th place in the Senior National Championship. This rule is not for Marathon and Cross Country"
         ]
       ]
     },
     {
-      "title": "Category A, B और C में कौन सी प्रतियोगिता है",
+      "title": "Which events are in Category A, B and C",
       "head": [
         "Category",
-        "प्रतियोगिता"
+        "Event"
       ],
       "rows": [
         [
@@ -480,125 +480,125 @@
       ]
     },
     {
-      "title": "इन खेलों में ऊपर के नियम के साथ यह भी चलेगा",
+      "title": "In these sports this is also accepted along with the rule above",
       "head": [
-        "खेल",
+        "Sport",
         "Level",
-        "क्या माना जाएगा"
+        "What is accepted"
       ],
       "rows": [
         [
           "Athletics",
           "Level 5/4",
-          "Open National Championships (Senior), Inter State Athletics Championships (Senior) और Asian Championships (Senior) का Gold Medal"
+          "Gold medal of the Open National Championships (Senior), Inter State Athletics Championships (Senior) and Asian Championships (Senior)"
         ],
         [
           "Athletics",
           "Level 2 (Grade Pay ₹1,900)",
-          "National Inter State Senior Athletics Championships का Medal"
+          "Medal of the National Inter State Senior Athletics Championships"
         ],
         [
           "Badminton",
           "Level 1",
-          "अभी की Annual All India Ranking (Senior): Singles में 30वें स्थान तक, Doubles में 6वें स्थान तक"
+          "Present Annual All India Ranking (Senior): up to 30th place in singles, up to 6th place in doubles"
         ],
         [
-          "Cricket (पुरुष)",
+          "Cricket (men)",
           "Level 3/2",
-          "Senior, U-23 या U-19 में: All India Inter State Group Championships का Quarter Final (Plate Group छोड़कर); या All India Inter-Zonal Championships में खेलना; या Challenger Trophy में खेलना"
+          "In Senior, U-23 or U-19: Quarter Final of the All India Inter State Group Championships (except Plate Group); or playing in the All India Inter-Zonal Championships; or playing in the Challenger Trophy"
         ],
         [
-          "Cricket (पुरुष)",
+          "Cricket (men)",
           "Level 1",
-          "Senior, U-23 या U-19 All India Inter State Championships का Pre-Quarter Final (Plate Group छोड़कर)"
+          "Pre-Quarter Final of the Senior, U-23 or U-19 All India Inter State Championships (except Plate Group)"
         ],
         [
-          "Hockey (पुरुष)",
+          "Hockey (men)",
           "Level 3/2",
-          "चार या ज़्यादा देशों वाले International Tournament (Senior/Junior) में खेलना; या Senior National Championship का Semi Final"
+          "Playing in an international tournament (Senior/Junior) of four or more countries; or Semi Final of the Senior National Championship"
         ]
       ]
     },
     {
-      "title": "कौन सी Junior National Championship मानी जाएगी",
+      "title": "Which Junior National Championship is accepted",
       "head": [
-        "खेल",
-        "उम्र वर्ग",
-        "प्रतियोगिता"
+        "Sport",
+        "Age group",
+        "Event"
       ],
       "rows": [
         [
-          "Archery (पुरुष)",
+          "Archery (men)",
           "Under-19",
           "Junior National Archery Championship"
         ],
         [
-          "Athletics (पुरुष, महिला)",
+          "Athletics (men, women)",
           "Under-20",
           "Junior National Athletics Championship"
         ],
         [
-          "Badminton (महिला)",
+          "Badminton (women)",
           "Under-19",
           "Junior National Badminton Championship"
         ],
         [
-          "Basketball (पुरुष)",
+          "Basketball (men)",
           "Under-18",
           "Junior National Basketball Championship"
         ],
         [
-          "Boxing (पुरुष, महिला)",
+          "Boxing (men, women)",
           "Under-17",
           "Junior National Boxing Championship"
         ],
         [
-          "Cricket (पुरुष)",
+          "Cricket (men)",
           "Under-23",
           "Col. C. K. Nayudu Trophy"
         ],
         [
-          "Cricket (पुरुष)",
+          "Cricket (men)",
           "Under-19",
           "Cooch Behar Trophy, Vinoo Mankad Trophy"
         ],
         [
-          "Cross Country (पुरुष, महिला)",
+          "Cross Country (men, women)",
           "Under-20",
           "Junior National Cross Country Championship"
         ],
         [
-          "Football (पुरुष)",
+          "Football (men)",
           "Under-19",
           "Junior National Football Championship"
         ],
         [
-          "Handball (पुरुष)",
+          "Handball (men)",
           "Under-19",
           "Junior National Handball Championship"
         ],
         [
-          "Hockey (पुरुष)",
+          "Hockey (men)",
           "Under-21",
           "Junior National Hockey Championship"
         ],
         [
-          "Kabaddi (पुरुष)",
+          "Kabaddi (men)",
           "Under-20",
           "Junior National Kabaddi Championship"
         ],
         [
-          "Swimming (पुरुष)",
+          "Swimming (men)",
           "Under-17 (Group-I)",
           "Junior National Aquatics Championship"
         ],
         [
-          "Volleyball (पुरुष)",
+          "Volleyball (men)",
           "Under-19",
           "Junior National Volleyball Championship"
         ],
         [
-          "Weightlifting (महिला)",
+          "Weightlifting (women)",
           "Under-20",
           "Junior National Weight Lifting Championship"
         ]
@@ -606,140 +606,119 @@
     }
   ],
   "selection": [
-    "इस भर्ती में लिखित Exam या Interview की बात Notice में नहीं है। चयन खेल के Trial, खेल की उपलब्धि और पढ़ाई के अंकों से होगा, कुल 100 अंक।",
-    "Call Letter डाक से नहीं आएगा। Trial से पहले secr.indianrailways.gov.in पर आएगा और वहीं से Download करना है।",
-    "Document Verification: Trial से पहले असली कागज़ देखे जाएँगे। जन्मतिथि, Qualification और खेल की उपलब्धि के असली Certificate न दिखाने पर Trial में शामिल नहीं होने देंगे।",
-    "Trial, 40 अंक: 25 या ज़्यादा अंक पर Fit, 25 से कम पर Unfit। Unfit होने पर आगे कोई अंक नहीं मिलेगा और वहीं बाहर हो जाएँगे। Trial की Video बनेगी।",
-    "खेल की उपलब्धि, 50 अंक: सिर्फ Trial में Fit लोगों को मिलेंगे। किस उपलब्धि पर कितने अंक, यह Notice में नहीं दिया गया।",
-    "पढ़ाई, 10 अंक: पद के लिए कम से कम वाली Qualification पर 6 अंक, उससे ऊँची Qualification पर ज़्यादा।",
-    "100 में से कम से कम अंक: Level 5/4 में 70, Level 3/2 में 65, Level 1 में 60।",
-    "Merit List से चयन होगा। दो लोगों के अंक बराबर हों तो कम उम्र वाले को पहले रखेंगे।",
-    "आखिर में रेलवे का Medical, Certificate की जाँच और चाल-चलन की जाँच। इन सबमें सही निकलने पर ही नियुक्ति होगी।"
+    "The notice mentions no written exam or interview for this recruitment. Selection is by the sports trial, sports achievement and marks for education, 100 marks in all.",
+    "The call letter will not come by post. It will come on secr.indianrailways.gov.in before the trial, and you have to download it there.",
+    "Document verification: the original papers are checked before the trial. If you do not show the original certificates of date of birth, qualification and sports achievement, you will not be allowed in the trial.",
+    "Trial, 40 marks: with 25 or more marks you are Fit, below 25 you are Unfit. If you are Unfit you get no further marks and are out at that point. A video of the trial is made.",
+    "Sports achievement, 50 marks: only for people found Fit in the trial. The notice does not give how many marks each achievement gets.",
+    "Education, 10 marks: 6 marks for the minimum qualification of the post, more for a higher qualification.",
+    "Minimum marks out of 100: 70 for Level 5/4, 65 for Level 3/2, 60 for Level 1.",
+    "Selection is from the merit list. If two people have equal marks, the younger one is placed first.",
+    "At the end there is a railway medical, a check of certificates and a check of conduct. You are appointed only if all of these are fine."
   ],
   "howTo": [
-    "पहले ऊपर की Table में अपना खेल, पुरुष या महिला, और अपना Event या Position देखें। फिर अपने Level की उपलब्धि और Qualification मिलाएँ। तीनों मिलें तभी Fee भरें।",
-    "secr.indianrailways.gov.in खोलें और \"Offerings\", फिर \"Recruitments\", फिर \"RRC Bilaspur\", फिर \"Sports Quota\" पर जाएँ। वहाँ \"Link for Apply Online Application for Sports Quota (Open Advertisement) 2026-27\" दबाएँ। Form iroams.com पर खुलता है, यह Link रेलवे के इसी Page पर दिया है।",
-    "\"New User Registration\" दबाएँ। नाम, मोबाइल नंबर, ईमेल, पहचान पत्र और जन्मतिथि भरें। Aadhaar का 12 अंकों वाला नंबर दें; Aadhaar बनने को दिया है पर मिला नहीं तो 28 अंकों वाला Enrolment ID। Form में Voter ID और Passport के विकल्प भी दिखते हैं, पर Notice में वे सिर्फ जम्मू-कश्मीर, मेघालय और असम वालों के लिए हैं। जो पहचान पत्र यहाँ भरेंगे, उसका असली कागज़ Trial के समय दिखाना होगा।",
-    "Registration Number लिखकर रखें। दोबारा Form खोलने के लिए \"Existing User Login\" है। मोबाइल नंबर और ईमेल पूरी भर्ती तक चालू रखें, सूचना SMS और ईमेल से ही आएगी। Spam वाला Folder भी देखते रहें।",
-    "नाम, पिता का नाम और जन्मतिथि ठीक वैसे ही लिखें जैसे 10th और खेल के Certificate में हैं। नाम बदला है तो बदला हुआ नाम भरें और Gazette Notification या दूसरा कानूनी कागज़ साथ रखें।",
-    "रंगीन Photo Upload करें: 3.5 cm x 3.5 cm, 3 महीने से पुरानी नहीं, चेहरा सामने से साफ, बिना टोपी और धूप के चश्मे के। इसी Photo की 2 और कॉपी संभालकर रखें।",
-    "Signature Upload करें: 3.5 cm x 2.5 cm, सफेद कागज़ पर काली स्याही से, चलती लिखावट में। Capital Letters या अलग-अलग अक्षरों वाला Signature हो तो Form रद्द होगा। Photo और Signature कितने KB के हों, यह Notice में नहीं दिया गया।",
-    "Qualification, जन्मतिथि और खेल के Certificate पर खुद Signature करके साफ Scan Upload करें। जाति, आमदनी या Minority वाला कागज़ लगता है तो वह भी इसी समय दें।",
-    "सब कुछ दोबारा जाँचकर Online Fee भरें। Fee भरने के बाद Form में कोई सुधार नहीं होगा।",
-    "Fee की e-Receipt और Form का Print निकालकर रखें, Document Verification और Trial में लगेगा। RRC को डाक से कुछ नहीं भेजना है। दूसरे खेल के लिए अलग Form और अलग Fee लगेगी।"
+    "First see your sport, men or women, and your event or position in the table above. Then match the achievement and qualification for your level. Pay the fee only if all three match.",
+    "Open secr.indianrailways.gov.in and go to \"Offerings\", then \"Recruitments\", then \"RRC Bilaspur\", then \"Sports Quota\". There press \"Link for Apply Online Application for Sports Quota (Open Advertisement) 2026-27\". The form opens on iroams.com; this link is given on this same page of the railway.",
+    "Press \"New User Registration\". Fill in name, mobile number, email, identity card and date of birth. Give the 12-digit Aadhaar number; if you have applied for Aadhaar but have not got it, give the 28-digit Enrolment ID. The form also shows Voter ID and Passport as options, but in the notice they are only for people of Jammu and Kashmir, Meghalaya and Assam. You must show the original of the identity card that you fill in here at the time of the trial.",
+    "Write down the Registration Number and keep it. To open the form again there is \"Existing User Login\". Keep the mobile number and email working for the whole recruitment, because information comes only by SMS and email. Look in the Spam folder too.",
+    "Write your name, father's name and date of birth exactly as in the 10th and sports certificates. If your name has changed, fill in the changed name and keep the Gazette Notification or another legal paper with you.",
+    "Upload a colour photo: 3.5 cm x 3.5 cm, not older than 3 months, face clear from the front, without cap or sunglasses. Keep 2 more copies of this same photo safe.",
+    "Upload your signature: 3.5 cm x 2.5 cm, in black ink on white paper, in running handwriting. If the signature is in capital letters or separate letters, the form is cancelled. The notice does not say how many KB the photo and signature must be.",
+    "Sign your certificates of qualification, date of birth and sports yourself and upload clear scans. If you need a caste, income or minority paper, give it at this same time too.",
+    "Check everything again and pay the online fee. No correction can be made in the form after you pay.",
+    "Print the e-Receipt of the fee and the form and keep them; they are needed for document verification and the trial. Nothing has to be sent to RRC by post. Another sport needs a separate form and a separate fee."
   ],
   "documents": [
-    "कम से कम वाली Qualification की Marksheet या Certificate। उससे ऊँची पढ़ाई हो तो Graduation या Post Graduation का Certificate Trial के समय दिखाएँ",
-    "खेल की उपलब्धि का Certificate, 1 अप्रैल 2024 या उसके बाद हुई प्रतियोगिता का। टीम वाले खेल में उस पर पूरा नाम, जन्मतिथि, पिता या माता का नाम और मैदान में सच में खेलने की बात लिखी हो",
-    "जन्मतिथि के लिए 10th का Certificate या Marksheet, या जन्मतिथि वाला School Leaving Certificate। Notice में एक जगह Birth Certificate भी लिखा है",
-    "SC/ST: तहसीलदार या उससे ऊपर के अधिकारी का जाति Certificate, Annexure C के Format में",
-    "OBC: Central Govt वाले Format (Annexure D) में Non-Creamy Layer Certificate, और Document Verification के लिए Annexure E की घोषणा",
-    "Minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi): Form के साथ Annexure A की घोषणा, और Document Verification में Non-Judicial Stamp Paper पर Affidavit। Affidavit न देने पर उम्मीदवारी रद्द होगी",
-    "EBC: ₹50,000 से कम सालाना आमदनी का Income Certificate, Annexure B के Format में, Form की Last Date से पहले का, पर बहुत पुराना नहीं। BPL Card और रेलवे का Izzat MST भी Notice की सूची में हैं। असली कॉपी Document Verification में",
-    "रंगीन Photo और Signature; Trial के लिए 4 Passport Size Photo",
-    "असली Aadhaar या वही पहचान पत्र जो Registration में भरा है",
-    "सरकारी विभाग, रेलवे या PSU में काम करते हैं तो विभाग का No Objection Certificate (NOC), Document Verification के दिन। न होने पर Trial नहीं दे पाएँगे",
-    "सभी कागज़ों की Photocopy, खुद Signature करके। Hindi या English के अलावा किसी भाषा में हों तो सत्यापित अनुवाद"
+    "Marksheet or certificate of the minimum qualification. If you have studied further, show the Graduation or Post Graduation certificate at the time of the trial",
+    "Certificate of the sports achievement, from an event held on or after 1 April 2024. In a team sport it must have the full name, date of birth, name of father or mother and a line that you really played on the field",
+    "For the date of birth, the 10th certificate or marksheet, or a School Leaving Certificate with the date of birth. In one place the notice also names the Birth Certificate",
+    "SC/ST: caste certificate from a Tehsildar or a higher officer, in the format of Annexure C",
+    "OBC: Non-Creamy Layer certificate in the Central Govt format (Annexure D), and the declaration in Annexure E for document verification",
+    "Minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi): the declaration in Annexure A with the form, and an affidavit on non-judicial stamp paper at document verification. If you do not give the affidavit, the candidature is cancelled",
+    "EBC: Income Certificate for an income below ₹50,000 a year, in the format of Annexure B, from before the last date of the form, but not very old. BPL card and the Izzat MST of the railway are also in the list of the notice. The original at document verification",
+    "Colour photo and signature; 4 passport-size photos for the trial",
+    "Original Aadhaar or the same identity card that you filled in at registration",
+    "If you work in a government department, the railway or a PSU, a No Objection Certificate (NOC) of the department on the day of document verification. Without it you cannot take the trial",
+    "Photocopies of all papers, signed by yourself. If they are in any language other than Hindi or English, an attested translation"
   ],
-  "body": "## पहले यह समझ लें\n- यह आम भर्ती नहीं है। सिर्फ 10th, 12th या Graduation से काम नहीं चलेगा, साथ में ऊपर लिखे स्तर की खेल उपलब्धि ज़रूरी है।\n- हर पद एक तय Event, वज़न वर्ग या Position का है। जैसे Kabaddi में सिर्फ Left Corner, Right Corner और Right Cover के पद हैं।\n- SC, ST, OBC या EWS के लिए कोई पद आरक्षित नहीं है। Qualification और उम्र में भी छूट नहीं है।\n- पदों की संख्या अंतिम नहीं है। Notice के अनुसार यह घट सकती है, शून्य भी हो सकती है, और रेलवे भर्ती रद्द भी कर सकता है।\n\n## Qualification की शर्तें\n- जिनका Final Result अभी नहीं आया, चाहे पढ़ाई का हो या खेल का, वे Form नहीं भर सकते।\n- Engineering का Diploma ITI की जगह नहीं माना जाएगा।\n- Level 3/2 में सिर्फ 10th वालों को Technician-III के पद पर रखा जा सकता है। उनकी Training 3 साल की होगी, उसी Trade का ITI हो तो 6 महीने की।\n- Clerk-cum-Typist बनने पर 4 साल के अंदर Typing Test पास करना होगा: English में 30 या Hindi में 25 शब्द प्रति मिनट। तब तक नियुक्ति अस्थायी रहेगी।\n\n## Level बदलने के नियम\n- Level 5/4 के लिए सही खिलाड़ी न मिला तो वह पद उसी खेल में Level 3/2 का किया जा सकता है। इसलिए Level 3/2 की उपलब्धि वाले खिलाड़ी भी Archery, Race Walk, Boxing और Kabaddi के उन पदों पर Form भर सकते हैं। उनका चयन तभी होगा जब रेलवे पद को नीचे के Level में बदले।\n- ऊँचे Level की उपलब्धि वाला खिलाड़ी नीचे के Level का Form भी भर सकता है। जैसे Junior National में तीसरा स्थान (Level 3/2 की उपलब्धि) हो तो Handball के Level 1 वाले पद पर। पर नौकरी उसी नीचे के Level पर मिलेगी। उसे लिखकर देना होगा कि पुरानी उपलब्धि के आधार पर बाद में ऊँचा वेतन नहीं माँगेगा।\n\n## कौन सा खेल Certificate चलेगा\n- प्रतियोगिता मान्यता वाले खेल संघ की हो, जिसे Railway Sports Promotion Board और खेल मंत्रालय (Ministry of Youth Affairs and Sports) दोनों मानते हों।\n- National Championship का Certificate उसी संघ का चलेगा जिसे उस समय खेल मंत्रालय की मान्यता थी।\n- अंतरराष्ट्रीय उपलब्धि तभी गिनी जाएगी जब भारत सरकार या Sports Authority of India की मंज़ूरी से खेले हों।\n- ग्रामीण खेल, मेले या त्योहार वाले खेल और ऐसी दूसरी प्रतियोगिताएँ नहीं गिनी जाएँगी।\n- Volleyball: Volleyball Federation of India या उसकी इकाइयों के 28 अक्टूबर 2025 तक के और 21 अप्रैल 2026 के बाद के Certificate नहीं चलेंगे। 29 अक्टूबर 2025 से 21 अप्रैल 2026 के बीच की National Volleyball Championship के चलेंगे। Association of Indian Universities और International Federation के Certificate भी चलेंगे।\n- Boxing: अंतरराष्ट्रीय प्रतियोगिता में \"Youth\" वर्ग की उपलब्धि \"Junior\" की जगह मानी जाएगी।\n- Weightlifting: 1 अगस्त 2026 से वज़न वर्ग बदले हैं। Senior वर्ग का पुराना Certificate ऐसे मिलाया जाएगा। 69 kg के पद के लिए: 22 सितंबर 2025 से अब तक का 69 kg, उससे पहले का 64 से 71 kg। 77 kg के लिए: 77 kg, पहले का 71 से 76 kg। 86+ kg के लिए: 86+ kg, पहले का 81, 87 या 87+ kg। Youth वर्ग की Table Notice के Page 2 पर है।\n\n## Trial के दिन\n- Trial 2 से 3 दिन चल सकता है। रहने, खाने और आने-जाने का खर्च आपका है, रेलवे कोई TA/DA नहीं देगा।\n- खेल की अपनी Kit साथ लाएँ।\n- Trial की जगह बदलने की माँग नहीं मानी जाएगी। चोट लगे तो रेलवे ज़िम्मेदार नहीं होगा।\n\n## वेतन, Bond और नौकरी की शर्तें\n- शुरू में उस Level का सबसे कम मूल वेतन और भत्ते मिलेंगे। Notice में रकम नहीं दी गई, सिर्फ पुराना Grade Pay लिखा है: Level 5 में ₹2,800, Level 4 में ₹2,400, Level 3 में ₹2,000, Level 2 में ₹1,900 और Level 1 में ₹1,800। Training के समय सिर्फ Stipend मिलेगा।\n- 5 साल का Service Bond नियुक्ति के समय भरना होगा। Bond तोड़ने पर कितना पैसा लगेगा, यह Notice में नहीं दिया गया।\n- 2 साल का Probation। खेल ठीक न रहा तो यह 2 साल तक और बढ़ सकता है, और उसके बाद नौकरी जा भी सकती है।\n- ज़रूरत होने पर Security Deposit और Indemnity Bond भी देना पड़ सकता है।\n- नौकरी दक्षिण पूर्व मध्य रेलवे में कहीं भी लग सकती है। दूसरे रेलवे में Transfer का अधिकार नहीं होगा।\n- चुने गए पुरुषों को रेलवे की Territorial Army वाली Unit में सेवा देनी पड़ सकती है।\n\n## कौन Form न भरे\n- जिन्हें RRB या RRC ने अभी रोक रखा है (Debarred), या जो किसी सरकारी नौकरी से बर्खास्त हुए हैं।\n- जिन पर NADA या WADA का Doping मामला चल रहा है। हर उम्मीदवार को घोषणा देनी है कि ऐसा कोई मामला नहीं है।\n\n## मदद चाहिए तो\n- Form की Website के \"Contact Us\" Page पर Helpline 8121584411 दी है, सुबह 9 से शाम 6 बजे तक, रविवार और सरकारी छुट्टी छोड़कर। मदद का ईमेल Notice और Website पर अलग-अलग छपा है, इसलिए पहले फोन से पूछना ठीक रहेगा।\n- Hindi और English Notice में फर्क लगे तो English वाला माना जाएगा।\n",
-  "en": {
-    "title": "RRC SECR Sports Quota Recruitment 2026-27: 46 posts for sportspersons, last date 18 January 2027",
-    "org": "Railway Recruitment Cell (RRC), South East Central Railway, Bilaspur",
-    "lead": "This recruitment is only for sportspersons: you need a certificate of one of the fixed national or international level achievements, from an event on or after 1 April 2024. South East Central Railway (Bilaspur) has 46 posts in 14 sports, 37 for men and 9 for women. The age limit is 18 to 25 years with no relaxation for any category, and the online form can be filled until 11:59 pm on 18 January 2027.",
-    "points": [
-      "Level 5/4 has 5 posts, Level 3/2 has 16 and Level 1 has 25, in archery, athletics, badminton, basketball, boxing, cricket, cross country, football, handball, hockey, kabaddi, swimming, volleyball and weightlifting. Every post is for one fixed event, weight class or position: see the tables. No post is reserved for SC, ST, OBC or EWS. The notice says the number may go down, even to zero, and the railway may cancel the recruitment.",
-      "Level 5/4 needs graduation in any subject. Level 3/2 needs 12th pass, or 10th with the full Act Apprentice course, or 10th with ITI (NCVT/SCVT), or only 10th; those with only 10th can be placed as Technician-III with 3 years of training, or 6 months if they have ITI in the same trade. Level 1 needs 10th pass, or ITI, or an equivalent, or the National Apprenticeship Certificate (NAC) of NCVT. An engineering diploma does not count in place of ITI.",
-      "Level 5/4: played for the country in the Olympic Games (Senior), or at least third place in a Category B event. Level 3/2, any one: played for the country in Category B; at least third place in Category C, a Senior, Youth or Junior National Championship, the National Games (Indian Olympic Association) or the All India Inter University Championship (Association of Indian Universities); or first place in the Federation Cup Championship (Senior).",
-      "Level 1 needs one of these: played for the country in a Category C event; at least third place in the Federation Cup Championship (Senior); or played for a state or equal unit with at least 8th place in the Senior National Championship (this last rule is not for Marathon and Cross Country). The tables on this page list the Category A, B and C events and the extra rules for athletics, badminton, men's cricket and men's hockey.",
-      "If no suitable player is found for a Level 5/4 post, it can be changed to Level 3/2 in the same sport. So players with a Level 3/2 achievement can also apply for those Archery, Race Walk, Boxing and Kabaddi posts, but are selected only if the railway changes the level. A player with a higher achievement can apply for a lower level, but gets the job at that level and must agree in writing not to ask later for higher pay for the old achievement.",
-      "The event must be of a sports federation recognised by both the Railway Sports Promotion Board and the Ministry of Youth Affairs and Sports; for a National Championship, the federation must have had the recognition of the ministry at that time. An international achievement counts only if you played with the approval of the Government of India or the Sports Authority of India. Rural, fair and festival games do not count.",
-      "Volleyball: certificates of the Volleyball Federation of India or its units up to 28 October 2025 and after 21 April 2026 are not accepted; those of the National Volleyball Championship between 29 October 2025 and 21 April 2026 are. Association of Indian Universities and International Federation ones are accepted too. Boxing: an international \"Youth\" achievement counts as \"Junior\". Weightlifting: classes changed from 1 August 2026, see this page.",
-      "Age is counted on 1 January 2027: you must be born between 2 January 2002 and 1 January 2009, both days included. No category gets any relaxation in the minimum or maximum age, or in qualification. Fill the same date of birth as in your 10th certificate; a later request to change it is not accepted, and a difference means your candidature is cancelled.",
-      "The fee is ₹250 for SC, ST, women, PwBD, Ex-Servicemen, Transgender, Minority and EBC, and ₹500 for all others, also OBC and EWS men. If you attend the trial, the ₹250, or ₹400 out of ₹500, comes back less bank charges, but only if your bank details are complete and correct. EBC here means a family income below ₹50,000 a year, not OBC, EWS or the extremely backward class of Bihar. If the railway cancels the posts, the fee does not come back.",
-      "The notice mentions no written exam or interview. Selection is out of 100 marks: trial 40, sports achievement 50 and education 10. Below 25 in the trial you are Unfit and out. In total you need at least 70 for Level 5/4, 65 for Level 3/2 and 60 for Level 1; if marks are equal, the younger person comes first. A railway medical, certificate check and character check follow. The call letter comes only on secr.indianrailways.gov.in, not by post.",
-      "On secr.indianrailways.gov.in open Offerings, Recruitments, RRC Bilaspur, Sports Quota; the form opens on iroams.com. Register with Aadhaar (or its Enrolment ID if it has not come yet); Voter ID and Passport are only for Jammu and Kashmir, Meghalaya and Assam. Write name and date of birth as in your 10th and sports certificates, upload the papers and pay online. After payment nothing can be corrected. Print the form and e-receipt.",
-      "Photo: colour, 3.5 cm x 3.5 cm, not older than 3 months, face clear from the front, no cap or sunglasses. Signature: 3.5 cm x 2.5 cm, black ink on white paper, in running handwriting; a signature in capital or separate letters means the form is rejected. No size in KB is given. Each sport needs its own form and fee; you cannot apply for two positions in the same sport, and a form with two sports in it is rejected.",
-      "Keep originals and self-signed photocopies of your 10th, qualification and sports certificates, the ID used in registration, and 4 passport size photos. SC/ST, OBC (Non-Creamy Layer), Minority and EBC papers must be in the format of the notice; a Minority candidate also needs an affidavit on stamp paper, or the candidature is cancelled. Staff of a government department, the railway or a PSU need an NOC, or they cannot take part in the trial.",
-      "Do not apply if your final result in studies or sport is not out, if RRB or RRC has debarred you at present, if you were dismissed from a government job, or if a NADA or WADA doping case is open against you. The notice does not give the date and place of the trial, the marks for each achievement, the pay amount or the money due for breaking the 5-year service bond. The trial may be called at short notice and take 2 to 3 days, at your own cost."
-    ]
-  },
+  "body": "## Understand this first\n- This is not an ordinary recruitment. 10th, 12th or graduation alone is not enough; a sports achievement of the level written above is also required.\n- Every post is for one fixed event, weight class or position. For example, Kabaddi has posts only for Left Corner, Right Corner and Right Cover.\n- No post is reserved for SC, ST, OBC or EWS. There is no relaxation in qualification and age either.\n- The number of posts is not final. According to the notice it may go down, even to zero, and the railway may also cancel the recruitment.\n\n## Conditions of the qualification\n- People whose final result is not out yet, in studies or in sport, cannot fill the form.\n- An engineering Diploma does not count in place of ITI.\n- In Level 3/2, people with only 10th can be placed as Technician-III. Their training is 3 years, or 6 months if they have an ITI in the same trade.\n- If you become a Clerk-cum-Typist, you must pass a typing test within 4 years: 30 words a minute in English or 25 in Hindi. Until then the appointment is temporary.\n\n## Rules for changing the level\n- If no suitable player is found for Level 5/4, that post can be changed to Level 3/2 in the same sport. So players with a Level 3/2 achievement can also apply for those posts of Archery, Race Walk, Boxing and Kabaddi. They are selected only if the railway changes the post to the lower level.\n- A player with the achievement of a higher level can also fill the form for a lower level. For example, with third place in the Junior National (a Level 3/2 achievement) you can apply for the Level 1 post of Handball. But you get the job at that same lower level. You must give in writing that you will not ask later for higher pay on the basis of the old achievement.\n\n## Which sports certificate is accepted\n- The event must be of a recognised sports federation that both the Railway Sports Promotion Board and the Ministry of Youth Affairs and Sports recognise.\n- For a National Championship, only the certificate of a federation that had the recognition of the sports ministry at that time is accepted.\n- An international achievement counts only if you played with the approval of the Government of India or the Sports Authority of India.\n- Rural games, fair or festival games and other such events are not counted.\n- Volleyball: certificates of the Volleyball Federation of India or its units up to 28 October 2025 and after 21 April 2026 are not accepted. Those of the National Volleyball Championship between 29 October 2025 and 21 April 2026 are accepted. Certificates of the Association of Indian Universities and the International Federation are accepted too.\n- Boxing: an achievement in the \"Youth\" class of an international event counts as \"Junior\".\n- Weightlifting: the weight classes changed from 1 August 2026. An old certificate of the Senior class is matched like this. For the 69 kg post: 69 kg from 22 September 2025 until now, and 64 to 71 kg before that. For 77 kg: 77 kg, and 71 to 76 kg from before. For 86+ kg: 86+ kg, and 81, 87 or 87+ kg from before. The table for the Youth class is on page 2 of the notice.\n\n## On the day of the trial\n- The trial can take 2 to 3 days. The cost of stay, food and travel is yours; the railway gives no TA/DA.\n- Bring your own sports kit.\n- A request to change the place of the trial is not accepted. If you get hurt, the railway is not responsible.\n\n## Pay, bond and job conditions\n- At the start you get the lowest basic pay of that level and allowances. The notice gives no amount, only the old Grade Pay: ₹2,800 in Level 5, ₹2,400 in Level 4, ₹2,000 in Level 3, ₹1,900 in Level 2 and ₹1,800 in Level 1. During training you get only a stipend.\n- You have to sign a service bond of 5 years at the time of appointment. The notice does not say how much money you pay if you break the bond.\n- Probation of 2 years. If your sport is not good enough, this can be extended by up to 2 more years, and after that you may also lose the job.\n- If needed, you may also have to give a security deposit and an indemnity bond.\n- The job can be anywhere in South East Central Railway. You will have no right to a transfer to another railway.\n- Selected men may have to serve in the Territorial Army unit of the railway.\n\n## Who should not fill the form\n- People whom RRB or RRC has debarred at present, or who were dismissed from any government job.\n- People against whom a NADA or WADA doping case is open. Every candidate has to declare that there is no such case.\n\n## If you need help\n- The \"Contact Us\" page of the form website gives the helpline 8121584411, from 9 am to 6 pm, except Sundays and government holidays. The help email is printed differently in the notice and on the website, so it is better to ask by phone first.\n- If the Hindi and English notices differ, the English one counts.\n",
   "links": [
     {
       "kind": "apply",
-      "label": "RRC Bilaspur का Sports Quota Page (Online Form का Link यहीं है)",
+      "label": "Sports Quota page of RRC Bilaspur (the online form link is here)",
       "url": "https://secr.indianrailways.gov.in/offerings/custom/Recruitment/preview/1011",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, English (PDF, 5 Page)",
+      "label": "Full notice, English (PDF, 5 pages)",
       "url": "https://secr.indianrailways.gov.in/secr-view/HQ/RRCBSP/English%20SQ%20Notification%202026-27%20for%20upload.pdf",
       "from": ""
     },
     {
       "kind": "notification",
-      "label": "पूरा Notice, Hindi (PDF, 5 Page)",
+      "label": "Full notice, Hindi (PDF, 5 pages)",
       "url": "https://secr.indianrailways.gov.in/secr-view/HQ/RRCBSP/Hindi%20Notification%20SQ%202026-27%20Upload.pdf",
       "from": ""
     },
     {
       "kind": "other",
-      "label": "सीधे Online Form: New User Registration और Login (iroams.com)",
+      "label": "Direct online form: New User Registration and login (iroams.com)",
       "url": "https://iroams.com/rrc_secr_sports_2026/index.php",
       "from": ""
     },
     {
       "kind": "official",
-      "label": "दक्षिण पूर्व मध्य रेलवे की Website",
+      "label": "Website of South East Central Railway",
       "url": "https://secr.indianrailways.gov.in/",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "मैंने सिर्फ जिला या गाँव के स्तर पर खेला है, क्या Form भर सकता हूँ?",
-      "a": "नहीं। सबसे नीचे के Level 1 के लिए भी Category C की प्रतियोगिता में देश की ओर से खेलना, या Senior Federation Cup में कम से कम तीसरा स्थान, या राज्य की ओर से खेलकर Senior National Championship में कम से कम 8वाँ स्थान चाहिए। Level 3/2 या 5/4 वाली उपलब्धि हो तो वह भी चलेगी। Badminton और Cricket में Ranking या Pre-Quarter Final वाला नियम भी है। ग्रामीण खेल और मेले वाली प्रतियोगिताएँ नहीं गिनी जातीं।"
+      "q": "I have played only at district or village level. Can I fill the form?",
+      "a": "No. Even for the lowest level, Level 1, you need to have played for the country in a Category C event, or at least third place in the Senior Federation Cup, or at least 8th place in the Senior National Championship playing for a state. An achievement of Level 3/2 or 5/4 is also accepted. In Badminton and Cricket there is also the rule about ranking or Pre-Quarter Final. Rural games and fair events are not counted."
     },
     {
-      "q": "Khelo India या School Games का Certificate चलेगा?",
-      "a": "Notice की सूची में इन दोनों का नाम नहीं है। उसमें National Championship, National Games, Inter University, Federation Cup और अंतरराष्ट्रीय प्रतियोगिताएँ लिखी हैं। ऐसा Certificate हो तो Fee भरने से पहले Helpline पर पूछ लें।"
+      "q": "Is a certificate of Khelo India or School Games accepted?",
+      "a": "The list in the notice does not name these two. It names National Championship, National Games, Inter University, Federation Cup and international events. If you have such a certificate, ask the helpline before you pay the fee."
     },
     {
-      "q": "क्या Bihar और UP के खिलाड़ी भर सकते हैं?",
-      "a": "हाँ। Notice भारत के नागरिकों के लिए है और उसमें किसी राज्य का निवासी होने की शर्त नहीं है। नौकरी दक्षिण पूर्व मध्य रेलवे में होगी, जिसका मुख्यालय बिलासपुर (छत्तीसगढ़) में है।"
+      "q": "Can players from Bihar and UP apply?",
+      "a": "Yes. The notice is for citizens of India and has no condition that you must be a resident of any state. The job will be in South East Central Railway, whose headquarters are in Bilaspur (Chhattisgarh)."
     },
     {
-      "q": "दो खेल या एक ही खेल की दो Position के लिए Form भर सकते हैं?",
-      "a": "दो खेलों के लिए हाँ, पर हर खेल का Form और Fee अलग होगी। एक ही खेल में एक से ज़्यादा Position के लिए नहीं। एक ही Form में दो खेल भरे तो Form रद्द होगा।"
+      "q": "Can I fill the form for two sports, or for two positions in the same sport?",
+      "a": "For two sports yes, but each sport has its own form and fee. Not for more than one position in the same sport. If you fill two sports in the same form, the form is cancelled."
     },
     {
-      "q": "Fee कब वापस मिलेगी?",
-      "a": "सिर्फ Trial में शामिल होने पर। ₹500 वालों को ₹400 और ₹250 वालों को ₹250, बैंक का चार्ज काटकर। कितने दिन में मिलेगी, यह Notice में नहीं दिया गया।"
+      "q": "When is the fee returned?",
+      "a": "Only if you take part in the trial. Those who paid ₹500 get ₹400 and those who paid ₹250 get ₹250, less the bank charge. The notice does not say in how many days."
     }
   ],
   "sources": [
     {
-      "name": "RRC SECR का Notice RRC/SECR/02/2026 (English)",
+      "name": "RRC SECR notice RRC/SECR/02/2026 (English)",
       "url": "https://secr.indianrailways.gov.in/secr-view/HQ/RRCBSP/English%20SQ%20Notification%202026-27%20for%20upload.pdf",
       "date": "2026-12-19"
     },
     {
-      "name": "RRC SECR का Notice RRC/SECR/02/2026 (Hindi)",
+      "name": "RRC SECR notice RRC/SECR/02/2026 (Hindi)",
       "url": "https://secr.indianrailways.gov.in/secr-view/HQ/RRCBSP/Hindi%20Notification%20SQ%202026-27%20Upload.pdf",
       "date": "2026-12-19"
     },
     {
-      "name": "RRC Bilaspur का Sports Quota Page",
+      "name": "Sports Quota page of RRC Bilaspur",
       "url": "https://secr.indianrailways.gov.in/offerings/custom/Recruitment/preview/1011",
       "date": ""
     },
     {
-      "name": "Online Form का Registration Page (Sports Quota Page से जुड़ा)",
+      "name": "Registration page of the online form (linked from the Sports Quota page)",
       "url": "https://iroams.com/rrc_secr_sports_2026/register1.php",
       "date": ""
     },
     {
-      "name": "Online Form का Contact Page (Helpline)",
+      "name": "Contact page of the online form (helpline)",
       "url": "https://iroams.com/rrc_secr_sports_2026/contactus.php",
       "date": ""
     }

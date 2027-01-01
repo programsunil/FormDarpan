@@ -5,16 +5,16 @@
   "sample": false,
   "featured": true,
   "cancelled": false,
-  "title": "SSC CHSL 2026 Tier-1 Admit Card: परीक्षा 3 से 31 दिसंबर 2026",
-  "titleHi": "संयुक्त उच्चतर माध्यमिक (10+2) स्तर परीक्षा 2026",
+  "title": "SSC CHSL 2026 Tier-1 Admit Card: Exam from 3 to 31 December 2026",
+  "subtitle": "Combined Higher Secondary (10+2) Level Examination 2026",
   "shortTitle": "SSC CHSL 2026 Admit Card",
-  "org": "कर्मचारी चयन आयोग (SSC)",
+  "org": "Staff Selection Commission (SSC)",
   "advtNo": "",
   "state": "all-india",
   "quals": [],
   "exam": "ssc-chsl-2026",
   "totalPosts": null,
-  "summary": "SSC CHSL 2026 की टियर-1 परीक्षा की तारीख: 3 से 31 दिसंबर 2026। Admit Card आपकी परीक्षा से लगभग 2-3 दिन पहले SSC के Login में आता है। परीक्षा का शहर पहले से दिख रहा है।",
+  "summary": "The days of the Tier-1 exam of SSC CHSL 2026, 3 to 31 December 2026, are over. The admit card came in the SSC login about 2-3 days before each exam. For the answer key and the result look at ssc.gov.in; this page names no date for them yet.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -27,16 +27,16 @@
   "tentative": [],
   "otherDates": [
     {
-      "label": "टियर-1 परीक्षा",
-      "text": "3 दिसंबर से 31 दिसंबर 2026"
+      "label": "Tier-1 exam",
+      "text": "3 December to 31 December 2026"
     },
     {
       "label": "Admit Card",
-      "text": "अपनी परीक्षा से 2-3 दिन पहले (संभावित)"
+      "text": "2-3 days before your own exam (tentative)"
     },
     {
-      "label": "परीक्षा का शहर",
-      "text": "Login में देख सकते हैं"
+      "label": "City of the exam",
+      "text": "Can be seen in the login"
     }
   ],
   "fees": [],
@@ -51,28 +51,13 @@
   "tables": [],
   "selection": [],
   "howTo": [
-    "ssc.gov.in खोलें और अपने Registration नंबर और पासवर्ड से Login करें।",
-    "पहले परीक्षा के शहर की जानकारी देखें।",
-    "परीक्षा से लगभग 2-3 दिन पहले उसी Login से \"Admission Certificate\" Download करें।",
-    "Print निकालकर उस पर लिखी पहुँचने की समय-सीमा और नियम पढ़ लें।"
+    "Open ssc.gov.in and log in with your registration number and password.",
+    "First look at the information about your exam city.",
+    "About 2-3 days before the exam, download the \"Admission Certificate\" from the same login.",
+    "Print it and read the time limit for reaching the centre and the rules written on it."
   ],
   "documents": [],
-  "body": "## ध्यान रखें\n- Admit Card सबका एक साथ नहीं आता। जिसकी परीक्षा पहले है उसका पहले आता है।\n- पहले आयोग ने 30 नवंबर से परीक्षा सोची थी। बाद के Notice में शुरुआत 3 दिसंबर से हुई।\n- परीक्षा से पहले आधार की बायोमेट्रिक खुली रखें। [SSC की आधार वाली सलाह](/ssc-aadhaar-biometric-unlock/) में पूरा तरीका है।\n\n## अपना लेखक (स्क्राइब) ले जाने वाले\n- 5 नवंबर 2025 से पहले किए गए लेखक के Registration हटा दिए गए थे। नया Registration आधार की जाँच के साथ होता है।\n- लेखक का नंबर जोड़ने की Last Date 28 नवंबर 2026 रात 11 बजे थी। जिन्होंने जोड़ा है उन्हीं को लेखक का प्रवेश पास मिलेगा।",
-  "en": {
-    "title": "SSC CHSL 2026 Tier-1 Admit Card: exam from 3 to 31 December 2026",
-    "org": "Staff Selection Commission (SSC)",
-    "lead": "The Tier-1 exam of SSC CHSL 2026 is from 3 to 31 December 2026. The admit card comes in your SSC login about 2-3 days before your own exam. The city of the exam can already be seen there.",
-    "points": [
-      "CHSL is the Combined Higher Secondary (10+2) Level Examination. First the commission had planned the exam from 30 November. By a later notice it began on 3 December.",
-      "To get the admit card, open ssc.gov.in and log in with your registration number and password. First look at the information about your exam city. About 2-3 days before the exam, download the \"Admission Certificate\" from the same login. This time is tentative.",
-      "The admit cards do not all come on the same day. Those whose exam is earlier get theirs earlier.",
-      "If you cannot see your admit card: by the notice it comes about 2-3 days before your own exam. Look at the city information in your login, and log in again from time to time for the admit card.",
-      "Print the admit card and read the time limit for reaching the centre and the rules written on it.",
-      "Keep your Aadhaar biometrics unlocked before the exam. Our separate page on the SSC advice about Aadhaar explains the full method.",
-      "For candidates who bring their own scribe: scribe registrations made before 5 November 2025 were removed. A new registration is done with an Aadhaar check.",
-      "The last date to add the number of the scribe was 28 November 2026, 11 pm. Only those who added it get the entry pass for the scribe."
-    ]
-  },
+  "body": "## Keep in mind\n- The admit cards do not all come together. Those whose exam is earlier get theirs earlier.\n- First the Commission had planned the exam from 30 November. By a later notice it began on 3 December.\n- Keep your Aadhaar biometrics unlocked before the exam. The [SSC advice about Aadhaar](/ssc-aadhaar-biometric-unlock/) has the full method.\n\n## If you bring your own scribe\n- Scribe registrations made before 5 November 2025 were removed. A new registration is done with an Aadhaar check.\n- The last date to add the number of the scribe was 28 November 2026, 11 pm. Only those who added it get the entry pass for the scribe.",
   "links": [
     {
       "kind": "login",
@@ -82,31 +67,31 @@
     },
     {
       "kind": "notification",
-      "label": "शहर और Admit Card की सूचना, 23 नवंबर (PDF)",
+      "label": "Notice of the city and admit card, 23 November (PDF)",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
       "from": ""
     }
   ],
   "faq": [
     {
-      "q": "मेरा Admit Card क्यों नहीं दिख रहा?",
-      "a": "Notice के अनुसार वह आपकी परीक्षा से लगभग 2-3 दिन पहले आता है। Login में शहर की जानकारी देखें और Admit Card के लिए बीच-बीच में दोबारा Login करते रहें।"
+      "q": "Why can I not see my admit card?",
+      "a": "According to the notice it comes about 2-3 days before your own exam. Look at the city information in your login, and log in again from time to time for the admit card."
     }
   ],
   "sources": [
     {
-      "name": "SSC की सूचना, 23-11-2026",
+      "name": "SSC notice, 23-11-2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
       "date": "2026-11-23"
     },
     {
-      "name": "परीक्षाओं की तारीख का नोटिस, 01-10-2026",
+      "name": "Notice of exam dates, 01-10-2026",
       "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_01102026.pdf",
       "date": "2026-10-01"
     }
   ],
   "checkedOn": "2026-12-27",
-  "reviseOn": "2027-01-01",
+  "reviseOn": "",
   "createdOn": "2026-12-26",
   "updatedOn": "2026-12-26",
   "changes": []

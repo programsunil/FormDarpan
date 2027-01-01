@@ -1,55 +1,55 @@
-# टेस्ट रिपोर्ट
+# Test Report
 
-**27 दिसंबर 2026, 04:44 बजे।** यह पन्ना `9-poori-jaanch.bat` खुद लिखता है (करीब 5 मिनट)। साइट: 131 पेज, 29 छपी पोस्ट, 2,181 खुली भर्तियाँ।
+**27 December 2026, 04:44.** This Page Is Written By `9-poori-jaanch.bat` Itself (About 5 Minutes). Site: 131 Pages, 29 Published Posts, 2,181 Open Recruitments.
 
-**नतीजा: 1 जगह ध्यान दें।**
+**Result: Pay Attention In 1 Place.**
 
-| जाँच | नतीजा | हाल |
+| Check | Result | Status |
 |---|---|---|
-| सब टेस्ट | 227 पास, 0 फेल | ठीक |
-| भेजने से पहले का सुरक्षा स्कैन, विज्ञापन बंद | 131 पेज, 158 फाइलें, 0 गड़बड़ | ठीक |
-| भेजने से पहले का सुरक्षा स्कैन, विज्ञापन चालू | 131 पेज, 159 फाइलें, 0 गड़बड़ | ठीक |
-| हर लिंक और बटन छूकर, तीन स्क्रीन पर (360, 768, 1280) | 130 पेज, 38,505 बार छुआ, 0 गड़बड़ | ठीक |
-| सब पढ़ सकें: छोटी स्क्रीन, दुगने अक्षर, कीबोर्ड, रंग का अंतर, नाम | 70 बार खोला, 0 गड़बड़ | ठीक |
-| सस्ते फोन और धीमे 4G पर स्पीड (नकली, इसी कंप्यूटर पर) | सबसे धीमा पेज 1.2 सेकंड; सीमा 2.5 | ठीक |
-| सरकारी लिंक खुलते हैं या नहीं | 27 दिसंबर 2026 तक 2,430 में से सब देखे, 8 में गड़बड़ | **ध्यान दें** |
+| All Tests | 227 Passed, 0 Failed | Fine |
+| Security Scan Before Sending, Advertisements Off | 131 Pages, 158 Files, 0 Problems | Fine |
+| Security Scan Before Sending, Advertisements On | 131 Pages, 159 Files, 0 Problems | Fine |
+| Touching Every Link And Button, On Three Screens (360, 768, 1280) | 130 Pages, Touched 38,505 Times, 0 Problems | Fine |
+| Everyone Can Read: Small Screen, Double-Size Letters, Keyboard, Colour Difference, Names | Opened 70 Times, 0 Problems | Fine |
+| Speed On A Cheap Phone And Slow 4G (Simulated, On This Computer) | Slowest Page 1.2 Seconds; Limit 2.5 | Fine |
+| Whether Government Links Open | Up To 27 December 2026 All Of 2,430 Seen, Problem In 8 | **Pay Attention** |
 
-**सरकारी लिंक खुलते हैं या नहीं:**
+**Whether Government Links Open:**
 
-- भर्ती सूची: पीएयू लुधियाना सीनियर रिसर्च फेलो (मृदा विज्ञान) › नोटिस: पिछली बार भी नहीं खुला था (समय पर जवाब नहीं)
-- भर्ती सूची: कुवेम्पु विश्वविद्यालय महिला डॉक्टर भर्ती 2027 › नोटिस: पिछली बार भी नहीं खुला था (UND_ERR_CONNECT_TIMEOUT)
-- भर्ती सूची: सैनिक स्कूल अमेठी TGT (हिंदी, सामाजिक विज्ञान), PEM कम मैट्रन › नोटिस: पिछली बार भी नहीं खुला था (UND_ERR_CONNECT_TIMEOUT)
-- भर्ती सूची: पीएयू लुधियाना फील्ड असिस्टेंट (सब्ज़ी विज्ञान) › नोटिस: पिछली बार भी नहीं खुला था (समय पर जवाब नहीं)
-- भर्ती सूची: पीएयू फरीदकोट यंग प्रोफेशनल-1 (कपास कीट प्रबंधन) › नोटिस: पिछली बार भी नहीं खुला था (समय पर जवाब नहीं)
-- भर्ती सूची: अनुवादक, गुजरात उच्च न्यायालय › नोटिस: पिछली बार भी नहीं खुला था (UND_ERR_CONNECT_TIMEOUT)
-- भर्ती सूची: यूको बैंक एआई/एमएल एडवाइज़र और साइबर सिक्योरिटी एडवाइज़र › आवेदन: पिछली बार भी नहीं खुला था (UND_ERR_CONNECT_TIMEOUT)
-- भर्ती सूची: IIFM भोपाल जनसंपर्क / कम्युनिकेशन प्रोफेशनल भर्ती › आवेदन: पिछली बार भी नहीं खुला था (500)
+- Recruitment List: PAU Ludhiana Senior Research Fellow (Soil Science) › Notice: Did Not Open Last Time Either (No Reply In Time)
+- Recruitment List: Kuvempu University Woman Doctor Recruitment 2027 › Notice: Did Not Open Last Time Either (UND_ERR_CONNECT_TIMEOUT)
+- Recruitment List: Sainik School Amethi TGT (Hindi, Social Science), PEM Cum Matron › Notice: Did Not Open Last Time Either (UND_ERR_CONNECT_TIMEOUT)
+- Recruitment List: PAU Ludhiana Field Assistant (Vegetable Science) › Notice: Did Not Open Last Time Either (No Reply In Time)
+- Recruitment List: PAU Faridkot Young Professional-1 (Cotton Pest Management) › Notice: Did Not Open Last Time Either (No Reply In Time)
+- Recruitment List: Translator, Gujarat High Court › Notice: Did Not Open Last Time Either (UND_ERR_CONNECT_TIMEOUT)
+- Recruitment List: UCO Bank AI/ML Advisor And Cyber Security Advisor › Application: Did Not Open Last Time Either (UND_ERR_CONNECT_TIMEOUT)
+- Recruitment List: IIFM Bhopal Public Relations / Communication Professional Recruitment › Application: Did Not Open Last Time Either (500)
 
-## स्पीड, पेज के हिसाब से
+## Speed, Page By Page
 
-हर पेज ऐसे खोला गया जैसे कोई पहली बार आया हो: फोन इस कंप्यूटर से चार गुना धीमा, इंटरनेट 1.6 Mbit/s।
+Each Page Was Opened As If Someone Had Come For The First Time: Phone Four Times Slower Than This Computer, Internet 1.6 Mbit/s.
 
-| पेज | मुख्य बात दिखी | पेज का हिलना | वज़न | फाइलें |
+| Page | Main Content Seen | Page Movement | Weight | Files |
 |---|---:|---:|---:|---:|
-| होम | 1.2 सेकंड | 0.00 | 26 KB | 4 |
-| सभी भर्तियाँ | 1.0 सेकंड | 0.00 | 58 KB | 6 |
-| एक पोस्ट | 1.0 सेकंड | 0.00 | 22 KB | 4 |
-| राज्य का पेज | 1.0 सेकंड | 0.00 | 31 KB | 4 |
+| Home | 1.2 Seconds | 0.00 | 26 KB | 4 |
+| All Recruitments | 1.0 Seconds | 0.00 | 58 KB | 6 |
+| One Post | 1.0 Seconds | 0.00 | 22 KB | 4 |
+| State Page | 1.0 Seconds | 0.00 | 31 KB | 4 |
 
-भर्ती सूची में पहली खोज: आखिरी अक्षर के 1.7 सेकंड बाद जवाब। छँटाई का बटन 144 मिलीसेकंड में जवाब देता है (सीमा 200)।
+First Search In The Recruitment List: Answer 1.7 Seconds After The Last Letter. A Filter Button Answers In 144 Milliseconds (Limit 200).
 
-**भीड़ वाला दिन:** पाठकों के लिए कोई प्रोग्राम नहीं चलता, सिर्फ बनी हुई फाइलें जाती हैं। एक पाठक का पहला पन्ना करीब 58 KB का है, यानी एक लाख पाठकों पर करीब 6 GB। टेस्ट `speed` एक साथ 1,500 माँगें भेजकर देखता है कि हर पन्ना पूरा और सही पहुँचे। असली भीड़ Cloudflare सँभालेगा; वह साइट लाइव होने के बाद ही दिखेगा।
+**Crowd Day:** No Program Runs For Readers, Only Made Files Are Sent. The First Page For One Reader Is About 58 KB, That Is About 6 GB For One Lakh Readers. The `speed` Test Sends 1,500 Requests At Once And Checks That Every Page Arrives Complete And Correct. Cloudflare Will Handle The Real Crowd; That Will Be Seen Only After The Site Goes Live.
 
-## हाथ से होने वाली जाँच
+## Checks Done By Hand
 
-यह हिस्सा आपका है। प्रोग्राम इसे नहीं बदलता। जाँच हो जाए तो तारीख और नतीजा लिखें।
+This Part Is Yours. The Program Does Not Change It. When A Check Is Done, Write The Date And Result.
 
-| क्या | कैसे | कब की | नतीजा |
+| What | How | When Done | Result |
 |---|---|---|---|
-| असली सस्ता फोन | होम, भर्ती सूची, खोज और एक पोस्ट खोलें | | |
-| iPhone (Safari) | किसी का iPhone 5 मिनट के लिए लें; छँटाई और "Reminder लगाएँ" भी दबाएँ | | |
-| Firefox | कंप्यूटर पर एक बार | | |
-| बोलकर पढ़ने वाला (TalkBack) | फोन की सेटिंग → Accessibility → TalkBack; होम, खोज, एक भर्ती, फॉर्म का लिंक | | |
-| Excel | पैनल से निकाली फाइल असली Excel में खोलें, एक तारीख बदलें, वापस लाएँ | | |
-| लाइव साइट | 4-live-site-janchen.bat, डोमेन चालू होने के बाद | | |
-| बैकअप से वापसी | 5-backup-wapas-layen.bat सिर्फ देखने के लिए चलाएँ (LAGAO न लिखें) | | |
+| A Real Cheap Phone | Open Home, Recruitment List, Search And One Post | | |
+| iPhone (Safari) | Take Someone's iPhone For 5 Minutes; Also Press Filtering And "Set Reminder" | | |
+| Firefox | Once On The Computer | | |
+| Screen Reader (TalkBack) | Phone Settings → Accessibility → TalkBack; Home, Search, One Recruitment, Form Link | | |
+| Excel | Open The File Taken Out From The Panel In Real Excel, Change One Date, Bring It Back | | |
+| Live Site | 4-live-site-janchen.bat, After The Domain Is Active | | |
+| Return From Backup | Run 5-backup-wapas-layen.bat Only To See (Do Not Type LAGAO) | | |

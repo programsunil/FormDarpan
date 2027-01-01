@@ -1,10 +1,8 @@
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
-L=["Contract के पद: Occupational Therapy, Physiotherapy, Special Educator, Assistant आदि। योग्यता और अनुभव हर पद का अलग, Notice में। उम्र 56 साल तक। Fee ₹590; SC/ST, दिव्यांग, महिला, ट्रांसजेंडर की माफ।",
+L=["Contract posts: Occupational Therapy, Physiotherapy, Special Educator, Assistant and others. Schooling and experience differ for each post and are in the Notice. Age up to 56 years. Fee ₹590, no fee for SC/ST, persons with disabilities, women and transgender candidates.",
 "Contract posts: Occupational Therapy, Physiotherapy, Special Educator, Assistant and others. Schooling and experience differ for each post and are in the Notice. Age up to 56 years. Fee ₹590, no fee for SC/ST, persons with disabilities, women and transgender candidates.",
-"Contract 1 साल का। Caregiver: RCI Certificate। Data Entry Operator: Graduate और Computer। बाकी पदों पर 2 साल का अनुभव भी ज़रूरी। तय Form और Certificate की Copy Director, CRC भोपाल को भेजें।",
 "Contract for 1 year. Caregiver: RCI Certificate. Data Entry Operator: graduate degree and computer knowledge. The other posts also need 2 years of experience. Send the prescribed Form and copies of the certificates to the Director, CRC Bhopal.",
-"सिर्फ डॉक्टर: MBBS के साथ PG Degree या Diploma। उम्र Interview के दिन 45 साल तक। Form ईमेल से भेजें, Interview की तारीख Form मिलने के बाद। चुने जाने पर ₹30,000 Security जमा।",
 "Only doctors: MBBS with PG Degree or Diploma. Age up to 45 years on the day of the Interview. Send the Form by e-mail, the Interview date comes after the Form is received. ₹30,000 security deposit if selected.",
 "Notice page niepmd.nic.in: 'Manpower Engagement Notification Temporary No. 09/2026 | Start Date 10/12/2026 | End Date 30/12/2026'. Portal niepmd.in/recruitment, all 9 openings: 'Last Date: 30-12-2026 OPEN'. The PDF p3 only says 'within 21 days from the date of publishing advertisement in the Employment News'. Posts counted from PDF p1-2: 2+1+2 Chennai, 5 Madurai, 1 Karaikal = 11.",
 "PDF of 15.12.2026: 'the last date for submission of applications is Monday, 18th January, 2027'; 'Published in Employment news dated: 05-11 December, 2026'. Posts counted from its table: 1+1+1+1+2+2+1+2+1+1+1 = 14. Form and qualifications: detailed advertisement of 18.11.2026, p2-6.",

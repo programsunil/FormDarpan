@@ -1,42 +1,42 @@
-# पहला पेज और रोज़ का अपडेट: रिसर्च और फैसले (1 जनवरी 2027)
+# First Page And Daily Update: Research And Decisions (1 January 2027)
 
-## क्या देखा, और क्या नहीं
+## What Was Seen, And What Not
 
-फोन के आकार (375 px) में खोलकर देखा: SarkariResult, FreeJobAlert, SarkariExam, NCS, myScheme, USAJOBS। कंप्यूटर के आकार में: myScheme का सवाल वाला पेज, ब्रिटेन का Work Hub, हिंदी विकिपीडिया। बाकी बातें लेखों और खोज के नतीजों से हैं। "लाखों साइटें" नहीं देखीं। असली नए पाठकों पर अभी जाँच नहीं हुई।
+Opened And Seen At Phone Size (375 Px): SarkariResult, FreeJobAlert, SarkariExam, NCS, myScheme, USAJOBS. At Computer Size: myScheme's Question Page, Britain's Work Hub, Hindi Wikipedia. The Other Points Are From Articles And Search Results. "Lakhs Of Sites" Were Not Seen. Not Yet Tested On Real New Readers.
 
-| साइट | पहली स्क्रीन पर क्या मिला | हमने क्या सीखा |
+| Site | What Was Found On The First Screen | What We Learnt |
 |---|---|---|
-| SarkariResult | सबसे ऊपर बड़ा विज्ञापन, फिर चलती हुई लाइनें | पहली स्क्रीन पर विज्ञापन नहीं |
-| FreeJobAlert | "विज्ञापन देखें तब खुलेगा" वाला डिब्बा | रास्ता कभी न रोकें |
-| SarkariExam | आठ अलग रंगों के डिब्बे | रंग का एक ही मतलब हो |
-| NCS | चेतावनी, आँकड़े और चैट, सब एक-दूसरे के ऊपर | एक समय में एक बात |
-| myScheme | एक बड़ा बटन, फिर एक-एक सवाल | सवाल पूछें, List न थमाएँ |
-| USAJOBS | एक वाक्य और दो खाने | पेज खुलते ही दिखे कि करना क्या है |
-| हिंदी विकिपीडिया | साफ हिंदी, पर नए आदमी के लिए बहुत सारे लिंक | कम चुनाव रखें |
+| SarkariResult | A Big Advertisement At The Very Top, Then Running Lines | No Advertisement On The First Screen |
+| FreeJobAlert | A "View An Advertisement, Then It Will Open" Box | Never Block The Way |
+| SarkariExam | Boxes Of Eight Different Colours | A Colour Should Have Only One Meaning |
+| NCS | Warnings, Figures And Chat, All On Top Of Each Other | One Thing At A Time |
+| myScheme | One Big Button, Then One Question At A Time | Ask Questions, Do Not Hand Over A List |
+| USAJOBS | One Sentence And Two Fields | What To Do Should Show As Soon As The Page Opens |
+| Hindi Wikipedia | Clear Hindi, But Very Many Links For A New Person | Keep Fewer Choices |
 
-लेखों से: चुनाव जितने ज़्यादा, फैसला उतना धीमा ([Hick's law](https://lawsofux.com/hicks-law/)); नए लोगों को पहले कुछ ज़रूरी चीज़ें दिखाएँ, बाकी बाद में ([NN/G](https://www.nngroup.com/articles/progressive-disclosure/)); कम पढ़े लोगों के लिए अपनी भाषा और आसान रास्ता ([Microsoft Research India](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf))।
+From Articles: The More The Choices, The Slower The Decision ([Hick's Law](https://lawsofux.com/hicks-law/)); Show New People A Few Necessary Things First, The Rest Later ([NN/G](https://www.nngroup.com/articles/progressive-disclosure/)); For Less Educated People, Their Own Language And An Easy Path ([Microsoft Research India](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf)).
 
-## पहले पेज में क्या बदला
+## What Changed On The First Page
 
-1. ऊपर एक वाक्य: "अपने लायक सरकारी Job ढूँढें"।
-2. एक सवाल: "आपने कहाँ तक पढ़ा है?" दस बड़े बटन, हर एक पर Jobs की गिनती।
-3. "पहली बार आए हैं? बस 3 कदम", और Notice, Last Date, Admit Card, Answer Key, Walk-in का मतलब।
-4. Last Date का चार्ट List के नीचे गया। वह रोज़ आने वाले के काम का है, नए आदमी के नहीं।
+1. One Sentence At The Top: "Find The Government Job That Suits You".
+2. One Question: "Up To Where Have You Studied?" Ten Big Buttons, Each With The Count Of Jobs.
+3. "Came For The First Time? Just 3 Steps", And The Meaning Of Notice, Last Date, Admit Card, Answer Key, Walk-In.
+4. The Last Date Chart Went Below The List. It Is Useful To One Who Comes Daily, Not To A New Person.
 
-## एडमिन पैनल: औरों से तुलना
+## Admin Panel: Compared With Others
 
-| बात | [Decap CMS](https://decapcms.org/docs/editorial-workflows/) जैसे पैनल | हमारा पैनल |
+| Point | Panels Like [Decap CMS](https://decapcms.org/docs/editorial-workflows/) | Our Panel |
 |---|---|---|
-| सामग्री कहाँ | फाइलों में, Git में | वही |
-| ड्राफ्ट, जाँच, छपना | हर ड्राफ्ट एक शाखा और Pull Request | ड्राफ्ट और छपा, जाँच की सूची के साथ। एक आदमी के लिए यही आसान है |
-| कौन बदल सकता है | GitHub खाते से | सिर्फ आपका कंप्यूटर, पासवर्ड और फोन का कोड |
-| बाहर का मददगार | अपनी कॉपी (Fork) से भेजता है | वही ([गाइड](../CONTRIBUTING.md)) |
-| अपने आप अपडेट | तय समय पर प्रोग्राम, बदला हो तभी लिखता है ([git scraping](https://simonwillison.net/2020/Oct/9/git-scraping/)) | अब हमारा भी, जाँच के बाद |
+| Where The Material Is | In Files, In Git | Same |
+| Draft, Check, Publish | Every Draft A Branch And Pull Request | Draft And Published, With A Check List. This Is What Is Easy For One Person |
+| Who Can Change | Through A GitHub Account | Only Your Computer, Password And Phone Code |
+| Outside Helper | Sends From Their Own Copy (Fork) | Same ([Guide](../CONTRIBUTING.md)) |
+| Automatic Update | A Program At A Fixed Time, Writes Only When Changed ([Git Scraping](https://simonwillison.net/2020/Oct/9/git-scraping/)) | Now Ours Too, After Checks |
 
-पैनल को इंटरनेट पर **नहीं** रखेंगे: ऐसे पैनल में लॉगिन चोरी होने पर पूरी साइट बदल सकती है।
+We Will **Not** Keep The Panel On The Internet: In Such A Panel, If The Login Is Stolen The Whole Site Can Be Changed.
 
-## रोज़ का अपडेट
+## Daily Update
 
-- **अपने आप, रात 9 बजे:** 782 जिला साइटों पर नए नोटिस खोजना, साइट बनाना, असली सूची जाँचना, फिर GitHub। कोई जाँच फेल हो तो कुछ नहीं जाता।
-- **आपके एक वाक्य पर ("आज का अपडेट कर दो"):** Claude नई भर्तियाँ नोटिस से मिलाकर जोड़ता है, तारीखें सुधारता है, बनाता, जाँचता और भेजता है।
-- **अपने आप कभी नहीं:** कोई भर्ती बिना नोटिस पढ़े जोड़ना, राहुल या किसी का बदलाव बिना देखे जोड़ना, वेबसाइट को इंटरनेट पर डालना।
+- **By Itself, At 9 At Night:** Searching New Notices On 782 District Sites, Making The Site, Checking The Real List, Then GitHub. If Any Check Fails Nothing Goes.
+- **On One Sentence Of Yours ("Do Today's Update"):** Claude Adds New Recruitments After Checking Them Against The Notice, Corrects Dates, Builds, Checks And Sends.
+- **Never By Itself:** Adding A Recruitment Without Reading The Notice, Adding Rahul's Or Anyone's Change Without Seeing It, Putting The Website On The Internet.

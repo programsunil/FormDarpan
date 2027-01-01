@@ -9,5 +9,5 @@ if errorlevel 1 (
   exit /b 1
 )
 title Live Check
-node --import ./src/lib/black-window.mjs tools/check-live.mjs
+node tools/check-live.mjs
 pause

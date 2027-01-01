@@ -1,35 +1,35 @@
-![फॉर्म दर्पण: सरकारी भर्ती, एडमिट कार्ड, रिजल्ट](03-Hosting/brand/x-header-1500x500.png)
+![FormDarpan: Government Recruitment, Admit Card, Result](03-Hosting/brand/x-header-1500x500.png)
 
-# फॉर्म दर्पण · FormDarpan
+# FormDarpan
 
 [![Tests](https://github.com/programsunil/FormDarpan/actions/workflows/tests.yml/badge.svg)](https://github.com/programsunil/FormDarpan/actions/workflows/tests.yml)
 
-**सरकारी भर्ती, एडमिट कार्ड और रिजल्ट, असली नोटिस से मिलाकर, सरल हिंदी में।**
-A Hindi and English static portal for Indian government vacancies, checked against the official notices. Plain Node.js (24.7 or newer), zero packages, no reader login, no trackers.
+**Government Recruitment, Admit Card And Result, Matched With The Real Notice, In Simple English.**
+A Static Portal For Indian Government Vacancies, Checked Against The Official Notices. Plain Node.js (24.7 Or Newer), Zero Packages, No Reader Login, No Trackers.
 
-**[डेवलपर यहाँ से शुरू करें · Developers start here](CONTRIBUTING.md)** · [Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Security](docs/SECURITY.md) · [Changes](CHANGELOG.md)
+**[Developers Start Here](CONTRIBUTING.md)** · [Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Security](docs/SECURITY.md) · [Changes](CHANGELOG.md)
 
-## वेबसाइट · Website
+## Website
 
-| Home | All jobs |
+| Home | All Jobs |
 |---|---|
-| ![Home page with the number of open jobs and last dates](docs/screens/home.png) | ![List of all open jobs with filters](docs/screens/jobs.png) |
+| ![Home Page With The Number Of Open Jobs And Last Dates](docs/screens/home.png) | ![List Of All Open Jobs With Filters](docs/screens/jobs.png) |
 
-| Phone | Phone, jobs | Phone, dark |
+| Phone | Phone, Jobs | Phone, Dark |
 |---|---|---|
-| ![Home page on a phone](docs/screens/phone-home.jpg) | ![Job list on a phone](docs/screens/phone-jobs.jpg) | ![Home page on a phone in dark colours](docs/screens/phone-dark.jpg) |
+| ![Home Page On A Phone](docs/screens/phone-home.jpg) | ![Job List On A Phone](docs/screens/phone-jobs.jpg) | ![Home Page On A Phone In Dark Colours](docs/screens/phone-dark.jpg) |
 
-## एडमिन पैनल · Admin panel
+## Admin Panel
 
-सिर्फ अपने कंप्यूटर पर चलता है, इंटरनेट पर नहीं। Runs on the owner's computer only. The pictures show test data.
+Runs On The Owner's Computer Only, Not On The Internet. The Pictures Show Test Data.
 
-| Sign in | Today | Posts |
+| Sign In | Today | Posts |
 |---|---|---|
-| ![Sign-in page of the panel](docs/screens/admin-login.jpg) | ![Today page with counts](docs/screens/admin-today.jpg) | ![List of posts](docs/screens/admin-posts.jpg) |
+| ![Sign-In Page Of The Panel](docs/screens/admin-login.jpg) | ![Today Page With Counts](docs/screens/admin-today.jpg) | ![List Of Posts](docs/screens/admin-posts.jpg) |
 
-## चलाकर देखें · Run it
+## Run It
 
-Node.js 24.7 or newer. Nothing to install.
+Node.js 24.7 Or Newer. Nothing To Install.
 
 ```sh
 git clone https://github.com/programsunil/FormDarpan.git
@@ -38,56 +38,56 @@ node build.mjs
 node preview.mjs
 ```
 
-Website: <http://127.0.0.1:4701>. Admin panel: `node admin/server.mjs`, then open the address it prints. All tests: `node tools/run-tests.mjs`.
+Website: <http://127.0.0.1:4701>. Admin Panel: `node admin/server.mjs`, Then Open The Address It Prints. All Tests: `node tools/run-tests.mjs`.
 
-## क्या-क्या है · What is inside
+## What Is Inside
 
-- **Frontend:** static pages in Hindi and English, search and filters in the browser that remember the last choice, marks for new vacancies, light and dark, visited pages open offline
-- **Backend:** site generator and local admin panel in plain Node.js, sign-in with password and phone code
-- **Data:** 2,762 vacancies and full posts, each with its official source
-- **Quality:** 420 tests, checks for accessibility, links and security headers
+- **Frontend:** Static Pages In English, Search And Filters In The Browser That Remember The Last Choice, Marks For New Vacancies, Light And Dark, Visited Pages Open Offline
+- **Backend:** Site Generator And Local Admin Panel In Plain Node.js, Sign-In With Password And Phone Code
+- **Data:** 2,762 Vacancies And Full Posts, Each With Its Official Source
+- **Quality:** 424 Tests, Checks For Accessibility, Links And Security Headers
 
-AI औज़ारों के नियम · Rules for AI tools: [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md)
+Rules For AI Tools: [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md)
 
-## सब कुछ कहाँ है
+## Where Everything Is
 
-इस फोल्डर में रिसर्च, पूरी वेबसाइट का कोड और हर काम की हिंदी गाइड है। वेबसाइट अभी **इसी कंप्यूटर पर चलती है, इंटरनेट पर नहीं है**।
+This Folder Has The Research, The Whole Code Of The Website And A Guide For Every Task. The Website Now **Runs On This Computer Only, It Is Not On The Internet**.
 
-## GitHub पर क्या नहीं है
+## What Is Not On GitHub
 
-लॉगिन, चाबियाँ और बैकअप (`02-Website/data`), निजी नोट (`09-Niji`), और `08-Khoj` का उतारा हुआ कच्चा डेटा। इनकी कॉपी **8-poori-copy-USB.bat** और अलग बैकअप से रखें।
+Login, Keys And Backups (`02-Website/data`), Private Notes (`09-Niji`), And The Downloaded Raw Data Of `08-Khoj`. Keep Their Copy With **8-poori-copy-USB.bat** And A Separate Backup.
 
-## अभी देखना हो तो
+## To See It Now
 
-`02-Website` फोल्डर में:
+In The Folder `02-Website`:
 
-| दबाएँ | क्या होगा |
+| Press | What Happens |
 |---|---|
-| **2-site-dekhen.bat** | वेबसाइट आपके ब्राउज़र में खुलेगी |
-| **1-admin-kholen.bat** | एडमिन पैनल खुलेगा, जहाँ से आप पोस्ट डालेंगे |
-| **8-poori-copy-USB.bat** | पेन ड्राइव पर ताले वाली पूरी कॉपी बनेगी, हफ्ते में एक बार ([कैसे](06-Security/04-backup-aur-wapsi.md)) |
+| **2-site-dekhen.bat** | The Website Opens In Your Browser |
+| **1-admin-kholen.bat** | The Admin Panel Opens, Where You Add Posts |
+| **8-poori-copy-USB.bat** | A Full Locked Copy Is Made On A Pen Drive, Once A Week ([How](06-Security/04-backup-aur-wapsi.md)) |
 
-## फोल्डर
+## Folders
 
-| फोल्डर | क्या है | कब पढ़ें |
+| Folder | What It Is | When To Read |
 |---|---|---|
-| [00-Yojana](00-Yojana/01-kya-bana-rahe-hain.md) | साइट किसके लिए और क्या, 21 बिंदुओं की [जाँच-सूची](00-Yojana/02-jaanch-soochi.md), [पूरे भारत की भर्ती रिपोर्ट](00-Yojana/07-pure-bharat-ki-report.md), [खातों की सूची](00-Yojana/03-khaton-ki-suchi.md) | **पहले यही** |
-| [01-Research](01-Research/) | बाज़ार, कमाई, SEO, कानून, सुरक्षा, होस्टिंग की रिसर्च और स्रोत | कोई बात गहराई से जाननी हो |
-| [02-Website](02-Website/README.md) | वेबसाइट और एडमिन पैनल का कोड | रोज़ का काम यहीं से |
-| [03-Hosting](03-Hosting/01-naam-aur-domain.md) | नाम, डोमेन, साइट को लाइव करना | लॉन्च करते समय |
-| [04-Updates](04-Updates/01-roz-ka-kaam.md) | रोज़ नई सूचना कैसे डालें। **[पहली पोस्ट यहाँ से छापें](04-Updates/00-pehli-post-chhapen.md)**। [तैयार ड्राफ्ट](04-Updates/03-taiyar-draft.md) और [सभी भर्तियों की सूची](04-Updates/05-bharti-suchi.md) की गाइड भी यहीं है | रोज़ |
-| [05-Legal](05-Legal/01-launch-se-pehle.md) | कानून की सूची, शिकायत के तैयार जवाब | लॉन्च से पहले |
-| [06-Security](06-Security/01-shuruaati-suraksha.md) | कंप्यूटर और खातों की सुरक्षा, बैकअप, हैक होने पर क्या करें | **सबसे पहले** |
-| [07-Suggestions](07-Suggestions/01-mere-sujhav.md) | मेरे सुझाव और अगले कदम | एक बार ज़रूर |
-| [08-Khoj](08-Khoj/README.md) | भर्ती खोजने के औज़ार और कच्चा डेटा | पढ़ने की ज़रूरत नहीं, यह Claude के काम का है |
+| [00-Yojana](00-Yojana/01-kya-bana-rahe-hain.md) | Whom The Site Is For And What It Is, [Check List](00-Yojana/02-jaanch-soochi.md) Of 21 Points, [Recruitment Report For All Of India](00-Yojana/07-pure-bharat-ki-report.md), [List Of Accounts](00-Yojana/03-khaton-ki-suchi.md) | **Read This First** |
+| [01-Research](01-Research/) | Research And Sources On The Market, Earnings, SEO, Law, Security, Hosting | When You Want To Know Something In Depth |
+| [02-Website](02-Website/README.md) | Code Of The Website And The Admin Panel | Daily Work Starts Here |
+| [03-Hosting](03-Hosting/01-naam-aur-domain.md) | Name, Domain, Making The Site Live | At Launch Time |
+| [04-Updates](04-Updates/01-roz-ka-kaam.md) | How To Add New Notices Every Day. **[Publish The First Post From Here](04-Updates/00-pehli-post-chhapen.md)**. The Guides For The [Ready Draft](04-Updates/03-taiyar-draft.md) And The [List Of All Recruitments](04-Updates/05-bharti-suchi.md) Are Also Here | Daily |
+| [05-Legal](05-Legal/01-launch-se-pehle.md) | Legal List, Ready Replies To Complaints | Before Launch |
+| [06-Security](06-Security/01-shuruaati-suraksha.md) | Safety Of The Computer And Accounts, Backup, What To Do If Hacked | **Before Everything** |
+| [07-Suggestions](07-Suggestions/01-mere-sujhav.md) | My Suggestions And Next Steps | Once, For Sure |
+| [08-Khoj](08-Khoj/README.md) | Tools To Find Recruitments, And Raw Data | No Need To Read, It Is For The Work Of Claude |
 
-## लॉन्च तक के कदम, इसी क्रम में
+## Steps To Launch, In This Order
 
-1. [ ] Windows अपडेट और खातों की सुरक्षा: [06-Security](06-Security/01-shuruaati-suraksha.md)
-2. [ ] नाम पक्का करें (ट्रेडमार्क वकील से भी जँचवाएँ), फिर डोमेन लें: [03-Hosting कदम 1](03-Hosting/01-naam-aur-domain.md)
-3. [x] एडमिन में अपना नाम, शहर और ईमेल भरें (27 दिसंबर 2026 को भर गए; ईमेल डोमेन मिलने पर चालू होगा)
-4. [ ] वकील से "लॉन्च से पहले" वाली बातें पूछें, सूची यहाँ है: [05-Legal](05-Legal/01-launch-se-pehle.md)
-5. [ ] साइट लाइव करें: [03-Hosting कदम 2](03-Hosting/02-site-live-karne-ke-kadam.md)
-6. [ ] Google में जोड़ें: [03-Hosting कदम 3](03-Hosting/03-live-hone-ke-baad.md)
-7. [ ] रोज़ 2 से 5 सही पोस्ट: [04-Updates](04-Updates/01-roz-ka-kaam.md)
-8. [ ] 30-50 पूरी, जाँची हुई पोस्ट होने पर AdSense के लिए आवेदन
+1. [ ] Windows Update And Safety Of Accounts: [06-Security](06-Security/01-shuruaati-suraksha.md)
+2. [ ] Fix The Name (Get It Checked By A Trademark Lawyer Too), Then Take The Domain: [03-Hosting Step 1](03-Hosting/01-naam-aur-domain.md)
+3. [X] Fill Your Name, City And E-Mail In The Admin Panel (Filled On 27 December 2026; The E-Mail Will Work Once The Domain Is There)
+4. [ ] Ask A Lawyer The "Before Launch" Points, The List Is Here: [05-Legal](05-Legal/01-launch-se-pehle.md)
+5. [ ] Make The Site Live: [03-Hosting Step 2](03-Hosting/02-site-live-karne-ke-kadam.md)
+6. [ ] Add It To Google: [03-Hosting Step 3](03-Hosting/03-live-hone-ke-baad.md)
+7. [ ] 2 To 5 Correct Posts Every Day: [04-Updates](04-Updates/01-roz-ka-kaam.md)
+8. [ ] Apply For AdSense When There Are 30-50 Complete, Checked Posts
