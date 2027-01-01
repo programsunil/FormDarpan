@@ -25,6 +25,8 @@ Of 490 demands of the [master prompt](MASTER_PROMPT.md): 354 done with evidence,
 7. First locked copy on a USB stick, and one rehearsal on another computer: [06-Security/04](../06-Security/04-backup-aur-wapsi.md)
 8. Host, rehearsal on the trial address, then the real address: [03-Hosting/02](../03-Hosting/02-site-live-karne-ke-kadam.md) for Cloudflare, or [03-Hosting/06](../03-Hosting/06-hostinger-ke-kadam.md) for Hostinger. On 29 December 2026 the owner signed in at Hostinger but has not bought a plan; that account shows prices in dollars
 
+Advice on the order, and a time limit for the domain: [07-Suggestions/05](../07-Suggestions/05-agar-yah-meri-site-hoti.md).
+
 **Work of the AI before the launch:** Look again at the six institutions for which `/asli-site/` prints a security warning, on the day of the launch ([05-Legal/01](../05-Legal/01-launch-se-pehle.md)); write the date of the look for each.
 
 ## Final audit, 27 December 2026

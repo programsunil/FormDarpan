@@ -214,7 +214,7 @@ What is copied, how much can be lost, and how to restore: [06-Security/04](../06
 ## 8. Reporting a weakness
 
 - The [contact page source](../02-Website/content/pages/contact.md) has a security section that asks for private reporting before publication.
-- `build` writes `security.txt` once `securityEmail` in `site.config.json` is set. The address (contact@formdarpan.com) is filled in since 27 December 2026, but the mailbox works only when the domain exists, so **no working security contact exists yet**. What stops a sending before that is the question to the name servers (`tools/publish.mjs`).
+- `build` writes `security.txt` once `securityEmail` in `site.config.json` is set. The address (contact@formdarpan.com) is filled in since 27 December 2026, but the mailbox works only when the domain exists, so the working way until then is GitHub: private vulnerability reporting is switched on in `programsunil/FormDarpan` (Security, "Report a vulnerability"; looked at on 1 January 2027). What stops a sending before that is the question to the name servers (`tools/publish.mjs`).
 - No bug bounty and no promised reply time for security reports. The owner should decide one before launch.
 - Handling a report: record it in section 4, reproduce it on a copy, fix it, add a test that fails without the fix, publish, run the live check, then tell the reporter.
 

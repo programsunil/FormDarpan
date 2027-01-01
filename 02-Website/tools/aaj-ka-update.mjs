@@ -1,11 +1,11 @@
 // "आज का अपडेट": the whole daily round in one step. Windows starts it every evening; 11-aaj-ka-update.bat does the same by hand.
-//   1. read the district sites and note new notices (panel: "नए नोटिस")   2. build the site   3. check the real list and the real pages
+//   1. read the district sites and note new notices (panel: "नए नोटिस"), open the outside links looked at longest ago (panel: "आज")   2. build the site   3. check the real list and the real pages
 //   4. only if 2 and 3 are fine: content to GitHub (tools/github-daily.mjs)
 // It never adds a vacancy: a new notice is read by somebody first. It never puts the website online.
 //   node tools/aaj-ka-update.mjs             the whole round, up to an hour
 //   node tools/aaj-ka-update.mjs --jaldi     without step 1, about a minute
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, mkdirSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { daily } from './github-daily.mjs';
@@ -35,6 +35,13 @@ export function round(steps) {
   return { ok: say.every((s) => s.startsWith('ठीक')), say };
 }
 
+/** A broken link is work for the day, not a fault of the round; the checker says so with 1. Only a check that did not run is a fault. */
+export function linkStep(r, read, since = Date.now() - 10 * 60e3) {
+  const l = read();
+  if (!(Date.parse(l.on) > since)) return { ok: false, text: 'जाँच नहीं हुई: ' + r.last.slice(0, 160) };
+  return { ok: true, text: `${l.total} लिंक खोले, ${l.bad.length} ठीक करने हैं। पैनल में "आज" देखें।` };
+}
+
 export const steps = ({ quick = false } = {}) => [
   ...(quick
     ? []
@@ -47,6 +54,7 @@ export const steps = ({ quick = false } = {}) => [
             return { ok: r.ok, text: r.ok ? `आज ${n} नए नोटिस मिले। पैनल में "नए नोटिस" देखें।` : r.last.slice(0, 200) };
           },
         ],
+        ['सरकारी लिंक', () => linkStep(node(['tools/check-links.mjs'], 6), () => JSON.parse(readFileSync(join(ROOT, 'data', 'links-last.json'), 'utf8')))],
       ]),
   ['साइट बनाना', () => { const r = node(['build.mjs'], 10); return { ok: r.ok, text: (r.out.split('\n').find((l) => l.includes('पेज,')) ?? r.last).slice(0, 200) }; }, true],
   ['असली सूची की जाँच', () => { const r = node(['--test', 'tests/realsite.test.mjs'], 10); return { ok: r.ok, text: r.ok ? 'सब पास।' : (/^✖ .*/m.exec(r.out)?.[0] ?? r.last).slice(0, 200) }; }, true],

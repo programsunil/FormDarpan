@@ -1,7 +1,7 @@
 // The daily round: what stops it and what does not.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { round, steps } from '../tools/aaj-ka-update.mjs';
+import { linkStep, round, steps } from '../tools/aaj-ka-update.mjs';
 
 const step = (name, ok, must, seen) => [name, () => { seen.push(name); return { ok, text: 'x' }; }, must];
 
@@ -14,4 +14,11 @@ test('a faulty site never reaches GitHub; a district site that does not answer d
 
 test('building and checking stand before GitHub, and both can stop the round', () => {
   for (const quick of [true, false]) { const s = steps({ quick }), names = s.map(([n]) => n); assert.equal(names.at(-1), 'GitHub'); assert.deepEqual(names.slice(-3, -1), ['साइट बनाना', 'असली सूची की जाँच']); assert.ok(s.slice(-3).every((x) => x[2] === true)); assert.equal(names.includes('नए नोटिस'), !quick); }
+});
+
+test('broken links are told and do not stop the day; a check that did not run is a fault', () => {
+  const said = { last: 'x' }, now = new Date().toISOString();
+  assert.deepEqual(linkStep(said, () => ({ on: now, total: 900, bad: [1, 2] })), { ok: true, text: '900 लिंक खोले, 2 ठीक करने हैं। पैनल में "आज" देखें।' });
+  assert.equal(linkStep(said, () => ({ on: '2026-12-01T00:00:00.000Z', total: 900, bad: [] })).ok, false, 'the result of an earlier day is not today');
+  const s = steps(); assert.equal(s.find(([n]) => n === 'सरकारी लिंक')[2], undefined); assert.ok(!steps({ quick: true }).some(([n]) => n === 'सरकारी लिंक'));
 });

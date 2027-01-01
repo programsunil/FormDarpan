@@ -2944,7 +2944,7 @@
       "addedOn": "2027-01-01",
       "proof": "p.3: \"The closing date for submission of online application is 1st March 2027.\" (again p.6). p.1 table A direct recruitment \"Total 08 - - 01 - 09\"; p.2 table B \"PURELY ON DEPUTATION BASIS\" Total 05. Eligibility: Annexure-A from p.7.",
       "local": false,
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "rgnau-group-bc-2026",
@@ -2977,7 +2977,7 @@
       "addedOn": "2027-01-01",
       "proof": "p.6: \"The closing date for submission of online application is 1st March 2027.\" p.2 table A direct recruitment \"Total 15 01 - 03 - 19\"; table B \"PURELY ON DEPUTATION BASIS\" Total 13. Eligibility: Annexure-A.",
       "local": false,
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "pstcl-various-2026",
@@ -18269,7 +18269,7 @@
       "checkedBy": "",
       "addedOn": "2026-12-27",
       "proof": "p.1: \"A walk-in interview will be held at Department of Pharmaceutical Technology, Jadavpur University on 13-01-2027\"; table: JRF Date 12-01-2027, Project Associate Date 13-01-2027",
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "drdo-medcos-consultant-2027",

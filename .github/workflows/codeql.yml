@@ -1,0 +1,27 @@
+name: Security scan
+
+on:
+  push:
+    branches: [main]
+    paths: ["02-Website/**/*.mjs", "02-Website/**/*.js", ".github/workflows/**"]
+  schedule:
+    - cron: "30 2 * * 1" # Monday 8 in the morning in India: new rules find old faults
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
