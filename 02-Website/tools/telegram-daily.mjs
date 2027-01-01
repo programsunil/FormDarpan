@@ -56,7 +56,7 @@ export async function sendDay({ root = ROOT, day = todayIST(), key = unlock, fet
     chat = /^https:\/\/t\.me\/(\w{5,32})$/.exec(readJson(join(root, 'site.config.json'), {}).social?.telegram || '')?.[1];
   if (!existsSync(keyFile)) return { ok: true, text: 'Telegram: the key of the bot is not entered yet (12-telegram-key.bat), so nothing was sent.' };
   if (!chat) return { ok: false, text: 'Telegram: the link of the channel is missing in Settings.' };
-  if (readJson(seen, {}).on === day) return { ok: true, text: 'Telegram: the message of today was already sent.' };
+  if (readJson(seen, {}).on === day) return { ok: true, text: 'Telegram: the message of today was already sent. The next one goes out tomorrow evening.' };
   const text = today(root, day);
   if (!text) return { ok: true, text: 'Telegram: nothing new today, so no message.' };
   const token = key(keyFile);

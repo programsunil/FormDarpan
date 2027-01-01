@@ -21,19 +21,19 @@
 
 Photos: `brand/logo-1024.png` And The Banners In The Same Folder. Never The Symbol Of Any Government Department.
 
-## 2. Putting The Bot's Key Into The Panel (3 Minutes, Only You)
+## 2. Giving The Bot Its Key (One Copy, Only You)
 
-1. [ ] Open The Chat Of **BotFather** (The One With The Blue Tick) In Telegram. There Is A Long Line Under "Use This Token". Pressing It Copies It.
-2. [ ] **This Is A Key: Do Not Send It To Anyone, Not Even Me, And Do Not Take A Picture.** Whoever Has It Will Be Able To Put Posts On Your Channel.
-3. [ ] Panel → **Settings**: Write `@formdarpan` In "Telegram Channel", Paste The Key In "Telegram Bot Token" And Save.
+1. [ ] Start **12-telegram-key.bat** In `02-Website`. It Waits For One Hour.
+2. [ ] Telegram → **BotFather** (The One With The Blue Tick): Right Click On The Newest Message With The Key → **Copy Text**. The Window Does The Rest.
+3. [ ] **This Is A Key: Do Not Send It To Anyone, Not Even Me, And Do Not Take A Picture.** Whoever Has It Can Put Posts On Your Channel.
 
-If Someone Sees The Key, Send `/revoke` In BotFather And Make A New One.
+If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot`, And Do The Steps Again. In This Telegram A Message Goes Out With The Arrow, Not With Enter.
 
 ## 3. What Goes Out By Itself
 
 | Where | How | What You Do |
 |---|---|---|
-| Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: In BotFather Click The Key, Then Press Any Key In **12-telegram-key.bat** |
+| Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: Start **12-telegram-key.bat**, Then In BotFather Right Click The Message With The Key And Choose **Copy Text**. The Window Checks The Key With Telegram, Locks It And Sends The First Message |
 | WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
 | YouTube Community, Instagram, X, LinkedIn | Not Connected | The Same Button, Or Leave It Out |
 
