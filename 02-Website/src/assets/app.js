@@ -36,6 +36,7 @@
       const n = days(c.dataset.end); if (n < 0) { const s = c.closest('.lvl'); lost.set(s, (lost.get(s) || 0) + 1); c.closest('li')?.remove(); gone++; continue; }
       c.className = 'd ' + (n <= 7 ? 'hot' : n <= 21 ? 'warm' : 'far') + (n < 2 ? ' now' : ''); $('b', c).textContent = n < 1 ? 'आज' : n === 1 ? 'कल' : n; $('i', c).textContent = n < 2 ? 'तक ही Last Day' : 'दिन days';
     }
+    for (const li of $$('.news li[data-d]')) if (days(li.dataset.d) < 0) li.remove();
     for (const s of $$('[data-left]')) { const n = days(s.dataset.left); s.textContent = n < 0 ? 'बंद हो गई' : n < 1 ? 'आज तक ही' : n + ' दिन बाकी'; }
     for (const b of $$('[data-ics]')) { turn(b, 'ics'); if (days(b.dataset.ics) < 0) b.remove(); } // nothing to be reminded of any more
     // The chart of days on the home page: days that are over go, and the names "today" and "tomorrow" move on.

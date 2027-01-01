@@ -41,6 +41,7 @@ When delegating to subagents (`invoke_subagent`), follow the strict file-ownersh
 ## Available Workflow Skills (`.agents/skills/`)
 - `kaam-shuru`: Start a new batch or feature.
 - `batch-jaanch`: Review, test, and merge a finished batch.
+- `site-sudhar`: Improve the pages after looking at other sites, without copying them.
 - `phir-shuru`: Resume paused work from the last proven commit.
 - `antim-jaanch`: Full independent pre-launch audit (sections 00–24).
 - `live-taiyari`: Prepare a release up to the final step (never sends).

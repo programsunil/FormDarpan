@@ -5,7 +5,7 @@
       "name": "site",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "D:/Research Website/02-Website/preview.mjs"
+        "02-Website/preview.mjs"
       ],
       "port": 4701,
       "url": "http://127.0.0.1:4701"

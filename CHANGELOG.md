@@ -2,6 +2,14 @@
 
 Newest first. Posts have their own history on their pages; this file is about the program and the documents.
 
+## 2027-01-02: a home page that shows more at once
+
+- **Board on the home page:** New Form, Big Jobs, Admit Card and Result stand side by side right after the forms that close first; six direct buttons (Admit Card, Result, Answer Key, Syllabus, Last Date, Exam Calendar) are on the first screen of a computer.
+- **Closed forms at the very end:** what closed in the last 15 days stands below everything open, in a quiet colour and without an Apply button, on the home page, under the full list and on `/band-bharti/`. The nearest last date stays on top everywhere.
+- **"Last Date बढ़ी":** a row says so when its last date was moved (read from the remark, by the build and by the phone alike).
+- **Seven sites used and compared:** what helps readers there and what annoys them: `07-Suggestions/06-badi-sites-se-tulna.md`. Nothing was copied. New skill `site-sudhar`.
+- The preview entry in `.claude/launch.json` pointed to an old folder.
+
 ## 2027-01-01: source code on GitHub, public
 
 - **Extended last dates are found by themselves:** `08-Khoj/surag.mjs` now also names our rows whose notice number stands on the job site with a later date; each is then read in the official corrigendum. First result: CIPET (9 January), IIIT Ranchi (8 January), CBLU Bhiwani (4 January), and a second apprentice walk-in of ITI Limited on 8 January (2,761 rows now).

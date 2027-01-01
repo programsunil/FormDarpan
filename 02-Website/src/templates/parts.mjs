@@ -108,6 +108,9 @@ const says = (name, org) => {
 const NEW_DAYS = 14;
 export const newSince = (r, today) => (r.addedOn && r.addedOn <= today && daysBetween(r.addedOn, today) <= NEW_DAYS ? r.addedOn : '');
 export const RULE = 'राज्य की शर्त';
+/** The remark of a row says it when the last date was moved; lookup.js knows the same words. */
+export const MOVED = 'Last Date बढ़ी';
+export const isMoved = (note) => /(?:Last Date|तारीख)[^।;,]{0,40}\u092c\u0922\u093c(?:कर|[\u093e\u0940])/.test((note || '').normalize('NFC'));
 /** A vacancy. The same line is drawn in the browser by lookup.js: change both. "two": the English name is short enough for one line of a phone, so the Hindi one may take two. */
 export function row(ctx, r) {
   const to = r.page || r.notice || r.apply,
@@ -115,11 +118,18 @@ export function row(ctx, r) {
     body = hi && !says(name, r.org) ? r.org : ''; // the office in English for the sheet, where the heading does not name it
   return html`<li id="v-${r.id}" data-n="${r.posts || 0}" data-b="${r.applyStart}" data-a="${r.advt}" data-s="${stateText(r.state)}"${body ? html` data-o="${body}"` : ''} data-c="${r.checkedOn || ''}"${newSince(r, ctx.today) ? html` data-y="${r.addedOn}"` : ''}${r.checkedBy === 'owner' ? raw(' data-h="1"') : ''}>
 ${daysCell(ctx, r)}
-<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o"><b>${sameState(r) || hi.includes(STATES[r.state]) ? STATES_EN[r.state] : stateText(r.state)}</b>${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''}${r.local ? html`<b class="k rule">${RULE}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
+<div class="t"><h3><a href="${to}"${langOf(name)}${r.page ? '' : raw(' rel="noopener" target="_blank" aria-haspopup="dialog"')}>${name}</a></h3>${hi ? html`<p class="hi${name.length > 28 ? '' : ' two'}">${hi}</p>` : ''}<p class="o"><b>${sameState(r) || hi.includes(STATES[r.state]) ? STATES_EN[r.state] : stateText(r.state)}</b>${KIND_SHORT[r.kind] ? html`<b class="k">${KIND_SHORT[r.kind]}</b>` : ''}${r.late ? html`<b class="k late">${LATE}${r.lateGuess ? ' (संभावित)' : ''}</b>` : ''}${r.local ? html`<b class="k rule">${RULE}</b>` : ''}${isMoved(r.note) ? html`<b class="k moved">${MOVED}</b>` : ''} <span>${whoText(r)}</span></p>${r.note ? html`<p class="n">${r.note}</p>` : ''}</div>
 <p class="f"><b>${r.posts ? html`${inr(r.posts)} <i>${r.posts === 1 ? 'Post' : 'Posts'}</i>` : html`<i>Posts Notice में</i>`}</b><span>${qualText(r.quals)}</span></p>
 <p class="l">${r.notice ? html`<a href="${r.notice}" rel="noopener" target="_blank">Notice</a>` : ''}${r.apply && !(r.applyStart > ctx.today) ? html`<a href="${r.apply}" rel="noopener" target="_blank">${r.mode === 'offline' ? 'Form' : 'Apply'}</a>` : html`<span>${wayText(ctx, r)}</span>`}</p>
 </li>`;
 }
+/** A short line: name, posts, qualification, last day. An open form leads to its row in the full list, a closed one to its notice. */
+export const brief = (ctx, list, shut = false) =>
+  html`<ul>${list.map((r) => {
+    const [name, hi] = rowNames(r),
+      out = shut && !r.page;
+    return html`<li${shut || !r.applyEnd ? '' : html` data-d="${r.lateEnd || r.applyEnd}"`}><a href="${r.page || (shut ? r.notice : `/sabhi-bharti/#id=${r.id}`)}"${out ? raw(' rel="noopener" target="_blank"') : ''}><b${langOf(name)}>${name}</b>${hi ? html`<span>${hi}</span>` : ''}<span>${r.posts ? `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}, ` : ''}${qualText(r.quals)}</span></a><p>${shut ? 'बंद ' : ''}${r.applyEnd ? shortDay(r.applyEnd) : ''}</p></li>`;
+  })}</ul>`;
 export const rows = (ctx, list) => html`<ol class="rows">${list.map((r) => row(ctx, r))}</ol>`;
 /** The same facts for the browser, with short names because there are many of them. `x`: the body in English, unless the name says it already, then "|" and the Hindi name for the second line. */
 export const packed = (r, today) => {

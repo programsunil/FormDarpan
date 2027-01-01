@@ -224,6 +224,15 @@ export function openVacancies(all, { today, listed = [], warn = () => {} }) {
   }
   return sortRows(out);
 }
+/** Forms that closed in the last days, the latest first: a reader who comes too late sees that the form is over and does not go on looking. */
+export function closedVacancies(all, { today, listed = [], days = 15 }) {
+  const seen = new Set();
+  return all
+    .filter((v) => !v.hidden && isShut(v, today) && daysBetween(v.lateEnd || v.applyEnd, today) <= days && !checkVacancy(v, { today, listed }).errors.length)
+    .filter((v) => !seen.has(v.id) && seen.add(v.id))
+    .map((v) => (v.lateEnd ? { ...v, applyEnd: v.lateEnd, lateEnd: '' } : v))
+    .sort((a, b) => b.applyEnd.localeCompare(a.applyEnd) || (b.posts || 0) - (a.posts || 0) || a.id.localeCompare(b.id));
+}
 /** The soonest last date first, on the same day the one with more posts; rows without a date at the end. */
 export const sortRows = (rows) =>
   rows.sort((a, b) => (a.applyEnd || far).localeCompare(b.applyEnd || far) || (b.posts || 0) - (a.posts || 0) || a.id.localeCompare(b.id));

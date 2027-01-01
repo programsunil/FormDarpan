@@ -2,7 +2,7 @@ import { html, raw, inr, dateHi } from '../lib/util.mjs';
 import { QUALS, QUAL_NAME, canApply } from '../lib/taxonomy.mjs';
 import { KINDS, LEVELS } from '../lib/vacancies.mjs'; // their Hindi words belong to the panel and its Excel table; readers get the names below
 import { layout, trail } from './layout.mjs';
-import { icon, row, weekday, longDay, shortMonth, duo, stateText, newSince, RULE } from './parts.mjs';
+import { icon, row, brief, weekday, longDay, shortMonth, duo, stateText, newSince, RULE } from './parts.mjs';
 
 export const PAGE = 100;
 export const EDU = ['8th', '10th', '12th', 'iti', 'diploma', 'graduate', 'btech', 'bed', 'medical', 'law', 'pg', 'phd'];
@@ -138,6 +138,7 @@ ${part.length ? html`<ol class="rows" id="rows" data-src="${ctx.data}">${part.ma
 <p class="note" id="more" hidden><span></span> <i lang="en">Some more jobs name the qualification only in the notice.</i> <button type="button">उन्हें देखें, Show</button></p>
 ${n > 1 ? html`<nav class="pages" id="pages" aria-label="Pages">${i > 1 ? html`<a href="${url(i - 1)}" rel="prev">पिछला Page</a>` : ''}<span>Page ${i} / ${n}</span>${i < n ? html`<a href="${url(i + 1)}" rel="next">अगला Page</a>` : ''}</nav>` : ''}
 <p class="note">हर भर्ती उसके सरकारी Notice से मिलाई गई है। यह List ${dateHi(ctx.today)} को बनी। कोई भर्ती छूटी हो या गलत हो तो <a href="/contact/">हमें बताएँ</a>। <i lang="en">Every entry has been compared with its official notice. Read the notice before you apply.</i></p>
+${i === 1 ? shutPart(ctx, 8) : ''}
 </div>`;
     return {
       path: url(i),
@@ -156,6 +157,26 @@ ${n > 1 ? html`<nav class="pages" id="pages" aria-label="Pages">${i > 1 ? html`<
         noindex: !all.length || i > 1,
       }),
     };
+  });
+}
+
+/** Forms that are over. They stand below everything that is open, in a quiet colour, and have no Apply button. */
+export const shutPart = (ctx, n) =>
+  ctx.closed?.length
+    ? html`<section class="news shut"><h2>${duo('Closed Jobs', 'बंद हो चुके Form')}</h2><p class="sub">इनकी Last Date निकल चुकी है। अब Admit Card और Result देखें।</p>${brief(ctx, ctx.closed.slice(0, n), true)}<p class="all"><a href="${SHUT}">बंद हो चुके सभी Form देखें</a></p></section>`
+    : '';
+export const SHUT = '/band-bharti/';
+export function closedPage(ctx) {
+  const all = ctx.closed ?? [],
+    l = all.slice(0, 120); // more would make the page heavy on a slow phone
+  return layout(ctx, {
+    title: 'Closed Jobs: बंद हो चुके सरकारी Form',
+    desc: 'जिन सरकारी भर्तियों की Last Date पिछले दिनों निकल गई, उनकी सूची, सबसे नई ऊपर।',
+    path: SHUT,
+    crumbs: [[SHUT, 'बंद Form']],
+    noindex: true,
+    body: html`<div class="ph"><div class="w">${trail([[SHUT, 'बंद Form']])}<h1>${duo('Closed Jobs', 'बंद हो चुके Form')}</h1><p>इन भर्तियों की Last Date निकल चुकी है, अब Form नहीं भर सकते।</p><p lang="en">The last date of these jobs is over. Open jobs are in the full list.</p></div></div>
+<div class="w"><a class="more" href="${LIST}">अभी खुली ${inr(ctx.rows.length)} Jobs देखें</a><section class="news shut">${l.length ? brief(ctx, l, true) : html`<p class="empty">पिछले 15 दिनों में कोई Form बंद नहीं हुआ। <i lang="en">No form closed in the last 15 days.</i></p>`}</section>${all.length > l.length ? html`<p class="note">सबसे नए ${l.length} Form यहाँ हैं।</p>` : ''}</div>`,
   });
 }
 

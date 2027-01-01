@@ -332,6 +332,7 @@ export const RESERVED = new Set([
   'pariksha',
   'last-date',
   'sabhi-bharti',
+  'band-bharti',
   'search',
   'mere-liye',
   'tools',

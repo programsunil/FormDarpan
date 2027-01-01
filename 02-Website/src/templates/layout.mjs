@@ -55,6 +55,7 @@ const GROUPS = [
     [
       ['/mere-liye/', 'Job Finder', 'उम्र और पढ़ाई से'],
       ['/last-date/', 'Last Date', 'पहले बंद होने वाले'],
+      ['/band-bharti/', 'Closed Jobs', 'बंद हो चुके Form'],
       ['/search/', 'Search', 'Post या जिला लिखें'],
       [at('admission'), 'Admission', 'दाखिले के Form'],
     ],

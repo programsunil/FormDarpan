@@ -8,13 +8,13 @@ import { loadPosts, checkPost, byNewest } from './src/lib/content.mjs';
 import { html, inr, todayIST, isDate, esc, examKey, examName, isSlug, bodyLinks, isLate, lastDay, lastKey } from './src/lib/util.mjs';
 import { TYPES, STATES, STATES_EN, QUALS, QUAL_NAME, QUAL_EN, qualFull, nameProblem, unsafe } from './src/lib/taxonomy.mjs';
 import { png, emblem } from './src/lib/png.mjs';
-import { loadVacancies, openVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
+import { loadVacancies, openVacancies, closedVacancies, withPosts, toColumns } from './src/lib/vacancies.mjs';
 import { loadExams, openExams, examLines } from './src/lib/exams.mjs';
 import { cloudflareHeaders, htaccess, redirectText, NO_AD_PATHS, SPECULATION } from './src/lib/headers.mjs';
 import { homePage, lastDatePage } from './src/templates/home.mjs';
 import { postPage } from './src/templates/post.mjs';
 import { listPages } from './src/templates/list.mjs';
-import { vacancyPages, eligible, EDU } from './src/templates/vacancies.mjs';
+import { vacancyPages, closedPage, SHUT, eligible, EDU } from './src/templates/vacancies.mjs';
 import { packed, duo, stateText, stateOf } from './src/templates/parts.mjs';
 import * as pages from './src/templates/pages.mjs';
 
@@ -102,14 +102,16 @@ export function build({
   }
   posts.sort(byNewest);
   // The list of all open vacancies: the short rows and our own full posts together.
-  const open = openVacancies(vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json'), (id, gone) => warnings.push(`भर्ती सूची, ${id}: पूरा नहीं दिखेगा: ${gone.join('; ')}`)), {
+  const known = vacancies ?? loadVacancies(join(root, 'content', 'vacancies.json'), (id, gone) => warnings.push(`भर्ती सूची, ${id}: पूरा नहीं दिखेगा: ${gone.join('; ')}`));
+  const open = openVacancies(known, {
     today,
     listed,
     warn: (m) => warnings.push(m),
   });
   const ask = askFirst(root),
     waiting = open.filter((r) => ask(r.notice, r.apply)),
-    strict = site.askFirst !== 'show';
+    strict = site.askFirst !== 'show',
+    closed = closedVacancies(known, { today, listed }).filter((r) => !(production && strict && ask(r.notice, r.apply)));
   if (waiting.length)
     warnings.push(
       `${waiting.length} भर्तियाँ ऐसी सरकारी साइटों की हैं जो लिंक लगाने से पहले पूछने को कहती हैं। ${strict ? 'इजाज़त आने तक वे लाइव साइट पर नहीं जातीं' : 'सेटिंग के हिसाब से वे लाइव साइट पर भी दिखेंगी'} (05-Legal/05-link-ki-anumati.md)`,
@@ -198,6 +200,7 @@ export function build({
     base,
     posts,
     rows,
+    closed,
     exams: calendar,
     data,
     remarks,
@@ -344,6 +347,7 @@ export function build({
   ];
   for (const l of lists) for (const x of listPages(ctx, l)) page(x.path, x.html, { mod: fresh(l.posts, l.rows) });
   for (const x of vacancyPages(ctx)) page(x.path, x.html, { mod: fresh([], rows) });
+  page(SHUT, closedPage(ctx), { mod: newest });
   page('/last-date/', lastDatePage(ctx), { mod: newest });
   page('/search/', pages.searchPage(ctx));
   page('/mere-liye/', pages.finderPage(ctx));

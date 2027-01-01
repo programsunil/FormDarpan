@@ -23,6 +23,7 @@ export const NO_AD_PATHS = [
   '/tools/',
   '/last-date/',
   '/sabhi-bharti/',
+  '/band-bharti/',
   '/state/',
   '/yogyata/',
   '/pariksha/',

@@ -101,6 +101,7 @@ The owner types these in the chat. The files are in `.claude/skills/`.
 | `/kaam-shuru` | reads the state, proposes the next batch, starts it |
 | `/batch-jaanch` | checks a finished batch, joins it, updates the status |
 | `/aaj-ka-update` | the whole daily round: new vacancies against their notices, build, check, GitHub |
+| `/site-sudhar` | looks at other sites, improves our pages, proves it |
 | `/phir-shuru` | picks up after a break from the last proven point |
 | `/antim-jaanch` | independent final audit against sections 00 to 24 |
 | `/live-taiyari` | prepares a release up to the last step and stops |

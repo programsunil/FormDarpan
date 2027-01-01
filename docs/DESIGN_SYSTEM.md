@@ -163,6 +163,10 @@ Templates are in `02-Website/src/templates`, scripts in `02-Website/src/assets`.
 | Stage label | `chip()` in `parts.mjs`; recounted by `count()` in `app.js` | `.chip` |
 | Chart of closing days | `skyline()` in `home.mjs` | `.sky` |
 | First question of the home page: ten buttons with schooling and number of jobs; three steps and the meaning of words (`howTo`) | `homePage()` in `home.mjs` | `.omr`, `.how` |
+| Direct buttons on the first screen (`QUICK`) | `homePage()` in `home.mjs` | `.quick` |
+| Short line: name, posts, qualification, last day; `data-d` lets `app.js` take it away when the day is over | `brief()` in `parts.mjs` | `.news li` |
+| Board of four lists; closed forms at the end, muted, no Apply | `homePage()`, `shutPart()`, `closedPage()` | `.board`, `.shut` |
+| Mark of a moved last date, read from the remark | `isMoved()` in `parts.mjs`, same words in `lookup.js` | `.k.moved` |
 | Schooling as buttons / as circles in a form | `homePage()` in `home.mjs` / `filters()` in `vacancies.mjs`, `finderPage()` in `pages.mjs` | `.omr` / `.omrs` |
 | Search field | `homePage()`, `vacancyPages()`, `searchPage()` | `.ask`, `.dock`, `.big-ask` |
 | Day strip, level buttons | `dayStrip()`, `vacancyPages()` in `vacancies.mjs` | `.strip`, `.lv` |
