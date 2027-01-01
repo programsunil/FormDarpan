@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { dayText, sendDay } from '../tools/telegram-daily.mjs';
 import { takeKey } from '../tools/telegram-key.mjs';
@@ -24,10 +24,10 @@ test('the message of the day: new ones, then those that close in two days, no li
 });
 test('it goes out once a day, the key never shows, and a refusal leaves the day open', async (t) => {
   const dir = home(t), sent = [], seen = join(dir, 'data', 'telegram-daily.json'), go = (fetchFn, key = () => KEY) => sendDay({ root: dir, day: TODAY, key, fetchFn }), yes = async (u, o) => { sent.push([u, JSON.parse(o.body)]); return { json: async () => ({ ok: true }) }; };
-  const no = await go(async () => ({ json: async () => ({ ok: false, description: 'bad ' + KEY }) })); assert.equal(no.ok, false); assert.ok(!no.text.includes(KEY)); assert.ok(!existsSync(seen));
+  const no = await go(async () => ({ json: async () => ({ ok: false, description: 'bad ' + KEY }) })); assert.equal(no.ok, false); assert.ok(!no.text.includes(KEY)); assert.notEqual(JSON.parse(readFileSync(seen, 'utf8')).on, TODAY);
   assert.equal((await go(yes, () => 'rubbish')).ok, false); assert.equal(sent.length, 0);
   assert.equal((await go(yes)).ok, true); assert.equal(sent[0][1].chat_id, '@testkanal'); assert.match(sent[0][1].text, /Clerk Of The Board/); assert.match((await go(yes)).text, /already sent/); assert.equal(sent.length, 1);
-  assert.ok(!readFileSync(seen, 'utf8').includes(KEY));
+  assert.ok(!readFileSync(seen, 'utf8').includes(KEY)); writeFileSync(seen, JSON.stringify({ on: '2027-01-01', planned: [TODAY] })); assert.match((await go(yes)).text, /scheduled in Telegram itself/); assert.equal(sent.length, 1, 'a day that waits in Telegram is not sent a second time');
 });
 test('a lost answer is not sent again on the same day; without a key nothing is sent and nothing is wrong', async (t) => {
   const dir = home(t), lost = () => sendDay({ root: dir, day: TODAY, key: () => KEY, fetchFn: async () => { throw new Error(KEY); } }); const r = await lost(); assert.equal(r.ok, false); assert.ok(!r.text.includes(KEY)); assert.match((await lost()).text, /already sent/);

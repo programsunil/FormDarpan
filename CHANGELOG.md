@@ -6,6 +6,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 
 - **Follow Us:** The Home Page, The Foot Of Every Page, The Panel And The README Show All Channels: Telegram, The Bot, WhatsApp, YouTube, Instagram, X, LinkedIn And GitHub. Names And Order Stand In `SOCIAL` In `src/lib/taxonomy.mjs`, The Addresses In The Settings.
 - **Message Of The Day For Telegram:** `tools/telegram-daily.mjs`, Last Step Of The Evening Round, Once A Day And Never Twice. It Needs The Key Of The Bot, Which The Owner Only Copies In BotFather While `12-telegram-key.bat` Is Open: The Window Checks It With Telegram, Windows Locks It, And The First Message Goes Out.
+- **Days Ahead:** The Messages Of 3 To 9 January Wait In Telegram Itself; The Evening Round Leaves Those Days Alone.
 - **For WhatsApp And YouTube** The Panel Has A Button That Copies The Same Message.
 
 ## 2027-01-02: One Language, English

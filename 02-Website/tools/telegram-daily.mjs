@@ -3,7 +3,7 @@
 //   node tools/telegram-daily.mjs --send     sends it (the last step of the evening round does this)
 // The key of the bot is entered once by the owner with 12-telegram-key.bat. Windows locks it for this user; it is never printed and never leaves data/.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { askFirst } from '../src/lib/ask.mjs';
@@ -54,14 +54,16 @@ export async function sendDay({ root = ROOT, day = todayIST(), key = unlock, fet
   const keyFile = join(root, 'data', 'telegram.key'),
     seen = join(root, 'data', 'telegram-daily.json'),
     chat = /^https:\/\/t\.me\/(\w{5,32})$/.exec(readJson(join(root, 'site.config.json'), {}).social?.telegram || '')?.[1];
-  if (!existsSync(keyFile)) return { ok: true, text: 'Telegram: the key of the bot is not entered yet (12-telegram-key.bat), so nothing was sent.' };
   if (!chat) return { ok: false, text: 'Telegram: the link of the channel is missing in Settings.' };
-  if (readJson(seen, {}).on === day) return { ok: true, text: 'Telegram: the message of today was already sent. The next one goes out tomorrow evening.' };
+  const { on, planned = [] } = readJson(seen, {}); // planned: days whose message already waits in Telegram itself (Schedule Message)
+  if (planned.includes(day)) return { ok: true, text: 'Telegram: the message of today is scheduled in Telegram itself.' };
+  if (!existsSync(keyFile)) return { ok: true, text: 'Telegram: the key of the bot is not entered yet (12-telegram-key.bat), so nothing was sent.' };
+  if (on === day) return { ok: true, text: 'Telegram: the message of today was already sent. The next one goes out tomorrow evening.' };
   const text = today(root, day);
   if (!text) return { ok: true, text: 'Telegram: nothing new today, so no message.' };
   const token = key(keyFile);
   if (!/^\d{6,12}:[\w-]{30,50}$/.test(token)) return { ok: false, text: 'Telegram: the stored key does not look right. Run 12-telegram-key.bat again.' };
-  writeFileSync(seen, JSON.stringify({ on: day })); // before sending: after a lost answer a second message would be worse than none
+  writeFileSync(seen, JSON.stringify({ on: day, planned })); // before sending: after a lost answer a second message would be worse than none
   let j;
   try {
     const r = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: '@' + chat, text, link_preview_options: { is_disabled: true } }), signal: AbortSignal.timeout(20e3) });
@@ -70,7 +72,7 @@ export async function sendDay({ root = ROOT, day = todayIST(), key = unlock, fet
     return { ok: false, text: 'Telegram: no answer. The message may have gone; look at the channel.' };
   }
   if (!j.ok) {
-    rmSync(seen, { force: true });
+    writeFileSync(seen, JSON.stringify({ on, planned }));
     return { ok: false, text: 'Telegram refused: ' + String(j.description || 'no reason given').replaceAll(token, '...').slice(0, 200) };
   }
   return { ok: true, text: 'Telegram: the message of today was sent.' };

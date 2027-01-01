@@ -42,6 +42,7 @@ We Do Not Use Programs That Press Buttons In WhatsApp Or YouTube In Place Of A P
 - Until The Website Is Online The Message Names Only The Official Notices. After That It Also Links To Our List, By Itself.
 - The WhatsApp Channel Says That Its Mark Must Be Put On Things Made With AI. Read That Notice While Putting Up A Post.
 - Keep Two-Step Login (Two-Step Verification) On In Both Telegram And WhatsApp.
+- **Without The Key** The Messages Of Some Days Ahead Can Wait In Telegram Itself (Right Click On The Arrow → Schedule Message). 3 To 9 January 2027 Were Put There On 2 January; `planned` In `data/telegram-daily.json` Names Those Days, So That None Goes Out Twice.
 - To Stop The Daily Message: Delete `02-Website\data\telegram.key`.
 
 ## 4. These Fields Will Stay Empty For Now
