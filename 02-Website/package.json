@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Government-notification portal: static site generator and local admin panel. No third-party packages.",
+  "description": "FormDarpan: Static Site Generator And Local Admin Panel For Government Jobs. No Third-Party Packages.",
   "engines": {
     "node": ">=24.7"
   },

@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-echo Stopping Ngrok tunnel...
+echo Stopping Ngrok Tunnel...
 taskkill /IM ngrok.exe /F >nul 2>nul
-echo Ngrok stopped.
+echo Ngrok Stopped.
 pause

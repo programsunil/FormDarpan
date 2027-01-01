@@ -1,4 +1,4 @@
-# The same bytes on every computer: names of assets and the program fingerprint are made from them.
+# The Same Bytes On Every Computer: Names Of Assets And The Program Fingerprint Are Made From Them.
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary

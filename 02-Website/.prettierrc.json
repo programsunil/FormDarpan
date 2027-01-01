@@ -1,1 +1,8 @@
-{ "printWidth": 140, "singleQuote": true, "trailingComma": "all", "embeddedLanguageFormatting": "off", "endOfLine": "lf", "objectWrap": "collapse" }
+{
+  "printWidth": 140,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "embeddedLanguageFormatting": "off",
+  "endOfLine": "lf",
+  "objectWrap": "collapse"
+}

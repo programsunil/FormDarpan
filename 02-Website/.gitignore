@@ -1,4 +1,4 @@
-# secrets, logs and generated files never leave this computer. The leading / keeps a program folder of the same name visible
+# Secrets, Logs And Generated Files Never Leave This Computer. The Leading / Keeps A Program Folder Of The Same Name Visible
 /data/
 /dist/
 /dist.*
