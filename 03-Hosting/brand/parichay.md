@@ -31,13 +31,17 @@ Telegram: https://t.me/formdarpan
 WhatsApp: https://whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V
 ```
 
-**Keywords (Settings → Channel → Basic Info):** Form Darpan, FormDarpan, Government Recruitment, Government Jobs, Admit Card, Result, Answer Key, BPSC, SSC, Railway Recruitment, Bihar Jobs, UP Jobs, How To Fill Online Form
+**Keywords (Settings → Channel → Basic Info):** FormDarpan, Form Darpan, Government Jobs, Government Jobs 2027, Sarkari Naukri, Sarkari Bharti, Admit Card, Answer Key, Exam Result, Latest Jobs, 10th Pass Jobs, 12th Pass Jobs, Graduate Jobs, BPSC, SSC, UPSC, Railway Jobs, Bank Jobs, Police Jobs, Teacher Jobs, Anganwadi Jobs, Bihar Jobs, UP Jobs, Online Form. Never The Name Of Another Job Site
+
+**Links (Customization → Profile):** All Seven Other Channels And GitHub.
 
 ## Facebook Page Introduction (Up To 101 Characters)
 
 ```text
 Government jobs, Admit Card and Result in simple English. Private page, not government.
 ```
+
+Links (About → Links): Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn.
 
 Category: Do Not Take **Media/news Company**; Take **Education Website** Or **Website**.
 
@@ -63,13 +67,23 @@ Government jobs, Admit Card and Result, checked against the original Notice, in 
 Tagline (Up To 120 Characters): `Government jobs, Admit Card and Result, checked against the original Notice, in simple English`
 
 ```text
-FormDarpan is a private English service that gives information about government recruitment, Admit Card, Answer Key and Result in simple language. Every notice is checked against the official Notice and the Form is always filled only on the government website.
+FormDarpan Is A Private Service That Tells You About Government Jobs, Admit Card, Answer Key And Result In Simple English. Every Notice Is Compared With The Official Notice. Always Fill In The Form Only On The Government Website.
 
-We are not linked to any government, commission or board, we do not claim to get you a Job and do not ask anyone for money or OTP.
+Jobs Of BPSC, SSC, UPSC, Railway, Bank, Police, Teacher, Anganwadi And The States, For 10th Pass, 12th Pass, ITI And Graduates.
 
+Follow FormDarpan:
 Telegram: https://t.me/formdarpan
+Telegram Bot: https://t.me/formdarpan_post_bot
+WhatsApp: https://whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V
 YouTube: https://www.youtube.com/@formdarpan
+Instagram: https://www.instagram.com/formdarpan/
+Facebook: https://www.facebook.com/profile.php?id=61598195678043
+X: https://x.com/formdarpan
+
+We Are Not Linked To Any Government, Commission Or Board. We Do Not Promise A Job And Never Ask Anybody For Money Or An OTP.
 ```
+
+Specialties: Government Jobs, Sarkari Naukri, Admit Card, Answer Key, Exam Result.
 
 Industry: Do Not Take Online Audio And Video Media; Take **E-Learning Providers** Or **Internet Publishing**. Size: 0-1 Or 2-10. Type: Self-Employed. Do Not Give It Any Government Look.
 
