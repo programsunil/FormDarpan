@@ -143,12 +143,12 @@ addEventListener('beforeunload', (e) => {
 });
 
 /* ---------- login ---------- */
-/** A password nobody has to invent: five groups of four signs, none of which looks like another one (about 88 bits). Made here in the browser; it goes nowhere but into the two fields. */
+/** A password nobody has to invent: six groups of four signs, none of which looks like another one (about 105 bits). With five the strength check once refused one (none in 80,000 more): chance can put weak parts into it. Made here in the browser; it goes nowhere but into the two fields. */
 function makePassword() {
   const signs = 'abcdefghjkmnpqrstwxyz',
     out = []; // small letters only, easy to type; 21 of them: bytes from 252 on are thrown away, so that every one is equally likely
-  while (out.length < 20)
-    for (const b of crypto.getRandomValues(new Uint8Array(32))) if (b < 252 && out.length < 20) out.push(signs[b % 21]);
+  while (out.length < 24)
+    for (const b of crypto.getRandomValues(new Uint8Array(32))) if (b < 252 && out.length < 24) out.push(signs[b % 21]);
   return out.join('').match(/.{4}/g).join('-');
 }
 /** The button for it, with the result in readable letters. `forget()` takes it off the screen. */

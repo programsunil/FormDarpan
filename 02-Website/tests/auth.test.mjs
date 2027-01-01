@@ -143,8 +143,8 @@ async function panelPage(answers = {}, hash = '') {
 }
 test('the button that makes a password: strong every time, into both fields, nowhere else, and gone from the screen when told', async () => {
   const { ctx, all, sent, kept } = await panelPage();
-  const made = Array.from({ length: 3000 }, () => ctx.T.makePassword()); assert.equal(new Set(made).size, 3000); for (const p of made) { assert.match(p, /^(?:[a-hjkmnp-tw-z]{4}-){4}[a-hjkmnp-tw-z]{4}$/); assert.equal(passwordProblem(p), '', 'a made password was refused'); }
-  const count = {}; for (const c of made.join('').replaceAll('-', '')) count[c] = (count[c] ?? 0) + 1; const n = Object.values(count), even = 60000 / 21; assert.equal(n.length, 21); assert.ok(n.every((x) => Math.abs(x - even) < even * 0.15), 'every sign equally often');
+  const made = Array.from({ length: 3000 }, () => ctx.T.makePassword()); assert.equal(new Set(made).size, 3000); for (const p of made) { assert.match(p, /^(?:[a-hjkmnp-tw-z]{4}-){5}[a-hjkmnp-tw-z]{4}$/); assert.equal(passwordProblem(p), '', 'a made password was refused'); }
+  const count = {}; for (const c of made.join('').replaceAll('-', '')) count[c] = (count[c] ?? 0) + 1; const n = Object.values(count), even = 72000 / 21; assert.equal(n.length, 21); assert.ok(n.every((x) => Math.abs(x - even) < even * 0.15), 'every sign equally often');
   const pw = all().filter((e) => e.tagName === 'INPUT' && e.attrs.type === 'password'), b = all().find((e) => e.tagName === 'BUTTON' && e.kids[0] === 'मज़बूत पासवर्ड बना दो'), show = all().find((e) => e.className === 'made'); assert.equal(pw.length, 2); assert.ok(b, 'the setup page has the button');
   b.on.click(); assert.equal(pw[0].value, pw[1].value); assert.equal(show.textContent, pw[0].value); assert.equal(passwordProblem(pw[0].value), ''); assert.equal(sent.length, 1, 'only the greeting was sent'); assert.equal(kept.length, 0, 'nothing is kept in the browser');
   const i1 = new El('input'), i2 = new El('input'), m = ctx.T.maker(i1, i2); m.kids[0].on.click(); assert.ok(i1.value && m.kids[1].textContent === i1.value); m.forget(); assert.equal(m.kids[1].textContent + m.kids[2].textContent, '');
