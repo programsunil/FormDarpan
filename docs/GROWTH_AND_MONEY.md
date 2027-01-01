@@ -2,7 +2,7 @@
 
 For The Next Developer Or AI Session. Covers Requirement Sections 16, 17 And 18, And The Money Side Of 24. Domain And Brand (03) And Running Costs In Operation Are In [DEPLOYMENT.md](DEPLOYMENT.md).
 
-State On 27 December 2026: Not Online, No Domain, Six Channels Opened And Linked On Every Page Since 27 And 28 December (Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn; `02-Website/site.config.json`, `social`; Facebook Left Out), Nothing Posted In Them Yet, Analytics Off, Ads Off. So There Is **No Traffic, No Follower And No Income Data**. Every Number Below Is A Project Estimate, A Price From A Linked Page, Or Arithmetic. None Is A Forecast.
+State On 27 December 2026: Not Online, No Domain, Six Channels Opened And Linked On Every Page Since 27 And 28 December (Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn; `02-Website/site.config.json`, `social`; Facebook Page Added On 2 January 2027), First Posts On 2 January 2027, Analytics Off, Ads Off. So There Is **No Traffic, No Follower And No Income Data**. Every Number Below Is A Project Estimate, A Price From A Linked Page, Or Arithmetic. None Is A Forecast.
 
 Checked On 27 December 2026 Against Branch `master-prompt`, Commit `cf12b7b`. Places Are Named By File And Function, Because Line Numbers Move.
 

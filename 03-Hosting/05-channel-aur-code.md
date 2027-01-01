@@ -1,8 +1,6 @@
 # Channels, Bot And Codes: What Has Been Filled, What You Will Make
 
-**Status: 27 December 2026, 8:55 In The Morning.** The Telegram Channel, Telegram Bot, WhatsApp Channel, YouTube, Instagram, X And LinkedIn Page **Have Been Made**: With The Same Name, Logo, Banner And Introduction. **The Facebook Page Has Been Left For Now.** Logo, Banners And The Introduction For Every Place: [brand/parichay.md](brand/parichay.md).
-
-> The Facebook Field Is Kept Empty In The Settings, So That The Site Does Not Send Anyone To An Unknown Page. Whenever The Page Is Made, The Link Will Come On The Site As Soon As Its Address Is Filled In Panel → Settings.
+**Status: 27 December 2026, 8:55 In The Morning.** The Telegram Channel, Telegram Bot, WhatsApp Channel, YouTube, Instagram, X And LinkedIn Page **Have Been Made**: With The Same Name, Logo, Banner And Introduction. The Facebook Page Followed On 2 January 2027. Logo, Banners And The Introduction For Every Place: [brand/parichay.md](brand/parichay.md).
 
 ## 1. Names And Status
 
@@ -13,7 +11,7 @@
 | WhatsApp Channel | FormDarpan | `whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V` | Made |
 | YouTube | FormDarpan | `@formdarpan` | Made; Links Of All Other Channels And GitHub Are Put |
 | Instagram | FormDarpan \| Government Jobs | `formdarpan` | Made, Business Account; The Clickable Link Can Be Added Only From The Phone App |
-| Facebook Page | FormDarpan | `formdarpan` | Left For Now; The Address Is Empty In The Settings |
+| Facebook Page | FormDarpan | `facebook.com/profile.php?id=61598195678043` | Made; The Short Address `formdarpan` Is Free, Facebook Asks The Owner For The Password To Take It |
 | X | FormDarpan \| Government Jobs | `formdarpan` | Made (The Owner's Old Account Was Changed); 8 Old Personal Posts Still Show |
 | LinkedIn Page | FormDarpan | `linkedin.com/company/formdarpan` | Made; Linked At The Bottom Of Every Page Of The Site |
 
@@ -36,7 +34,7 @@ If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot
 | Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: Start **12-telegram-key.bat**, Then In BotFather Right Click The Message With The Key And Choose **Copy Text**. The Window Checks The Key With Telegram, Locks It And Sends The First Message |
 | WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
 | YouTube Community, X | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 9 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM | Say "Make The Community Post" Once A Week |
-| Instagram, LinkedIn, WhatsApp | First Posts Went Out On 2 January 2027 | Say "Make The Community Post", Or The Panel Button |
+| Instagram, LinkedIn, WhatsApp, Facebook | First Posts Went Out On 2 January 2027 | Say "Make The Community Post", Or The Panel Button |
 
 **One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And The Picture For Instagram. The Skill `community-post` Puts Them On Every Channel When You Ask.
 

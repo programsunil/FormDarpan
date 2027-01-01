@@ -41,10 +41,10 @@ test('a lost answer is not sent again on the same day; without a key nothing is 
   const dir = home(t), lost = () => sendDay({ root: dir, day: TODAY, key: () => KEY, fetchFn: async () => { throw new Error(KEY); } }); const r = await lost(); assert.equal(r.ok, false); assert.ok(!r.text.includes(KEY)); assert.match((await lost()).text, /already sent/);
   const none = await sendDay({ root: home(t, { key: false }), day: TODAY, fetchFn: () => assert.fail('sent') }); assert.equal(none.ok, true); assert.match(none.text, /not entered yet/);
 });
-test('channels: the home page and the foot of every page show those with an address, and the real settings have them all but Facebook', (t) => {
+test('channels: the home page and the foot of every page show those with an address, and the real settings have them all', (t) => {
   const dir = sandbox(t, { posts: [post()], config: { social: { telegram: 'https://t.me/testkanal', youtube: '' } } }), f = build({ root: dir, write: false, today: TODAY }).files;
   assert.match(String(f.get('index.html')), /<b>Follow Us<\/b>/); for (const p of ['index.html', 'about/index.html']) { assert.match(String(f.get(p)), /href="https:\/\/t\.me\/testkanal"/); assert.doesNotMatch(String(f.get(p)), /YouTube/); }
-  assert.deepEqual(channelsOf(JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'))).map(([k]) => k), ['telegram', 'telegramBot', 'whatsapp', 'youtube', 'instagram', 'x', 'linkedin', 'github']);
+  assert.deepEqual(channelsOf(JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'))).map(([k]) => k), ['telegram', 'telegramBot', 'whatsapp', 'youtube', 'instagram', 'facebook', 'x', 'linkedin', 'github']);
 });
 test('the key window: takes the newest key out of a copied chat, refuses an old or foreign one, locks it, empties the clipboard and never shows it', async (t) => {
   const dir = sandbox(t), OLD = '123456789:' + 'o'.repeat(35), OTHER = '999999999:' + 'x'.repeat(35), said = [], saved = []; let n = 0, emptied = 0;
