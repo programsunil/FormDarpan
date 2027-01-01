@@ -1381,6 +1381,11 @@
       "addedOn": "2026-12-26"
     },
     {
+      "domain": "iiss.res.in",
+      "note": "ICAR का भारतीय मृदा विज्ञान संस्थान, भोपाल; icar.gov.in पर इसका पता मिला",
+      "addedOn": "2027-01-01"
+    },
+    {
       "domain": "iitb.ac.in",
       "note": "आईआईटी बॉम्बे; unnatbharatabhiyan.gov.in पर इसका पता मिला",
       "addedOn": "2026-12-27"
@@ -3099,6 +3104,11 @@
       "domain": "vssut.ac.in",
       "note": "VSSUT-ASSIST, बुर्ला; www.dst.gov.in पर इसका पता मिला",
       "addedOn": "2026-12-27"
+    },
+    {
+      "domain": "vtu.ac.in",
+      "note": "विश्वेश्वरय्या तकनीकी विश्वविद्यालय, कर्नाटक; igod.gov.in (सरकारी वेबसाइट सूची) में दर्ज",
+      "addedOn": "2027-01-01"
     },
     {
       "domain": "wapcos.co.in",
