@@ -1,6 +1,38 @@
 {
-  "updatedOn": "2027-01-01",
+  "updatedOn": "2027-01-02",
   "items": [
+    {
+      "id": "iaf-agniveervayu-01-2028",
+      "org": "Indian Air Force",
+      "orgHi": "भारतीय वायु सेना",
+      "title": "Air Force Agniveervayu Intake 01/2028",
+      "titleHi": "वायु सेना अग्निवीरवायु भर्ती 01/2028",
+      "posts": null,
+      "state": "all-india",
+      "quals": [
+        "12th",
+        "diploma"
+      ],
+      "kind": "contract",
+      "advt": "AGNIVEERVAYU INTAKE 01/2028",
+      "applyStart": "2027-01-12",
+      "applyEnd": "2027-02-01",
+      "lateEnd": "",
+      "notice": "https://iafrecruitment.edcil.co.in/agniveervayu/pdffiles/Final%20Advt%20Agniveervayu%2001%20of%2028.pdf",
+      "apply": "https://iafrecruitment.edcil.co.in/agniveervayu/",
+      "mode": "online",
+      "level": "central",
+      "place": "",
+      "note": "अविवाहित लड़के और लड़कियाँ, जन्म 1 जनवरी 2006 से 1 जुलाई 2010 के बीच। 12वीं में कुल 50% और अंग्रेज़ी में 50%, या इंजीनियरिंग का Diploma। 4 साल की सेवा, ₹30,000 से शुरू। Fee ₹550 और GST। Exam 27 से 30 मार्च।",
+      "noteEn": "Unmarried men and women born from 1 January 2006 to 1 July 2010. 12th with 50% in total and 50% in English, or a Diploma in engineering. Service of 4 years, pay from ₹30,000. Fee ₹550 and GST. Exam from 27 to 30 March.",
+      "post": "",
+      "checkedOn": "2027-01-02",
+      "checkedBy": "",
+      "addedOn": "2027-01-02",
+      "proof": "p1: \"unmarried Indian male and female\"; \"1100 Hr on 12 January 2027 and will close at 2300 Hr on 01 February 2027\"; \"born between 01 January 2006 and 01 July 2010\"; 10+2 with 50% and 50% in English, OR three years Diploma (engineering), OR two years vocational; 1st year 30,000; \"₹550/- plus 18% GST\"; exam 27-30 March 2027. Number of posts not given",
+      "local": false,
+      "hidden": false
+    },
     {
       "id": "iti-limited-apprentice-bengaluru-jan-2027",
       "org": "ITI Limited, Bengaluru",
