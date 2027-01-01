@@ -40,6 +40,7 @@ test('page: foreign text and addresses stay harmless', () => {
   const spam = notices(list(tr('Online casino recruitment bonus', '2027-01-02', '')), 'https://gaya.nic.in/', true); assert.equal(spam.list.length, 0); assert.equal(spam.bad, 1);
 });
 test('page: a page made to keep us busy is read quickly', () => {
+  const t0 = performance.now(); notices(`<table><tr><td>Staff Nurse recruitment</td><td><a href="/a.pdf">${'11kb'.repeat(60)}x</a></td></tr></table>`, 'https://gaya.nic.in/', true); assert.ok(performance.now() - t0 < 2000, 'a row of sizes does not hang the reader');
   for (const x of ['<td>1/1/2026', '<td><!--<!--<!--<!--', '<tr><td><!--', '<a href="', '<a href=x>', '<table>', '<table><tr><td>', '<!--', '<script>', '<', '<td>1/1/2027', '&#', 'पात्र ']) { const t = performance.now(), page = x.repeat(Math.floor(1.5e6 / x.length)); notices(page, 'https://gaya.nic.in/', true); saysEmpty(page); listsOf([{ url: 'https://gaya.nic.in/', html: strip(page) }]); languages(page, 'https://gaya.nic.in/'); const ms = performance.now() - t; assert.ok(ms < 8000, `${x} ${Math.round(ms)} ms`); }
 });
 test('page: a list without a table: the name may stand in the link or beside it', () => {

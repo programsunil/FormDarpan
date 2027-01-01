@@ -24,4 +24,7 @@ jobs:
         with:
           languages: javascript-typescript
           build-mode: none
+          config: | # the daily programs; not the tests and not the one-time scripts in the folders of 08-Khoj
+            paths: [02-Website, 08-Khoj/hol.mjs, 08-Khoj/robots.mjs, 08-Khoj/render.mjs]
+            paths-ignore: [02-Website/tests]
       - uses: github/codeql-action/analyze@v4

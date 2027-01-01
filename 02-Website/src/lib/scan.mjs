@@ -26,9 +26,9 @@ const attr = (tag, name) => {
   const m = new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(tag);
   return m
     ? (m[2] ?? m[3] ?? m[4])
-        .replace(/&amp;/g, '&')
         .replace(/&#39;/g, "'")
         .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, '&') // last, or "&amp;quot;" would be read twice
     : null;
 };
 

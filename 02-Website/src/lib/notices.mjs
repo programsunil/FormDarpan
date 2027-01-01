@@ -271,8 +271,9 @@ export const keysOf = (host, n) => ({
 /** Links a reader may be sent to: government endings or our checked list, and none of the sites that were taken over. */
 export const safeLinks = (urls, listed) => urls.filter((u) => u.startsWith('https:') && officialKind(hostname(u), listed)).slice(0, 8);
 
+/** Words that are no title. The unit looks back at its number: with the number inside, every digit could be read in two ways and a long row of them never ended. */
 const BARE =
-  /^(?:view|download|click|here|open|pdf|file|link|details?|new|\d+ ?[km]b|देखें|डाउनलोड|यहाँ|क्लिक|करें|पहा|and|&|[\s\d.,:;()|/_-])*$/iu;
+  /^(?:view|download|click|here|open|pdf|file|link|details?|new|(?<=\d ?)[km]b|देखें|डाउनलोड|यहाँ|क्लिक|करें|पहा|and|&|[\s\d.,:;()|/_-])*$/iu;
 /** The notices of one page that belong to vacancies. `jobs`: the whole list holds vacancies. */
 export function notices(html, url, jobs) {
   const page = strip(html),
