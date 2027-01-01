@@ -108,7 +108,7 @@ const oneAddress = (site) => {
   const h = /^https:\/\/([a-z0-9.-]+)\/?$/.exec(site.url)?.[1];
   return !h || h.startsWith('www.')
     ? ''
-    : `${CERT}RewriteCond %{HTTP_HOST} ^www\\.${h.replace(/\./g, '\\.')}$ [NC]\nRewriteRule ^ https://${h}%{REQUEST_URI} [R=301,L]\n`;
+    : `${CERT}RewriteCond %{HTTP_HOST} ^www\\.${h.replace(/[\\.]/g, '\\$&')}$ [NC]\nRewriteRule ^ https://${h}%{REQUEST_URI} [R=301,L]\n`;
 };
 /** `.htaccess` file: Hostinger and other shared (Apache / LiteSpeed) hosting read this. The long cache stands behind a file name and not behind an <If>:
     a server that does not know <If> could read the line inside it for every page, and browsers would keep old dates for a year. */
@@ -138,7 +138,7 @@ CacheDisable public /
 # The host may send a rule of its own; ours takes its place.
 Header onsuccess unset Content-Security-Policy
 ${Object.entries(securityHeaders(site))
-  .map(([k, v]) => `Header always set ${k} "${v.replace(/"/g, '\\"')}"`)
+  .map(([k, v]) => `Header always set ${k} "${v.replace(/[\\"]/g, '\\$&')}"`)
   .join('\n')}
 Header always unset X-Powered-By
 Header set Cache-Control "${SHORT}"

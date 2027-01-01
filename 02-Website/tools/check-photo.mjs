@@ -236,7 +236,8 @@ export async function checkPhoto({ dir = join(ROOT, 'dist'), cases = CASES, brow
     c.onmessage = (m) => {
       const j = JSON.parse(m.data);
       if (j.id) {
-        wait.get(j.id)?.(j);
+        const done = wait.get(j.id);
+        if (typeof done === 'function') done(j);
         wait.delete(j.id);
       } else if (j.method === 'Page.loadEventFired') loaded();
     };

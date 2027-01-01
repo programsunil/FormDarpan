@@ -141,13 +141,15 @@ export async function checkScreen({
     c.onmessage = (m) => {
       const j = JSON.parse(m.data);
       if (j.id) {
-        wait.get(j.id)?.(j);
+        const done = wait.get(j.id);
+        if (typeof done === 'function') done(j);
         wait.delete(j.id);
       } else {
         if (j.method === 'Runtime.exceptionThrown')
           said.push(j.params.exceptionDetails.exception?.description?.split('\n')[0] || j.params.exceptionDetails.text);
         if (j.method === 'Log.entryAdded' && j.params.entry.level === 'error') said.push(j.params.entry.text);
-        on[j.method]?.(j.params);
+        const hear = Object.hasOwn(on, j.method) ? on[j.method] : null;
+        if (typeof hear === 'function') hear(j.params);
       }
     };
     const go = (method, params = {}) =>

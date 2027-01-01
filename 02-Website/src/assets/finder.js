@@ -46,7 +46,7 @@
       }));
       rows.replaceChildren(...others.slice(0, 40).map(Lookup.row)); more.hidden = others.length <= 40;
       const many = (q) => others.filter((v) => canApply(q, v.q)).length, best = quals.reduce((a, b) => (many(b) > many(a) ? b : a)); // the list page takes one schooling
-      more.firstElementChild.href = '/sabhi-bharti/#edu=' + best + (st ? '&state=' + st : '');
+      more.firstElementChild.href = '/sabhi-bharti/#edu=' + encodeURIComponent(best) + (st ? '&state=' + encodeURIComponent(st) : '');
     } catch { Lookup.failed(found, () => form.requestSubmit()); }
     if (quiet) quiet = false; else show(); // coming back to the page keeps the place where the reader was
   });
