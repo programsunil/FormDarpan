@@ -8,6 +8,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Message Of The Day For Telegram:** `tools/telegram-daily.mjs`, Last Step Of The Evening Round, Once A Day And Never Twice. It Needs The Key Of The Bot, Which The Owner Only Copies In BotFather While `12-telegram-key.bat` Is Open: The Window Checks It With Telegram, Windows Locks It, And The First Message Goes Out.
 - **Days Ahead:** The Messages Of 3 To 9 January Wait In Telegram Itself; The Evening Round Leaves Those Days Alone.
 - **Link Check Without Internet:** When The Connection Of The Computer Is Cut, `tools/check-links.mjs` Says So And Keeps The Old List; Before, Good Links Were Listed As Broken.
+- **Three Jobs Added:** 32 Anganwadi Helpers In Srinagar (Last Date Moved To 11 January), Part-Time Health Staff In Nabarangpur, Retired Staff In Kataka.
 - **For WhatsApp And YouTube** The Panel Has A Button That Copies The Same Message.
 
 ## 2027-01-02: One Language, English
