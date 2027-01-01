@@ -102,6 +102,7 @@ The Owner Types These In The Chat. The Files Are In `.claude/skills/`.
 | `/batch-jaanch` | Checks A Finished Batch, Joins It, Updates The Status |
 | `/aaj-ka-update` | The Whole Daily Round: New Vacancies Against Their Notices, Build, Check, GitHub |
 | `/site-sudhar` | Looks At Other Sites, Improves Our Pages, Proves It |
+| `/community-post` | Puts One Post About The Jobs Of The Day On Every Channel, Only When The Owner Asks |
 | `/phir-shuru` | Picks Up After A Break From The Last Proven Point |
 | `/antim-jaanch` | Independent Final Audit Against Sections 00 To 24 |
 | `/live-taiyari` | Prepares A Release Up To The Last Step And Stops |

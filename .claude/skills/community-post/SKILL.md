@@ -1,0 +1,19 @@
+---
+name: community-post
+description: Put one post about the jobs of the day on every channel of FormDarpan (Telegram, YouTube, X, LinkedIn, Instagram, WhatsApp, Facebook). Use when the owner says "make the community post", "post everywhere", "schedule the next week".
+---
+
+Only the lead does this, and only when the owner asks for it in the chat. His request is the yes for these posts on his own channels, for nothing else.
+
+1. In `02-Website`: `node tools/day-post.mjs ../08-Khoj/post` for today, or with the days of the next week behind it. It writes `<day>.txt`, `<day>-short.txt` and `<day>.png`. Read the text before it goes out.
+2. Look at the newest post and at the scheduled list of each channel first. A day that is there is not posted again.
+3. Use the sign-ins that exist in the built-in browser. No sign-in: name it to the owner and go on with the next channel. Never enter a password, a code or the key of the bot.
+4. Channels:
+   - Telegram: with the key the evening round sends it. Without it: Schedule Message in the channel, 9:00 PM, and add the days to `planned` in `data/telegram-daily.json`.
+   - YouTube: channel page, Posts, the arrow beside Post, Schedule post, 9:15 PM. Full text.
+   - X: the page https://x.com/compose/post/schedule, 9:30 PM. Set the time first and the day after it, because the time sets the day back. Short text.
+   - LinkedIn page: Create, full text or its biggest jobs. Instagram: the picture in its original shape and a short caption. WhatsApp channel: full text, pasted. Facebook page: text and picture.
+5. Read back every scheduled list: day, hour and text must belong together. Correct a wrong one before you go on.
+6. Report in simple Hindi: where it went out, until which day posts wait, what was left out and why.
+
+Never leave a program that presses buttons on these sites every day without a person: the accounts could be closed.

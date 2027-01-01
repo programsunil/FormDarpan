@@ -59,7 +59,7 @@ Website: <http://127.0.0.1:4701>. Admin Panel: `node admin/server.mjs`, Then Ope
 - **Frontend:** Static Pages In English, Search And Filters In The Browser That Remember The Last Choice, Marks For New Vacancies, Light And Dark, Visited Pages Open Offline
 - **Backend:** Site Generator And Local Admin Panel In Plain Node.js, Sign-In With Password And Phone Code
 - **Data:** 2,766 Vacancies And Full Posts, Each With Its Official Source
-- **Quality:** 430 Tests, Checks For Accessibility, Links And Security Headers
+- **Quality:** 431 Tests, Checks For Accessibility, Links And Security Headers
 
 Rules For AI Tools: [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md)
 

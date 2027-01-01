@@ -14,8 +14,8 @@ import { loadVacancies, openVacancies } from '../src/lib/vacancies.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (f, other) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : other);
 
-/** The text of the day, or '' when there is nothing to tell. Telegram takes 4096 letters, so ten jobs at most. */
-export function dayText(rows, { today, site, online = false, ask = () => '' }) {
+/** The jobs of the day: added today, and closing within two days. Five of each at most, the biggest first. */
+export function dayRows(rows, { today, ask = () => '' }) {
   const fine = rows.filter((r) => !ask(r.notice) && (!r.applyStart || r.applyStart <= today)),
     big = (a, b) => (b.posts || 0) - (a.posts || 0),
     fresh = fine.filter((r) => r.addedOn === today).sort(big).slice(0, 5),
@@ -23,6 +23,11 @@ export function dayText(rows, { today, site, online = false, ask = () => '' }) {
       .filter((r) => r.applyEnd && !fresh.includes(r) && daysBetween(today, r.applyEnd) >= 1 && daysBetween(today, r.applyEnd) <= 2)
       .sort(big)
       .slice(0, 5);
+  return { fresh, soon };
+}
+/** The text of the day, or '' when there is nothing to tell. Telegram takes 4096 letters, so ten jobs at most. */
+export function dayText(rows, { today, site, online = false, ask }) {
+  const { fresh, soon } = dayRows(rows, { today, ask });
   if (!fresh.length && !soon.length) return '';
   const line = (r) =>
     `• ${eachWord(r.title)}\n  ${[STATES[r.state], r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`, r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / '), r.applyEnd && `Last Date ${dateEn(r.applyEnd)}`].filter(Boolean).join(', ')}\n  Notice: ${r.notice}`;
@@ -36,15 +41,15 @@ export function dayText(rows, { today, site, online = false, ask = () => '' }) {
     .filter(Boolean)
     .join('\n\n');
 }
-export function today(root = ROOT, day = todayIST()) {
+/** What dayText and the other channels need, read from the real files. */
+export function dayData(root = ROOT, day = todayIST()) {
   const listed = readJson(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain);
-  return dayText(openVacancies(loadVacancies(join(root, 'content', 'vacancies.json'), () => {}), { today: day, listed, warn: () => {} }), {
-    today: day,
-    site: readJson(join(root, 'site.config.json'), {}),
-    online: existsSync(join(root, 'data', 'published.json')),
-    ask: askFirst(root),
-  });
+  return [
+    openVacancies(loadVacancies(join(root, 'content', 'vacancies.json'), () => {}), { today: day, listed, warn: () => {} }),
+    { today: day, site: readJson(join(root, 'site.config.json'), {}), online: existsSync(join(root, 'data', 'published.json')), ask: askFirst(root) },
+  ];
 }
+export const today = (root, day) => dayText(...dayData(root, day));
 const unlock = (file) => {
   const r = spawnSync('powershell.exe', ['-NoProfile', '-Command', `[Net.NetworkCredential]::new('', (Get-Content -LiteralPath $env:KEY_FILE | ConvertTo-SecureString)).Password`], { encoding: 'utf8', windowsHide: true, timeout: 30e3, env: { ...process.env, KEY_FILE: file } });
   return (r.stdout || '').trim();

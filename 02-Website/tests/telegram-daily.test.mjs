@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { dayText, sendDay } from '../tools/telegram-daily.mjs';
+import { cardHtml, shortText } from '../tools/day-post.mjs';
 import { takeKey } from '../tools/telegram-key.mjs';
 import { build } from '../build.mjs';
 import { channelsOf } from '../src/lib/taxonomy.mjs';
@@ -28,6 +29,13 @@ test('it goes out once a day, the key never shows, and a refusal leaves the day 
   assert.equal((await go(yes, () => 'rubbish')).ok, false); assert.equal(sent.length, 0);
   assert.equal((await go(yes)).ok, true); assert.equal(sent[0][1].chat_id, '@testkanal'); assert.match(sent[0][1].text, /Clerk Of The Board/); assert.match((await go(yes)).text, /already sent/); assert.equal(sent.length, 1);
   assert.ok(!readFileSync(seen, 'utf8').includes(KEY)); writeFileSync(seen, JSON.stringify({ on: '2027-01-01', planned: [TODAY] })); assert.match((await go(yes)).text, /scheduled in Telegram itself/); assert.equal(sent.length, 1, 'a day that waits in Telegram is not sent a second time');
+});
+test('the other channels: X gets at most 280 letters without an address, the picture shows the biggest jobs and no markup from a title', () => {
+  const o = { today: TODAY, site: { name: 'TestSite', social: { telegram: 'https://t.me/testkanal' } } }, rows = Array.from({ length: 5 }, (_, i) => row({ id: 'x' + i, title: `Clerk <b>${i}</b> ` + 'of the long board '.repeat(6), posts: 100 * (i + 1), addedOn: TODAY }));
+  const s = shortText(rows, o); assert.ok(s.length <= 280 && s.includes('500 Posts'), s); assert.doesNotMatch(s, /http/); assert.match(s, /Private Service, Not Government$/);
+  const c = cardHtml(rows, o); assert.equal(c.match(/<li>/g).length, 5); assert.ok(c.indexOf('500 Posts') < c.indexOf('100 Posts')); assert.match(c, /&lt;b&gt;/i); assert.match(c, /t\.me\/testkanal/); assert.match(c, /Private Service, Not Government/);
+  assert.match(shortText([row({ title: 'constable (ex-servicemen) (10 posts)', addedOn: TODAY })], o), /Constable \(Ex-Servicemen\): 10 Posts/i);
+  assert.equal(shortText([row()], o), '');
 });
 test('a lost answer is not sent again on the same day; without a key nothing is sent and nothing is wrong', async (t) => {
   const dir = home(t), lost = () => sendDay({ root: dir, day: TODAY, key: () => KEY, fetchFn: async () => { throw new Error(KEY); } }); const r = await lost(); assert.equal(r.ok, false); assert.ok(!r.text.includes(KEY)); assert.match((await lost()).text, /already sent/);

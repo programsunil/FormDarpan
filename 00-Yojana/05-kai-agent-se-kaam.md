@@ -12,6 +12,7 @@ Write One Of These In The Chat. The First Five Will Work Even If You Say Them In
 | `/batch-jaanch` | One Piece Of Work Is Complete | It Will Check Itself Instead Of Trusting The Report, Then Add It |
 | `/aaj-ka-update` | Daily, Or Write "Do Today's Update" | It Will Add New Recruitments After Checking Them Against The Notice, Make The Site, Check It And Send To GitHub |
 | `/site-sudhar` | Pages Have To Be Improved Or A New Feature Is Needed | It Will Learn By Using Other Sites (No Copying), Build, Check And Send To GitHub |
+| `/community-post` | The Jobs Of The Day Or Of The Next Week Have To Go To All Channels | It Will Make Text And Picture, Put Them On Every Channel And Read Them Back |
 | `/phir-shuru` | It Stopped In Between Or You Opened A New Session | It Will Go On From Where The Work Is Proven |
 | `/antim-jaanch` | Before Opening The Site | Separate Check Of Every Part Of The Master Prompt |
 | `/live-taiyari` | Preparing To Send Online | It Will Get Everything Ready And **Stop**, It Will Not Send |

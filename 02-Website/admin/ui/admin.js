@@ -929,7 +929,7 @@ async function today() {
             .filter(([k]) => S.site.social?.[k])
             .map(([k, [name]]) => h('a', { className: 'b', href: S.site.social[k], target: '_blank', rel: 'noopener' }, name)),
         ),
-        h('p', { className: 'hint' }, 'The evening update sends the message of the day to Telegram by itself. WhatsApp and YouTube give no door for programs: press the button, open the channel and paste.'),
+        h('p', { className: 'hint' }, 'Telegram, YouTube and X can hold posts for the coming days. Say to Claude: make the community post. By hand: press the button, open the channel and paste.'),
         h(
           'button',
           {

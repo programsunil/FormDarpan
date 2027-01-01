@@ -9,9 +9,9 @@
 | Where | Name (That Will Show) | Address | Status |
 |---|---|---|---|
 | Telegram Channel | FormDarpan | `t.me/formdarpan` | Made |
-| Telegram Bot | FormDarpan Post | `@formdarpan_post_bot` | Made; Has Only The Right To Send Posts In The Channel |
+| Telegram Bot | FormDarpan Bot | `@formdarpan_post_bot` | Made, With Logo And Introduction; Has Only The Right To Send Posts In The Channel |
 | WhatsApp Channel | FormDarpan | `whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V` | Made |
-| YouTube | FormDarpan | `@formdarpan` | Made; Links Of Telegram, WhatsApp, Instagram, X And LinkedIn Are Put |
+| YouTube | FormDarpan | `@formdarpan` | Made; Links Of All Other Channels And GitHub Are Put |
 | Instagram | FormDarpan \| Government Jobs | `formdarpan` | Made, Business Account; The Clickable Link Can Be Added Only From The Phone App |
 | Facebook Page | FormDarpan | `formdarpan` | Left For Now; The Address Is Empty In The Settings |
 | X | FormDarpan \| Government Jobs | `formdarpan` | Made (The Owner's Old Account Was Changed); 8 Old Personal Posts Still Show |
@@ -35,9 +35,12 @@ If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot
 |---|---|---|
 | Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: Start **12-telegram-key.bat**, Then In BotFather Right Click The Message With The Key And Choose **Copy Text**. The Window Checks The Key With Telegram, Locks It And Sends The First Message |
 | WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
-| YouTube Community, Instagram, X, LinkedIn | Not Connected | The Same Button, Or Leave It Out |
+| YouTube Community, X | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 9 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM | Say "Make The Community Post" Once A Week |
+| Instagram, LinkedIn, WhatsApp | First Posts Went Out On 2 January 2027 | Say "Make The Community Post", Or The Panel Button |
 
-We Do Not Use Programs That Press Buttons In WhatsApp Or YouTube In Place Of A Person: The Account Could Be Closed.
+**One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And The Picture For Instagram. The Skill `community-post` Puts Them On Every Channel When You Ask.
+
+We Do Not Let A Program Press Buttons On These Sites Unattended Every Day: The Account Could Be Closed. The Channels' Own Schedule Is Allowed.
 
 - Until The Website Is Online The Message Names Only The Official Notices. After That It Also Links To Our List, By Itself.
 - The WhatsApp Channel Says That Its Mark Must Be Put On Things Made With AI. Read That Notice While Putting Up A Post.
