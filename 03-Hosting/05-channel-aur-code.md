@@ -36,7 +36,7 @@ If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot
 | YouTube Community, X | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 9 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM | Say "Make The Community Post" Once A Week |
 | Instagram, LinkedIn, WhatsApp, Facebook | First Posts Went Out On 2 January 2027 | Say "Make The Community Post", Or The Panel Button |
 
-**One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And The Picture For Instagram. The Skill `community-post` Puts Them On Every Channel When You Ask.
+**One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And A Square Picture With Our Mark. The Panel Has A Button "Copy And Open" For Each Channel Under Today. The Skill `community-post` Puts Them On Every Channel When You Ask.
 
 We Do Not Let A Program Press Buttons On These Sites Unattended Every Day: The Account Could Be Closed. The Channels' Own Schedule Is Allowed.
 

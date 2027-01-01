@@ -1,69 +1,64 @@
 // One post for every channel from one command. It writes files and sends nothing.
-//   node tools/day-post.mjs <folder> [2027-01-03 2027-01-04 ...]      without a day: today
-// For each day: <day>.txt (Telegram, WhatsApp, YouTube, LinkedIn, Facebook), <day>-short.txt (X, 280 letters), <day>.png (Instagram, 1080 x 1350).
+//   node tools/day-post.mjs <folder> [2027-01-03 2027-01-04 ...]      the jobs of these days; without a day: today
+//   node tools/day-post.mjs <folder> --card <file.json>               a post that does not age, from 03-Hosting/brand/posts
+// It writes <name>.txt (Telegram, WhatsApp, YouTube, LinkedIn, Facebook, Instagram), <name>-short.txt (X, 280 letters) and <name>.png (square, 1080 x 1080, with our mark).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { EDGE } from './check-access.mjs';
-import { dayData, dayRows, dayText } from './telegram-daily.mjs';
-import { QUAL_NAME, STATES } from '../src/lib/taxonomy.mjs';
-import { dateEn, eachWord, esc, inr } from '../src/lib/util.mjs';
+import { count, cut, dayData, dayText, shortText, top } from './telegram-daily.mjs';
+import { QUAL_NAME, STATES, channelsOf } from '../src/lib/taxonomy.mjs';
+import { dateEn, eachWord, esc } from '../src/lib/util.mjs';
 
-const count = (r) => r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`;
-const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/[\s,:(]+\S*$/, '') + '…' : s);
-/** The biggest jobs of the day, new and closing together. */
-const top = (rows, o, n) => {
-  const { fresh, soon } = dayRows(rows, o);
-  return [...fresh, ...soon].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, n);
-};
+const mark = (size, more = '') => `<svg ${more} width="${size}" height="${size}" viewBox="9 6 26 29"><path fill="#fff" d="M9 6h15l7 7v21H9z"/><path fill="#dcc3d1" d="M24 6v7h7z"/><path stroke="#47102f" stroke-width="2.6" d="M13 17h11M13 23h7"/><path fill="#ffd21f" d="M20 23h15v12H20z"/><path stroke="#47102f" stroke-width="2.6" fill="none" d="m23.5 29 3 3 5.5-6"/></svg>`;
 
-/** X takes 280 letters. No address in it: X would draw a card that is not ours; the channel is linked in the profile. */
-export function shortText(rows, o) {
-  const head = `Government Jobs, ${dateEn(o.today)}`,
-    end = 'Official Notices: Link In Our Profile\nPrivate Service, Not Government',
-    lines = [];
-  for (const r of top(rows, o, 5)) {
-    // only a number or a notice in brackets goes; "(Ex-Servicemen)" says who may apply and stays
-    const l = `• ${cut(eachWord(r.title).replace(/ ?\((?:[\d,]+ Posts?|Advt[^)]*)\)/g, ''), 50)}: ${[count(r), r.applyEnd && `Till ${dateEn(r.applyEnd).replace(/ \d{4}$/, '')}`].filter(Boolean).join(', ')}`;
-    if ([head, [...lines, l].join('\n'), end].join('\n\n').length <= 280) lines.push(l);
-  }
-  return lines.length ? [head, lines.join('\n'), end].join('\n\n') : '';
-}
+/** Every picture is a square with the same frame: our mark above, a faint one across the middle, the channel below. items: [words, smaller words, yellow words]. */
+export const squareHtml = (site, title, sub, items) => `<!doctype html><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1080px;padding:48px 56px 40px;background:#47102f;color:#fff;font-family:"Segoe UI",sans-serif;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;gap:24px;margin-bottom:28px}h1{font-size:50px;line-height:1.12}h2{font-size:31px;font-weight:600;color:#ffd21f;margin-top:4px}ul{list-style:none;padding:0;flex:1;display:flex;flex-direction:column;gap:14px}
+li{background:#fff;color:#2a0a1b;border-radius:14px;padding:12px 26px;flex:1;display:flex;align-items:center;gap:20px}li div{flex:1}b{display:block;font-size:31px;line-height:1.22}span{display:block;font-size:25px;color:#6d4458;margin-top:2px}i{font-style:normal;font-weight:700;font-size:24px;background:#ffd21f;padding:6px 14px;border-radius:6px;text-align:center;white-space:nowrap}
+.faint{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);opacity:.07}footer{display:flex;justify-content:space-between;align-items:end;font-size:24px;line-height:1.4;color:#edd6e2;margin-top:24px}footer b{font-size:34px;color:#fff}footer p{text-align:right}</style>
+<header>${mark(96)}<div><h1>${esc(title)}</h1><h2>${esc(sub)}</h2></div></header><ul>${items.map(([a, b, c]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div>${c ? `<i>${esc(c)}</i>` : ''}</li>`).join('')}</ul>
+<footer><div><b>${esc(site.name)}</b>Private Service, Not Government</div><p>${esc((site.social?.telegram || '').replace('https://', ''))}<br>We Never Ask For Money Or An OTP</p></footer>${mark(620, 'class="faint"')}`;
 
-/** The picture of the day as a page of its own: plum ground, yellow only for the days that count, as on the site. */
-export function cardHtml(rows, { site, ...o }) {
-  const list = top(rows, o, 5)
-    .map((r) => `<li><b>${esc(cut(eachWord(r.title), 70))}</b><span>${esc([STATES[r.state], count(r), r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / ')].filter(Boolean).join(' · '))}</span>${r.applyEnd ? `<i>Last Date ${esc(dateEn(r.applyEnd))}</i>` : ''}</li>`)
-    .join('');
-  return `<!doctype html><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;padding:64px 64px 52px;background:#47102f;color:#fff;font-family:"Segoe UI",sans-serif;display:flex;flex-direction:column}
-h1{font-size:68px;line-height:1.1}h2{font-size:36px;font-weight:600;color:#edd6e2;margin:6px 0 30px}ul{list-style:none;padding:0;flex:1;display:flex;flex-direction:column;gap:18px}
-li{background:#fff;color:#2a0a1b;border-radius:14px;padding:20px 26px}b{display:block;font-size:33px;line-height:1.25}span{display:block;font-size:26px;color:#6d4458;margin:5px 0 9px}i{font-style:normal;font-weight:700;font-size:26px;background:#ffd21f;padding:3px 12px;border-radius:6px}
-footer{font-size:27px;line-height:1.5;color:#edd6e2;margin-top:26px}footer strong{color:#fff}</style><h1>Government Jobs</h1><h2>${esc(dateEn(o.today))}</h2><ul>${list}</ul><footer><strong>${esc(site.name)}</strong> · Official Notices: ${esc((site.social?.telegram || '').replace('https://', ''))}<br>Private Service, Not Government. We Never Ask For Money Or An OTP.</footer>`;
+/** The picture of the day: the five biggest jobs, yellow only for the last date, as on the site. */
+export const cardHtml = (rows, { site, ...o }) =>
+  squareHtml(site, 'Government Jobs', dateEn(o.today), top(rows, o, 5).map((r) => [cut(eachWord(r.title), 62), [STATES[r.state], count(r), r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / ')].filter(Boolean).join(' · '), r.applyEnd && `Till ${dateEn(r.applyEnd).replace(/ \d{4}$/, '')}`]));
+
+/** The end of every post that is not about one day: all our channels, each with its address. */
+export const channelLines = (site) => `Follow FormDarpan\n${channelsOf(site).filter(([k]) => k !== 'github').map(([, url, name]) => `${name}: ${url}`).join('\n')}`.replace('FormDarpan', site.name);
+
+/** @returns {boolean} was the picture made? */
+function draw(html, png) {
+  const tmp = mkdtempSync(join(tmpdir(), 'day-post-'));
+  writeFileSync(join(tmp, 'card.html'), html);
+  rmSync(png, { force: true });
+  spawnSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1080,1080', `--user-data-dir=${join(tmp, 'p')}`, `--screenshot=${png}`, pathToFileURL(join(tmp, 'card.html')).href], { windowsHide: true, timeout: 60e3 });
+  rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  return existsSync(png);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [folder, ...days] = process.argv.slice(2);
-  if (!folder) throw new Error('node tools/day-post.mjs <folder> [day ...]');
+  const [folder, ...rest] = process.argv.slice(2);
+  if (!folder) throw new Error('node tools/day-post.mjs <folder> [day ...] or --card <file.json>');
   mkdirSync(folder, { recursive: true });
-  const tmp = mkdtempSync(join(tmpdir(), 'day-post-'));
-  for (const day of days.length ? days : [undefined]) {
-    const data = dayData(undefined, day),
-      name = data[1].today,
-      text = dayText(...data);
-    if (!text) {
-      console.log(`${name}: nothing new, so no post`);
-      continue;
-    }
+  const write = (name, text, short, html) => {
     writeFileSync(join(folder, name + '.txt'), text);
-    writeFileSync(join(folder, name + '-short.txt'), shortText(...data));
-    writeFileSync(join(tmp, 'card.html'), cardHtml(...data));
-    const png = resolve(folder, name + '.png');
-    rmSync(png, { force: true });
-    spawnSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1080,1350', `--user-data-dir=${join(tmp, 'p')}`, `--screenshot=${png}`, pathToFileURL(join(tmp, 'card.html')).href], { windowsHide: true, timeout: 60e3 });
-    console.log(`${name}: text, short text${existsSync(png) ? ' and picture' : '; the picture was NOT made'}`);
-    if (!existsSync(png)) process.exitCode = 1;
-  }
-  rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+    writeFileSync(join(folder, name + '-short.txt'), short);
+    const made = draw(html, resolve(folder, name + '.png'));
+    console.log(`${name}: text, short text${made ? ' and picture' : '; the picture was NOT made'}`);
+    if (!made) process.exitCode = 1;
+  };
+  if (rest[0] === '--card') {
+    const c = JSON.parse(readFileSync(rest[1], 'utf8')),
+      { site } = dayData()[1];
+    write(basename(rest[1], '.json'), `${c.text}\n\n${channelLines(site)}\n\n${site.name}: Private Service, Not Government. We Never Ask For Money Or An OTP.`, c.short, squareHtml(site, c.title, c.sub, c.items));
+  } else
+    for (const day of rest.length ? rest : [undefined]) {
+      const data = dayData(undefined, day),
+        text = dayText(...data);
+      if (text) write(data[1].today, text, shortText(...data), cardHtml(...data));
+      else console.log(`${data[1].today}: nothing new, so no post`);
+    }
 }

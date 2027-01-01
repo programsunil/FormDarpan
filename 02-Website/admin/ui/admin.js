@@ -929,19 +929,27 @@ async function today() {
             .filter(([k]) => S.site.social?.[k])
             .map(([k, [name]]) => h('a', { className: 'b', href: S.site.social[k], target: '_blank', rel: 'noopener' }, name)),
         ),
-        h('p', { className: 'hint' }, 'Telegram, YouTube and X can hold posts for the coming days. Say to Claude: make the community post. By hand: press the button, open the channel and paste.'),
+        h('h3', {}, 'Post the jobs of today'),
+        h('p', { className: 'hint' }, 'One press copies the message and opens the channel: paste it there and send. For all channels at once, with picture, say to Claude: make the community post.'),
         h(
-          'button',
-          {
-            type: 'button',
-            onclick: async () => {
-              const { text } = await call('day-text');
-              if (!text) return toast('Nothing new today, so there is no message');
-              await navigator.clipboard.writeText(text);
-              toast('The message of today is copied');
-            },
-          },
-          'Copy the message of today',
+          'p',
+          { className: 'row' },
+          [['', 'Copy only'], ...Object.entries(S.lists.SOCIAL ?? {}).filter(([k]) => S.site.social?.[k] && !['github', 'telegramBot'].includes(k)).map(([k, [name]]) => [k, `Copy and open ${name}`])].map(([k, name]) =>
+            h(
+              'button',
+              {
+                type: 'button',
+                onclick: act(async () => {
+                  const { text, short } = await call('day-text');
+                  if (!text) return toast('Nothing new today, so there is no message');
+                  await navigator.clipboard.writeText(k === 'x' ? short : text); // X takes 280 letters
+                  toast('The message of today is copied');
+                  if (k) window.open(k === 'x' ? 'https://x.com/compose/post' : k === 'youtube' ? S.site.social[k] + '/posts' : S.site.social[k], '_blank', 'noopener');
+                }),
+              },
+              name,
+            ),
+          ),
         ),
       ),
       h(

@@ -41,6 +41,27 @@ export function dayText(rows, { today, site, online = false, ask }) {
     .filter(Boolean)
     .join('\n\n');
 }
+export const count = (r) => r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`;
+export const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/[\s,:(]+\S*$/, '') + '…' : s);
+/** The biggest jobs of the day, new and closing together. */
+export const top = (rows, o, n) => {
+  const { fresh, soon } = dayRows(rows, o);
+  return [...fresh, ...soon].sort((a, b) => (b.posts || 0) - (a.posts || 0)).slice(0, n);
+};
+
+/** X takes 280 letters. No address in it: X would draw a card that is not ours; the channel is linked in the profile. */
+export function shortText(rows, o) {
+  const head = `Government Jobs, ${dateEn(o.today)}`,
+    end = 'Official Notices: Link In Our Profile\nPrivate Service, Not Government',
+    lines = [];
+  for (const r of top(rows, o, 5)) {
+    // only a number or a notice in brackets goes; "(Ex-Servicemen)" says who may apply and stays
+    const l = `• ${cut(eachWord(r.title).replace(/ ?\((?:[\d,]+ Posts?|Advt[^)]*)\)/g, ''), 50)}: ${[count(r), r.applyEnd && `Till ${dateEn(r.applyEnd).replace(/ \d{4}$/, '')}`].filter(Boolean).join(', ')}`;
+    if ([head, [...lines, l].join('\n'), end].join('\n\n').length <= 280) lines.push(l);
+  }
+  return lines.length ? [head, lines.join('\n'), end].join('\n\n') : '';
+}
+
 /** What dayText and the other channels need, read from the real files. */
 export function dayData(root = ROOT, day = todayIST()) {
   const listed = readJson(join(root, 'official-domains.json'), { domains: [] }).domains.map((d) => d.domain);

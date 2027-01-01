@@ -7,6 +7,8 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Follow Us:** The Home Page, The Foot Of Every Page, The Panel And The README Show All Channels: Telegram, The Bot, WhatsApp, YouTube, Instagram, X, LinkedIn And GitHub. Names And Order Stand In `SOCIAL` In `src/lib/taxonomy.mjs`, The Addresses In The Settings.
 - **Message Of The Day For Telegram:** `tools/telegram-daily.mjs`, Last Step Of The Evening Round, Once A Day And Never Twice. It Needs The Key Of The Bot, Which The Owner Only Copies In BotFather While `12-telegram-key.bat` Is Open: The Window Checks It With Telegram, Windows Locks It, And The First Message Goes Out.
 - **Days Ahead:** The Messages Of 3 To 9 January Wait In Telegram Itself; The Evening Round Leaves Those Days Alone.
+- **Square Pictures With Our Mark:** Every Community Post Has A Picture Of 1080 x 1080 With The Logo And A Faint Watermark; `--card` Makes Posts That Do Not Age From `03-Hosting/brand/posts`.
+- **Panel, Today:** One Press Copies The Message And Opens The Channel, For X The Short One.
 - **Facebook Page Made:** Linked On The Site, In The Panel, In The README And On The Profile.
 - **Community Post:** `tools/day-post.mjs` Makes One Post For Every Channel: Full Text, Short Text For X, Picture For Instagram. The Skill `community-post` Puts It On All Channels. First Posts Went Out On YouTube, X, LinkedIn, Instagram And WhatsApp; YouTube And X Hold Posts Up To 9 January.
 - **Link Check Without Internet:** When The Connection Of The Computer Is Cut, `tools/check-links.mjs` Says So And Keeps The Old List; Before, Good Links Were Listed As Broken.

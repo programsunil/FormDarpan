@@ -19,7 +19,7 @@ import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/li
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateEn, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
 import { loadExams, isOver } from '../src/lib/exams.mjs';
-import { today as dayText } from '../tools/telegram-daily.mjs';
+import { dayData, dayText, shortText } from '../tools/telegram-daily.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME, SOCIAL } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -1206,7 +1206,10 @@ export function createAdmin({
       log('Settings changed');
       return { away: !!second && !existsSync(second) };
     },
-    'GET day-text': () => ({ text: dayText(root, todayIST()) }),
+    'GET day-text': () => {
+      const d = dayData(root, todayIST());
+      return { text: dayText(...d), short: shortText(...d) };
+    },
     'POST telegram-token': ({ token }, s) => {
       const t = String(token || '').trim();
       if (t && !/^\d{6,12}:[\w-]{30,50}$/.test(t)) throw new Bad('The Telegram bot token does not look correct');
