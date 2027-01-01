@@ -12,7 +12,7 @@ Only the lead does this, and only when the owner asks for it in the chat. His re
    - Telegram: with the key the evening round sends it. Without it: Schedule Message in the channel, 9:00 PM, and add the days to `planned` in `data/telegram-daily.json`.
    - YouTube: channel page, Posts, the arrow beside Post, Schedule post, 9:15 PM. Full text.
    - X: the page https://x.com/compose/post/schedule, 9:30 PM. Set the time first and the day after it, because the time sets the day back. Short text.
-   - LinkedIn page: Create, full text or its biggest jobs. Instagram: the picture and a short caption. WhatsApp channel: full text, pasted. Facebook page: as the page FormDarpan, text and picture; when it asks about an event, publish the original post. It can schedule too.
+   - LinkedIn page: Create, full text or its biggest jobs. Instagram: the picture and a short caption. WhatsApp channel: full text, pasted. Facebook page: as the page FormDarpan, "What's on your mind", picture, Schedule, day, 9:45 PM, Done, and the full text last; the button must say "Schedule post". The box for the day opens late: look at it before you type. When it asks about an event, take the original post; when it offers a call button, say "Not now", the number of the owner is private. The Meta Business Suite takes no picture from here.
 5. Read back every scheduled list: day, hour and text must belong together. Correct a wrong one before you go on.
 6. Report in simple Hindi: where it went out, until which day posts wait, what was left out and why.
 

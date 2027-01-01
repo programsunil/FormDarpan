@@ -33,8 +33,8 @@ If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot
 |---|---|---|
 | Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: Start **12-telegram-key.bat**, Then In BotFather Right Click The Message With The Key And Choose **Copy Text**. The Window Checks The Key With Telegram, Locks It And Sends The First Message |
 | WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
-| YouTube Community, X | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 9 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM | Say "Make The Community Post" Once A Week |
-| Instagram, LinkedIn, WhatsApp, Facebook | First Posts Went Out On 2 January 2027 | Say "Make The Community Post", Or The Panel Button |
+| YouTube Community, X, Facebook | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 9 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM, Facebook 9:45 PM | Say "Make The Community Post" Once A Week |
+| Instagram, LinkedIn, WhatsApp | First Posts Went Out On 2 January 2027 | Say "Make The Community Post", Or The Panel Button |
 
 **One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And A Square Picture With Our Mark. The Panel Has A Button "Copy And Open" For Each Channel Under Today. The Skill `community-post` Puts Them On Every Channel When You Ask.
 
