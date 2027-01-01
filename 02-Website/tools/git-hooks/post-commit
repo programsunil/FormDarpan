@@ -1,0 +1,6 @@
+#!/bin/sh
+# Every finished commit on main goes to GitHub at once (the owner asked for it on 1 January 2027). A failure keeps nobody from working: the evening round sends it again.
+[ -n "$FD_DAILY$CI" ] && exit 0
+[ "$(git symbolic-ref --short HEAD 2>/dev/null)" = main ] || exit 0
+node 02-Website/tools/github-daily.mjs --bhejo || echo "GitHub par nahi gaya. Shaam ka update phir bhejega."
+exit 0

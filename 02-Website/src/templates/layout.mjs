@@ -47,10 +47,52 @@ export const moreLinks = (ctx) =>
     return !t || kinds(ctx).has(t);
   });
 
-/** What the five tabs do not show, under one button in the header. It opens without a script; app.js only closes it again. */
+/** What the five tabs do not show, under one button in the header, sorted by what somebody came for. It opens without a script; app.js only closes it again. */
+const at = (type) => `/${TYPES[type].path}/`;
+const GROUPS = [
+  [
+    ['Find Jobs', 'नौकरी ढूँढें'],
+    [
+      ['/mere-liye/', 'Job Finder', 'उम्र और पढ़ाई से'],
+      ['/last-date/', 'Last Date', 'पहले बंद होने वाले'],
+      ['/search/', 'Search', 'Post या जिला लिखें'],
+      [at('admission'), 'Admission', 'दाखिले के Form'],
+    ],
+  ],
+  [
+    ['Exam', 'परीक्षा की तैयारी'],
+    [
+      ['/exam-calendar/', 'Exam Calendar', 'कौन-सी परीक्षा कब'],
+      [at('syllabus'), 'Syllabus', 'क्या-क्या पढ़ना है'],
+      [at('answer-key'), 'Answer Key', 'सही जवाब मिलाएँ'],
+    ],
+  ],
+  [
+    ['Tools', 'Form भरते समय काम के'],
+    [
+      ['/tools/umar-calculator/', 'Age Calculator', 'अपनी सही उम्र निकालें'],
+      ['/tools/photo-resize/', 'Photo Resize', 'Photo और Sign छोटा करें'],
+      ['/asli-site/', 'Website Check', 'असली है या नकली'],
+      [at('service'), 'Certificate', 'जाति, आय, निवास'],
+      [at('yojana'), 'Yojana', 'सरकारी योजनाएँ'],
+    ],
+  ],
+  [
+    ['Help', 'मदद और भरोसा'],
+    [
+      ['/about/', 'About Us', 'हम कौन हैं'],
+      ['/privacy-policy/', 'Privacy Policy', 'आपकी जानकारी का क्या होता है'],
+      ['/contact/', 'Contact', 'गलती या शिकायत बताएँ'],
+    ],
+  ],
+];
 const menu = (ctx) => {
-  const links = moreLinks(ctx).filter(([h]) => !TABS.some(([t]) => t === h));
-  return html`<div class="menu"><details><summary>Menu</summary><nav aria-label="और Pages, ऊपर वाला Menu"><ul class="w">${links.map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></nav></details></div>`;
+  const listed = new Set(MORE.map(([h]) => h)),
+    there = new Set(moreLinks(ctx).map(([h]) => h));
+  return html`<div class="menu"><details><summary>Menu</summary><nav aria-label="और Pages, ऊपर वाला Menu"><div class="w">${GROUPS.map(([[en, hi], links]) => {
+    const on = links.filter(([h]) => there.has(h) || !listed.has(h));
+    return on.length ? html`<section><p><b lang="en">${en}</b> <small>${hi}</small></p><ul>${on.map(([h, t, what]) => html`<li><a href="${h}"><b>${t}</b> <small>${what}</small></a></li>`)}</ul></section>` : '';
+  })}</div></nav></details></div>`;
 };
 
 const SOCIAL = {

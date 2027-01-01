@@ -31,3 +31,9 @@ test('it stops before a private file, something like a key, another address, ano
   put('02-Website/content/vacancies.json', JSON.stringify({ k: 'ghp_' + 'a1B2'.repeat(9) })); no(/चाबी/); git('reset', '-q', '--hard', before);
   put('02-Website/src/a.mjs', '3'); git('commit', '-qam', 'fremd'); git('push', '-q', 'origin', 'main'); git('reset', '-q', '--hard', before); const r = daily({ top, home }); assert.equal(r.ok, false); assert.match(r.say.join(), /इस कंप्यूटर पर नहीं/);
 });
+
+test('a changed document goes along, a new one and the rules for Claude wait; after a commit only what is committed is sent', (t) => {
+  const { top, home, git, put, there, files } = start(t); put('docs/a.md', 'eins'); put('CLAUDE.md', 'eins'); git('add', '-A'); git('commit', '-qm', 'zwei'); put('docs/a.md', 'zwei'); put('docs/naya.md', 'x'); put('CLAUDE.md', 'zwei'); put('02-Website/content/vacancies.json', '{"b":1}');
+  const hook = daily({ top, home, commit: false }); assert.ok(hook.ok, hook.say.join()); assert.equal(hook.sent, 1); assert.equal(there(), git('rev-parse', 'HEAD')); assert.match(git('status', '--porcelain'), /docs\/a\.md/); assert.match(git('status', '--porcelain'), /vacancies/);
+  const r = daily({ top, home }); assert.ok(r.ok, r.say.join()); assert.equal(r.sent, 1); assert.equal(there(), git('rev-parse', 'HEAD')); const left = git('status', '--porcelain'); assert.doesNotMatch(left, /docs\/a\.md|vacancies/); assert.match(left, /naya\.md/); assert.match(left, /CLAUDE\.md/); assert.doesNotMatch(files(), /naya\.md/);
+});

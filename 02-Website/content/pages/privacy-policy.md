@@ -7,6 +7,17 @@
 
 इस Website पर कोई खाता, Login या Comment नहीं है, और ऐसा कोई Form नहीं है जो आपकी जानकारी हमें भेजे। Website इस्तेमाल करने के लिए नाम, मोबाइल नंबर, ईमेल, Roll Number, आधार या बैंक की जानकारी नहीं चाहिए। Tool में डाली गई जन्मतिथि और Photo आपके फोन में ही रहती है; हमारे पास नहीं आती।
 
+## एक नज़र में
+
+| आपकी जानकारी | हम क्या करते हैं |
+|---|---|
+| नाम, मोबाइल नंबर, आधार, बैंक, OTP | कभी नहीं माँगते |
+| जन्मतिथि, पढ़ाई, Photo | आपके फोन में ही रहती है |
+| मेरी List, Filter, देखे हुए Page | आपके ब्राउज़र में रहते हैं; मिटाने का बटन [मेरी List](/tools/) पर है |
+| IP address, खोले गए Page का पता | होस्टिंग कंपनी को मिलता है, जैसे हर Website पर |
+| आपका भेजा ईमेल | सिर्फ जवाब देने के लिए; काम पूरा होने के 12 महीने बाद मिटा देते हैं |
+| जानकारी बेचना या किसी को देना | हम आपकी जानकारी नहीं बेचते |
+
 ## Website कौन चलाता है
 
 {{ownerName}}, {{city}}। ईमेल: {{email}}
@@ -89,6 +100,7 @@ English वाला हिस्सा इसी नीति का सार 
 
 {{nameEn}} is a private information website and not a government website. It has no accounts or comments, and no form that sends your details to us. The tools that use a date of birth or a photo work inside your browser and send nothing. Our hosting provider ({{hostName}}) processes IP addresses, browser details and the address of the page opened (including pages fetched shortly before you open them, and words typed into the search box) to deliver and protect the site. {{#ads}}Google AdSense and its partners use cookies or similar technology to show and measure ads; we ask for non-personalised ads. {{/ads}}{{#analytics}}We count page views with Cloudflare Web Analytics, without cookies. {{/analytics}}
 
+- **At a glance:** we never ask for your name, mobile number, Aadhaar, bank details or OTP, and we do not sell your information.
 - **Who runs it:** {{ownerNameEn}}, {{cityEn}}. E-mail: {{email}}
 - **Kept in your browser only:** your list, the state and qualification you chose last time, and the day of your last visit. None of it is sent to us.
 - **On a shared phone** the next person can see your list, your last filter and the pages you opened. The button "Delete from this phone" at the bottom of [My List](/tools/) removes all of them.

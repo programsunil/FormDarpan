@@ -142,28 +142,11 @@
     });
   }
 
-  if (typeof requestAnimationFrame === 'function' && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches)) {
-    const roll = (el, n) => {
-      const t0 = performance.now(), dur = 650;
-      const step = (now) => {
-        const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(n * e).toLocaleString('en-IN');
-        if (p < 1) requestAnimationFrame(step); else el.textContent = n.toLocaleString('en-IN');
-      };
-      requestAnimationFrame(step);
-    };
-    const nums = $$('.hero .now b,.sky b i,.omr span,.steps5 a b,.states a b,.fig b,.f b,.big b').map((el) => {
-      const t = el.textContent.trim();
-      const n = /^\d[\d,]*$/.test(t) ? Number(t.replaceAll(',', '')) : 0;
-      return n > 0 ? [el, n] : null;
-    }).filter(Boolean);
-    if (nums.length && typeof IntersectionObserver === 'function') {
-      const map = new Map(nums);
-      const io = new IntersectionObserver((es) => {
-        for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const n = map.get(e.target); if (n) roll(e.target, n); }
-      }, { threshold: 0.1 });
-      for (const [el] of nums) io.observe(el);
-    } else for (const [el, n] of nums) roll(el, n);
+  // Only the one big number counts up: many small ones would stand wrong for half a second.
+  const big = $('.hero .now b'), sum = Number(big?.textContent.replace(/\D/g, ''));
+  if (sum && typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+    const t0 = performance.now(), step = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / 650)); big.textContent = Math.round(sum * (1 - (1 - p) ** 3)).toLocaleString('en-IN'); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
   }
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

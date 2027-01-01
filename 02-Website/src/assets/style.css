@@ -47,9 +47,11 @@ button:active,.more:active,.dock a:active{transform:translateY(1px)}
 
 /* everything the bar has no room for */
 .top{position:relative}.menu{flex:none}.menu details{border:0}.menu summary{gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--onjam2);border-radius:8px;font-weight:700}.menu summary::after{border-color:var(--onjam);margin:0}
-.menu nav{position:absolute;z-index:var(--z-skip);inset:100% 0 auto;max-height:70vh;overflow:auto;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:var(--lift)}
-.menu ul{padding-block:8px 16px;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:0 16px}
-.menu li a{display:flex;align-items:center;min-height:48px;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}.menu li a:hover{color:var(--jam3);text-decoration:underline}.menu nav :focus-visible{outline-color:var(--jam3)}
+.menu nav{position:absolute;z-index:var(--z-skip);inset:100% 0 auto;max-height:min(76vh,calc(100dvh - 130px));overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);border-radius:0 0 var(--r2) var(--r2);box-shadow:var(--lift)}
+.menu details[open] nav{animation:drop var(--t) cubic-bezier(.2,.8,.2,1)}
+.menu nav>.w{display:grid;gap:14px 32px;padding-block:14px 18px}.menu section>p{margin:0;padding-bottom:4px;border-bottom:1px solid var(--line)}.menu section>p b{color:var(--jam3)}
+.menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5em),1fr));gap:0 12px}
+.menu li a{display:flex;flex-direction:column;justify-content:center;min-height:54px;margin-inline:-8px;padding:5px 8px;border-radius:8px;color:var(--ink);line-height:1.35;text-decoration:none}.menu li small{color:var(--mute);font-size:.875rem}.menu li a:hover,.menu li a:active{background:var(--press)}.menu li a:hover b{color:var(--jam3);text-decoration:underline}.menu nav :focus-visible{outline-color:var(--jam3);outline-offset:-2px}
 
 /* on a phone the line "not government" gets a row of its own, so that the menu cannot squeeze it */
 @media (max-width:29.99em){.top>.w{flex-wrap:wrap;row-gap:0;padding-block:4px 6px}.notgov{order:3;flex:1 0 100%;text-align:left}.notgov i{display:inline}}
@@ -414,6 +416,7 @@ body{padding-bottom:0}
 .tabs a:hover{color:var(--onjam);text-decoration:underline}
 .tabs a[aria-current]{color:var(--onjam);box-shadow:inset 0 -4px var(--onjam)}
 .notgov{margin-left:auto}
+.menu nav>.w{grid-template-columns:repeat(4,minmax(0,1fr));padding-block:20px 24px}.menu ul{grid-template-columns:minmax(0,1fr);padding-top:4px}
 .hero{padding-top:30px}
 .hero{padding-bottom:36px}
 .hero .w{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:56px;grid-template-rows:auto 1fr}
@@ -430,7 +433,7 @@ body{padding-bottom:0}
 .h1{height:13px}.h2{height:26px}.h3{height:39px}.h4{height:52px}.h5{height:65px}.h6{height:78px}.h7{height:91px}.h8{height:104px}.h9{height:117px}.h10{height:130px}.h11{height:143px}.h12{height:156px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:56px;grid-template-rows:auto auto auto auto 1fr;padding-top:12px}.cols>*,.cols section{order:0}
 .how,.when,.cols .links2,.about{grid-column:1/3}.how ol{grid-template-columns:repeat(3,1fr);gap:32px}
-.how{grid-row:1}.soon{grid-area:2/1}.side2{display:block;grid-area:2/2}.when{grid-row:3}.fresh{grid-area:4/1}.side3{display:block;grid-area:4/2/6/3}.links2 ul{grid-template-columns:repeat(3,1fr)}
+.soon{grid-area:1/1}.side2{display:block;grid-area:1/2}.how{grid-row:2}.when{grid-row:3}.fresh{grid-area:4/1}.side3{display:block;grid-area:4/2/6/3}.links2 ul{grid-template-columns:repeat(3,1fr)}
 .rows{margin-inline:0}
 .more{max-width:360px}
 .cal li{grid-template-columns:17em minmax(0,1fr) auto}.cal div{grid-column:2}.cal li>a{grid-column:3;margin:0}
@@ -472,7 +475,7 @@ th:first-child,td:first-child{padding-left:12px}
 .panel .btn{width:auto;justify-self:start;padding-inline:34px}
 }
 @starting-style{#one[open]:modal{transform:translate(0,100%)}}
-@media (min-width:75em){.omr{grid-template-columns:repeat(5,1fr)}.omr a{min-height:104px;align-content:start;padding-top:12px}}
+@media (min-width:75em){.omr{grid-template-columns:repeat(5,1fr)}.omr a{min-height:88px}}
 @media (min-width:60em) and (max-width:67.99em){.cols{grid-template-columns:minmax(0,1fr)}.cols>*{grid-column:1;grid-row:auto}}
 @media (min-width:60em){@starting-style{#one[open]:modal{transform:translateX(100%)}}}
 
@@ -480,6 +483,7 @@ th:first-child,td:first-child{padding-left:12px}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 .sky b{transform-origin:bottom;animation:up .45s cubic-bezier(.2,.8,.2,1) backwards}
 .sky li:nth-child(4n+2) b{animation-delay:.04s}.sky li:nth-child(4n+3) b{animation-delay:.08s}.sky li:nth-child(4n) b{animation-delay:.12s}}
+@keyframes drop{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 -40px)}}
 @keyframes up{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after,::backdrop{transition:none!important;animation:none!important}}
 @media print{.menu,.tabs,.dock,.act,.strip,.toc{display:none!important}}

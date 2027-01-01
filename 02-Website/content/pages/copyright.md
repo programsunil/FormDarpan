@@ -11,6 +11,10 @@
 
 आधिकारिक Notice, Logo और दस्तावेज़ संबंधित विभाग के हैं। हम उनकी कॉपी अपने Server पर रखने के बजाय आधिकारिक साइट का Link देते हैं।
 
+## नई भर्ती की जानकारी हम कैसे लिखते हैं
+
+नई भर्ती की खबर हमें कहीं से भी पता चल सकती है, पर हम किसी दूसरी Website का लेख, सूची या तस्वीर नहीं उतारते। तारीख, पद और Qualification सरकारी Notice खोलकर पढ़ते हैं और अपने शब्दों में लिखते हैं। जो Notice नहीं खुलता या जिसकी साइट मशीन से पढ़ने को मना करती है, वह भर्ती हम नहीं जोड़ते।
+
 ## Copyright की शिकायत
 
 आपको लगता है कि किसी Page पर आपकी रचना बिना अनुमति के है, तो {{grievanceEmail}} पर ये बातें लिखें:
@@ -28,5 +32,7 @@
 - शिकायत गलत लगने पर कारण बताएँगे।
 
 ## In English
+
+We may hear of a new recruitment anywhere, but we do not copy articles, lists or pictures from other websites: dates, posts and qualifications are read in the official notice and written in our own words.
 
 To report copyright infringement, write to {{grievanceEmail}} with your contact details, proof of ownership, the exact page address on {{host}} and the reason the use is not permitted. We acknowledge complaints within 24 hours and remove or disable material within 36 hours when the complaint is well founded.

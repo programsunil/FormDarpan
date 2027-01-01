@@ -72,8 +72,8 @@ ${
 <div class="w cols">
 ${
   all.length
-    ? html`${howTo}
-<section class="soon"><h2>${duo('Last Date Alert', 'पहले ये भर लें')}</h2><p class="sub">${inr(week.length)} Form 7 दिन के अंदर बंद हो रहे हैं।</p>${rows(ctx, soon)}<a class="more" href="${LIST}">सभी ${forms(all.length)} देखें</a></section>
+    ? html`<section class="soon"><h2>${duo('Last Date Alert', 'पहले ये भर लें')}</h2><p class="sub">${inr(week.length)} Form 7 दिन के अंदर बंद हो रहे हैं।</p>${rows(ctx, soon)}<a class="more" href="${LIST}">सभी ${forms(all.length)} देखें</a></section>
+${howTo}
 <div class="side2"><section class="steps5"><h2>${duo('Job Level', 'पंचायत से केंद्र तक')}</h2><ul>${Object.keys(LEVELS)
         .reverse()
         .filter((k) => levels.get(k))

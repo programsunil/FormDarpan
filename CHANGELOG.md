@@ -4,6 +4,12 @@ Newest first. Posts have their own history on their pages; this file is about th
 
 ## 2027-01-01: source code on GitHub, public
 
+- **Afternoon round:** 19 vacancies more (2,589): West Bengal Police constables 9,281 and women constables 1,775, Madras High Court 143, four of the Gujarat High Court with 237 posts, Punjab Remote Sensing Centre, IDEMI, MPPSC and others, each read in its notice.
+- **Menu sorted:** the button in the header opens four groups (jobs, exam, tools, help) with a few words under every name; it slides open, and Privacy Policy and Contact are one tap away.
+- **Home page:** the forms that close first come right after the question, the three steps after them. Only the one big number still counts up; the others stood wrong for half a second.
+- **Leads every day:** `08-Khoj/surag.mjs` compares the lists of a job site with our rows and prints what is missing. It stores no text of that site, and nothing becomes a row before the notice was read.
+- **Every commit to GitHub at once:** the git hook `post-commit` calls `tools/github-daily.mjs --bhejo`; changed documents go along in the evening like the content. Private files and things like keys stop it as before.
+- **Privacy and copyright pages:** a table at the top says at a glance what happens with which information; the copyright page says how a vacancy is written.
 - **Coming back:** the list offers the state and the qualification chosen last time (a button, never set without being asked), marks vacancies that came since the last visit and shows them alone. Only the browser keeps this (`fd-filter`, `fd-seen`); the privacy and the cookie page say so.
 - **Condition of the state:** new field `local` for vacancies that ask for residence, schooling or registration in the state or area. 113 of the open vacancies bear it, each read in its remark; those that only reserve posts or give preference do not. It stands in the row, can be hidden in the filter, set in the panel and read from the Excel table.
 - **Menu in the header:** pages that stood only in the footer (Answer Key, Syllabus, Exam Calendar, Job Finder, Age Calculator and others) open from one button on every page. It is a plain `details` element and works without a script; `app.js` only closes it.
