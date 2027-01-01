@@ -116,8 +116,12 @@ test('offline page: hidden from search engines and the site map, kept with its o
   await ask(/\/assets\/style\.[0-9a-f]{10}\.css/.exec(page)[0], 'no-cors'); await assert.rejects(ask('/assets/other.js', 'no-cors'));
 });
 
-test('no open vacancy stands in the list twice: same notice and same name', () => {
-  const seen = new Map(), twice = [];
-  for (const r of JSON.parse(readFileSync(join(ROOT, 'content/vacancies.json'), 'utf8')).items) { if (r.hidden) continue; const k = `${r.notice} ${r.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} ${r.posts} ${r.applyEnd}`; if (seen.has(k)) twice.push(`${r.id} = ${seen.get(k)}`); else seen.set(k, r.id); }
-  assert.deepEqual(twice, []);
+test('no open vacancy stands in the list twice: same notice and same name, or under another name the same paper (also from another address) or notice number with the same posts, qualification and last date', () => {
+  const seen = new Map(), twice = [], plain = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), paper = (u) => { const n = decodeURIComponent(u.split('/').pop()).toLowerCase(); return n.length > 14 && /\.(pdf|docx?|jpe?g|png)$/.test(n) ? n : ''; };
+  for (const r of JSON.parse(readFileSync(join(ROOT, 'content/vacancies.json'), 'utf8')).items) {
+    if (r.hidden) continue; const no = plain(r.advt), same = `${r.posts} ${r.quals} ${r.applyEnd}`;
+    // on 1 January 2027 five recruitments of two High Courts stood there twice: another title, and for four of them another address of the same file
+    for (const k of [`${r.notice} ${plain(r.title)} ${same}`, r.posts > 1 && paper(r.notice) && `${paper(r.notice)} ${same}`, r.posts > 1 && no.length > 6 && /[a-z]/.test(no) && `${plain(r.org)} ${no} ${same}`]) if (k) { if (seen.has(k) && seen.get(k) !== r.id) twice.push(`${r.id} = ${seen.get(k)}`); else seen.set(k, r.id); }
+  }
+  assert.deepEqual([...new Set(twice)], []);
 });
