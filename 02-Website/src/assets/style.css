@@ -3,7 +3,7 @@
 --jam:#47102f;--jam2:#64193f;--jam3:#8a1f5c;--onjam:#fff;--onjam2:#edd6e2;
 --ink:#21101a;--mute:#66535e;--line:#e4dae0;--paper:#fff;--ground:#f6f1f4;--press:#f3e9ef;
 --yel:#ffd21f;--yel2:#fff0ad;--yink:#241a00;--btn:#47102f;--onbtn:#fff;--yline:#e2b500;
---num:"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif;
+--num:"SF Pro Text","SF Pro Display","Inter","Nirmala UI","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif;
 --font:"Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;
 --r:10px;--r2:12px;--lift:0 -6px 18px rgb(50 10 32/.07);--drop:0 5px 14px rgb(50 10 32/.07);
 --no:#b3261e;--yes:#0b6338;--bar:64px;--safe:env(safe-area-inset-bottom,0px);

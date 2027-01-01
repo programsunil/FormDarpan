@@ -146,7 +146,7 @@
     const roll = (el, n) => {
       const t0 = performance.now(), dur = 650;
       const step = (now) => {
-        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(n * e).toLocaleString('en-IN');
         if (p < 1) requestAnimationFrame(step); else el.textContent = n.toLocaleString('en-IN');
       };

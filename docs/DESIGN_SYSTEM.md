@@ -93,7 +93,7 @@ Computed on 27 December 2026 from the values above with the WCAG 2.x formula. Li
 
 ## 4. Type, spacing, shape
 
-- **Fonts:** Hindi text `Noto Sans Devanagari`, `Nirmala UI`, `Noto Sans`, then the system font; numbers `Roboto`, `Segoe UI`, then the system font (`--font`, `--num`). Nothing is downloaded, so the look differs a little between devices.
+- **Fonts:** Hindi text `Noto Sans Devanagari`, `Nirmala UI`, `Noto Sans`, then the system font; numbers and English on Windows `Nirmala UI` before `Segoe UI`, on Android `Roboto`, then the system font (`--font`, `--num`). Keep that order: the letters look nearly alike, but with `Segoe UI` first the same page took a second longer to show ([TESTING](TESTING.md)). Nothing is downloaded, so the look differs a little between devices.
 - **Body:** 1.0625rem (17px at the default setting), line height 1.6. Sizes are in `rem`, so they follow the reader's browser setting.
 
 | Role | Phone | From 960px | Selector |

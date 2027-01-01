@@ -75,6 +75,7 @@ Lab run on 2026-12-27: Edge without a window, 375 x 812, processor slowed four t
 | Largest picture or text shown (LCP), home, list, post, tools | - | mostly 0.7 to 1.6 s; two of ten loads 3.0 and 3.6 s while the computer was busy | 2.5 s |
 | The same with `tools/speed.mjs`, 28 December 00:20, old and new version side by side on a computer that was slower that night | 2.2, 1.7, 2.3 s (home, list, post) | 2.1, 1.6, 2.5 s | 2.5 s |
 | Filter button on the list | 144 ms on a quiet computer; 496 ms that night | 488 to 504 ms the same night | 200 ms |
+| `tools/speed.mjs`, 1 January 2027: home, list, post, state, before and after `Nirmala UI` went before `Segoe UI` in `--num` | 2.7, 2.9, 2.8, 2.8 s; filter button 616 ms | 1.4, 1.7, 1.7, 1.6 s (middle of three); filter button 152 ms. This font belongs to Windows: a real Android phone has neither, so it gains nothing from it and was not slowed by it either | 2.5 s; 200 ms |
 | Page shift (CLS), home, list, state, post, tools | - | 0 | 0.1 |
 | Page shift, search with results | 0.57 | 0 | 0.1 |
 | Page shift, list with a filter in the address | 0.05 to 0.12 | 0.07 | 0.1 |
