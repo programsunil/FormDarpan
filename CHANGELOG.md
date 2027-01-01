@@ -4,6 +4,7 @@ Newest first. Posts have their own history on their pages; this file is about th
 
 ## 2027-01-01: source code on GitHub, public
 
+- **Evening round, 44 vacancies more:** new leads of 1 January read in their notices: ATMA Palamu 60 posts, BECIL hospital staff 46, GMSH-16 Chandigarh 37, Jalandhar District Court 23 and smaller ones, in 20 states and territories (2,751 rows now). Left out: posts on deputation, last date not certain, sites that refuse programs.
 - **Haryana, 11,357 posts:** the site of the Haryana commission answered again; its nine advertisements 01 to 09/2027 were read and the posts of every one added up (2,707 rows now).
 - **Five doubles removed:** four of the Gujarat High Court and one of the Madras High Court had come in a second time under another name that afternoon. The daily check now compares the file of the notice and its number as well, not only the title.
 - **Second afternoon round:** the 368 leads left over were sorted; the papers of 220 were fetched and read, those that stand in a row now (2,698 in all) a second time. Left out: only for serving staff, private, last date not printed, refused by the site, address not named by any government page.
