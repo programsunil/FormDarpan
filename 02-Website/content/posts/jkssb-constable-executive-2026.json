@@ -1,0 +1,435 @@
+{
+  "slug": "jkssb-constable-executive-2026",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "noExam": false,
+  "title": "JKSSB Constable Executive 2026: 1346 Posts, Last Date 9 March 2027",
+  "subtitle": "Jammu and Kashmir Police, Constable (Executive) for 10th pass, only for people with a Domicile of Jammu and Kashmir",
+  "shortTitle": "JKSSB Constable Executive 2026 (1346 Posts)",
+  "org": "Jammu and Kashmir Services Selection Board (JKSSB)",
+  "advtNo": "15 of 2026",
+  "state": "jammu-kashmir",
+  "quals": [
+    "10th"
+  ],
+  "exam": "jkssb-constable-executive-15-2026",
+  "totalPosts": 1346,
+  "summary": "Only people who hold a Domicile Certificate of Jammu and Kashmir can fill this form. Jammu and Kashmir Police has 1,346 posts of Constable (Executive): 1,204 for Jammu Division and 142 for Kashmir Division. You need 10th pass. Age must be 18 to 28 years on 1 January 2026, with no age relaxation for SC, ST or OBC. The form is open from 8 February to 9 March 2027. There is a written exam, then a check of height and chest, and running.",
+  "dates": {
+    "applyStart": "2027-02-08",
+    "applyEnd": "2027-03-09",
+    "lateEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Date of the notice",
+      "text": "28 December 2026"
+    },
+    {
+      "label": "Opening and closing time of the form",
+      "text": "The notice has only the dates, no time is given"
+    },
+    {
+      "label": "Last date of the fee",
+      "text": "Not given separately in the notice. A form without the fee is rejected"
+    },
+    {
+      "label": "Correction of the form",
+      "text": "No chance. Nothing can be changed after you submit"
+    },
+    {
+      "label": "The day on which age is counted",
+      "text": "1 January 2026"
+    },
+    {
+      "label": "By when the 10th, Domicile and category certificates must be valid",
+      "text": "On or before 9 March 2027"
+    },
+    {
+      "label": "Written exam",
+      "text": "August or September 2027 (tentative, that means not fixed, in the JKSSB Exam Calendar 2027; no day is given)"
+    },
+    {
+      "label": "Check of height, chest and running (PST and PET)",
+      "text": "October or November 2027 (tentative, in the same Exam Calendar)"
+    },
+    {
+      "label": "Admit card",
+      "text": "About one week before the exam, on the JKSSB website. It will not come by post"
+    },
+    {
+      "label": "Syllabus",
+      "text": "Separately on the JKSSB website. The notice gives no date"
+    }
+  ],
+  "fees": [
+    {
+      "label": "SC, ST-1, ST-2, EWS",
+      "amount": "₹600"
+    },
+    {
+      "label": "Open Merit (General), OBC, RBA, ALC/IB and all others",
+      "amount": "₹700"
+    }
+  ],
+  "feeNote": "Pay only online: net banking, credit card or debit card. The fee is not returned and is not moved to another exam. If extra money is cut by mistake, only the extra amount can be asked back, by writing to JKSSB; asking your bank to take the money back (chargeback) is not accepted. The notice has no lower fee for women, Ex-Servicemen, SPOs or Home Guards. It does not say clearly whether you pay once or twice if you apply for both divisions.",
+  "age": {
+    "asOn": "2026-01-01",
+    "maxOn": "",
+    "min": 18,
+    "max": 28,
+    "note": "You must be born between 1 January 1998 and 1 January 2008 (both days included). The limit is 28 years also for SC, ST-1, ST-2, OBC, EWS, RBA and ALC/IB. The notice names no age relaxation for women. Higher limits: people already serving in the police, 30 years (born on or after 1 January 1996). SPOs and Volunteer Home Guards, 40 years (born on or after 1 January 1986). Ex-Agniveers get 3 years more in the upper limit. Ex-Servicemen: take away the years of military service from the actual age; what remains must not be more than 3 years above the limit. Nobody may be born after 1 January 2008."
+  },
+  "tables": [
+    {
+      "title": "How many posts for each category",
+      "head": [
+        "Category",
+        "Jammu Division (Item 345)",
+        "Kashmir Division (Item 346)",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Open Merit (General)",
+          "482",
+          "57",
+          "539"
+        ],
+        [
+          "SC",
+          "97",
+          "12",
+          "109"
+        ],
+        [
+          "ST-1",
+          "121",
+          "14",
+          "135"
+        ],
+        [
+          "ST-2",
+          "120",
+          "14",
+          "134"
+        ],
+        [
+          "OBC",
+          "96",
+          "11",
+          "107"
+        ],
+        [
+          "ALC/IB (residents of areas along the border)",
+          "48",
+          "6",
+          "54"
+        ],
+        [
+          "RBA (residents of backward areas)",
+          "120",
+          "14",
+          "134"
+        ],
+        [
+          "EWS",
+          "120",
+          "14",
+          "134"
+        ],
+        [
+          "Total",
+          "1,204",
+          "142",
+          "1,346"
+        ]
+      ]
+    },
+    {
+      "title": "Age limits on 1 January 2026",
+      "head": [
+        "Who",
+        "Age",
+        "Born from",
+        "Born up to"
+      ],
+      "rows": [
+        [
+          "Open Merit, SC, ST-1, ST-2, OBC, EWS, RBA, ALC/IB",
+          "18 to 28",
+          "1 January 1998",
+          "1 January 2008"
+        ],
+        [
+          "People already serving in the police",
+          "18 to 30",
+          "1 January 1996",
+          "1 January 2008"
+        ],
+        [
+          "SPOs and Volunteer Home Guards",
+          "18 to 40",
+          "1 January 1986",
+          "1 January 2008"
+        ]
+      ]
+    },
+    {
+      "title": "Posts kept for these groups, inside the categories",
+      "head": [
+        "Group",
+        "Share of the posts"
+      ],
+      "rows": [
+        [
+          "Women",
+          "15%"
+        ],
+        [
+          "SPOs with at least 3 years of work as SPO",
+          "15%"
+        ],
+        [
+          "Ex-Agniveers who completed their term",
+          "10%"
+        ],
+        [
+          "Volunteer Home Guards with at least 3 years of work as Home Guard",
+          "4%"
+        ],
+        [
+          "Ex-Servicemen",
+          "By the rules; the notice gives no percentage"
+        ]
+      ]
+    },
+    {
+      "title": "Height and chest (PST), at least this much",
+      "head": [
+        "",
+        "Height",
+        "Chest, not expanded",
+        "Chest, expanded"
+      ],
+      "rows": [
+        [
+          "Men",
+          "5 feet 6 inches (about 167.6 cm)",
+          "32 inches (about 81.3 cm)",
+          "33½ inches (about 85.1 cm)"
+        ],
+        [
+          "Women",
+          "5 feet 2 inches (about 157.5 cm)",
+          "Not given in the notice",
+          "Not given in the notice"
+        ],
+        [
+          "Gorkha community and Bot tribe",
+          "2 inches less than above",
+          "No relaxation is written",
+          "No relaxation is written"
+        ]
+      ]
+    },
+    {
+      "title": "Test of running and strength (PET)",
+      "head": [
+        "",
+        "Running",
+        "Second test"
+      ],
+      "rows": [
+        [
+          "Men",
+          "1600 metres in 6 minutes 30 seconds",
+          "20 push-ups (down and up once counts as one)"
+        ],
+        [
+          "Women",
+          "1000 metres in 6 minutes 30 seconds",
+          "4 kg shot put to 14½ feet, in three chances"
+        ]
+      ]
+    },
+    {
+      "title": "PET for Ex-Servicemen (actual age on 1 January 2026)",
+      "head": [
+        "Age",
+        "Men: 1600 metre run",
+        "Men: push-ups",
+        "Women: 1000 metre run",
+        "Women: 4 kg shot put, in three chances"
+      ],
+      "rows": [
+        [
+          "Up to 30 years",
+          "6½ minutes",
+          "20",
+          "6½ minutes",
+          "14½ feet"
+        ],
+        [
+          "Above 30, up to 40 years",
+          "7½ minutes",
+          "16",
+          "7½ minutes",
+          "12½ feet"
+        ],
+        [
+          "Above 40 years",
+          "8½ minutes",
+          "12",
+          "8½ minutes",
+          "10½ feet"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Written exam: objective questions (MCQ), set only in English. The merit is made from its marks. This notice does not give the number of questions, the marks and the time.",
+    "Negative marking: each wrong answer cuts one fourth of the marks of that question.",
+    "NCC Certificate holders get bonus marks, counted from the highest possible marks of the exam: 5% for the \"C\" Certificate, 3% for \"B\" and 2% for \"A\".",
+    "Physical Standard Test (PST): from the merit of the written exam, 6 times as many people as posts are called in each category. Height is measured, and for men the chest.",
+    "Physical Endurance Test (PET): those who pass the PST run; men also do push-ups and women throw the shot put.",
+    "PST and PET only have to be passed; they carry no marks.",
+    "Document verification: you must come on the fixed day with the original papers. Without them you are not selected. The notice does not say whether this is before or after PST and PET.",
+    "Medical: the selected people are checked for physical and medical fitness.",
+    "If you applied for both divisions, the post is given by merit and by your order of preference. The notice does not mention an interview."
+  ],
+  "howTo": [
+    "The notice says that the instructions for the form will come separately on the JKSSB website. Read them first. The button names and the photo rules below are from the instructions of 23 December 2026 for the JKSSB Warder recruitment; this form may differ a little.",
+    "Open jkssb.nic.in and go to the login for applying. If you are new, press \"New User / Sign Up\". You need a working email and mobile number.",
+    "Write your name, father's name, mother's name and date of birth exactly as in the 10th certificate. A difference can cancel your form.",
+    "After login, complete the One-Time Registration (OTR) form. Use the username, not the email, to log in.",
+    "Press \"Active Advertisement\" and then \"Apply\" in front of this recruitment.",
+    "Choose the post with care: Item No. 345 is Jammu Division and 346 is Kashmir Division. If you apply for both, write your order of preference. It cannot be changed later.",
+    "The notice asks for a live photo. By the Warder instructions it is taken with the camera of your phone or computer while you fill the form, and an old photo is not accepted. Sit in good light, look straight, and wear no cap, mask or dark glasses.",
+    "Upload the signature (10 KB to 20 KB), and as PDF of up to 200 KB each the category certificate and the 10th certificate, signed by yourself. A form with an unclear photo or signature is rejected.",
+    "Do not wait for the last day; the website can be slow then. Read the whole form again before you submit it. No correction is possible later.",
+    "Pay the fee online and check that its status shows \"Submitted\". Keep a print of the form for document verification. Do not send it by post or email."
+  ],
+  "documents": [
+    "Domicile Certificate of Jammu and Kashmir, in the fixed format, made on or before 9 March 2027 and valid on that day",
+    "10th certificate that proves that you had passed by 9 March 2027",
+    "Birth Certificate",
+    "Category certificate (SC, ST-1, ST-2, OBC, EWS, RBA or ALC/IB), in the fixed format and valid on 9 March 2027. It is uploaded with the form itself; there is no chance later",
+    "NCC \"A\", \"B\" or \"C\" Certificate, if you want the bonus marks",
+    "SPOs and Volunteer Home Guards: proof of 3 years of work in that role. The Zonal or Wing head certifies it",
+    "Ex-Servicemen: certificate in Form-XIV, and an affidavit (a sworn written statement) made before a First Class Judicial Magistrate about the reservation",
+    "People already in a government job (In-Service): a print of the filled form with the certificate at its end filled in, signed and stamped, sent through the head of the department to the office of the JKSSB Secretary by the last day of document verification. Say in the form that you are In-Service",
+    "On the day of document verification: all originals, self-attested copies, a print of the form, 2 new colour passport-size photos and an original photo ID",
+    "On the exam day: a print of the admit card, 2 colour passport-size photos (not older than 6 months, with the date on them) and an original photo ID, such as Aadhaar card, voter card, driving licence, PAN card or passport. Without the photos and the ID you cannot sit the exam"
+  ],
+  "body": "## People from other states, understand this first\n- This recruitment is only for people with a Domicile of Jammu and Kashmir. A residence certificate of Bihar, UP or any other state does not help here.\n- The Domicile Certificate must be made on or before 9 March 2027. The fee is not returned if you do not get it in time.\n\n## Jammu or Kashmir Division\n- These are Divisional Cadre posts. Item 345 has 1,204 posts for Jammu Division and Item 346 has 142 posts for Kashmir Division.\n- The notice lets people apply for more than one item if they are eligible. It does not say whether people who live in one division can apply for the other. Ask JKSSB before you pay.\n\n## Qualification\n- 10th pass (Matriculation). The notice asks for no minimum percentage.\n- You must have passed by 9 March 2027. If your 10th result comes later, your form will be cancelled at document verification.\n\n## Who cannot apply\n- People without a valid Domicile Certificate of Jammu and Kashmir.\n- Persons with Benchmark Disabilities (PwBD). The notice says that they are not eligible for these posts.\n- People born after 1 January 2008, and people older than their limit. SC, ST and OBC people older than 28 years also cannot apply, unless they are in a group with a higher limit.\n- People who do not have the height or chest. Measure yourself before you pay.\n\n## Points about reservation\n- The category certificate must be in the fixed format. In another format the form is rejected.\n- If you do not show a valid category certificate at document verification, you are counted in Open Merit.\n- Women, SPOs, Volunteer Home Guards, Ex-Agniveers and Ex-Servicemen have a share inside the categories. The notice gives percentages, not the number of posts.\n- Ex-Servicemen who already got a job through this reservation do not get it again. They must also pass the written exam, the height and chest check and the medical.\n\n## What comes in the exam\n- The syllabus of this recruitment is not out with the notice. It will come separately on the JKSSB website.\n- To get an idea, here is the syllabus of the earlier Constable (Executive) recruitment, advertisement 12 of 2025: 100 questions, 100 marks, 2 hours. General English 25, General Knowledge and Current Affairs of India 25, General Knowledge of Jammu and Kashmir 10, Numbers and Reasoning 25, Computers 15. The pattern can change this time.\n\n## Do not mix up two recruitments\n- The JKSSB Exam Calendar 2027 also names an older Constable (Executive Police) recruitment, 12 of 2025. Its running and height tests come in March 2027 (tentative). This page is about 15 of 2026.\n- In the calendar this recruitment stands without its number, as \"Advertisement Notification to be issued shortly\". All months in it are tentative.\n\n## On the day of the exam\n- JKSSB decides the date and centre. A change is not possible.\n- Do not take a mobile (even switched off), smart watch, Bluetooth, pen drive or bag. There is no place to keep them.\n- You may be searched, and there may be biometric, face and Aadhaar checks.\n- No travel money is paid for the written exam and document verification.\n\n## Pay and more points\n- Pay is Level 2, ₹19,900 to ₹63,200. The post is in the Home Department and the Director General of Police makes the appointment.\n- The number of posts can go up or down. Court cases can also affect this recruitment.\n- Send only one form for one item. If you send two, the newest counts. If you sit the exam twice for the same item, your form is cancelled and you are barred.\n- The notice gives height and chest in feet and inches. We worked out the numbers in cm ourselves.\n- JKSSB helpline, from the Warder instructions: Jammu 0191-2461335, Srinagar 0194-2435089.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Online form: JKSSB login page (new registration is here too)",
+      "url": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
+      "from": "2027-02-08"
+    },
+    {
+      "kind": "notification",
+      "label": "Full notice, advertisement 15 of 2026 (PDF, 16 pages, in English)",
+      "url": "https://jkssb.nic.in/Pdf/Advertisement_15OF2026_28122026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "JKSSB syllabus page",
+      "url": "https://jkssb.nic.in/Syllabus.html",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "JKSSB Exam Calendar 2027 (PDF, tentative months)",
+      "url": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Syllabus of the earlier Constable (Executive) recruitment, 12 of 2025 (PDF)",
+      "url": "https://jkssb.nic.in/Pdf/Syllabus_Constable_Executive_21102026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Form instructions of the Warder recruitment, to understand the buttons (PDF)",
+      "url": "https://jkssb.nic.in/Pdf/Instructions_Notice_Warder_23122026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "JKSSB website",
+      "url": "https://jkssb.nic.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can people from Bihar, UP or Punjab fill this form?",
+      "a": "No, unless they have a valid Domicile Certificate of Jammu and Kashmir made on or before 9 March 2027."
+    },
+    {
+      "q": "How much age relaxation do SC, ST and OBC get?",
+      "a": "None. The limit is 28 years on 1 January 2026 for them too. Higher limits are only for people already serving in the police (30), SPOs and Volunteer Home Guards (40), Ex-Agniveers (3 years more) and Ex-Servicemen."
+    },
+    {
+      "q": "Can women apply?",
+      "a": "Yes. 15% of the posts are kept for women. They need a height of 5 feet 2 inches, a 1000 metre run in 6 minutes 30 seconds and a 4 kg shot put throw of 14½ feet in three chances."
+    },
+    {
+      "q": "Can I apply for both Jammu and Kashmir Division?",
+      "a": "The notice allows more than one item if you are eligible for each, with your order of preference. It does not say whether a person of one division is eligible in the other, or whether the fee is paid twice. Ask JKSSB first."
+    },
+    {
+      "q": "Do the marks of running count in the merit?",
+      "a": "No. Height, chest and running only have to be passed. The merit is made from the written exam and the NCC bonus marks."
+    },
+    {
+      "q": "When is the JKSSB Constable exam?",
+      "a": "The notice gives no date. The JKSSB Exam Calendar of 24 December 2026 gives August or September 2027 for the written exam and October or November 2027 for height, chest and running. These months are tentative."
+    }
+  ],
+  "sources": [
+    {
+      "name": "JKSSB notice, advertisement 15 of 2026",
+      "url": "https://jkssb.nic.in/Pdf/Advertisement_15OF2026_28122026.pdf",
+      "date": "2026-12-28"
+    },
+    {
+      "name": "JKSSB Exam Calendar 2027 (tentative months)",
+      "url": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+      "date": "2026-12-24"
+    },
+    {
+      "name": "Form instructions of the JKSSB Warder recruitment (buttons, photo, signature, helpline)",
+      "url": "https://jkssb.nic.in/Pdf/Instructions_Notice_Warder_23122026.pdf",
+      "date": "2026-12-23"
+    },
+    {
+      "name": "Syllabus of the earlier Constable (Executive) recruitment, 12 of 2025",
+      "url": "https://jkssb.nic.in/Pdf/Syllabus_Constable_Executive_21102026.pdf",
+      "date": "2026-10-21"
+    }
+  ],
+  "reviseOn": "2027-02-09",
+  "practice": [],
+  "checkedOn": "2027-01-03",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "publishedOn": "",
+  "updatedOn": "2027-01-03",
+  "changes": []
+}

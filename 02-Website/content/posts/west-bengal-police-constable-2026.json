@@ -1,0 +1,460 @@
+{
+  "slug": "west-bengal-police-constable-2026",
+  "type": "job",
+  "status": "draft",
+  "noExam": false,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "West Bengal Police Constable 2026: 9,281 Posts, Last Date 15 February",
+  "subtitle": "For men, women and transgender persons who have passed 10th and know Bengali",
+  "shortTitle": "West Bengal Police Constable 2026 (9,281 Posts)",
+  "org": "West Bengal Police Recruitment Board (WBPRB)",
+  "advtNo": "WBPRB/NOTICE-2026/38 (CONS._WBP_26)",
+  "state": "west-bengal",
+  "quals": [
+    "10th"
+  ],
+  "exam": "wb-police-constable-2026",
+  "totalPosts": 9281,
+  "summary": "West Bengal Police has 9,281 posts of Constable for men, women and transgender persons. You need a 10th pass (Madhyamik or equal) and you must speak, read and write Bengali. Only permanent residents of the hill areas of Darjeeling and Kalimpong are free from the Bengali condition. Age is 18 to 35 years on 1 January 2026, not 2027. The online form is open from 15 January to 15 February 2027.",
+  "dates": {
+    "applyStart": "2027-01-15",
+    "applyEnd": "2027-02-15",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Opening time of the form",
+      "text": "15 January 2027, 00:01 hrs (just after midnight)"
+    },
+    {
+      "label": "Closing time of the form",
+      "text": "15 February 2027, 23:59 hrs"
+    },
+    {
+      "label": "The day on which age is counted",
+      "text": "1 January 2026"
+    },
+    {
+      "label": "Qualification and extra certificates",
+      "text": "You must have them on or before the day you send the form"
+    },
+    {
+      "label": "OBC certificate",
+      "text": "Issued, renewed or revalidated on or after 1 April 2026"
+    },
+    {
+      "label": "Written exam, physical tests and interview",
+      "text": "The notices give no date"
+    }
+  ],
+  "fees": [
+    {
+      "label": "All categories",
+      "amount": "The notices do not mention a fee"
+    }
+  ],
+  "feeNote": "Neither notice 38 nor notice 41 says whether there is a fee. Both are silent, so do not take this as \"free\". Notice 38 tells you to read the \"Information to Applicants\" before the form. On 3 January 2027 we did not find this paper for the 2026 recruitment on the website of the Board.",
+  "age": {
+    "asOn": "2026-01-01",
+    "maxOn": "",
+    "min": 18,
+    "max": 35,
+    "note": "On 1 January 2026 not less than 18 and not more than 35 years. If you turned 18 after 1 January 2026, you cannot apply. Upper age relaxation: SC and ST 5 years, OBC 3 years, Home Guard and National Volunteer Force (NVF) 5 years, transgender persons 3 years. Ex-servicemen: the years of service they completed, up to an age of 45 years at most. The notice does not say whether two relaxations can be added together."
+  },
+  "tables": [
+    {
+      "title": "How many posts in which category (notice 41, page 1)",
+      "head": [
+        "Category",
+        "Total posts",
+        "Open",
+        "Ex-Agniveer",
+        "Exempted Category",
+        "Ex-servicemen",
+        "Home Guard and NVF",
+        "Sports"
+      ],
+      "rows": [
+        [
+          "Unreserved (UR)",
+          "5,118",
+          "1,809",
+          "1,048",
+          "1,404",
+          "381",
+          "286",
+          "190"
+        ],
+        [
+          "EWS",
+          "952",
+          "476",
+          "190",
+          "286",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "SC",
+          "2,055",
+          "857",
+          "381",
+          "627",
+          "95",
+          "95",
+          "-"
+        ],
+        [
+          "ST",
+          "530",
+          "286",
+          "95",
+          "149",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "OBC",
+          "626",
+          "191",
+          "191",
+          "149",
+          "-",
+          "95",
+          "-"
+        ],
+        [
+          "Total",
+          "9,281",
+          "3,619",
+          "1,905",
+          "2,615",
+          "476",
+          "476",
+          "190"
+        ]
+      ]
+    },
+    {
+      "title": "Lowest height, weight and chest (height without shoes)",
+      "head": [
+        "Who",
+        "Height",
+        "Weight",
+        "Chest"
+      ],
+      "rows": [
+        [
+          "Men",
+          "167 cm",
+          "57 kg",
+          "78 cm, and 83 cm when expanded"
+        ],
+        [
+          "Men: Gorkha, Garhwali, Rajbanshi and ST",
+          "160 cm",
+          "53 kg",
+          "76 cm, and 81 cm when expanded"
+        ],
+        [
+          "Women",
+          "157 cm",
+          "48 kg",
+          "Not asked"
+        ],
+        [
+          "Women: Gorkha, Garhwali, Rajbanshi and ST",
+          "150 cm",
+          "44 kg",
+          "Not asked"
+        ],
+        [
+          "Transgender persons",
+          "163 cm",
+          "52 kg",
+          "Not asked"
+        ],
+        [
+          "Transgender persons: Gorkha, Garhwali, Rajbanshi and ST",
+          "155 cm",
+          "48 kg",
+          "Not asked"
+        ]
+      ]
+    },
+    {
+      "title": "Running and long jump",
+      "head": [
+        "Who",
+        "Run",
+        "Long jump (at most 3 tries)"
+      ],
+      "rows": [
+        [
+          "Men",
+          "3200 metres in 15 minutes",
+          "13 feet"
+        ],
+        [
+          "Women",
+          "1600 metres in 8 minutes",
+          "9 feet"
+        ],
+        [
+          "Transgender persons",
+          "1600 metres in 7 minutes 30 seconds",
+          "11 feet"
+        ],
+        [
+          "Ex-servicemen above 35 years: men",
+          "1600 metres in 7 minutes",
+          "Not listed"
+        ],
+        [
+          "Ex-servicemen above 35 years: women",
+          "1600 metres in 8 minutes",
+          "Not listed"
+        ],
+        [
+          "Ex-servicemen above 35 years: transgender persons",
+          "1600 metres in 7 minutes 30 seconds",
+          "Not listed"
+        ]
+      ]
+    },
+    {
+      "title": "Written exam: 90 questions, 90 marks, 1 hour",
+      "head": [
+        "Part",
+        "Subject",
+        "Marks"
+      ],
+      "rows": [
+        [
+          "A",
+          "General Awareness and General Knowledge",
+          "25"
+        ],
+        [
+          "B",
+          "English",
+          "15"
+        ],
+        [
+          "C",
+          "Elementary Mathematics (Madhyamik standard)",
+          "25"
+        ],
+        [
+          "D",
+          "Reasoning and Logical Analysis",
+          "25"
+        ],
+        [
+          "Total",
+          "",
+          "90"
+        ]
+      ]
+    },
+    {
+      "title": "Interview: 10 marks",
+      "head": [
+        "For what",
+        "Marks"
+      ],
+      "rows": [
+        [
+          "NCC A or B certificate",
+          "1"
+        ],
+        [
+          "NCC C certificate",
+          "2"
+        ],
+        [
+          "Knowledge of basic computer work and common office programs",
+          "1"
+        ],
+        [
+          "Can drive a light motor vehicle (LMV), with a valid licence for it",
+          "1"
+        ],
+        [
+          "Can drive a heavy motor vehicle (HMV), with a valid licence for it",
+          "2"
+        ],
+        [
+          "All of the above together",
+          "At most 5"
+        ],
+        [
+          "Viva voce (questions in the interview)",
+          "At most 5"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Written exam of 90 marks: 90 questions with four choices, 1 mark each, 1 hour, on an OMR sheet. For each wrong answer one fourth of the mark of the question is cut.",
+    "The question paper is in Bengali and Nepali only. The notice does not name Hindi or English as a language of the paper, but 15 marks are for English as a subject.",
+    "The Board may fix qualifying marks in the written exam. With them it makes the list for the next stage.",
+    "Physical Measurement Test (PMT): height, weight and, for men, chest. The table above shows the lowest values.",
+    "Physical Efficiency Test (PET): running and long jump. Only people who pass the PMT are allowed.",
+    "Ex-Agniveer candidates do not have to give the PMT and the PET.",
+    "Interview of 10 marks for all who pass the PET: at most 5 marks for extra certificates and at most 5 for the viva voce. Speaking, reading and writing Bengali or Nepali is tested here.",
+    "The marks of the written exam count for the merit list."
+  ],
+  "howTo": [
+    "Wait until 15 January 2027. The form is online only. No other way is given in the notice.",
+    "Before you fill in anything, look on prb.wb.gov.in for the \"Information to Applicants\" of this 2026 recruitment and read it. According to the notice, a form that breaks its instructions is cancelled. The paper of the same name in \"Candidate's Corner\" is from 2023 and is for Lady Constables. Do not use it.",
+    "Open the recruitment page \"Recruitment to the post of Constables in West Bengal Police - 2026\". There is a second page with almost the same name that ends with \"Women State Police Reserve Force (SPRF) Battalions and Women Police Stations\". That is a separate recruitment, only for women.",
+    "Check your category before you choose it. The category in the form is final. It cannot be changed at any stage.",
+    "Fill in name, date of birth and other details exactly as in your 10th papers. The notice says that personal details are not corrected later.",
+    "Upload the photo, the signature and the papers from the list below. The notices do not give the file size. See it in the form.",
+    "Send the form before 23:59 hrs on 15 February 2027. Claims for SC, ST, OBC or EWS made after the form closes are not accepted.",
+    "Save the print with your application number. The FAQ page of the Board says that this page opens after you press \"Submit\"."
+  ],
+  "documents": [
+    "New passport size colour photo that shows date and time",
+    "Scan of your full signature",
+    "Madhyamik admit card or pass certificate (or equal)",
+    "Madhyamik mark sheet or pass certificate (or equal)",
+    "SC or ST: certificate of the competent authority. The benefit is only for SC and ST of West Bengal",
+    "OBC: certificate issued, renewed or revalidated on or after 1 April 2026, by the rule of 18 May 2026. Only for OBC of West Bengal. An old certificate with \"OBC-A\" or \"OBC-B\" is counted as invalid",
+    "EWS: Income and Asset Certificate in the format of Annexure C, valid for 2026-2027 and issued on or before the day you send the form. Only for EWS of West Bengal",
+    "Transgender persons: certificate of identity and identity card",
+    "Gorkha and Garhwali: community certificate",
+    "Exempted Category: the certificate of this category",
+    "Home Guard and National Volunteer Force: enrolment certificate",
+    "Ex-servicemen and ex-Agniveer: papers that prove it. Notice 33 names the discharge order or the Pro Book",
+    "Sports quota: valid sports certificate",
+    "If you already work in a government office: No Objection Certificate (NOC)",
+    "If you have them: NCC certificate, proof of computer knowledge, driving licence for LMV or HMV",
+    "For people of the hill areas of Darjeeling and Kalimpong: notice 33 says that a domicile certificate may be asked for"
+  ],
+  "body": "## Understand this first\n- The form is not open yet. It opens on 15 January 2027.\n- The number of posts is not in the first notice. Notice 41 of 31 December 2026 gives it, together with the physical standards and the exam pattern.\n- Age is counted on 1 January 2026. This is a year before the form. Many people will look at 2027 by mistake.\n- The two notices do not give the pay, the exam date or the fee.\n\n## Two recruitments with almost the same name\n- This page is about the 9,281 posts that are open to men, women and transgender persons.\n- There are 1,775 more posts of Constable only for women, in the Women State Police Reserve Force (SPRF) Battalions and Women Police Stations. They have their own notice, no. 39, and their own page. The form dates are the same.\n- The notices do not say whether a woman can apply for both. Look for the answer in the \"Information to Applicants\".\n\n## Who cannot apply\n- People who were not yet 18 years old on 1 January 2026.\n- People who cannot speak, read and write Bengali. Only permanent residents of the hill sub-divisions of Darjeeling and Kalimpong Districts are free from this condition. For them the West Bengal Official Language Act, 1961 applies.\n- People who have not passed Madhyamik or an equal exam on the day they send the form.\n- Home Guard and National Volunteer Force personnel of West Bengal Police who had not completed 3 years of service on 1 January 2026.\n- People who are not Indian citizens.\n\n## People from other states\n- The notices write no condition that you must live in West Bengal. But the Bengali condition applies to you too, and the question paper is only in Bengali and Nepali.\n- Reservation for SC, ST, OBC and EWS is only for candidates of West Bengal.\n\n## OBC certificate: read this with care\n- An old certificate that says \"OBC-A\" or \"OBC-B\" is not accepted.\n- The certificate must be issued, renewed or revalidated on or after 1 April 2026.\n- Who counts as OBC follows notification 945-BCW/MR-23/2026 of 18 May 2026 of the Backward Classes Welfare Department.\n\n## What the words in the table mean\n- \"Open\" means the seats of a category that are not kept for a special group.\n- Home Guard and NVF: Home Guard and National Volunteer Force personnel.\n- \"Exempted Category\" has 2,615 posts. The notices do not explain who belongs to it. They only ask for the certificate of this category. Do not choose it without that certificate.\n- We added up the totals of the columns ourselves. The totals of the rows and the 9,281 are printed in the notice.\n\n## Extra marks\n- NCC, computer knowledge and driving are not required. They can give up to 5 marks in the interview.\n- You must have these certificates on or before the day you send the form.\n\n## Sports quota\n- There are 190 posts, all in the unreserved category.\n- Notice 33 names 19 sports: Athletics, Badminton, Basketball, Cricket, Football, Hockey, Swimming, Table Tennis, Volleyball, Tennis, Weightlifting, Wrestling, Boxing, Cycling, Gymnastics, Judo, Rifle Shooting, Kabaddi and Kho-Kho. Notice 36 added Archery.\n\n## Beware of cheats\n- The Board says that selection is only by merit. It warns of people who promise a job for money.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: page of this recruitment (form from 15 January)",
+      "url": "https://prb.wb.gov.in/recruitments/ee0d7972f5ca8bd1",
+      "from": "2027-01-15"
+    },
+    {
+      "kind": "notification",
+      "label": "Notice 38: conditions and form dates (PDF, 2 pages)",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179863406046034.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice 41: posts, physical tests and exam (PDF, 5 pages)",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179871430076641.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice 33: papers to keep ready (PDF)",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179785104855542.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice 36: Archery added to the sports (PDF, 1 page)",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179811245361158.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Separate recruitment only for women: 1,775 posts",
+      "url": "https://prb.wb.gov.in/recruitments/b7e780a7b8b2c4d4",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "West Bengal Police Recruitment Board",
+      "url": "https://prb.wb.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "I turned 18 in June 2026. Can I apply?",
+      "a": "No. You must be at least 18 years old on 1 January 2026. So you must be born on or before 1 January 2008."
+    },
+    {
+      "q": "I am from Bihar or Jharkhand. Can I apply?",
+      "a": "The notices write no condition of residence. But you must speak, read and write Bengali, and the question paper is only in Bengali and Nepali. Reservation for SC, ST, OBC and EWS is only for candidates of West Bengal."
+    },
+    {
+      "q": "Can women apply here, or only in the women recruitment?",
+      "a": "Women can apply for these 9,281 posts too. Notice 41 says so clearly. The 1,775 posts for women are a separate recruitment with a form of the same dates. The notices do not say whether one woman can fill in both."
+    },
+    {
+      "q": "Is there negative marking?",
+      "a": "Yes. Each question has 1 mark. For each wrong answer one fourth of the mark is cut."
+    },
+    {
+      "q": "My OBC certificate says OBC-A. Is it valid?",
+      "a": "No. The notice says that an earlier certificate with \"OBC-A\" or \"OBC-B\" is treated as invalid. You need one that was issued, renewed or revalidated on or after 1 April 2026."
+    },
+    {
+      "q": "How much is the fee?",
+      "a": "The notices do not say. Look for it in the \"Information to Applicants\" of this 2026 recruitment before you fill in the form."
+    }
+  ],
+  "sources": [
+    {
+      "name": "WBPRB notice 38: Constables in West Bengal Police 2026",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179863406046034.pdf",
+      "date": "2026-12-30"
+    },
+    {
+      "name": "WBPRB notice 41: vacancy position, PMT, PET and method of recruitment",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179871430076641.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "WBPRB page of this recruitment",
+      "url": "https://prb.wb.gov.in/recruitments/ee0d7972f5ca8bd1",
+      "date": ""
+    },
+    {
+      "name": "WBPRB notice 39: women SPRF Battalions and Women Police Stations",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179863414058188.pdf",
+      "date": "2026-12-30"
+    },
+    {
+      "name": "WBPRB notice 33: documents to keep ready",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179785104855542.pdf",
+      "date": "2026-12-21"
+    },
+    {
+      "name": "WBPRB notice 36: Archery added",
+      "url": "https://prb.wb.gov.in/uploads/recruitment/179811245361158.pdf",
+      "date": "2026-12-24"
+    },
+    {
+      "name": "WBPRB FAQ page",
+      "url": "https://prb.wb.gov.in/faq",
+      "date": ""
+    }
+  ],
+  "reviseOn": "2027-01-16",
+  "checkedOn": "2027-01-03",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

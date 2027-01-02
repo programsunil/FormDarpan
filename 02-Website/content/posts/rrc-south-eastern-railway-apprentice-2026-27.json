@@ -1,0 +1,749 @@
+{
+  "slug": "rrc-south-eastern-railway-apprentice-2026-27",
+  "type": "job",
+  "status": "draft",
+  "noExam": true,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "RRC SER Apprentice 2026-27: 3,565 Posts, Last Date 29 January",
+  "subtitle": "Act Apprentice training in South Eastern Railway, year 2026-27",
+  "shortTitle": "South Eastern Railway Apprentice 2026-27 (3,565 Posts)",
+  "org": "Railway Recruitment Cell (RRC), South Eastern Railway, Kolkata",
+  "advtNo": "SER/P-HQ/RRC/PERS/ACT APPRENTICES/2026-27",
+  "state": "all-india",
+  "quals": [
+    "iti"
+  ],
+  "exam": "rrc-ser-apprentice-2026",
+  "totalPosts": 3565,
+  "summary": "South Eastern Railway has 3,565 training seats for Act Apprentices in 34 workshops, sheds and depots. You need 10th with at least 50% marks and an ITI pass certificate in the same trade. Age is 15 to 24 years on 1 January 2027. There is no written exam; the merit list is made from the 10th marks. The online form is open until 29 January 2027, 23:59 hrs. This is training, not a permanent job.",
+  "dates": {
+    "applyStart": "2026-12-30",
+    "applyEnd": "2027-01-29",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Opening time of the form",
+      "text": "30 December 2026, 00:00 hrs (from the form website)"
+    },
+    {
+      "label": "Closing time of the form",
+      "text": "29 January 2027, 23:59 hrs"
+    },
+    {
+      "label": "The day on which age is counted",
+      "text": "1 January 2027"
+    },
+    {
+      "label": "Merit list and document verification",
+      "text": "The notice gives no date"
+    }
+  ],
+  "fees": [
+    {
+      "label": "All who are not in the line below",
+      "amount": "₹100"
+    },
+    {
+      "label": "SC, ST, PwBD and all women",
+      "amount": "₹0 (no fee)"
+    }
+  ],
+  "feeNote": "The fee is not returned. Payment is only online: debit card, credit card, internet banking, UPI or e-wallet. If there is a transaction charge, you pay it. If the payment page does not work, log in again and try once more. If you are free from the fee, you must upload the certificate for it in the format of the notice. The notice gives no separate last date for the fee, so finish form and fee before 23:59 hrs on 29 January 2027.",
+  "age": {
+    "asOn": "2027-01-01",
+    "maxOn": "",
+    "min": 15,
+    "max": 24,
+    "note": "On 1 January 2027 you must have completed 15 years and must not have completed 24 years. Upper age relaxation: SC and ST 5 years, OBC 3 years, PwBD 10 years. Ex-servicemen: the years of defence service, at most 10, plus 3 years, if they served at least 6 months without a break. Ex-servicemen who already took a civil government job as ex-servicemen do not get this. Age is taken only from the 10th certificate or the birth certificate. The notice writes no age relaxation for EWS."
+  },
+  "tables": [
+    {
+      "title": "You must be born between these dates (both included; worked out by us from the age rule)",
+      "head": [
+        "Category",
+        "From this date",
+        "To this date"
+      ],
+      "rows": [
+        [
+          "General (UR) and EWS",
+          "2 January 2003",
+          "1 January 2012"
+        ],
+        [
+          "OBC",
+          "2 January 2000",
+          "1 January 2012"
+        ],
+        [
+          "SC and ST",
+          "2 January 1998",
+          "1 January 2012"
+        ],
+        [
+          "PwBD (without adding another relaxation)",
+          "2 January 1993",
+          "1 January 2012"
+        ]
+      ]
+    },
+    {
+      "title": "How many seats in which unit (total rows as printed in the notice)",
+      "head": [
+        "No.",
+        "Unit",
+        "Total posts",
+        "General (UR)",
+        "OBC",
+        "SC",
+        "ST",
+        "PwBD (inside the total)",
+        "Ex-servicemen (inside the total)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Kharagpur Workshop",
+          "360",
+          "182",
+          "98",
+          "54",
+          "26",
+          "14",
+          "11"
+        ],
+        [
+          "2",
+          "Engineering Workshop, Sini",
+          "100",
+          "51",
+          "25",
+          "17",
+          "7",
+          "4",
+          "3"
+        ],
+        [
+          "3",
+          "Track Machine Workshop, Sini",
+          "7",
+          "4",
+          "2",
+          "1",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "4",
+          "Electrical (G), Adra",
+          "30",
+          "16",
+          "8",
+          "5",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "5",
+          "Carriage & Wagon Depot, Adra",
+          "65",
+          "33",
+          "18",
+          "9",
+          "5",
+          "3",
+          "2"
+        ],
+        [
+          "6",
+          "Diesel Loco Shed, BKSC",
+          "33",
+          "17",
+          "9",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "7",
+          "TRD Depot (Electrical), Adra",
+          "30",
+          "15",
+          "8",
+          "4",
+          "3",
+          "1",
+          "1"
+        ],
+        [
+          "8",
+          "Electric Loco Shed, BKSC",
+          "31",
+          "15",
+          "9",
+          "4",
+          "3",
+          "1",
+          "1"
+        ],
+        [
+          "9",
+          "SSE (Works), Adra",
+          "24",
+          "12",
+          "6",
+          "4",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "10",
+          "P. Way (Engineering), Adra",
+          "462",
+          "235",
+          "127",
+          "67",
+          "33",
+          "18",
+          "14"
+        ],
+        [
+          "11",
+          "Electrical (G), Chakradharpur",
+          "93",
+          "47",
+          "25",
+          "13",
+          "8",
+          "4",
+          "3"
+        ],
+        [
+          "12",
+          "Electric Traction Depot, Chakradharpur",
+          "30",
+          "15",
+          "8",
+          "4",
+          "3",
+          "1",
+          "1"
+        ],
+        [
+          "13",
+          "Carriage & Wagon Depot, Chakradharpur",
+          "65",
+          "35",
+          "16",
+          "9",
+          "5",
+          "3",
+          "2"
+        ],
+        [
+          "14",
+          "Electric Loco Shed, Tata",
+          "72",
+          "36",
+          "20",
+          "10",
+          "6",
+          "3",
+          "2"
+        ],
+        [
+          "15",
+          "SSE (Works), Chakradharpur",
+          "40",
+          "20",
+          "11",
+          "6",
+          "3",
+          "2",
+          "1"
+        ],
+        [
+          "16",
+          "Electric Loco Shed, Bondamunda",
+          "50",
+          "26",
+          "14",
+          "6",
+          "4",
+          "2",
+          "1"
+        ],
+        [
+          "17",
+          "Diesel Loco Shed, Bondamunda",
+          "51",
+          "27",
+          "14",
+          "7",
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "18",
+          "Electric Loco Shed, ROU",
+          "35",
+          "17",
+          "11",
+          "5",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "19",
+          "P. Way (Engineering), Chakradharpur",
+          "522",
+          "262",
+          "144",
+          "75",
+          "41",
+          "21",
+          "16"
+        ],
+        [
+          "20",
+          "Signal & Telecom Workshop, Kharagpur",
+          "90",
+          "45",
+          "25",
+          "13",
+          "7",
+          "4",
+          "3"
+        ],
+        [
+          "21",
+          "Track Machine Workshop, Kharagpur",
+          "120",
+          "59",
+          "33",
+          "19",
+          "9",
+          "5",
+          "4"
+        ],
+        [
+          "22",
+          "SSE (Works), Kharagpur",
+          "28",
+          "14",
+          "8",
+          "4",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "23",
+          "Carriage & Wagon Depot, Kharagpur",
+          "121",
+          "61",
+          "33",
+          "18",
+          "9",
+          "5",
+          "4"
+        ],
+        [
+          "24",
+          "Diesel Loco Shed, Kharagpur",
+          "50",
+          "27",
+          "13",
+          "7",
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "25",
+          "Electrical (G), Kharagpur",
+          "90",
+          "46",
+          "24",
+          "14",
+          "6",
+          "4",
+          "3"
+        ],
+        [
+          "26",
+          "TRD Depot (Electrical), Kharagpur",
+          "40",
+          "20",
+          "10",
+          "6",
+          "4",
+          "2",
+          "1"
+        ],
+        [
+          "27",
+          "EMU Shed (Electrical), TPKR",
+          "30",
+          "15",
+          "9",
+          "4",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "28",
+          "Electric Loco Shed, Santragachi",
+          "36",
+          "18",
+          "10",
+          "4",
+          "4",
+          "1",
+          "1"
+        ],
+        [
+          "29",
+          "P. Way (Engineering), Kharagpur",
+          "551",
+          "277",
+          "146",
+          "86",
+          "42",
+          "22",
+          "17"
+        ],
+        [
+          "30",
+          "Carriage & Wagon Depot, Ranchi",
+          "50",
+          "25",
+          "14",
+          "7",
+          "4",
+          "2",
+          "2"
+        ],
+        [
+          "31",
+          "Electrical (G), Ranchi",
+          "15",
+          "8",
+          "5",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "32",
+          "TRD Depot (Electrical), Ranchi",
+          "10",
+          "6",
+          "2",
+          "2",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "33",
+          "SSE (Works), Ranchi",
+          "24",
+          "12",
+          "6",
+          "4",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "34",
+          "P. Way (Engineering), Ranchi",
+          "210",
+          "105",
+          "59",
+          "30",
+          "16",
+          "8",
+          "6"
+        ],
+        [
+          "Total",
+          "",
+          "3,565",
+          "1,803",
+          "970",
+          "524",
+          "267",
+          "142",
+          "111"
+        ]
+      ]
+    },
+    {
+      "title": "How many seats in which trade, and in which unit (number of the unit in the table above: seats)",
+      "head": [
+        "Trade",
+        "Total posts",
+        "Unit: seats"
+      ],
+      "rows": [
+        [
+          "Fitter",
+          "997",
+          "29: 133, 10: 126, 19: 126, 1: 100, 23: 70, 34: 56, 21: 54, 5: 40, 13: 40, 30: 40, 2: 30, 17: 27, 14: 25, 26: 20, 16: 15, 24: 15, 7: 10, 8: 10, 12: 10, 20: 10, 28: 10, 18: 9, 27: 6, 3: 5, 6: 5, 32: 5"
+        ],
+        [
+          "Electrician",
+          "377",
+          "1: 80, 11: 34, 25: 30, 14: 22, 2: 20, 7: 20, 12: 20, 20: 20, 26: 20, 17: 16, 16: 15, 24: 15, 4: 12, 28: 10, 8: 9, 31: 9, 6: 6, 18: 6, 27: 6, 32: 5, 3: 2"
+        ],
+        [
+          "Welder (Gas & Electric)",
+          "294",
+          "1: 70, 23: 40, 2: 30, 5: 20, 13: 20, 14: 15, 15: 15, 21: 11, 6: 10, 16: 10, 27: 10, 30: 10, 8: 8, 28: 8, 18: 7, 20: 4, 24: 4, 17: 2"
+        ],
+        [
+          "Painter (General)",
+          "211",
+          "10: 42, 29: 38, 19: 36, 1: 18, 22: 14, 34: 14, 15: 13, 9: 12, 33: 12, 5: 2, 17: 2, 18: 2, 20: 2, 23: 2, 13: 1, 24: 1"
+        ],
+        [
+          "Carpenter",
+          "181",
+          "29: 38, 19: 36, 10: 28, 22: 14, 34: 14, 9: 12, 15: 12, 33: 12, 23: 7, 17: 4, 5: 2, 13: 1, 24: 1"
+        ],
+        [
+          "Structural Welder",
+          "174",
+          "29: 57, 19: 54, 10: 42, 34: 21"
+        ],
+        [
+          "Advance Welder",
+          "130",
+          "10: 42, 29: 38, 19: 36, 34: 14"
+        ],
+        [
+          "Mechanic Machine Tool Maintenance (MMTM)",
+          "126",
+          "29: 38, 19: 36, 10: 28, 34: 14, 2: 5, 18: 5"
+        ],
+        [
+          "Machinist Grinder",
+          "116",
+          "29: 38, 19: 36, 10: 28, 34: 14"
+        ],
+        [
+          "Mason",
+          "116",
+          "29: 38, 19: 36, 10: 28, 34: 14"
+        ],
+        [
+          "Surveyor",
+          "116",
+          "29: 38, 19: 36, 10: 28, 34: 14"
+        ],
+        [
+          "Quality Assurance Assistant",
+          "116",
+          "29: 38, 19: 36, 10: 28, 34: 14"
+        ],
+        [
+          "Gas Cutter",
+          "116",
+          "29: 38, 19: 36, 10: 28, 34: 14"
+        ],
+        [
+          "Mechanic (Diesel)",
+          "94",
+          "1: 33, 21: 25, 24: 13, 6: 12, 11: 4, 25: 4, 4: 2, 31: 1"
+        ],
+        [
+          "Machinist",
+          "75",
+          "1: 27, 14: 10, 16: 10, 27: 8, 28: 8, 2: 5, 8: 4, 5: 1, 13: 1, 23: 1"
+        ],
+        [
+          "Electronics Mechanic (printed as \"Electronics & Mechanic\")",
+          "60",
+          "20: 30, 21: 30"
+        ],
+        [
+          "Draughtsman (Civil)",
+          "58",
+          "29: 19, 19: 18, 10: 14, 34: 7"
+        ],
+        [
+          "Refrigerator & AC Mechanic",
+          "47",
+          "11: 15, 25: 14, 1: 10, 4: 5, 31: 3"
+        ],
+        [
+          "Wireman",
+          "41",
+          "11: 20, 25: 15, 4: 4, 31: 2"
+        ],
+        [
+          "Turner",
+          "39",
+          "1: 22, 18: 6, 2: 5, 20: 4, 13: 1, 23: 1"
+        ],
+        [
+          "Lineman",
+          "28",
+          "25: 15, 11: 10, 4: 3"
+        ],
+        [
+          "Electrical Winder",
+          "26",
+          "25: 12, 11: 10, 4: 4"
+        ],
+        [
+          "Forger & Heat Treater",
+          "15",
+          "20: 10, 2: 5"
+        ],
+        [
+          "Hammer Man",
+          "10",
+          "20: 10"
+        ],
+        [
+          "Trimmer",
+          "1",
+          "13: 1"
+        ],
+        [
+          "Cable Jointer / Crane Operator",
+          "1",
+          "24: 1"
+        ],
+        [
+          "Total",
+          "3,565",
+          ""
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "There is no written exam. The notice does not mention an interview either.",
+    "A merit list is made for each trade from the percentage of marks in 10th. ITI marks are not counted for it.",
+    "For the merit the marks of all 10th subjects are counted, not only the best subjects.",
+    "If two people have the same marks, the older one is placed first. If the date of birth is also the same, the one who passed 10th earlier.",
+    "For document verification 1.5 times as many people are called as there are seats. So a call is not yet a seat.",
+    "The final list is made for each trade and category, with as many names as there are seats.",
+    "After that the original papers are checked and you must be found fit in the medical.",
+    "The unit is given by merit and free seats in your category. Your three choices are looked at, but you have no claim to a certain unit."
+  ],
+  "howTo": [
+    "Open rrcser.co.in and go to \"Notice\". Press \"Link for online application for Act Apprentices for the year 2026-27\". The form opens on the website iroams.com.",
+    "Check that the page shows \"Notice No. SER/P-HQ/RRC/PERS/ACT APPRENTICES/2026-27\", then press \"Apply\" and \"Register\".",
+    "Write your name and date of birth exactly as in the 10th certificate.",
+    "Choose your category (SC, ST, OBC) and disability, if you have one, and upload the certificate in the format of the notice.",
+    "Choose the trade of your ITI and up to 3 units in the order you like. First see in the table above which units have seats in your trade. If you choose no unit, you can be given any seat that is left.",
+    "Upload a clear colour photo, not older than 3 months, without cap or sunglasses, as JPG or JPEG. Keep 3 to 4 copies of the same photo. Upload your full signature too, also as JPG or JPEG. A form without a signature is rejected.",
+    "The notice does not give the file size of photo and signature. It says that the size is written in the form.",
+    "Pay the fee if it applies to you. Incomplete forms can be rejected.",
+    "Take a print after the form is sent. You have to bring it to document verification.",
+    "Keep the same mobile number and email working until the end of the selection. All calls come there. If you have trouble, use the \"Help Desk\" button of the form."
+  ],
+  "documents": [
+    "10th certificate and mark sheet, or birth certificate for the date of birth",
+    "ITI pass certificate from NCVT or SCVT in the trade in which you want the training",
+    "Colour photo not older than 3 months, and full signature",
+    "SC or ST: caste certificate (Annexure I of the formats, page 13 of the PDF)",
+    "OBC: certificate in the format for posts under the Government of India, which also says that your community is an OBC of the Government of India and that you are not in the Creamy Layer (Annexure II, page 14), and the declaration (Annexure IIA, page 15)",
+    "PwBD: disability certificate in the format that fits you (Annexure III, IV or V, pages 16 to 18)",
+    "Ex-servicemen quota: discharge certificate. Children of soldiers: discharge or serving certificate of the parent, at document verification",
+    "For document verification: print of the form and all original papers",
+    "Medical certificate in the format on pages 11 and 12 of the PDF, signed by a Gazetted government doctor, not below Assistant Surgeon"
+  ],
+  "body": "## Understand this first\n- This is training under the Apprentices Act, 1961. Para 6.1 of the notice says that the training does not by itself give any right to a railway job.\n- The notice names one benefit: 20% of the notified vacancies in the former Group D posts (Grade Pay ₹1,800) are filled by giving preference to people who completed this training in the railways and hold the National Apprenticeship Certificate. They must still pass the written exam of that recruitment and be found suitable.\n- The notice does not say how long the training is, or how many rupees the stipend is. It only says that the stipend follows the rules.\n- The total of 3,565 is not printed in the notice. We added up the totals of all 34 units.\n\n## Qualification\n- 10th pass (10+2 system) from a recognised board with at least 50% marks in total. For these 50% the additional subjects are not counted.\n- And an ITI pass certificate from NCVT or SCVT in the same trade in which you want the training.\n- The 50% condition is written for the 10th. The notice writes no minimum percentage for the ITI.\n- The notice does not give a day by which you must have passed.\n\n## Who cannot apply\n- People who had completed 24 years on 1 January 2027, if they have no age relaxation.\n- People who had not completed 15 years on 1 January 2027.\n- People with less than 50% in 10th. The notice writes no relaxation of this for any category.\n- People without an ITI pass certificate, or with an ITI in a trade that is not in the table.\n- People who are not Indian nationals.\n\nIf it is found later that your details do not fit the conditions, your training is ended at once.\n\n## People from other states\n- The notice writes no condition of residence. Indian nationals of every state can apply.\n\n## EWS: read this with care\n- The notice has no seats for EWS in any unit. It also writes no age relaxation and no free form for EWS. Only the format of an EWS certificate is attached (page 19).\n- A format for the fee waiver of the Economically Backward Class is attached too (page 20). But para 3 names only SC, ST, PwBD and women as free from the fee. If you think you are free from it, ask the Help Desk first.\n\n## Reservation\n- Empty OBC seats go to General. Empty SC seats go to ST, and empty ST seats to SC. What is still empty goes to General.\n- PwBD and ex-servicemen seats are inside the total. They are not added on top.\n- In the ex-servicemen quota, children of ex-servicemen and of serving soldiers can also be taken. The notice gives an order for this, with children of dead or disabled ex-servicemen named first.\n\n## PwBD\n- The disability must be at least 40%. For hearing it must be 60 decibels or more in the better ear.\n- The table on page 10 of the notice says which disability is accepted in which of 9 trades: Fitter, Welder, Electrician, Carpenter, Diesel Mechanic, Machinist, Painter, Turner and Refrigerator & AC Mechanic.\n- The notice is not clear about low vision. One sentence says that the seats are not suitable for it. But the table names low vision (LV) for some trades. Ask the Help Desk before you apply.\n- It is also not clear about other disabilities. One sentence allows only locomotor disability (arms, legs, movement), cerebral palsy and hearing. But the table also names others, for example acid attack, autism and learning disabilities. Ask about this too.\n\n## What the medical looks at\n- Height at least 137 cm, weight at least 25.4 kg and chest expansion at least 3.8 cm. Even if you fall short, you can be taken if a Gazetted government doctor gives in writing that you are fit for that trade.\n- Blood pressure must not be above 140/85, and the upper number must not be below 100.\n- The medical format says that a hearing aid is not allowed. People with sight in one eye cannot be taken in 17 trades. Of our list this is Surveyor.\n- These are not all the points. Read pages 11 and 12 of the PDF, for example about sugar in the urine, hernia and skin.\n\n## About the tables\n- The names BKSC, ROU and TPKR are printed like this in the notice. It does not explain them. TRD is not explained either. SSE (Works) means Senior Section Engineer (Works). EMU means Electric Multiple Units.\n- \"Painter\", \"Painter (G)\" and \"Painter (General)\" are counted together by us. So are \"Welder\" and \"Welder (G&E)\", and \"Forger & Heat Treater\" and \"Black Smith/Forger & Heat Treater\".\n- In two units the numbers of the notice itself differ by 1. Electric Loco Shed, ROU: the total row says 1 ST seat, but its trades show 2. P. Way, Kharagpur: the total row says 42 ST seats, but its trades show 43. We have taken the printed total rows. So the four categories together come to 3,564 and not 3,565.\n\n## Beware of cheats\n- The railway says that selection is only by merit and that it has no coaching or help centre for it. Do not pay anybody who promises a seat.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: form of South Eastern Railway 2026-27",
+      "url": "https://iroams.com/RRCSER27/applicationIndex",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Official notice, English (PDF, 20 pages)",
+      "url": "https://rrcser.co.in/pdf/Notification%20for%20Act%20Apprentices%202026-27%20SER.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "RRC South Eastern Railway: notices",
+      "url": "https://www.rrcser.co.in/notice.html",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will I get a railway job after the training?",
+      "a": "The notice makes no promise of this. People who complete the training and hold the National Apprenticeship Certificate get preference in 20% of the notified vacancies of the former Group D posts. They must still pass the written exam."
+    },
+    {
+      "q": "Is there an exam?",
+      "a": "No written exam is named. The merit list is made from your 10th marks in all subjects. After that come document verification and the medical."
+    },
+    {
+      "q": "I have 48% in 10th and 80% in ITI. Can I apply?",
+      "a": "No. You need at least 50% in 10th, without the additional subjects. ITI marks do not make up for it."
+    },
+    {
+      "q": "Do I get the unit that I choose?",
+      "a": "Not always. You can give three choices. The unit is given by merit and by the free seats in your category."
+    },
+    {
+      "q": "Is there reservation for EWS?",
+      "a": "The tables of seats have only General, OBC, SC and ST. No EWS seats are shown."
+    },
+    {
+      "q": "I am called for document verification. Is my seat sure?",
+      "a": "No. 1.5 times as many people are called as there are seats."
+    }
+  ],
+  "sources": [
+    {
+      "name": "RRC South Eastern Railway notice SER/P-HQ/RRC/PERS/ACT APPRENTICES/2026-27",
+      "url": "https://rrcser.co.in/pdf/Notification%20for%20Act%20Apprentices%202026-27%20SER.pdf",
+      "date": "2026-12-30"
+    },
+    {
+      "name": "RRC South Eastern Railway: page \"Notice\"",
+      "url": "https://www.rrcser.co.in/notice.html",
+      "date": ""
+    },
+    {
+      "name": "Form website of South Eastern Railway",
+      "url": "https://iroams.com/RRCSER27/applicationIndex",
+      "date": ""
+    }
+  ],
+  "reviseOn": "",
+  "checkedOn": "2027-01-03",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

@@ -1,0 +1,521 @@
+{
+  "slug": "kptcl-junior-station-attendant-powerman-2026",
+  "type": "job",
+  "status": "draft",
+  "noExam": true,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "KPTCL Station Attendant, Powerman 2026: 1,375 Posts, Last Date 31 Jan",
+  "subtitle": "10th pass jobs in KPTCL and the electricity supply companies of Karnataka, chosen by 10th marks and a physical test",
+  "shortTitle": "KPTCL Junior Powerman 2026 (1,375 Posts)",
+  "org": "Karnataka Power Transmission Corporation Limited (KPTCL) and electricity supply companies (ESCOMs)",
+  "advtNo": "KPTCL/B16/65753/2025-26 (NKK) and (KK)",
+  "state": "karnataka",
+  "quals": [
+    "10th"
+  ],
+  "exam": "kptcl-jsa-jpm-2026",
+  "totalPosts": 1375,
+  "summary": "KPTCL and the electricity supply companies of Karnataka fill 1,375 posts: 249 Junior Station Attendants and 1,126 Junior Powermen. You need a 10th pass from a school in Karnataka and must read and write Kannada. There is no written exam. People are chosen by 10th marks, after a physical test with climbing an 8 metre electric pole. There are two notices: 868 posts for Non-Kalyana Karnataka and 507 posts for Kalyana Karnataka. The form is open until 31 January 2027.",
+  "dates": {
+    "applyStart": "2027-01-01",
+    "applyEnd": "2027-01-31",
+    "lateEnd": "",
+    "feeEnd": "2027-02-01",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "The day on which age is counted",
+      "text": "31 January 2027, the last date of the form"
+    },
+    {
+      "label": "The day by which you must have passed 10th and hold the marks card",
+      "text": "31 January 2027"
+    },
+    {
+      "label": "Physical test (endurance test) and check of papers",
+      "text": "Both on the same day. The notices give no date yet. It will come on the websites of KPTCL and the companies"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General, Category 1, 2A, 2B, 3A and 3B",
+      "amount": "Rs 590 (Rs 500 + Rs 90 GST)"
+    },
+    {
+      "label": "SC and ST",
+      "amount": "Rs 354 (Rs 300 + Rs 54 GST)"
+    },
+    {
+      "label": "People with disability",
+      "amount": "No fee"
+    }
+  ],
+  "feeNote": "You pay a separate fee for each post. People of Kalyana Karnataka who also apply for the Non-Kalyana Karnataka posts pay a separate fee for that too. Pay online by UPI, card or internet banking until 1 February 2027. UPI has no extra charge; cards and internet banking do. The fee is never paid back. A form without the fee is rejected.",
+  "age": {
+    "asOn": "2027-01-31",
+    "maxOn": "",
+    "min": 18,
+    "max": 40,
+    "note": "Counted on the last date of the form, 31 January 2027. Upper limit: General 40 years, Category 2A, 2B, 3A and 3B 43 years, SC, ST and Category 1 45 years. These numbers already include 5 extra years that the Karnataka government gave once by its order of 29 January 2026. More relaxation: people with disability 10 years; widows who have not married again 10 years, with a certificate; ex-servicemen the years of service plus 3, but not above 60 years of age; village electricity representatives (GVP, micro feeder franchise) of the supply companies the years of their service, at most 10. The GVP relaxation does not count if you apply to KPTCL itself."
+  },
+  "tables": [
+    {
+      "title": "The two notices side by side",
+      "head": [
+        "Point",
+        "Non-Kalyana Karnataka (NKK)",
+        "Kalyana Karnataka (KK)"
+      ],
+      "rows": [
+        [
+          "Name of the posts",
+          "Residual cadre",
+          "Local cadre, Article 371-J of the Constitution"
+        ],
+        [
+          "Posts",
+          "868",
+          "507"
+        ],
+        [
+          "Junior Station Attendant",
+          "197 (176 + 21 backlog), only in KPTCL",
+          "52 (50 + 2 backlog), only in KPTCL"
+        ],
+        [
+          "Junior Powerman",
+          "671: 9 backlog in KPTCL and 662 in the supply companies",
+          "455: 14 in KPTCL and 441 in the supply companies"
+        ],
+        [
+          "Companies",
+          "KPTCL, BESCOM, CESC, MESCOM, HESCOM, GESCOM",
+          "KPTCL, BESCOM, GESCOM"
+        ],
+        [
+          "Who can apply",
+          "The notice writes no condition about the region you come from. People of Kalyana Karnataka can apply too, with a separate fee",
+          "Local persons of Kalyana Karnataka under Article 371-J"
+        ],
+        [
+          "Special certificate",
+          "None for the region",
+          "Eligibility certificate in the fixed format from the Assistant Commissioner of your sub-division. Without the original you are not considered under this reservation"
+        ],
+        [
+          "What to know",
+          "A person of Kalyana Karnataka who takes an NKK post cannot claim Article 371-J reservation benefits during the service",
+          "People chosen under Article 371-J are appointed only to the posts of the Kalyana Karnataka region"
+        ],
+        [
+          "10th, Kannada, age, fee, dates, physical test",
+          "Same",
+          "Same"
+        ]
+      ]
+    },
+    {
+      "title": "Non-Kalyana Karnataka: 868 posts by company and category. We added regular and backlog posts together",
+      "head": [
+        "Post and company",
+        "Total",
+        "SC",
+        "ST",
+        "General",
+        "Category 1",
+        "2A",
+        "2B",
+        "3A",
+        "3B"
+      ],
+      "rows": [
+        [
+          "Junior Station Attendant, KPTCL",
+          "197",
+          "31",
+          "7",
+          "96",
+          "7",
+          "30",
+          "8",
+          "8",
+          "10"
+        ],
+        [
+          "Junior Powerman, KPTCL",
+          "9",
+          "1",
+          "1",
+          "2",
+          "1",
+          "1",
+          "3",
+          "0",
+          "0"
+        ],
+        [
+          "Junior Powerman, BESCOM (Bengaluru)",
+          "306",
+          "46",
+          "11",
+          "149",
+          "13",
+          "46",
+          "13",
+          "12",
+          "16"
+        ],
+        [
+          "Junior Powerman, CESC (Chamundeshwari, Mysuru)",
+          "116",
+          "18",
+          "4",
+          "56",
+          "5",
+          "17",
+          "5",
+          "5",
+          "6"
+        ],
+        [
+          "Junior Powerman, MESCOM (Mangaluru)",
+          "179",
+          "28",
+          "7",
+          "86",
+          "7",
+          "27",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "Junior Powerman, HESCOM (Hubballi)",
+          "57",
+          "10",
+          "3",
+          "26",
+          "2",
+          "9",
+          "2",
+          "2",
+          "3"
+        ],
+        [
+          "Junior Powerman, GESCOM (Kalaburagi)",
+          "4",
+          "0",
+          "0",
+          "1",
+          "0",
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Total",
+          "868",
+          "134",
+          "33",
+          "416",
+          "35",
+          "133",
+          "38",
+          "35",
+          "44"
+        ]
+      ]
+    },
+    {
+      "title": "Kalyana Karnataka: 507 posts by company and category. We added regular and backlog posts together",
+      "head": [
+        "Post and company",
+        "Total",
+        "SC",
+        "ST",
+        "General",
+        "Category 1",
+        "2A",
+        "2B",
+        "3A",
+        "3B"
+      ],
+      "rows": [
+        [
+          "Junior Station Attendant, KPTCL",
+          "52",
+          "8",
+          "1",
+          "26",
+          "2",
+          "9",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "Junior Powerman, KPTCL",
+          "14",
+          "2",
+          "1",
+          "7",
+          "1",
+          "2",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "Junior Powerman, BESCOM (Bengaluru)",
+          "54",
+          "9",
+          "2",
+          "27",
+          "2",
+          "8",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "Junior Powerman, GESCOM (Kalaburagi)",
+          "387",
+          "63",
+          "12",
+          "189",
+          "16",
+          "57",
+          "15",
+          "16",
+          "19"
+        ],
+        [
+          "Total",
+          "507",
+          "82",
+          "16",
+          "249",
+          "21",
+          "76",
+          "20",
+          "20",
+          "23"
+        ]
+      ]
+    },
+    {
+      "title": "Physical test: what you have to do",
+      "head": [
+        "Event",
+        "Standard",
+        "Must you pass it?"
+      ],
+      "rows": [
+        [
+          "Climb up and down an electric pole",
+          "8 metres high",
+          "Yes, always"
+        ],
+        [
+          "100 metre run",
+          "14 seconds",
+          "At least two of these four"
+        ],
+        [
+          "Skipping",
+          "50 times in one minute",
+          "At least two of these four"
+        ],
+        [
+          "Shot put (12 pounds)",
+          "8 metres, 3 chances",
+          "At least two of these four"
+        ],
+        [
+          "800 metre run",
+          "3 minutes",
+          "At least two of these four"
+        ]
+      ]
+    },
+    {
+      "title": "Pay",
+      "head": [
+        "Time",
+        "Pay"
+      ],
+      "rows": [
+        [
+          "Training, year 1",
+          "Rs 17,000 a month"
+        ],
+        [
+          "Training, year 2",
+          "Rs 19,000 a month"
+        ],
+        [
+          "Training, year 3",
+          "Rs 21,000 a month"
+        ],
+        [
+          "After the training: 2 years of probation",
+          "Pay scale Rs 28,550 to Rs 63,000"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "There is no written exam in the notices, and they do not name an interview.",
+    "First, people are called for the physical test by their 10th marks, in the ratio 1:5. That means five people for one post.",
+    "The original papers are checked on the day of the physical test. If you do not show them, you may not take part in the test.",
+    "In the physical test you must climb up and down the pole and pass at least two of the other four events. The test gives no marks; you only have to pass it.",
+    "Among those who pass, the percentage in 10th decides, with the reservation rules of Karnataka.",
+    "The test is held in the area of the company to which you applied. A change of centre is not allowed. You pay your own travel.",
+    "If you apply for both NKK and KK posts, you take the physical test only once. The result counts for both.",
+    "The rules for the same percentage are not written in the notices."
+  ],
+  "howTo": [
+    "Decide first: which post, which company, and NKK or KK. For Junior Powerman you can choose only one company, KPTCL or one supply company. Junior Station Attendant is only in KPTCL. If you apply for both KK and NKK posts, the form asks for the company separately for each.",
+    "Keep your 10th marks card, caste and other certificates and Aadhaar card ready. The form asks for the RD number printed on the caste certificate and on the Kalyana Karnataka certificate. So you need these papers before you fill in the form.",
+    "Open the 2026 form of KPTCL (link below). The websites of BESCOM, CESC, HESCOM and GESCOM lead to the same form. Form by post or by hand is not accepted.",
+    "Step 1: Enter your mobile number and the OTP. Use one mobile number only and only your own Aadhaar number.",
+    "Fill in the details. In the same form you can also ask for the second post, and for KK and NKK posts. You do not need another form for that.",
+    "If your 10th has a CGPA, change it into a percentage by the rule of your board.",
+    "Mark every reservation that you want to claim. A reservation that is not marked in the form is not counted later, even if you have the certificate.",
+    "Read the preview slowly. After \"SUBMIT\" nothing can be changed. Each post gets its own Application ID. Write it down.",
+    "Step 2: Upload your photo and signature as JPEG, each not above 100 KB. People with disability also upload the certificate as PDF, not above 500 KB. The photo and signature of another person lead to rejection.",
+    "Step 3: Pay the fee for each Application ID by 1 February 2027. If the money left your account but no receipt came, do not pay again. Look at the payment status (Step 4) after 24 hours.",
+    "Step 5: Print the form. You need it at the physical test."
+  ],
+  "documents": [
+    "10th (SSLC, CBSE or ICSE) marks card",
+    "Aadhaar card",
+    "Printed form",
+    "Medical fitness certificate for physical strength from a government district medical officer. You show it at the physical test",
+    "SC and ST: caste certificate in Form D. Category 1: Form E",
+    "Category 2A, 2B, 3A and 3B: certificate in Form F. It is valid for 5 years and must be valid on 31 January 2027. A certificate made after this date is rejected",
+    "Kalyana Karnataka posts: Article 371-J eligibility certificate from the Assistant Commissioner",
+    "Rural reservation: Form 2 for classes 1 to 10 in a rural area, signed by the head of the school and the Block Education Officer. General category people also need Form 1 (not in the Creamy Layer) from the Tahsildar",
+    "Kannada medium reservation: certificate of the school for classes 1 to 10 in Kannada medium",
+    "Ex-servicemen: discharge certificate",
+    "Project displaced families: certificate from the Tahsildar, made by the last date",
+    "Acid attack victims: disability certificate (40% or more), confirmation of the medical officer and a recent medical report",
+    "Transgender persons: certificate of the District Magistrate under the 2020 rules",
+    "Sports achievers: certificate of the authority named in the government order of 3 October 2026. Only people who have lived in Karnataka for at least 10 years and played for Karnataka count",
+    "People in government, KPTCL or company service: no objection certificate, taken before applying",
+    "Self-attested copies of all original papers"
+  ],
+  "body": "## Understand this first\n- KPTCL brought out two notices on the same day, 15 December 2026. Both are for the same two posts. The work, study, age, fee and physical test are the same. The difference is the region.\n- The total of 1,375 is not printed anywhere. We added 868 (NKK) and 507 (KK).\n- KPTCL writes that the number of posts can change if it must. It can also cancel the recruitment at any stage.\n- The notices are only in Kannada. We translated them by meaning.\n\n## NKK or KK: which one is for you?\n- KK means Kalyana Karnataka. Article 371-J of the Constitution gives local persons of this region their own share of posts. The notice uses the older name Hyderabad-Karnataka too.\n- You are a local person for these posts only if you have the eligibility certificate of the Assistant Commissioner of your sub-division in the fixed format. The notice does not list the districts. Ask that office if you are not sure.\n- If you do not have this certificate, apply for the NKK posts.\n- If you have it, you can apply for KK posts, for NKK posts, or for both. For NKK you pay a separate fee.\n- Think before you take an NKK post with a KK certificate. Later in the service you cannot claim the reservation benefits of Article 371-J.\n\n## Who cannot apply\n- People who passed 10th from a school outside Karnataka. Only SSLC, or 10th of CBSE or ICSE, from a school in Karnataka counts.\n- People who passed 10th as an external student, from an open school or open university, or by a bridge course.\n- People with some other study that is called equal to 10th.\n- People who wrote the 10th exam and are waiting for the result on 31 January 2027.\n- People who cannot read and write Kannada.\n- People who are not citizens of India.\n- People with a disability other than that of acid attack victims. For these two posts the government has named only acid attack victims.\n- People in government or company service who apply without the permission of their office.\n- People found guilty of a crime or barred by a Public Service Commission. KPTCL can look at such a case and decide.\n\n## People of other states\n- The notices do not ask for a residence certificate of Karnataka for the NKK posts. But the 10th must be from a school in Karnataka, and you must know Kannada. So most people who went to school in another state cannot apply.\n\n## Women\n- Women can apply, but no posts are kept for them. By a government order of 2015 the usual share for women does not hold for these two posts.\n- The notices give no easier standard for women in the physical test.\n\n## The work is hard\n- Junior Station Attendant: climbing towers and poles, digging pits, carrying poles and material, cleaning the station and yard, cutting grass, and helping the shift staff.\n- Junior Powerman: putting up poles, digging pits, checking lines, climbing poles for repair, finding faults and helping with fuse and breakdown calls.\n- Both work in shifts where needed.\n- Good eyesight and a strong body are needed. The notices give no numbers for height, weight or eyesight.\n- If you are hurt in the physical test, KPTCL and the companies do not pay for treatment. You take part at your own risk.\n\n## Posting and training\n- In KPTCL you can be posted in any office in the state. In a supply company you are posted in the area of that company.\n- The first 3 years are training with a fixed amount. There are no other allowances in this time. Then come 2 years of probation in the pay scale.\n- People who are chosen do not get free electricity.\n\n## Traps\n- Old form: BESCOM and GESCOM still show a link for the same posts from 2024 on their websites. The address of the new form begins with kptcl.karnataka.gov.in/nemaka. The form must say \"KPTCL/B16/65753/2025-26\".\n- More than one form for the same post: only the last correct one counts, and the other fees are lost. The instructions also say that you cannot send another form after you have paid. So fill it in right the first time.\n- If you do not show the original paper for a reservation, you lose that reservation. Then you are counted only as General, and only if you meet the General conditions. Certificates in any other format than the fixed one are rejected.\n- SC posts are divided into the groups A, B and C. In the form you choose your own group.\n- In the form you declare that no criminal case and no disciplinary action is open against you. A false statement can cost you the job.\n- Backlog posts: you do not need a separate form for them.\n- Balija and the sub-castes named with it in the notice must claim 3A for jobs. A 2A certificate made for study is not accepted.\n- Ex-servicemen: service in BSF, BRO, CRPF, ITBP, SSB, CISF, CAPF, KSRP or other police forces does not count for the ex-servicemen seats.\n- Many backlog posts are kept for acid attack victims. If no such person is found, the backlog post goes to another person of the same category. A regular post of this kind is kept for the next recruitment.\n- In the CESC table of the NKK notice two row totals do not match their own numbers (ex-servicemen and disability). The total of 100 posts is right. We used only the category totals.\n\n## If you want to ask\n- KPTCL: 080-22211527, extension 3872. BESCOM: 080-22258788. CESC: 0821-2343384. MESCOM: 0824-2885759. HESCOM: 0836-2223865 and 0836-2223867. GESCOM: 08472-256647 and 08472-239004.\n- Time: 10:30 am to 5:00 pm.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: KPTCL form 2026",
+      "url": "https://kptcl.karnataka.gov.in/nemaka/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Non-Kalyana Karnataka notice, 868 posts, Kannada (PDF, 18 pages)",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1797335586.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Kalyana Karnataka notice, 507 posts, Kannada (PDF, 15 pages)",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1797337434.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "How to fill in the form, Kannada with pictures (PDF, 38 pages)",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1798781006.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Certificate formats (PDF, 33 pages)",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1797335836.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "KPTCL page Recruitment 2026",
+      "url": "https://kptcl.karnataka.gov.in/696/%E0%B2%A8%E0%B3%87%E0%B2%AE%E0%B2%95%E0%B2%BE%E0%B2%A4%E0%B2%BF-2026/kn",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "KPTCL website",
+      "url": "https://kptcl.karnataka.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "I live in Kalyana Karnataka. Should I apply for KK or NKK posts?",
+      "a": "With the Article 371-J eligibility certificate you can apply for KK posts. You can also apply for NKK posts with a separate fee. One physical test counts for both. If you take an NKK post, you cannot claim the reservation benefits of Article 371-J later in the service."
+    },
+    {
+      "q": "I passed 10th in another state. Can I apply?",
+      "a": "No. Only people who passed SSLC, or 10th of CBSE or ICSE, from a school in Karnataka can apply. Open school and external 10th are not accepted either."
+    },
+    {
+      "q": "Is there a written exam?",
+      "a": "The notices name no written exam. People are called by their 10th marks, five for one post. They must pass the physical test. Then the 10th percentage and the reservation rules decide."
+    },
+    {
+      "q": "Can I apply for both Junior Station Attendant and Junior Powerman?",
+      "a": "Yes, in the same form. You pay the fee for each post separately. Station Attendant posts are only in KPTCL. For Powerman you can choose only one company."
+    },
+    {
+      "q": "Can I correct the form after sending it?",
+      "a": "No. The notices give no time for corrections. After you press \"SUBMIT\" nothing can be changed. So check the preview before you send it."
+    },
+    {
+      "q": "When is the physical test?",
+      "a": "The notices give no date. The likely date and the centres will come on the websites of KPTCL and the companies."
+    }
+  ],
+  "sources": [
+    {
+      "name": "KPTCL notice, Non-Kalyana Karnataka posts (NKK)",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1797335586.pdf",
+      "date": "2026-12-15"
+    },
+    {
+      "name": "KPTCL notice, Kalyana Karnataka posts (KK)",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1797337434.pdf",
+      "date": "2026-12-15"
+    },
+    {
+      "name": "KPTCL instructions for the online form",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1798781006.pdf",
+      "date": ""
+    },
+    {
+      "name": "KPTCL certificate formats",
+      "url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1797335836.pdf",
+      "date": ""
+    },
+    {
+      "name": "KPTCL online form, first page",
+      "url": "https://kptcl.karnataka.gov.in/nemaka/",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2027-01-03",
+  "reviseOn": "2027-02-02",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

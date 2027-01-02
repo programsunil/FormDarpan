@@ -1,0 +1,915 @@
+{
+  "slug": "punjab-master-cadre-teacher-2026",
+  "type": "job",
+  "status": "draft",
+  "noExam": false,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "Punjab Master Cadre Teacher 2026: 3,875 Posts, Last Date 10 February",
+  "subtitle": "Teachers for 10 subjects in the government schools of Punjab, with graduation, B.Ed and PSTET-2",
+  "shortTitle": "Punjab Master Cadre 2026 (3,875 Posts)",
+  "org": "Education Recruitment Directorate, Punjab",
+  "advtNo": "E-1267235/2026",
+  "state": "punjab",
+  "quals": [
+    "graduate",
+    "bed"
+  ],
+  "exam": "punjab-master-cadre-2026",
+  "totalPosts": 3875,
+  "summary": "Punjab fills 3,875 new (\"Fresh\") posts of Master Cadre teachers in 10 subjects. The form is open from 11 January to 10 February 2027; the fee has the same last date. You need graduation with 55%, B.Ed with your subject (for Physical Education other courses count) and a pass in PSTET-2. Without Punjabi passed at Class 10 level you cannot be taken. There is a written test of 150 marks and a Punjabi paper that you must pass. Reservation is only for permanent residents of Punjab.",
+  "dates": {
+    "applyStart": "2027-01-11",
+    "applyEnd": "2027-02-10",
+    "lateEnd": "",
+    "feeEnd": "2027-02-10",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Day for counting age",
+      "text": "1 January 2026"
+    },
+    {
+      "label": "Last day for having your study complete and the certificates issued",
+      "text": "10 February 2027, the last date of the form"
+    },
+    {
+      "label": "EWS certificate",
+      "text": "Issued in 2026-27, for the income of 2025-26"
+    },
+    {
+      "label": "Written test",
+      "text": "The notices do not give a date"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General and all other categories (BC, EWS and others)",
+      "amount": "Rs 2,000"
+    },
+    {
+      "label": "SC and ST",
+      "amount": "Rs 1,000"
+    },
+    {
+      "label": "Ex-servicemen, for themselves",
+      "amount": "No fee"
+    },
+    {
+      "label": "People with disability who live in Punjab",
+      "amount": "The fee of their own category"
+    }
+  ],
+  "feeNote": "The fee is paid online. Nobody except ex-servicemen themselves is free of it; the notices name no relief for women. Dependants of ex-servicemen pay the normal fee. Ex-servicemen who left the service early or at their own request do not get the relief. A person who takes the relief with false facts is barred from all recruitments of this office for the next three years.",
+  "age": {
+    "asOn": "2026-01-01",
+    "maxOn": "",
+    "min": 18,
+    "max": 37,
+    "note": "Basic rule: 18 to 37 years on 1 January 2026. But by a decision of the cabinet of 17 December 2026, people of all categories get 5 years more on the upper limit, this one time. Worked out by us, that makes 42 years for a General person. The usual rules are: SC and BC of Punjab 5 years more; people with disability who live in Punjab 10 years more; government employees of Punjab, other states and the centre up to 45 years; widows and divorced women of Punjab up to 40 years; ex-servicemen of Punjab take away their years in the forces, and the rest may be up to 3 years above the limit. You can use only one of these usual rules, the one that helps you most. The notices do not say clearly if the 5 years for all are added to it. If your form depends on this, ask the office first: 0172-3115378."
+  },
+  "tables": [
+    {
+      "title": "Posts and notice for each subject",
+      "head": [
+        "Subject",
+        "Posts",
+        "Of these reserved for women",
+        "Open posts",
+        "Notice number (ends with)"
+      ],
+      "rows": [
+        [
+          "Social Science",
+          "1,220",
+          "396",
+          "476",
+          "409707"
+        ],
+        [
+          "Science",
+          "701",
+          "229",
+          "273",
+          "409706"
+        ],
+        [
+          "Maths",
+          "661",
+          "219",
+          "258",
+          "409708"
+        ],
+        [
+          "Punjabi",
+          "600",
+          "194",
+          "234",
+          "409705"
+        ],
+        [
+          "English",
+          "323",
+          "105",
+          "125",
+          "409704"
+        ],
+        [
+          "Physical Education",
+          "267",
+          "88",
+          "105",
+          "409703"
+        ],
+        [
+          "Hindi",
+          "90",
+          "28",
+          "36",
+          "409701"
+        ],
+        [
+          "Home Science",
+          "5",
+          "0",
+          "2",
+          "409702"
+        ],
+        [
+          "Sanskrit",
+          "5",
+          "3",
+          "1",
+          "409709"
+        ],
+        [
+          "Music",
+          "3",
+          "2",
+          "2",
+          "409710"
+        ],
+        [
+          "Total (added by us)",
+          "3,875",
+          "1,264",
+          "1,512",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Study for each subject (PSTET-2 is needed for all)",
+      "head": [
+        "Subject",
+        "Graduation",
+        "Teaching course"
+      ],
+      "rows": [
+        [
+          "Social Science",
+          "55% in graduation, with any two of these subjects for at least three years: History, Political Science, Public Administration, Psychology, Sociology, Economics, Geography, Philosophy, Environmental Studies",
+          "B.Ed with Social Science as a teaching subject"
+        ],
+        [
+          "Science",
+          "Non-Medical: B.Sc with 55% and any two of Physics, Chemistry and Mathematics. Medical: B.Sc with 55% and any two of Biology, Physics and Chemistry, or one of the B.Sc courses named in the notice, such as Life Science, Bio-technology, Micro-biology, Bio-chemistry, Industrial Chemistry. An equivalent study needs a certificate of the university",
+          "B.Ed with Science as a teaching subject"
+        ],
+        [
+          "Maths",
+          "55% in graduation, with Mathematics for at least three years",
+          "B.Ed with Mathematics as a teaching subject"
+        ],
+        [
+          "Punjabi",
+          "55% in graduation, with Punjabi passed as an elective subject for three years",
+          "B.Ed with Punjabi as a teaching subject"
+        ],
+        [
+          "English",
+          "55% in graduation, with English as an elective subject for three years",
+          "B.Ed with English as a teaching subject"
+        ],
+        [
+          "Physical Education",
+          "One of three ways. (1) 4-year integrated Bachelor of Physical Education after 12th with 55%. (2) Graduation with 55% and Physical Education as a subject for three years. (3) Graduation with 55% and having taken part in National or State Games, Athletics or Cricket held by the associations named in the notice",
+          "For way 2 and 3: a one-year B.P.Ed or D.P.Ed. The notice does not ask for a B.Ed"
+        ],
+        [
+          "Hindi",
+          "55% in graduation, with Hindi as an elective subject for three years",
+          "B.Ed with Hindi as a teaching subject"
+        ],
+        [
+          "Home Science",
+          "B.Sc (Home Science) with 55%",
+          "B.Ed with Home Science as a teaching subject"
+        ],
+        [
+          "Sanskrit",
+          "55% in graduation, with Sanskrit as a subject for three years",
+          "B.Ed with Sanskrit as a teaching subject"
+        ],
+        [
+          "Music",
+          "Graduation in Music (instrumental or vocal) with 55%",
+          "B.Ed with Music as a teaching subject"
+        ]
+      ]
+    },
+    {
+      "title": "Posts by category and subject",
+      "head": [
+        "Category",
+        "Social Sci.",
+        "Science",
+        "Maths",
+        "Punjabi",
+        "English",
+        "Phys. Edu.",
+        "Hindi",
+        "Home Sci.",
+        "Sanskrit",
+        "Music",
+        "Total (added by us)"
+      ],
+      "rows": [
+        [
+          "Open",
+          "476",
+          "273",
+          "258",
+          "234",
+          "125",
+          "105",
+          "36",
+          "2",
+          "1",
+          "2",
+          "1,512"
+        ],
+        [
+          "SC (M&B)",
+          "122",
+          "70",
+          "66",
+          "60",
+          "32",
+          "27",
+          "8",
+          "0",
+          "1",
+          "0",
+          "386"
+        ],
+        [
+          "SC (R&O)",
+          "122",
+          "70",
+          "67",
+          "60",
+          "33",
+          "26",
+          "9",
+          "1",
+          "1",
+          "1",
+          "390"
+        ],
+        [
+          "BC",
+          "122",
+          "70",
+          "66",
+          "60",
+          "33",
+          "26",
+          "9",
+          "1",
+          "1",
+          "0",
+          "388"
+        ],
+        [
+          "Ex-servicemen, General",
+          "85",
+          "49",
+          "46",
+          "42",
+          "23",
+          "19",
+          "6",
+          "0",
+          "0",
+          "0",
+          "270"
+        ],
+        [
+          "Ex-servicemen, SC (M&B)",
+          "24",
+          "14",
+          "13",
+          "12",
+          "7",
+          "6",
+          "2",
+          "0",
+          "0",
+          "0",
+          "78"
+        ],
+        [
+          "Ex-servicemen, SC (R&O)",
+          "25",
+          "14",
+          "13",
+          "12",
+          "6",
+          "5",
+          "2",
+          "1",
+          "0",
+          "0",
+          "78"
+        ],
+        [
+          "Ex-servicemen, BC",
+          "25",
+          "14",
+          "13",
+          "12",
+          "6",
+          "5",
+          "2",
+          "0",
+          "0",
+          "0",
+          "77"
+        ],
+        [
+          "Sports, General",
+          "24",
+          "14",
+          "14",
+          "12",
+          "7",
+          "6",
+          "2",
+          "0",
+          "0",
+          "0",
+          "79"
+        ],
+        [
+          "Sports, SC (M&B)",
+          "6",
+          "4",
+          "3",
+          "3",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "19"
+        ],
+        [
+          "Sports, SC (R&O)",
+          "6",
+          "3",
+          "4",
+          "3",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "19"
+        ],
+        [
+          "Disabled: ortho (OH)",
+          "12",
+          "7",
+          "6",
+          "6",
+          "3",
+          "3",
+          "1",
+          "0",
+          "0",
+          "0",
+          "38"
+        ],
+        [
+          "Disabled: visual (VH)",
+          "12",
+          "7",
+          "7",
+          "6",
+          "4",
+          "3",
+          "1",
+          "0",
+          "0",
+          "0",
+          "40"
+        ],
+        [
+          "Disabled: hearing (HH)",
+          "12",
+          "7",
+          "7",
+          "6",
+          "3",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "38"
+        ],
+        [
+          "Disabled: I.D/M.D.",
+          "13",
+          "7",
+          "6",
+          "6",
+          "3",
+          "3",
+          "1",
+          "0",
+          "0",
+          "0",
+          "39"
+        ],
+        [
+          "Freedom fighter family (F.F.)",
+          "12",
+          "7",
+          "6",
+          "6",
+          "3",
+          "2",
+          "0",
+          "0",
+          "1",
+          "0",
+          "37"
+        ],
+        [
+          "EWS",
+          "122",
+          "71",
+          "66",
+          "60",
+          "32",
+          "27",
+          "9",
+          "0",
+          "0",
+          "0",
+          "387"
+        ],
+        [
+          "Total",
+          "1,220",
+          "701",
+          "661",
+          "600",
+          "323",
+          "267",
+          "90",
+          "5",
+          "5",
+          "3",
+          "3,875"
+        ]
+      ]
+    },
+    {
+      "title": "Posts reserved for women (inside the posts above)",
+      "head": [
+        "Category",
+        "Social Sci.",
+        "Science",
+        "Maths",
+        "Punjabi",
+        "English",
+        "Phys. Edu.",
+        "Hindi",
+        "Home Sci.",
+        "Sanskrit",
+        "Music"
+      ],
+      "rows": [
+        [
+          "Open",
+          "134",
+          "77",
+          "73",
+          "66",
+          "35",
+          "30",
+          "10",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "SC (M&B)",
+          "48",
+          "28",
+          "26",
+          "24",
+          "12",
+          "9",
+          "3",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "SC (R&O)",
+          "50",
+          "28",
+          "26",
+          "24",
+          "14",
+          "12",
+          "4",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "BC",
+          "49",
+          "28",
+          "26",
+          "24",
+          "13",
+          "10",
+          "3",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "Ex-servicemen, General",
+          "48",
+          "28",
+          "26",
+          "24",
+          "13",
+          "11",
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Sports, General",
+          "12",
+          "7",
+          "7",
+          "6",
+          "4",
+          "3",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Disabled: ortho (OH)",
+          "3",
+          "2",
+          "2",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Disabled: visual (VH)",
+          "3",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Disabled: hearing (HH)",
+          "3",
+          "1",
+          "2",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Disabled: I.D/M.D.",
+          "4",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Freedom fighter family (F.F.)",
+          "6",
+          "4",
+          "3",
+          "3",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "EWS",
+          "36",
+          "22",
+          "26",
+          "18",
+          "10",
+          "9",
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Total",
+          "396",
+          "229",
+          "219",
+          "194",
+          "105",
+          "88",
+          "28",
+          "0",
+          "3",
+          "2"
+        ]
+      ]
+    },
+    {
+      "title": "Two papers in one sitting",
+      "head": [
+        "Paper",
+        "Marks",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Written test, questions with several answers to choose from",
+          "150",
+          "The merit list is made from these marks"
+        ],
+        [
+          "Punjabi language, Class 10 level",
+          "50",
+          "You must get at least 50% (25 marks). The marks are not added to the merit"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Written test of 150 marks for the whole state, with questions that have several answers to choose from. The notices do not give the number of questions, the time or the topics. They do not say if marks are cut for wrong answers.",
+    "In the same sitting there is a Punjabi paper of 50 marks at Class 10 level. With less than 50% you are out, whatever your other marks are. The notice for the subject Punjabi has the same rule.",
+    "By the marks of the test, people are called to the check of documents.",
+    "The final merit list is made only from the marks of the written test. Men and women are in one list.",
+    "If marks are equal, the older person comes first. If the age is also equal, the one with the higher percentage in the professional degree comes first.",
+    "In the sports quota only the sports merit made by the Director Sports, Punjab counts."
+  ],
+  "howTo": [
+    "Read the notice of your subject. There are ten separate notices. Pages 1 and 2 show the posts and the study.",
+    "Check four things: 55% in graduation with the right subject, B.Ed with the same subject (or the sports course), PSTET-2 passed, Punjabi passed at Class 10 level. All must be complete by 10 February 2027.",
+    "From 11 January 2027 open https://erd.punjab.gov.in and press \"New Registration\". Register only once. What you write in the registration cannot be changed later.",
+    "Then send the form for your subject. If you have the study for more than one subject, the notices allow a form for each.",
+    "Choose only one category. If you apply in more than one, only the first registration counts and the later ones are cancelled. The category cannot be changed later.",
+    "Give your mobile number, email and bank details (account number, IFSC, name of the branch). Keep the mobile number and email the same until the recruitment is over.",
+    "Upload two new colour photos with a white background, without cap and glasses: one of 2.5 x 3.5 inches and one of 4 x 6 inches. The face with both ears must fill 80%. The date of the photo must stand below it.",
+    "Upload also a scan of the prints of all fingers and thumbs of both hands on white paper, and a scan of your signature.",
+    "Press \"Application Fee\" and pay online by 10 February 2027. Your category counts only when the fee is confirmed.",
+    "Print the form after the payment and keep it. Do not send it by post. After approval nothing in the form can be changed.",
+    "Look at erd.punjab.gov.in often. News about this recruitment is put only there, not in newspapers."
+  ],
+  "documents": [
+    "The notices give no complete list. We put this one together from their conditions. Take the original papers to the check",
+    "Certificates and marksheets of graduation and B.Ed (or B.P.Ed, D.P.Ed), issued on or before 10 February 2027",
+    "PSTET-2 certificate",
+    "Proof that you passed Punjabi at Class 10 level",
+    "Proof of the date of birth",
+    "SC or BC certificate that clearly names the caste. If a woman's certificate was made after marriage in the name of the husband, she must show one with the name of the father, or the certificate of the father",
+    "BC people: an income certificate that they are not in the Creamy Layer",
+    "EWS certificate issued in 2026-27 for the income of 2025-26",
+    "Disability certificate of the Civil Surgeon or a medical officer named by him: at least 40%, and it must say that you are fit for the post",
+    "Sports gradation certificate, graded by the Director Sports, Punjab",
+    "Ex-servicemen certificate. For dependants the Lineal Descendent Certificate (LDC). Soldiers still in service: NOC, and only if they retire within one year of the last date",
+    "Certificate for the freedom fighter quota, if it applies",
+    "Your own declaration that no court case or police case is pending against you"
+  ],
+  "body": "## Who cannot apply\n- People without a pass in the Punjab State Teacher Eligibility Test-II (PSTET-2). The notices name no other TET.\n- People with less than 55% in graduation. These ten notices print no lower limit for any category.\n- People who finish graduation, B.Ed or another needed study only after 10 February 2027.\n- People who have not passed Punjabi at least at Class 10 level.\n- People whose B.Ed is not in the subject they want to teach. For Physical Education other courses count; see the table.\n\n## People from other states\n- The notices do not say that people from other states are shut out. They can try for the open posts, if they have PSTET-2 and Punjabi of Class 10.\n- The benefit of reservation is only for permanent residents of Punjab. This is written in point XII of the conditions.\n- Everybody must pass the Punjabi paper, for the open posts too.\n\n## Traps\n- The one-time relaxation of 5 years in age is in the last line of the age part. Many people above 37 may be able to apply because of it.\n- Age is counted on 1 January 2026, not in 2027.\n- PSTET-2 and the certificates must be there by the last date. The papers themselves are checked later, after the written test. When this check is over, no paper is taken any more.\n- If you studied by distance, your form depends on the UGC rules and on a case in the Supreme Court (SLP Diary 46242 of 2025).\n- The choice of people of the SC category depends on another Supreme Court case named in the notices.\n- ST people pay the lower fee, but the tables of posts have no line for ST.\n- Dependants of ex-servicemen get the ex-servicemen posts only if no ex-serviceman himself is a candidate, and only if they live in Punjab.\n- People of the Vimukt Jati who do not find their own option in the form choose SC (R&O). Their papers are looked at during the check.\n\n## Fresh, Backlog and Special Educator are separate\n- This page is about the Fresh posts of ten subjects. The same office also has separate notices for Backlog posts and for Special Educator teachers. They have their own numbers of posts and their own conditions.\n- For one subject you register only once, for Fresh and Backlog together. If you get more than one roll number, you are counted in the notice and the category under which you sit in the exam.\n- To be counted for the other notice of the same subject too, you must ask the office in writing within 15 days after the result.\n\n## Posts and pay\n- The ten notices have their own numbers. The total of 3,875 is not printed; we added it up.\n- The number of posts can go up or down without notice, and the recruitment can be cancelled.\n- The pay level is Rs 35,400. The posts are in Group C of the school department, in border and other areas.\n- The notices write SC groups and some other groups only with letters, such as M&B, R&O and I.D/M.D. We copied the letters.\n- For Home Science, Sanskrit and Music many categories have no post at all. See the table.\n\n## What is the same in all ten notices\n- We compared the ten notices page by page. Only the subject, the posts and the study differ. Dates, age, fee, pay, tests and conditions are the same.\n- The notices are in Punjabi, with the study part in English. We translated by meaning. If a word matters for your case, read the notice or ask the office.\n\n## If something goes wrong\n- Cheating in the exam leads to a bar from later recruitments, and legal action can follow.\n- Complaints go first to the Director, Education Recruitment Directorate, Mohali.\n- Phone: 0172-3115378. The email address is on page 1 of each notice.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: Education Recruitment Directorate",
+      "url": "https://erd.punjab.gov.in/",
+      "from": "2027-01-11"
+    },
+    {
+      "kind": "notification",
+      "label": "Page with all Fresh notices",
+      "url": "https://erd.punjab.gov.in/Adv_MasterCadre_fresh.aspx",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Social Science: 1,220 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_SocialScience_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Science: 701 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Science_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Maths: 661 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Math_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Punjabi: 600 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Punjabi_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice English: 323 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_English_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Physical Education: 267 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_PhyEducation_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Hindi: 90 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Hindi_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Home Science: 5 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_HomeScience_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Sanskrit: 5 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Sanskrit_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice Music: 3 posts, Punjabi and English (PDF)",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Music_Fresh.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Separate recruitment: page with the Backlog notices",
+      "url": "https://erd.punjab.gov.in/Adv_MasterCadre_backlog.aspx",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "Education Recruitment Directorate, Punjab",
+      "url": "https://erd.punjab.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "I am 40 years old and General. Can I apply?",
+      "a": "By the notices yes, if you have the study. The limit is 37 years on 1 January 2026, and this one time people of all categories get 5 years more."
+    },
+    {
+      "q": "I passed CTET but not PSTET. Is that enough?",
+      "a": "The notices ask for a pass in the Punjab State Teacher Eligibility Test-II. They do not name CTET or any other test as a replacement."
+    },
+    {
+      "q": "I am from Haryana or Bihar. Can I apply?",
+      "a": "The notices do not forbid it. But you get no reservation, you must have PSTET-2 and Punjabi at Class 10 level, and you must pass the Punjabi paper."
+    },
+    {
+      "q": "Can I apply for two subjects?",
+      "a": "The notices speak of sending one or more forms for the subjects you are qualified for, after one registration. You may choose only one category. The notices do not say clearly if you pay the fee again for each subject. They also do not say if the tests of two subjects fall on different days."
+    },
+    {
+      "q": "My B.Ed result comes in March 2027. Can I fill in the form?",
+      "a": "No. The study must be complete and the certificates issued by 10 February 2027."
+    },
+    {
+      "q": "Do women pay a lower fee?",
+      "a": "No. Only SC and ST pay Rs 1,000 and ex-servicemen themselves pay nothing. Everybody else pays Rs 2,000."
+    }
+  ],
+  "practice": [],
+  "sources": [
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Social Science (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_SocialScience_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Science (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Science_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Maths (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Math_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Punjabi (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Punjabi_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre English (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_English_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Physical Education (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_PhyEducation_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Hindi (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Hindi_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Home Science (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_HomeScience_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Sanskrit (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Sanskrit_Fresh.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "Education Recruitment Directorate Punjab, Master Cadre Music (Fresh), E-1267235/2026",
+      "url": "https://erd.punjab.gov.in/pdf/mascdr2026/Advertisement_MasterCadre_Music_Fresh.pdf",
+      "date": "2026-12-31"
+    }
+  ],
+  "checkedOn": "2027-01-03",
+  "reviseOn": "2027-01-12",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

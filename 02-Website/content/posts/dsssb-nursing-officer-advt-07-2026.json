@@ -1,0 +1,1006 @@
+{
+  "slug": "dsssb-nursing-officer-advt-07-2026",
+  "type": "job",
+  "status": "draft",
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "noExam": false,
+  "title": "DSSSB Nursing Officer and 24 Other Posts: 1994 Posts, Last Date 5 February",
+  "subtitle": "Advertisement 07/2026 of the Delhi board: nurses, teachers, librarians, statistics, electrical and office posts",
+  "shortTitle": "DSSSB 07/2026 Nursing Officer and Others (1994 Posts)",
+  "org": "Delhi Subordinate Services Selection Board (DSSSB)",
+  "advtNo": "07/2026",
+  "state": "delhi",
+  "quals": [
+    "iti",
+    "12th",
+    "diploma",
+    "graduate",
+    "btech",
+    "bed",
+    "medical",
+    "pg"
+  ],
+  "exam": "dsssb-advt-07-2026",
+  "totalPosts": 1994,
+  "summary": "DSSSB has 1,994 posts under 25 post codes in departments and bodies of Delhi. 1,355 of them are for Nursing Officer. Each post code has its own qualification and age limit, so find your post in the table first. The form opens on 7 January 2027 at 12 noon and closes on 5 February 2027 at 11:59 pm. The fee is ₹100; women, SC, ST, persons with benchmark disability and Ex-Servicemen do not pay. The OBC benefit is only for OBC (Delhi).",
+  "dates": {
+    "applyStart": "2027-01-07",
+    "applyEnd": "2027-02-05",
+    "lateEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Date of the notice",
+      "text": "30 December 2026"
+    },
+    {
+      "label": "Opening time of the form",
+      "text": "7 January 2027, 12:00 noon"
+    },
+    {
+      "label": "Closing time of the form",
+      "text": "5 February 2027, 11:59 pm. After that the link is switched off"
+    },
+    {
+      "label": "The day on which age, qualification and experience are counted",
+      "text": "5 February 2027"
+    },
+    {
+      "label": "Last date of the fee",
+      "text": "Not given separately in the notice"
+    },
+    {
+      "label": "Correction of the form",
+      "text": "No chance. Nothing can be changed after you submit, not even the category"
+    },
+    {
+      "label": "Exam date",
+      "text": "Not given. DSSSB will tell it later, only on its website"
+    },
+    {
+      "label": "Admit card",
+      "text": "The notice gives no date"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General (UR), OBC and EWS men",
+      "amount": "₹100"
+    },
+    {
+      "label": "Women, SC, ST, persons with benchmark disability (PwBD), Ex-Servicemen",
+      "amount": "No fee"
+    }
+  ],
+  "feeNote": "Pay only through SBI e-pay; money paid in another way is lost. The fee is never returned. Ex-Servicemen who already got a regular civil government job through the Ex-Servicemen reservation must pay, and they do not get the Ex-Servicemen posts again. The notice does not say clearly whether you pay once or for each post code. It names no separate fee rule for transgender candidates.",
+  "age": {
+    "asOn": "2027-02-05",
+    "maxOn": "",
+    "min": 18,
+    "max": 30,
+    "note": "18 to 30 years is the limit for Nursing Officer and most Group B posts. It is not the same for every post: 21 to 30 for Post Graduate Teacher (49/26), 18 to below 32 for Music Teacher (50/26), and 18 to 27 for Junior Engineer (54/26) and for all Group C posts (58, 59, 61, 65, 66, 67, 68, 71 and 72/26). Upper age relaxation: SC and ST 5 years, OBC (Delhi) 3 years, PwBD 10 years, PwBD with SC or ST 15 years, PwBD with OBC 13 years. Ex-Servicemen: years of military service plus 3 years, up to 55 years at most. More relaxations are in the table below. PwBD get the age relaxation only if the post is marked as suitable for their disability."
+  },
+  "tables": [
+    {
+      "title": "All 25 posts: qualification and age on 5 February 2027",
+      "head": [
+        "Post code",
+        "Post",
+        "Department",
+        "Posts",
+        "Qualification in short",
+        "Age in years"
+      ],
+      "rows": [
+        [
+          "48/26",
+          "Assistant Teacher (Nursery)",
+          "Directorate of Education",
+          "93",
+          "12th with at least 45% marks; and a Nursery Teacher Education diploma or certificate of at least 2 years, or B.Ed (Nursery); and Hindi passed at secondary level",
+          "18 to 30"
+        ],
+        [
+          "49/26",
+          "Post Graduate Teacher (Computer Science)",
+          "Directorate of Education",
+          "7",
+          "BE or B.Tech (Computer Science or IT), a PG Diploma in Computer Applications or a DOEACC B or C Level Diploma, and 1 year of teaching experience; or M.Sc (Computer Science) or MCA with 1 year of teaching experience; or ME or M.Tech (Computer Science or IT)",
+          "21 to 30"
+        ],
+        [
+          "50/26",
+          "Music Teacher",
+          "Directorate of Education",
+          "23",
+          "BA with Music as a subject; or higher secondary with one of the music exams named on page 6 of the notice, such as Sangeet Visharad or Sangeet Prabhakar",
+          "18 to below 32"
+        ],
+        [
+          "51/26",
+          "Librarian",
+          "Directorate of Education",
+          "96",
+          "Degree; and a Bachelor's Degree or equal diploma in Library Science; and 2 years of experience in a library or in computerization of a library, or a 1-year certificate in Computer Application",
+          "18 to 30"
+        ],
+        [
+          "52/26",
+          "Drawing Teacher",
+          "Directorate of Education",
+          "63",
+          "5-year diploma in Drawing, Painting, Sculpture or Graphic Art; or Master's Degree in Drawing and Painting or Fine Art; or Bachelor's Degree in Drawing, Painting or Fine Art with a 2-year full-time diploma in Painting or Fine Art",
+          "18 to 30"
+        ],
+        [
+          "53/26",
+          "Labour Welfare Superintendent",
+          "Municipal Corporations of Delhi",
+          "10",
+          "Degree; and a PG Degree or Diploma in Social Work, Labour Welfare, Industrial Relations, Personnel Management or an allied subject",
+          "18 to 30"
+        ],
+        [
+          "54/26",
+          "Junior Engineer (Horticulture)",
+          "Netaji Subhas University of Technology",
+          "1",
+          "B.Sc (Agriculture) or B.Sc (Horticulture)",
+          "18 to 27"
+        ],
+        [
+          "55/26",
+          "Food Safety Officer",
+          "Department of Food Safety",
+          "13",
+          "Bachelor's, Master's or Doctorate Degree in Food, Dairy, Bio or Oil Technology, Agricultural Science, Veterinary Science, Bio-chemistry, Micro-biology, Chemistry or Medicine, or another qualification notified by the Food Authority",
+          "18 to 30"
+        ],
+        [
+          "56/26",
+          "Chemist",
+          "Department of Food Safety",
+          "2",
+          "Master's Degree in Chemistry, Bio-Chemistry, Micro-Biology, Dairy Chemistry or Food Technology, Food and Nutrition; or B.Tech in Dairy or Oil; or a degree in Veterinary Sciences; or Associate of the Institution of Chemists (India) in Food Analysis",
+          "18 to 30"
+        ],
+        [
+          "57/26",
+          "Forest Ranger",
+          "Department of Forests & Wildlife",
+          "3",
+          "Graduation in one of 13 named subjects (such as Agriculture, Botany, Chemistry, Forestry, Maths, Physics, Zoology), or BE or B.Tech in a named branch. Also height, chest, walking test and medical",
+          "18 to 30"
+        ],
+        [
+          "58/26",
+          "Assistant Electric Fitter",
+          "Delhi Transco Limited",
+          "47",
+          "Diploma in Electrical Engineering with 1 year of experience; or ITI in Electrical Trade with 2 years of experience in erection or maintenance of transformers, HT and LT switchgears and filter machines",
+          "18 to 27"
+        ],
+        [
+          "59/26",
+          "Assistant Grade III",
+          "Delhi Transco Limited",
+          "33",
+          "Degree; and knowledge of computer operation with complete knowledge of MS Office. Typing test: 35 words per minute in English on a computer",
+          "18 to 27"
+        ],
+        [
+          "60/26",
+          "Scientific Assistant",
+          "Delhi Pollution Control Committee",
+          "1",
+          "Master's Degree in Science",
+          "18 to 30"
+        ],
+        [
+          "61/26",
+          "Senior Laboratory Assistant",
+          "Delhi Pollution Control Committee",
+          "3",
+          "Degree in Science; and 2 years of experience in laboratory work on air or water pollution tests",
+          "18 to 27"
+        ],
+        [
+          "62/26",
+          "Section Officer",
+          "Sahitya Kala Parishad",
+          "1",
+          "Graduate in any subject",
+          "18 to 30"
+        ],
+        [
+          "63/26",
+          "Public Relation Officer",
+          "Sahitya Kala Parishad",
+          "1",
+          "Graduate in any subject; and a diploma in Journalism, Mass Communication or Public Relation; or a PG Degree or a 5-year integrated program in one of these",
+          "18 to 30"
+        ],
+        [
+          "64/26",
+          "Assistant Section Officer (Accounts)",
+          "Sahitya Kala Parishad",
+          "1",
+          "Graduate in Commerce",
+          "18 to 30"
+        ],
+        [
+          "65/26",
+          "Programme Assistant (Dance)",
+          "Sahitya Kala Parishad",
+          "1",
+          "Graduate degree in Dance; or graduate in any subject with a diploma in Dance",
+          "18 to 27"
+        ],
+        [
+          "66/26",
+          "Programme Assistant (Fine Arts)",
+          "Sahitya Kala Parishad",
+          "1",
+          "Graduate degree in Fine Arts; or graduate in any subject with a diploma in Fine Arts",
+          "18 to 27"
+        ],
+        [
+          "67/26",
+          "Programme Assistant (Music)",
+          "Sahitya Kala Parishad",
+          "1",
+          "Graduate degree in Music; or graduate in any subject with a diploma in Music",
+          "18 to 27"
+        ],
+        [
+          "68/26",
+          "Patwari",
+          "Delhi Jal Board",
+          "4",
+          "12th with Maths; and a 1-year computer diploma from an institution recognised by the government",
+          "18 to 27"
+        ],
+        [
+          "69/26",
+          "Statistical Assistant",
+          "Planning Department",
+          "140",
+          "PG Degree in Statistics, Operational Research, Mathematical Statistics or Applied Statistics; or PG Degree in Economics, Maths or Commerce with Statistics as a subject or paper in PG or graduation (papers such as Business Statistics or Quantitative Methods also count)",
+          "18 to 30"
+        ],
+        [
+          "70/26",
+          "Nursing Officer",
+          "Department of Health & Family Welfare",
+          "1,355",
+          "B.Sc Nursing or Post Basic B.Sc Nursing; or diploma in General Nursing Midwifery with 1 year of experience in a hospital of at least 50 beds. Also registration as a nurse, see the text below",
+          "18 to 30"
+        ],
+        [
+          "71/26",
+          "Junior Personal Assistant (E)",
+          "Delhi Transco Limited",
+          "7",
+          "Graduate; and shorthand 80 and typing 40 words per minute in English; and able to work on MS Word and MS Excel",
+          "18 to 27"
+        ],
+        [
+          "72/26",
+          "Sub Station Attendant Grade II",
+          "Delhi Transco Limited",
+          "87",
+          "10th with Science; and ITI National Trade Certificate in Electrician Trade; and 1 year of experience in the trade",
+          "18 to 27"
+        ],
+        [
+          "Total",
+          "",
+          "",
+          "1,994",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Posts for each category",
+      "head": [
+        "Post code",
+        "Post",
+        "General (UR)",
+        "OBC",
+        "SC",
+        "ST",
+        "EWS",
+        "Total",
+        "PwBD (inside the total)"
+      ],
+      "rows": [
+        [
+          "48/26",
+          "Assistant Teacher (Nursery)",
+          "38",
+          "11",
+          "18",
+          "16",
+          "10",
+          "93",
+          "4"
+        ],
+        [
+          "49/26",
+          "Post Graduate Teacher (Computer Science)",
+          "6",
+          "0",
+          "0",
+          "0",
+          "1",
+          "7",
+          "1"
+        ],
+        [
+          "50/26",
+          "Music Teacher",
+          "14",
+          "4",
+          "3",
+          "0",
+          "2",
+          "23",
+          "1"
+        ],
+        [
+          "51/26",
+          "Librarian",
+          "62",
+          "2",
+          "13",
+          "6",
+          "13",
+          "96",
+          "4"
+        ],
+        [
+          "52/26",
+          "Drawing Teacher",
+          "39",
+          "8",
+          "7",
+          "1",
+          "8",
+          "63",
+          "3"
+        ],
+        [
+          "53/26",
+          "Labour Welfare Superintendent",
+          "6",
+          "2",
+          "1",
+          "0",
+          "1",
+          "10",
+          "0"
+        ],
+        [
+          "54/26",
+          "Junior Engineer (Horticulture)",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "55/26",
+          "Food Safety Officer",
+          "6",
+          "2",
+          "1",
+          "1",
+          "3",
+          "13",
+          "0"
+        ],
+        [
+          "56/26",
+          "Chemist",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2",
+          "0"
+        ],
+        [
+          "57/26",
+          "Forest Ranger",
+          "2",
+          "0",
+          "1",
+          "0",
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "58/26",
+          "Assistant Electric Fitter",
+          "26",
+          "7",
+          "8",
+          "2",
+          "4",
+          "47",
+          "2"
+        ],
+        [
+          "59/26",
+          "Assistant Grade III",
+          "13",
+          "7",
+          "6",
+          "2",
+          "5",
+          "33",
+          "1"
+        ],
+        [
+          "60/26",
+          "Scientific Assistant",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "61/26",
+          "Senior Laboratory Assistant",
+          "3",
+          "0",
+          "0",
+          "0",
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "62/26",
+          "Section Officer",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "63/26",
+          "Public Relation Officer",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "64/26",
+          "Assistant Section Officer (Accounts)",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "65/26",
+          "Programme Assistant (Dance)",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "66/26",
+          "Programme Assistant (Fine Arts)",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "67/26",
+          "Programme Assistant (Music)",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "68/26",
+          "Patwari",
+          "3",
+          "1",
+          "0",
+          "0",
+          "0",
+          "4",
+          "0"
+        ],
+        [
+          "69/26",
+          "Statistical Assistant",
+          "75",
+          "33",
+          "15",
+          "3",
+          "14",
+          "140",
+          "15"
+        ],
+        [
+          "70/26",
+          "Nursing Officer",
+          "551",
+          "365",
+          "203",
+          "101",
+          "135",
+          "1,355",
+          "55"
+        ],
+        [
+          "71/26",
+          "Junior Personal Assistant (E)",
+          "4",
+          "1",
+          "0",
+          "1",
+          "1",
+          "7",
+          "1"
+        ],
+        [
+          "72/26",
+          "Sub Station Attendant Grade II",
+          "27",
+          "35",
+          "9",
+          "3",
+          "13",
+          "87",
+          "2"
+        ],
+        [
+          "Total",
+          "",
+          "883",
+          "479",
+          "285",
+          "136",
+          "211",
+          "1,994",
+          "89"
+        ]
+      ]
+    },
+    {
+      "title": "Group and pay of each post",
+      "head": [
+        "Post code",
+        "Post",
+        "Group",
+        "Pay (₹)"
+      ],
+      "rows": [
+        [
+          "48/26",
+          "Assistant Teacher (Nursery)",
+          "B",
+          "9,300 to 34,800, Grade Pay 4,200"
+        ],
+        [
+          "49/26",
+          "Post Graduate Teacher (Computer Science)",
+          "B",
+          "Level 8: 47,600 to 1,51,100"
+        ],
+        [
+          "50/26",
+          "Music Teacher",
+          "B",
+          "9,300 to 34,800, Grade Pay 4,600"
+        ],
+        [
+          "51/26",
+          "Librarian",
+          "B",
+          "9,300 to 34,800, Grade Pay 4,600"
+        ],
+        [
+          "52/26",
+          "Drawing Teacher",
+          "B",
+          "9,300 to 34,800, Grade Pay 4,600"
+        ],
+        [
+          "53/26",
+          "Labour Welfare Superintendent",
+          "B",
+          "Level 7: 44,900 to 1,42,400"
+        ],
+        [
+          "54/26",
+          "Junior Engineer (Horticulture)",
+          "B",
+          "9,300 to 34,800, Grade Pay 4,200"
+        ],
+        [
+          "55/26",
+          "Food Safety Officer",
+          "B",
+          "Level 6: 35,400 to 1,12,400"
+        ],
+        [
+          "56/26",
+          "Chemist",
+          "B",
+          "Level 6: 35,400 to 1,12,400"
+        ],
+        [
+          "57/26",
+          "Forest Ranger",
+          "B",
+          "Level 6, Grade Pay 4,200"
+        ],
+        [
+          "58/26",
+          "Assistant Electric Fitter",
+          "C",
+          "Level 5: 31,900 to 92,300"
+        ],
+        [
+          "59/26",
+          "Assistant Grade III",
+          "C",
+          "Level 5: 31,900 to 92,300"
+        ],
+        [
+          "60/26",
+          "Scientific Assistant",
+          "B",
+          "9,300 to 34,800, Grade Pay 4,200"
+        ],
+        [
+          "61/26",
+          "Senior Laboratory Assistant",
+          "C",
+          "Level 4: 25,500 to 81,100"
+        ],
+        [
+          "62/26",
+          "Section Officer",
+          "B",
+          "Level 7: 44,900 to 1,42,400"
+        ],
+        [
+          "63/26",
+          "Public Relation Officer",
+          "B",
+          "Level 7: 44,900 to 1,42,400"
+        ],
+        [
+          "64/26",
+          "Assistant Section Officer (Accounts)",
+          "B",
+          "Level 6: 35,400 to 1,12,400"
+        ],
+        [
+          "65/26",
+          "Programme Assistant (Dance)",
+          "C",
+          "Level 4: 25,500 to 81,100"
+        ],
+        [
+          "66/26",
+          "Programme Assistant (Fine Arts)",
+          "C",
+          "Level 4: 25,500 to 81,100"
+        ],
+        [
+          "67/26",
+          "Programme Assistant (Music)",
+          "C",
+          "Level 4: 25,500 to 81,100"
+        ],
+        [
+          "68/26",
+          "Patwari",
+          "C",
+          "Level 2: 19,900 to 63,200"
+        ],
+        [
+          "69/26",
+          "Statistical Assistant",
+          "B",
+          "Level 6: 35,400 to 1,12,400"
+        ],
+        [
+          "70/26",
+          "Nursing Officer",
+          "B",
+          "Level 7: 44,900 to 1,42,400"
+        ],
+        [
+          "71/26",
+          "Junior Personal Assistant (E)",
+          "C",
+          "Level 5: 31,900 to 92,300"
+        ],
+        [
+          "72/26",
+          "Sub Station Attendant Grade II",
+          "C",
+          "Level 5: 31,900 to 92,300"
+        ]
+      ]
+    },
+    {
+      "title": "Which written exam for which post",
+      "head": [
+        "Post codes",
+        "Exam",
+        "Questions and marks",
+        "Time"
+      ],
+      "rows": [
+        [
+          "50, 51, 56, 57, 58, 60, 61, 64, 65, 66, 67, 68, 69, 70 and 72/26 (Nursing Officer is here)",
+          "One exam",
+          "100 general questions and 100 questions on your subject: 200 marks",
+          "2 hours"
+        ],
+        [
+          "48/26 and 52/26",
+          "One exam",
+          "100 general questions and 100 questions on the subject with teaching methods: 200 marks",
+          "2 hours"
+        ],
+        [
+          "49/26",
+          "One exam",
+          "100 general questions and 200 questions of post graduate level: 300 marks",
+          "3 hours"
+        ],
+        [
+          "59/26 and 71/26",
+          "One exam",
+          "200 general questions: 200 marks",
+          "2 hours"
+        ],
+        [
+          "53, 54 and 55/26",
+          "Two exams",
+          "First: 100 general and 100 subject questions, 200 marks. Second: 150 subject and 50 English questions, 200 marks",
+          "2 hours and 2 hours"
+        ],
+        [
+          "62/26",
+          "Two exams",
+          "First: 200 general questions, 200 marks. Second: 200 questions and 75 marks of writing in English, 275 marks",
+          "2 hours and 3 hours"
+        ],
+        [
+          "63/26",
+          "Two exams",
+          "First: 100 general and 100 subject questions, 200 marks. Second: 200 subject questions and 50 marks of writing in English, 250 marks",
+          "2 hours and 3 hours"
+        ]
+      ]
+    },
+    {
+      "title": "Lowest marks you need to qualify",
+      "head": [
+        "Category",
+        "Lowest marks"
+      ],
+      "rows": [
+        [
+          "General and EWS",
+          "40%"
+        ],
+        [
+          "OBC (Delhi)",
+          "35%"
+        ],
+        [
+          "SC, ST and PwBD",
+          "30%"
+        ],
+        [
+          "Ex-Servicemen",
+          "5% less than their own category, but not below 30%"
+        ]
+      ]
+    },
+    {
+      "title": "Other age relaxations",
+      "head": [
+        "Who",
+        "Group B posts",
+        "Group C posts"
+      ],
+      "rows": [
+        [
+          "Regular employees of the Central Government or of the Delhi Government and its bodies, with at least 3 years of continuous service, in the same line of work (allied cadres)",
+          "Up to 5 years",
+          "Up to the age of 40 (SC and ST 45, OBC 43)"
+        ],
+        [
+          "Meritorious sports persons",
+          "Not given",
+          "Up to 5 years (SC and ST 10, OBC 8)"
+        ],
+        [
+          "Disabled Defence Services personnel",
+          "Not given",
+          "45 years (SC and ST 50, OBC 48)"
+        ],
+        [
+          "Widows, divorced women and judicially separated women who have not married again",
+          "Not given",
+          "Up to the age of 35 (SC and ST 40, OBC 38)"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Written exam by DSSSB with objective questions (MCQ) of one mark each. Most posts have one exam; 53, 54, 55, 62 and 63/26 have two. The table shows it for each post.",
+    "Negative marking: 0.25 marks are cut for each wrong answer.",
+    "Nursing Officer: one exam of 2 hours with 200 questions. Section A has 20 marks each for General Awareness, Reasoning, Maths, Hindi and English. Section B has 100 questions on the nursing qualification asked for the post.",
+    "In one-exam posts with Section A and B you need the lowest marks in Section B and also in both sections together. There is no lowest mark for Section A alone, but its marks count in the merit list.",
+    "In two-exam posts the first exam only chooses the people for the second. The merit list is made from the second.",
+    "Questions are in Hindi and English, except in the language papers.",
+    "The marks may be adjusted by the DSSSB formula (normalization) if needed.",
+    "DSSSB shows a draft answer key after the computer exam. Objections are taken only online and in the time given.",
+    "Skill test: 59/26 has a typing test at 35 words per minute in English. 71/26 asks for shorthand at 80 and typing at 40 words per minute. Forest Ranger has a walking test and a medical.",
+    "People who are called upload their papers online (e-dossier). The department checks them and makes the final decision. The notice does not mention an interview."
+  ],
+  "howTo": [
+    "Read the line of your post code in the table and its page in the notice. Be sure that you meet the qualification, experience and age on 5 February 2027.",
+    "Open dsssbonline.nic.in. If you have registered with DSSSB before, use the same user ID and password. Registration is done only once. If you make a second one, all your registrations are rejected.",
+    "If you are new, register first. The instructions for registration are on the DSSSB website.",
+    "From 7 January 2027, 12 noon, choose your post code and fill in the form. Do not wait for the last day; the website can be slow then.",
+    "Choose the category with care. OBC people without one of the two accepted OBC certificates must apply as UR.",
+    "Upload a new and clear colour photo with a plain white or off-white background: full face, front view, eyes open. Keep prints of the same photo on photo paper, because DSSSB can ask for them. A form with an unclear photo or signature is rejected. The notice does not give the file size of photo and signature; see it in the form.",
+    "Use an email address and mobile number that work and that you will keep.",
+    "Check every line before you submit. No change or correction is possible after that.",
+    "Pay ₹100 through SBI e-pay, if you must pay.",
+    "Send only one form for one post code. With more than one form for the same post code, all of them are rejected. Save a print of the form.",
+    "Keep looking at the DSSSB website for the exam date and for changes to the notice. Email and SMS are only an extra help."
+  ],
+  "documents": [
+    "You upload the supporting papers later, when DSSSB calls you for the e-dossier. If you miss that time, you get no second chance",
+    "Certificates and marksheets of the qualification asked for your post, complete by 5 February 2027",
+    "Proof of age. The notice does not name which paper",
+    "Nursing Officer: registration as a Nurse or Nurse-Midwife (RN or RN & RM) with any Nursing Council. With a General Nursing Midwifery diploma, also proof of 1 year of experience in a hospital of at least 50 beds, earned after the diploma",
+    "Experience certificate for the other posts that ask for experience",
+    "SC or ST certificate, if you claim it",
+    "OBC: an accepted OBC certificate made by 5 February 2027, and a Non-Creamy Layer certificate made from 1 April 2026 to 5 February 2027",
+    "EWS: Income and Asset Certificate valid for 2026-27, based on the income of 2025-26",
+    "PwBD, Ex-Servicemen or sports certificate, if you claim it",
+    "Contract workers of the same department (48 to 53/26): the age relaxation certificate of that department"
+  ],
+  "body": "## Nursing Officer: what you need\n- There are two ways. First way: B.Sc Nursing or Post Basic B.Sc Nursing from a recognised university or institute. No experience is asked.\n- Second way: a diploma in General Nursing Midwifery from a recognised board or council, and 1 year of experience in a hospital of at least 50 beds. Only experience after the diploma counts.\n- In both ways you must be registered as a Nurse or Nurse-Midwife (RN or RN & RM) with any Nursing Council by 5 February 2027.\n- Registration with the Delhi Nursing Council is needed at the time of appointment. The notice does not ask for it on the day of the form.\n- Pay is Level 7, ₹44,900 to ₹1,42,400, in the Department of Health & Family Welfare. The post is Group B.\n- Of the 1,355 posts, 55 are for PwBD. They are for some disabilities of arm, leg or spine, leprosy cured, dwarfism, acid attack, cerebral palsy, specific learning disability, and more than one of these. The post is marked as not suitable for blindness, low vision, deafness and hard of hearing.\n\n## Can people from other states apply?\n- You must be a citizen of India. We found no condition in the notice that you must live in Delhi.\n- All posts are open to men, women and transgender persons.\n- OBC is the trap. Only OBC (Delhi) people get the OBC posts, marks and age relaxation. Other OBC people are treated as General and must apply under UR.\n- Two certificates are accepted for OBC. One is the OBC (Delhi) certificate of the Revenue Department of Delhi. The other is made outside Delhi for a community on the Delhi list, on the basis of a Delhi OBC certificate of the father, siblings and real uncles (father's side only), who lived in Delhi before 8 September 1993.\n- The notice does not say separately whether SC and ST people of other states get the reserved posts. Ask DSSSB before you choose the category.\n\n## Who cannot apply\n- People who do not have the full qualification, experience or age on 5 February 2027. The notice gives no relaxation for people whose result is still to come.\n- People with a disability that is not marked as suitable for the post do not get the PwBD age relaxation there. Food Safety Officer, Chemist, Forest Ranger and Patwari are marked as not suitable for PwBD at all.\n- People with a General Nursing Midwifery diploma but without the 1 year of experience, for Nursing Officer. The notice lets the authority relax rules in special cases; do not count on it.\n\n## Contract workers\n- People on contract in the same department can get up to 5 years of age relaxation, one time. The notice writes this for post codes 48 to 53/26 only. It is not written for Nursing Officer.\n- The relaxation is equal to the time worked. A year counts only with 120 working days or more (180 for Librarian and Labour Welfare Superintendent).\n- You must be working there on contract when you apply, and you must not have used this relaxation before.\n\n## Forest Ranger: body and walking test\n- Men: height 163 cm, chest 84 cm with 5 cm expansion. Women: height 150 cm, chest 79 cm with 5 cm expansion.\n- Lower height, 152 cm for men and 145 cm for women, may be allowed for Scheduled Tribes and some hill and north-east communities named in the notice.\n- Men must walk 25 km and women 16 km within 4 hours.\n- Night blindness, colour blindness and squint are not allowed.\n\n## If you want more than one post\n- You can send one form for each post code. The notice sets the limit as one form for the same post code.\n- It does not say that the exams will be on different days.\n\n## On the day of the exam\n- The centres are in Delhi, the area around it (NCR) and other states, as DSSSB decides. You cannot ask for a change of date, time or centre.\n- Do not take a mobile (even switched off), watch of the electronic kind, earbuds, Bluetooth, calculator, camera or metal things. There is no place to keep them, and you can be barred.\n- Wear light clothes with half sleeves, without big buttons or a brooch. Wear slippers or low sandals. Shoes are not allowed.\n\n## Points that can change\n- DSSSB calls the number of posts tentative. It can go up or down, even to zero.\n- DSSSB can change the exam pattern before the exam, or cancel the notice or a part of it.\n- Junior Engineer (Horticulture), 54/26, has only 1 post and it is for OBC (Delhi).\n- Ex-Servicemen have 1 post in 58/26. Meritorious sports persons have 1 post in 58/26 and 1 in 71/26. These are inside the totals.\n- Tell nothing false in the form. The form can be cancelled at any stage.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply online: DSSSB form website (opens 7 January, 12 noon)",
+      "url": "https://dsssbonline.nic.in",
+      "from": "2027-01-07"
+    },
+    {
+      "kind": "notification",
+      "label": "Full notice, Advertisement 07/2026 (PDF, 45 pages, in English)",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advertisement_07-2026.pdf",
+      "from": ""
+    },
+    {
+      "kind": "syllabus",
+      "label": "Syllabus of the one-exam technical pattern, 200 marks (PDF)",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/universal-tab/syllabus_i-t-t_one_tier_technical_200_marks.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "DSSSB page of current vacancies",
+      "url": "https://dsssb.delhi.gov.in/dsssb-vacancies",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "DSSSB website",
+      "url": "https://dsssb.delhi.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I apply for Nursing Officer with a GNM diploma?",
+      "a": "Yes, if you have 1 year of experience in a hospital of at least 50 beds after the diploma, and you are registered as a nurse with any Nursing Council. People with B.Sc Nursing or Post Basic B.Sc Nursing are not asked for experience."
+    },
+    {
+      "q": "I am registered with the nursing council of another state. Is that enough?",
+      "a": "For the form, yes: the notice accepts registration with any Nursing Council. You must be registered with the Delhi Nursing Council at the time of appointment."
+    },
+    {
+      "q": "I am OBC from Bihar or UP. Do I get OBC reservation?",
+      "a": "As a rule no. Only OBC (Delhi) people get it. An OBC certificate made outside Delhi counts only if your community is on the Delhi list and the certificate was made on the basis of a Delhi OBC certificate of your father, siblings and real uncles (father's side only), who lived in Delhi before 8 September 1993. Otherwise apply under UR, with the General age limit. Men must then pay the fee; women pay no fee."
+    },
+    {
+      "q": "Is there negative marking?",
+      "a": "Yes. 0.25 marks are cut for each wrong answer of one mark."
+    },
+    {
+      "q": "When is the exam?",
+      "a": "The notice gives no date. DSSSB will tell it later on its website."
+    },
+    {
+      "q": "Can I correct a mistake after I submit the form?",
+      "a": "No. DSSSB does not accept any change after submission, not even of the category. Do not send a second form for the same post code; then all your forms for it are rejected."
+    }
+  ],
+  "sources": [
+    {
+      "name": "DSSSB notice, Advertisement 07/2026",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advertisement_07-2026.pdf",
+      "date": "2026-12-30"
+    },
+    {
+      "name": "DSSSB page of current vacancies",
+      "url": "https://dsssb.delhi.gov.in/dsssb-vacancies",
+      "date": ""
+    },
+    {
+      "name": "DSSSB syllabus, one-exam technical pattern of 200 marks",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/universal-tab/syllabus_i-t-t_one_tier_technical_200_marks.pdf",
+      "date": ""
+    }
+  ],
+  "reviseOn": "2027-01-08",
+  "practice": [],
+  "checkedOn": "2027-01-03",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "publishedOn": "",
+  "updatedOn": "2027-01-03",
+  "changes": []
+}

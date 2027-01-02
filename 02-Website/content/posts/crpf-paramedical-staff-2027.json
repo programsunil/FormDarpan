@@ -1,0 +1,832 @@
+{
+  "type": "job",
+  "status": "draft",
+  "noExam": false,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "slug": "crpf-paramedical-staff-2027",
+  "title": "CRPF Paramedical Staff 2027: 502 Posts, Last Date 30 January",
+  "subtitle": "18 kinds of posts from Constable to Inspector, for people with 10th, 12th, a Diploma or a degree",
+  "shortTitle": "CRPF Paramedical Staff 2027 (502 Posts)",
+  "org": "Central Reserve Police Force (CRPF), Ministry of Home Affairs",
+  "advtNo": "Recruitment of Paramedical Staff-2027, notice of 17 December 2026",
+  "state": "all-india",
+  "quals": [
+    "10th",
+    "12th",
+    "diploma",
+    "graduate",
+    "medical"
+  ],
+  "exam": "crpf-paramedical-staff-2027",
+  "totalPosts": 502,
+  "summary": "CRPF takes men and women for 502 paramedical posts in all of India, such as Staff Nurse, Physiotherapy Assistant, Safai Karamchari and X-ray Assistant. Each of the 18 posts has its own study and age limit. The form is open from 1 January to 30 January 2027, 11:59 pm. You may apply for only one post and only once. There is a running test, a measurement of height and chest, a written exam, a trade test and a medical. People with disabilities (PwD) cannot apply.",
+  "dates": {
+    "applyStart": "2027-01-01",
+    "applyEnd": "2027-01-30",
+    "lateEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Closing time of the form",
+      "text": "30 January 2027, 11:59 pm (from the CRPF notice of 31 December 2026)"
+    },
+    {
+      "label": "Day for age and study: all ASI posts, X-ray Assistant, Laboratory Assistant, Electrician, Steward, Kitchen Service",
+      "text": "1 January 2027"
+    },
+    {
+      "label": "Day for age: all other posts",
+      "text": "30 January 2027"
+    },
+    {
+      "label": "Day for SC, ST, OBC and EWS status",
+      "text": "30 January 2027"
+    },
+    {
+      "label": "Running test, written exam and other stages",
+      "text": "The notice does not give a date"
+    },
+    {
+      "label": "Answer key",
+      "text": "On the CRPF website within a week of the exam"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Men of UR (open category), OBC and EWS: Group B (Inspector, Sub-Inspector)",
+      "amount": "Rs 200"
+    },
+    {
+      "label": "Men of UR (open category), OBC and EWS: Group C (ASI, Head Constable, Constable)",
+      "amount": "Rs 100"
+    },
+    {
+      "label": "Women of all categories, SC, ST and ex-servicemen",
+      "amount": "No exam fee"
+    },
+    {
+      "label": "Service charge, for everybody",
+      "amount": "The notice does not give the amount"
+    }
+  ],
+  "feeNote": "Payment is online only: UPI, net banking, debit or credit card, or CSC Wallet. The notice says that service charges are paid by all candidates, whatever their category. So people who pay no exam fee may still see a small charge. The fee is not given back. Ex-servicemen who already got a regular Group C or D government job through the ex-servicemen reservation get no fee relief.",
+  "age": {
+    "asOn": "",
+    "maxOn": "",
+    "min": null,
+    "max": null,
+    "note": "The age limit is different for each post: see the table \"Study and age for each post\". For nine posts age is counted on 1 January 2027, for the other nine on 30 January 2027. Relaxation of the upper age: SC and ST 5 years, OBC 3 years, UR and EWS none. Ex-servicemen take away their military service from their age and then get 3 years (OBC 6, SC and ST 8). Central government civilian employees with at least 3 years of regular service: for Group C posts up to 40 years (OBC 43, SC and ST 45). Children and dependent family members of people killed in the 1984 riots get 5 years more, with a certificate of the District Magistrate. People who lived in Jammu and Kashmir between 1 January 1980 and 31 December 1989 get 5 years (OBC 8, SC and ST 10). Trap: you get the relaxation of your category only if your post has a seat for that category. If there is no such seat and you do not meet the UR conditions, the form is rejected at any stage. Only ex-servicemen are taken without this condition."
+  },
+  "tables": [
+    {
+      "title": "Posts, pay level and category",
+      "head": [
+        "Post",
+        "Pay (Rs a month)",
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "UR",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Inspector (Dietician)",
+          "Level 7 (44,900 to 1,42,400)",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "Sub-Inspector (Staff Nurse)",
+          "Level 6 (35,400 to 1,12,400)",
+          "17",
+          "9",
+          "32",
+          "12",
+          "48",
+          "118"
+        ],
+        [
+          "Sub-Inspector (Radiographer)",
+          "Level 6 (35,400 to 1,12,400)",
+          "1",
+          "1",
+          "3",
+          "1",
+          "4",
+          "10"
+        ],
+        [
+          "Assistant Sub-Inspector (Physiotherapist)",
+          "Level 5 (29,200 to 92,300)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "Assistant Sub-Inspector (Operation Theatre Technician)",
+          "Level 5 (29,200 to 92,300)",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "3"
+        ],
+        [
+          "Assistant Sub-Inspector (Dental Technician)",
+          "Level 5 (29,200 to 92,300)",
+          "1",
+          "1",
+          "1",
+          "0",
+          "5",
+          "8"
+        ],
+        [
+          "Assistant Sub-Inspector (Laboratory Technician)",
+          "Level 5 (29,200 to 92,300)",
+          "6",
+          "3",
+          "10",
+          "4",
+          "16",
+          "39"
+        ],
+        [
+          "Head Constable (X-ray Assistant)",
+          "Level 4 (25,500 to 81,100)",
+          "15",
+          "7",
+          "19",
+          "2",
+          "25",
+          "68"
+        ],
+        [
+          "Head Constable (Radiographer, Vet)",
+          "Level 4 (25,500 to 81,100)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "Head Constable (Veterinary)",
+          "Level 4 (25,500 to 81,100)",
+          "2",
+          "1",
+          "4",
+          "1",
+          "6",
+          "14"
+        ],
+        [
+          "Head Constable (Laboratory Assistant)",
+          "Level 4 (25,500 to 81,100)",
+          "2",
+          "1",
+          "2",
+          "1",
+          "7",
+          "13"
+        ],
+        [
+          "Head Constable (Electrician)",
+          "Level 4 (25,500 to 81,100)",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "Head Constable (Steward)",
+          "Level 4 (25,500 to 81,100)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "3",
+          "3"
+        ],
+        [
+          "Head Constable (Physiotherapy Assistant)",
+          "Level 4 (25,500 to 81,100)",
+          "13",
+          "6",
+          "27",
+          "2",
+          "31",
+          "79"
+        ],
+        [
+          "Constable (Safai Karamchari)",
+          "Level 3 (21,700 to 69,100)",
+          "11",
+          "5",
+          "19",
+          "7",
+          "29",
+          "71"
+        ],
+        [
+          "Constable (Dhobi/Washerman)",
+          "Level 3 (21,700 to 69,100)",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "Constable (Kitchen Service)",
+          "Level 3 (21,700 to 69,100)",
+          "7",
+          "3",
+          "13",
+          "5",
+          "19",
+          "47"
+        ],
+        [
+          "Constable (Ward Boy/Ward Girl)",
+          "Level 3 (21,700 to 69,100)",
+          "3",
+          "1",
+          "6",
+          "2",
+          "9",
+          "21"
+        ],
+        [
+          "Total",
+          "",
+          "79",
+          "38",
+          "140",
+          "37",
+          "208",
+          "502"
+        ]
+      ]
+    },
+    {
+      "title": "Study and age for each post",
+      "head": [
+        "Post",
+        "Study you need",
+        "Age (without relaxation)",
+        "Age counted on",
+        "Government servants"
+      ],
+      "rows": [
+        [
+          "Inspector (Dietician)",
+          "B.Sc (Home Science or Home Economics) with nutrition as a subject, or equivalent. And a Diploma in dietetics, or a Master Degree in Home Science (Food and Nutrition)",
+          "Below 30 years",
+          "30 January 2027",
+          "Up to 45 years"
+        ],
+        [
+          "Sub-Inspector (Staff Nurse)",
+          "12th pass. And the Diploma course in General Nursing and Midwifery of 3 or 3 and a half years. And registered as nurse, or nurse and midwife, with the Central or a State Nursing Council",
+          "Not above 30 years",
+          "30 January 2027",
+          "Relaxation of up to 5 years"
+        ],
+        [
+          "Sub-Inspector (Radiographer)",
+          "12th with Science as a subject. And a Diploma or Certificate (2-year course) in Radio diagnosis",
+          "Below 30 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ],
+        [
+          "Assistant Sub-Inspector (Physiotherapist)",
+          "12th with Science as a subject. And a Bachelor degree or a 3-year Diploma in Physiotherapy",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Assistant Sub-Inspector (Operation Theatre Technician)",
+          "10th with Science as a subject. And the Operation Theatre Assistant certificate, or the Operation Theatre Assistance-cum-Central Sterile Supply Assistant training",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Assistant Sub-Inspector (Dental Technician)",
+          "10th with Science as a subject. And a 2-year dental hygienist course recognised by the Dental Council of India",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Assistant Sub-Inspector (Laboratory Technician)",
+          "10th with Science as a subject. And a Diploma or certificate in Medical Laboratory Technology",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Head Constable (X-ray Assistant)",
+          "10th with Science as a subject. And a 2-year Diploma or Certificate course in Radio diagnosis",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Head Constable (Radiographer, Vet)",
+          "12th with Physics, Chemistry and Biology. And a Degree, Diploma or certificate in Veterinary radiography. Good to have, not a must: 1 year of experience as Radiographer",
+          "18 to 25 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ],
+        [
+          "Head Constable (Veterinary)",
+          "12th with Physics, Chemistry and Biology. And a Degree, Diploma or certificate of at least 1 year in veterinary therapeutics or livestock management. Good to have, not a must: 1 year of experience",
+          "18 to 25 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ],
+        [
+          "Head Constable (Laboratory Assistant)",
+          "10th with Science as a subject. And the Laboratory Assistant course certificate. Good to have, not a must: Diploma in Medical Laboratory Technology",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Head Constable (Electrician)",
+          "10th pass. And a Diploma in the Electrician trade, preferably from a Government Polytechnic or ITI, with a certificate of competency",
+          "20 to 25 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Head Constable (Steward)",
+          "10th pass. And a Diploma in Food and Beverage Services from an institution of the Central or a State Government",
+          "18 to 23 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Head Constable (Physiotherapy Assistant)",
+          "12th pass. And a 2-year Diploma or certificate course in Physiotherapy. Good to have, not a must: 1 year of experience",
+          "18 to 25 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ],
+        [
+          "Constable (Safai Karamchari)",
+          "10th pass. And able to read and write English, Hindi or the local language",
+          "18 to 25 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ],
+        [
+          "Constable (Dhobi/Washerman)",
+          "10th pass. And able to read and write English, Hindi or the local language. And at least 1 year of experience as Dhobi or Washerman",
+          "18 to 25 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ],
+        [
+          "Constable (Kitchen Service)",
+          "10th pass. And at least 1 year of experience as cook. And medically fit",
+          "18 to 23 years",
+          "1 January 2027",
+          "Not written in the post table"
+        ],
+        [
+          "Constable (Ward Boy/Ward Girl)",
+          "10th pass. And able to read and write English, Hindi or the local language. And a First Aid certificate from St. John Ambulance or the Red Cross Society of India",
+          "18 to 25 years",
+          "30 January 2027",
+          "Up to 40 years"
+        ]
+      ]
+    },
+    {
+      "title": "Height and chest for each rank",
+      "head": [
+        "Rank",
+        "Who",
+        "Height, men",
+        "Height, women",
+        "Chest, men"
+      ],
+      "rows": [
+        [
+          "Inspector, Sub-Inspector, ASI, Head Constable",
+          "UR, EWS, SC, OBC",
+          "170 cm",
+          "157 cm",
+          "80 cm, at least 5 cm expansion"
+        ],
+        [
+          "Inspector, Sub-Inspector, ASI, Head Constable",
+          "ST",
+          "162.5 cm",
+          "150 cm",
+          "76 to 81 cm"
+        ],
+        [
+          "Inspector, Sub-Inspector, ASI, Head Constable",
+          "Garhwalis, Kumaonis, Gorkhas, Dogras, Marathas; people of Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, Assam, Himachal Pradesh, Kashmir, Leh and Ladakh",
+          "165 cm",
+          "155 cm",
+          "78 to 83 cm"
+        ],
+        [
+          "Constable (all four trades)",
+          "UR, EWS, SC, OBC",
+          "170 cm",
+          "157 cm",
+          "80 cm, at least 5 cm expansion"
+        ],
+        [
+          "Constable (all four trades)",
+          "ST",
+          "162.5 cm",
+          "150 cm",
+          "76 to 81 cm"
+        ],
+        [
+          "Constable (all four trades)",
+          "ST of Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura and of districts affected by Left-Wing Extremism",
+          "160 cm",
+          "147.5 cm",
+          "76 to 81 cm (the chest table has only one line for ST)"
+        ],
+        [
+          "Constable (all four trades)",
+          "Garhwalis, Kumaonis, Dogras, Marathas; people of Assam, Himachal Pradesh, Jammu and Kashmir",
+          "165 cm",
+          "155 cm",
+          "78 to 83 cm"
+        ],
+        [
+          "Constable (all four trades)",
+          "People of Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura and of the Gorkha Territorial Administration area (Darjeeling, Kalimpong, Kurseong and the 18 places named in the notice)",
+          "162.5 cm",
+          "152.5 cm",
+          "77 to 82 cm"
+        ]
+      ]
+    },
+    {
+      "title": "Running and jumping test",
+      "head": [
+        "Posts",
+        "Test",
+        "Men",
+        "Women"
+      ],
+      "rows": [
+        [
+          "All posts except Kitchen Service",
+          "Race",
+          "1 mile in 7.5 minutes",
+          "800 metres in 6 minutes"
+        ],
+        [
+          "All posts except Kitchen Service",
+          "Long jump, 3 chances",
+          "10 feet",
+          "6 feet"
+        ],
+        [
+          "All posts except Kitchen Service",
+          "High jump, 3 chances",
+          "3 feet",
+          "2.5 feet"
+        ],
+        [
+          "Constable (Kitchen Service)",
+          "Race only",
+          "1 mile in 10 minutes",
+          "1 mile in 12 minutes"
+        ]
+      ]
+    },
+    {
+      "title": "Written exam: 100 questions, 100 marks, 2 hours",
+      "head": [
+        "Part",
+        "Subject",
+        "Questions",
+        "Marks"
+      ],
+      "rows": [
+        [
+          "A",
+          "General Intelligence and Reasoning",
+          "10",
+          "10"
+        ],
+        [
+          "A",
+          "General Knowledge and General Awareness",
+          "10",
+          "10"
+        ],
+        [
+          "A",
+          "Numerical Aptitude",
+          "15",
+          "15"
+        ],
+        [
+          "A",
+          "English or Hindi Comprehension (you choose)",
+          "15",
+          "15"
+        ],
+        [
+          "B",
+          "Your own trade",
+          "50",
+          "50"
+        ],
+        [
+          "Total",
+          "",
+          "100",
+          "100"
+        ]
+      ]
+    },
+    {
+      "title": "Marks you must reach",
+      "head": [
+        "Rank",
+        "Category",
+        "Written exam",
+        "Trade test (20 marks)"
+      ],
+      "rows": [
+        [
+          "Inspector, Sub-Inspector, ASI, Head Constable",
+          "UR, EWS, ex-servicemen",
+          "45% in each part and 50% in total",
+          "10 marks"
+        ],
+        [
+          "Inspector, Sub-Inspector, ASI, Head Constable",
+          "SC, ST, OBC",
+          "40% in each part and 45% in total",
+          "9 marks"
+        ],
+        [
+          "Constable",
+          "UR, EWS, ex-servicemen",
+          "40% in each part and 45% in total",
+          "8 marks"
+        ],
+        [
+          "Constable",
+          "SC, ST, OBC",
+          "35% in each part and 40% in total",
+          "7 marks"
+        ]
+      ]
+    },
+    {
+      "title": "The 35 recruitment centres (the department can change them)",
+      "head": [
+        "State",
+        "Group Centre of CRPF"
+      ],
+      "rows": [
+        [
+          "Assam",
+          "Guwahati, Khatkhati, Udarband (Silchar)"
+        ],
+        [
+          "Bihar",
+          "Muzaffarpur, Mokamaghat"
+        ],
+        [
+          "Chhattisgarh",
+          "Arang (village Bhilai, district Raipur)"
+        ],
+        [
+          "Delhi",
+          "Jharoda Kalan"
+        ],
+        [
+          "Gujarat",
+          "Gandhinagar"
+        ],
+        [
+          "Haryana",
+          "Sonepat, Pinjore"
+        ],
+        [
+          "Jammu and Kashmir",
+          "Bantalab (Jammu)"
+        ],
+        [
+          "Jharkhand",
+          "Ranchi"
+        ],
+        [
+          "Karnataka",
+          "Bengaluru"
+        ],
+        [
+          "Kerala",
+          "Pallipuram (Thiruvananthapuram)"
+        ],
+        [
+          "Madhya Pradesh",
+          "Neemuch, Bhopal"
+        ],
+        [
+          "Maharashtra",
+          "Nagpur, Talegaon (Pune)"
+        ],
+        [
+          "Manipur",
+          "Langjing (Imphal)"
+        ],
+        [
+          "Odisha",
+          "Bhubaneswar"
+        ],
+        [
+          "Punjab",
+          "Jalandhar"
+        ],
+        [
+          "Rajasthan",
+          "Ajmer 1, Ajmer 2"
+        ],
+        [
+          "Tamil Nadu",
+          "Avadi (Chennai)"
+        ],
+        [
+          "Telangana",
+          "Hyderabad, Rangareddy"
+        ],
+        [
+          "Tripura",
+          "Agartala"
+        ],
+        [
+          "Uttarakhand",
+          "Kathgodam (Nainital)"
+        ],
+        [
+          "Uttar Pradesh",
+          "Lucknow, Chandauli, Amethi, Prayagraj, Rampur"
+        ],
+        [
+          "West Bengal",
+          "Durgapur, Siliguri"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Running and jumping test (PET). You must pass it, but it gives no marks. Ex-servicemen do not have to do it. There is no appeal against the race.",
+    "Measurement of height, chest and weight (PST). Nobody is rejected for weight at this stage. If you do not agree with the measurement, you can appeal at the same centre on the same day.",
+    "Written exam on computer (CBT): one paper with 100 questions for 100 marks in 2 hours. You must pass Part A and Part B and the total. The notice does not say if marks are cut for wrong answers.",
+    "Trade test of 20 marks: practical work 10, knowledge of tools 5, experience 5 (1 mark for each year, up to 5 years). It must be passed. Original papers are checked here too.",
+    "Document check and detailed medical. The result is only fit or unfit. If you are unfit, you can ask for a second medical (RME), but you must sign for it at once.",
+    "The merit list is made from the marks of the written exam, separately for each trade and category, for all of India. There is no waiting list.",
+    "If marks are equal: first the marks in Part A, then Part B, then the older person, then the alphabetical order of first names."
+  ],
+  "howTo": [
+    "Choose one post. One person may send only one form for one post. If more than one form is found, all your forms are rejected.",
+    "Check in the tables that your study, age, height and category fit this post. Also look if the post has a seat for your category.",
+    "Keep an email address and a mobile number ready that work during the whole recruitment. Name, email and mobile number cannot be changed after registration.",
+    "Open https://recruitment.crpf.gov.in/ and register. The login ID (Application Sequence Number) and the password come to your email.",
+    "Log in again. Fill in category, personal details, address, study and post. Write your name, date of birth and the names of your parents exactly as in the 10th certificate. One session lasts 30 minutes; then you must log in again.",
+    "Be careful with your home state and district. They must be the same as in your domicile certificate. A difference cancels the form at the medical.",
+    "Upload the photo: colour, 35 mm x 45 mm, light background, not older than 3 months, no cap, no glasses, both ears visible, 50 to 100 KB. The date on which it was taken must be printed on the photo. Without this date the form is rejected. Use JPG: one place of the notice allows only JPG/JPEG.",
+    "Upload the signature: black ink on white paper, in running letters, not capitals, 50 to 100 KB. Papers: 100 to 500 KB each, JPG, PNG or PDF.",
+    "Decide about your data. After the final result CRPF puts the names, dates of birth, full addresses, email addresses and marks of candidates on its website. You can say no to this while you fill in the form.",
+    "Check everything, send the form and pay. After sending nothing can be changed, the form cannot be taken back and the fee is not returned.",
+    "Keep a print of the form. Admit cards do not come by post; download them from the CRPF website."
+  ],
+  "documents": [
+    "10th certificate, for name, date of birth and names of parents",
+    "Certificates and marksheets of the study asked for your post, including the registration of a nursing council for Staff Nurse",
+    "Experience certificate, if your post asks for it or if you want the experience marks. A false one ends the recruitment for you",
+    "SC, ST, OBC, EWS or ex-servicemen certificate in the format of the notice (Annexures II to VII). Other formats are not accepted. It is asked for at the measurement (PST)",
+    "OBC people also sign the declaration in Annexure IX that they are not in the Creamy Layer. The day that counts is 30 January 2027",
+    "Certificate for the lower height or chest (Annexure VI), if you ask for it",
+    "Domicile certificate",
+    "For central government civilian employees who ask for age relaxation: certificate of the head of office (Annexure X)",
+    "At every test: two colour prints of the admit card, two new colour passport photos and one original photo ID. If the ID does not show the date of birth, also an original proof of it"
+  ],
+  "body": "## Understand this first\n- These are uniformed posts in an armed force (\"combatised\"). You can be sent to any place in India and abroad.\n- The posts are temporary, but the notice says they are likely to go on.\n- The number of posts can go up or down. It already includes posts that stayed empty in the last recruitment.\n- 10% of the posts are for ex-servicemen. If too few come, other people of the same category get them.\n\n## Who cannot apply\n- People with disabilities (PwD). The notice says this clearly.\n- People who do not yet have the full study for the post.\n- People who are not citizens of India.\n- Ex-servicemen without a degree who have less than 15 years of service in the forces on 30 January 2027. The notice says they are not eligible.\n- Sons, daughters and dependants of ex-servicemen can apply, but not as ex-servicemen. They get no age relaxation or reserved post for it.\n- People who have a living husband or wife and have married again, and people who have married such a person. The central government can allow an exception.\n- People whose degree is from an open or distance course that was not recognised by the Distance Education Council for that time.\n\n## Pay and ranks\n- Inspector: Level 7. Sub-Inspector: Level 6. Assistant Sub-Inspector (ASI): Level 5. Head Constable: Level 4. Constable: Level 3.\n- To the pay come Dearness Allowance, HRA, Ration Money, Washing Allowance and Transport Allowance by the rules of CRPF.\n- The new contributory pension scheme applies.\n\n## Traps in the post table\n- Small posts have no seat for some categories. Physiotherapist (1 post), Radiographer Vet (1) and Steward (3) have only UR seats. There an SC, ST or OBC person gets no age relaxation and must meet the UR conditions.\n- The codes of two trades are not in the order of the post table. Code 16 is Kitchen Service and code 17 is Dhobi/Washerman.\n- One general line of the notice says that age is counted on 30 January 2027. The table of the posts and point 35 of the conditions give 1 January 2027 for nine posts. We have followed the table.\n- For Inspector and the two Sub-Inspector posts the notice gives no minimum age.\n- For the posts with 30 January 2027 the notice names this day only for age. It gives no separate day for the study. So have the study complete before you send the form.\n\n## Level of the written exam\n- Inspector, Sub-Inspector and ASI: like the graduate level exam of SSC for Sub-Inspectors.\n- Constable: like the Constable GD exam of SSC or Class 10. Head Constable: Class 12 level.\n- The questions on your trade are in Hindi and English.\n- The exam city is decided later, by the number of people who pass the running test and the measurement.\n- A mobile phone or calculator in the exam building cancels your form, even if you do not use it. You can be shut out for up to 5 years.\n\n## Medical\n- Knock knees, flat feet, varicose veins and squint are not allowed. Good colour vision is needed.\n- \"Temporarily unfit\" does not exist in the medical: the result is fit or unfit.\n- If a tattoo was removed and has faded a lot, it is treated as a scar. The medical board looks at it.\n- A woman who is found to be pregnant at the running test is set as temporarily unfit for this test. Her seat is kept if she was selected. She is tested again six weeks after the birth, with a medical certificate.\n\n## Moved from one state to another\n- SC, ST and OBC people who moved must choose in the form: reservation in the state they come from, or unreserved in the new state. This choice cannot be changed later.\n\n## Two later notices\n- 31 December 2026: the form is at recruitment.crpf.gov.in, until 30 January 2027, 11:59 pm.\n- 1 January 2027: a new point 22 about personal data. After the final result CRPF shows data such as name, names of parents or husband, date of birth, category, marks, full address and email address on its website. You can refuse this only while you fill in the form.\n\n## Money and help\n- No travel money is paid for any test.\n- CRPF warns about people who ask for money for a selection. Tell the recruitment board or the police.\n- Helpline: 011-26160255, Monday to Friday, 10 am to 6 pm.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: CRPF registration and login",
+      "url": "https://recruitment.crpf.gov.in/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Full notice of 17 December 2026 (PDF, 36 pages)",
+      "url": "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Amendment of 1 January 2027: personal data on the website (PDF, 1 page)",
+      "url": "https://rect.crpf.gov.in/Upload/Recruitment/Amendment_notice_for_PARAMEDICAL_STAFF_2027-494.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Notice of 31 December 2026: link and closing time of the form (PDF, 1 page)",
+      "url": "https://rect.crpf.gov.in/Upload/Recruitment/Notice_PARAMEDICAL_STAFF_2027-599.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "CRPF recruitment website: news and admit cards",
+      "url": "https://rect.crpf.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I apply for two posts, for example X-ray Assistant and Laboratory Assistant?",
+      "a": "No. One person may apply for one post only, with one form. If CRPF finds more than one form, all of them are rejected. If you also sit in the exam more than once, you are shut out of it."
+    },
+    {
+      "q": "I am a woman. Do I pay a fee?",
+      "a": "Women of all categories pay no exam fee. The notice also speaks of a service charge that everybody pays, whatever the category. It does not give the amount. You see it on the payment page."
+    },
+    {
+      "q": "Can people with a disability apply?",
+      "a": "No. Point 7 of the conditions says that people with disabilities (PwD) are not eligible for this exam."
+    },
+    {
+      "q": "I am an OBC man of 25 and want to be a Steward. Is that possible?",
+      "a": "No. The limit for Steward is 23 years on 1 January 2027, and all 3 posts are UR. The OBC relaxation is given only where the post has an OBC seat."
+    },
+    {
+      "q": "I made a mistake in the form after sending it. Can I correct it?",
+      "a": "No. After sending no change is allowed, and the fee is not returned. A second form would cancel both. So check every line before you send it."
+    },
+    {
+      "q": "When are the running test and the exam?",
+      "a": "The notice gives no date for any stage. Admit cards come only on the CRPF website, not by post. Look at rect.crpf.gov.in again and again."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CRPF notice, Recruitment of Paramedical Staff-2027",
+      "url": "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "CRPF notice with the link of the form",
+      "url": "https://rect.crpf.gov.in/Upload/Recruitment/Notice_PARAMEDICAL_STAFF_2027-599.pdf",
+      "date": "2026-12-31"
+    },
+    {
+      "name": "CRPF amendment, point 22",
+      "url": "https://rect.crpf.gov.in/Upload/Recruitment/Amendment_notice_for_PARAMEDICAL_STAFF_2027-494.pdf",
+      "date": "2027-01-01"
+    }
+  ],
+  "reviseOn": "2027-01-31",
+  "practice": [],
+  "checkedOn": "2027-01-03",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

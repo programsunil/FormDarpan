@@ -1,0 +1,951 @@
+{
+  "slug": "cgssb-constable-jail-guard-2026",
+  "type": "job",
+  "status": "draft",
+  "noExam": false,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "CGSSB Constable and Jail Guard 2026: 5,659 Posts, Last Date 18 January",
+  "subtitle": "One form and one exam in Chhattisgarh for district police, armed force, excise, jail and mineral department",
+  "shortTitle": "CGSSB Constable, Jail Guard 2026 (5,659 Posts)",
+  "org": "Chhattisgarh Staff Selection Board (CGSSB)",
+  "advtNo": "G40027, notice no. 5072 of 29 December 2026",
+  "state": "chhattisgarh",
+  "quals": [
+    "12th"
+  ],
+  "exam": "cgssb-g40027-2026",
+  "totalPosts": 5659,
+  "summary": "Chhattisgarh fills 5,659 posts for people who have passed 12th: 4,000 constables in the district police, 1,417 constables (GD) in the armed force, and smaller numbers of excise constables, jail guards, band, horse, dog squad and mineral department posts. You fill one form and give your order of choice. The form is open until 18 January 2027, 5 pm. The exam is on 4 April 2027. Age, height and residence rules differ from post to post, so read your own post.",
+  "dates": {
+    "applyStart": "2026-12-29",
+    "applyEnd": "2027-01-18",
+    "lateEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "2027-01-21",
+    "admitDate": "2027-03-23",
+    "examDate": "2027-04-04",
+    "resultDate": ""
+  },
+  "tentative": [
+    "admitDate"
+  ],
+  "otherDates": [
+    {
+      "label": "Closing time of the form",
+      "text": "18 January 2027, 5:00 pm"
+    },
+    {
+      "label": "Time to correct mistakes in the form",
+      "text": "19 January to 21 January 2027, 5:00 pm. You do it yourself online and pay Rs 50"
+    },
+    {
+      "label": "Exam time",
+      "text": "4 April 2027, 10:00 am to 12:15 pm. The main gate closes at 9:30 am"
+    },
+    {
+      "label": "The day on which age is counted",
+      "text": "1 January 2026 (not 2027)"
+    },
+    {
+      "label": "The day by which you must have passed 12th",
+      "text": "18 January 2027, the last date of the form"
+    },
+    {
+      "label": "Height, chest and running test",
+      "text": "The notice gives no date. Each department must finish it within 3 months after List A comes out"
+    }
+  ],
+  "fees": [
+    {
+      "label": "General",
+      "amount": "Rs 350"
+    },
+    {
+      "label": "OBC",
+      "amount": "Rs 250"
+    },
+    {
+      "label": "SC and ST",
+      "amount": "Rs 200"
+    },
+    {
+      "label": "Correcting the form (19 to 21 January)",
+      "amount": "Rs 50"
+    }
+  ],
+  "feeNote": "Pay online by UPI, debit card, credit card or net banking. The bank can add its own charge. Local residents of Chhattisgarh who sit in the exam get the exam fee back in the same bank account from which it was paid. So pay from your own account. The notice speaks of a refund only for local residents who come to the exam.",
+  "age": {
+    "asOn": "2026-01-01",
+    "maxOn": "",
+    "min": 18,
+    "max": null,
+    "note": "Age is counted on 1 January 2026. District police and armed force (C01, D01, E01, G01, H01A, H01B, I01): 18 years complete and 28 years not yet complete. Relaxation there: SC, ST and OBC up to 5 years (armed force: only OBC Non-Creamy Layer), women who are local residents of Chhattisgarh up to 10 years. Excise, jail and mineral posts (A01, B01, F01): at least 18. By the state circular attached to the notice the upper limit is 30 years; for local residents it is 35, and 5 more years are given to educated unemployed local residents until 31 December 2028. SC, ST and OBC get 5 years and local women 10 years. All relaxations together never go above 45 years. The extra 5 years for unemployed residents do not count for police posts. Ex-servicemen, home guards, ex-Agniveers and government staff have their own rules in the notice."
+  },
+  "tables": [
+    {
+      "title": "Posts by post code and category. We added up the jail, district police, local battalion and total rows ourselves",
+      "head": [
+        "Code",
+        "Post",
+        "Department",
+        "Total",
+        "General (UR)",
+        "SC",
+        "ST",
+        "OBC",
+        "For women (inside the total)"
+      ],
+      "rows": [
+        [
+          "A01",
+          "Excise Constable",
+          "Commercial Tax (Excise)",
+          "100",
+          "56",
+          "9",
+          "34",
+          "1",
+          "28"
+        ],
+        [
+          "B01",
+          "Jail Guard (Prahari)",
+          "Jail",
+          "100",
+          "43",
+          "8",
+          "35",
+          "14",
+          "4"
+        ],
+        [
+          "C01",
+          "Constable (Band)",
+          "Home, armed force",
+          "14",
+          "6",
+          "2",
+          "5",
+          "1",
+          "0"
+        ],
+        [
+          "D01",
+          "Constable (Horse Rider)",
+          "Home, armed force",
+          "4",
+          "2",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "E01",
+          "Constable (Dog Squad)",
+          "Home, armed force",
+          "14",
+          "6",
+          "2",
+          "4",
+          "2",
+          "0"
+        ],
+        [
+          "F01",
+          "Sipahi (Class 4)",
+          "Mineral Resources",
+          "10",
+          "4",
+          "2",
+          "3",
+          "1",
+          "1"
+        ],
+        [
+          "G01",
+          "Constable GD, District Police",
+          "Home",
+          "4000",
+          "1769",
+          "438",
+          "1234",
+          "559",
+          "1136"
+        ],
+        [
+          "H01A",
+          "Constable GD, new India Reserve battalion: 13 districts",
+          "Home, armed force",
+          "506",
+          "212",
+          "61",
+          "162",
+          "71",
+          "150"
+        ],
+        [
+          "H01B",
+          "Constable GD, new India Reserve battalion: other districts",
+          "Home, armed force",
+          "169",
+          "71",
+          "20",
+          "54",
+          "24",
+          "50"
+        ],
+        [
+          "I01",
+          "Constable GD, local battalion",
+          "Home, armed force",
+          "742",
+          "297",
+          "89",
+          "243",
+          "113",
+          "220"
+        ],
+        [
+          "Total",
+          "",
+          "",
+          "5659",
+          "2466",
+          "631",
+          "1775",
+          "787",
+          "1589"
+        ]
+      ]
+    },
+    {
+      "title": "Age and residence: which condition belongs to which post",
+      "head": [
+        "Post",
+        "Age on 1 January 2026",
+        "Who can apply"
+      ],
+      "rows": [
+        [
+          "District police GD (G01)",
+          "18 to below 28",
+          "Only local residents of Chhattisgarh"
+        ],
+        [
+          "Local battalion (I01), band (C01), horse (D01), dog squad (E01)",
+          "18 to below 28",
+          "Only local residents of Chhattisgarh with a live registration in a district employment office of the state by the last date of the form. C01, D01 and E01: only men"
+        ],
+        [
+          "India Reserve battalion (H01A)",
+          "18 to below 28",
+          "Only applicants of 13 districts: Bastar, Bijapur, Kanker, Narayanpur, Kondagaon, Sukma, Dantewada, Dhamtari, Kabirdham, Khairagarh-Chhuikhadan-Gandai, Rajnandgaon, Mohla-Manpur-Ambagarh Chowki, Gariaband. Live employment office registration"
+        ],
+        [
+          "India Reserve battalion (H01B)",
+          "18 to below 28",
+          "Only applicants of the other districts of the state. Live employment office registration"
+        ],
+        [
+          "Jail guard (B01)",
+          "18 or more; upper limit by the state circular",
+          "The notice itself writes no residence condition. The jail department paper on the same page invites local residents of Chhattisgarh, and the document list asks for the residence certificate of Chhattisgarh"
+        ],
+        [
+          "Excise constable (A01), Sipahi (F01)",
+          "18 or more; upper limit by the state circular",
+          "The notice writes no residence condition, but the document list asks for the residence certificate of Chhattisgarh"
+        ]
+      ]
+    },
+    {
+      "title": "Height and chest",
+      "head": [
+        "Post",
+        "Men: height",
+        "Men: chest (normal / expanded)",
+        "Women: height"
+      ],
+      "rows": [
+        [
+          "Excise constable (A01)",
+          "167.5 cm; ST 165 cm",
+          "81 / 86 cm",
+          "152.4 cm"
+        ],
+        [
+          "Jail guard (B01)",
+          "165 cm; ST 158 cm",
+          "83 cm; ST 78 cm (not expanded)",
+          "155 cm"
+        ],
+        [
+          "Sipahi, mineral department (F01)",
+          "165 cm",
+          "81 / 85 cm",
+          "152 cm"
+        ],
+        [
+          "District police (G01)",
+          "General, SC, OBC 168 cm; ST 158 cm; ST of Bastar and Surguja divisions 153 cm",
+          "General, SC, OBC 81 / 86 cm; ST 76 / 81 cm",
+          "158 cm; ST of Bastar and Surguja divisions 153 cm"
+        ],
+        [
+          "Armed force GD (H01A, H01B, I01)",
+          "General, OBC 168 cm; SC, Maratha 165 cm; Gorkha, Garhwali, Kumaoni 158 cm; ST 158 cm; ST of the districts of Bastar and Surguja divisions 153 cm",
+          "General, OBC 81 / 86 cm; SC, ST, Maratha 79 / 84 cm; Gorkha, Garhwali, Kumaoni 76 / 81 cm",
+          "158 cm; ST of the districts of Bastar and Surguja divisions 153 cm"
+        ],
+        [
+          "Band, horse, dog squad (C01, D01, E01)",
+          "Same as armed force GD",
+          "Same as armed force GD",
+          "Women cannot apply"
+        ]
+      ]
+    },
+    {
+      "title": "Running test (you only have to pass it)",
+      "head": [
+        "Post",
+        "Men",
+        "Women",
+        "Ex-servicemen"
+      ],
+      "rows": [
+        [
+          "District police (G01)",
+          "100 m in 14 seconds and 1500 m in 5 minutes 30 seconds",
+          "100 m in 16 seconds and 800 m in 3 minutes 30 seconds",
+          "Men: 100 m in 16 seconds and 1500 m in 5 minutes 50 seconds. Women: 100 m in 18 seconds and 800 m in 3 minutes 50 seconds"
+        ],
+        [
+          "Armed force GD (H01A, H01B, I01)",
+          "5 km in 24 minutes",
+          "1.6 km in 8 minutes 30 seconds",
+          "5 km in 24 minutes 30 seconds"
+        ],
+        [
+          "Band, horse, dog squad (C01, D01, E01)",
+          "5 km in 24 minutes",
+          "Women cannot apply",
+          "5 km in 24 minutes 30 seconds"
+        ]
+      ]
+    },
+    {
+      "title": "Written exam: the same paper for all posts",
+      "head": [
+        "Part",
+        "Subject",
+        "Questions",
+        "Marks"
+      ],
+      "rows": [
+        [
+          "1",
+          "General studies of Chhattisgarh",
+          "20",
+          "20"
+        ],
+        [
+          "2",
+          "General studies",
+          "20",
+          "20"
+        ],
+        [
+          "3",
+          "General science",
+          "15",
+          "15"
+        ],
+        [
+          "4",
+          "General maths and number ability",
+          "15",
+          "15"
+        ],
+        [
+          "5",
+          "Mental ability and reasoning",
+          "10",
+          "10"
+        ],
+        [
+          "6",
+          "Computer, telecom and cyber security basics",
+          "10",
+          "10"
+        ],
+        [
+          "7",
+          "General Hindi",
+          "5",
+          "5"
+        ],
+        [
+          "8",
+          "General English",
+          "5",
+          "5"
+        ],
+        [
+          "Total",
+          "",
+          "100",
+          "100"
+        ]
+      ]
+    },
+    {
+      "title": "District police constables (G01) by district and unit. We added up the last row",
+      "head": [
+        "District or unit",
+        "Total",
+        "General (UR)",
+        "SC",
+        "ST",
+        "OBC",
+        "For women (inside the total)"
+      ],
+      "rows": [
+        [
+          "Balod",
+          "64",
+          "31",
+          "5",
+          "19",
+          "9",
+          "17"
+        ],
+        [
+          "Balodabazar-Bhatapara",
+          "131",
+          "66",
+          "28",
+          "15",
+          "22",
+          "37"
+        ],
+        [
+          "Balrampur-Ramanujganj",
+          "207",
+          "42",
+          "8",
+          "128",
+          "29",
+          "60"
+        ],
+        [
+          "Bastar",
+          "157",
+          "50",
+          "2",
+          "81",
+          "24",
+          "46"
+        ],
+        [
+          "Bemetara",
+          "83",
+          "52",
+          "14",
+          "5",
+          "12",
+          "23"
+        ],
+        [
+          "Bijapur",
+          "94",
+          "5",
+          "6",
+          "70",
+          "13",
+          "26"
+        ],
+        [
+          "Bilaspur",
+          "289",
+          "150",
+          "55",
+          "43",
+          "41",
+          "85"
+        ],
+        [
+          "Dantewada (South Bastar)",
+          "90",
+          "7",
+          "4",
+          "67",
+          "12",
+          "26"
+        ],
+        [
+          "Dhamtari",
+          "49",
+          "42",
+          "2",
+          "3",
+          "2",
+          "12"
+        ],
+        [
+          "Durg",
+          "307",
+          "228",
+          "47",
+          "8",
+          "24",
+          "91"
+        ],
+        [
+          "Gariaband",
+          "147",
+          "57",
+          "15",
+          "54",
+          "21",
+          "43"
+        ],
+        [
+          "Gaurela-Pendra-Marwahi",
+          "62",
+          "14",
+          "4",
+          "35",
+          "9",
+          "17"
+        ],
+        [
+          "Janjgir-Champa",
+          "98",
+          "50",
+          "11",
+          "24",
+          "13",
+          "28"
+        ],
+        [
+          "Jashpur",
+          "137",
+          "29",
+          "7",
+          "82",
+          "19",
+          "39"
+        ],
+        [
+          "Kabirdham",
+          "79",
+          "41",
+          "10",
+          "17",
+          "11",
+          "23"
+        ],
+        [
+          "Khairagarh-Chhuikhadan-Gandai",
+          "176",
+          "86",
+          "18",
+          "48",
+          "24",
+          "51"
+        ],
+        [
+          "Korba",
+          "66",
+          "27",
+          "5",
+          "21",
+          "13",
+          "18"
+        ],
+        [
+          "Koriya",
+          "13",
+          "5",
+          "1",
+          "6",
+          "1",
+          "2"
+        ],
+        [
+          "Mahasamund",
+          "86",
+          "40",
+          "11",
+          "23",
+          "12",
+          "24"
+        ],
+        [
+          "Mahasamund (backlog)",
+          "2",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "Manendragarh-Chirmiri-Bharatpur",
+          "154",
+          "55",
+          "11",
+          "66",
+          "22",
+          "44"
+        ],
+        [
+          "Mohla-Manpur-Ambagarh Chowki",
+          "177",
+          "98",
+          "16",
+          "36",
+          "27",
+          "51"
+        ],
+        [
+          "Mungeli",
+          "19",
+          "11",
+          "5",
+          "0",
+          "3",
+          "4"
+        ],
+        [
+          "Narayanpur",
+          "197",
+          "36",
+          "9",
+          "116",
+          "36",
+          "56"
+        ],
+        [
+          "Raigarh",
+          "152",
+          "60",
+          "20",
+          "52",
+          "20",
+          "45"
+        ],
+        [
+          "Raipur",
+          "374",
+          "247",
+          "60",
+          "15",
+          "52",
+          "111"
+        ],
+        [
+          "Raipur (backlog)",
+          "11",
+          "0",
+          "2",
+          "3",
+          "6",
+          "1"
+        ],
+        [
+          "Rajnandgaon",
+          "100",
+          "50",
+          "8",
+          "25",
+          "17",
+          "29"
+        ],
+        [
+          "Sakti",
+          "25",
+          "13",
+          "6",
+          "3",
+          "3",
+          "4"
+        ],
+        [
+          "Sarangarh-Bilaigarh",
+          "138",
+          "52",
+          "19",
+          "48",
+          "19",
+          "39"
+        ],
+        [
+          "Surajpur",
+          "111",
+          "42",
+          "6",
+          "48",
+          "15",
+          "31"
+        ],
+        [
+          "Surguja",
+          "37",
+          "10",
+          "1",
+          "21",
+          "5",
+          "10"
+        ],
+        [
+          "Criminal Investigation Department, Nava Raipur (state level)",
+          "29",
+          "12",
+          "4",
+          "9",
+          "4",
+          "7"
+        ],
+        [
+          "Police Training School, Rajnandgaon",
+          "6",
+          "3",
+          "1",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "Netaji Subhash Chandra Bose State Police Academy, Chandkhuri (Raipur)",
+          "4",
+          "2",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "Police Training School, Mana (Raipur)",
+          "9",
+          "7",
+          "1",
+          "1",
+          "0",
+          "2"
+        ],
+        [
+          "Government Railway Police (Raipur)",
+          "119",
+          "49",
+          "15",
+          "38",
+          "17",
+          "34"
+        ],
+        [
+          "Police Training School, Mainpat (Surguja)",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "Total",
+          "4000",
+          "1769",
+          "438",
+          "1234",
+          "559",
+          "1136"
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "Written exam on 4 April 2027: 100 questions, 100 marks, 2 hours, on an OMR sheet. Questions are in Hindi and English. A wrong answer, or more than one marked answer, costs 1/4 mark. A blank answer costs nothing.",
+    "Minimum marks: 33% for the unreserved category and 23% for reserved categories.",
+    "With equal marks the older person comes first. If the age is equal too, the marks of Part 1, then Part 2 and so on decide. After that the earlier form decides.",
+    "List A: from marks, your order of choice and reservation, people up to 15 times the number of posts in each category are called to the physical stage.",
+    "Physical stage by the department: height, chest and, where the table names it, running. You only have to pass it; it adds no marks. In the running test of the armed force you get only one chance. If you are absent, you are out for that post.",
+    "Band, horse rider and dog squad also have a trade test of 30 marks. General needs 50%, SC, ST and OBC need 40%. It is only to pass.",
+    "List B: the final list, as long as the number of posts. There is no waiting list. It is valid for 6 months.",
+    "People on List B must do Aadhaar verification and upload their papers online within 15 days. Otherwise the candidature is cancelled.",
+    "Then the department checks the original papers and your health. If you do not meet the conditions of the post you got, you are out. You cannot move to another post. For district and division posts, the department gives the district or division by central counselling."
+  ],
+  "howTo": [
+    "Read your post in the tables above: age, residence, height, chest and running. Passing the exam does not help if you do not meet them.",
+    "Open the CGSSB page of exam G40027 (link below) and press \"Online Application Form\".",
+    "Make a profile with your mobile number, email and OTP. If you already have a profile, you must still update it, because a live photo is needed. Write your name in English capital letters and the date of birth as in the 10th marksheet.",
+    "Take the live photo with a webcam or phone camera in front of a light background. You have to blink your eyes normally while it is taken.",
+    "Check the residence, home district, category and special group (ex-serviceman, home guard, Agniveer) in the profile. The form takes these details from there.",
+    "In the form, tick the posts for which you are eligible and put them in your order of choice. You can choose more than one post. You are considered only for the codes you choose, in that order, and the order cannot be changed.",
+    "Choose the exam district, read the declaration and pay the fee online.",
+    "After the payment you must press \"SUBMIT\". If you do not press it, the form is not valid even though the fee is paid.",
+    "Print the form and keep it. Do all this before 5 pm on 18 January 2027.",
+    "Found a mistake? Correct it yourself online from 19 January to 21 January 2027, 5 pm, for Rs 50. After that nothing is changed."
+  ],
+  "documents": [
+    "With the form no certificates are taken. The papers below are asked at document verification.",
+    "Residence certificate of Chhattisgarh from the competent officer",
+    "10th marksheet (also for the date of birth)",
+    "12th marksheet",
+    "Permanent caste certificate for reserved categories",
+    "Notarised affidavit in the fixed format that the caste certificate is true (asked for excise, district police and armed force posts)",
+    "Income certificate of the last financial year for OBC (Non-Creamy Layer)",
+    "Live registration certificate of the employment office for armed force posts",
+    "Experience certificate for horse rider and dog squad",
+    "Discharge certificate for ex-servicemen and ex-Agniveers; service certificate for home guards",
+    "No objection certificate if you now work in government or semi-government service",
+    "For jail guard, if you have them: heavy vehicle driving licence, national level sports certificate or NCC C certificate. The list names them for bonus marks",
+    "On the exam day: all pages of the admit card, printed on one side, and one original photo ID (voter ID, driving licence, PAN card, Aadhaar or similar)"
+  ],
+  "body": "## Understand this first\n- One form and one exam serve ten post codes in four departments. But each department has its own conditions. The tables above keep them apart.\n- The total of 5,659 is not printed in the notice. We added up the eight numbers of the press note of 29 December 2026. The rows of the big table in the notice give the same total.\n- The notice says that selection depends on the final order of the Supreme Court in case SLP (C) 19668/2022.\n- Level 4 pay (5200-20200, grade pay 1900) is written for all posts except Sipahi. Sipahi in the mineral department has Level 1 (4750-7440, grade pay 1300).\n\n## The age trap\n- Age is counted on 1 January 2026, although the form closes in January 2027.\n- Police and armed force: you must have completed 18 and must not have completed 28 on that day. By our count, without relaxation, that means born from 2 January 1998 to 1 January 2008.\n- People who turned 18 after 1 January 2026 cannot apply for any post.\n- For people who now work as government, corporation or contract staff or as home guards, the excise, jail and mineral posts allow up to 45 years. This does not hold for police posts. There permanent and temporary government staff can be at most 36.\n\n## India Reserve battalion: read this if you live outside Chhattisgarh\n- The rules of the armed force (8 September 2026) say that people of any state can be taken in India Reserve battalions.\n- But this notice divides all 675 posts only between applicants of Chhattisgarh districts: 506 for 13 named districts and 169 for the other districts of the state. The document list also asks for the residence certificate of Chhattisgarh.\n- So we find no post in this notice for people of other states. If you still want to apply, ask the helpline 0771-2972780 before you pay.\n\n## Who cannot apply\n- People who have not passed 12th by 18 January 2027.\n- District police, local battalion, band, horse and dog squad: people who are not local residents of Chhattisgarh.\n- Armed force: people without a live employment office registration by the last date of the form.\n- Band, horse rider and dog squad: women.\n- Police and armed force: people with a physical disability. None of the posts in this notice is reserved for people with disability; the state has exempted them from that.\n- People convicted of a crime against women.\n- Police and armed force: people who were removed from government or army service for discipline, unfitness or medical reasons.\n- People who married before the legal minimum age. Men with more than one living wife, and women who married a man who already had a living wife, unless the government gives an exemption.\n\n## Special skill for three posts\n- Band: you must be able to play an instrument from written music.\n- Horse rider: knowledge and experience of horse riding.\n- Dog squad: knowledge and experience of handling and caring for dogs.\n\n## Eyesight and body\n- District police: without glasses at least 6/9 in one eye and 6/12 in the other.\n- Armed force: without glasses at least 6/6 in one eye and 6/9 in the other. Knock knees and flat feet are not accepted.\n- Both: no eye disease, and you must be able to tell the main colours apart.\n- Jail guard: normal eyesight in both eyes.\n- In police and armed force men need at least 5 cm difference between normal and expanded chest. Women have no chest test.\n\n## Reservation\n- Excise constable has only 1 OBC post. Jail guard posts are spread over five central jails: Raipur, Durg, Bilaspur, Jagdalpur and Ambikapur, 20 posts each.\n- People of a reserved category are counted for an unreserved post only if they took no relaxation in age, minimum marks or physical standard.\n- Home guards get the reserved posts in police and armed force only after 3 years of service.\n- In the district police table there is no row for Kanker, Kondagaon and Sukma.\n\n## On the exam day\n- Exam districts: Surguja, Koriya, Jashpur, Surajpur, Bilaspur, Janjgir-Champa, Raigarh, Korba, Raipur, Balodabazar, Mahasamund, Dhamtari, Durg, Kabirdham, Rajnandgaon, Balod, Jagdalpur, Kanker, Kondagaon and Dantewada.\n- Be there at least 2 hours before. The gate closes at 9:30 am.\n- Wear light-coloured clothes with half sleeves and slippers. Black, dark blue, dark green, purple, maroon and dark brown are not allowed. No ear jewellery.\n- Bring a black or blue ball pen. Phone, electronic watch, purse, scarf, belt and cap are not allowed.\n- The timetable names 23 March 2027 as the likely day of the admit card. The exam instructions say about 7 days before the exam. Look on both days. It does not come by post.\n- Keep the admit card after the exam. It can be asked for again at the check of papers.\n- You may not leave the room in the first and the last half hour.\n- An objection to the model answers costs Rs 50 for each question. There is no recounting.\n\n## A point that is not clear\n- A jail department paper on the CGSSB page describes other rules for jail guards: pass marks of 50% and 40% in the written exam, and a physical test that gives marks. The notice of CGSSB says 33% and 23% in the written exam, and a physical stage that is only to pass. We followed the notice. The notice describes no running test for jail guard, excise and mineral posts.\n\n## If you want to ask\n- CGSSB helpline: 0771-2972780.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: CGSSB page of exam G40027",
+      "url": "https://cgssb.cgstate.gov.in/Post?PostID=G40027ONLINE",
+      "from": ""
+    },
+    {
+      "kind": "login",
+      "label": "CGSSB profile: register and login",
+      "url": "https://vyapamprofile.cgstate.gov.in/online/",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Full notice with rules, Hindi (PDF, 85 pages)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547485051-114010066.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Press note with the number of posts, Hindi (PDF, 2 pages)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/pdfs/1798548105154-99491880.pdf",
+      "from": ""
+    },
+    {
+      "kind": "notification",
+      "label": "Exam instructions, Hindi (PDF, 5 pages)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547502101-365174494.pdf",
+      "from": ""
+    },
+    {
+      "kind": "syllabus",
+      "label": "Syllabus, Hindi (PDF, 4 pages)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547513105-150431354.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "How to fill in the form, Hindi (PDF, 3 pages)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547532126-640542166.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Documents by post, Hindi (PDF, 44 pages)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798548682169-740666412.pdf",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "CGSSB website",
+      "url": "https://cgssb.cgstate.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "I am from Uttar Pradesh, Bihar or Madhya Pradesh. Can I apply?",
+      "a": "Not for the district police, the local battalion, band, horse or dog squad: you must be a local resident of Chhattisgarh. The India Reserve posts in this notice are divided only among applicants of Chhattisgarh districts. For excise, jail and mineral posts the notice writes no residence condition, but the document list asks for the residence certificate of Chhattisgarh. Ask on 0771-2972780 before you pay."
+    },
+    {
+      "q": "I was 27 on 1 January 2026 and am 28 now. Can I apply for police constable?",
+      "a": "For age, yes. Age is counted on 1 January 2026. You must not have completed 28 years on that day. You must still meet the other conditions."
+    },
+    {
+      "q": "Can I apply for more than one post with one form?",
+      "a": "Yes. Tick all posts for which you are eligible and put them in your order of choice. You are considered only for the posts you chose, in that order. The order cannot be changed later."
+    },
+    {
+      "q": "I paid the fee. Is my form complete?",
+      "a": "Only if you pressed \"SUBMIT\" after the payment. Without it the form is not valid, even though the money was paid. Then print the form."
+    },
+    {
+      "q": "Can women apply?",
+      "a": "Yes for excise constable, jail guard, Sipahi, district police and GD constable in the armed force. No for band, horse rider and dog squad. Women who are local residents of Chhattisgarh get up to 10 years relaxation in the upper age limit."
+    },
+    {
+      "q": "Will I get the exam fee back?",
+      "a": "The notice says so for local residents of Chhattisgarh who sit in the exam. The money goes back to the bank account from which it was paid. It names no date for this."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CGSSB full notice no. 5072 (G40027)",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547485051-114010066.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "CGSSB press note no. 5074 with posts and dates",
+      "url": "https://cgssb.cgstate.gov.in/uploads/pdfs/1798548105154-99491880.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "CGSSB exam instructions no. 5073",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547502101-365174494.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "CGSSB syllabus for Group 4",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547513105-150431354.pdf",
+      "date": ""
+    },
+    {
+      "name": "CGSSB instructions to fill in the form",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547532126-640542166.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "CGSSB list of documents by post",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798548682169-740666412.pdf",
+      "date": ""
+    },
+    {
+      "name": "CGSSB bank instructions",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547542820-224031614.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "CGSSB instructions for the profile",
+      "url": "https://cgssb.cgstate.gov.in/uploads/posts/1798547524821-200992966.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "Jail department paper on the method of recruitment, 2025",
+      "url": "https://vyapamprofile.cgstate.gov.in/GlobalSanPath/CGSSB/pdfs/1787317690009-183733284.pdf",
+      "date": ""
+    },
+    {
+      "name": "CGSSB page of exam G40027",
+      "url": "https://cgssb.cgstate.gov.in/Post?PostID=G40027ONLINE",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2027-01-03",
+  "reviseOn": "2027-01-22",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

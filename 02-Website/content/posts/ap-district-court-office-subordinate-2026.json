@@ -1,0 +1,640 @@
+{
+  "slug": "ap-district-court-office-subordinate-2026",
+  "type": "job",
+  "status": "draft",
+  "noExam": false,
+  "sample": false,
+  "featured": false,
+  "cancelled": false,
+  "title": "AP District Court Office Subordinate 2026: 1,063 Posts, Last Date 8 Feb",
+  "subtitle": "For people with Class 7. If you passed Intermediate or studied higher, you cannot apply",
+  "shortTitle": "AP Court Office Subordinate 2026 (1,063 Posts)",
+  "org": "High Court of Andhra Pradesh, Amaravati",
+  "advtNo": "10/2026-RC",
+  "state": "andhra-pradesh",
+  "quals": [
+    "8th"
+  ],
+  "exam": "ap-district-court-office-subordinate-2026",
+  "totalPosts": 1063,
+  "summary": "The High Court of Andhra Pradesh fills 1,063 posts of Office Subordinate in the courts of 13 judicial districts. You need Class 7. Warning: people who passed Intermediate or have a higher qualification cannot apply. People who failed Intermediate can apply. The form is open from 18 January to 8 February 2027, 11:59 pm. You must know the language of the district, and 95% of the posts are for local people of that district. Selection is by one computer exam of 80 marks.",
+  "dates": {
+    "applyStart": "2027-01-18",
+    "applyEnd": "2027-02-08",
+    "lateEnd": "",
+    "feeEnd": "",
+    "correctionEnd": "",
+    "admitDate": "",
+    "examDate": "",
+    "resultDate": ""
+  },
+  "tentative": [],
+  "otherDates": [
+    {
+      "label": "Closing time of the form",
+      "text": "8 February 2027, 11:59 pm"
+    },
+    {
+      "label": "Form for people who already work in the courts on contract, outsourcing or daily wage, and Masalchies",
+      "text": "15 to 26 February 2027, 11:59 pm, at the Principal District Court"
+    },
+    {
+      "label": "Sports quota: two sets of papers to the High Court",
+      "text": "Within 15 days from the last date of the form"
+    },
+    {
+      "label": "Day for counting age",
+      "text": "1 July 2026"
+    },
+    {
+      "label": "Exam",
+      "text": "The notice does not give a date. The schedule will be on aphc.gov.in"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Open category, EWS and BC: first district",
+      "amount": "Rs 800"
+    },
+    {
+      "label": "Open category, EWS and BC: each further district",
+      "amount": "Rs 400"
+    },
+    {
+      "label": "SC, ST and people with benchmark disability: first district",
+      "amount": "Rs 400"
+    },
+    {
+      "label": "SC, ST and people with benchmark disability: each further district",
+      "amount": "Rs 200"
+    },
+    {
+      "label": "SC and ST whose caste is not recognised in Andhra Pradesh: first district",
+      "amount": "Rs 800"
+    },
+    {
+      "label": "SC and ST whose caste is not recognised in Andhra Pradesh: each further district",
+      "amount": "Rs 400"
+    }
+  ],
+  "feeNote": "The fee is paid online only. It is not given back, even if your form is rejected or the whole recruitment is cancelled. So first check your study, age and language, and only then pay.",
+  "age": {
+    "asOn": "2026-07-01",
+    "maxOn": "",
+    "min": 18,
+    "max": 44,
+    "note": "On 1 July 2026 you must have completed 18 years and must not have completed 44 years. Worked out by us, this means: born from 2 July 1982 to 1 July 2008. Relaxation of the upper age: SC, ST, BC and EWS 5 years; people with benchmark disability 10 years; ex-servicemen by Rule 12(1)(c)(i) of the state service rules of 1996, the notice does not write the years. For people who already work in the courts on contract, outsourcing or daily wage, the upper age is relaxed if they were within the age limit when they were first taken and if they were working on the day the notice was published."
+  },
+  "tables": [
+    {
+      "title": "Posts in each district",
+      "head": [
+        "District",
+        "Total",
+        "Reserved for women",
+        "For sports persons",
+        "For people with disability",
+        "Language you must know"
+      ],
+      "rows": [
+        [
+          "Ananthapuramu",
+          "113",
+          "36",
+          "2",
+          "Hearing 1, locomotor 1, autism 1, blindness or low vision 1",
+          "Telugu and Kannada"
+        ],
+        [
+          "Chittoor",
+          "27",
+          "7",
+          "0",
+          "Locomotor 1",
+          "Telugu and Tamil"
+        ],
+        [
+          "East Godavari",
+          "72",
+          "19",
+          "2",
+          "Hearing 1, locomotor 1, autism 1",
+          "Telugu"
+        ],
+        [
+          "Guntur",
+          "100",
+          "29",
+          "0",
+          "Hearing 1, locomotor 1, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "Krishna",
+          "140",
+          "43",
+          "3",
+          "Locomotor 2, hearing 2, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "Kurnool",
+          "131",
+          "39",
+          "0",
+          "Hearing 1, locomotor 1, autism 1, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "SPSR Nellore",
+          "63",
+          "17",
+          "1",
+          "Autism 1, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "Prakasam",
+          "78",
+          "22",
+          "2",
+          "Hearing 1, locomotor or cerebral palsy 1, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "Srikakulam",
+          "22",
+          "4",
+          "0",
+          "None",
+          "Telugu and Oriya"
+        ],
+        [
+          "Visakhapatnam",
+          "150",
+          "44",
+          "2",
+          "Hearing 1, locomotor 1, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "Vizianagaram",
+          "13",
+          "2",
+          "1",
+          "None",
+          "Telugu and Oriya"
+        ],
+        [
+          "West Godavari",
+          "108",
+          "33",
+          "2",
+          "Autism and multiple disabilities 1, locomotor or cerebral palsy 1, hearing 1, blindness or low vision 1",
+          "Telugu"
+        ],
+        [
+          "YSR Kadapa",
+          "46",
+          "14",
+          "1",
+          "Locomotor 1, autism and multiple disabilities 1",
+          "Telugu"
+        ],
+        [
+          "Total",
+          "1,063",
+          "309",
+          "16",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Posts by category (the 13 tables of the notice put together by us)",
+      "head": [
+        "District",
+        "Open (OC)",
+        "EWS",
+        "BC-A",
+        "BC-B",
+        "BC-C",
+        "BC-D",
+        "BC-E",
+        "SC Group I",
+        "SC Group II",
+        "SC Group III",
+        "ST"
+      ],
+      "rows": [
+        [
+          "Ananthapuramu",
+          "44",
+          "11",
+          "8",
+          "13",
+          "1",
+          "7",
+          "4",
+          "1",
+          "7",
+          "10",
+          "7"
+        ],
+        [
+          "Chittoor",
+          "12",
+          "3",
+          "2",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "3",
+          "1",
+          "4"
+        ],
+        [
+          "East Godavari",
+          "31",
+          "6",
+          "5",
+          "7",
+          "0",
+          "4",
+          "3",
+          "0",
+          "5",
+          "6",
+          "5"
+        ],
+        [
+          "Guntur",
+          "39",
+          "11",
+          "7",
+          "12",
+          "1",
+          "8",
+          "2",
+          "1",
+          "7",
+          "7",
+          "5"
+        ],
+        [
+          "Krishna",
+          "58",
+          "14",
+          "11",
+          "12",
+          "1",
+          "9",
+          "5",
+          "1",
+          "8",
+          "11",
+          "10"
+        ],
+        [
+          "Kurnool",
+          "58",
+          "13",
+          "0",
+          "13",
+          "1",
+          "11",
+          "4",
+          "1",
+          "9",
+          "12",
+          "9"
+        ],
+        [
+          "SPSR Nellore",
+          "22",
+          "6",
+          "5",
+          "6",
+          "1",
+          "4",
+          "3",
+          "2",
+          "5",
+          "5",
+          "4"
+        ],
+        [
+          "Prakasam",
+          "32",
+          "7",
+          "6",
+          "9",
+          "1",
+          "4",
+          "3",
+          "1",
+          "6",
+          "5",
+          "4"
+        ],
+        [
+          "Srikakulam",
+          "7",
+          "2",
+          "3",
+          "2",
+          "0",
+          "0",
+          "1",
+          "1",
+          "3",
+          "1",
+          "2"
+        ],
+        [
+          "Visakhapatnam",
+          "59",
+          "16",
+          "9",
+          "16",
+          "2",
+          "11",
+          "7",
+          "2",
+          "9",
+          "11",
+          "8"
+        ],
+        [
+          "Vizianagaram",
+          "7",
+          "2",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "West Godavari",
+          "43",
+          "11",
+          "8",
+          "11",
+          "1",
+          "8",
+          "4",
+          "1",
+          "6",
+          "9",
+          "6"
+        ],
+        [
+          "YSR Kadapa",
+          "16",
+          "6",
+          "3",
+          "5",
+          "0",
+          "3",
+          "2",
+          "1",
+          "3",
+          "3",
+          "4"
+        ],
+        [
+          "Total",
+          "428",
+          "108",
+          "68",
+          "107",
+          "9",
+          "70",
+          "39",
+          "13",
+          "72",
+          "81",
+          "68"
+        ]
+      ]
+    },
+    {
+      "title": "Can I apply with my study?",
+      "head": [
+        "Your study",
+        "Can you apply?"
+      ],
+      "rows": [
+        [
+          "Class 7 passed",
+          "Yes"
+        ],
+        [
+          "Class 8, 9 or 10",
+          "Yes, if you have not passed Intermediate or studied higher"
+        ],
+        [
+          "Intermediate or an equal exam, failed",
+          "Yes"
+        ],
+        [
+          "Studying Intermediate now, or left it without an exam",
+          "The notice does not say it. Ask the help desk before you pay"
+        ],
+        [
+          "Intermediate or an equal exam, passed",
+          "No"
+        ],
+        [
+          "Degree or any other study above Intermediate",
+          "No"
+        ],
+        [
+          "Class 7 not passed",
+          "No"
+        ],
+        [
+          "ITI or Diploma after Class 10",
+          "The notice does not say it. Ask the help desk before you pay"
+        ]
+      ]
+    },
+    {
+      "title": "Computer exam: 80 questions, 80 marks, 90 minutes",
+      "head": [
+        "Subject",
+        "Questions",
+        "Marks",
+        "Topics"
+      ],
+      "rows": [
+        [
+          "General Knowledge",
+          "50",
+          "50",
+          "Indian art, culture, dance and music; history and national movement; geography; agriculture and environment; economy; polity and Constitution; scientific research; awards; personalities and institutions; sports; current affairs of India and Andhra Pradesh"
+        ],
+        [
+          "General English",
+          "30",
+          "30",
+          "One word substitution, synonyms and antonyms, spelling errors, idioms and phrases"
+        ],
+        [
+          "Total",
+          "80",
+          "80",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Lowest marks to qualify",
+      "head": [
+        "Category",
+        "Percent",
+        "Out of 80 (worked out by us)"
+      ],
+      "rows": [
+        [
+          "Open and EWS",
+          "40%",
+          "32"
+        ],
+        [
+          "BC",
+          "35%",
+          "28"
+        ],
+        [
+          "SC, ST and people with benchmark disability",
+          "30%",
+          "24"
+        ],
+        [
+          "Ex-servicemen and sports persons",
+          "The percent of their own category",
+          ""
+        ]
+      ]
+    }
+  ],
+  "selection": [
+    "One exam on computer with 80 questions of one mark each, in 90 minutes. The level is Class 7. The notice does not say if marks are cut for wrong answers.",
+    "The General Knowledge part is in English and Telugu. If the two differ, the English text counts. The notice does not say this about the English part.",
+    "The merit list is made from the marks of this exam. If the exam is held in several shifts, the marks are adjusted (normalised).",
+    "If marks are equal, the older person comes first. If the age is also equal, the higher education counts, then the higher marks in the study asked for.",
+    "People who already work in the courts on contract, outsourcing or daily wage get 1 extra mark for every 6 months of service, at most 20.",
+    "Original certificates are checked on a day named by the High Court. If one is missing, you are out.",
+    "You must be healthy and of good character. If a selected person does not join, the next person on the merit list may be taken."
+  ],
+  "howTo": [
+    "Check your study first. If you passed Intermediate or anything higher, do not fill in this form and do not pay. The fee is not returned.",
+    "Choose the district. See if you are a local person there and if you know its language. More than one district is possible; each further district costs extra.",
+    "From 18 January 2027 open https://aphc.gov.in and find the online form. It will also be on the websites of the District Courts. Read the user guide there.",
+    "Fill in Part A (One Time Profile Registration). You get an OTPR ID and a password. Keep both.",
+    "With the same OTPR ID fill in Part B, the form itself, for each district or post. Use only one mobile number for all forms. Each post gets its own application number.",
+    "Write in the form which skills you have, for example cooking, carpentry, plumbing, electrical work or painting.",
+    "Choose five test centres in the order you like. The High Court gives the centre; it cannot be changed on request.",
+    "Upload your original certificates and pay online by 11:59 pm on 8 February 2027. No other way of applying is accepted.",
+    "Check every line before you send it. What you write is taken as final, and a wrong or incomplete form is rejected.",
+    "Keep looking at aphc.gov.in. The exam schedule and the lists come only there; no separate message is sent."
+  ],
+  "documents": [
+    "Class 7 pass certificate and certificates of other study",
+    "Original Transfer Certificate (TC)",
+    "Proof of the date of birth",
+    "Community certificate for SC, ST or BC. It must show the group, for example BC-D or SC Group II",
+    "BC people also need a Non-Creamy Layer certificate. Without it you are counted in the open category. OBC certificates are not accepted",
+    "EWS certificate of the Tahsildar: family income from all sources below Rs 8,00,000 a year",
+    "Disability certificate of the Medical Board with the kind and the percent of disability",
+    "Discharge certificate for ex-servicemen",
+    "Sports certificates. Two sets of copies with a covering letter and a copy of the online form also go to the Registrar (Recruitment), High Court of Andhra Pradesh, Nelapadu, Guntur District 522237",
+    "To be a local person: study certificates for four years, Class 4 to 7. Or, if you were not in a school in that time or passed Class 7 privately or by open school, a residence certificate of the Tahsildar for the 4 years before you passed Class 7",
+    "If you studied in two or more districts: study certificates from Class 1 to 7",
+    "People who moved from Telangana between 2 June 2014 and 1 June 2021: Local Status Certificate, to be shown at the check",
+    "No-objection certificate of the employer, if you have a job",
+    "People who work in the courts on contract, outsourcing or daily wage: latest service and conduct certificate"
+  ],
+  "body": "## Who cannot apply: read this first\n- **People who passed Intermediate (12th) or an equal exam cannot apply.**\n- **People with a degree or any other higher study cannot apply.**\n- People who tried Intermediate and failed can apply, if they passed Class 7.\n- The notice first allows people who failed Intermediate. Then it says: \"those who have higher qualifications than that shall not be considered eligible\". It does not print the words \"passed Intermediate\". We read it so: a pass in Intermediate is higher than a fail, so it shuts you out. If you are not sure, ask the help desk before you pay.\n- People who did not pass Class 7 cannot apply.\n- People who do not know the language of the district well enough cannot be appointed there.\n- People who were dismissed from a government job or from a government company or local authority cannot apply.\n- People convicted by a court for an offence of bad moral character, such as cheating (the notice calls it \"moral turpitude\"), cannot be appointed.\n- People who married again while their husband or wife is living cannot be appointed. The same is true for a woman who married a man with a living wife.\n- People who are not citizens of India cannot be appointed.\n- Hiding your higher study is a false statement. The form is then rejected, and you can be prosecuted.\n\n## What the work is\n- Office Subordinate in the courts of the judicial districts of Andhra Pradesh. Pay scale: Rs 20,000 to 61,960.\n- You must tell your practical skills in the form, such as cooking or plumbing. The notice says they are for duties at the homes of judicial officers. So the work may not be only in an office.\n- The Contributory Pension Scheme applies.\n\n## Local and non-local\n- 95% of the posts are for local people of the judicial district. 5% are open to all.\n- The notice counts the old districts from before 1 April 2022. If you live in a new district, look for the old district it came from.\n- You are local where you studied from Class 4 to 7. If you studied in more than one district, the one with the longest time from Class 1 to 7 counts.\n- If your papers do not prove this in the way the notice asks, you are counted as non-local.\n- For blind, low vision, deaf and hard of hearing people who studied in special schools, the native place of the parents counts.\n- The notice does not say that people of other states are shut out. But they can hope only for the 5% open to all, and they must know the language.\n\n## Language\n- Telugu is a language of all 13 districts.\n- Ananthapuramu also has Kannada, Chittoor Tamil, and Srikakulam and Vizianagaram Oriya.\n- If not enough people know both languages, a person who knows one of them can be taken there.\n\n## Posts\n- The notice prints no total for the state. We added up the 13 districts: 1,063.\n- We also added up the posts for women: 309. They are inside the total, and so are the posts for sports persons and for people with disability.\n- The High Court can raise or lower the number, or cancel the recruitment, without giving a reason.\n- The choice for BC-E posts depends on a case in the Supreme Court (Civil Appeals 2628 to 2637 of 2010).\n\n## If you already work in the courts\n- This is for people taken on contract, outsourcing or daily wage, and Masalchies, by the High Court, the Legal Services Authorities or the District Judges. You must have been working on the day the notice was published.\n- Your form is open from 15 to 26 February 2027 at the Principal District Court.\n- The notice asks you for Class 7. It does not say if the bar on higher study also holds for you. Ask the help desk before you pay.\n\n## Good to know\n- No travel money is paid for the exam.\n- Trying to influence the selection through other people ends your form.\n- People who are not selected get no message. The list of qualified people is put on the website.\n\n## Help\n- Help desk: 0863-2372752, on working days from 10:30 am to 5 pm (lunch break 1:30 to 2:15 pm). The email address is on page 14 of the notice.",
+  "links": [
+    {
+      "kind": "apply",
+      "label": "Apply Online: website of the High Court",
+      "url": "https://aphc.gov.in/",
+      "from": "2027-01-18"
+    },
+    {
+      "kind": "notification",
+      "label": "Full notice 10/2026-RC, English (PDF, 14 pages)",
+      "url": "https://aphc.gov.in/docs/notification_1798638137_0.pdf",
+      "from": ""
+    },
+    {
+      "kind": "other",
+      "label": "Recruitment page of the High Court: schedule and news",
+      "url": "https://aphc.gov.in/recruitments.php",
+      "from": ""
+    },
+    {
+      "kind": "official",
+      "label": "High Court of Andhra Pradesh",
+      "url": "https://aphc.gov.in/",
+      "from": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "I have passed Intermediate. Can I apply and show only my Class 7 or Class 10 certificate?",
+      "a": "No. People with a pass in Intermediate or higher study are not eligible. Hiding it is false information. The notice says such a form is rejected and the person can be prosecuted."
+    },
+    {
+      "q": "I failed in Intermediate. Can I apply?",
+      "a": "Yes. The notice says that people who failed Intermediate or an equal exam are eligible, if they have passed Class 7."
+    },
+    {
+      "q": "Can I apply for more than one district?",
+      "a": "Yes, with the same OTPR ID and the same mobile number. Each further district costs Rs 400, or Rs 200 for SC, ST and people with benchmark disability. But you are local in only one district; in the others only the 5% open to all remain."
+    },
+    {
+      "q": "I have an OBC certificate. Is that enough?",
+      "a": "No. OBC certificates are not accepted. You need a BC community certificate with the group (A, B, C, D or E) and a Non-Creamy Layer certificate. Without them you are counted in the open category."
+    },
+    {
+      "q": "In which language is the exam?",
+      "a": "General Knowledge is in English and Telugu. The notice does not promise Telugu for the 30 questions of General English."
+    },
+    {
+      "q": "When is the exam?",
+      "a": "The notice gives no date. The High Court will put the schedule on aphc.gov.in. It sends no separate information, so you have to look there yourself."
+    }
+  ],
+  "practice": [],
+  "sources": [
+    {
+      "name": "High Court of Andhra Pradesh, Notification No. 10/2026-RC",
+      "url": "https://aphc.gov.in/docs/notification_1798638137_0.pdf",
+      "date": "2026-12-30"
+    },
+    {
+      "name": "Recruitment page of the High Court of Andhra Pradesh",
+      "url": "https://aphc.gov.in/recruitments.php",
+      "date": ""
+    }
+  ],
+  "checkedOn": "2027-01-03",
+  "reviseOn": "2027-01-19",
+  "checkedBy": "",
+  "createdOn": "2027-01-03",
+  "updatedOn": "2027-01-03",
+  "publishedOn": "",
+  "changes": []
+}

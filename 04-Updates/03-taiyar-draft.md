@@ -6,6 +6,23 @@
 
 Every Date And Number Has Been Checked Twice Against The Original Notice.
 
+## 3 January 2027: 10 Large Recruitments
+
+> **Status:** All Ten Are **Drafts**. Each Was Written By One AI Reader From The Official Notice And Compared By A Second One With The Same Notice. No Wrong Post Number, Date Or Fee Was Found; About 50 Sentences Were Made More Exact Or Added. They Go On The Site Only After The Owner Says So.
+
+| Order | Search Word | Posts | Form | Look At This Before Publishing |
+|---|---|---|---|---|
+| 1 | `cgssb` | 5,659 | Until 18 January, 5 PM | The Annex Of The Notice Contradicts The Notice On People Of Other States; The Page Says So And Names The Helpline |
+| 2 | `rrc-south-eastern` | 3,565 | Until 29 January | Two Totals In The Notice Are Wrong By One; The Page Says So |
+| 3 | `crpf` | 502 | Until 30 January | Nothing |
+| 4 | `kptcl` | 1,375 | Until 31 January | The Notices Are In Kannada: Somebody Who Reads Kannada Should Look Once |
+| 5 | `dsssb` | 1,994 | 7 January To 5 February | Open The Form After It Starts |
+| 6 | `west-bengal-police-rifleman` | 985 | 10 To 31 January | "Information To Applicants" (Fee, Pay) Was Not Out Yet |
+| 7 | `punjab-master` | 3,875 | 11 January To 10 February | Nothing |
+| 8 | `west-bengal-police-constable` | 9,281 | 15 January To 15 February | "Information To Applicants" (Fee, Pay) Was Not Out Yet |
+| 9 | `ap-district-court` | 1,063 | 18 January To 8 February | Ask 0863-2372752: Does The Bar On Higher Study Also Mean Passed Intermediate? It Is Our Reading Of One Sentence |
+| 10 | `jkssb-constable` | 1,346 | 8 February To 9 March | Nothing |
+
 ## 28 December 2026, Night: 3 New Posts
 
 > **Status (28 December 2026, 11:58 At Night):** At Your Word `npcil` And `jkssb` Were Published On This Computer. Before Publishing, Both Notices Were Downloaded Again; They Were Exactly The Same. `ntpc` Is In Draft. Now 49 Posts Are Published And 15 Drafts Remain. Nothing Went Online.
