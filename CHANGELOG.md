@@ -10,7 +10,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Square Pictures With Our Mark:** Every Community Post Has A Picture Of 1080 x 1080 With The Logo And A Faint Watermark; `--card` Makes Posts That Do Not Age From `03-Hosting/brand/posts`.
 - **Panel, Today:** One Press Copies The Message And Opens The Channel, For X The Short One.
 - **Facebook Page Made:** Linked On The Site, In The Panel, In The README And On The Profile.
-- **Community Post:** `tools/day-post.mjs` Makes One Post For Every Channel: Full Text, Short Text For X, Picture For Instagram. The Skill `community-post` Puts It On All Channels. First Posts Went Out On YouTube, X, LinkedIn, Instagram And WhatsApp; YouTube, X And Facebook Hold Posts Up To 9 January.
+- **Community Post:** `tools/day-post.mjs` Makes One Post For Every Channel: Full Text, Short Text For X, Picture For Instagram. The Skill `community-post` Puts It On All Channels. First Posts Went Out On YouTube, X, LinkedIn, Instagram And WhatsApp; YouTube, X, Facebook And LinkedIn Hold Posts Up To 9 January.
 - **Link Check Without Internet:** When The Connection Of The Computer Is Cut, `tools/check-links.mjs` Says So And Keeps The Old List; Before, Good Links Were Listed As Broken.
 - **Four Jobs Added:** 32 Anganwadi Helpers In Srinagar (Last Date Moved To 11 January), Part-Time Health Staff In Nabarangpur, Retired Staff In Kataka. Later The Same Night: Professor Of Hindu Studies At Doon University.
 - **All 2,187 Official Links Opened Once:** Four Notices Had Moved (IIT Mandi, NESAC, Doon University Twice); Found Again On The Official Sites, Read And Corrected.
