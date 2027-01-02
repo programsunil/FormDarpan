@@ -21,7 +21,7 @@ const TAGS = {
   head: {},
   title: {},
   body: { class: /^[a-z -]{1,40}$/ },
-  b: { id: /^(total|posts)$/, class: /^(k|k late|k rule|h\d\d?)$/ },
+  b: { id: /^(total|posts)$/, class: /^(k|k late|k moved|k rule|h\d\d?)$/ },
   strong: { 'data-left': date },
   em: {},
   br: {},

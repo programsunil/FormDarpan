@@ -7,6 +7,7 @@ import { gzipSync } from 'node:zlib';
 import { build } from '../build.mjs';
 import { officialKind, movedTo, MOVED_LIST, unsafeHosts, unsafe } from '../src/lib/taxonomy.mjs';
 import { strictFiles } from '../src/lib/strict.mjs';
+import { scanFiles } from '../src/lib/scan.mjs';
 import { fromColumns, COLUMNS } from '../src/lib/vacancies.mjs';
 import { sandbox, post, ROOT, TODAY } from './helpers.mjs';
 
@@ -130,4 +131,8 @@ test('every word begins with a capital letter, an address keeps its small ones',
   assert.equal(eachWord('jobs for the 10th pass: see ssc.gov.in or a@b.in (new)'), 'Jobs For The 10th Pass: See ssc.gov.in Or a@b.in (New)');
   assert.equal(keepAddresses('<p title="x.gov.in">See www.ssc.gov.in/apply, B.Sc in 5 p.m. <a href="https://a.com">a.com</a></p>'), '<p title="x.gov.in">See <span class="lc">www.ssc.gov.in/apply,</span> B.Sc in 5 p.m. <a href="https://a.com"><span class="lc">a.com</span></a></p>');
   const css = readFileSync(join(ROOT, 'src', 'assets', 'style.css'), 'utf8'); assert.match(css, /body,::placeholder\{text-transform:capitalize\}/); assert.match(css, /input,textarea,\.lc\{text-transform:none\}/);
+});
+test('the site as it stands today would pass the scan before publishing', () => {
+  const site = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')), { files } = build({ root: ROOT, production: true, write: false });
+  assert.deepEqual(scanFiles(files, { site, base: new URL(site.url).origin, listed: listed.map((d) => d.domain) }).problems, []);
 });
