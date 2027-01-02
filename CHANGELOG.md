@@ -10,7 +10,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Evening Round Of Windows Repaired:** The Task "FormDarpan GitHub daily" Still Asked For `black-window.mjs`, Which Went With The Hindi Texts, And Stopped At Once. It Starts `tools/aaj-ka-update.mjs` Directly Now.
 - **Home Page Rearranged:** Job Level, States And The Chart Of Last Dates Come Right After The Alert, On The Phone Too; How To Apply After The Lists; Follow Us Before The Closed Jobs.
 - **Late Fee Is Named:** A Day That Costs Extra Says "With Late Fee" In The Message, The Short Text And The Picture. Before, It Looked Like The Usual Last Date.
-- **Five More Community Posts:** Jobs By Schooling, Documents, Real Or Fake Website, From Notice To Result, Photo And Signature; Two New Looks (`tiles`, `versus`) And Search Words Under Every Message.
+- **Nine More Community Posts:** Jobs By Schooling, Documents, Real Or Fake Website, From Notice To Result, Photo And Signature, Age Limit, Short Words In A Notice, City Slip Or Admit Card, Exam Day; Two New Looks (`tiles`, `versus`) And Search Words Under Every Message.
 - **Square Pictures With Our Mark:** Every Community Post Has A Picture Of 1080 x 1080 With The Logo And A Faint Watermark; `--card` Makes Posts That Do Not Age From `03-Hosting/brand/posts`.
 - **Panel, Today:** One Press Copies The Message And Opens The Channel, For X The Short One.
 - **Facebook Page Made:** Linked On The Site, In The Panel, In The README And On The Profile.
