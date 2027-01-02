@@ -20,7 +20,7 @@ import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateEn, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
 import { loadExams, isOver } from '../src/lib/exams.mjs';
 import { dayData, dayText, shortText } from '../tools/telegram-daily.mjs';
-import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME, SOCIAL } from '../src/lib/taxonomy.mjs';
+import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME, SOCIAL, CHANNEL_DESK } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSP =
@@ -764,7 +764,7 @@ export function createAdmin({
         backups: store.backups().slice(0, 5),
         goals: GOALS,
         moves: oldWays(),
-        lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS, SOCIAL },
+        lists: { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, KINDS, MODES, LEVELS, SOCIAL, CHANNEL_DESK },
         broken: store.broken(),
         posts: store
           .list()

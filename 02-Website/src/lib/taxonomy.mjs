@@ -313,6 +313,13 @@ export const SOCIAL = {
   linkedin: ['LinkedIn', 'news about FormDarpan'],
   github: ['GitHub', 'the code of this website'],
 };
+/** For the panel only: [where a post is written, where the scheduled ones stand]. An empty one: write on the channel itself; this channel shows its list only in its app, or has none. */
+export const CHANNEL_DESK = {
+  youtube: ['https://www.youtube.com/@formdarpan/posts', 'https://www.youtube.com/channel/UCzKdhLTQQMfScxa5-HUJlTw/posts?pvf=CAE%253D'],
+  facebook: ['', 'https://www.facebook.com/professional_dashboard/content_calendar/'],
+  x: ['https://x.com/intent/post', 'https://x.com/compose/post/unsent/scheduled'],
+  linkedin: ['https://www.linkedin.com/company/145642864/admin/page-posts/published/?share=true', 'https://www.linkedin.com/company/145642864/admin?share=true&view=management&actorCompanyId=145642864'],
+};
 /** The channels that have an address: [key, address, name, words]. */
 export const channelsOf = (site) =>
   Object.entries(SOCIAL)

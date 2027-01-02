@@ -457,6 +457,7 @@ const TABS = [
   ['posts', 'Posts', posts],
   ['vacancies', 'Job list', vacancies],
   ['notices', 'New notices', notices],
+  ['channels', 'Channels', channels],
   ['trash', 'Deleted', trash],
   ['site', 'Build and send the site', sitePage],
   ['settings', 'Settings', settings],
@@ -920,40 +921,6 @@ async function today() {
       ),
       h(
         'div',
-        { className: 'box accent-blue' },
-        h('h2', {}, 'Our website and channels'),
-        h(
-          'p',
-          { className: 'row' },
-          Object.entries(S.lists.SOCIAL ?? {})
-            .filter(([k]) => S.site.social?.[k])
-            .map(([k, [name]]) => h('a', { className: 'b', href: S.site.social[k], target: '_blank', rel: 'noopener' }, name)),
-        ),
-        h('h3', {}, 'Post the jobs of today'),
-        h('p', { className: 'hint' }, 'One press copies the message and opens the channel: paste it there and send. For all channels at once, with picture, say to Claude: make the community post.'),
-        h(
-          'p',
-          { className: 'row' },
-          [['', 'Copy only'], ...Object.entries(S.lists.SOCIAL ?? {}).filter(([k]) => S.site.social?.[k] && !['github', 'telegramBot'].includes(k)).map(([k, [name]]) => [k, `Copy and open ${name}`])].map(([k, name]) =>
-            h(
-              'button',
-              {
-                type: 'button',
-                onclick: act(async () => {
-                  const { text, short } = await call('day-text');
-                  if (!text) return toast('Nothing new today, so there is no message');
-                  await navigator.clipboard.writeText(k === 'x' ? short : text); // X takes 280 letters
-                  toast('The message of today is copied');
-                  if (k) window.open(k === 'x' ? 'https://x.com/compose/post' : k === 'youtube' ? S.site.social[k] + '/posts' : S.site.social[k], '_blank', 'noopener');
-                }),
-              },
-              name,
-            ),
-          ),
-        ),
-      ),
-      h(
-        'div',
         { className: 'box accent-red' },
         h(
           'h2',
@@ -1338,6 +1305,54 @@ async function notices() {
 }
 
 /* ---------- what was removed ---------- */
+/** All our channels on one page: one press copies the message of today and opens the channel, or all of them. */
+function channels() {
+  const has = Object.entries(S.lists.SOCIAL ?? {}).filter(([k]) => S.site.social?.[k]),
+    post = has.filter(([k]) => !['github', 'telegramBot'].includes(k)),
+    desk = (k) => S.lists.CHANNEL_DESK?.[k] ?? [],
+    link = (href, word) => h('a', { className: 'b', href, target: '_blank', rel: 'noopener' }, word),
+    send = (keys) =>
+      act(async () => {
+        const { text, short } = await call('day-text');
+        if (!text) return toast('Nothing new today, so there is no message');
+        await navigator.clipboard.writeText(keys.length === 1 && keys[0] === 'x' ? short : text);
+        toast('The message of today is copied');
+        for (const k of keys) window.open(k === 'x' ? `${desk(k)[0]}?text=${encodeURIComponent(short)}` : desk(k)[0] || S.site.social[k], '_blank', 'noopener'); // X takes 280 letters and fills them in by itself
+      });
+  main.append(
+    h(
+      'div',
+      { className: 'box accent-blue' },
+      h('h2', {}, 'Post the jobs of today'),
+      h('p', { className: 'hint' }, 'One press copies the message and opens the channel: paste it there and send. X fills it in by itself. If only one page opens, allow pop-ups for this panel once. For all channels with picture, say to Claude: make the community post.'),
+      h(
+        'div',
+        { className: 'acts' },
+        post.length > 0 && h('button', { type: 'button', className: 'main', onclick: send(post.map(([k]) => k)) }, 'Copy and open all channels'),
+        h('button', { type: 'button', onclick: send([]) }, 'Copy only'),
+      ),
+      h(
+        'ul',
+        { className: 'todo chan' },
+        post.map(([k, [name]]) =>
+          h(
+            'li',
+            {},
+            h('button', { type: 'button', className: 'sm', onclick: send([k]) }, `Copy and open ${name}`),
+            h('span', {}, link(S.site.social[k], `See ${name}`), ' ', desk(k)[1] ? link(desk(k)[1], `Scheduled on ${name}`) : ''),
+          ),
+        ),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'box accent-green' },
+      h('h2', {}, 'Other places'),
+      h('div', { className: 'acts' }, has.filter(([k]) => !post.some(([q]) => q === k)).map(([k, [name]]) => link(S.site.social[k], name))),
+      h('p', { className: 'hint' }, 'The addresses stand in "Settings". The website shows all of them on the home page and at the foot of every page.'),
+    ),
+  );
+}
 async function trash() {
   const box = h('div');
   main.append(box);

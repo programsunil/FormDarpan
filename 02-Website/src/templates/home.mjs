@@ -77,7 +77,7 @@ export function homePage(ctx) {
   const st = ([s, n]) => html`<li><a href="/state/${s}/"><span>${stateText(s)}</span><b>${inr(n)}</b></a></li>`;
   const body = html`<section class="hero"><div class="w">
 <div class="say"><h1>Find a government job you can apply for</h1>
-<p class="now"><b>${inr(now)}</b> <span>government jobs are open now</span></p></div>
+<p class="now"><b>${inr(now)}</b> <span>government jobs are open now${all.length > now ? `, ${inr(all.length - now)} more start soon` : ''}</span></p></div>
 ${
   all.length
     ? html`<section class="edu"><h2>${duo('How far did you study?')}</h2><p class="sub">Tap one.</p><ul class="omr">${EDU.filter((q) => !['law', 'phd'].includes(q)).map((q) => html`<li><a href="${LIST}#edu=${q}"><b>${qualFull(q)}</b><span>${inr(eligible(all, q).length)}</span> <small>Jobs</small></a></li>`)}</ul></section>`

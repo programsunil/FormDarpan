@@ -3,7 +3,7 @@
 //   node tools/check-panel.mjs [--shots folder] [page ...]      pages: see PAGES below; without a name all of them
 // The real panel, its login and data/ are never touched. Like check-access.mjs it finds what a program can find.
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -43,6 +43,7 @@ export const PAGES = {
     end: 'main .side .fine,main .side .err',
   },
   notices: { tab: 'notices', ready: 'main .box select' },
+  channels: { tab: 'channels', ready: 'main .todo button' },
   trash: { tab: 'trash', ready: 'main table button' },
   site: { tab: 'site', ready: 'main .box button' },
   settings: { tab: 'settings', ready: 'main form input' },
@@ -142,7 +143,7 @@ export async function checkPanel({
   process.once('SIGINT', stop);
   undo.push(() => process.off('SIGINT', stop));
   try {
-    const root = sandbox({ after: (f) => undo.push(f) }),
+    const root = sandbox({ after: (f) => undo.push(f) }, { config: { social: JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')).social } }),
       more = fill(root);
     let a = null,
       origin = '';

@@ -32,11 +32,11 @@ If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot
 | Where | How | What You Do |
 |---|---|---|
 | Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: Start **12-telegram-key.bat**, Then In BotFather Right Click The Message With The Key And Choose **Copy Text**. The Window Checks The Key With Telegram, Locks It And Sends The First Message |
-| WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
+| WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Channels → **Copy And Open WhatsApp Channel**, Open The Channel, Paste |
 | YouTube Community, X, Facebook, LinkedIn | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 10 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM, Facebook 9:45 PM, LinkedIn 10:00 PM. YouTube Takes Only Some Posts A Day | Say "Make The Community Post" Once A Week |
 | Instagram, WhatsApp | First Posts Went Out On 2 January 2027. WhatsApp Channels Were Posted To By Hand In The App | Say "Make The Community Post", Or The Panel Button |
 
-**One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And A Square Picture With Our Mark. The Panel Has A Button "Copy And Open" For Each Channel Under Today. The Skill `community-post` Puts Them On Every Channel When You Ask.
+**One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And A Square Picture With Our Mark. The Page "Channels" Of The Panel Has One Button For All Channels And One For Each, And Links To The Lists Of Scheduled Posts. The Skill `community-post` Puts Them On Every Channel When You Ask.
 
 We Do Not Let A Program Press Buttons On These Sites Unattended Every Day: The Account Could Be Closed. The Channels' Own Schedule Is Allowed.
 

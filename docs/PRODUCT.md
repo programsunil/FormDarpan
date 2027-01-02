@@ -57,6 +57,7 @@ All Are Free. Nothing Is Sold. "Built" Means That The Code Exists; Nothing Has B
 | Excel Out And In, Many Rows At Once, Undo | Built | `src/lib/table.mjs`, `admin/server.mjs` | `vacancies-admin`: "Excel To The List", "Many Rows At Once" |
 | Trash And Bringing Back | Built | `untrash` In `admin/store.mjs` | `vacancies-admin`: "A Removed Post Comes Back"; `safety` |
 | "Today" Page: Closing, Drafts, Broken Links, Last Backup, Changes Not Yet Sent | Built | `GET today` In `admin/server.mjs` | `vacancies-admin`; `safety` Checks The Memory It Reads |
+| "Channels" Page: The Message Of Today Copied And Every Channel Opened With One Press, Links To The Scheduled Posts | Built | `channels()` In `admin/ui/admin.js`, `CHANNEL_DESK` In `src/lib/taxonomy.mjs` | `admin`: "The Channels Stand On One Page" |
 | Share Text And Poster | Built | `share()`, `poster()` In `admin/ui/admin.js` | `editor`: "The Poster" |
 | Message To A Telegram Channel | Built, Not Used With A Real Channel | `POST telegram` In `admin/server.mjs` | `admin`: Two Telegram Tests, With A Stand-In For Telegram |
 | Activity Log That Shows Tampering | Built | `log`, `audit` In `admin/store.mjs` | `admin`, `harden` |
