@@ -10,7 +10,7 @@
 | Telegram Bot | FormDarpan Bot | `@formdarpan_post_bot` | Made, With Logo And Introduction; Has Only The Right To Send Posts In The Channel |
 | WhatsApp Channel | FormDarpan | `whatsapp.com/channel/0029VbEQjUrId7nGnzPKyq3V` | Made |
 | YouTube | FormDarpan | `@formdarpan` | Made; Links Of All Other Channels And GitHub Are Put |
-| Instagram | FormDarpan \| Government Jobs | `formdarpan` | Made, Business Account. On 2 January 2027 Instagram Closed The Account And The Owner Appealed; Until The Answer Nothing Can Be Posted And Nobody Sees The Page. The Clickable Link Can Be Added Only From The Phone App |
+| Instagram | FormDarpan \| Government Jobs | `formdarpan` | Made, Business Account. On 2 January 2027 Instagram Closed The Account And Opened It Again After The Appeal Of The Owner. Post There Only By Hand From The Phone: After A Second Time There Is No Appeal. The Clickable Link Can Be Added Only From The Phone App |
 | Facebook Page | FormDarpan | `facebook.com/profile.php?id=61598195678043` | Made; The Short Address `formdarpan` Is Free, Facebook Asks The Owner For The Password To Take It |
 | X | FormDarpan \| Government Jobs | `formdarpan` | Made (The Owner's Old Account Was Changed); 8 Old Personal Posts Still Show |
 | LinkedIn Page | FormDarpan | `linkedin.com/company/formdarpan` | Made; Linked At The Bottom Of Every Page Of The Site |
@@ -33,7 +33,7 @@ If Someone Sees The Key: Send `/revoke` To BotFather, Name `@formdarpan_post_bot
 |---|---|---|
 | Telegram | The Evening Update Sends One Message A Day: Up To 5 New Jobs And 5 That Close Soon, Each With Its Official Notice (`tools/telegram-daily.mjs`) | Once: Start **12-telegram-key.bat**, Then In BotFather Right Click The Message With The Key And Choose **Copy Text**. The Window Checks The Key With Telegram, Locks It And Sends The First Message |
 | WhatsApp Channel | We Know Of No Official Door For Programs To Write In A Channel | Panel → Today → **Copy The Message Of Today**, Open The Channel, Paste |
-| YouTube Community, X, Facebook, LinkedIn | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 10 January 2027 (YouTube To 9) Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM, Facebook 9:45 PM, LinkedIn 10:00 PM. YouTube Takes Only Some Posts A Day Until The Owner Presses "Verify" | Say "Make The Community Post" Once A Week |
+| YouTube Community, X, Facebook, LinkedIn | Their Own **Schedule** Holds Posts For The Coming Days. 3 To 10 January 2027 Were Put There On 2 January: YouTube 9:15 PM, X 9:30 PM, Facebook 9:45 PM, LinkedIn 10:00 PM. YouTube Takes Only Some Posts A Day | Say "Make The Community Post" Once A Week |
 | Instagram, WhatsApp | First Posts Went Out On 2 January 2027. WhatsApp Channels Were Posted To By Hand In The App | Say "Make The Community Post", Or The Panel Button |
 
 **One Command For All:** `node tools/day-post.mjs <folder> [day ...]` Writes The Text, The Short Text For X And A Square Picture With Our Mark. The Panel Has A Button "Copy And Open" For Each Channel Under Today. The Skill `community-post` Puts Them On Every Channel When You Ask.
