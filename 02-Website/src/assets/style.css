@@ -303,7 +303,7 @@ article h2{margin-bottom:6px}
 article h3{margin:20px 0 4px;font-size:1.125rem}
 article section>ul:not([class])>li{position:relative;padding:5px 0 5px 20px}
 article section>ul:not([class])>li::before{content:"";position:absolute;left:2px;top:.95em;width:8px;height:2px;background:var(--jam3)}
-.line li{display:grid;grid-template-columns:minmax(8.6em,2fr) 3fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.line li{display:grid;grid-template-columns:minmax(min(8.6em,45%),2fr) minmax(0,3fr);gap:14px;padding:11px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--line);align-items:baseline}
 #moved li>*,#hosts li>*{min-width:0;overflow-wrap:anywhere}
 .line .past{color:var(--mute)}
 .line strong{background:var(--yel);color:var(--yink);padding:2px 7px;white-space:nowrap}
@@ -362,6 +362,7 @@ details p{padding:0 0 14px}
 .cal li>a{grid-area:1/2;display:flex;align-items:center;min-height:44px;margin:-9px 0;font-size:.9375rem;font-weight:700}
 .by{columns:20em;column-gap:40px}.by dt{padding-top:14px;font-weight:700;break-after:avoid}.by dd{break-inside:avoid}.by b{white-space:nowrap}
 /* On the smallest phones, and with letters twice as big, a date with "(expected)" may take two lines. In the narrow right column of our posts always. */
+@media (max-width:24em){.big.done{grid-template-columns:minmax(0,1fr)}.big.done .til{border:0;padding:0}}
 @media (max-width:22em){.chip,.by b{white-space:normal}.by b{flex:none;max-width:45%}.by i{min-width:0;overflow-wrap:anywhere}}
 
 /* text pages, forms and tools */
