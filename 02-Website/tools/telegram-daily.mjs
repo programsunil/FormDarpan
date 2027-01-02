@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { askFirst } from '../src/lib/ask.mjs';
 import { STATES, QUAL_NAME } from '../src/lib/taxonomy.mjs';
 import { dateEn, daysBetween, eachWord, inr, todayIST } from '../src/lib/util.mjs';
-import { loadVacancies, openVacancies } from '../src/lib/vacancies.mjs';
+import { MODES, loadVacancies, openVacancies } from '../src/lib/vacancies.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (f, other) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : other);
@@ -40,6 +40,29 @@ export function dayText(rows, { today, site, online = false, ask }) {
     online && `All Jobs: ${site.url}/sabhi-bharti/`,
     `${site.name}: Private Service, Not Government. Read The Official Notice Before You Apply. We Never Ask For Money Or An OTP.`,
     tags([...fresh, ...soon]),
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
+/** One job, one message: the facts on lines of their own, the notice, the words to search for. The name of the office comes first, as people look for it. */
+export function jobText(r, { site, today }) {
+  const late = r.late ? ' With Late Fee' : '',
+    lines = [
+      ['Office', eachWord(r.org)],
+      ['Posts', r.posts ? inr(r.posts) : 'See The Notice'],
+      ['State', STATES[r.state]],
+      ['Qualification', r.quals.map((q) => QUAL_NAME[q]).join(', ')],
+      ['Form Starts', r.applyStart > today && dateEn(r.applyStart)],
+      ['Last Date', r.applyEnd ? dateEn(r.applyEnd) + late : 'See The Notice'],
+      ['How', MODES[r.mode] && eachWord(MODES[r.mode])],
+    ];
+  return [
+    eachWord(r.title),
+    lines.filter((x) => x[1]).map((x) => x.join(': ')).join('\n'),
+    r.note && `Good To Know: ${eachWord(r.note)}`,
+    [`Official Notice: ${r.notice}`, r.apply && r.apply !== r.notice && `Apply: ${r.apply}`].filter(Boolean).join('\n'),
+    `${site.name}: Private Service, Not Government. Read The Official Notice Before You Apply.`,
+    tags([r]),
   ]
     .filter(Boolean)
     .join('\n\n');

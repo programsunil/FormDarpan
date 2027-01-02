@@ -189,7 +189,7 @@ export function postPage(ctx, p) {
     : [];
   const url = ctx.base + `/${p.slug}/`;
   const name = p.cancelled ? `Cancelled: ${p.title}` : p.title; // wherever the page is named without its warning beside it
-  const share = 'https://wa.me/?text=' + encodeURIComponent(`${name}\n${url}`);
+  const share = 'https://wa.me/?text=' + encodeURIComponent([name, p.totalPosts && !p.cancelled && `Posts: ${inr(p.totalPosts)}`, !p.cancelled && lastDay(p.dates, ctx.today) && !isShut(p.dates, ctx.today) && `Last Date: ${dateEn(lastDay(p.dates, ctx.today))}${isLate(p.dates, ctx.today) ? ' with late fee' : ''}`, url].filter(Boolean).join('\n'));
   const report = ctx.site.email.includes('CHANGE-ME')
     ? '/contact/'
     : `mailto:${ctx.site.email}?subject=${encodeURIComponent('Mistake: ' + p.slug)}`;

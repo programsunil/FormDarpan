@@ -1319,9 +1319,11 @@ async function channels() {
         toast('The message of today is copied');
         for (const k of keys) window.open(k === 'x' ? `${desk(k)[0]}?text=${encodeURIComponent(short)}` : desk(k)[0] || S.site.social[k], '_blank', 'noopener'); // X takes 280 letters and fills them in by itself
       });
-  const hand = h('div', { className: 'box accent-gold' });
+  const hand = h('div', { className: 'box accent-gold' }),
+    single = h('div', { className: 'box accent-purple' });
   main.append(
     hand,
+    single,
     h(
       'div',
       { className: 'box accent-blue' },
@@ -1354,7 +1356,7 @@ async function channels() {
       h('p', { className: 'hint' }, 'The addresses stand in "Settings". The website shows all of them on the home page and at the foot of every page.'),
     ),
   );
-  const { posts = [] } = await call('hand-posts'),
+  const [{ posts = [] }, { jobs = [] }] = await Promise.all([call('hand-posts'), call('day-text')]),
     byHand = post.filter(([k]) => ['instagram', 'whatsapp'].includes(k));
   hand.append(
     h('h2', {}, 'By hand today: Instagram and WhatsApp'),
@@ -1393,6 +1395,23 @@ async function channels() {
         ),
       );
     }),
+  );
+  single.append(
+    h('h2', {}, 'One job, one post'),
+    h('p', { className: 'hint' }, jobs.length ? 'The biggest jobs of today, each as a message of its own. A post about one job is easier to find and to pass on than a long list.' : 'No new or closing job today.'),
+    h(
+      'ul',
+      { className: 'todo chan' },
+      jobs.map((j) =>
+        h(
+          'li',
+          {},
+          h('button', { type: 'button', className: 'sm', onclick: act(async () => { await navigator.clipboard.writeText(j.text); toast('The post is copied'); }) }, 'Copy post'),
+          h('span', {}, `${j.title}${j.end ? `, last date ${nice(j.end)}` : ''}`),
+          h('details', {}, h('summary', {}, 'See the text'), h('pre', {}, j.text)),
+        ),
+      ),
+    ),
   );
 }
 async function trash() {

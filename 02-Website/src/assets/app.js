@@ -92,11 +92,11 @@
   /** A row that moves sideways follows the keyboard: a browser leaves a thing alone that is half in sight. */
   document.addEventListener('focusin', (e) => { const l = e.target.closest('.strip ol,.toc ol,.lv,.sky'); if (!l || !e.target.matches(':focus-visible')) return; const a = e.target.getBoundingClientRect(), b = l.getBoundingClientRect(), left = a.right > b.right ? a.right - b.right + 8 : a.left < b.left ? a.left - b.left - 8 : 0; if (left) l.scrollBy({ left, behavior: 'instant' }); });
 
-  /** The share sheet of the phone; a computer without one copies the text instead. */
-  const send = async (title, url, b) => {
-    try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(title + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'Copied'; say('Copied'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
+  /** The share sheet of the phone; a computer without one copies the text instead. `text` carries the facts, so that a friend sees them before the link is opened. */
+  const send = async (title, url, b, text = title) => {
+    try { if (navigator.share) await navigator.share({ title, text, url }); else { await navigator.clipboard.writeText(text + '\n' + url); const t = b.lastElementChild || b, old = t.textContent; t.textContent = 'Copied'; say('Copied'); setTimeout(() => { t.textContent = old; }, 2000); } } catch { /* closed by the reader */ }
   };
-  const go = $('#share'); if (go) go.hidden = false; if (go && post) go.addEventListener('click', () => send(post.dataset.title, location.origin + location.pathname, go));
+  const go = $('#share'); if (go) go.hidden = false; if (go && post) go.addEventListener('click', () => { const url = location.origin + location.pathname, wa = $('a.mini[href*="?text="]'); send(post.dataset.title, url, go, wa ? new URL(wa.href).searchParams.get('text').split('\n').slice(0, -1).join('\n') : undefined); });
 
   // Vacancies kept on this phone, and the sheet that opens when a row is touched.
   const KEY = 'fd-list', kept = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, 500) : []; } catch { return []; } };
@@ -109,9 +109,11 @@
     for (const [k, v] of [['State', d.s], ['Department', $('.o span', li).textContent], ['Total Posts', d.n > 0 ? Number(d.n).toLocaleString('en-IN') : 'See the notice'], ['Qualification', $('.f span', li).textContent], ['Job Type', $('.k:not(.late):not(.new):not(.rule)', li)?.textContent], ['State condition', $('.k.rule', li) && 'Residence, schooling or registration in that state or area is needed, see the notice'], ['Late Fee', $('.k.late', li) && 'The usual Last Date is over; the form is taken only with a late fee now'], ['Apply', $('.l span', li)?.textContent || (links.some((a) => a.textContent === 'Form') ? 'Offline' : 'Online')], ['Form starts', start], ['Advt No', d.a], ['Compared with the notice', d.c && date(d.c) + (d.h ? '' : ', by computer')]]) if (v) dl.append(make('div', '', make('dt', '', k), make('dd', '', v)));
     const keep = make('button', 'mini'), share = make('button', 'mini', 'Share'), paint = () => { const is = kept().includes(id); keep.setAttribute('aria-pressed', String(is)); keep.textContent = is ? 'In My List, remove' : 'Keep in My List'; }; keep.type = share.type = 'button';
     keep.addEventListener('click', () => { const l = kept(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { keep.textContent = 'This browser could not save it'; say(keep.textContent); return; } const none = document.getElementById('saved-none'); if (none) { li.hidden = i >= 0; none.hidden = !!$('#rows li:not([hidden]),#saved li'); } paint(); say(i >= 0 ? 'Removed from the list' : 'Kept in My List'); }); paint();
-    share.addEventListener('click', () => send(title, location.origin + '/sabhi-bharti/#id=' + id, share));
+    const end = $('.d', li).dataset.end, page = location.origin + '/sabhi-bharti/#id=' + id;
+    share.addEventListener('click', () => send(title, page, share, [title, ...[['Posts', Number(d.n) > 0 && Number(d.n).toLocaleString('en-IN')], ['Last Date', end && date(end)], ['Qualification', $('.f span', li).textContent]].filter((x) => x[1]).map((x) => x.join(': '))].join('\n')));
+    const ring = end >= today && make('button', 'mini', 'Remind me'); if (ring) { ring.type = 'button'; ring.addEventListener('click', () => remind(title, id, end, page, ring)); }
     const told = make('p', 'vh'); told.setAttribute('role', 'status');
-    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', ...note.cloneNode(true).childNodes)); const wrong = make('a', '', 'Report a mistake'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('Mistake: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share), make('p', 'note', 'Read the notice before you fill in the form. If something looks wrong, ', wrong, '.'), told);
+    const body = make('div', 'sb', cell, dl); if (note) body.append(make('p', 'n', ...note.cloneNode(true).childNodes)); const wrong = make('a', '', 'Report a mistake'), mail = $('[data-mail]')?.dataset.mail; wrong.href = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('Mistake: ' + title + ' (' + id + ')') : '/contact/'; body.append(make('p', 'pair', keep, share, ...(ring ? [ring] : [])), make('p', 'note', 'Read the notice before you fill in the form. If something looks wrong, ', wrong, '.'), told);
     const foot = make('div', 'sf', ...links.map((a) => { const b = a.cloneNode(true); b.className = a.textContent === 'Notice' ? 'btn alt' : 'btn'; b.textContent = { Notice: 'Read the notice', Form: 'See the form' }[a.textContent] || 'Apply Online'; return b; }));
     sheet.replaceChildren(make('div', 'sh', h, shut), body, foot); sheet.showModal(); body.scrollTop = 0;
   }
@@ -125,21 +127,19 @@
     for (const a of toc) { const h = document.getElementById(a.hash.slice(1)); if (h) seen.observe(h); }
   }
 
-  // "Remind me": makes a calendar file inside the browser.
-  const ics = document.querySelector('[data-ics]');
-  if (post && ics) {
-    ics.hidden = false;
-    ics.addEventListener('click', () => {
-      const d = ics.dataset.ics.replace(/-/g, '');
-      const t = ('Last Date: ' + post.dataset.title).replace(/([\\;,])/g, '\\$1').replace(/\r\n?|\n/g, '\\n');
+  /** "Remind me": makes a calendar file inside the browser. */
+  function remind(title, slug, day, url, ics) {
+      const d = day.replace(/-/g, '');
+      const t = ('Last Date: ' + title).replace(/([\\;,])/g, '\\$1').replace(/\r\n?|\n/g, '\\n');
       // The format allows 75 bytes a line: longer ones go on after a line break and one space, never inside a letter.
       const fold = (s) => { let out = '', n = 0; for (const c of s) { const b = c < '\x80' ? 1 : c < '\u0800' ? 2 : c.length > 1 ? 4 : 3; if (n + b > 75) { out += '\r\n '; n = 1; } out += c; n += b; } return out; };
-      const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//EN', 'BEGIN:VEVENT', 'UID:' + post.dataset.slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
+      const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//portal//reminder//EN', 'BEGIN:VEVENT', 'UID:' + slug + '@' + location.hostname, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + t, 'URL:' + url, 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
       const a = make('a');
-      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = post.dataset.slug + '.ics'; a.click(); say('The reminder file is ready'); const was = ics.textContent; ics.textContent = 'The file is ready, open and save it'; setTimeout(() => { ics.textContent = was; }, 4000);
+      a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = slug + '.ics'; a.click(); say('The reminder file is ready'); const was = ics.textContent; ics.textContent = 'The file is ready, open and save it'; setTimeout(() => { ics.textContent = was; }, 4000);
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    });
   }
+  const ics = document.querySelector('[data-ics]');
+  if (post && ics) { ics.hidden = false; ics.addEventListener('click', () => remind(post.dataset.title, post.dataset.slug, ics.dataset.ics, location.origin + location.pathname, ics)); }
 
   // Only the one big number counts up: many small ones would stand wrong for half a second.
   const big = $('.hero .now b'), sum = Number(big?.textContent.replace(/\D/g, ''));

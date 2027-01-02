@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { dayText, sendDay, shortText } from '../tools/telegram-daily.mjs';
-import { cardHtml, squareHtml } from '../tools/day-post.mjs';
+import { dayText, jobText, sendDay, shortText } from '../tools/telegram-daily.mjs';
+import { cardHtml, jobHtml, squareHtml } from '../tools/day-post.mjs';
 import { takeKey } from '../tools/telegram-key.mjs';
 import { build } from '../build.mjs';
 import { channelsOf } from '../src/lib/taxonomy.mjs';
@@ -54,4 +54,10 @@ test('the key window: takes the newest key out of a copied chat, refuses an old 
   const ok = await takeKey({ root: dir, wait: 1, minutes: 1, say: (x) => said.push(x), read: () => copies[Math.min(n++, 3)], empty: () => emptied++, save: (k, f) => { saved.push([k, f]); return true; }, send: async () => ({ text: 'sent' }), fetchFn: async (u) => { const k = /bot(.+)\/getMe/.exec(u)[1]; return { json: async () => (who[k] ? { ok: true, result: { username: who[k] } } : { ok: false }) }; } });
   assert.equal(ok, true); assert.deepEqual(saved, [[KEY, join(dir, 'data', 'telegram.key')]]); assert.equal(emptied, 3); const all = said.join('\n'); for (const k of [OLD, OTHER, KEY]) assert.ok(!all.includes(k)); assert.match(all, /Does Not Work Any More/); assert.match(all, /Another Bot/); assert.match(all, /SAVED[\s\S]*sent/);
   assert.equal(await takeKey({ root: dir, wait: 1, minutes: 0.0005, say() {}, read: () => 'nothing', save: () => assert.fail('saved') }), false);
+});
+test('one job, one message: facts on lines of their own, unknown ones say so, late fee and a later start are named, text in the picture is safe', () => {
+  const o = { today: TODAY, site: { name: 'TestSite', social: { telegram: 'https://t.me/testkanal' } } }, r = row({ org: 'test board', mode: 'online', note: 'only for women', apply: 'https://bpsc.bihar.gov.in/a', posts: 1200 }), t = jobText(r, o);
+  for (const x of ['Clerk Of The Board\n\nOffice: Test Board\nPosts: 1,200\nState: Bihar\nQualification: 12th\nLast Date: 20 January 2027\nHow: Online', 'Good To Know: Only For Women', 'Official Notice: https://bpsc.bihar.gov.in/n.pdf\nApply: https://bpsc.bihar.gov.in/a', 'Private Service, Not Government', '#BiharJobs']) assert.ok(t.includes(x), x);
+  const other = jobText(row({ org: 'x', posts: 0, applyEnd: '', applyStart: '2027-01-30', quals: [] }), o); assert.match(other, /Posts: See The Notice/); assert.match(other, /Last Date: See The Notice/); assert.match(other, /Form Starts: 30 January 2027/); assert.ok(!/Qualification|undefined|Apply:|Good To Know/.test(other));
+  assert.match(jobText(row({ org: 'x', late: true }), o), /With Late Fee/); assert.match(jobHtml(row({ org: 'x', late: true }), o), /With Late Fee/); assert.ok(!jobHtml(row({ org: 'x', title: '<b>x' }), o).includes('<b>x'));
 });

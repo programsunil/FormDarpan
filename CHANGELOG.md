@@ -2,6 +2,13 @@
 
 Newest First. Posts Have Their Own History On Their Pages; This File Is About The Program And The Documents.
 
+## 2027-01-03: One Job, One Post
+
+- **Study Of A Big Telegram Channel:** 199 Posts Of SarkariResult Counted, Portals Abroad Compared: [07-Suggestions/07](07-Suggestions/07-telegram-channel-study.md). Ideas Only, Nothing Copied.
+- **One Job, One Post:** `jobText()` And `--job` Make The Message And The Picture Of A Single Recruitment; The Panel Shows The Eight Biggest Of Today Under "Channels".
+- **Sharing With Facts:** Name, Posts, Last Date And Qualification Go Along With The Link.
+- **Remind Me On Every Job:** The Calendar File That Only Full Posts Had Is Now In The Sheet Of Every Job.
+
 ## 2027-01-02: All Channels Linked, A Message Every Day
 
 - **Follow Us:** The Home Page, The Foot Of Every Page, The Panel And The README Show All Channels: Telegram, The Bot, WhatsApp, YouTube, Instagram, X, LinkedIn And GitHub. Names And Order Stand In `SOCIAL` In `src/lib/taxonomy.mjs`, The Addresses In The Settings.

@@ -5,7 +5,7 @@ description: Put one post about the jobs of the day on every channel of FormDarp
 
 Only the lead does this, and only when the owner asks for it in the chat. His request is the yes for these posts on his own channels, for nothing else.
 
-1. In `02-Website`: `node tools/day-post.mjs <scratch folder>` for today, or with the days of the next week behind it. It writes `<day>.txt`, `<day>-short.txt` and `<day>.png`, a square with our mark. A post that does not age: `node tools/day-post.mjs <scratch folder> --card ../03-Hosting/brand/posts/before-you-apply.json`, or a new file beside it (`look`: none for lines, `tiles`, `versus` for right beside wrong; `tags` for the search words). Read the text before it goes out.
+1. In `02-Website`: `node tools/day-post.mjs <scratch folder>` for today, or with the days of the next week behind it. It writes `<day>.txt`, `<day>-short.txt` and `<day>.png`, a square with our mark. A post that does not age: `node tools/day-post.mjs <scratch folder> --card ../03-Hosting/brand/posts/before-you-apply.json`, or a new file beside it (`look`: none for lines, `tiles`, `versus` for right beside wrong; `tags` for the search words). One job as a post of its own: `node tools/day-post.mjs <scratch folder> --job <id> ...`; people find and pass on one job more easily than a list. Read the text before it goes out.
 2. Look at the newest post and at the scheduled list of each channel first. A day that is there is not posted again.
 3. Use the sign-ins that exist in the built-in browser. No sign-in: name it to the owner and go on with the next channel. Never enter a password, a code or the key of the bot.
 4. Channels:

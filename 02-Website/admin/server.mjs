@@ -19,7 +19,7 @@ import { cleanVacancy, checkVacancy, KINDS, MODES, LEVELS, LIM } from '../src/li
 import { COLUMNS, LABEL, show, toCsv, readTable } from '../src/lib/table.mjs';
 import { todayIST, isSlug, isDate, dateEn, safeUrl, slugify, hostOf, bodyLinks, inr, isShut, isLate, lastDay } from '../src/lib/util.mjs';
 import { loadExams, isOver } from '../src/lib/exams.mjs';
-import { dayData, dayText, shortText } from '../tools/telegram-daily.mjs';
+import { dayData, dayText, jobText, shortText, top } from '../tools/telegram-daily.mjs';
 import { TYPES, STATES, QUALS, LINK_KINDS, DATE_FIELDS, officialKind, nameProblem, QUAL_NAME, SOCIAL, CHANNEL_DESK } from '../src/lib/taxonomy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -1209,7 +1209,7 @@ export function createAdmin({
     },
     'GET day-text': () => {
       const d = dayData(root, todayIST());
-      return { text: dayText(...d), short: shortText(...d) };
+      return { text: dayText(...d), short: shortText(...d), jobs: top(...d, 8).map((r) => ({ id: r.id, title: r.title, end: r.applyEnd, text: jobText(r, d[1]) })) };
     },
     // The posts for channels without a door for programs: "2027-01-03 1100 Documents Ready.txt" with a picture of the same name beside it
     'GET hand-posts': () => {

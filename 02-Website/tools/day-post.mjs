@@ -1,5 +1,6 @@
 // One post for every channel from one command. It writes files and sends nothing.
 //   node tools/day-post.mjs <folder> [2027-01-03 2027-01-04 ...]      the jobs of these days; without a day: today
+//   node tools/day-post.mjs <folder> --job <id> [<id> ...]            one job, one post: <id>.txt and <id>.png
 //   node tools/day-post.mjs <folder> --card <file.json>               a post that does not age, from 03-Hosting/brand/posts
 // It writes <name>.txt (Telegram, WhatsApp, YouTube, LinkedIn, Facebook, Instagram), <name>-short.txt (X, 280 letters) and <name>.png (square, 1080 x 1080, with our mark).
 import { spawnSync } from 'node:child_process';
@@ -8,9 +9,9 @@ import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { EDGE } from './check-access.mjs';
-import { count, cut, dayData, dayText, shortText, till, top } from './telegram-daily.mjs';
+import { count, cut, dayData, dayText, jobText, shortText, till, top } from './telegram-daily.mjs';
 import { QUAL_NAME, STATES } from '../src/lib/taxonomy.mjs';
-import { dateEn, eachWord, esc } from '../src/lib/util.mjs';
+import { dateEn, eachWord, esc, inr } from '../src/lib/util.mjs';
 
 const mark = (size, more = '') => `<svg ${more} width="${size}" height="${size}" viewBox="9 6 26 29"><path fill="#fff" d="M9 6h15l7 7v21H9z"/><path fill="#dcc3d1" d="M24 6v7h7z"/><path stroke="#47102f" stroke-width="2.6" d="M13 17h11M13 23h7"/><path fill="#ffd21f" d="M20 23h15v12H20z"/><path stroke="#47102f" stroke-width="2.6" fill="none" d="m23.5 29 3 3 5.5-6"/></svg>`;
 
@@ -26,6 +27,15 @@ li{background:#fff;color:#2a0a1b;border-radius:14px;padding:12px 26px;flex:1;dis
 /** The picture of the day: the five biggest jobs, yellow only for the last date, as on the site. */
 export const cardHtml = (rows, { site, ...o }) =>
   squareHtml(site, 'Government Jobs', dateEn(o.today), top(rows, o, 5).map((r) => [cut(eachWord(r.title), 62), [STATES[r.state], count(r), r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / ')].filter(Boolean).join(' · '), r.applyEnd && till(r)]));
+
+/** One job as six tiles, the yellow words are what people look for first. */
+export const jobHtml = (r, { site }) =>
+  squareHtml(site, cut(eachWord(r.title), 70), cut(eachWord(r.org), 60), [
+    [r.posts === 1 ? 'Post' : 'Posts', 'As In The Official Notice', r.posts ? inr(r.posts) : 'See Notice'],
+    ['Last Date', r.late ? 'With Late Fee' : 'Do Not Wait For The Last Evening', r.applyEnd ? dateEn(r.applyEnd).replace(/ \d{4}$/, '') : 'See Notice'],
+    ['Qualification', cut(r.quals.map((q) => QUAL_NAME[q]).join(', '), 60)],
+    ['Where', STATES[r.state]],
+  ], 'tiles');
 
 /** @returns {boolean} was the picture made? */
 function draw(html, png) {
@@ -52,6 +62,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const c = JSON.parse(readFileSync(rest[1], 'utf8')),
       { site } = dayData()[1];
     write(basename(rest[1], '.json'), `${c.text}\n\nNew Jobs Every Evening: ${site.social.telegram}\n\n${site.name}: Private Service, Not Government. We Never Ask For Money Or An OTP.${c.tags ? `\n\n${c.tags}` : ''}`, c.short, squareHtml(site, c.title, c.sub, c.items, c.look));
+  } else if (rest[0] === '--job') {
+    const [rows, o] = dayData();
+    for (const id of rest.slice(1)) {
+      const r = rows.find((x) => x.id === id);
+      if (r) write(id, jobText(r, o), shortText([{ ...r, addedOn: o.today, applyStart: '' }], o), jobHtml(r, o));
+      else console.log(`${id}: not in the open list`);
+    }
   } else
     for (const day of rest.length ? rest : [undefined]) {
       const data = dayData(undefined, day),
