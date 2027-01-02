@@ -7,6 +7,9 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Follow Us:** The Home Page, The Foot Of Every Page, The Panel And The README Show All Channels: Telegram, The Bot, WhatsApp, YouTube, Instagram, X, LinkedIn And GitHub. Names And Order Stand In `SOCIAL` In `src/lib/taxonomy.mjs`, The Addresses In The Settings.
 - **Message Of The Day For Telegram:** `tools/telegram-daily.mjs`, Last Step Of The Evening Round, Once A Day And Never Twice. It Needs The Key Of The Bot, Which The Owner Only Copies In BotFather While `12-telegram-key.bat` Is Open: The Window Checks It With Telegram, Windows Locks It, And The First Message Goes Out.
 - **Days Ahead:** The Messages Of 3 To 9 January Wait In Telegram Itself; The Evening Round Leaves Those Days Alone.
+- **Home Page Rearranged:** Job Level, States And The Chart Of Last Dates Come Right After The Alert, On The Phone Too; How To Apply After The Lists; Follow Us Before The Closed Jobs.
+- **Late Fee Is Named:** A Day That Costs Extra Says "With Late Fee" In The Message, The Short Text And The Picture. Before, It Looked Like The Usual Last Date.
+- **Five More Community Posts:** Jobs By Schooling, Documents, Real Or Fake Website, From Notice To Result, Photo And Signature; Two New Looks (`tiles`, `versus`) And Search Words Under Every Message.
 - **Square Pictures With Our Mark:** Every Community Post Has A Picture Of 1080 x 1080 With The Logo And A Faint Watermark; `--card` Makes Posts That Do Not Age From `03-Hosting/brand/posts`.
 - **Panel, Today:** One Press Copies The Message And Opens The Channel, For X The Short One.
 - **Facebook Page Made:** Linked On The Site, In The Panel, In The README And On The Profile.

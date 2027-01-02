@@ -110,7 +110,7 @@ button:active,.more:active,.dock a:active{transform:translateY(1px)}
 .states ul,.links2 ul{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
 .states a,.steps5 a,.links2 a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.4}
 .states a b,.steps5 a b{font:700 1.0625rem/1 var(--num);color:var(--jam3)}
-.steps5 ul{margin-top:10px}.states a{padding-block:4px}
+.steps5 ul{margin-top:10px}:is(.states,.steps5) a{padding-block:4px}
 .steps5 li:nth-child(2){padding-left:14px}.steps5 li:nth-child(3){padding-left:28px}.steps5 li:nth-child(4){padding-left:42px}.steps5 li:nth-child(5){padding-left:56px}
 .steps5 a::before{content:"";width:9px;height:9px;flex:none;background:var(--yel);outline:1px solid var(--yline)}.steps5 span{flex:1}
 .states a:active,.steps5 a:active,.links2 a:active,.news li a:active{background:var(--press)}

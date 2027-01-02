@@ -92,6 +92,20 @@ ${
     ? html`<section class="soon"><h2>${duo('Last Date Alert', 'fill these in first')}</h2><p class="sub">${inr(week.length)} forms close within 7 days.</p>${rows(ctx, soon)}<a class="more" href="${LIST}">See all ${forms(all.length)}</a></section>`
     : html`<p class="empty">No form is open at the moment. New updates will appear here.</p>`
 }
+${
+  all.length
+    ? html`<div class="side2"><section class="steps5"><h2>${duo('Job Level', 'from panchayat to central')}</h2><ul>${Object.keys(LEVELS)
+        .reverse()
+        .filter((k) => levels.get(k))
+        .map(
+          (k) =>
+            html`<li><a href="${LIST}#level=${k}"><span>${LEVEL_NAME[k][0]} <small>${LEVEL_NAME[k][1]}</small></span><b>${inr(levels.get(k))}</b></a></li>`,
+        )}</ul></section>
+<section class="states"><h2>${duo('Jobs by State', 'choose your state')}</h2><ul>${states.slice(0, 12).map(st)}</ul>${states.length > 12 ? html`<details><summary>See the other ${states.length - 12} states</summary><ul>${states.slice(12).map(st)}</ul></details>` : ''}</section></div>
+<section class="when"><h2>${duo('Last Date', 'how many forms close on which day')}</h2>${skyline(ctx)}</section>
+`
+    : ''
+}
 <div class="board">${fresh.length ? html`<section class="news"><h2>${duo('New Form', 'just started')}</h2>${brief(ctx, fresh)}<p class="all"><a href="${LIST}#sort=new">See all new forms</a></p></section>` : ''}
 ${most.length ? html`<section class="news"><h2>${duo('Big Jobs', 'with the most posts')}</h2>${brief(ctx, most)}<p class="all"><a href="${LIST}#sort=posts">See all, most posts first</a></p></section>` : ''}
 ${news(
@@ -110,21 +124,6 @@ ${news(
   ['/result/', 'See all results', true],
   7,
 )}</div>
-${
-  all.length
-    ? html`${howTo}
-<div class="side2"><section class="steps5"><h2>${duo('Job Level', 'from panchayat to central')}</h2><ul>${Object.keys(LEVELS)
-        .reverse()
-        .filter((k) => levels.get(k))
-        .map(
-          (k) =>
-            html`<li><a href="${LIST}#level=${k}"><span>${LEVEL_NAME[k][0]} <small>${LEVEL_NAME[k][1]}</small></span><b>${inr(levels.get(k))}</b></a></li>`,
-        )}</ul></section>
-<section class="states"><h2>${duo('Jobs by State', 'choose your state')}</h2><ul>${states.slice(0, 12).map(st)}</ul>${states.length > 12 ? html`<details><summary>See the other ${states.length - 12} states</summary><ul>${states.slice(12).map(st)}</ul></details>` : ''}</section></div>
-<section class="when"><h2>${duo('Last Date', 'how many forms close on which day')}</h2>${skyline(ctx)}</section>
-`
-    : ''
-}
 <div class="side3">
 ${news('top', ['Important Update', 'most important now'], top, ['/', '', false], 5)}
 ${news(
@@ -135,10 +134,11 @@ ${news(
   6,
 )}
 </div>
+${all.length ? howTo : ''}
+${channelsOf(ctx.site).length ? html`<section class="links2"><h2>${duo('Follow Us', 'get new jobs where you like to read')}</h2><ul>${channelsOf(ctx.site).map(([, u, name, words]) => html`<li><a href="${u}" rel="noopener me" target="_blank"><span><b>${name}</b> <small>${words}</small></span></a></li>`)}</ul></section>` : ''}
 ${shutPart(ctx, 6)}
 <section class="about"><h2>${duo('About Us', `why you can trust ${ctx.site.name}`)}</h2>
 <p>${ctx.site.name} is a private website. Every job is compared with its official notice, and the notice is linked beside it. We do not fill in forms, take no fee and do not ask for your mobile number or e-mail address. If somebody asks for money in our name, <a href="/contact/">tell us</a>.</p></section>
-${channelsOf(ctx.site).length ? html`<section class="links2"><h2>${duo('Follow Us', 'get new jobs where you like to read')}</h2><ul>${channelsOf(ctx.site).map(([, u, name, words]) => html`<li><a href="${u}" rel="noopener me" target="_blank"><span><b>${name}</b> <small>${words}</small></span></a></li>`)}</ul></section>` : ''}
 </div>`;
   return layout(ctx, {
     cls: 'home',

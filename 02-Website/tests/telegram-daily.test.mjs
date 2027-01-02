@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { dayText, sendDay, shortText } from '../tools/telegram-daily.mjs';
-import { cardHtml, channelLines } from '../tools/day-post.mjs';
+import { cardHtml, squareHtml } from '../tools/day-post.mjs';
 import { takeKey } from '../tools/telegram-key.mjs';
 import { build } from '../build.mjs';
 import { channelsOf } from '../src/lib/taxonomy.mjs';
@@ -33,7 +33,8 @@ test('it goes out once a day, the key never shows, and a refusal leaves the day 
 test('the other channels: X gets at most 280 letters without an address, the picture shows the biggest jobs and no markup from a title', () => {
   const o = { today: TODAY, site: { name: 'TestSite', social: { telegram: 'https://t.me/testkanal' } } }, rows = Array.from({ length: 5 }, (_, i) => row({ id: 'x' + i, title: `Clerk <b>${i}</b> ` + 'of the long board '.repeat(6), posts: 100 * (i + 1), addedOn: TODAY }));
   const s = shortText(rows, o); assert.ok(s.length <= 280 && s.includes('500 Posts'), s); assert.doesNotMatch(s, /http/); assert.match(s, /Private Service, Not Government$/);
-  assert.match(channelLines(o.site), /^Follow TestSite\nTelegram Channel: https:\/\/t\.me\/testkanal$/);
+  const late = [row({ title: 'Clerk', addedOn: TODAY, late: true })]; assert.match(dayText(late, o), /With Late Fee/); assert.match(shortText(late, o), /, Late Fee/); assert.match(cardHtml(late, o), /, Late Fee/); assert.doesNotMatch(dayText(rows, o), /Late Fee/); assert.match(dayText(rows, o), /\n\n#GovernmentJobs #SarkariNaukri #\w+Jobs$/);
+  const v = squareHtml(o.site, 'T', 'S', [['<i>good</i>', 'bad']], 'versus'); assert.match(v, /<ul class="versus"><li><p>&lt;i&gt;good&lt;\/i&gt;<\/p><p>bad<\/p><\/li>/);
   const c = cardHtml(rows, o); assert.equal(c.match(/<svg/g).length, 2, 'our mark and the faint one'); assert.match(c, /width:1080px;height:1080px/); assert.equal(c.match(/<li>/g).length, 5); assert.ok(c.indexOf('500 Posts') < c.indexOf('100 Posts')); assert.match(c, /&lt;b&gt;/i); assert.match(c, /t\.me\/testkanal/); assert.match(c, /Private Service, Not Government/);
   assert.match(shortText([row({ title: 'constable (ex-servicemen) (10 posts)', addedOn: TODAY })], o), /Constable \(Ex-Servicemen\): 10 Posts/i);
   assert.equal(shortText([row()], o), '');

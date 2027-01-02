@@ -25,24 +25,29 @@ export function dayRows(rows, { today, ask = () => '' }) {
       .slice(0, 5);
   return { fresh, soon };
 }
+/** Words people search for: two fixed ones and the states of the jobs, five at most. */
+const tags = (rows) => [...new Set(['#GovernmentJobs', '#SarkariNaukri', ...rows.filter((r) => r.state !== 'all-india').map((r) => `#${STATES[r.state].replace(/[^A-Za-z]/g, '')}Jobs`)])].slice(0, 5).join(' ');
 /** The text of the day, or '' when there is nothing to tell. Telegram takes 4096 letters, so ten jobs at most. */
 export function dayText(rows, { today, site, online = false, ask }) {
   const { fresh, soon } = dayRows(rows, { today, ask });
   if (!fresh.length && !soon.length) return '';
   const line = (r) =>
-    `• ${eachWord(r.title)}\n  ${[STATES[r.state], r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`, r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / '), r.applyEnd && `Last Date ${dateEn(r.applyEnd)}`].filter(Boolean).join(', ')}\n  Notice: ${r.notice}`;
+    `• ${eachWord(r.title)}\n  ${[STATES[r.state], r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`, r.quals.map((q) => QUAL_NAME[q]).slice(0, 2).join(' / '), r.applyEnd && `Last Date ${dateEn(r.applyEnd)}${r.late ? ' With Late Fee' : ''}`].filter(Boolean).join(', ')}\n  Notice: ${r.notice}`;
   return [
     `Government Jobs, ${dateEn(today)}`,
     fresh.length && `NEW TODAY\n${fresh.map(line).join('\n')}`,
     soon.length && `CLOSING SOON\n${soon.map(line).join('\n')}`,
     online && `All Jobs: ${site.url}/sabhi-bharti/`,
     `${site.name}: Private Service, Not Government. Read The Official Notice Before You Apply. We Never Ask For Money Or An OTP.`,
+    tags([...fresh, ...soon]),
   ]
     .filter(Boolean)
     .join('\n\n');
 }
 export const count = (r) => r.posts && `${inr(r.posts)} ${r.posts === 1 ? 'Post' : 'Posts'}`;
 export const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/[\s,:(]+\S*$/, '') + '…' : s);
+/** A day that costs extra says so. */
+export const till = (r) => `Till ${dateEn(r.applyEnd).replace(/ \d{4}$/, '')}${r.late ? ', Late Fee' : ''}`;
 /** The biggest jobs of the day, new and closing together. */
 export const top = (rows, o, n) => {
   const { fresh, soon } = dayRows(rows, o);
@@ -56,7 +61,7 @@ export function shortText(rows, o) {
     lines = [];
   for (const r of top(rows, o, 5)) {
     // only a number or a notice in brackets goes; "(Ex-Servicemen)" says who may apply and stays
-    const l = `• ${cut(eachWord(r.title).replace(/ ?\((?:[\d,]+ Posts?|Advt[^)]*)\)/g, ''), 50)}: ${[count(r), r.applyEnd && `Till ${dateEn(r.applyEnd).replace(/ \d{4}$/, '')}`].filter(Boolean).join(', ')}`;
+    const l = `• ${cut(eachWord(r.title).replace(/ ?\((?:[\d,]+ Posts?|Advt[^)]*)\)/g, ''), 50)}: ${[count(r), r.applyEnd && till(r)].filter(Boolean).join(', ')}`;
     if ([head, [...lines, l].join('\n'), end].join('\n\n').length <= 280) lines.push(l);
   }
   return lines.length ? [head, lines.join('\n'), end].join('\n\n') : '';
