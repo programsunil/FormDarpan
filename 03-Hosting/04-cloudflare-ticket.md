@@ -66,6 +66,28 @@ The name is still unregistered at the registry, so somebody else could take it. 
 Thank you.
 ```
 
+## If It Is Still Not Registered On 3 January: Ask For The Money Back
+
+Send This In The Same Case, Or As A New One By The Six Steps Above. Checked Again On 3 January 2027, 1:15 In The Night: Still 404.
+
+```
+Hello,
+
+This is about my paid registration of formdarpan.com (order: [INVOICE OR ORDER NUMBER]).
+
+The domain is still not registered at the .com registry. Verisign RDAP answered 404 Not Found again on 3 January 2027.
+
+I do not want to wait any longer. Please do one of these two things today:
+1. Complete the registration at the registry and confirm it here, or
+2. Cancel the order completely, confirm in writing that it is cancelled, and return the full payment to the original payment method.
+
+If you cancel, please also confirm that the order cannot be completed later by itself, because I will then register the name with another registrar.
+
+Thank you.
+```
+
+**Only After The Written Cancellation** Buy The Name From Another Registrar. Otherwise The Money May Go Twice.
+
 ## Keep In Mind
 
 - **Never Write** A Password, OTP, Card Number Or API Key. Cloudflare Itself Says This Too.

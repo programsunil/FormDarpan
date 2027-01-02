@@ -8785,8 +8785,8 @@
       "level": "state",
       "place": "Andhra Pradesh",
       "note": "Class 7 pass is needed. People who passed Intermediate or higher cannot apply. You must know the language of the district. 95% of the posts are for local candidates of that district. Contract staff of the courts apply from 15 to 26 February.",
-      "post": "",
-      "checkedOn": "2027-01-01",
+      "post": "ap-district-court-office-subordinate-2026",
+      "checkedOn": "2027-01-03",
       "checkedBy": "",
       "addedOn": "2027-01-01",
       "proof": "p.1: \"The Last date for submission of online application is 08.02.2027 upto 11.59 P.M.\"; portal \"from 18.01.2027 to 08.02.2027\". Posts p.2-7: district totals 113+27+72+100+140+131+63+78+22+150+13+108+46 = 1063 (added by us, no grand total printed). Education p.7.",
@@ -56811,13 +56811,13 @@
       "checkedOn": "2027-01-03",
       "checkedBy": "",
       "addedOn": "",
-      "proof": "p9, point 6 (Kannada scan): start date 01.01.2027, last date for submitting applications 31.01.2027, last date for paying the fee 01.02.2027 (posts p1: 197 + 9 + 662)",
-      "hidden": false
+      "proof": "p9, point 6 (Kannada scan): start date 01.01.2027, last date for submitting applications 31.01.2027, last date for paying the fee 01.02.2027 (posts p1: 197 + 9 + 662). Hidden on 3 January 2027: the full post kptcl-junior-station-attendant-powerman-2026 holds both notices",
+      "hidden": true
     },
     {
       "id": "kptcl-junior-station-attendant-kk-2026",
       "org": "Karnataka Power Transmission Corporation (KPTCL) and ESCOMs",
-      "title": "KPTCL Junior Station Attendant and Junior Powerman 2026 (Kalyana Karnataka)",
+      "title": "KPTCL Junior Station Attendant and Junior Powerman 2026 (Kalyana and Non-Kalyana Karnataka)",
       "posts": 507,
       "state": "karnataka",
       "quals": [
@@ -56833,7 +56833,7 @@
       "level": "state",
       "place": "",
       "note": "The posts belong to the local cadre of Kalyana Karnataka (Article 371-J). 10th must be passed only from a school in Karnataka (open school is not accepted) and you must know Kannada.",
-      "post": "",
+      "post": "kptcl-junior-station-attendant-powerman-2026",
       "checkedOn": "2027-01-03",
       "checkedBy": "",
       "addedOn": "",

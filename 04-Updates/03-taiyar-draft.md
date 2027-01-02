@@ -8,7 +8,7 @@ Every Date And Number Has Been Checked Twice Against The Original Notice.
 
 ## 3 January 2027: 10 Large Recruitments
 
-> **Status (3 January 2027, 1:06 At Night):** At Your Word Eight Are Published On This Computer. Before Publishing, The Notices Were Downloaded Again; They Were Exactly The Same. `ap-district-court` And `kptcl` Stay **Drafts**. Now 57 Posts Are Published And 17 Drafts Remain. Nothing Went Online.
+> **Status (3 January 2027, 1:06 At Night):** At Your Word Eight Are Published On This Computer. Before Publishing, The Notices Were Downloaded Again; They Were Exactly The Same. The Last Two Followed At 1:30: For `ap-district-court` The High Court's Own List Of 36 Rejected People (30 April 2026, "Passed Intermediate") Settled The Question; `kptcl` Says On Its Page That The Kannada Notice Counts. Now 59 Posts Are Published And 15 Drafts Remain. Nothing Went Online.
 >
 > Each Was Written By One AI Reader From The Official Notice And Compared By A Second One With The Same Notice. No Wrong Post Number, Date Or Fee Was Found; About 50 Sentences Were Made More Exact Or Added. They Go On The Site Only After The Owner Says So.
 
@@ -22,7 +22,7 @@ Every Date And Number Has Been Checked Twice Against The Original Notice.
 | 6 | `west-bengal-police-rifleman` | 985 | 10 To 31 January | "Information To Applicants" (Fee, Pay) Was Not Out Yet |
 | 7 | `punjab-master` | 3,875 | 11 January To 10 February | Nothing |
 | 8 | `west-bengal-police-constable` | 9,281 | 15 January To 15 February | "Information To Applicants" (Fee, Pay) Was Not Out Yet |
-| 9 | `ap-district-court` | 1,063 | 18 January To 8 February | Ask 0863-2372752: Does The Bar On Higher Study Also Mean Passed Intermediate? It Is Our Reading Of One Sentence |
+| 9 | `ap-district-court` | 1,063 | 18 January To 8 February | Settled By The High Court's Notice 72/2025-RC |
 | 10 | `jkssb-constable` | 1,346 | 8 February To 9 March | Nothing |
 
 ## 28 December 2026, Night: 3 New Posts
