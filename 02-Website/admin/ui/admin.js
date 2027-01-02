@@ -1305,8 +1305,8 @@ async function notices() {
 }
 
 /* ---------- what was removed ---------- */
-/** All our channels on one page: one press copies the message of today and opens the channel, or all of them. */
-function channels() {
+/** All our channels on one page: one press copies the message of today and opens the channel, or all of them. Instagram and WhatsApp are posted to by hand: their picture and text stand on top. */
+async function channels() {
   const has = Object.entries(S.lists.SOCIAL ?? {}).filter(([k]) => S.site.social?.[k]),
     post = has.filter(([k]) => !['github', 'telegramBot'].includes(k)),
     desk = (k) => S.lists.CHANNEL_DESK?.[k] ?? [],
@@ -1319,7 +1319,9 @@ function channels() {
         toast('The message of today is copied');
         for (const k of keys) window.open(k === 'x' ? `${desk(k)[0]}?text=${encodeURIComponent(short)}` : desk(k)[0] || S.site.social[k], '_blank', 'noopener'); // X takes 280 letters and fills them in by itself
       });
+  const hand = h('div', { className: 'box accent-gold' });
   main.append(
+    hand,
     h(
       'div',
       { className: 'box accent-blue' },
@@ -1351,6 +1353,46 @@ function channels() {
       h('div', { className: 'acts' }, has.filter(([k]) => !post.some(([q]) => q === k)).map(([k, [name]]) => link(S.site.social[k], name))),
       h('p', { className: 'hint' }, 'The addresses stand in "Settings". The website shows all of them on the home page and at the foot of every page.'),
     ),
+  );
+  const { posts = [] } = await call('hand-posts'),
+    byHand = post.filter(([k]) => ['instagram', 'whatsapp'].includes(k));
+  hand.append(
+    h('h2', {}, 'By hand today: Instagram and WhatsApp'),
+    h('p', { className: 'hint' }, posts.length ? 'Copy the picture and paste it in the channel, then copy the text and paste it below the picture. Instagram takes the saved picture.' : 'Nothing is ready for today. Say to Claude: make the community post.'),
+    ...posts.map((p) => {
+      const src = 'data:image/png;base64,' + p.png,
+        img = h('img', { alt: 'Picture of the post: ' + p.title, src });
+      return h(
+        'div',
+        { className: 'hand' },
+        p.png ? img : '',
+        h(
+          'div',
+          {},
+          h('h3', {}, `${p.at} ${p.title}`),
+          h(
+            'div',
+            { className: 'acts' },
+            p.png &&
+              h(
+                'button',
+                {
+                  type: 'button',
+                  onclick: act(async () => {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([Uint8Array.from(atob(p.png), (c) => c.charCodeAt(0))], { type: 'image/png' }) })]);
+                    toast('The picture is copied');
+                  }),
+                },
+                'Copy picture',
+              ),
+            h('button', { type: 'button', onclick: act(async () => { await navigator.clipboard.writeText(p.text); toast('The text is copied'); }) }, 'Copy text'),
+            p.png && h('a', { className: 'b', href: src, download: p.pic }, 'Save picture'),
+            byHand.map(([k, [name]]) => link(S.site.social[k], `Open ${name}`)),
+          ),
+          h('details', {}, h('summary', {}, 'See the text'), h('pre', {}, p.text)),
+        ),
+      );
+    }),
   );
 }
 async function trash() {

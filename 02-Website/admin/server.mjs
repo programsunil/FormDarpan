@@ -1,6 +1,6 @@
 // Admin panel. Listens on this computer only (127.0.0.1); it is never put on the internet.
 import { createServer, request } from 'node:http';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { randomBytes, createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -129,6 +129,7 @@ export function createAdmin({
   auto = false,
   name,
   lookPort = 4702,
+  handDir = join(root, '..', '08-Khoj', 'post', 'instagram-whatsapp'),
 } = {}) {
   const store = createStore(root),
     auth = createAuth(join(root, 'data', 'admin.json'), { now, cost });
@@ -1209,6 +1210,21 @@ export function createAdmin({
     'GET day-text': () => {
       const d = dayData(root, todayIST());
       return { text: dayText(...d), short: shortText(...d) };
+    },
+    // The posts for channels without a door for programs: "2027-01-03 1100 Documents Ready.txt" with a picture of the same name beside it
+    'GET hand-posts': () => {
+      const names = existsSync(handDir) ? readdirSync(handDir) : [],
+        small = (f, most) => names.includes(f) && statSync(join(handDir, f)).size <= most;
+      return {
+        posts: names
+          .sort()
+          .map((f) => /^(\d{4}-\d\d-\d\d) (\d\d)(\d\d) ([\w ,-]{1,80})\.txt$/.exec(f))
+          .filter((m) => m?.[1] === todayIST() && small(m[0], 9000))
+          .map(([f, , hh, mm, title]) => {
+            const pic = f.replace(/txt$/, 'png');
+            return { at: `${hh}:${mm}`, title, text: readFileSync(join(handDir, f), 'utf8'), pic, png: small(pic, 2e6) ? readFileSync(join(handDir, pic)).toString('base64') : '' };
+          }),
+      };
     },
     'POST telegram-token': ({ token }, s) => {
       const t = String(token || '').trim();

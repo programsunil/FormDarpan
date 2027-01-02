@@ -9,6 +9,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Days Ahead:** The Messages Of 3 To 9 January Wait In Telegram Itself; The Evening Round Leaves Those Days Alone.
 - **Evening Round Of Windows Repaired:** The Task "FormDarpan GitHub daily" Still Asked For `black-window.mjs`, Which Went With The Hindi Texts, And Stopped At Once. It Starts `tools/aaj-ka-update.mjs` Directly Now.
 - **Page "Channels" In The Panel:** One Press Copies The Message Of Today And Opens All Channels; X Fills It In By Itself. Each Channel Has Its Own Button And A Link To Its Scheduled Posts. It Was A Box Far Down On "Today" Before.
+- **Posts By Hand In The Panel:** "Channels" Shows Picture And Text Of Today For Instagram And WhatsApp, With Buttons To Copy Or Save Them.
 - **Home Page Says How Many Start Soon:** Before, The Two Numbers On The Page (Open Now, All) Differed Without A Word.
 - **Evening Round Checks The Remarks Too:** A Remark Longer Than 330 Letters Now Stops The Round Before GitHub, Not After It.
 - **Home Page Rearranged:** Job Level, States And The Chart Of Last Dates Come Right After The Alert, On The Phone Too; How To Apply After The Lists; Follow Us Before The Closed Jobs.

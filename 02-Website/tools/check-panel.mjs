@@ -154,6 +154,10 @@ export async function checkPanel({
       }
       a.stopLook();
     };
+    const handDir = join(root, 'by-hand'); // one post for Instagram and WhatsApp, as the community post lays them down
+    mkdirSync(handDir);
+    writeFileSync(join(handDir, `${todayIST()} 1100 Documents Ready.txt`), 'Keep 6 Things Ready\n\n1. Photo\n2. Signature\n\nhttps://t.me/formdarpan');
+    cpSync(join(ROOT, '../03-Hosting/brand/logo-1024.png'), join(handDir, `${todayIST()} 1100 Documents Ready.png`));
     for (let i = 0; !origin; i++) {
       // a port may belong to another program, or to Windows itself
       a = createAdmin({
@@ -163,6 +167,7 @@ export async function checkPanel({
         runBuild: async () => ({ code: 0, out: '' }),
         runTool: async () => ({ code: 1, out: '' }),
         runFind: async () => ({ code: 1, out: '' }),
+        handDir,
       });
       try {
         origin = await a.start();

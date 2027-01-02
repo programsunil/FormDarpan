@@ -254,6 +254,7 @@ Two Parts Of The Answer Of `GET /api/today`:
 | POST `/api/vacancy-bulk-check` | `keys` (`id`, `rev`; Up To 1000), `set` | Shows What The Step Would Do, First 200 Rows | 400; 409 |
 | POST `/api/vacancy-bulk` | The Same And `sure`, The Number Of Rows | Backup, Then All Rows Or None | 400 Wrong Number Or A Row With A Mistake; 409 |
 | POST `/api/vacancy-undo` | `file` (The `was` Value Of The Bulk Answer) | Takes A Bulk Change Back; Rows Changed Again Since Stay As They Are | 409; 400 |
+| GET `/api/hand-posts` | | The Posts Of Today For Instagram And WhatsApp: `posts` With `at`, `title`, `text`, `pic`, `png` (Base64). Read From `08-Khoj/post/instagram-whatsapp/`; Only Files Named `YYYY-MM-DD HHMM Title.txt` |
 | GET `/api/notices` | | New Notices Of The District Sites: `items`, `running`, `on`, `all`, `read`, `never`, `trouble` (Why Which Sites Were Not Read), `missing`. Links Are Checked Again Here With `safeLinks()`; Others Are Only Counted (`strange`) | `off: true` Without `district-sites.json` |
 | POST `/api/notices-find` | | Starts `tools/find-notices.mjs` And Does Not Wait. `started: false` When One Runs Already | 400 |
 | POST `/api/notices-mark` | `ids`, `done` | Puts Notices Aside Or Takes Them Back. Never Touches The Vacancies | 409 None Of Them Is Kept Any More |
