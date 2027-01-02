@@ -5,6 +5,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 ## 2027-01-03: One Job, One Post
 
 - **Ten Large Recruitments As Full Posts:** West Bengal Police, CGSSB, Punjab Teachers, South Eastern Railway, DSSSB, KPTCL, JKSSB, Andhra Courts, EFR Rifleman And CRPF Paramedical, Read Twice Against The Notices: [04-Updates/03](04-Updates/03-taiyar-draft.md). Seven Rows Of The List Corrected On The Way, Among Them Who May Apply In Chhattisgarh.
+- **Closed Jobs With Big Letters:** On Small Phones With Double Letters The Box "Closed" Pushed The Page Sideways; It Breaks Into Two Lines Now.
 - **The Month Stays In One Piece:** On Phones "January" Was Broken In Two On Pages Whose Form Starts Later.
 - **Study Of A Big Telegram Channel:** 199 Posts Of SarkariResult Counted, Portals Abroad Compared: [07-Suggestions/07](07-Suggestions/07-telegram-channel-study.md). Ideas Only, Nothing Copied.
 - **One Job, One Post:** `jobText()` And `--job` Make The Message And The Picture Of A Single Recruitment; The Panel Shows The Eight Biggest Of Today Under "Channels".
