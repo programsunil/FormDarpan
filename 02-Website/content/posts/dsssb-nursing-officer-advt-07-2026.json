@@ -1,7 +1,7 @@
 {
   "slug": "dsssb-nursing-officer-advt-07-2026",
   "type": "job",
-  "status": "draft",
+  "status": "published",
   "sample": false,
   "featured": false,
   "cancelled": false,
@@ -1000,7 +1000,7 @@
   "checkedOn": "2027-01-03",
   "checkedBy": "",
   "createdOn": "2027-01-03",
-  "publishedOn": "",
+  "publishedOn": "2027-01-03",
   "updatedOn": "2027-01-03",
   "changes": []
 }

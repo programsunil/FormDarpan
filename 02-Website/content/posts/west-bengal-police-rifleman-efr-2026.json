@@ -1,7 +1,7 @@
 {
   "slug": "west-bengal-police-rifleman-efr-2026",
   "type": "job",
-  "status": "draft",
+  "status": "published",
   "noExam": false,
   "sample": false,
   "featured": false,
@@ -384,6 +384,6 @@
   "checkedBy": "",
   "createdOn": "2027-01-03",
   "updatedOn": "2027-01-03",
-  "publishedOn": "",
+  "publishedOn": "2027-01-03",
   "changes": []
 }

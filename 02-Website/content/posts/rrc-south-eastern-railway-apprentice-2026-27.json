@@ -1,7 +1,7 @@
 {
   "slug": "rrc-south-eastern-railway-apprentice-2026-27",
   "type": "job",
-  "status": "draft",
+  "status": "published",
   "noExam": true,
   "sample": false,
   "featured": false,
@@ -744,6 +744,6 @@
   "checkedBy": "",
   "createdOn": "2027-01-03",
   "updatedOn": "2027-01-03",
-  "publishedOn": "",
+  "publishedOn": "2027-01-03",
   "changes": []
 }

@@ -8,7 +8,9 @@ Every Date And Number Has Been Checked Twice Against The Original Notice.
 
 ## 3 January 2027: 10 Large Recruitments
 
-> **Status:** All Ten Are **Drafts**. Each Was Written By One AI Reader From The Official Notice And Compared By A Second One With The Same Notice. No Wrong Post Number, Date Or Fee Was Found; About 50 Sentences Were Made More Exact Or Added. They Go On The Site Only After The Owner Says So.
+> **Status (3 January 2027, 1:06 At Night):** At Your Word Eight Are Published On This Computer. Before Publishing, The Notices Were Downloaded Again; They Were Exactly The Same. `ap-district-court` And `kptcl` Stay **Drafts**. Now 57 Posts Are Published And 17 Drafts Remain. Nothing Went Online.
+>
+> Each Was Written By One AI Reader From The Official Notice And Compared By A Second One With The Same Notice. No Wrong Post Number, Date Or Fee Was Found; About 50 Sentences Were Made More Exact Or Added. They Go On The Site Only After The Owner Says So.
 
 | Order | Search Word | Posts | Form | Look At This Before Publishing |
 |---|---|---|---|---|

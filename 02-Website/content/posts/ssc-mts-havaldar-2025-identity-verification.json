@@ -4,7 +4,7 @@
   "status": "published",
   "sample": false,
   "featured": true,
-  "title": "SSC MTS 2025: Identity Check 4 to 9 January, choose slot by 2 January",
+  "title": "SSC MTS 2025: Identity Check 4 to 9 January, time to choose a slot is over",
   "subtitle": "MTS and Havaldar exam 2025, first tentative allotment (FRTA)",
   "shortTitle": "SSC MTS 2025 Identity Check",
   "org": "Staff Selection Commission (SSC)",
@@ -13,7 +13,7 @@
   "quals": [],
   "exam": "ssc-mts-2025",
   "totalPosts": null,
-  "summary": "Candidates selected in the first allotment of SSC MTS and Havaldar 2025 must choose a slot for the identity check; the time for this is 25 December 2026 to 2 January 2027. The identity check is from 4 to 9 January 2027. If you do not go, your selection ends.",
+  "summary": "Candidates selected in the first allotment of SSC MTS and Havaldar 2025 have their identity check from 4 to 9 January 2027. By the SSC notice, the time to choose a slot was 25 December 2026 to 2 January 2027. Go to the centre on the day and time of your slot. If you do not go, your selection ends.",
   "dates": {
     "applyStart": "",
     "applyEnd": "",
@@ -89,7 +89,7 @@
   "howTo": [
     "Open ssc.gov.in and log in.",
     "On the dashboard press View next to \"Identity Verification / Sliding Venue Details\".",
-    "Choose the city, date and time. Print the confirmation slip.",
+    "See your city, date and time there (choosing was possible until 2 January). Print the confirmation slip.",
     "Go yourself on the day you chose."
   ],
   "documents": [
@@ -97,7 +97,7 @@
     "Print of the slot confirmation slip",
     "The phone with the mobile number given in the form (for the Aadhaar OTP)"
   ],
-  "body": "## What you have to do\n- If your roll number is in the list of selected people, log in on the SSC site and choose the place, date and time yourself.\n- A slot cannot be changed once it is confirmed, so think before you choose.\n- The check will be in the city of your regional office. You see the address while choosing the slot.\n\n## Difference between FIX and FLOAT\nYou make this choice at the centre on the day of the identity check, not online.\n- **FIX:** the post you have got is final. There will be no change later.\n- **FLOAT:** if a better post from your choices falls vacant, you may get it. But if you get it, you have to take it. If you refuse, you lose both the old and the new post.\n\n## Be careful\nA candidate who does not go in person for the identity check is treated as absent and will not be named in the final result. A request to change the place or date is not accepted.",
+  "body": "## What you have to do\n- The place, date and time are those of the slot that you chose on the SSC site. Log in there to see them again.\n- A confirmed slot cannot be changed.\n- The check is in the city of your regional office.\n- By the notice, slots could be chosen only until 2 January 2027. If you did not choose one, look at the notices on ssc.gov.in and ask your regional office of SSC at once.\n\n## Difference between FIX and FLOAT\nYou make this choice at the centre on the day of the identity check, not online.\n- **FIX:** the post you have got is final. There will be no change later.\n- **FLOAT:** if a better post from your choices falls vacant, you may get it. But if you get it, you have to take it. If you refuse, you lose both the old and the new post.\n\n## Be careful\nA candidate who does not go in person for the identity check is treated as absent and will not be named in the final result. A request to change the place or date is not accepted.",
   "links": [
     {
       "kind": "login",
@@ -158,8 +158,13 @@
     }
   ],
   "checkedOn": "2026-12-27",
-  "reviseOn": "2027-01-03",
+  "reviseOn": "2027-01-10",
   "createdOn": "2026-12-26",
-  "updatedOn": "2026-12-27",
-  "changes": []
+  "updatedOn": "2027-01-03",
+  "changes": [
+    {
+      "on": "2027-01-03",
+      "text": "The time to choose a slot ended on 2 January 2027; the sentences about it were changed."
+    }
+  ]
 }
