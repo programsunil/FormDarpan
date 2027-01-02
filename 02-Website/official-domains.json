@@ -511,6 +511,11 @@
       "addedOn": "2026-12-26"
     },
     {
+      "domain": "cftri.res.in",
+      "note": "CSIR-Central Food Technological Research Institute; a link to it was found on csir.res.in",
+      "addedOn": "2027-01-02"
+    },
+    {
       "domain": "cgcri.res.in",
       "note": "Central Glass and Ceramic Research Institute of CSIR; listed in igod.gov.in (list of government websites)",
       "addedOn": "2027-01-01"
@@ -1169,6 +1174,11 @@
       "domain": "idemi.org",
       "note": "IDEMI Mumbai (technology centre of the Ministry of MSME); this address was found in the list of dcmsme.gov.in",
       "addedOn": "2027-01-01"
+    },
+    {
+      "domain": "idrbt.ac.in",
+      "note": "Institute for Development and Research in Banking Technology (Reserve Bank of India); listed in igod.gov.in",
+      "addedOn": "2027-01-02"
     },
     {
       "domain": "igims.org",
