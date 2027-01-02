@@ -1,6 +1,6 @@
 # Project Status
 
-**As Of 1 January 2027.** Update This Page At The End Of Every Batch. Details: [Ledger](REQUIREMENTS_TRACEABILITY.md), [Release Report](RELEASE_REPORT.md), [Tests](TESTING.md).
+**As Of 2 January 2027.** Update This Page At The End Of Every Batch. Details: [Ledger](REQUIREMENTS_TRACEABILITY.md), [Release Report](RELEASE_REPORT.md), [Tests](TESTING.md).
 
 ## In One Line
 
@@ -11,13 +11,14 @@ The Site And The Panel Are Built And Tested On The Owner's Computer. **Nothing I
 | Coded | Yes, Branch `main` |
 | Tested | All Tests, 30 Kinds Of Pages Looked At By Eye On Phone And Computer (28 December 2026), And The First Login Of The Panel Walked Through In A Browser On A Copy: Password Button, Phone Code, Settings Saved (27 December 2026, 07:15) |
 | Online | No: No Domain, No Host Account. The Panel Login Is Made |
+| Channels | Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn And Facebook Are Made, In English And Linked With Each Other. Telegram, YouTube, X And Facebook Hold A Post For Every Evening From 3 To 9 January 2027 ([03-Hosting/05](../03-Hosting/05-channel-aur-code.md)) |
 
 Of 490 Demands Of The [Master Prompt](MASTER_PROMPT.md): 354 Done With Evidence, 19 Partly, 0 Not, 56 Wait For The Owner Or The Launch, 17 Deliberately Later, 44 Do Not Apply.
 
 ## Waiting For The Owner, In This Order
 
 1. ~~Windows Updates And The Lock On The Project folder~~ Done On 27 December 2026 (Rows 11-A4, 11-A5)
-2. Domain: The Owner Ordered It At Cloudflare And Is Clearing The Order With Their Support (1 January 2027). Steps In [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md), Text For The Support In [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
+2. Domain: The Owner Ordered It At Cloudflare And Is Clearing The Order With Their Support. On 2 January 2027, 11:51 In The Morning, The Registry Did Not Know The Name Yet; If That Is Still So On 3 January, Ask For The Money Back. Steps In [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md), Text For The Support In [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
 3. Trademark Search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. ~~Panel login~~ Made By The Owner On 27 December 2026, 07:26 (Line In The Panel Log). Name, City, Site Address And contact@formdarpan.com Are Filled In Since 27 December 2026; The Mailbox Itself Needs The Domain
 5. One Talk With A Lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)
@@ -38,7 +39,7 @@ Six Readers Read Commit `7baa202`; Every Finding Was Tried To Be Refuted By Anot
 | What | Ledger |
 |---|---|
 | Three Remarks Of Vacancies Nobody Could Compare With The Notice: ECIL Executive Posts (The Site Forbids Programs), TMC Visakhapatnam Cook And Fireman (Picture Code). A Person Opens The Notice | 02-C2 |
-| Data File Per State: Due When The Packed File Passes 450 KB (About 2,750 Vacancies). Storing It In Columns Brought 477 KB Down To 357 KB With 2,180 Vacancies; 379 KB With 2,271 On 28 December | 14-13 |
+| Data File Per State: Due When The Packed File Passes 450 KB. Not Near: 220 KB With 2,766 Vacancies On 2 January 2027, Since The List Is In One Language (379 KB With 2,271 On 28 December) | 14-13 |
 | The Very Commit That Goes Online Needs Its Own Independent Reading Before The First Sending. On 28 And 29 December The Changes Were Read Eleven Times: 18, 11, 10, 10, 21 (Nine About The Program, Twelve About Texts And Papers), 12, 7, 4, 13, 27 (The Bilingual Site) And 28 Findings (The Repairs Of Those); Two Were Refuted, The Others Are Repaired; The Last Repairs Were Tried By A Refuting Reader, Whose Better Versions Were Taken Over | 01-B9 |
 | Exam Calendar: AFCAT, Gujarat Board (No Government Page Names Their Sites), Bihar Board 2027 (Not Out Yet) | 02-C2 |
 | A List Of Leaked Passwords, Only With The Owner's Yes To A Download; DAST When The Site Is Online | 11-B2, 11-K1 |
