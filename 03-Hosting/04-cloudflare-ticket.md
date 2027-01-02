@@ -68,6 +68,8 @@ Thank you.
 
 ## If It Is Still Not Registered On 3 January: Ask For The Money Back
 
+**Look First Whether It Is The Right Account.** On 3 January 2027 The Sign-In With Google Opened A Brand-New, Empty Cloudflare Account: No Domain, No Invoice, No Card. The Message Must Be Sent From The Account In Which `formdarpan.com` Shows Under Domains, Registrations. To Find It, Search "Cloudflare" In Every Mailbox You Use: The Receipt Came To The Right One.
+
 Send This In The Same Case, Or As A New One By The Six Steps Above. Checked Again On 3 January 2027, 1:15 In The Night: Still 404.
 
 ```
