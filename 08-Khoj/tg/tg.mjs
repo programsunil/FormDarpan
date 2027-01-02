@@ -1,0 +1,12 @@
+import {writeFileSync} from 'node:fs';
+const name=process.argv[2],pages=+process.argv[3]||5;let before='',all=[];
+const strip=x=>x.replace(/<br\/?>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&#33;/g,'!').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+for(let i=0;i<pages;i++){const r=await fetch(`https://t.me/s/${name}${before?'?before='+before:''}`,{signal:AbortSignal.timeout(20e3)});const h=await r.text();
+ if(!i)console.log(name,(h.match(/counter_value">([^<]*)<\/span> <span class="counter_type">([^<]*)/g)||[]).map(strip).join(' ').replace(/counter_value">/g,''));
+ const ms=h.split('tgme_widget_message_wrap').slice(1).map(m=>({id:+(/data-post="[^/]+\/(\d+)"/.exec(m)?.[1]||0),t:/<time[^>]*datetime="([^"]+)" class="time"/.exec(m)?.[1],text:strip(/js-message_text"[^>]*>([\s\S]*?)<\/div>/.exec(m)?.[1]||''),views:/message_views">([^<]*)/.exec(m)?.[1]||'',photo:/message_photo_wrap/.test(m),preview:/link_preview/.test(m),previewImg:/link_preview_(right_)?image/.test(m),video:/message_video/.test(m),poll:/message_poll/.test(m),doc:/message_document/.test(m),btn:/inline_button/.test(m),links:[...m.matchAll(/href="(https?:[^"]+)"/g)].map(x=>x[1]),react:[...m.matchAll(/tgme_reaction">[\s\S]*?<\/i>([\d.KM]+)/g)].map(x=>x[1]).join('/')}));
+ if(!ms.length)break;all=[...ms,...all];before=Math.min(...ms.map(m=>m.id));if(before<2)break;await new Promise(r=>setTimeout(r,800))}
+all=[...new Map(all.map(m=>[m.id,m])).values()];writeFileSync(name+'.json',JSON.stringify(all,null,1));
+const d={};for(const m of all){const x=new Date(Date.parse(m.t)+19800e3).toISOString();m.day=x.slice(0,10);m.h=+x.slice(11,13);d[m.day]=(d[m.day]||0)+1}
+const n=all.length,c=f=>Math.round(100*all.filter(f).length/n)+'%',hh={};all.forEach(m=>hh[m.h]=(hh[m.h]||0)+1);const len=all.map(m=>m.text.length).sort((a,b)=>a-b);
+const num=v=>parseFloat(v)*(/K/.test(v)?1e3:/M/.test(v)?1e6:1),vw=all.map(m=>num(m.views)).filter(x=>x).sort((a,b)=>a-b);
+console.log('posts',n,'days',Object.keys(d).length,'from',Object.keys(d)[0],'per day',(n/Object.keys(d).length).toFixed(1),'| photo',c(m=>m.photo),'preview pic',c(m=>m.previewImg),'video',c(m=>m.video),'poll',c(m=>m.poll),'doc',c(m=>m.doc),'button',c(m=>m.btn),'link',c(m=>/https?:/.test(m.text)),'hashtag',c(m=>/#\w/.test(m.text)),'emoji',c(m=>/\p{Extended_Pictographic}/u.test(m.text)),'| median length',len[n>>1],'| median views',vw[vw.length>>1]);console.log('hours IST',JSON.stringify(hh));

@@ -1,0 +1,3 @@
+import fs from 'node:fs';
+const [f,re,base]=process.argv.slice(2);const h=fs.readFileSync(f,'utf8').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/gi,'');const r=new RegExp(re,'i');const seen=new Set();
+for(const m of h.matchAll(/<a\b[^>]*?href\s*=\s*["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)){const t=m[2].replace(/<[^>]+>/g,' ').replace(/&nbsp;|\s+/g,' ').trim();const before=h.slice(Math.max(0,m.index-250),m.index).replace(/<[^>]*>/g,' ').replace(/&nbsp;|\s+/g,' ').trim().slice(-130);const s=before+' >> '+t+' -> '+m[1];if(r.test(s)&&!seen.has(m[1]+t)){seen.add(m[1]+t);console.log(s.slice(0,420))}}

@@ -60,7 +60,21 @@ Website: <http://127.0.0.1:4701>. Admin Panel: `node admin/server.mjs`, Then Ope
 - **Frontend:** Static Pages In English, Search And Filters In The Browser That Remember The Last Choice, Marks For New Vacancies, Light And Dark, Visited Pages Open Offline
 - **Backend:** Site Generator And Local Admin Panel In Plain Node.js, Sign-In With Password And Phone Code
 - **Data:** 2,795 Vacancies And Full Posts, Each With Its Official Source
-- **Quality:** 431 Tests, Checks For Accessibility, Links And Security Headers
+- **Quality:** 435 Tests, Checks For Accessibility, Links And Security Headers
+
+## Code By Language
+
+| Language | Where | What It Does |
+|---|---|---|
+| Node.js (JavaScript On The Computer) | [build.mjs](02-Website/build.mjs), [src/lib](02-Website/src/lib), [src/templates](02-Website/src/templates), [tools](02-Website/tools) | Makes Every Page, Checks Every Fact And Link, Prepares The Release |
+| Node.js, Backend | [admin](02-Website/admin) | Admin Panel: Sign-In, Phone Code, Posts, Backups, Notices |
+| JavaScript In The Browser | [src/assets](02-Website/src/assets), [admin/ui](02-Website/admin/ui) | Search, Filters, Saved Jobs, Age And Photo Tools, Offline Pages |
+| CSS | [style.css](02-Website/src/assets/style.css), [admin.css](02-Website/admin/ui/admin.css) | Phone First, Light And Dark, Big Letters |
+| HTML | [src/templates](02-Website/src/templates), [index.html](02-Website/admin/ui/index.html) | The Pages Are Written By The Templates; Ready HTML Is Built On Your Computer |
+| Python And Shell | [08-Khoj](08-Khoj) | Read Official Notices: Find Links, Text And Pictures Of PDF Files |
+| Batch (Windows) | [02-Website](02-Website) | One Double Click For Each Daily Task |
+| YAML | [.github](.github) | All Tests Run On GitHub After Every Change |
+| JSON | [content](02-Website/content) | The Data: Vacancies, Posts, Exam Calendar |
 
 Rules For AI Tools: [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md)
 
@@ -70,7 +84,7 @@ This Folder Has The Research, The Whole Code Of The Website And A Guide For Ever
 
 ## What Is Not On GitHub
 
-Login, Keys And Backups (`02-Website/data`), Private Notes (`09-Niji`), And The Downloaded Raw Data Of `08-Khoj`. Keep Their Copy With **8-poori-copy-USB.bat** And A Separate Backup.
+Login, Keys And Backups (`02-Website/data`), Private Notes (`09-Niji`), And The Downloaded Notices And Pages Of `08-Khoj` (They Belong To The Government Sites). Our Own Programs In That Folder Are Here. Keep Their Copy With **8-poori-copy-USB.bat** And A Separate Backup.
 
 ## To See It Now
 
