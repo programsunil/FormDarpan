@@ -11,7 +11,7 @@ The Site And The Panel Are Built And Tested On The Owner's Computer. **Nothing I
 | Coded | Yes, Branch `main` |
 | Tested | All Tests, 30 Kinds Of Pages Looked At By Eye On Phone And Computer (28 December 2026), And The First Login Of The Panel Walked Through In A Browser On A Copy: Password Button, Phone Code, Settings Saved (27 December 2026, 07:15) |
 | Online | No: No Domain, No Host Account. The Panel Login Is Made |
-| Channels | Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn And Facebook Are Made, In English And Linked With Each Other. Telegram, YouTube, X, Facebook And LinkedIn Hold The Jobs Of Every Evening From 3 To 10 January 2027; All Of Them But Facebook Also A Useful Post At 11:00 AM On Every One Of These Days ([03-Hosting/05](../03-Hosting/05-channel-aur-code.md)). Instagram Closed The Account On 2 January And Opened It Again The Same Evening After The Appeal Of The Owner; The Owner Posts There By Hand |
+| Channels | Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn And Facebook Are Made, In English And Linked With Each Other. Telegram, YouTube, X, Facebook And LinkedIn Hold The Jobs Of Every Evening From 3 To 10 January 2027; All Of Them But Facebook Also A Useful Post At 11:00 AM On Every One Of These Days; Telegram Also One Large Recruitment At 1:00 PM And One At 6:00 PM ([03-Hosting/05](../03-Hosting/05-channel-aur-code.md)). Instagram Closed The Account On 2 January And Opened It Again The Same Evening After The Appeal Of The Owner; The Owner Posts There By Hand |
 
 Of 490 Demands Of The [Master Prompt](MASTER_PROMPT.md): 354 Done With Evidence, 19 Partly, 0 Not, 56 Wait For The Owner Or The Launch, 17 Deliberately Later, 44 Do Not Apply.
 

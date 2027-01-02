@@ -33,7 +33,7 @@ export const jobHtml = (r, { site }) =>
   squareHtml(site, cut(eachWord(r.title), 70), cut(eachWord(r.org), 60), [
     [r.posts === 1 ? 'Post' : 'Posts', 'As In The Official Notice', r.posts ? inr(r.posts) : 'See Notice'],
     ['Last Date', r.late ? 'With Late Fee' : 'Do Not Wait For The Last Evening', r.applyEnd ? dateEn(r.applyEnd).replace(/ \d{4}$/, '') : 'See Notice'],
-    ['Qualification', cut(r.quals.map((q) => QUAL_NAME[q]).join(', '), 60)],
+    ['Qualification', cut(eachWord(r.quals.map((q) => QUAL_NAME[q]).join(', ')), 60)],
     ['Where', STATES[r.state]],
   ], 'tiles');
 

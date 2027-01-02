@@ -51,7 +51,7 @@ export function jobText(r, { site, today }) {
       ['Office', eachWord(r.org)],
       ['Posts', r.posts ? inr(r.posts) : 'See The Notice'],
       ['State', STATES[r.state]],
-      ['Qualification', r.quals.map((q) => QUAL_NAME[q]).join(', ')],
+      ['Qualification', eachWord(r.quals.map((q) => QUAL_NAME[q]).join(', '))],
       ['Form Starts', r.applyStart > today && dateEn(r.applyStart)],
       ['Last Date', r.applyEnd ? dateEn(r.applyEnd) + late : 'See The Notice'],
       ['How', MODES[r.mode] && eachWord(MODES[r.mode])],
