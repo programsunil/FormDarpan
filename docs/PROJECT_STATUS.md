@@ -11,7 +11,7 @@ The Site And The Panel Are Built And Tested On The Owner's Computer. **Nothing I
 | Coded | Yes, Branch `main` |
 | Tested | All Tests, 30 Kinds Of Pages Looked At By Eye On Phone And Computer (28 December 2026), And The First Login Of The Panel Walked Through In A Browser On A Copy: Password Button, Phone Code, Settings Saved (27 December 2026, 07:15) |
 | Online | No: No Domain, No Host Account. The Panel Login Is Made |
-| Channels | Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn And Facebook Are Made, In English And Linked With Each Other. Telegram, YouTube, X, Facebook And LinkedIn Hold A Post For Every Evening From 3 To 9 January 2027 ([03-Hosting/05](../03-Hosting/05-channel-aur-code.md)) |
+| Channels | Telegram, WhatsApp, YouTube, Instagram, X, LinkedIn And Facebook Are Made, In English And Linked With Each Other. Telegram, YouTube, X, Facebook And LinkedIn Hold A Post For Every Evening From 3 To 9 January 2027 ([03-Hosting/05](../03-Hosting/05-channel-aur-code.md)). Instagram Waits For The Owner: It Asks For A Check That A Human Uses The Account |
 
 Of 490 Demands Of The [Master Prompt](MASTER_PROMPT.md): 354 Done With Evidence, 19 Partly, 0 Not, 56 Wait For The Owner Or The Launch, 17 Deliberately Later, 44 Do Not Apply.
 
