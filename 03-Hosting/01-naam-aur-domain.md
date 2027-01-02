@@ -6,7 +6,7 @@ A Domain Means The Address Of The Website. Our Address Will Be `formdarpan.com`.
 
 - **Keep `.com` As The Main Address** And Also Buy The `.in` Of The Same Name And Send It To The `.com`.
 - Reason: The Government Body That Gives `.in` Can Block A Name At Its Own Judgement. In 2026 One Site's `.in` Name Was Stopped In Three Days, While Its `.com` Kept Running.
-- The Cost Is About ₹1,040 (`.com`, One Year) And ₹650 (`.in`, One Year, With GST). The Prices Are Of 26 December 2026. The `.com` Price Is From An Outside List; It Was Not Found On Cloudflare's Own Page, So Look At The Screen While Buying.
+- The Cost Is About ₹1,040 (`.com`, One Year) And ₹650 (`.in`, One Year, With GST). The Prices Are Of 26 December 2026. The `.com` Price Was Seen Again On Cloudflare's Own Page On 3 January 2027.
 
 ## The Name Is Fixed: FormDarpan
 
@@ -38,6 +38,19 @@ Leave Out: RozgarDarpan (Both .Com And .In Sold), FormGhar (.In Sold), ParikshaD
    - `https://rdap.verisign.com/com/v1/domain/formdarpan.com`
    - `https://rdap.nixiregistry.in/rdap/domain/formdarpan.in`
 4. [ ] Do Not Search Your Name On Any Unknown "Domain Checker" Site And Do Not Tell The Name To Anyone.
+
+## State On 3 January 2027
+
+The First Order Was Never Paid: The Owner Says No Money Was Taken. Nothing Has To Be Refunded. The Name Was Still Free That Night, And Cloudflare Offered It For **$11.17 A Year, Renewal Also $11.17**. Look Once At The Bank Statement And The Card Messages Of 24 To 27 December; If There Is No Payment To Cloudflare, Buy It New.
+
+**Which Shop?**
+
+| You Have | Take | Price Seen |
+|---|---|---|
+| Credit Card With Foreign Payment Turned On, Or PayPal | **Cloudflare**, The Steps Below | $11.17 A Year, Every Year |
+| Only UPI, RuPay Or A Debit Card | **Hostinger India**, Steps Of `.in` Below, But For `.com` | First Year Cheap, [Their Page](https://www.hostinger.com/in/compare/hostinger-domains-vs-godaddy-domains) Names ₹1,499 + GST For Each Year After |
+
+UPI Is Not Among The Ways To Pay That [Cloudflare Names](https://developers.cloudflare.com/billing/understand/faq/), And Buyers In India Report Debit Cards That Were Refused. If A Payment Fails There, Do Not Try Again And Again: Take Hostinger.
 
 ## Steps To Buy: `.com` (Cloudflare)
 

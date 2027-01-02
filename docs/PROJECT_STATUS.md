@@ -18,7 +18,7 @@ Of 490 Demands Of The [Master Prompt](MASTER_PROMPT.md): 354 Done With Evidence,
 ## Waiting For The Owner, In This Order
 
 1. ~~Windows Updates And The Lock On The Project folder~~ Done On 27 December 2026 (Rows 11-A4, 11-A5)
-2. Domain: The Owner Ordered It At Cloudflare And Is Clearing The Order With Their Support. On 2 January 2027, 11:51 In The Morning, The Registry Did Not Know The Name Yet; If That Is Still So On 3 January, Ask For The Money Back. Steps In [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md), Text For The Support In [03-Hosting/04](../03-Hosting/04-cloudflare-ticket.md)
+2. Domain: The First Order At Cloudflare Was Never Paid (The Owner, 3 January 2027), So There Is No Refund. The Name Was Still Free That Night. The Owner Buys It New; Shops, Prices And Steps In [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 3. Trademark Search: [03-Hosting/01](../03-Hosting/01-naam-aur-domain.md)
 4. ~~Panel login~~ Made By The Owner On 27 December 2026, 07:26 (Line In The Panel Log). Name, City, Site Address And contact@formdarpan.com Are Filled In Since 27 December 2026; The Mailbox Itself Needs The Domain
 5. One Talk With A Lawyer: [05-Legal/01](../05-Legal/01-launch-se-pehle.md)

@@ -1,5 +1,7 @@
 # Ticket To Cloudflare: The Domain Is In The Account But Not In The Register
 
+> **Not Needed Any More Since 3 January 2027:** The Owner Says No Money Was Taken. The Name Is Bought New: [Steps](01-naam-aur-domain.md). This Page Stays Only In Case A Payment To Cloudflare Shows Up In The Bank Statement After All.
+
 **Status (28 December 2026, 12:05 At Night):** `formdarpan.com` Is Still Not Entered In The Root Register Of `.com`. Not A Single Letter From Cloudflare Has Come To The Gmail From Which The Channels Run (Spam And Trash Were Checked Too), So The Cloudflare Account Is On Some Other Email. The Reply Will Show In That Email, Or On The **Support** Page Of `dash.cloudflare.com`.
 
 ## Check Once Before Sending
