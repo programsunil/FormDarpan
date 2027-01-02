@@ -57,7 +57,7 @@ export const steps = ({ quick = false } = {}) => [
         ['Official links', () => linkStep(node(['tools/check-links.mjs'], 6), () => JSON.parse(readFileSync(join(ROOT, 'data', 'links-last.json'), 'utf8')))],
       ]),
   ['Building the site', () => { const r = node(['build.mjs'], 10); return { ok: r.ok, text: (r.out.split('\n').find((l) => l.includes(' pages,')) ?? r.last).slice(0, 200) }; }, true],
-  ['Check of the real list', () => { const r = node(['--test', 'tests/realsite.test.mjs'], 10); return { ok: r.ok, text: r.ok ? 'All passed.' : (/^✖ .*/m.exec(r.out)?.[0] ?? r.last).slice(0, 200) }; }, true],
+  ['Check of the real list', () => { const r = node(['--test', 'tests/realsite.test.mjs', 'tests/remarks.test.mjs'], 10); return { ok: r.ok, text: r.ok ? 'All passed.' : (/^✖ .*/m.exec(r.out)?.[0] ?? r.last).slice(0, 200) }; }, true],
   ['GitHub', () => { const r = daily(); return { ok: r.ok, text: r.say.join(' ') }; }, true],
   ['Telegram', () => { const r = node(['tools/telegram-daily.mjs', '--send'], 2); return { ok: r.ok, text: r.last.slice(0, 200) }; }],
 ];

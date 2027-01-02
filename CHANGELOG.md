@@ -8,6 +8,7 @@ Newest First. Posts Have Their Own History On Their Pages; This File Is About Th
 - **Message Of The Day For Telegram:** `tools/telegram-daily.mjs`, Last Step Of The Evening Round, Once A Day And Never Twice. It Needs The Key Of The Bot, Which The Owner Only Copies In BotFather While `12-telegram-key.bat` Is Open: The Window Checks It With Telegram, Windows Locks It, And The First Message Goes Out.
 - **Days Ahead:** The Messages Of 3 To 9 January Wait In Telegram Itself; The Evening Round Leaves Those Days Alone.
 - **Evening Round Of Windows Repaired:** The Task "FormDarpan GitHub daily" Still Asked For `black-window.mjs`, Which Went With The Hindi Texts, And Stopped At Once. It Starts `tools/aaj-ka-update.mjs` Directly Now.
+- **Evening Round Checks The Remarks Too:** A Remark Longer Than 330 Letters Now Stops The Round Before GitHub, Not After It.
 - **Home Page Rearranged:** Job Level, States And The Chart Of Last Dates Come Right After The Alert, On The Phone Too; How To Apply After The Lists; Follow Us Before The Closed Jobs.
 - **Late Fee Is Named:** A Day That Costs Extra Says "With Late Fee" In The Message, The Short Text And The Picture. Before, It Looked Like The Usual Last Date.
 - **Nine More Community Posts:** Jobs By Schooling, Documents, Real Or Fake Website, From Notice To Result, Photo And Signature, Age Limit, Short Words In A Notice, City Slip Or Admit Card, Exam Day; Two New Looks (`tiles`, `versus`) And Search Words Under Every Message.
